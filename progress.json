@@ -7,8 +7,8 @@
    },
    "cartridge_id": "NUS-NBXE-0",
    "code": {
-    "exact": 272928,
-    "fuzzy": 432484,
+    "exact": 274464,
+    "fuzzy": 430948,
     "matched": 705412,
     "total": 718160
    },
@@ -20,8 +20,8 @@
    },
    "description": "NTSC release.",
    "functions": {
-    "exact": 1402,
-    "fuzzy": 334,
+    "exact": 1407,
+    "fuzzy": 329,
     "matched": 1736,
     "total": 1736
    },
@@ -55,7 +55,7 @@
    "rom_size": 8388608,
    "sha256": "c5b7cf3523de025e3f18e2c8df2deb0eced5613e7c46cb8c6c5a4f22644ead3f",
    "units": {
-    "total": 425,
+    "total": 424,
     "unmapped": 0
    },
    "version": "us"

@@ -12,7 +12,7 @@ s32 controllerPakFindSaveEntryAlt(void);
 void hudSetupResultsRenderState(s32 count);
 
 struct Unknown800E9854;
-void *cameraEffectCreate(f32 x, f32 z, s16 angle, s8 mode, u8 index);
+void *cameraEffectCreate(f32 x, f32 z, u16 angle, s8 mode, u8 index);
 void colorLerpRgba(void *, void *, void *, f32);
 void playerRecordSyncValue450(void *);
 void sceneQueueDrawForVisibleViews(s32, s32, s32, s32, s32, s32, s32, s32, void *, f32);

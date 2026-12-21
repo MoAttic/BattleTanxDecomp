@@ -13,7 +13,7 @@ struct Best {
 extern ButtonState D_802D8140;
 extern u8 D_802D8141;
 extern s32 D_802D8144;
-extern s32 D_802D8148;
+extern volatile s32 D_802D8148;
 extern s32 D_802D814C;
 extern s32 D_802E17A8[];
 extern ButtonBinding D_802E17B8[];

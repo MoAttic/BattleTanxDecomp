@@ -402,8 +402,7 @@ sdk/libultra/__osSetCompare.s	main	0x801219a0	0x801219b0	code
 sdk/libultra/code_801219b0.c	main	0x801219b0	0x80121a20	code
 sdk/libultra/vi_init.c	main	0x80121a20	0x80121b60	code
 sdk/libultra/code_80121b60.c	main	0x80121b60	0x80121ba0	code
-sdk/libultra/vi_manager.c	main	0x80121ba0	0x80121d28	code
-sdk/libultra/vi_manager_main.c	main	0x80121d28	0x80121f00	code
+sdk/libultra/vi_manager.c	main	0x80121ba0	0x80121f00	code
 sdk/libultra/code_80121f00.c	main	0x80121f00	0x80121f10	code
 sdk/libultra/code_80121f10.c	main	0x80121f10	0x80121f8c	code
 sdk/libultra/__osProbeTLB.s	main	0x80121f90	0x80122050	code

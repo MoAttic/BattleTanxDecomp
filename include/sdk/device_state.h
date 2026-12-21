@@ -5,7 +5,7 @@
 #include "sdk/insert_timer.h"
 #include "sdk/timer_interrupt.h"
 #include "sdk/vi_init.h"
-#include "sdk/vi_manager_main.h"
+#include "sdk/vi_manager.h"
 #include <PR/rcp.h>
 #include "sdk/epi_raw.h"
 

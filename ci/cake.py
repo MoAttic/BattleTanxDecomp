@@ -1,4 +1,5 @@
 """Feed the mixed compiler US link and mapped source forms to CakeUnbake."""
+import argparse
 import csv
 import re
 import subprocess
@@ -61,9 +62,34 @@ def classify(row, text, addresses, scores):
     return "exact", 1
 
 
-def read_map():
-    with Path("docs/MODULES.tsv").open() as source:
+def defined_functions(module):
+    obj = Elf.parse((BUILD / (module + ".o")).read_bytes())
+    return {symbol.name for symbol in obj.symbols() if symbol.shndx}
+
+
+def promote(rows, requests):
+    drafts = {row["symbol"]: row for row in rows if row["body"] == "draft"}
+    modules = {row["module"] for row in rows}
+    changes = {}
+    for request in requests:
+        name, moved, path = request.partition("=")
+        if name not in drafts or name in changes:
+            raise ValueError(f"expected a unique draft function: {name}")
+        if moved and path not in modules:
+            raise ValueError(f"unknown module: {path}")
+        module = path if moved else drafts[name]["module"]
+        if name not in defined_functions(module):
+            raise ValueError(f"{module} does not define {name}")
+        changes[name] = module
+    for name, path in changes.items():
+        drafts[name].update(body="C", module=path)
+
+
+def read_map(names):
+    ledger = Path("docs/MODULES.tsv")
+    with ledger.open() as source:
         rows = list(csv.DictReader(source, delimiter="\t"))
+    promote(rows, names)
     linked = Elf.parse((BUILD / "BattleTanx.elf").read_bytes())
     addresses = {s.name: s.value for s in linked.symbols() if s.shndx and s.name}
     scores = draft_scores(rows, addresses)
@@ -87,6 +113,11 @@ def read_map():
         units.append(Unit(path, "main", start, address + size, "code"))
     if len(symbols) != 1736 or len(set(s.address for s in symbols)) != 1736:
         raise ValueError("unexpected US function boundaries")
+    if names:
+        with ledger.open("w", newline="") as output:
+            writer = csv.DictWriter(output, rows[0].keys(), delimiter="\t", lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(rows)
     write_units(VERSION, units)
     write_symbols(VERSION, symbols)
     tsv.write(BUILD / "functions.tsv", FUNCTION_COLUMNS, functions)
@@ -95,6 +126,10 @@ def read_map():
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--promote", nargs="+", default=[], metavar="SYMBOL[=MODULE]",
+                        help="record drafts converted to C after ROM verification")
+    names = parser.parse_args().promote
     subprocess.run(["make", "check"], check=True)
     image = BUILD / "us.z64"
     if image.is_symlink() or image.exists():
@@ -104,7 +139,7 @@ def main():
         image.symlink_to("BattleTanx.z64")
     for args in [("verify",), ("dig",)]:
         subprocess.run(["cakeunbake", *args], check=True)
-    read_map()
+    read_map(names)
     for args in [("recipe", "status"), ("report",), ("phase",)]:
         subprocess.run(["cakeunbake", *args], check=True)
     raise SystemExit(subprocess.call(["cakeunbake", "lint"]))

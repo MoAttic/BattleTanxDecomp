@@ -1710,7 +1710,7 @@ osViBlack	0x801219b0	112	func	sdk/libultra/code_801219b0.c
 __osViInit	0x80121a20	320	func	sdk/libultra/vi_init.c
 osViGetCurrentFramebuffer	0x80121b60	64	func	sdk/libultra/code_80121b60.c
 osCreateViManager	0x80121ba0	392	func	sdk/libultra/vi_manager.c
-viMgrMain	0x80121d28	472	func	sdk/libultra/vi_manager_main.c
+viMgrMain	0x80121d28	472	func	sdk/libultra/vi_manager.c
 __osViGetCurrentContext	0x80121f00	16	func	sdk/libultra/code_80121f00.c
 osVirtualToPhysical	0x80121f10	124	func	sdk/libultra/code_80121f10.c
 __osProbeTLB	0x80121f90	192	func	sdk/libultra/__osProbeTLB.s

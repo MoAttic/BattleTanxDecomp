@@ -1,22 +1,22 @@
 {
   "version": 2,
   "measures": {
-    "fuzzy_match_percent": 60.8919,
+    "fuzzy_match_percent": 60.9863,
     "total_code": "705412",
-    "matched_code": "272928",
-    "matched_code_percent": 38.6906,
+    "matched_code": "274464",
+    "matched_code_percent": 38.9083,
     "total_data": "137968",
     "matched_data": "0",
     "matched_data_percent": 0.0,
     "total_functions": 1736,
-    "matched_functions": 1402,
-    "matched_functions_percent": 80.7604,
-    "complete_code": "153704",
-    "complete_code_percent": 21.7893,
+    "matched_functions": 1407,
+    "matched_functions_percent": 81.0484,
+    "complete_code": "154428",
+    "complete_code_percent": 21.8919,
     "complete_data": "0",
     "complete_data_percent": 0.0,
-    "total_units": 425,
-    "complete_units": 320
+    "total_units": 424,
+    "complete_units": 321
   },
   "units": [
     {
@@ -4852,16 +4852,16 @@
     {
       "name": "game/sys_80076000/controller_buttons_held.c",
       "measures": {
-        "fuzzy_match_percent": 35.822,
+        "fuzzy_match_percent": 33.5315,
         "total_code": "1600",
-        "matched_code": "92",
-        "matched_code_percent": 5.75,
+        "matched_code": "236",
+        "matched_code_percent": 14.75,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 5,
-        "matched_functions": 2,
-        "matched_functions_percent": 40.0,
+        "matched_functions": 3,
+        "matched_functions_percent": 60.0,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -4881,7 +4881,7 @@
         {
           "name": "controllerReadRaw",
           "size": "144",
-          "fuzzy_match_percent": 46.5753,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148100204"
           }
@@ -4897,7 +4897,7 @@
         {
           "name": "menuRepeatUpdate",
           "size": "996",
-          "fuzzy_match_percent": 23.6967,
+          "fuzzy_match_percent": 12.2931,
           "metadata": {
             "virtual_address": "2148100384"
           }
@@ -5030,7 +5030,7 @@
     {
       "name": "game/sys_80076000/unit_motion_damage.c",
       "measures": {
-        "fuzzy_match_percent": 34.5595,
+        "fuzzy_match_percent": 34.5794,
         "total_code": "26424",
         "matched_code": "708",
         "matched_code_percent": 2.6794,
@@ -5059,7 +5059,7 @@
         {
           "name": "unitHandleKilled",
           "size": "1552",
-          "fuzzy_match_percent": 48.4268,
+          "fuzzy_match_percent": 48.7671,
           "metadata": {
             "virtual_address": "2148105680"
           }
@@ -6024,16 +6024,16 @@
     {
       "name": "game/sys_80076000/camera_effect_mode.c",
       "measures": {
-        "fuzzy_match_percent": 58.1421,
+        "fuzzy_match_percent": 66.7876,
         "total_code": "4784",
-        "matched_code": "1880",
-        "matched_code_percent": 39.2977,
+        "matched_code": "2548",
+        "matched_code_percent": 53.2609,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 16,
-        "matched_functions": 10,
-        "matched_functions_percent": 62.5,
+        "matched_functions": 12,
+        "matched_functions_percent": 75.0,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -6061,7 +6061,7 @@
         {
           "name": "cameraAttachEffect",
           "size": "260",
-          "fuzzy_match_percent": 42.1875,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148159040"
           }
@@ -6077,7 +6077,7 @@
         {
           "name": "cameraUpdateEffectMode",
           "size": "408",
-          "fuzzy_match_percent": 35.468,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148159568"
           }
@@ -21431,35 +21431,35 @@
     {
       "name": "sdk/libultra/sequence_find_sound.c",
       "measures": {
-        "fuzzy_match_percent": 54.2636,
+        "fuzzy_match_percent": 100.0,
         "total_code": "252",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "252",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "252",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "sequenceFindSound",
           "size": "252",
-          "fuzzy_match_percent": 54.2636,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148639328"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "src/sdk/libultra/sequence_find_sound.c",
         "progress_categories": [
           "sdk"
@@ -25792,16 +25792,16 @@
       "name": "sdk/libultra/vi_manager.c",
       "measures": {
         "fuzzy_match_percent": 100.0,
-        "total_code": "392",
-        "matched_code": "392",
+        "total_code": "864",
+        "matched_code": "864",
         "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
-        "total_functions": 1,
-        "matched_functions": 1,
+        "total_functions": 2,
+        "matched_functions": 2,
         "matched_functions_percent": 100.0,
-        "complete_code": "392",
+        "complete_code": "864",
         "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
@@ -25816,49 +25816,19 @@
           "metadata": {
             "virtual_address": "2148670368"
           }
-        }
-      ],
-      "metadata": {
-        "complete": true,
-        "source_path": "src/sdk/libultra/vi_manager.c",
-        "progress_categories": [
-          "sdk"
-        ]
-      }
-    },
-    {
-      "name": "sdk/libultra/vi_manager_main.c",
-      "measures": {
-        "fuzzy_match_percent": 64.3172,
-        "total_code": "472",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
-        "total_data": "0",
-        "matched_data": "0",
-        "matched_data_percent": 100.0,
-        "total_functions": 1,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
-        "complete_data": "0",
-        "complete_data_percent": 100.0,
-        "total_units": 1,
-        "complete_units": 0
-      },
-      "functions": [
+        },
         {
           "name": "viMgrMain",
           "size": "472",
-          "fuzzy_match_percent": 64.3172,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148670760"
           }
         }
       ],
       "metadata": {
-        "complete": false,
-        "source_path": "src/sdk/libultra/vi_manager_main.c",
+        "complete": true,
+        "source_path": "src/sdk/libultra/vi_manager.c",
         "progress_categories": [
           "sdk"
         ]
@@ -26662,16 +26632,16 @@
       "id": "game",
       "name": "Game",
       "measures": {
-        "fuzzy_match_percent": 60.8271,
+        "fuzzy_match_percent": 60.8888,
         "total_code": "619876",
-        "matched_code": "223180",
-        "matched_code_percent": 36.004,
+        "matched_code": "223992",
+        "matched_code_percent": 36.135,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1426,
-        "matched_functions": 1136,
-        "matched_functions_percent": 79.6634,
+        "matched_functions": 1139,
+        "matched_functions_percent": 79.8738,
         "complete_code": "103996",
         "complete_code_percent": 16.7769,
         "complete_data": "0",
@@ -26684,22 +26654,22 @@
       "id": "sdk",
       "name": "SDK",
       "measures": {
-        "fuzzy_match_percent": 61.3613,
+        "fuzzy_match_percent": 61.693,
         "total_code": "85536",
-        "matched_code": "49748",
-        "matched_code_percent": 58.1603,
+        "matched_code": "50472",
+        "matched_code_percent": 59.0067,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 310,
-        "matched_functions": 266,
-        "matched_functions_percent": 85.8065,
-        "complete_code": "49708",
-        "complete_code_percent": 58.1135,
+        "matched_functions": 268,
+        "matched_functions_percent": 86.4516,
+        "complete_code": "50432",
+        "complete_code_percent": 58.96,
         "complete_data": "0",
         "complete_data_percent": 100.0,
-        "total_units": 235,
-        "complete_units": 206
+        "total_units": 234,
+        "complete_units": 207
       }
     }
   ]

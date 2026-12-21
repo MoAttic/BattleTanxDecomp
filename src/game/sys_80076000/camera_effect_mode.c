@@ -95,48 +95,51 @@ void cameraApplyModeFromRecord(void *arg0) {
     }
 }
 
-void cameraAttachEffect(void *arg0, EffectHeader *arg1) {
-    AttachedCamera *temp_s0;
-    EffectHeader *temp_v0;
-    s32 *var_v1;
-    s32 var_v0;
-    u32 temp_v1;
-    void *temp_s2;
+#else
+INCLUDE_ASM("span_1000", cameraApplyModeFromRecord);
+#endif
 
-    (*(EffectHeader **)((u8 *)(arg0) + 0xEC)) = arg1;
-    if ((*(u8 *)((u8 *)(arg0) + 0xF0)) != 0) {
-        temp_s0 = arg0 + 0x48;
-        cameraSetAnchor(temp_s0, arg1);
-        temp_v0 = (*(EffectHeader **)((u8 *)(arg0) + 0xEC));
-        temp_v1 = temp_v0->kind;
-        switch (temp_v1) {
+static inline Vec3f *unitEyeOffset(PlayerRecord *player, EffectContact *contact) {
+    CombatUnit *unit = contact->unit;
+    Vec3f *(*offsets)[3];
+    s32 mode;
+
+    if (player->soundMode == 1) {
+        mode = gameModeGet();
+        offsets = D_80126140;
+    } else {
+        mode = gameModeGet();
+        offsets = D_80126128;
+    }
+    if (mode >= 3) {
+        offsets++;
+    }
+    return (*offsets)[unit->kind];
+}
+
+void cameraAttachEffect(void *data, EffectHeader *effect) {
+    PlayerRecord *player = data;
+    EffectContact *contact;
+    AttachedCamera *camera;
+
+    player->value0EC = (s32)effect;
+    if (player->value0F0) {
+        cameraSetAnchor(&player->camera, effect);
+        contact = (EffectContact *)player->value0EC;
+        switch (contact->header.kind) {
         case 0:
-            temp_s2 = (*(void **)((u8 *)(temp_v0) + 0xC));
-            if ((*(u16 *)((u8 *)(arg0) + 0x44)) == 1) {
-                var_v1 = &D_80126140;
-                var_v0 = gameModeGet() < 3;
-            } else {
-                var_v1 = &D_80126128;
-                var_v0 = gameModeGet() < 3;
-            }
-            if (var_v0 == 0) {
-                var_v1 += 3;
-            }
-            cameraSetEyeOffset(temp_s0, *(s32 *)((u8 *)var_v1 + (*(s32 *)((u8 *)(temp_s2) + 0x18)) * 4));
-            cameraSetAnchorMode(temp_s0, 2);
-            cameraSetTargetOffset(arg0 + 0x48, &D_auto_801256D8);
+            camera = &player->camera;
+            cameraSetEyeOffset(camera, unitEyeOffset(player, contact));
+            cameraSetAnchorMode(camera, 2);
+            cameraSetTargetOffset(&player->camera, &D_auto_801256D8);
             return;
         case 7:
-            cameraSetEyeOffset(temp_s0, (Vec3f *) &D_801256C0);
+            camera = &player->camera;
+            cameraSetEyeOffset(camera, (Vec3f *)&D_801256C0);
             break;
         }
     }
 }
-
-#else
-INCLUDE_ASM("span_1000", cameraApplyModeFromRecord);
-INCLUDE_ASM("span_1000", cameraAttachEffect);
-#endif
 
 void cameraAttachEffectOnce(void *arg0) {
     Record800A4F44A *arg0Record = arg0;
@@ -177,71 +180,48 @@ void cameraAttachEffectOnce(void *arg0) {
     }
 }
 
-#ifdef NON_MATCHING
-void cameraUpdateEffectMode(void *arg0) {
-    s32 *var_v1;
-    f32 temp_f2;
-    s32 temp_a0;
-    s32 temp_v1_3;
-    s32 var_a2;
-    s32 var_v0;
-    void *temp_s1;
-    void *temp_s2;
-    void *temp_v0;
-    void *temp_v0_2;
-    void *temp_v1;
-    void *temp_v1_2;
+static inline void applyCameraOffsets(PlayerRecord *player, AttachedCamera *camera) {
+    EffectContact *contact = (EffectContact *)player->value0EC;
 
-    temp_v1 = (*(void **)((u8 *)(arg0) + 0xEC));
-    temp_a0 = (*(s32 *)((u8 *)(temp_v1) + 8));
-    switch (temp_a0) {
+    switch (contact->header.kind) {
+    case 0:
+        cameraSetEyeOffset(camera, unitEyeOffset(player, contact));
+        cameraSetAnchorMode(camera, 2);
+        cameraSetTargetOffset(&player->camera, &D_auto_801256D8);
+        return;
     case 7:
-        (*(s8 *)((u8 *)(temp_v1) + 0xC)) = 0;
+        cameraSetEyeOffset(camera, (Vec3f *)&D_801256C0);
+        break;
+    }
+}
+
+void cameraUpdateEffectMode(void *data) {
+    PlayerRecord *player = data;
+    EffectContact *contact = (EffectContact *)player->value0EC;
+    CombatUnit *unit;
+    AttachedCamera *camera;
+    EffectHeader *effect;
+
+    switch (contact->header.kind) {
+    case 7:
+        ((CameraEffect *)contact)->mode = 0;
         return;
     case 0:
-        temp_v1_2 = (void *) (*(s8 *)((u8 *)(temp_v1) + 0xC));
-        temp_f2 = (*(f32 *)((u8 *)(temp_v1_2) + 0x3FC)) * D_80072DDC;
-        if (D_auto_80072DE0 <= temp_f2) {
-            var_a2 = (s32) (temp_f2 - D_auto_80072DE0) | 0x80000000;
-        } else {
-            var_a2 = (s32) temp_f2;
-        }
-        temp_v0 = cameraEffectCreate((*(f32 *)((u8 *)(temp_v1_2) + 0x24)), (*(f32 *)((u8 *)(temp_v1_2) + 0x2C)), var_a2 & 0xFFFF, 0, (s32) (*(u8 *)((u8 *)(arg0) + 0x17)));
-        if ((temp_v0 != 0) && ((*(void **)((u8 *)(arg0) + 0xEC)) = temp_v0, ((*(u8 *)((u8 *)(arg0) + 0xF0)) != 0))) {
-            temp_s1 = arg0 + 0x48;
-            cameraSetAnchor(temp_s1, temp_v0);
-            temp_v0_2 = (*(void **)((u8 *)(arg0) + 0xEC));
-            temp_v1_3 = (*(s32 *)((u8 *)(temp_v0_2) + 8));
-            switch (temp_v1_3) {
-            case 0:
-                temp_s2 = (void *) (*(s8 *)((u8 *)(temp_v0_2) + 0xC));
-                if ((*(u16 *)((u8 *)(arg0) + 0x44)) == 1) {
-                    var_v1 = &D_80126140;
-                    var_v0 = gameModeGet() < 3;
-                } else {
-                    var_v1 = &D_80126128;
-                    var_v0 = gameModeGet() < 3;
-                }
-                if (var_v0 == 0) {
-                    var_v1 += 0xC;
-                }
-                cameraSetEyeOffset(temp_s1, *(((*(s32 *)((u8 *)(temp_s2) + 0x18)) * 4) + var_v1));
-                cameraSetAnchorMode(temp_s1, 2);
-                cameraSetTargetOffset(arg0 + 0x48, &D_auto_801256D8);
-                return;
-            case 7:
-                cameraSetEyeOffset(temp_s1, &D_801256C0);
-                break;
-            }
-        } else {
+        unit = contact->unit;
+        effect = cameraEffectCreate(unit->position[0], unit->position[2],
+                                    (u16)(u32)(unit->value3FC * (65536.0f / 360.0f)), 0, player->type);
+        if (!effect) {
             return;
+        }
+        player->value0EC = (s32)effect;
+        if (player->value0F0) {
+            camera = &player->camera;
+            cameraSetAnchor(camera, effect);
+            applyCameraOffsets(player, camera);
         }
         break;
     }
 }
-#else
-INCLUDE_ASM("span_1000", cameraUpdateEffectMode);
-#endif
 
 
 #include "shared/bt_span_1000_code_8010bfdc.h"

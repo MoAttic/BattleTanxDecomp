@@ -1,7 +1,8 @@
 """Exercise report classification without a cartridge or toolchain."""
 import unittest
+from unittest.mock import patch
 
-from cake import classify
+from cake import classify, promote
 
 
 class SourceClassification(unittest.TestCase):
@@ -9,6 +10,26 @@ class SourceClassification(unittest.TestCase):
     addresses = {"readPage": 0x1000}
     include = 'INCLUDE_ASM("main", readPage);'
     source = "int readPage(void) { return 1; }"
+
+    @patch("cake.defined_functions", return_value={"readPage"})
+    def test_promote_only_named_drafts(self, defined):
+        rows = [
+            dict(self.row, body="draft", module="a.c"),
+            dict(self.row, symbol="other", body="draft", module="b.c"),
+        ]
+        with self.assertRaises(ValueError):
+            promote(rows, ["other"])
+        with self.assertRaises(ValueError):
+            promote(rows, ["readPage", "unknown"])
+        with self.assertRaises(ValueError):
+            promote(rows, ["readPage=missing.c"])
+        self.assertEqual(rows[0]["body"], "draft")
+        promote(rows, ["readPage=b.c"])
+        defined.assert_called_with("b.c")
+        self.assertEqual(rows[0], dict(self.row, module="b.c"))
+        self.assertEqual(rows[1]["body"], "draft")
+        with self.assertRaises(ValueError):
+            promote(rows, ["readPage"])
 
     def test_assembly_cannot_earn_exact_credit(self):
         with self.assertRaises(ValueError):

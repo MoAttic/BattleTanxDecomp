@@ -512,7 +512,7 @@ SECTIONS
         . = MAX(., 0x1DD0);
         src/span_1000/data_80072da0.c.o(.rodata.D_80072DD0 .rdata.D_80072DD0);
         . = MAX(., 0x1DDC);
-        src/span_1000/data_80072da0.c.o(.rodata.D_80072DDC .rdata.D_80072DDC);
+        src/game/sys_80076000/camera_effect_mode.c.o(.rodata .rdata);
         . = MAX(., 0x1DE4);
         src/span_1000/data_80072da0.c.o(.rodata.D_80072DE4 .rdata.D_80072DE4);
         . = MAX(., 0x1DE8);
@@ -1957,7 +1957,6 @@ SECTIONS
         src/game/sys_80076000/countdown_timer.c.o(.rodata .rdata);
         . = MAX(., 0x33D34);
         src/game/sys_80076000/camera_effect_mode.c.o(.text);
-        src/game/sys_80076000/camera_effect_mode.c.o(.rodata .rdata);
         . = MAX(., 0x34FE4);
         src/game/sys_80076000/camera_effect_mode.c.o(.data.D_800A5FE4);
         . = MAX(., 0x34FF0);
@@ -2879,8 +2878,6 @@ SECTIONS
         src/sdk/libultra/code_80121b60.c.o(.rodata .rdata);
         src/sdk/libultra/vi_manager.c.o(.text);
         src/sdk/libultra/vi_manager.c.o(.rodata .rdata);
-        src/sdk/libultra/vi_manager_main.c.o(.text);
-        src/sdk/libultra/vi_manager_main.c.o(.rodata .rdata);
         . = MAX(., 0xB0F00);
         src/sdk/libultra/code_80121f00.c.o(.text);
         src/sdk/libultra/code_80121f00.c.o(.rodata .rdata);
@@ -4200,7 +4197,6 @@ SECTIONS
         src/sdk/libultra/vi_init.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_80121b60.c.o(.bss .sbss COMMON);
         src/sdk/libultra/vi_manager.c.o(.bss .sbss COMMON);
-        src/sdk/libultra/vi_manager_main.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_80121f00.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_80121f10.c.o(.bss .sbss COMMON);
         src/span_1000/data_80121f8c.c.o(.bss .sbss COMMON);

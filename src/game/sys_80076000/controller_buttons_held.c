@@ -8,27 +8,21 @@ int controllerButtonsAllHeld(s32 arg0) {
 }
 
 
-#ifdef NON_MATCHING
-#include "game/sys_80076000.h"
-#include "game/mapped_calls.h"
-#include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 ButtonState *controllerReadRaw(s32 player) {
     s32 index = D_802E17A8[player];
-    ButtonBinding *current = &D_802E17D8[index];
-    ButtonBinding *previous = &D_802E17B8[index];
-    s32 *output_value = &D_802D8144;
+    volatile ButtonBinding *current = &D_802E17D8[index];
+    volatile ButtonBinding *previous = &D_802E17B8[index];
+    s32 *held = &D_802D8140.buttons;
+    ButtonState *state;
 
-    *output_value = current->buttons;
-    D_802D8148 = current->buttons & ~previous->buttons;
-    D_802D814C = previous->buttons & ~current->buttons;
-    ((ButtonState *)(output_value - 1))->mode = current->mode;
+    *held = current->buttons;
+    D_802D8148 = ~previous->buttons & current->buttons;
+    D_802D814C = ~current->buttons & previous->buttons;
+    state = &D_802D8140;
+    state->mode = current->mode;
     D_802D8141 = current->channel;
-    return (ButtonState *)(output_value - 1);
+    return state;
 }
-#else
-INCLUDE_ASM("span_1000", controllerReadRaw);
-#endif
 #include "shared/bt_span_1000_code_80094704.h"
 #include "shared/bt_span_1000_code_800a8940.h"
 /* audioPlayerCallForwardA8EF8 -- forwards its two arguments to rumbleStart with the second repeated and a zero fourth. */
@@ -38,6 +32,10 @@ void audioPlayerCallForwardA8EF8(int a, int b) {
 }
 
 #ifdef NON_MATCHING
+#include "game/sys_80076000.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "span_1000/code_800e9538.h"
 #include "game/view_input.h"
 
 s32 menuRepeatUpdate(s32 player, s32 ignoreCButtons) {

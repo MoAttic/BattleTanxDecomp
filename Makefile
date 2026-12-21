@@ -532,12 +532,11 @@ OMIT.src/sdk/libultra/event_post.c := -O2
 
 # Compile the SDK drafts with IDO. The assembly includes require GCC.
 ifeq ($(NM_DEFINE),NON_MATCHING)
-FILE.src/sdk/libultra/vi_manager_main.c := ido_7_1
-CFLAGS.src/sdk/libultra/vi_manager_main.c := -O1
-OMIT.src/sdk/libultra/vi_manager_main.c := -O2
 FILE.src/sdk/libultra/filter_taps.c := ido_5_3
-FILE.src/sdk/libultra/sequence_find_sound.c := ido_5_3
 endif
+FILE.src/sdk/libultra/sequence_find_sound.c := ido_5_3
+CFLAGS.src/sdk/libultra/sequence_find_sound.c := -O3
+OMIT.src/sdk/libultra/sequence_find_sound.c := -O2
 FILE.src/sdk/libultra/filter_coefficients.c := ido_5_3
 FILE.src/sdk/libultra/voice_start.c := ido_5_3
 FILE.src/sdk/libultra/epi_raw.c := ido_5_3

@@ -376,19 +376,7 @@ void cameraResetMotion(AttachedCamera *camera) {
 #include "game/mapped_calls.h"
 #include "shared/bt_span_1000_code_8010bfdc.h"
 
-typedef struct CameraEffect {
-    u8 reserved00[0xC];
-    s8 mode;
-    u8 reserved0D[0x1];
-    s16 angle;
-    f32 z;
-    f32 x;
-    u8 index;
-    u8 reserved19[0x3];
-    s32 startTick;
-} CameraEffect;
-
-void *cameraEffectCreate(f32 x, f32 z, s16 angle, s8 mode, u8 index) {
+void *cameraEffectCreate(f32 x, f32 z, u16 angle, s8 mode, u8 index) {
     CameraEffect *effect;
 
     effect = effectSlotFree(1, 7, 0x24);

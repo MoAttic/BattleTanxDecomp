@@ -381,7 +381,7 @@ rom	vram	bytes	symbol	module	body
 0x026768	0x80096768	28	controllerGetPreset	src/game/sys_80076000/controller_preset.c	C
 0x026784	0x80096784	176	controllerReadMirrored	src/game/sys_80076000/controller_read_mirrored.c	C
 0x026834	0x80096834	56	controllerButtonsAllHeld	src/game/sys_80076000/controller_buttons_held.c	C
-0x02686C	0x8009686C	144	controllerReadRaw	src/game/sys_80076000/controller_buttons_held.c	draft
+0x02686C	0x8009686C	144	controllerReadRaw	src/game/sys_80076000/controller_buttons_held.c	C
 0x0268FC	0x800968FC	36	audioPlayerCallForwardA8EF8	src/game/sys_80076000/controller_buttons_held.c	C
 0x026920	0x80096920	996	menuRepeatUpdate	src/game/sys_80076000/controller_buttons_held.c	draft
 0x026D04	0x80096D04	368	valueTableEntryDecode	src/game/sys_80076000/controller_buttons_held.c	draft
@@ -477,9 +477,9 @@ rom	vram	bytes	symbol	module	body
 0x034D1C	0x800A4D1C	24	countdownTick	src/game/sys_80076000/countdown_timer.c	C
 0x034D34	0x800A4D34	36	entityResetValueF0SetAnchor	src/game/sys_80076000/camera_effect_mode.c	C
 0x034D58	0x800A4D58	232	cameraApplyModeFromRecord	src/game/sys_80076000/camera_effect_mode.c	draft
-0x034E40	0x800A4E40	260	cameraAttachEffect	src/game/sys_80076000/camera_effect_mode.c	draft
+0x034E40	0x800A4E40	260	cameraAttachEffect	src/game/sys_80076000/camera_effect_mode.c	C
 0x034F44	0x800A4F44	268	cameraAttachEffectOnce	src/game/sys_80076000/camera_effect_mode.c	C
-0x035050	0x800A5050	408	cameraUpdateEffectMode	src/game/sys_80076000/camera_effect_mode.c	draft
+0x035050	0x800A5050	408	cameraUpdateEffectMode	src/game/sys_80076000/camera_effect_mode.c	C
 0x0351E8	0x800A51E8	196	playerShowTimedMessage	src/game/sys_80076000/camera_effect_mode.c	C
 0x0352AC	0x800A52AC	156	playerSetTwoLineMessage	src/game/sys_80076000/camera_effect_mode.c	C
 0x035348	0x800A5348	1084	playerCameraCycleTarget	src/game/sys_80076000/camera_effect_mode.c	draft
@@ -1593,7 +1593,7 @@ rom	vram	bytes	symbol	module	body
 0x0AA134	0x8011A134	72	voiceLevelClamped	src/sdk/libultra/code_80119b60_8011a134.c	C
 0x0AA17C	0x8011A17C	116	sequenceFindVoice	src/sdk/libultra/sequence_find_voice.c	C
 0x0AA1F0	0x8011A1F0	112	sequenceAllocateVoice	src/sdk/libultra/sequence_allocate_voice.c	C
-0x0AA260	0x8011A260	252	sequenceFindSound	src/sdk/libultra/sequence_find_sound.c	draft
+0x0AA260	0x8011A260	252	sequenceFindSound	src/sdk/libultra/sequence_find_sound.c	C
 0x0AA35C	0x8011A35C	2072	sequenceNoteOn	src/sdk/libultra/code_80119b60_8011a17c.c	draft
 0x0AAB74	0x8011AB74	8	audioHandlerEmptyA	src/sdk/libultra/code_80119b60_8011a17c.c	C
 0x0AAB7C	0x8011AB7C	1572	sequencePlayerUpdate	src/sdk/libultra/code_80119b60_8011a17c.c	draft
@@ -1734,7 +1734,7 @@ rom	vram	bytes	symbol	module	body
 0x0B1A20	0x80121A20	320	__osViInit	src/sdk/libultra/vi_init.c	C
 0x0B1B60	0x80121B60	64	osViGetCurrentFramebuffer	src/sdk/libultra/code_80121b60.c	C
 0x0B1BA0	0x80121BA0	392	osCreateViManager	src/sdk/libultra/vi_manager.c	C
-0x0B1D28	0x80121D28	472	viMgrMain	src/sdk/libultra/vi_manager_main.c	draft
+0x0B1D28	0x80121D28	472	viMgrMain	src/sdk/libultra/vi_manager.c	C
 0x0B1F00	0x80121F00	16	__osViGetCurrentContext	src/sdk/libultra/code_80121f00.c	C
 0x0B1F10	0x80121F10	124	osVirtualToPhysical	src/sdk/libultra/code_80121f10.c	C
 0x0B1F90	0x80121F90	192	__osProbeTLB	src/sdk/libultra/__osProbeTLB.s	sdk
