@@ -174,6 +174,6 @@ extern void synthDriverInitClient(void *, void *);
 
 void resamplerPull();
 int resamplerSetParameter();
-void audioProcessSoundEvents();
+#include "sdk/sound_player.h"
 
 #endif

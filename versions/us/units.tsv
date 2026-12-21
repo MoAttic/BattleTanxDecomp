@@ -329,7 +329,8 @@ sdk/libultra/code_8011c150.c	main	0x8011c1a4	0x8011c210	code
 sdk/libultra/sound_slot.c	main	0x8011c210	0x8011c2b0	code
 sdk/libultra/code_8011c2b0.c	main	0x8011c2b0	0x8011c300	code
 sdk/libultra/code_8011c300.c	main	0x8011c300	0x8011c320	code
-sdk/libultra/code_8011c320.c	main	0x8011c320	0x8011ca30	code
+sdk/libultra/code_8011c320.c	main	0x8011c320	0x8011c8f4	code
+sdk/libultra/sound_player.c	main	0x8011c8f4	0x8011ca30	code
 sdk/libultra/code_8011ca30.c	main	0x8011ca30	0x8011caa0	code
 sdk/libultra/code_8011caa0.c	main	0x8011caa0	0x8011cb00	code
 sdk/libultra/code_8011cb00.c	main	0x8011cb00	0x8011cb60	code

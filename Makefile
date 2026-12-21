@@ -534,6 +534,15 @@ OMIT.src/sdk/libultra/event_post.c := -O2
 ifeq ($(NM_DEFINE),NON_MATCHING)
 FILE.src/sdk/libultra/filter_taps.c := ido_5_3
 endif
+FILE.src/sdk/libm/code_801113a0.c := ido_5_3
+FILE.src/sdk/libultra/code_8011be10.c := ido_5_3
+FILE.src/sdk/libultra/code_80113460.c := ido_5_3
+FILE.src/sdk/libultra/code_801125f0.c := ido_7_1
+CFLAGS.src/sdk/libultra/code_801125f0.c := -O1
+OMIT.src/sdk/libultra/code_801125f0.c := -O2
+FILE.src/sdk/libultra/sound_player.c := ido_5_3
+CFLAGS.src/sdk/libultra/sound_player.c := -O3
+OMIT.src/sdk/libultra/sound_player.c := -O2
 FILE.src/sdk/libultra/sequence_find_sound.c := ido_5_3
 CFLAGS.src/sdk/libultra/sequence_find_sound.c := -O3
 OMIT.src/sdk/libultra/sequence_find_sound.c := -O2

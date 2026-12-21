@@ -647,7 +647,6 @@ void audioAllocateFrames(void);
 void audioDrainQueues(void);
 void audioInitDriver(s32 input);
 void audioInitSoundPlayer(void);
-void soundPlayerInit(void *player, void *config);
 s32 audioInitBlockPool();
 extern s32 D_80125768;
 extern s32 D_8012576C;

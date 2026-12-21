@@ -1,22 +1,22 @@
 {
   "version": 2,
   "measures": {
-    "fuzzy_match_percent": 60.9863,
+    "fuzzy_match_percent": 61.4777,
     "total_code": "705412",
-    "matched_code": "274464",
-    "matched_code_percent": 38.9083,
+    "matched_code": "278224",
+    "matched_code_percent": 39.4413,
     "total_data": "137968",
     "matched_data": "0",
     "matched_data_percent": 0.0,
     "total_functions": 1736,
-    "matched_functions": 1407,
-    "matched_functions_percent": 81.0484,
-    "complete_code": "154428",
-    "complete_code_percent": 21.8919,
+    "matched_functions": 1413,
+    "matched_functions_percent": 81.394,
+    "complete_code": "158188",
+    "complete_code_percent": 22.4249,
     "complete_data": "0",
     "complete_data_percent": 0.0,
-    "total_units": 424,
-    "complete_units": 321
+    "total_units": 425,
+    "complete_units": 326
   },
   "units": [
     {
@@ -17702,35 +17702,35 @@
     {
       "name": "sdk/libm/code_801113a0.c",
       "measures": {
-        "fuzzy_match_percent": 9.5808,
+        "fuzzy_match_percent": 100.0,
         "total_code": "368",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "368",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "368",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "cosf",
           "size": "368",
-          "fuzzy_match_percent": 9.5808,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148602784"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "src/sdk/libm/code_801113a0.c",
         "progress_categories": [
           "sdk"
@@ -18385,28 +18385,28 @@
     {
       "name": "sdk/libultra/code_801125f0.c",
       "measures": {
-        "fuzzy_match_percent": 5.6168,
+        "fuzzy_match_percent": 100.0,
         "total_code": "1932",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "1932",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 2,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 2,
+        "matched_functions_percent": 100.0,
+        "complete_code": "1932",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "__osLeoInterrupt",
           "size": "1700",
-          "fuzzy_match_percent": 4.7619,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148607472"
           }
@@ -18414,14 +18414,14 @@
         {
           "name": "__osLeoAbnormalResume",
           "size": "232",
-          "fuzzy_match_percent": 11.8812,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148609172"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "src/sdk/libultra/code_801125f0.c",
         "progress_categories": [
           "sdk"
@@ -18715,35 +18715,35 @@
     {
       "name": "sdk/libultra/code_80113460.c",
       "measures": {
-        "fuzzy_match_percent": 9.0426,
+        "fuzzy_match_percent": 100.0,
         "total_code": "696",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "696",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "696",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "matrixBuildLookAt",
           "size": "696",
-          "fuzzy_match_percent": 9.0426,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148611168"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "src/sdk/libultra/code_80113460.c",
         "progress_categories": [
           "sdk"
@@ -22451,35 +22451,35 @@
     {
       "name": "sdk/libultra/code_8011be10.c",
       "measures": {
-        "fuzzy_match_percent": 7.6923,
+        "fuzzy_match_percent": 100.0,
         "total_code": "448",
-        "matched_code": "0",
-        "matched_code_percent": 0.0,
+        "matched_code": "448",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1,
-        "matched_functions": 0,
-        "matched_functions_percent": 0.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "448",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
           "name": "sinf",
           "size": "448",
-          "fuzzy_match_percent": 7.6923,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148646416"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "src/sdk/libultra/code_8011be10.c",
         "progress_categories": [
           "sdk"
@@ -22817,16 +22817,16 @@
     {
       "name": "sdk/libultra/code_8011c320.c",
       "measures": {
-        "fuzzy_match_percent": 11.1232,
-        "total_code": "1808",
+        "fuzzy_match_percent": 9.9491,
+        "total_code": "1492",
         "matched_code": "16",
-        "matched_code_percent": 0.885,
+        "matched_code_percent": 1.0724,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
-        "total_functions": 5,
+        "total_functions": 4,
         "matched_functions": 2,
-        "matched_functions_percent": 40.0,
+        "matched_functions_percent": 50.0,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -22866,19 +22866,49 @@
           "metadata": {
             "virtual_address": "2148647852"
           }
-        },
+        }
+      ],
+      "metadata": {
+        "complete": false,
+        "source_path": "src/sdk/libultra/code_8011c320.c",
+        "progress_categories": [
+          "sdk"
+        ]
+      }
+    },
+    {
+      "name": "sdk/libultra/sound_player.c",
+      "measures": {
+        "fuzzy_match_percent": 100.0,
+        "total_code": "316",
+        "matched_code": "316",
+        "matched_code_percent": 100.0,
+        "total_data": "0",
+        "matched_data": "0",
+        "matched_data_percent": 100.0,
+        "total_functions": 1,
+        "matched_functions": 1,
+        "matched_functions_percent": 100.0,
+        "complete_code": "316",
+        "complete_code_percent": 100.0,
+        "complete_data": "0",
+        "complete_data_percent": 100.0,
+        "total_units": 1,
+        "complete_units": 1
+      },
+      "functions": [
         {
           "name": "soundPlayerInit",
           "size": "316",
-          "fuzzy_match_percent": 16.6667,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148649204"
           }
         }
       ],
       "metadata": {
-        "complete": false,
-        "source_path": "src/sdk/libultra/code_8011c320.c",
+        "complete": true,
+        "source_path": "src/sdk/libultra/sound_player.c",
         "progress_categories": [
           "sdk"
         ]
@@ -26654,22 +26684,22 @@
       "id": "sdk",
       "name": "SDK",
       "measures": {
-        "fuzzy_match_percent": 61.693,
+        "fuzzy_match_percent": 65.7453,
         "total_code": "85536",
-        "matched_code": "50472",
-        "matched_code_percent": 59.0067,
+        "matched_code": "54232",
+        "matched_code_percent": 63.4025,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 310,
-        "matched_functions": 268,
-        "matched_functions_percent": 86.4516,
-        "complete_code": "50432",
-        "complete_code_percent": 58.96,
+        "matched_functions": 274,
+        "matched_functions_percent": 88.3871,
+        "complete_code": "54192",
+        "complete_code_percent": 63.3558,
         "complete_data": "0",
         "complete_data_percent": 100.0,
-        "total_units": 234,
-        "complete_units": 207
+        "total_units": 235,
+        "complete_units": 212
       }
     }
   ]

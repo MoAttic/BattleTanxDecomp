@@ -824,6 +824,25 @@ toolchain = "ido-5.3"
 cflags = ["-O3"]
 omit = ["-O2"]
 
+[file."src/sdk/libm/code_801113a0.c"]
+toolchain = "ido-5.3"
+
+[file."src/sdk/libultra/code_8011be10.c"]
+toolchain = "ido-5.3"
+
+[file."src/sdk/libultra/code_80113460.c"]
+toolchain = "ido-5.3"
+
+[file."src/sdk/libultra/code_801125f0.c"]
+toolchain = "ido-7.1"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/sound_player.c"]
+toolchain = "ido-5.3"
+cflags = ["-O3"]
+omit = ["-O2"]
+
 [file."src/sdk/libultra/sequence_find_sound.c"]
 toolchain = "ido-5.3"
 cflags = ["-O3"]

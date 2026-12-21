@@ -1615,7 +1615,7 @@ audioRemoveSoundEvents	0x8011c320	124	func	sdk/libultra/code_8011c320.c
 slotHandlerEmptyA	0x8011c39c	8	func	sdk/libultra/code_8011c320.c
 slotHandlerEmptyB	0x8011c3a4	8	func	sdk/libultra/code_8011c320.c
 audioProcessSoundEvents	0x8011c3ac	1352	func	sdk/libultra/code_8011c320.c
-soundPlayerInit	0x8011c8f4	316	func	sdk/libultra/code_8011c320.c
+soundPlayerInit	0x8011c8f4	316	func	sdk/libultra/sound_player.c
 soundPostType00IfIdle	0x8011ca30	112	func	sdk/libultra/code_8011ca30.c
 soundPostPan	0x8011caa0	96	func	sdk/libultra/code_8011caa0.c
 soundPlayerSetPitch	0x8011cb00	96	func	sdk/libultra/code_8011cb00.c

@@ -1465,7 +1465,7 @@ rom	vram	bytes	symbol	module	body
 0x0A0FE0	0x80110FE0	504	osContInit	src/sdk/libultra/controller_init.c	C
 0x0A11D8	0x801111D8	208	__osContGetInitData	src/sdk/libultra/code_80110fe0.c	C
 0x0A12A8	0x801112A8	248	__osPackRequestData	src/sdk/libultra/code_80110fe0.c	C
-0x0A13A0	0x801113A0	368	cosf	src/sdk/libm/code_801113a0.c	draft
+0x0A13A0	0x801113A0	368	cosf	src/sdk/libm/code_801113a0.c	C
 0x0A1510	0x80111510	48	osCreateMesgQueue	src/sdk/libultra/code_80111510.c	C
 0x0A1540	0x80111540	336	osCreateThread	src/sdk/libultra/code_80111540.c	C
 0x0A1690	0x80111690	1348	__osException	src/sdk/libultra/__osException.s	sdk
@@ -1486,8 +1486,8 @@ rom	vram	bytes	symbol	module	body
 0x0A24A0	0x801124A0	32	__osRestoreInt	src/sdk/libgultra/__osRestoreInt.s	sdk
 0x0A24C0	0x801124C0	176	osInvalDCache	src/sdk/libultra/osInvalDCache.s	sdk
 0x0A2570	0x80112570	128	osInvalICache	src/sdk/libultra/osInvalICache.s	sdk
-0x0A25F0	0x801125F0	1700	__osLeoInterrupt	src/sdk/libultra/code_801125f0.c	draft
-0x0A2C94	0x80112C94	232	__osLeoAbnormalResume	src/sdk/libultra/code_801125f0.c	draft
+0x0A25F0	0x801125F0	1700	__osLeoInterrupt	src/sdk/libultra/code_801125f0.c	C
+0x0A2C94	0x80112C94	232	__osLeoAbnormalResume	src/sdk/libultra/code_801125f0.c	C
 0x0A2D7C	0x80112D7C	244	__osLeoResume	src/sdk/libultra/leo_resume.c	C
 0x0A2E70	0x80112E70	560	osEPiRawStartDma	src/sdk/libultra/epi_raw.c	C
 0x0A30A0	0x801130A0	256	osLeoDiskInit	src/sdk/libultra/code_801130a0.c	C
@@ -1501,7 +1501,7 @@ rom	vram	bytes	symbol	module	body
 0x0A3338	0x80113338	96	u64DivideByU16	src/sdk/libultra/divide_short.c	C
 0x0A3398	0x80113398	156	signedModulo64	src/sdk/libultra/signed_arithmetic.c	C
 0x0A3434	0x80113434	44	s64ShiftRight	src/sdk/libultra/signed_arithmetic.c	C
-0x0A3460	0x80113460	696	matrixBuildLookAt	src/sdk/libultra/code_80113460.c	draft
+0x0A3460	0x80113460	696	matrixBuildLookAt	src/sdk/libultra/code_80113460.c	C
 0x0A3718	0x80113718	120	viewMatrixBuildPacked	src/sdk/libultra/view_matrix_fixed.c	C
 0x0A3790	0x80113790	96	osMapTLBRdb	src/sdk/libultra/osMapTLBRdb.s	sdk
 0x0A37F0	0x801137F0	360	pakReadReplyStatusA	src/sdk/libultra/code_801137f0.c	C
@@ -1623,7 +1623,7 @@ rom	vram	bytes	symbol	module	body
 0x0ABD50	0x8011BD50	80	__osSiCreateAccessQueue	src/sdk/libultra/code_8011bd50.c	C
 0x0ABDA0	0x8011BDA0	68	__osSiGetAccess	src/sdk/libultra/code_8011bd50.c	C
 0x0ABDE4	0x8011BDE4	44	__osSiRelAccess	src/sdk/libultra/code_8011bde4.c	C
-0x0ABE10	0x8011BE10	448	sinf	src/sdk/libultra/code_8011be10.c	draft
+0x0ABE10	0x8011BE10	448	sinf	src/sdk/libultra/code_8011be10.c	C
 0x0ABFD0	0x8011BFD0	172	__osSiRawStartDma	src/sdk/libultra/si_raw_dma.c	C
 0x0AC080	0x8011C080	48	__osSiDeviceBusy	src/sdk/libultra/code_8011c080.c	C
 0x0AC0B0	0x8011C0B0	80	__osSiRawReadIo	src/sdk/libultra/code_8011c0b0.c	C
@@ -1639,7 +1639,7 @@ rom	vram	bytes	symbol	module	body
 0x0AC39C	0x8011C39C	8	slotHandlerEmptyA	src/sdk/libultra/code_8011c320.c	C
 0x0AC3A4	0x8011C3A4	8	slotHandlerEmptyB	src/sdk/libultra/code_8011c320.c	C
 0x0AC3AC	0x8011C3AC	1352	audioProcessSoundEvents	src/sdk/libultra/code_8011c320.c	draft
-0x0AC8F4	0x8011C8F4	316	soundPlayerInit	src/sdk/libultra/code_8011c320.c	draft
+0x0AC8F4	0x8011C8F4	316	soundPlayerInit	src/sdk/libultra/sound_player.c	C
 0x0ACA30	0x8011CA30	112	soundPostType00IfIdle	src/sdk/libultra/code_8011ca30.c	C
 0x0ACAA0	0x8011CAA0	96	soundPostPan	src/sdk/libultra/code_8011caa0.c	C
 0x0ACB00	0x8011CB00	96	soundPlayerSetPitch	src/sdk/libultra/code_8011cb00.c	C

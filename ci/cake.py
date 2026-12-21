@@ -69,15 +69,16 @@ def defined_functions(module):
 
 def promote(rows, requests):
     drafts = {row["symbol"]: row for row in rows if row["body"] == "draft"}
-    modules = {row["module"] for row in rows}
+    # A split translation unit is in the link before it enters the source ledger.
+    objects = set((BUILD / "objs.mk").read_text().split()) if requests else set()
     changes = {}
     for request in requests:
         name, moved, path = request.partition("=")
         if name not in drafts or name in changes:
             raise ValueError(f"expected a unique draft function: {name}")
-        if moved and path not in modules:
-            raise ValueError(f"unknown module: {path}")
         module = path if moved else drafts[name]["module"]
+        if str(BUILD / (module + ".o")) not in objects:
+            raise ValueError(f"module is not in the US link: {module}")
         if name not in defined_functions(module):
             raise ValueError(f"{module} does not define {name}")
         changes[name] = module

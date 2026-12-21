@@ -239,48 +239,6 @@ block_45:
     } while (temp_v0 == 0);
     (*(s32 *)((u8 *)(arg0) + 0x50)) = (s32) ((*(s32 *)((u8 *)(arg0) + 0x50)) + temp_v0);
 }
-
-void soundPlayerInit(void *arg0, void *arg1) {
-    struct {
-        void *sp28;
-        u8 reserved2C[0x8];
-        s16 sp34;
-        u8 reserved36[0x12];
-    } local;
-    u32 var_v1;
-    void *temp_a0;
-    void *temp_a1;
-    void *temp_v0;
-    void *var_a0;
-
-    (*(s32 *)((u8 *)(arg0) + 0x3C)) = -1;
-    (*(s32 *)((u8 *)(arg0) + 0x48)) = 0x3E80;
-    (*(u32 *)((u8 *)(arg0) + 0x44)) = (u32) (*(u32 *)((u8 *)(arg1) + 0));
-    temp_v0 = audioHeapAllocate(0, 0, (*(s32 *)((u8 *)(arg1) + 8)), 1, (*(u32 *)((u8 *)(arg1) + 0)) * 0x30);
-    (*(void **)((u8 *)(arg0) + 0x40)) = temp_v0;
-    var_v1 = 0;
-    var_a0 = temp_v0;
-    if ((*(u32 *)((u8 *)(arg1) + 0)) != 0) {
-        do {
-            (*(s32 *)((u8 *)(var_a0) + 0x1C)) = 0;
-            var_v1 += 1;
-            var_a0 += 0x30;
-        } while (var_v1 < (u32) (*(u32 *)((u8 *)(arg1) + 0)));
-    }
-    temp_a0 = arg0 + 0x14;
-    temp_a1 = audioHeapAllocate(0, 0, (*(s32 *)((u8 *)(arg1) + 8)), 1, (*(s32 *)((u8 *)(arg1) + 4)) * 0x1C);
-    local.sp28 = temp_a0;
-    eventPoolInit(temp_a0, temp_a1, (*(s32 *)((u8 *)(arg1) + 4)));
-    (*(s32 *)((u8 *)(arg0) + 0)) = 0;
-    (*(s32 **)((u8 *)(arg0) + 8)) = &audioProcessSoundEvents;
-    (*(void **)((u8 *)(arg0) + 4)) = arg0;
-    ((ALSndPlayer *)arg0)->drvr = (s32) audioSynthDriver;
-    listPushFrontMasked(audioSynthDriver, arg0);
-    local.sp34 = 5;
-    audioPostEvent(temp_a0, &local.sp34, (*(s32 *)((u8 *)(arg0) + 0x48)));
-    (*(s32 *)((u8 *)(arg0) + 0x4C)) = eventListNext(local.sp28, arg0 + 0x28);
-}
 #else
 INCLUDE_ASM("span_1000", audioProcessSoundEvents);
-INCLUDE_ASM("span_1000", soundPlayerInit);
 #endif

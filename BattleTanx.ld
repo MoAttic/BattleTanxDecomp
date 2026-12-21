@@ -2656,8 +2656,6 @@ SECTIONS
         src/sdk/libultra/si_raw_dma.c.o(.text);
         src/sdk/libultra/code_8011be10.c.o(.rodata .rdata);
         src/sdk/libultra/si_raw_dma.c.o(.rodata .rdata);
-        . = MAX(., 0xAB07C);
-        src/sdk/libultra/code_8011be10.c.o(.data.D_8011C07C);
         . = MAX(., 0xAB080);
         src/sdk/libultra/code_8011c080.c.o(.text);
         src/sdk/libultra/code_8011c080.c.o(.rodata .rdata);
@@ -2681,6 +2679,8 @@ SECTIONS
         . = MAX(., 0xAB320);
         src/sdk/libultra/code_8011c320.c.o(.text);
         src/sdk/libultra/code_8011c320.c.o(.rodata .rdata);
+        src/sdk/libultra/sound_player.c.o(.text);
+        src/sdk/libultra/sound_player.c.o(.rodata .rdata);
         . = MAX(., 0xABA30);
         src/sdk/libultra/code_8011ca30.c.o(.text);
         src/sdk/libultra/code_8011ca30.c.o(.rodata .rdata);
@@ -4123,6 +4123,7 @@ SECTIONS
         src/sdk/libultra/code_8011c2b0.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_8011c300.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_8011c320.c.o(.bss .sbss COMMON);
+        src/sdk/libultra/sound_player.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_8011ca30.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_8011caa0.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_8011cb00.c.o(.bss .sbss COMMON);

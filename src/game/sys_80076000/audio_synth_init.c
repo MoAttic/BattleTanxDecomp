@@ -1,4 +1,5 @@
 #include <ultra64.h>
+#include "sdk/sound_player.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "game/sys_80076000.h"
@@ -33,16 +34,12 @@ void audioInitSynthDriver(void) {
 }
 
 void audioInitSoundPlayer(void) {
-    struct {
-        s32 slots;
-        s32 events;
-        void *heap;
-    } config;
+    AlSndpConfig config;
 
-    config.slots = 32;
-    config.events = 64;
-    config.heap = &D_80150340;
-    D_80150380 = audioHeapAllocate(0, 0, &D_80150340, 1, 84);
+    config.maxSounds = 32;
+    config.maxEvents = 64;
+    config.heap = (AlHeap *)&D_80150340;
+    D_80150380 = audioHeapAllocate(0, 0, &D_80150340, 1, sizeof(ALSndPlayer));
     soundPlayerInit((void *)D_80150380, &config);
 }
 #include "span_1000/code_800e9538.h"

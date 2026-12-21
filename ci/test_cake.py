@@ -11,8 +11,9 @@ class SourceClassification(unittest.TestCase):
     include = 'INCLUDE_ASM("main", readPage);'
     source = "int readPage(void) { return 1; }"
 
+    @patch("cake.Path.read_text", return_value="OBJS_us := build/us/a.c.o build/us/b.c.o build/us/split.c.o")
     @patch("cake.defined_functions", return_value={"readPage"})
-    def test_promote_only_named_drafts(self, defined):
+    def test_promote_only_named_drafts(self, defined, read_objects):
         rows = [
             dict(self.row, body="draft", module="a.c"),
             dict(self.row, symbol="other", body="draft", module="b.c"),
@@ -24,9 +25,9 @@ class SourceClassification(unittest.TestCase):
         with self.assertRaises(ValueError):
             promote(rows, ["readPage=missing.c"])
         self.assertEqual(rows[0]["body"], "draft")
-        promote(rows, ["readPage=b.c"])
-        defined.assert_called_with("b.c")
-        self.assertEqual(rows[0], dict(self.row, module="b.c"))
+        promote(rows, ["readPage=split.c"])
+        defined.assert_called_with("split.c")
+        self.assertEqual(rows[0], dict(self.row, module="split.c"))
         self.assertEqual(rows[1]["body"], "draft")
         with self.assertRaises(ValueError):
             promote(rows, ["readPage"])
