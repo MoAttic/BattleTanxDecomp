@@ -130,7 +130,7 @@ gameStateModeIsInGroup	0x8007c728	72	func	game/sys_80076000/game_state_resolve.c
 gameSettingsMerge	0x8007c770	244	func	game/sys_80076000/game_state_resolve.c
 debugDumpTeamSettings	0x8007c864	1132	func	game/sys_80076000/game_state_resolve.c
 gameStageUpdatePlayerResults	0x8007ccd0	1320	func	game/sys_80076000/game_state_resolve.c
-settingsGetSelectionValue	0x8007d1f8	168	func	game/sys_80076000/game_state_resolve.c
+settingsGetSelectionValue	0x8007d1f8	168	func	game/sys_80076000/settings_selection.c
 musicSelectForScreen	0x8007d2a0	228	func	game/sys_80076000/music_screen_select.c
 timeBonusCompute	0x8007d384	168	func	game/sys_80076000/music_screen_select.c
 videoSetFadeColor	0x8007d430	92	func	game/sys_80076000/video_fade.c
@@ -856,8 +856,8 @@ angleIsBefore	0x800e27e4	60	func	game/sys_80076000/unit_nearest_search.c
 headingFromTo	0x800e2820	124	func	game/sys_80076000/unit_nearest_search.c
 angleSignedDelta	0x800e289c	64	func	game/sys_80076000/unit_nearest_search.c
 unitComputeHeadingErrors	0x800e28dc	496	func	game/sys_80076000/unit_heading_errors.c
-driveCommandClear	0x800e2acc	36	func	game/sys_80076000/unit_drive_steering.c
-unitComputeDriveSteering	0x800e2af0	524	func	game/sys_80076000/unit_drive_steering.c
+driveCommandClear	0x800e2acc	36	func	game/sys_80076000/drive_command.c
+unitComputeDriveSteering	0x800e2af0	524	func	game/sys_80076000/drive_command.c
 unitApplyModeValue	0x800e2cfc	68	func	game/sys_80076000/unit_drive_steering.c
 unitIsWithinStatusRange	0x800e2d40	168	func	game/sys_80076000/unit_drive_steering.c
 aiComputeDriveParams	0x800e2de8	784	func	game/sys_80076000/unit_drive_steering.c

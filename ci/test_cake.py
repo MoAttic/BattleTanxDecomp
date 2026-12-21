@@ -2,7 +2,7 @@
 import unittest
 from unittest.mock import patch
 
-from cake import classify, promote
+from cake import classify, move_c_functions, promote
 
 
 class SourceClassification(unittest.TestCase):
@@ -31,6 +31,18 @@ class SourceClassification(unittest.TestCase):
         self.assertEqual(rows[1]["body"], "draft")
         with self.assertRaises(ValueError):
             promote(rows, ["readPage"])
+
+    @patch("cake.Path.read_text", return_value="OBJS_us := build/us/split.c.o")
+    @patch("cake.defined_functions", return_value={"readPage", "other"})
+    def test_split_preserves_credit(self, defined, read_objects):
+        rows = [dict(self.row, module="a.c"), dict(self.row, symbol="other", body="draft", module="a.c")]
+        for bad in ["other=split.c", "readPage=missing.c", "readPage=split.c"]:
+            with self.assertRaises(ValueError):
+                move_c_functions(rows, ["readPage=split.c", bad])
+            self.assertEqual(rows[0]["module"], "a.c")
+        move_c_functions(rows, ["readPage=split.c"])
+        self.assertEqual(rows[0], dict(self.row, module="split.c"))
+        self.assertEqual(rows[1]["body"], "draft")
 
     def test_assembly_cannot_earn_exact_credit(self):
         with self.assertRaises(ValueError):

@@ -26,7 +26,8 @@ game/sys_80076000/game_frame_steps.c	main	0x8007aa70	0x8007ac20	code
 game/sys_80076000/game_state_machine.c	main	0x8007ac20	0x8007acc4	code
 game/sys_80076000/game_timers_init.c	main	0x8007acc4	0x8007ad2c	code
 game/sys_80076000/frame_timing.c	main	0x8007ad2c	0x8007c58c	code
-game/sys_80076000/game_state_resolve.c	main	0x8007c58c	0x8007d2a0	code
+game/sys_80076000/game_state_resolve.c	main	0x8007c58c	0x8007d1f8	code
+game/sys_80076000/settings_selection.c	main	0x8007d1f8	0x8007d2a0	code
 game/sys_80076000/music_screen_select.c	main	0x8007d2a0	0x8007d42c	code
 game/sys_80076000/video_fade.c	main	0x8007d430	0x8007d4e8	code
 game/sys_80076000/frame_system_init.c	main	0x8007d4e8	0x8007d850	code
@@ -127,7 +128,8 @@ game/sys_80076000/mesh_midpoint.c	main	0x800e16dc	0x800e1710	code
 game/sys_80076000/mesh_edges.c	main	0x800e1710	0x800e1a14	code
 game/sys_80076000/unit_nearest_search.c	main	0x800e1a20	0x800e28dc	code
 game/sys_80076000/unit_heading_errors.c	main	0x800e28dc	0x800e2acc	code
-game/sys_80076000/unit_drive_steering.c	main	0x800e2acc	0x800e3c18	code
+game/sys_80076000/drive_command.c	main	0x800e2acc	0x800e2cfc	code
+game/sys_80076000/unit_drive_steering.c	main	0x800e2cfc	0x800e3c18	code
 game/sys_80076000/object_link.c	main	0x800e3c18	0x800e3c34	code
 game/sys_80076000/unit_ai_state.c	main	0x800e3c34	0x800e481c	code
 game/sys_80076000/ai_player_dispatch.c	main	0x800e4820	0x800e529c	code

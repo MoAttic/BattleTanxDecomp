@@ -86,10 +86,27 @@ def promote(rows, requests):
         drafts[name].update(body="C", module=path)
 
 
-def read_map(names):
+def move_c_functions(rows, requests):
+    """Reassign existing C functions after a translation unit split without changing credit."""
+    functions = {row["symbol"]: row for row in rows if row["body"] == "C"}
+    objects = set((BUILD / "objs.mk").read_text().split()) if requests else set()
+    changes = {}
+    for request in requests:
+        name, _, module = request.partition("=")
+        if name not in functions or name in changes or functions[name]["module"] == module:
+            raise ValueError(f"expected a unique C function moving to a new module: {name}")
+        if str(BUILD / (module + ".o")) not in objects or name not in defined_functions(module):
+            raise ValueError(f"{module} must define {name} in the US link")
+        changes[name] = module
+    for name, module in changes.items():
+        functions[name]["module"] = module
+
+
+def read_map(names, moves):
     ledger = Path("docs/MODULES.tsv")
     with ledger.open() as source:
         rows = list(csv.DictReader(source, delimiter="\t"))
+    move_c_functions(rows, moves)
     promote(rows, names)
     linked = Elf.parse((BUILD / "BattleTanx.elf").read_bytes())
     addresses = {s.name: s.value for s in linked.symbols() if s.shndx and s.name}
@@ -114,7 +131,7 @@ def read_map(names):
         units.append(Unit(path, "main", start, address + size, "code"))
     if len(symbols) != 1736 or len(set(s.address for s in symbols)) != 1736:
         raise ValueError("unexpected US function boundaries")
-    if names:
+    if names or moves:
         with ledger.open("w", newline="") as output:
             writer = csv.DictWriter(output, rows[0].keys(), delimiter="\t", lineterminator="\n")
             writer.writeheader()
@@ -130,7 +147,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--promote", nargs="+", default=[], metavar="SYMBOL[=MODULE]",
                         help="record drafts converted to C after ROM verification")
-    names = parser.parse_args().promote
+    parser.add_argument("--move", nargs="+", default=[], metavar="SYMBOL=MODULE",
+                        help="record existing C functions moved to a split module")
+    args = parser.parse_args()
+    names, moves = args.promote, args.move
     subprocess.run(["make", "check"], check=True)
     image = BUILD / "us.z64"
     if image.is_symlink() or image.exists():
@@ -140,7 +160,7 @@ def main():
         image.symlink_to("BattleTanx.z64")
     for args in [("verify",), ("dig",)]:
         subprocess.run(["cakeunbake", *args], check=True)
-    read_map(names)
+    read_map(names, moves)
     for args in [("recipe", "status"), ("report",), ("phase",)]:
         subprocess.run(["cakeunbake", *args], check=True)
     raise SystemExit(subprocess.call(["cakeunbake", "lint"]))

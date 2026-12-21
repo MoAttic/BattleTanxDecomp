@@ -89,7 +89,7 @@ SECTIONS
         . = MAX(., 0x348);
         src/game/sys_80076000/game_state_resolve.c.o(.rodata.D_80071348 .rdata.D_80071348);
         . = MAX(., 0x350);
-        src/game/sys_80076000/game_state_resolve.c.o(.rodata.D_80071350 .rdata.D_80071350);
+        src/game/sys_80076000/settings_selection.c.o(.rodata .rdata);
         . = MAX(., 0x378);
         . = ALIGN(8) /* src/game/sys_80076000/music_screen_select.c.o */;
         src/game/sys_80076000/music_screen_select.c.o(.rodata .rdata);
@@ -1107,8 +1107,8 @@ SECTIONS
         . = MAX(., 0x359C);
         src/game/sys_80076000/unit_heading_errors.c.o(.rodata .rdata);
         . = MAX(., 0x35B0);
-        . = ALIGN(8) /* src/game/sys_80076000/unit_drive_steering.c.o */;
-        src/game/sys_80076000/unit_drive_steering.c.o(.rodata .rdata);
+        . = ALIGN(8) /* src/game/sys_80076000/drive_command.c.o */;
+        src/game/sys_80076000/drive_command.c.o(.rodata .rdata);
         . = MAX(., 0x35D0);
         src/game/sys_80076000/unit_drive_steering.c.o(.rodata.D_800745D0 .rdata.D_800745D0);
         . = MAX(., 0x35D4);
@@ -1116,7 +1116,7 @@ SECTIONS
         . = MAX(., 0x35F4);
         src/game/sys_80076000/unit_drive_steering.c.o(.rodata.D_800745F4 .rdata.D_800745F4);
         . = MAX(., 0x3600);
-        src/game/sys_80076000/unit_drive_steering.c.o(.rodata.D_80074600 .rdata.D_80074600);
+        src/game/sys_80076000/unit_drive_steering.c.o(.rodata .rdata);
         . = MAX(., 0x3628);
         src/game/sys_80076000/unit_drive_steering.c.o(.rodata.D_80074628 .rdata.D_80074628);
         . = MAX(., 0x3630);
@@ -1811,6 +1811,7 @@ SECTIONS
         src/game/sys_80076000/frame_timing.c.o(.text);
         . = MAX(., 0xB58C);
         src/game/sys_80076000/game_state_resolve.c.o(.text);
+        src/game/sys_80076000/settings_selection.c.o(.text);
         . = MAX(., 0xC2A0);
         src/game/sys_80076000/music_screen_select.c.o(.text);
         . = MAX(., 0xC42C);
@@ -2110,6 +2111,7 @@ SECTIONS
         . = MAX(., 0x718DC);
         src/game/sys_80076000/unit_heading_errors.c.o(.text);
         . = MAX(., 0x71ACC);
+        src/game/sys_80076000/drive_command.c.o(.text);
         src/game/sys_80076000/unit_drive_steering.c.o(.text);
         . = MAX(., 0x72C18);
         src/game/sys_80076000/object_link.c.o(.text);

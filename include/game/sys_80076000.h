@@ -10,6 +10,7 @@ struct CombatUnit;
 
 #include <ultra64.h>
 #include "game/depth_samples.h"
+#include "game/drive_command.h"
 #include "sdk/voice_lists.h"
 #include "shared/bt_span_1000_code_800a8940.h"
 #include "shared/bt_span_1000_code_8007c700.h"
@@ -1325,7 +1326,6 @@ s32 aiOpPushParam1AndRunC314(struct ResetState *context);
 
 void unitPairingInit(UnitPairing *pair, u8 first, u8 second, u8 connected);
 
-void driveCommandClear(s32 unused, DriveCommand *command);
 
 void menuDrawValueYellow3A(s32 value);
 
@@ -1465,7 +1465,6 @@ struct PolygonPoint *meshVertexById(u32 id);
 void meshLoadQuadVertices(u16 *indices, struct PolygonPoint *out);
 
 extern void aiProbeObstacleRays(CombatUnit *unit, DriveCommand *out, void *target);
-void unitComputeDriveSteering(CombatUnit *unit, DriveCommand *out, void *target);
 
 extern void aiPairingEvaluate(void *pairing);
 extern UnitPairing D_8033AAE8[];

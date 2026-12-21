@@ -55,7 +55,6 @@ INCLUDE_RODATA("span_1000", D_800712D0);
 INCLUDE_RODATA("span_1000", D_800712F8);
 INCLUDE_RODATA("span_1000", D_80071340);
 INCLUDE_RODATA("span_1000", D_80071348);
-INCLUDE_RODATA("span_1000", D_80071350);
 
 void cameraResetForPlayer0(void) {
     D_8012578C = 8;
@@ -407,39 +406,7 @@ loop_74:
     musicSelectForScreen((u32) D_801B4ABC->unk4);
 }
 
-s32 settingsGetSelectionValue(S *settings, s32 index) {
-    s32 selection;
-    const u8 *record;
-
-    switch (settings->unk0) {
-    case 0:
-    case 1:
-    case 2:
-    case 9:
-        return settings->values1D4[index];
-    case 3:
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-        if (index == 0) {
-            selection = settings->selections[0];
-        } else {
-            selection = settings->selections[index];
-            if (selection == settings->selections[0]) {
-                selection = 9;
-            }
-        }
-        record = tableEntry72Get(selection);
-        return record[60];
-    case 8:
-        return index ? 7 : 5;
-    default:
-        return 0;
-    }
-}
 #else
 INCLUDE_ASM("span_1000", debugDumpTeamSettings);
 INCLUDE_ASM("span_1000", gameStageUpdatePlayerResults);
-INCLUDE_ASM("span_1000", settingsGetSelectionValue);
 #endif

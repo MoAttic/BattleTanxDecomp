@@ -7,7 +7,7 @@
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "span_1000/code_800e9538.h"
-u8 settingsGetSelectionValue(void *, u16, void *);
+#include "game/settings_selection.h"
 void *sceneGet();
 s32 playerInitCameraView(PlayerRecord *, s16 *);
 s32 aiResetTeamTables();
@@ -230,7 +230,7 @@ block_56:
                 }
                 local.sp28 = 5;
                 local.sp24 = (*(void **)((u8 *)(var_s4) + 0xC));
-                temp_v0 = settingsGetSelectionValue(arg0, (u16) local.sp10, var_a2);
+                temp_v0 = settingsGetSelectionValue(arg0, (u16) local.sp10);
                 local.sp30 = temp_v0;
                 temp_v0_2 = (temp_v0 & 0xFF) * 4;
                 local.sp2D = *(&D_auto_80126290 + temp_v0_2);

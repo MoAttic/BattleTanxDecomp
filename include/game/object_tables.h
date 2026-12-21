@@ -2,6 +2,7 @@
 #define GAME_OBJECT_TABLES_H
 
 #include <ultra64.h>
+#include "game/settings_selection.h"
 
 extern f32 D_80071894;
 extern s16 D_auto_802D5A30;
@@ -18,7 +19,6 @@ extern u8 D_auto_8013576B;
 extern u8 D_auto_80135771;
 
 s16 sceneCopyGroupSet(void *, u8 *, s16);
-s32 settingsGetSelectionValue(S *, u8);
 s32 value80125854Get(void);
 s32 value80125854Set(s32);
 s32 displayListScaleVertexColors(s32, s32);

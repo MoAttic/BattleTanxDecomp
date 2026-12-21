@@ -133,7 +133,7 @@ rom	vram	bytes	symbol	module	body
 0x00C770	0x8007C770	244	gameSettingsMerge	src/game/sys_80076000/game_state_resolve.c	C
 0x00C864	0x8007C864	1132	debugDumpTeamSettings	src/game/sys_80076000/game_state_resolve.c	draft
 0x00CCD0	0x8007CCD0	1320	gameStageUpdatePlayerResults	src/game/sys_80076000/game_state_resolve.c	draft
-0x00D1F8	0x8007D1F8	168	settingsGetSelectionValue	src/game/sys_80076000/game_state_resolve.c	draft
+0x00D1F8	0x8007D1F8	168	settingsGetSelectionValue	src/game/sys_80076000/settings_selection.c	C
 0x00D2A0	0x8007D2A0	228	musicSelectForScreen	src/game/sys_80076000/music_screen_select.c	C
 0x00D384	0x8007D384	168	timeBonusCompute	src/game/sys_80076000/music_screen_select.c	C
 0x00D430	0x8007D430	92	videoSetFadeColor	src/game/sys_80076000/video_fade.c	C
@@ -872,8 +872,8 @@ rom	vram	bytes	symbol	module	body
 0x072820	0x800E2820	124	headingFromTo	src/game/sys_80076000/unit_nearest_search.c	C
 0x07289C	0x800E289C	64	angleSignedDelta	src/game/sys_80076000/unit_nearest_search.c	C
 0x0728DC	0x800E28DC	496	unitComputeHeadingErrors	src/game/sys_80076000/unit_heading_errors.c	C
-0x072ACC	0x800E2ACC	36	driveCommandClear	src/game/sys_80076000/unit_drive_steering.c	C
-0x072AF0	0x800E2AF0	524	unitComputeDriveSteering	src/game/sys_80076000/unit_drive_steering.c	C
+0x072ACC	0x800E2ACC	36	driveCommandClear	src/game/sys_80076000/drive_command.c	C
+0x072AF0	0x800E2AF0	524	unitComputeDriveSteering	src/game/sys_80076000/drive_command.c	C
 0x072CFC	0x800E2CFC	68	unitApplyModeValue	src/game/sys_80076000/unit_drive_steering.c	C
 0x072D40	0x800E2D40	168	unitIsWithinStatusRange	src/game/sys_80076000/unit_drive_steering.c	C
 0x072DE8	0x800E2DE8	784	aiComputeDriveParams	src/game/sys_80076000/unit_drive_steering.c	draft
@@ -887,7 +887,7 @@ rom	vram	bytes	symbol	module	body
 0x073554	0x800E3554	120	selectionSetNearestShot	src/game/sys_80076000/unit_drive_steering.c	draft
 0x0735CC	0x800E35CC	36	targetSelectionReset	src/game/sys_80076000/unit_drive_steering.c	C
 0x0735F0	0x800E35F0	28	selectionSetPoint	src/game/sys_80076000/unit_drive_steering.c	C
-0x07360C	0x800E360C	240	followSelectionUpdate	src/game/sys_80076000/unit_drive_steering.c	draft
+0x07360C	0x800E360C	240	followSelectionUpdate	src/game/sys_80076000/unit_drive_steering.c	C
 0x0736FC	0x800E36FC	128	followSelectionInit	src/game/sys_80076000/unit_drive_steering.c	draft
 0x07377C	0x800E377C	516	aiFindNearestPlayerUnit	src/game/sys_80076000/unit_drive_steering.c	draft
 0x073980	0x800E3980	184	unitSelectionInit	src/game/sys_80076000/unit_drive_steering.c	C
