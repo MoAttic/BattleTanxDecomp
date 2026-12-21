@@ -1,5 +1,6 @@
 /.env
 /.cakeunbake/
+/.venv/
 /asm/
 /build/
 /roms/

@@ -103,7 +103,7 @@ def move_c_functions(rows, requests):
 
 
 def read_map(names, moves):
-    ledger = Path("docs/MODULES.tsv")
+    ledger = Path("docs/Artifacts/MODULES.tsv")
     with ledger.open() as source:
         rows = list(csv.DictReader(source, delimiter="\t"))
     move_c_functions(rows, moves)
@@ -161,7 +161,7 @@ def main():
     for args in [("verify",), ("dig",)]:
         subprocess.run(["cakeunbake", *args], check=True)
     read_map(names, moves)
-    for args in [("recipe", "status"), ("report",), ("phase",)]:
+    for args in [("recipe", "status"), ("report",), ("spec",), ("phase",)]:
         subprocess.run(["cakeunbake", *args], check=True)
     raise SystemExit(subprocess.call(["cakeunbake", "lint"]))
 

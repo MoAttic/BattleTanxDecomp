@@ -2,12 +2,16 @@
 # Generated file. The one CI entry point: sh ci/run check. The forge files only call it.
 # The repository builds and verifies with make alone: `make check` builds every version ROM and checks its SHA-1,
 # which needs the cartridge dumps a CI runner does not have, so CI checks the committed tree (`make check CHECK=tree`).
+# The handoff gate then runs bin/test, bin/lint and bin/hygiene, which install the pinned framework on first use.
 set -eu
 cd "$(dirname "$0")/.."
 
 case "${1:-}" in
 check)
     make check CHECK=tree
+    bin/test
+    bin/lint
+    bin/hygiene
     ;;
 *)
     echo "usage: sh ci/run check" >&2

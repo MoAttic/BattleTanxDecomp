@@ -1,4 +1,4 @@
-/* generated from config.toml; do not edit */
+/* generated from config/build.toml; do not edit */
 OUTPUT_ARCH(mips)
 SECTIONS
 {

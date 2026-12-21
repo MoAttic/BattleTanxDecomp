@@ -54,7 +54,7 @@ COMPILE_ido_5_3 = $(CC_ido_5_3) -Wab,-r4300_mul $(CFLAGS) -c $(@:.o=.i) -o $@ $(
 build/us/src/sdk/libultra/resampler_parameter.c.o: RODATA_SIZE := 0x24
 build/us/src/sdk/libultra/resampler_parameter.c.o: ci/trim_rodata.py
 COMPILE_ido_7_1 = $(CC_ido_7_1) -Wab,-r4300_mul $(CFLAGS) -c $(@:.o=.i) -o $@
-# The [file] rows of config.toml.
+# The [file] rows of config/build.toml.
 FILE.src/game/sys_80076000/ai_status.c := gcc_2_7_2_kmc
 FILE.src/game/sys_80076000/audio_thread.c := gcc_2_7_2_kmc
 CFLAGS.src/game/sys_80076000/audio_thread.c := -fno-expensive-optimizations

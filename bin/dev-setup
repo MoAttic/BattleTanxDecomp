@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Make the private environment of the checkout: .venv with the pinned framework, splat and spimdisasm.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+python3 -m venv --clear .venv
+.venv/bin/pip install --quiet -r requirements.txt
+sha256sum requirements.txt > .venv/.requirements.sha256

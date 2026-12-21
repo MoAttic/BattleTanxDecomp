@@ -43,7 +43,7 @@ and `cakeunbake dig`. It compiles the guarded objects, checks the ledger
 against linked addresses and writes the US maps. It runs `cakeunbake recipe
 status`, `cakeunbake report`, `cakeunbake phase` and `cakeunbake lint`.
 The final exit status preserves lint failures. See the
-[baseline and counting rules](docs/phase1-wave1.md).
+[baseline and counting rules](docs/Findings/FunctionCoverage.md).
 
 ## Pull requests
 

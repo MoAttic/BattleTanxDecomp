@@ -6,15 +6,24 @@ on:  # Generated file: every job calls ci/run
   workflow_dispatch:
 permissions:
   contents: read
+env:
+  CAKEUNBAKE_REF: e1e514175161faa55495f1bbd55aa7b2c3cd21d1
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pin the framework
+        run: grep -q "CakeUnbakeFramework.git@${CAKEUNBAKE_REF}" requirements.txt
       - run: sh ci/run check
       - name: Stage US objdiff report
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        run: cp docs/report-us.json report.json
+        run: cp docs/Artifacts/report-us.json report.json
       - name: Upload US objdiff report
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4

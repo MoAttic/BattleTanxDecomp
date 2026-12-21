@@ -1,0 +1,147 @@
+<!-- cakeunbake:generated, do not edit by hand -->
+
+[Prev](AiPlayerDispatch) | [Up](Home) | [Next](AiRuleOps)
+
+# AiQueueRun
+
+Source: `src/game/sys_80076000/ai_queue_run.c`
+
+## Data
+
+### struct AiPlay
+
+```c
+struct AiPlay
+```
+
+No docblock yet.
+
+### struct AiCandidate
+
+```c
+struct AiCandidate
+```
+
+No docblock yet.
+
+### struct RuleTerm
+
+```c
+struct RuleTerm
+```
+
+No docblock yet.
+
+### struct Rule
+
+```c
+struct Rule
+```
+
+No docblock yet.
+
+## Functions
+
+### aiScoreNearOrigin
+
+```c
+f32 aiScoreNearOrigin(AiScoreContext *context);
+```
+
+No docblock yet.
+
+### aiScorePlayerOptions
+
+```c
+void aiScorePlayerOptions(struct ResetState *context);
+```
+
+No docblock yet.
+
+### slotClear
+
+```c
+void slotClear(int *slot);
+```
+
+No docblock yet.
+
+### callbackStackPush
+
+```c
+void callbackStackPush(Unknown800E26DCPart1 *stack, s32 play);
+```
+
+No docblock yet.
+
+### counterDecrement
+
+```c
+void counterDecrement(s32 *arg0);
+```
+
+No docblock yet.
+
+### aiQueueRunUntil
+
+```c
+void aiQueueRunUntil(AiUnitContext *arg0, u32 arg1);
+```
+
+No docblock yet.
+
+### aiChooseAction
+
+```c
+s32 aiChooseAction(AiUnitContext *context);
+```
+
+No docblock yet.
+
+### aiPushAction
+
+```c
+void aiPushAction(AiUnitContext *context);
+```
+
+No docblock yet.
+
+### aiRunQueuedActions
+
+```c
+void aiRunQueuedActions(void *data);
+```
+
+No docblock yet.
+
+### aiRunOpWithTargetMode2
+
+```c
+void aiRunOpWithTargetMode2(s32 arg0, void *arg1, u16 arg2, s32 arg3);
+```
+
+No docblock yet.
+
+### aiRunOpForPlayer
+
+```c
+void aiRunOpForPlayer(u16 arg0);
+```
+
+No docblock yet.
+
+### aiSelectRuleAction
+
+```c
+s32 aiSelectRuleAction(void *context, struct Rule *rules);
+```
+
+No docblock yet.
+
+---
+
+## Related
+
+- Uses: [BtAiTeam](BtAiTeam), [BtCallbackQueue](BtCallbackQueue), [BtUnit](BtUnit), [Code800E9538](Code800E9538), [MappedData](MappedData), [Sys80076000](Sys80076000)
+- Used By: none
+- Related Blobs: none

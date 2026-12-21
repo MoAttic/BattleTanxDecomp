@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# The source recreation guardrails of cakeunbake: every budget in cakeunbake.toml and every smell rule.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+if [[ ! -x .venv/bin/python || "$(sha256sum requirements.txt)" != "$(cat .venv/.requirements.sha256 2>/dev/null)" ]]; then
+    bin/dev-setup
+fi
+exec .venv/bin/python -m cakeunbake --project . lint

@@ -5,6 +5,7 @@ plugin = "n64"
 [report]
 map_version = "us"
 map_link = "https://itsmo.me/attic/cake-unbake/nbx/"
+docs_dir = "docs/Artifacts"
 
 [scheme]
 functions = "camelCase"
@@ -12,13 +13,22 @@ files = "snake_case"
 types = "PascalCase"
 
 [guard.budget]
-func_ = 3658
-D_ = 4595
-INCLUDE_ASM = 2074
-unk = 341
+func_ = 21
+D_ = 11452
+INCLUDE_ASM = 1505
+unk = 352
 code_ = 0
 sub_ = 0
 LAB_ = 0
+"style.decompiler-temp" = 35471
+"style.javadoc" = 1786
+"header.owner-include" = 1624
+"naming.raw-file" = 191
+"naming.type" = 24
+"header.duplicate" = 15
+"naming.reserved" = 6
+"style.pad-access" = 2
+"style.local-pad-struct" = 1
 
 [[version]]
 name = "us"
