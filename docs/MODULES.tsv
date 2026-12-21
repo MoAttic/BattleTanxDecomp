@@ -232,8 +232,8 @@ rom	vram	bytes	symbol	module	body
 0x015468	0x80085468	8	noopStub80085468	src/game/sys_80076000/scene_visibility.c	C
 0x015470	0x80085470	1288	objectComputeBoundingCorners	src/game/sys_80076000/scene_visibility.c	draft
 0x015978	0x80085978	468	sceneQueuePointForVisibleViews	src/game/sys_80076000/scene_visibility.c	draft
-0x015B4C	0x80085B4C	284	soundSetVolumeByNearestPlayer	src/game/sys_80076000/scene_visibility.c	draft
-0x015C68	0x80085C68	284	soundPlayEffectByNearestPlayerDistance	src/game/sys_80076000/scene_visibility.c	draft
+0x015B4C	0x80085B4C	284	soundSetVolumeByNearestPlayer	src/game/sys_80076000/scene_visibility.c	C
+0x015C68	0x80085C68	284	soundPlayEffectByNearestPlayerDistance	src/game/sys_80076000/scene_visibility.c	C
 0x015D84	0x80085D84	96	pointInsideBounds	src/game/sys_80076000/scene_visibility.c	C
 0x015DE4	0x80085DE4	52	sceneMarkModelRef	src/game/sys_80076000/scene_visibility.c	C
 0x015E18	0x80085E18	1180	sceneMarkPlayerModelRefs	src/game/sys_80076000/scene_visibility.c	draft
@@ -410,7 +410,7 @@ rom	vram	bytes	symbol	module	body
 0x02E39C	0x8009E39C	8	memberGetter8009E39C	src/game/sys_80076000/member_getter.c	C
 0x02E3A4	0x8009E3A4	2568	effectKind00Update	src/game/sys_80076000/unit_damage_events.c	draft
 0x02EDAC	0x8009EDAC	36	unitContextReleaseSub	src/game/sys_80076000/unit_damage_events.c	C
-0x02EDD0	0x8009EDD0	240	unitSpawnDebrisByType	src/game/sys_80076000/unit_damage_events.c	draft
+0x02EDD0	0x8009EDD0	240	unitSpawnDebrisByType	src/game/sys_80076000/unit_damage_events.c	C
 0x02EEC0	0x8009EEC0	576	effectKind00EventDamage	src/game/sys_80076000/unit_damage_events.c	draft
 0x02F100	0x8009F100	140	unitApplyDamageEvent	src/game/sys_80076000/unit_damage_events.c	C
 0x02F18C	0x8009F18C	448	unitBuildAttachMatrix	src/game/sys_80076000/unit_damage_events.c	draft
@@ -426,7 +426,7 @@ rom	vram	bytes	symbol	module	body
 0x02FBE4	0x8009FBE4	40	unitGetTeam	src/game/sys_80076000/unit_heading.c	C
 0x02FC0C	0x8009FC0C	196	unitHeadingFromVelocity	src/game/sys_80076000/unit_heading.c	C
 0x02FCD0	0x8009FCD0	196	vectorHeadingFromXZ	src/game/sys_80076000/unit_heading.c	C
-0x02FD94	0x8009FD94	332	unitHeadingFromMotionVector	src/game/sys_80076000/unit_heading.c	draft
+0x02FD94	0x8009FD94	332	unitHeadingFromMotionVector	src/game/sys_80076000/unit_heading.c	C
 0x02FEE0	0x8009FEE0	596	unitUpdateSpatialBox	src/game/sys_80076000/unit_heading.c	draft
 0x030134	0x800A0134	228	entityFindReachablePoint	src/game/sys_80076000/unit_heading.c	C
 0x030218	0x800A0218	356	unitQueryNearbyByKind	src/game/sys_80076000/unit_heading.c	draft
@@ -1371,13 +1371,13 @@ rom	vram	bytes	symbol	module	body
 0x0955D4	0x801055D4	180	textDrawNumberReversed	src/game/sys_80076000/text_draw_basic.c	C
 0x095688	0x80105688	200	textDrawNumberDigits	src/game/sys_80076000/text_draw_basic.c	C
 0x095750	0x80105750	140	textDrawDigitAware	src/game/sys_80076000/text_draw_numbers.c	C
-0x0957DC	0x801057DC	384	textDrawNumber	src/game/sys_80076000/text_draw_numbers.c	draft
+0x0957DC	0x801057DC	384	textDrawNumber	src/game/sys_80076000/text_draw_numbers.c	C
 0x09595C	0x8010595C	244	textDrawTimeReversed	src/game/sys_80076000/text_draw_numbers.c	C
-0x095A50	0x80105A50	248	textDrawStringCentered	src/game/sys_80076000/text_draw_numbers.c	draft
-0x095B48	0x80105B48	288	textDrawLineCentered	src/game/sys_80076000/text_draw_numbers.c	draft
+0x095A50	0x80105A50	248	textDrawStringCentered	src/game/sys_80076000/text_draw_numbers.c	C
+0x095B48	0x80105B48	288	textDrawLineCentered	src/game/sys_80076000/text_draw_numbers.c	C
 0x095C68	0x80105C68	296	textDrawLinesLeft	src/game/sys_80076000/text_draw_lines_left.c	C
 0x095D90	0x80105D90	404	textDrawLinesCentered	src/game/sys_80076000/text_draw_lines_centered.c	C
-0x095F24	0x80105F24	236	textDrawStringRightAligned	src/game/sys_80076000/text_draw_lines_centered.c	draft
+0x095F24	0x80105F24	236	textDrawStringRightAligned	src/game/sys_80076000/text_draw_lines_centered.c	C
 0x096010	0x80106010	1132	textDrawGlyph	src/game/sys_80076000/text_draw_lines_centered.c	draft
 0x09647C	0x8010647C	1296	textDrawGlyphDigit	src/game/sys_80076000/text_draw_lines_centered.c	draft
 0x09698C	0x8010698C	412	gfxSetTextRenderState	src/game/sys_80076000/text_draw_lines_centered.c	C

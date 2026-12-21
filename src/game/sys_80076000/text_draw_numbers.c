@@ -15,19 +15,20 @@ void textDrawDigitAware(void **displayList, char *text) {
     D_803B75A9 = 0;
 }
 
-#ifdef NON_MATCHING
-#include "game/mapped_calls.h"
-#include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
-#include "shared/bt_span_1000_code_8011d1a0.h"
-void textDrawNumber(void *context, s32 unused, s64 value) {
-    s64 remaining = value;
+void textDrawNumber(void *context, s64 value) {
+    s64 remaining;
     s32 width = 0;
-    u8 glyph;
+    s32 glyph;
 
+    remaining = value;
     do {
-        glyph = D_803AAD98[0x48 + remaining % 10];
-        width += (s32)(D_803AAD98[0x9A + glyph * 4] * D_803AAD90);
+        s32 digit = remaining % 10;
+
+        glyph = *(D_803AAD98 + digit + 0x48);
+        /* The original tests for a signed sentinel after loading an unsigned byte. */
+        if (glyph != -1) {
+            width += (s32)(*(D_803AAD98 + (glyph << 2) + 0x9A) * D_803AAD90);
+        }
         remaining /= 10;
     } while (remaining != 0);
     D_803AAD88 += width / 2;
@@ -41,9 +42,7 @@ void textDrawNumber(void *context, s32 unused, s64 value) {
     } while (value != 0);
     D_803B75A0 = 1;
 }
-#else
-INCLUDE_ASM("span_1000", textDrawNumber);
-#endif
+
 #include "shared/bt_span_1000_code_8011d1a0.h"
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
@@ -67,83 +66,56 @@ void textDrawTimeReversed(s32 ctx, s64 total) {
     }
     D_803B75A0 = 1;
 }
-#ifdef NON_MATCHING
-void textDrawStringCentered(void *arg0, u8 *arg1, s32 arg2, s32 arg3) {
-    f32 var_f0;
-    s32 var_a0;
-    u8 *var_s0;
-    u8 *var_t0;
-    s32 temp_a1;
-    s32 temp_a1_2;
-    s32 var_a1;
 
-    var_s0 = arg1;
-    var_a0 = 0;
-    var_a1 = *var_s0;
-    var_t0 = var_s0 + 1;
-    while (var_a1 != 0) {
-        if (var_a1 == 0x20) {
-            var_f0 = (f32) (D_803B75A0 * 3) * D_803AAD90;
-            var_a0 += (s32) var_f0;
+void textDrawStringCentered(void *context, u8 *text, s32 left, s32 right) {
+    s32 span = right - left;
+    u8 *p = text;
+    s32 width = 0;
+    s32 c;
+
+    while ((c = *p++) != 0) {
+        if (c == ' ') {
+            width += (s32)((D_803B75A0 * 3) * D_803AAD90);
         } else {
-            temp_a1 = (*(u8 *)((u8 *)(&D_803AAD98[var_a1]) + 0x18));
-            if (temp_a1 != 0xFF) {
-                var_f0 = (f32) (*(u8 *)((u8 *)((D_803AAD98 + (temp_a1 * 4))) + 0x9A)) * D_803AAD90;
-                var_a0 += (s32) var_f0;
+            c = *(D_803AAD98 + c + 0x18);
+            if (c != 0xFF) {
+                width += (s32)(*(D_803AAD98 + (c << 2) + 0x9A) * D_803AAD90);
             }
         }
-        var_a1 = *var_t0;
-        var_t0 += 1;
     }
-    D_803AAD88 = ((s32) ((arg3 - arg2) - var_a0) / 2) + arg2;
-    while ((temp_a1_2 = *var_s0++) != 0) {
-        textDrawGlyph(arg0, temp_a1_2);
+    D_803AAD88 = (span - width) / 2 + left;
+    while ((c = *text++) != 0) {
+        textDrawGlyph(context, c);
     }
 }
 
-s32 textDrawLineCentered(void *arg0, u8 *arg1, s32 arg2, s32 arg3) {
-    f32 var_f0;
-    s32 var_a0;
-    s32 var_s1;
-    u8 *var_s0;
-    u8 *var_t0;
-    s32 temp_a1;
-    s32 temp_a1_2;
-    s32 var_a1;
+s32 textDrawLineCentered(void *context, u8 *text, s32 left, s32 right) {
+    s32 width = 0;
+    u8 *p = text;
+    s32 span = right - left;
+    s32 c;
+    s32 length;
 
-    var_a0 = 0;
-    var_t0 = arg1;
-loop_1:
-    temp_a1 = *var_t0;
-    var_t0 += 1;
-    if (temp_a1 != 0xA) {
-        if (temp_a1 == 0x20) {
-            var_f0 = (f32) (D_803B75A0 * 3) * D_803AAD90;
-            goto block_6;
+    for (;;) {
+        c = *p++;
+        if (c == '\n') {
+            goto measured;
         }
-        temp_a1_2 = (*(u8 *)((u8 *)(&D_803AAD98[temp_a1]) + 0x18));
-        if (temp_a1_2 != 0xFF) {
-            var_f0 = (f32) (*(u8 *)((u8 *)((D_803AAD98 + (temp_a1_2 * 4))) + 0x9A)) * D_803AAD90;
-block_6:
-            var_a0 += (s32) var_f0;
+        if (c == ' ') {
+            width += (s32)((D_803B75A0 * 3) * D_803AAD90);
+        } else {
+            c = *(D_803AAD98 + c + 0x18);
+            if (c != 0xFF) {
+                width += (s32)(*(D_803AAD98 + (c << 2) + 0x9A) * D_803AAD90);
+            }
         }
-        goto loop_1;
     }
-    var_s1 = 0;
-    D_803AAD88 = ((s32) ((arg3 - arg2) - var_a0) / 2) + arg2;
-    var_a1 = *arg1;
-    var_s0 = arg1 + 1;
-    if (var_a1 != 0xA) {
-        do {
-            textDrawGlyph(arg0, var_a1);
-            var_a1 = *var_s0;
-            var_s1 += 1;
-            var_s0 += 1;
-        } while (var_a1 != 0xA);
+measured:
+    length = 0;
+    D_803AAD88 = (span - width) / 2 + left;
+    while ((c = *text++) != '\n') {
+        textDrawGlyph(context, c);
+        length++;
     }
-    return var_s1 + 1;
+    return length + 1;
 }
-#else
-INCLUDE_ASM("span_1000", textDrawStringCentered);
-INCLUDE_ASM("span_1000", textDrawLineCentered);
-#endif

@@ -404,37 +404,34 @@ INCLUDE_ASM("span_1000", effectKind00Update);
 #include "shared/bt_externs.h"
 
 void unitContextReleaseSub(Unknown8009EDAC *context) { unitQueueDrawParts(context->value0C); }
-#ifdef NON_MATCHING
-void unitSpawnDebrisByType(void *arg0) {
-    f32 temp_f2;
-    s32 var_s0;
-    u32 var_a3;
-    s32 sound;
-    void *position;
+#include "shared/bt_unit.h"
 
-    switch ((*(s32 *)((u8 *)(arg0) + 0x18))) {
+void unitSpawnDebrisByType(void *data) {
+    CombatUnit *unit = data;
+    s32 model;
+    s32 sound;
+    u32 angle;
+    f32 *position;
+
+    switch (unit->kind) {
     case 1:
-        var_s0 = D_802D5A76;
+        model = D_802D5A76;
         break;
     case 2:
-        var_s0 = D_802D5A8E;
+        model = D_802D5A8E;
         break;
     default:
-        var_s0 = D_802D5A5A;
+        model = D_802D5A5A;
         break;
     }
-    sound = playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 4)))->soundClass;
-    position = arg0 + 0x24;
-    temp_f2 = (*(f32 *)((u8 *)(arg0) + 0x34)) * D_80072980;
-    if (!(D_auto_80072984 <= temp_f2)) {
-        var_a3 = (s32) temp_f2;
-    } else {
-        var_a3 = (s32) (temp_f2 - D_auto_80072984) | 0x80000000;
-    }
-    effectSpawnModelDebrisAt(var_s0, position, 0, var_a3 & 0xFFFF, 0, sound, 0);
-    (*(s32 *)((u8 *)(arg0) + 0x1C)) = -1;
+    sound = playerGetRecord(unit->player)->soundClass;
+    position = unit->position;
+    angle = (u32)(unit->heading * (65536.0f / 360.0f));
+    effectSpawnModelDebrisAt(model, position, 0, (u16)angle, 0, sound, 0);
+    unit->health = -1;
 }
 
+#ifdef NON_MATCHING
 #include "game/contact_data.h"
 
 void effectKind00EventDamage(void *arg0, QueryObject *arg1, Unknown800ED8C0 *arg2, u32 *arg3) {
@@ -523,7 +520,6 @@ void effectKind00EventDamage(void *arg0, QueryObject *arg1, Unknown800ED8C0 *arg
     }
 }
 #else
-INCLUDE_ASM("span_1000", unitSpawnDebrisByType);
 INCLUDE_ASM("span_1000", effectKind00EventDamage);
 #endif
 

@@ -1,3 +1,4 @@
+#include "game/scene_visibility.h"
 #include "game/scene_records.h"
 #include "game/scene_calls.h"
 #include "ultra64.h"
@@ -922,87 +923,54 @@ void sceneQueuePointForVisibleViews(s32 session, s32 model, Unknown8008FC9C *xf,
     }
 }
 
-typedef struct Record80085B4CA {
-    u8 reserved00[0x5A4];
-    f32 value5A4;
-    f32 value5A8;
-} Record80085B4CA;
+#else
+INCLUDE_ASM("span_1000", objectComputeBoundingCorners);
+INCLUDE_ASM("span_1000", sceneQueuePointForVisibleViews);
+#endif
 
 s32 soundSetVolumeByNearestPlayer(s32 soundId, f32 x, f32 z) {
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f2;
-    f32 var_f20;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 var_a0;
-    void *var_v1;
+    s32 count = gameModeGet();
+    Scene *scene = D_801C9170;
+    f32 volume = 0.0f;
+    s32 i;
 
-    temp_v0_2 = gameModeGet();
-    var_v1 = D_801C9170;
-    var_f20 = 0.0f;
-    var_a0 = 0;
-    if (temp_v0_2 > 0) {
-        do {
-            temp_f0 = x - ((Record80085B4CA *)var_v1)->value5A8;
-            temp_f2 = z - ((Record80085B4CA *)var_v1)->value5A4;
-            temp_f0_2 = (f32) (D_80071520 / (((f64) ((temp_f0 * temp_f0) + (temp_f2 * temp_f2)) * D_80071518) + D_80071520));
-            if (var_f20 < temp_f0_2) {
-                var_f20 = temp_f0_2;
-            }
-            var_a0 += 1;
-            var_v1 += 0x2C;
-        } while (var_a0 < temp_v0_2);
+    for (i = 0; i < count; i++) {
+        f32 dx = x - scene->views[i].x;
+        f32 dz = z - scene->views[i].z;
+        f32 gain = D_80071520 / ((dx * dx + dz * dz) * D_80071518 + D_80071520);
+
+        if (volume < gain) {
+            volume = gain;
+        }
     }
-    if (0.2 < (f64) var_f20) {
-        temp_v0 = soundPlayEffectSlot(soundId, 0);
-        soundSetVolume(temp_v0, (s16) (s32) (var_f20 * 28672.0f));
-        return temp_v0;
+    if (D_auto_80071528 < volume) {
+        s32 slot = soundPlayEffectSlot(soundId, 0);
+
+        soundSetVolume(slot, (s16)(s32)(volume * D_auto_80071530));
+        return slot;
     }
     return -1;
 }
 
-typedef struct Record80085C68A {
-    u8 reserved00[0x5A4];
-    f32 value5A4;
-    f32 value5A8;
-} Record80085C68A;
+void soundPlayEffectByNearestPlayerDistance(s32 soundId, f32 x, f32 z, f32 scale) {
+    s32 count = gameModeGet();
+    Scene *scene = D_801C9170;
+    f32 volume = 0.0f;
+    s32 i;
 
-void soundPlayEffectByNearestPlayerDistance(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f2;
-    f32 var_f20;
-    s32 temp_v0;
-    s32 var_a0;
-    void *var_v1;
+    for (i = 0; i < count; i++) {
+        f32 dx = x - scene->views[i].x;
+        f32 dz = z - scene->views[i].z;
+        f32 gain = D_auto_80071540 / ((dx * dx + dz * dz) * D_80071538 + D_auto_80071540);
 
-    temp_v0 = gameModeGet();
-    var_v1 = D_801C9170;
-    var_f20 = 0.0f;
-    var_a0 = 0;
-    if (temp_v0 > 0) {
-        do {
-            temp_f0 = arg1 - ((Record80085C68A *)var_v1)->value5A8;
-            temp_f2 = arg2 - ((Record80085C68A *)var_v1)->value5A4;
-            temp_f0_2 = (f32) (1.0 / (((f64) ((temp_f0 * temp_f0) + (temp_f2 * temp_f2)) * D_80071538) + 1.0));
-            if (var_f20 < temp_f0_2) {
-                var_f20 = temp_f0_2;
-            }
-            var_a0 += 1;
-            var_v1 += 0x2C;
-        } while (var_a0 < temp_v0);
+        if (volume < gain) {
+            volume = gain;
+        }
     }
-    if (0.2 < (f64) var_f20) {
-        soundSetVolume(soundPlayEffectSlot(arg0, 0), (s16) (s32) (arg3 * var_f20 * 28672.0f));
+    if (D_auto_80071548 < volume) {
+        soundSetVolume(soundPlayEffectSlot(soundId, 0), (s16)(s32)(scale * volume * D_auto_80071550));
     }
 }
-#else
-INCLUDE_ASM("span_1000", objectComputeBoundingCorners);
-INCLUDE_ASM("span_1000", sceneQueuePointForVisibleViews);
-INCLUDE_ASM("span_1000", soundSetVolumeByNearestPlayer);
-INCLUDE_ASM("span_1000", soundPlayEffectByNearestPlayerDistance);
-#endif
 
 typedef struct Record80085D84A {
     f32 value00;

@@ -1676,18 +1676,6 @@ s32 unitUpdateDriveAuto(void *self, f32 *rawInput) {
     }
     return 0;
 }
-typedef struct Kinematics {
-    u8 reserved00[0xC];
-    f32 posX;
-    f32 posZ;
-    f32 velX;
-    f32 velZ;
-    f32 heading;
-    f32 value20;
-    u8 reserved24[0x18];
-} Kinematics;
-
-
 #define UNIT_F32(unit, offset) (*(f32 *)((u8 *)(unit) + (offset)))
 #define UNIT_S32(unit, offset) (*(s32 *)((u8 *)(unit) + (offset)))
 

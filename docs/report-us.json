@@ -1,22 +1,22 @@
 {
   "version": 2,
   "measures": {
-    "fuzzy_match_percent": 60.8323,
+    "fuzzy_match_percent": 60.8919,
     "total_code": "705412",
-    "matched_code": "270632",
-    "matched_code_percent": 38.3651,
+    "matched_code": "272928",
+    "matched_code_percent": 38.6906,
     "total_data": "137968",
     "matched_data": "0",
     "matched_data_percent": 0.0,
     "total_functions": 1736,
-    "matched_functions": 1394,
-    "matched_functions_percent": 80.2995,
-    "complete_code": "152400",
-    "complete_code_percent": 21.6044,
+    "matched_functions": 1402,
+    "matched_functions_percent": 80.7604,
+    "complete_code": "153704",
+    "complete_code_percent": 21.7893,
     "complete_data": "0",
     "complete_data_percent": 0.0,
     "total_units": 425,
-    "complete_units": 319
+    "complete_units": 320
   },
   "units": [
     {
@@ -2804,16 +2804,16 @@
     {
       "name": "game/sys_80076000/scene_visibility.c",
       "measures": {
-        "fuzzy_match_percent": 76.0269,
+        "fuzzy_match_percent": 77.0761,
         "total_code": "12200",
-        "matched_code": "7612",
-        "matched_code_percent": 62.3934,
+        "matched_code": "8180",
+        "matched_code_percent": 67.0492,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 27,
-        "matched_functions": 20,
-        "matched_functions_percent": 74.0741,
+        "matched_functions": 22,
+        "matched_functions_percent": 81.4815,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -2985,7 +2985,7 @@
         {
           "name": "soundSetVolumeByNearestPlayer",
           "size": "284",
-          "fuzzy_match_percent": 78.8732,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148031308"
           }
@@ -2993,7 +2993,7 @@
         {
           "name": "soundPlayEffectByNearestPlayerDistance",
           "size": "284",
-          "fuzzy_match_percent": 76.0563,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148031592"
           }
@@ -5226,16 +5226,16 @@
     {
       "name": "game/sys_80076000/unit_damage_events.c",
       "measures": {
-        "fuzzy_match_percent": 50.5155,
+        "fuzzy_match_percent": 50.9077,
         "total_code": "6120",
-        "matched_code": "752",
-        "matched_code_percent": 12.2876,
+        "matched_code": "992",
+        "matched_code_percent": 16.2092,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 14,
-        "matched_functions": 7,
-        "matched_functions_percent": 50.0,
+        "matched_functions": 8,
+        "matched_functions_percent": 57.1429,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -5263,7 +5263,7 @@
         {
           "name": "unitSpawnDebrisByType",
           "size": "240",
-          "fuzzy_match_percent": 90.0,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148134352"
           }
@@ -5368,16 +5368,16 @@
     {
       "name": "game/sys_80076000/unit_heading.c",
       "measures": {
-        "fuzzy_match_percent": 71.2134,
+        "fuzzy_match_percent": 74.1119,
         "total_code": "2152",
-        "matched_code": "868",
-        "matched_code_percent": 40.3346,
+        "matched_code": "1200",
+        "matched_code_percent": 55.7621,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 10,
-        "matched_functions": 7,
-        "matched_functions_percent": 70.0,
+        "matched_functions": 8,
+        "matched_functions_percent": 80.0,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -5421,7 +5421,7 @@
         {
           "name": "unitHeadingFromMotionVector",
           "size": "332",
-          "fuzzy_match_percent": 81.2121,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148138388"
           }
@@ -16162,22 +16162,22 @@
     {
       "name": "game/sys_80076000/text_draw_numbers.c",
       "measures": {
-        "fuzzy_match_percent": 72.5493,
+        "fuzzy_match_percent": 100.0,
         "total_code": "1304",
-        "matched_code": "384",
-        "matched_code_percent": 29.4479,
+        "matched_code": "1304",
+        "matched_code_percent": 100.0,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 5,
-        "matched_functions": 2,
-        "matched_functions_percent": 40.0,
-        "complete_code": "0",
-        "complete_code_percent": 0.0,
+        "matched_functions": 5,
+        "matched_functions_percent": 100.0,
+        "complete_code": "1304",
+        "complete_code_percent": 100.0,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 1,
-        "complete_units": 0
+        "complete_units": 1
       },
       "functions": [
         {
@@ -16191,7 +16191,7 @@
         {
           "name": "textDrawNumber",
           "size": "384",
-          "fuzzy_match_percent": 77.2487,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148554716"
           }
@@ -16207,7 +16207,7 @@
         {
           "name": "textDrawStringCentered",
           "size": "248",
-          "fuzzy_match_percent": 66.129,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148555344"
           }
@@ -16215,14 +16215,14 @@
         {
           "name": "textDrawLineCentered",
           "size": "288",
-          "fuzzy_match_percent": 35.2113,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148555592"
           }
         }
       ],
       "metadata": {
-        "complete": false,
+        "complete": true,
         "source_path": "src/game/sys_80076000/text_draw_numbers.c",
         "progress_categories": [
           "game"
@@ -16270,16 +16270,16 @@
     {
       "name": "game/sys_80076000/text_draw_lines_centered.c",
       "measures": {
-        "fuzzy_match_percent": 33.5659,
+        "fuzzy_match_percent": 36.2774,
         "total_code": "3480",
-        "matched_code": "816",
-        "matched_code_percent": 23.4483,
+        "matched_code": "1052",
+        "matched_code_percent": 30.2299,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 5,
-        "matched_functions": 2,
-        "matched_functions_percent": 40.0,
+        "matched_functions": 3,
+        "matched_functions_percent": 60.0,
         "complete_code": "0",
         "complete_code_percent": 0.0,
         "complete_data": "0",
@@ -16299,7 +16299,7 @@
         {
           "name": "textDrawStringRightAligned",
           "size": "236",
-          "fuzzy_match_percent": 71.1864,
+          "fuzzy_match_percent": 100.0,
           "metadata": {
             "virtual_address": "2148556580"
           }
@@ -16307,7 +16307,7 @@
         {
           "name": "textDrawGlyph",
           "size": "1132",
-          "fuzzy_match_percent": 8.046,
+          "fuzzy_match_percent": 10.3746,
           "metadata": {
             "virtual_address": "2148556816"
           }
@@ -24777,7 +24777,7 @@
     {
       "name": "sdk/libultra/code_8011ed84.c",
       "measures": {
-        "fuzzy_match_percent": 15.1467,
+        "fuzzy_match_percent": 5.9017,
         "total_code": "2668",
         "matched_code": "0",
         "matched_code_percent": 0.0,
@@ -24798,7 +24798,7 @@
         {
           "name": "audioVolumeRampRate",
           "size": "464",
-          "fuzzy_match_percent": 18.3406,
+          "fuzzy_match_percent": 13.1455,
           "metadata": {
             "virtual_address": "2148658564"
           }
@@ -24806,7 +24806,7 @@
         {
           "name": "audioVolumeRampApply",
           "size": "664",
-          "fuzzy_match_percent": 4.8048,
+          "fuzzy_match_percent": 2.2923,
           "metadata": {
             "virtual_address": "2148659028"
           }
@@ -24814,7 +24814,7 @@
         {
           "name": "audioAdvanceVolume",
           "size": "176",
-          "fuzzy_match_percent": 31.4607,
+          "fuzzy_match_percent": 17.5,
           "metadata": {
             "virtual_address": "2148659692"
           }
@@ -24822,7 +24822,7 @@
         {
           "name": "audioVoiceUpdateEnvelope",
           "size": "1364",
-          "fuzzy_match_percent": 16.9896,
+          "fuzzy_match_percent": 3.698,
           "metadata": {
             "virtual_address": "2148659868"
           }
@@ -26662,29 +26662,29 @@
       "id": "game",
       "name": "Game",
       "measures": {
-        "fuzzy_match_percent": 60.7196,
+        "fuzzy_match_percent": 60.8271,
         "total_code": "619876",
-        "matched_code": "220884",
-        "matched_code_percent": 35.6336,
+        "matched_code": "223180",
+        "matched_code_percent": 36.004,
         "total_data": "0",
         "matched_data": "0",
         "matched_data_percent": 100.0,
         "total_functions": 1426,
-        "matched_functions": 1128,
-        "matched_functions_percent": 79.1024,
-        "complete_code": "102692",
-        "complete_code_percent": 16.5665,
+        "matched_functions": 1136,
+        "matched_functions_percent": 79.6634,
+        "complete_code": "103996",
+        "complete_code_percent": 16.7769,
         "complete_data": "0",
         "complete_data_percent": 100.0,
         "total_units": 190,
-        "complete_units": 113
+        "complete_units": 114
       }
     },
     {
       "id": "sdk",
       "name": "SDK",
       "measures": {
-        "fuzzy_match_percent": 61.6497,
+        "fuzzy_match_percent": 61.3613,
         "total_code": "85536",
         "matched_code": "49748",
         "matched_code_percent": 58.1603,

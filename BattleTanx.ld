@@ -450,7 +450,7 @@ SECTIONS
         . = MAX(., 0x1908);
         src/span_1000/data_80072908.c.o(.rodata.D_80072908 .rdata.D_80072908);
         . = MAX(., 0x1980);
-        src/span_1000/data_80072908.c.o(.rodata.D_80072980 .rdata.D_80072980);
+        src/game/sys_80076000/unit_damage_events.c.o(.rodata .rdata);
         . = MAX(., 0x1988);
         src/span_1000/data_80072908.c.o(.rodata.D_80072988 .rdata.D_80072988);
         . = MAX(., 0x1A40);
@@ -1925,7 +1925,6 @@ SECTIONS
         src/game/sys_80076000/member_getter.c.o(.rodata .rdata);
         . = MAX(., 0x2D3A4);
         src/game/sys_80076000/unit_damage_events.c.o(.text);
-        src/game/sys_80076000/unit_damage_events.c.o(.rodata .rdata);
         . = MAX(., 0x2EB8C);
         src/game/sys_80076000/unit_heading.c.o(.text);
         src/game/sys_80076000/unit_heading.c.o(.rodata .rdata);

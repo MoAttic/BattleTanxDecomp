@@ -85,70 +85,34 @@ u16 vectorHeadingFromXZ(Unknown8009FCD0 *vec) {
     return angle;
 }
 
-#ifdef NON_MATCHING
-#include "game/mapped_calls.h"
+#include "game/vehicle_data.h"
 
-typedef struct Record8009FD94A {
-    u8 reserved00[0x14];
-    f32 value14;
-    f32 value18;
-} Record8009FD94A;
+u16 unitHeadingFromMotionVector(CombatUnit *unit, Kinematics *motion) {
+    f32 x = motion->velX;
+    f32 z = motion->velZ;
+    u16 travel;
+    u16 heading;
 
-typedef struct Record8009FD94B {
-    u8 reserved00[0x74];
-    f32 value74;
-    u8 reserved78[0x4];
-    f32 value7C;
-} Record8009FD94B;
-
-u16 unitHeadingFromMotionVector(void *arg0, void *arg1) {
-    Record8009FD94A *arg1Record = arg1;
-    Record8009FD94B *arg0Record = arg0;
-    f32 temp_f12;
-    f32 temp_f20;
-    f32 temp_f22;
-    s32 var_s0;
-    s32 var_s2;
-    s32 var_v0_2;
-    s32 var_v0_3;
-    s32 var_v1;
-    u16 temp_s1;
-    u16 var_v0;
-
-    temp_f22 = arg1Record->value14;
-    temp_f20 = arg1Record->value18;
-    var_v0_2 = 1;
-    if (temp_f22 != 0.0f) {
-        var_v0_2 = 0;
-    }
-    var_v1 = 1;
-    if (temp_f20 != 0.0f) {
-        var_v1 = 0;
-    }
-    var_s2 = 0;
-    if (!(var_v0_2 & var_v1)) {
-        temp_f12 = temp_f20 / sqrtf((temp_f22 * temp_f22) + (temp_f20 * temp_f20));
-        if (temp_f22 < 0.0f) {
-            var_v0_3 = -angleFromRadiansLookup(temp_f12);
-        } else {
-            var_v0_3 = angleFromRadiansLookup(temp_f12);
-        }
-        var_s2 = var_v0_3 & 0xFFFF;
-    }
-    if (arg0Record->value74 < 0.0f) {
-        var_s0 = -angleFromRadiansLookup(arg0Record->value7C);
+    if ((x == 0.0f) & (z == 0.0f)) {
+        travel = 0;
     } else {
-        var_s0 = angleFromRadiansLookup(arg0Record->value7C);
+        f32 cosine = z / sqrtf(x * x + z * z);
+        s32 angle = (u16)(x < 0.0f ? -angleFromRadiansLookup(cosine) : angleFromRadiansLookup(cosine));
+
+        travel = angle;
     }
-    temp_s1 = var_s0 & 0xFFFF;
-    var_v0 = temp_s1;
-    if ((u32) (angleDistance(var_s2 & 0xFFFF, temp_s1) & 0xFFFF) >= 0x4001U) {
-        var_v0 = (var_s0 + 0x8000) & 0xFFFF;
+    if (unit->matrix.matrix[2][0] < 0.0f) {
+        heading = -angleFromRadiansLookup(unit->matrix.matrix[2][2]);
+    } else {
+        heading = angleFromRadiansLookup(unit->matrix.matrix[2][2]);
     }
-    return var_v0;
+    if (angleDistance(travel, heading) > 0x4000) {
+        return (u16)(heading + 0x8000);
+    }
+    return heading;
 }
 
-#include "game/vehicle_data.h"
+#ifdef NON_MATCHING
 #include "shared/bt_span_1000_code_80107168.h"
 
 s32 unitUpdateSpatialBox(Unknown800A75EC *entity, s32 a, s32 b, u16 angle) {
@@ -195,7 +159,6 @@ s32 unitUpdateSpatialBox(Unknown800A75EC *entity, s32 a, s32 b, u16 angle) {
     return 1;
 }
 #else
-INCLUDE_ASM("span_1000", unitHeadingFromMotionVector);
 INCLUDE_ASM("span_1000", unitUpdateSpatialBox);
 #endif
 #include "shared/bt_span_1000_code_8007a470.h"

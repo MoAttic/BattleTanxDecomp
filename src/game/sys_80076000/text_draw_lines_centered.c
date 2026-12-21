@@ -48,44 +48,32 @@ void textDrawLinesCentered(void *context, u8 *text, s32 lineCount, s32 lineHeigh
     }
 }
 
+void textDrawStringRightAligned(void *context, u8 *text, s32 right, s32 y) {
+    u8 *p = text;
+    s32 width = 0;
+    s32 c;
+
+    while ((c = *p++) != 0) {
+        if (c == ' ') {
+            width += (s32)((D_803B75A0 * 3) * D_803AAD90);
+        } else {
+            c = *(D_803AAD98 + c + 0x18);
+            if (c != 0xFF) {
+                width += (s32)(*(D_803AAD98 + (c << 2) + 0x9A) * D_803AAD90);
+            }
+        }
+    }
+    D_803AAD8C = y;
+    D_803AAD88 = right - width;
+    while ((c = *text++) != 0) {
+        textDrawGlyph(context, c);
+    }
+}
+
 #ifdef NON_MATCHING
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "span_1000/code_800e9538.h"
-void textDrawStringRightAligned(void *arg0, u8 *arg1, s32 arg2, s32 arg3) {
-    f32 var_f0;
-    s32 var_a0;
-    u8 *var_s0;
-    u8 *var_t0;
-    s32 temp_a1;
-    s32 temp_a1_2;
-    s32 var_a1;
-
-    var_s0 = arg1;
-    var_a1 = *var_s0;
-    var_a0 = 0;
-    var_t0 = var_s0 + 1;
-    while (var_a1 != 0) {
-        if (var_a1 == 0x20) {
-            var_f0 = (f32) (D_803B75A0 * 3) * D_803AAD90;
-            var_a0 += (s32) var_f0;
-        } else {
-            temp_a1 = (*(u8 *)((u8 *)(&D_803AAD98[var_a1]) + 0x18));
-            if (temp_a1 != 0xFF) {
-                var_f0 = (f32) (*(u8 *)((u8 *)((D_803AAD98 + (temp_a1 * 4))) + 0x9A)) * D_803AAD90;
-                var_a0 += (s32) var_f0;
-            }
-        }
-        var_a1 = *var_t0;
-        var_t0 += 1;
-    }
-    D_803AAD8C = arg3;
-    D_803AAD88 = arg2 - var_a0;
-    while ((temp_a1_2 = *var_s0++) != 0) {
-        textDrawGlyph(arg0, temp_a1_2);
-    }
-}
-
 #include "game/world_data.h"
 
 static void emitFontTile(void **list, u8 *glyph, f64 scaleS, f64 scaleT, f32 stepS, f32 stepT) {
@@ -123,7 +111,7 @@ static void emitFontTile(void **list, u8 *glyph, f64 scaleS, f64 scaleT, f32 ste
     *list = cmd;
 }
 
-void textDrawGlyph(void *context, u8 ch) {
+void textDrawGlyph(void *context, s32 ch) {
     u8 index, *glyph;
 
     D_803B75A8++;
@@ -163,7 +151,6 @@ void textDrawGlyphDigit(void **displayList, u8 ch) {
     }
 }
 #else
-INCLUDE_ASM("span_1000", textDrawStringRightAligned);
 INCLUDE_ASM("span_1000", textDrawGlyph);
 INCLUDE_ASM("span_1000", textDrawGlyphDigit);
 #endif
