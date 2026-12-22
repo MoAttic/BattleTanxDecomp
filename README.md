@@ -1,8 +1,4 @@
-<p align="center">
-  <a href="https://ko-fi.com/moalawi">
-    <img src="https://img.shields.io/badge/Support%20me%20on%20Ko--fi-f57873?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Support me on Ko-fi">
-  </a>
-</p>
+<p align="center"><a href="https://ko-fi.com/moalawi"><img src="https://img.shields.io/badge/Support%20me%20on%20Ko--fi-f57873?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Support me on Ko-fi"></a></p>
 
 # BattleTanx decompilation
 
@@ -17,8 +13,9 @@ A matching decompilation of *BattleTanx* for the Nintendo 64.
 
 <a href="https://itsmo.me/attic/cake-unbake/nbx/"><img src="docs/Artifacts/overview-us.svg" width="720"></a>
 
-us (NUS-NBXE-0, North America). NTSC release. SHA256 `c5b7cf3523de025e3f18e2c8df2deb0eced5613e7c46cb8c6c5a4f22644ead3f`
-<pre><code>code      [███████▒▒▒▒▒▒▒▒▒▒▒▒░]  38.79% (~98.22%)  278,632 of 718,160</code><br><code>data      [░░░░░░░░░░░░░░░░░░░░]   0.00%  0 of 137,968</code><br><code>functions [████████████████▒▒▒▒]  81.50% (~100.00%)  1,415 of 1,736</code><br><code>blobs     [░░░░░░░░░░░░░░░░░░░░]   0.00%  0 of 7,528,384</code></pre>
+| us (NUS-NBXE-0, North America). NTSC release. SHA256 `c5b7cf3523de025e3f18e2c8df2deb0eced5613e7c46cb8c6c5a4f22644ead3f` |
+|---|
+| <pre><code>code      [███████▒▒▒▒▒▒▒▒▒▒▒▒░]  38.79% (~98.22%)  278,632 of 718,160</code><br><code>data      [░░░░░░░░░░░░░░░░░░░░]   0.00%  0 of 137,968</code><br><code>functions [████████████████▒▒▒▒]  81.50% (~100.00%)  1,415 of 1,736</code><br><code>blobs     [░░░░░░░░░░░░░░░░░░░░]   0.00%  0 of 7,528,384</code></pre> |
 <!-- /progress -->
 
 ## Development & Contributions
