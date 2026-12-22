@@ -18,12 +18,6 @@ A matching decompilation of *BattleTanx* for the Nintendo 64.
 | <pre><code>code      [███████▒▒▒▒▒▒▒▒▒▒▒▒░]  38.79% (~98.22%)  278,632 of 718,160</code><br><code>data      [░░░░░░░░░░░░░░░░░░░░]   0.00%  0 of 137,968</code><br><code>functions [████████████████▒▒▒▒]  81.50% (~100.00%)  1,415 of 1,736</code><br><code>blobs     [░░░░░░░░░░░░░░░░░░░░]   0.00%  0 of 7,528,384</code></pre> |
 <!-- /progress -->
 
-## Development & Contributions
-
-Contributions and corrections are welcome. Run `make check` before opening a pull request.
-
-For detailed instructions please see [CONTRIBUTING.md](CONTRIBUTING.md).
-
 ## License
 
 [CC0 1.0](LICENSE)
