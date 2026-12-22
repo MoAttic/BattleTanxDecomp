@@ -61,6 +61,7 @@
    "version": "us"
   }
  ],
+ "docs": "docs/Artifacts",
  "plugin": "n64",
  "project": "BattleTanx",
  "schema": 2
