@@ -305,6 +305,12 @@ Page: [GameFrameLists](GameFrameLists)
 - [GameFrameLists struct FrameSlot](GameFrameLists#struct-frameslot): No docblock yet.
 - [GameFrameLists struct FrameLists](GameFrameLists#struct-framelists): No docblock yet.
 
+## include/game/frame_state.h
+
+Page: [FrameState](FrameState)
+
+- [FrameState gameLoadStageAssets](FrameState#gameloadstageassets): Load the asset set of the current stage.
+
 ## include/game/horizontal_length.h
 
 Page: [HorizontalLength](HorizontalLength)
@@ -338,6 +344,8 @@ Page: [Sys80076000](Sys80076000)
 - [Sys80076000 struct DmaRegion](Sys80076000#struct-dmaregion): No docblock yet.
 - [Sys80076000 struct Obj80137A3C](Sys80076000#struct-obj80137a3c): No docblock yet.
 - [Sys80076000 struct FrameVertexSource](Sys80076000#struct-framevertexsource): No docblock yet.
+- [Sys80076000 sceneQueueModelPartsForViews](Sys80076000#scenequeuemodelpartsforviews): Queue the parts of a model for the views its mask selects.
+- [Sys80076000 tableInsertDefaultLimit](Sys80076000#tableinsertdefaultlimit): Queue model parts for every view with the default view mask.
 
 ## include/game/sys_8011c210.h
 

@@ -149,10 +149,14 @@ No docblock yet.
 ### tableInsertDefaultLimit
 
 ```c
-void tableInsertDefaultLimit(void *table, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+void tableInsertDefaultLimit(void *table, s32 model, s32 view, s32 fixed, s32 layer, s32 frame, s32 source, s32 count);
 ```
 
-No docblock yet.
+Queue model parts for every view with the default view mask.
+
+Behavior:
+
+- Forward the arguments to sceneQueueModelPartsForViews with the mask 0xF.
 
 ### sceneQueueSphereForVisibleViews
 

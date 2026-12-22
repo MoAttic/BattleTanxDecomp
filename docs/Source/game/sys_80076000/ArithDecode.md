@@ -240,6 +240,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [BtPlayer](BtPlayer), [BtRomAssets](BtRomAssets), [BtSpan1000Code8007A470](BtSpan1000Code8007A470), [BtUnit](BtUnit), [Code8007A470](Code8007A470), [Code800E9538](Code800E9538), [MappedData](MappedData), [Sys80076000](Sys80076000)
+- Uses: [BtPlayer](BtPlayer), [BtRomAssets](BtRomAssets), [BtSpan1000Code8007A470](BtSpan1000Code8007A470), [BtUnit](BtUnit), [Code8007A470](Code8007A470), [Code800E9538](Code800E9538), [FrameState](FrameState), [MappedData](MappedData), [Sys80076000](Sys80076000)
 - Used By: none
 - Related Blobs: none

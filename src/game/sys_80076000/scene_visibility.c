@@ -547,9 +547,14 @@ void sceneQueueDrawForVisibleViews(s32 scene, s32 arg1, s32 arg2, s32 arg3, s32 
 
 #include "game/sys_80076000.h"
 
-void tableInsertDefaultLimit(void *table, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6,
-                              s32 a7) {
-    sceneQueueModelPartsForViews(table, a1, a2, a3, a4, a5, a6, a7, 0xF);
+/**
+ * Queue model parts for every view with the default view mask.
+ *
+ * @behavior Forward the arguments to sceneQueueModelPartsForViews with the mask 0xF.
+ */
+void tableInsertDefaultLimit(void *table, s32 model, s32 view, s32 fixed, s32 layer, s32 frame, s32 source,
+                             s32 count) {
+    sceneQueueModelPartsForViews(table, model, view, fixed, layer, frame, source, count, 0xF);
 }
 
 #ifdef NON_MATCHING

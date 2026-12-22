@@ -18,7 +18,11 @@ None.
 s32 sceneClipEdgeToView(s32 a, s32 b, s32 c, s32 d, s32 view, s32 *x0, s32 *d0, s32 *x1, s32 *d1);
 ```
 
-No docblock yet.
+Clip one edge to the frustum of a view.
+
+Behavior:
+
+- Project both edge ends into the view, classify them against the side planes and return nonzero with the clipped span and depths when any part of the edge is visible.
 
 ---
 

@@ -32,6 +32,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [Sys80076000](Sys80076000)
+- Uses: [BtCommonTypesD507C48987Bb](BtCommonTypesD507C48987Bb), [BtSpan1000Code80091A60](BtSpan1000Code80091A60), [Sys80076000](Sys80076000)
 - Used By: none
 - Related Blobs: none

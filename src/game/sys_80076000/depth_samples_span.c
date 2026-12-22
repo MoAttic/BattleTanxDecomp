@@ -4,65 +4,71 @@
 #include "shared/bt_span_1000_code_800824e4.h"
 #include "shared/bt_span_1000_code_8008011c.h"
 
+/**
+ * Write depth samples along the rectangle edges that face a view.
+ *
+ * @behavior Compare the view position with the rectangle, clip each facing edge to the view and write the clipped
+ * span as depth samples.
+ */
 void sceneDrawRectEdgesForView(s32 x0, s32 z0, s32 x1, s32 z1, s32 arg4, s32 arg5, s32 key) {
     SceneView *zone;
     s32 cx;
     s32 cz;
-    s32 v0;
-    s32 v1;
-    s32 v2;
-    s32 v3;
+    s32 clipX0;
+    s32 clipZ0;
+    s32 clipX1;
+    s32 clipZ1;
 
     zone = &sceneGet()->views[key];
     cx = zone->x;
     cz = zone->z;
     if (cx < x0) {
         if (cz < z0) {
-            if (sceneClipEdgeToView(x0, z0, x1, z0, key, &v0, &v1, &v2, &v3)) {
-                depthSamplesWriteRect(v0, v1, v2, v3, arg4, arg5, key);
+            if (sceneClipEdgeToView(x0, z0, x1, z0, key, &clipX0, &clipZ0, &clipX1, &clipZ1)) {
+                depthSamplesWriteRect(clipX0, clipZ0, clipX1, clipZ1, arg4, arg5, key);
             }
-            if (sceneClipEdgeToView(x0, z0, x0, z1, key, &v0, &v1, &v2, &v3)) {
-                depthSamplesWriteRect(v0, v1, v2, v3, arg4, arg5, key);
+            if (sceneClipEdgeToView(x0, z0, x0, z1, key, &clipX0, &clipZ0, &clipX1, &clipZ1)) {
+                depthSamplesWriteRect(clipX0, clipZ0, clipX1, clipZ1, arg4, arg5, key);
             }
         } else if (z1 < cz) {
-            if (sceneClipEdgeToView(x0, z0, x0, z1, key, &v0, &v1, &v2, &v3)) {
-                depthSamplesWriteRect(v0, v1, v2, v3, arg4, arg5, key);
+            if (sceneClipEdgeToView(x0, z0, x0, z1, key, &clipX0, &clipZ0, &clipX1, &clipZ1)) {
+                depthSamplesWriteRect(clipX0, clipZ0, clipX1, clipZ1, arg4, arg5, key);
             }
-            if (sceneClipEdgeToView(x0, z1, x1, z1, key, &v0, &v1, &v2, &v3)) {
-                depthSamplesWriteRect(v0, v1, v2, v3, arg4, arg5, key);
+            if (sceneClipEdgeToView(x0, z1, x1, z1, key, &clipX0, &clipZ0, &clipX1, &clipZ1)) {
+                depthSamplesWriteRect(clipX0, clipZ0, clipX1, clipZ1, arg4, arg5, key);
             }
         } else {
-            if (sceneClipEdgeToView(x0, z0, x0, z1, key, &v0, &v1, &v2, &v3)) {
-                depthSamplesWriteRect(v0, v1, v2, v3, arg4, arg5, key);
+            if (sceneClipEdgeToView(x0, z0, x0, z1, key, &clipX0, &clipZ0, &clipX1, &clipZ1)) {
+                depthSamplesWriteRect(clipX0, clipZ0, clipX1, clipZ1, arg4, arg5, key);
             }
         }
     } else if (x1 < cx) {
         if (cz < z0) {
-            if (sceneClipEdgeToView(x0, z0, x1, z0, key, &v0, &v1, &v2, &v3)) {
-                depthSamplesWriteRect(v0, v1, v2, v3, arg4, arg5, key);
+            if (sceneClipEdgeToView(x0, z0, x1, z0, key, &clipX0, &clipZ0, &clipX1, &clipZ1)) {
+                depthSamplesWriteRect(clipX0, clipZ0, clipX1, clipZ1, arg4, arg5, key);
             }
-            if (sceneClipEdgeToView(x1, z0, x1, z1, key, &v0, &v1, &v2, &v3)) {
-                depthSamplesWriteRect(v0, v1, v2, v3, arg4, arg5, key);
+            if (sceneClipEdgeToView(x1, z0, x1, z1, key, &clipX0, &clipZ0, &clipX1, &clipZ1)) {
+                depthSamplesWriteRect(clipX0, clipZ0, clipX1, clipZ1, arg4, arg5, key);
             }
         } else if (z1 < cz) {
-            if (sceneClipEdgeToView(x1, z0, x1, z1, key, &v0, &v1, &v2, &v3)) {
-                depthSamplesWriteRect(v0, v1, v2, v3, arg4, arg5, key);
+            if (sceneClipEdgeToView(x1, z0, x1, z1, key, &clipX0, &clipZ0, &clipX1, &clipZ1)) {
+                depthSamplesWriteRect(clipX0, clipZ0, clipX1, clipZ1, arg4, arg5, key);
             }
-            if (sceneClipEdgeToView(x1, z1, x0, z1, key, &v0, &v1, &v2, &v3)) {
-                depthSamplesWriteRect(v0, v1, v2, v3, arg4, arg5, key);
+            if (sceneClipEdgeToView(x1, z1, x0, z1, key, &clipX0, &clipZ0, &clipX1, &clipZ1)) {
+                depthSamplesWriteRect(clipX0, clipZ0, clipX1, clipZ1, arg4, arg5, key);
             }
         } else {
-            if (sceneClipEdgeToView(x1, z0, x1, z1, key, &v0, &v1, &v2, &v3)) {
-                depthSamplesWriteRect(v0, v1, v2, v3, arg4, arg5, key);
+            if (sceneClipEdgeToView(x1, z0, x1, z1, key, &clipX0, &clipZ0, &clipX1, &clipZ1)) {
+                depthSamplesWriteRect(clipX0, clipZ0, clipX1, clipZ1, arg4, arg5, key);
             }
         }
     } else if (cz < z0) {
-        if (sceneClipEdgeToView(x0, z0, x1, z0, key, &v0, &v1, &v2, &v3)) {
-            depthSamplesWriteRect(v0, v1, v2, v3, arg4, arg5, key);
+        if (sceneClipEdgeToView(x0, z0, x1, z0, key, &clipX0, &clipZ0, &clipX1, &clipZ1)) {
+            depthSamplesWriteRect(clipX0, clipZ0, clipX1, clipZ1, arg4, arg5, key);
         }
     } else if (z1 < cz) {
-        if (sceneClipEdgeToView(x0, z1, x1, z1, key, &v0, &v1, &v2, &v3)) {
-            depthSamplesWriteRect(v0, v1, v2, v3, arg4, arg5, key);
+        if (sceneClipEdgeToView(x0, z1, x1, z1, key, &clipX0, &clipZ0, &clipX1, &clipZ1)) {
+            depthSamplesWriteRect(clipX0, clipZ0, clipX1, clipZ1, arg4, arg5, key);
         }
     }
 }

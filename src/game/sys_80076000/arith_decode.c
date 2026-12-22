@@ -1,4 +1,4 @@
-#include "game/frame_calls.h"
+#include "game/frame_state.h"
 #include "game/frame_state.h"
 #include "ultra64.h"
 #include "game/sys_80076000.h"

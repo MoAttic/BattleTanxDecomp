@@ -64,7 +64,11 @@ No docblock yet.
 void colorScaleClamped(u8 *arg0, f32 arg1);
 ```
 
-No docblock yet.
+Scale three colour bytes by a factor and clamp each to 255.
+
+Behavior:
+
+- Multiply the bytes at offsets 0xC, 0xD and 0xE by the scale, cap each product at 255 and store the results back in place.
 
 ### vertexColorsScale
 

@@ -3,35 +3,41 @@
 #include "game/sys_80076000.h"
 #include <ultra64.h>
 
+/**
+ * Scale three colour bytes by a factor and clamp each to 255.
+ *
+ * @behavior Multiply the bytes at offsets 0xC, 0xD and 0xE by the scale, cap each product at 255 and store the
+ * results back in place.
+ */
 void colorScaleClamped(u8 *arg0, f32 arg1) {
-    f32 t;
-    f32 t2;
-    f32 t3;
-    u32 v;
-    u32 w;
-    u32 x;
+    f32 redScaled;
+    f32 greenScaled;
+    f32 blueScaled;
+    u32 red;
+    u32 green;
+    u32 blue;
 
-    t = arg0[0xC] * arg1;
-    if (t > 255.0f) {
-        v = 255;
+    redScaled = arg0[0xC] * arg1;
+    if (redScaled > 255.0f) {
+        red = 255;
     } else {
-        v = t;
+        red = redScaled;
     }
-    t2 = arg0[0xD] * arg1;
-    arg0[0xC] = v;
-    if (t2 > 255.0f) {
-        w = 255;
+    greenScaled = arg0[0xD] * arg1;
+    arg0[0xC] = red;
+    if (greenScaled > 255.0f) {
+        green = 255;
     } else {
-        w = t2;
+        green = greenScaled;
     }
-    t3 = arg0[0xE] * arg1;
-    arg0[0xD] = w;
-    if (t3 > 255.0f) {
-        x = 255;
+    blueScaled = arg0[0xE] * arg1;
+    arg0[0xD] = green;
+    if (blueScaled > 255.0f) {
+        blue = 255;
     } else {
-        x = t3;
+        blue = blueScaled;
     }
-    arg0[0xE] = x;
+    arg0[0xE] = blue;
 }
 
 INCLUDE_RODATA("span_1000", D_800716F8);

@@ -18,7 +18,11 @@ None.
 void sceneDrawRectEdgesForView(s32 x0, s32 z0, s32 x1, s32 z1, s32 arg4, s32 arg5, s32 key);
 ```
 
-No docblock yet.
+Write depth samples along the rectangle edges that face a view.
+
+Behavior:
+
+- Compare the view position with the rectangle, clip each facing edge to the view and write the clipped span as depth samples.
 
 ### depthSamplesClipRectWrite
 

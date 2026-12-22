@@ -1160,10 +1160,20 @@ extern f32 D_8007558C;
 extern u16 D_80142CC0;
 void frameEmitQuad(s32 unused, f32 (*v)[3]);
 
-extern void sceneQueueModelPartsForViews(void *table, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6,
-                                 s32 a7, s32 mask);
-void tableInsertDefaultLimit(void *table, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6,
-                              s32 a7);
+/**
+ * Queue the parts of a model for the views its mask selects.
+ *
+ * @behavior Walk the scene views chosen by the mask and queue the model parts of each one for drawing.
+ */
+extern void sceneQueueModelPartsForViews(void *table, s32 model, s32 view, s32 fixed, s32 layer, s32 frame,
+                                         s32 source, s32 count, s32 mask);
+/**
+ * Queue model parts for every view with the default view mask.
+ *
+ * @behavior Forward the arguments to sceneQueueModelPartsForViews with the mask 0xF.
+ */
+void tableInsertDefaultLimit(void *table, s32 model, s32 view, s32 fixed, s32 layer, s32 frame, s32 source,
+                             s32 count);
 
 extern Quad2f D_80071E64;
 void quadOffsetFromOrigin(struct PolygonPoint *origin, struct PolygonPoint *out);

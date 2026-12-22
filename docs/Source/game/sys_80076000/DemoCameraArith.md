@@ -78,6 +78,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [BtRecords](BtRecords), [MappedData](MappedData), [Sys80076000](Sys80076000)
+- Uses: [BtRecords](BtRecords), [FrameState](FrameState), [MappedData](MappedData), [Sys80076000](Sys80076000)
 - Used By: none
 - Related Blobs: none

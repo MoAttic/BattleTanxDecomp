@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](EffectColors) | [Up](Home) | [Next](HorizontalLength)
+[Prev](EffectColors) | [Up](Home) | [Next](FrameState)
 
 # GameFrameLists
 

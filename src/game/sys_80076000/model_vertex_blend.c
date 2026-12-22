@@ -370,22 +370,26 @@ void effectScaleExtents(Unknown8009249C *effect)
 }
 #include "shared/bt_span_1000_code_80091a60.h"
 #include "shared/bt_span_1000_code_80107168.h"
-/* Scale the query box, collect nearby results, and dispatch their callbacks. */
+/**
+ * Run the callbacks of every result near a query object.
+ *
+ * @behavior Scale the query box, collect nearby results and dispatch their callbacks.
+ */
 void objectQueryRunCallbacks(QueryObject *object) {
     QueryWork work;
     int i;
-    float f0, f1, f2, f3, f4;
+    float scaledBox3, scaledBox4, scaledBox5, scaledBox6, scaledBox7;
     work.box = D_803B8254[object->index].box;
-    f0 = work.box.values[3] * D_80071EA0;
-    f1 = work.box.values[4] * D_80071EA0;
-    f2 = work.box.values[5] * D_80071EA0;
-    f3 = work.box.values[6] * D_80071EA0;
-    f4 = work.box.values[7] * D_80071EA0;
-    work.box.values[3] = (int)f0;
-    work.box.values[4] = (int)f1;
-    work.box.values[5] = (int)f2;
-    work.box.values[6] = (int)f3;
-    work.box.values[7] = (int)f4;
+    scaledBox3 = work.box.values[3] * D_80071EA0;
+    scaledBox4 = work.box.values[4] * D_80071EA0;
+    scaledBox5 = work.box.values[5] * D_80071EA0;
+    scaledBox6 = work.box.values[6] * D_80071EA0;
+    scaledBox7 = work.box.values[7] * D_80071EA0;
+    work.box.values[3] = (int)scaledBox3;
+    work.box.values[4] = (int)scaledBox4;
+    work.box.values[5] = (int)scaledBox5;
+    work.box.values[6] = (int)scaledBox6;
+    work.box.values[7] = (int)scaledBox7;
     spatialQueryBox(&work.box, 0x20, work.results, &work.count);
     for (i = 0; i < work.count; i++) {
         if ((u32)work.results[i] >= 4 && D_802C3804[work.results[i]->kind].callback != 0) {

@@ -9,7 +9,9 @@
 
 #include "shared/bt_span_1000_code_800a8940.h"
 #include "game/sys_80076000.h"
-#include "game/sys_801121e0.h"
+#include "shared/audio_callbacks.h"
+#include "shared/bt_span_1000_code_80091a60.h"
+#include "shared/bt_common_types_d507c48987bb.h"
 #include "shared/bt_menu_render.h"
 #include "span_1000/code_80077930.h"
 #include "span_1000/code_80094704.h"
@@ -136,7 +138,6 @@ INCLUDE_ASM("span_1000", controllerPollReadData);
 #endif
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-#include "game/sys_801121e0.h"
 void controllerSendWakeMessage(void)
 {
     s32 message = 0;
@@ -171,7 +172,6 @@ void rumbleStart(s32 slot, s32 value, s32 param, s32 period)
 
 #include "game/sys_80076000.h"
 #include "span_1000/code_80077930.h"
-#include "game/sys_801121e0.h"
 
 
 void controllerMarkSlotConnected(s32 arg0) {
@@ -199,7 +199,6 @@ void controllerPakRefreshAll(void) {
 
 #include "shared/bt_span_1000_code_800a8940.h"
 #include "game/sys_80076000.h"
-#include "game/sys_801121e0.h"
 #include "span_1000/code_80077930.h"
 #include "span_1000/code_80094704.h"
 
@@ -291,7 +290,6 @@ s32 controllerFirstConnectedIndex(void)
     return found;
 }
 #include "game/sys_80076000.h"
-#include "game/sys_801121e0.h"
 #include "span_1000/code_80077930.h"
 
 s32 controllerPakProbe(s32 channel)
@@ -405,7 +403,6 @@ s32 controllerPakWritePageVerified(s32 arg0, s32 arg1, s32 *arg2) {
     return status;
 }
 #include "game/sys_80076000.h"
-#include "game/sys_801121e0.h"
 #include "span_1000/code_80077930.h"
 
 s32 controllerStatusLocked(s32 channel)

@@ -192,6 +192,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [AiCommands](AiCommands), [BtRecords](BtRecords), [Code80077930](Code80077930), [Code80094704](Code80094704), [Code800E9538](Code800E9538), [MappedData](MappedData), [Sys80076000](Sys80076000)
+- Uses: [AiCommands](AiCommands), [BtCommonTypesD507C48987Bb](BtCommonTypesD507C48987Bb), [BtRecords](BtRecords), [BtSpan1000Code80091A60](BtSpan1000Code80091A60), [Code80077930](Code80077930), [Code80094704](Code80094704), [Code800E9538](Code800E9538), [MappedData](MappedData), [Sys80076000](Sys80076000)
 - Used By: none
 - Related Blobs: none

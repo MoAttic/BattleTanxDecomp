@@ -2,7 +2,7 @@
 #include "include_asm.h"
 
 #ifdef NON_MATCHING
-#include "sdk/decimal_data.h"
+#include "sdk/format_data.h"
 #include <ultra64.h>
 #include "sdk/device_state.h"
 

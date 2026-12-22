@@ -38,11 +38,12 @@
   - [DepthSamples](DepthSamples): 1 type, 0 functions
   - [EffectColors](EffectColors): 0 types, 1 function
   - [GameFrameLists](GameFrameLists): 2 types, 0 functions
+  - [FrameState](FrameState): 0 types, 1 function
   - [HorizontalLength](HorizontalLength): 0 types, 1 function
   - [MappedData](MappedData): 1 type, 0 functions
   - [OffsetEffect](OffsetEffect): 2 types, 0 functions
   - [SavedSettings](SavedSettings): 2 types, 0 functions
-  - [Sys80076000](Sys80076000): 3 types, 0 functions
+  - [Sys80076000](Sys80076000): 3 types, 2 functions
   - [Sys8011C210](Sys8011C210): 8 types, 0 functions
   - [VehicleData](VehicleData): 1 type, 0 functions
   - [ViewInput](ViewInput): 1 type, 0 functions

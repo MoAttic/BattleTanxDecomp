@@ -184,7 +184,11 @@ No docblock yet.
 void objectQueryRunCallbacks(QueryObject *object);
 ```
 
-No docblock yet.
+Run the callbacks of every result near a query object.
+
+Behavior:
+
+- Scale the query box, collect nearby results and dispatch their callbacks.
 
 ### effectKind05Update
 

@@ -1,6 +1,8 @@
 #include "include_asm.h"
 
-#include "game/sys_801121e0.h"
+#include "shared/audio_callbacks.h"
+#include "shared/bt_span_1000_code_80091a60.h"
+#include "shared/bt_common_types_d507c48987bb.h"
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 

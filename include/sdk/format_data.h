@@ -19,6 +19,7 @@ typedef struct {
     u8 modifier;
 } FormatState;
 
+extern u8 D_80075FF0;
 extern s32 D_80075FA0;
 extern s32 D_80075FE8;
 extern f64 D_80075FF8;

@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](GameFrameLists) | [Up](Home) | [Next](MappedData)
+[Prev](FrameState) | [Up](Home) | [Next](MappedData)
 
 # HorizontalLength
 
