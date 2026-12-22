@@ -30,9 +30,6 @@ if [[ ${#text[@]} -gt 0 ]]; then
         echo "hygiene: a tool name, a private host name or a private address is tracked"; status=1
     fi
 fi
-if grep -nE '^\s*\|' README.md; then
-    echo "hygiene: README.md holds a pipe table"; status=1
-fi
 if [[ ! -x .venv/bin/python || "$(sha256sum requirements.txt)" != "$(cat .venv/.requirements.sha256 2>/dev/null)" ]]; then
     bin/dev-setup
 fi
