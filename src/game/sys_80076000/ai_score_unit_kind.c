@@ -19,6 +19,12 @@ INCLUDE_RODATA("span_1000", D_80074864);
 INCLUDE_RODATA("span_1000", D_8007486C);
 INCLUDE_RODATA("span_1000", D_80074870);
 INCLUDE_RODATA("span_1000", D_80074878);
+/**
+ * Score a unit by its path distance in the current unit state.
+ *
+ * @behavior For the move states 6 and 7 measure the approximate distance to the target point and return the path
+ * score, for state 5 return the score constant when the unit leader belongs to a team and for other states return 0.
+ */
 f32 aiScoreUnitPathDistance(struct ResetState *context) {
     struct {
         f32 start[2];
@@ -68,7 +74,7 @@ checkPath:
         goto checkPath;
     case 5:
         result = 0.0f;
-        if (((u8 *)unit->reserved0B0)[5]) {
+        if (((CombatUnit *)unit->reserved0B0)->team) {
             result = D_auto_80074868;
         }
         return result;

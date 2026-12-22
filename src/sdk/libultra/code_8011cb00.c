@@ -1,5 +1,10 @@
 #include "game/sys_8011c210.h"
 
+/**
+ * Set the pitch of the current sound slot.
+ *
+ * @behavior Post a pitch event with the new pitch for the current slot on the event queue of the sound player.
+ */
 void soundPlayerSetPitch(SlotTable *player, f32 arg1) {
     AudioQueueEvent event;
     Slot *slots = player->slots;
@@ -7,5 +12,5 @@ void soundPlayerSetPitch(SlotTable *player, f32 arg1) {
     event.type = 4;
     event.payload.sound.slot = (s32)&slots[player->current];
     event.payload.sound.value.pitch = arg1;
-    audioPostEvent((u8 *)player + 0x14, &event.type, 0);
+    audioPostEvent((u8 *)&((ALSndPlayer *)player)->evtq, &event.type, 0);
 }

@@ -707,6 +707,12 @@ void unitReferenceGetPosition(UnitReference *reference, f32 position[3]) {
 #ifdef NON_MATCHING
 #include "game/contact_data.h"
 
+/**
+ * Handle an event sent to a kind 00 effect that follows a unit.
+ *
+ * @behavior Pass damage events to the damage handler. For unit transform events copy the unit angles, its position
+ * or its saved matrix into the reply by the requested kind. Other events do nothing.
+ */
 void effectKind00Event(void *arg0, QueryObject *arg1, u32 arg2, void *arg3, f32 (*arg4)[4]) {
     f32 sp10;
     f32 sp14;
@@ -730,7 +736,7 @@ void effectKind00Event(void *arg0, QueryObject *arg1, u32 arg2, void *arg3, f32 
     s32 temp_a2;
     s32 var_v0;
     s32 var_v0_2;
-    void *var_a2;
+    f32 (*var_a2)[4];
 
     switch (arg2) {
     case 0:
@@ -742,21 +748,21 @@ void effectKind00Event(void *arg0, QueryObject *arg1, u32 arg2, void *arg3, f32 
         var_a3 = arg4;
         switch (temp_a2) {
         case 0:
-            var_a1 = (u8 *)temp_s0 + 0x30;
+            var_a1 = &temp_s0->value30;
 block_23:
             matrixFromEulerRadians(arg4, var_a1);
-            vec3CopyToUnk30(arg4, (u8 *)temp_s0 + 0x24);
+            vec3CopyToUnk30(arg4, temp_s0->position);
             return;
         case 1:
-            var_a2 = (u8 *)temp_s0 + 0x40C;
+            var_a2 = temp_s0->savedMatrix.matrix;
             do {
-                var_a3[0][0] = (*(f32 *)((u8 *)(var_a2) + 0));
-                var_a3[0][1] = (*(f32 *)((u8 *)(var_a2) + 4));
-                var_a3[0][2] = (*(f32 *)((u8 *)(var_a2) + 8));
-                var_a3[0][3] = (*(f32 *)((u8 *)(var_a2) + 0xC));
-                var_a2 += 0x10;
+                var_a3[0][0] = var_a2[0][0];
+                var_a3[0][1] = var_a2[0][1];
+                var_a3[0][2] = var_a2[0][2];
+                var_a3[0][3] = var_a2[0][3];
+                var_a2++;
                 var_a3++;
-            } while (var_a2 != ((u8 *)temp_s0 + 0x44C));
+            } while (var_a2 != temp_s0->savedMatrix.matrix + 4);
             return;
         case 2:
             sp24 = 0.0f;

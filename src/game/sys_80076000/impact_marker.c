@@ -16,6 +16,18 @@ typedef struct ImpactMarker {
     s16 angle;
 } ImpactMarker;
 
+/* The reported impact point: its position and the flag byte at 0x18 that marks a shielded hit. */
+typedef struct ImpactPoint {
+    f32 position[6];
+    u8 shielded;
+} ImpactPoint;
+
+/**
+ * Handle an event sent to an impact marker.
+ *
+ * @behavior Answer the event kind for the sender kind. A type 34 hit is ignored when the marker has flag 4 and the
+ * point is not shielded. Other cases measure the distance and angle from the marker to the point.
+ */
 void impactMarkerHandleEvent(ImpactMarker *marker, s32 *sender, u32 event, f32 *point, s32 *reply) {
     f32 dx, dz, length;
     s16 angle;
@@ -24,7 +36,7 @@ void impactMarkerHandleEvent(ImpactMarker *marker, s32 *sender, u32 event, f32 *
     case 0:
         switch (sender[2]) {
         case 34:
-            if ((marker->flags & 4) && !((u8 *)point)[0x18]) {
+            if ((marker->flags & 4) && !((ImpactPoint *)point)->shielded) {
                 break;
             }
         case 2:

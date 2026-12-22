@@ -5,6 +5,12 @@
 #include "sdk/os_calls.h"
 #include "sdk/system_data.h"
 
+/**
+ * Run the device manager thread of a PI, SI or other device.
+ *
+ * @behavior Receive device messages forever. Serve a transfer message by calling the raw dma or extended dma routine
+ * of the manager, hand a timing message to the caller queue and reply on the access queue.
+ */
 void __osDevMgrMain(void *arg0) {
     void *sp44;
     void *sp40;
@@ -77,19 +83,19 @@ loop_12:
     switch (temp_t9_2) {
     case 11:
         osRecvMesg((*(s32 *)((u8 *)(sp34) + 0x10)), &sp3C, 1);
-        sp38 = (*(s32 (**)())((u8 *)sp34 + 0x14))(0, (*(s32 *)((u8 *)(sp44) + 0xC)), (*(s32 *)((u8 *)(sp44) + 8)), (*(s32 *)((u8 *)(sp44) + 0x10)));
+        sp38 = ((OSDevMgr *)sp34)->dma(0, (*(s32 *)((u8 *)(sp44) + 0xC)), (*(s32 *)((u8 *)(sp44) + 8)), (*(s32 *)((u8 *)(sp44) + 0x10)));
         break;
     case 12:
         osRecvMesg((*(s32 *)((u8 *)(sp34) + 0x10)), &sp3C, 1);
-        sp38 = (*(s32 (**)())((u8 *)sp34 + 0x14))(1, (*(s32 *)((u8 *)(sp44) + 0xC)), (*(s32 *)((u8 *)(sp44) + 8)), (*(s32 *)((u8 *)(sp44) + 0x10)));
+        sp38 = ((OSDevMgr *)sp34)->dma(1, (*(s32 *)((u8 *)(sp44) + 0xC)), (*(s32 *)((u8 *)(sp44) + 8)), (*(s32 *)((u8 *)(sp44) + 0x10)));
         break;
     case 15:
         osRecvMesg((*(s32 *)((u8 *)(sp34) + 0x10)), &sp3C, 1);
-        sp38 = (*(s32 (**)())((u8 *)sp34 + 0x18))((*(void **)((u8 *)(sp44) + 0x14)), 0, (*(s32 *)((u8 *)(sp44) + 0xC)), (*(s32 *)((u8 *)(sp44) + 8)), (*(s32 *)((u8 *)(sp44) + 0x10)));
+        sp38 = ((OSDevMgr *)sp34)->edma((*(void **)((u8 *)(sp44) + 0x14)), 0, (*(s32 *)((u8 *)(sp44) + 0xC)), (*(s32 *)((u8 *)(sp44) + 8)), (*(s32 *)((u8 *)(sp44) + 0x10)));
         break;
     case 16:
         osRecvMesg((*(s32 *)((u8 *)(sp34) + 0x10)), &sp3C, 1);
-        sp38 = (*(s32 (**)())((u8 *)sp34 + 0x18))((*(void **)((u8 *)(sp44) + 0x14)), 1, (*(s32 *)((u8 *)(sp44) + 0xC)), (*(s32 *)((u8 *)(sp44) + 8)), (*(s32 *)((u8 *)(sp44) + 0x10)));
+        sp38 = ((OSDevMgr *)sp34)->edma((*(void **)((u8 *)(sp44) + 0x14)), 1, (*(s32 *)((u8 *)(sp44) + 0xC)), (*(s32 *)((u8 *)(sp44) + 8)), (*(s32 *)((u8 *)(sp44) + 0x10)));
         break;
     case 10:
         osSendMesg((*(s32 *)((u8 *)(sp44) + 4)), sp44, 0);

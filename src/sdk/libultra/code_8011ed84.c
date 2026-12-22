@@ -64,7 +64,31 @@ typedef struct {
     s32 active;
 } MixerVoice;
 
-/* The pull callback takes the command cursor as its fifth argument. */
+/* The source a mixer voice pulls from: its own input and the pull callback at word 1. */
+typedef struct MixerInput {
+    void *input;
+    u32 *(*pull)(void *, s16 *, s32, s32, s32);
+} MixerInput;
+
+/* A voice filter reaches its command handler at word 2. */
+typedef struct VoiceCommandTable {
+    u8 reserved00[8];
+    s32 (*command)();
+} VoiceCommandTable;
+
+/* A queued voice event holds the driver voice node at 0xC. */
+typedef struct VoiceEventNode {
+    u8 reserved00[0xC];
+    struct ListNode *voice;
+} VoiceEventNode;
+
+/**
+ * Apply the volume ramp of a mixer voice to the command list.
+ *
+ * @behavior Pull the input commands of the voice, add the volume ramp load and mix commands for the offset and
+ * samples, advance the left and right ramps by the elapsed time and return the new command cursor. The pull callback
+ * takes the command cursor as its fifth argument.
+ */
 s32 audioVolumeRampApply(MixerVoice *voice, s16 *offset, s16 *input, s32 samples,
                   s32 time, s32 cursor) {
     u32 *(*pull)(void *, s16 *, s32, s32, s32);
@@ -76,7 +100,7 @@ s32 audioVolumeRampApply(MixerVoice *voice, s16 *offset, s16 *input, s32 samples
     if (voice->active != 1 || samples == 0) {
         return cursor;
     }
-    pull = *(u32 *(**)(void *, s16 *, s32, s32, s32))((u8 *)voice->input + 4);
+    pull = ((MixerInput *)voice->input)->pull;
     cmd = pull(voice->input, input, samples, time, cursor);
     *cmd++ = 0x08000000 | (u16)*input;
     *cmd++ = ((start + 0x440) << 16) | (u16)bytes;
@@ -138,6 +162,13 @@ f32 audioAdvanceVolume(f32 volume, s32 samples, s16 integer, u16 fraction) {
 #include "sdk/voice_lists.h"
 #include "sdk/audio_data.h"
 
+/**
+ * Run the pending envelope updates of a voice for a block of samples.
+ *
+ * @behavior Take each queued update that falls inside the block, apply it by type (start, volume, pan, stop and the
+ * ramp updates), free the update record, then apply the volume ramp for the rest of the block and return the command
+ * cursor.
+ */
 s32 audioVoiceUpdateEnvelope(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 spA4;
     void *spA0;
@@ -182,10 +213,10 @@ loop_1:
             switch (temp_t9_2) {
             case 13:
                 if ((*(s16 *)((u8 *)(temp_v1) + 0xA)) != 0) {
-                    (*(s32 (**)())((u8 *)arg0 + 8))(arg0, 8, 0);
+                    ((VoiceCommandTable *)arg0)->command(arg0, 8, 0);
                 }
-                (*(s32 (**)())((u8 *)arg0 + 8))(arg0, 5, (*(s32 *)((u8 *)(temp_v1) + 0x18)));
-                (*(s32 (**)())((u8 *)arg0 + 8))(arg0, 9, 0);
+                ((VoiceCommandTable *)arg0)->command(arg0, 5, (*(s32 *)((u8 *)(temp_v1) + 0x18)));
+                ((VoiceCommandTable *)arg0)->command(arg0, 9, 0);
                 (*(s32 *)((u8 *)(arg0) + 0x38)) = 1;
                 (*(s32 *)((u8 *)(arg0) + 0x30)) = 0;
                 (*(s32 *)((u8 *)(arg0) + 0x34)) = (s32) (*(s32 *)((u8 *)(temp_v1) + 0x14));
@@ -206,7 +237,7 @@ loop_1:
                 if ((*(void **)((u8 *)(arg0) + 0)) != NULL) {
                     sp74 = (*(s32 *)((u8 *)(temp_v1) + 0xC));
                     temp_a0 = (*(void **)((u8 *)(arg0) + 0));
-                    (*(s32 (**)())((u8 *)temp_a0 + 8))(temp_a0, 7, sp74);
+                    ((VoiceCommandTable *)temp_a0)->command(temp_a0, 7, sp74);
                 }
                 break;
             case 11:
@@ -251,23 +282,23 @@ loop_1:
                 break;
             case 14:
                 if ((*(s16 *)((u8 *)(temp_v1) + 0xA)) != 0) {
-                    (*(s32 (**)())((u8 *)arg0 + 8))(arg0, 8, 0);
+                    ((VoiceCommandTable *)arg0)->command(arg0, 8, 0);
                 }
-                (*(s32 (**)())((u8 *)arg0 + 8))(arg0, 5, (*(s32 *)((u8 *)(temp_v1) + 0xC)));
-                (*(s32 (**)())((u8 *)arg0 + 8))(arg0, 9, 0);
+                ((VoiceCommandTable *)arg0)->command(arg0, 5, (*(s32 *)((u8 *)(temp_v1) + 0xC)));
+                ((VoiceCommandTable *)arg0)->command(arg0, 9, 0);
                 break;
             case 15:
                 spA4 = audioVolumeRampApply(arg0, &sp8E, &sp9E, sp60, arg3, spA4);
-                (*(s32 (**)())((u8 *)arg0 + 8))(arg0, 4, 0);
+                ((VoiceCommandTable *)arg0)->command(arg0, 4, 0);
                 break;
             case 0:
                 (*(s32 *)((u8 *)((*(s32 *)((u8 *)(temp_v1) + 0xC))) + 0xD8)) = 0;
-                audioVoiceMoveToLameList(audioSynthDriver, *(struct ListNode **)((u8 *)temp_v1 + 0xC));
+                audioVoiceMoveToLameList(audioSynthDriver, ((VoiceEventNode *)temp_v1)->voice);
                 break;
             default:
                 spA4 = audioVolumeRampApply(arg0, &sp8E, &sp9E, sp60, arg3, spA4);
                 temp_v1_6 = (*(void **)((u8 *)(arg0) + 0x3C));
-                (*(s32 (**)())((u8 *)arg0 + 8))(arg0, (s16) (*(u16 *)((u8 *)(temp_v1_6) + 8)), (*(s32 *)((u8 *)(temp_v1_6) + 0xC)));
+                ((VoiceCommandTable *)arg0)->command(arg0, (s16) (*(u16 *)((u8 *)(temp_v1_6) + 8)), (*(s32 *)((u8 *)(temp_v1_6) + 0xC)));
                 break;
             }
             sp8E += sp60 * 2;

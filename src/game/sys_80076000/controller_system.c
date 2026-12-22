@@ -325,6 +325,13 @@ void entryNameDecode(u8 *name, u8 *entry) {
     }
     *name = 0;
 }
+/**
+ * Read the file states of one controller pak while holding the pak lock.
+ *
+ * @behavior Wait for the pak message queue, then read the state of each of the 16 directory slots into consecutive
+ * 0x20 byte records, count the files found and blank the record of an empty slot. Stop at the first error and return
+ * its code.
+ */
 s32 pakGetFileStateLocked(s32 arg0, void *arg1, s32 *arg2) {
     s32 var_s0;
     s32 var_s2;
@@ -340,7 +347,7 @@ s32 pakGetFileStateLocked(s32 arg0, void *arg1, s32 *arg2) {
         } else if (var_s0 == 5) {
             var_s0 = 0;
             *(s32 *)arg1 = 0;
-            *((s8 *)arg1 + 0xE) = 0;
+            ((OsPfsState *)arg1)->game_name[0] = 0;
         } else {
             break;
         }

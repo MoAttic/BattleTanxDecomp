@@ -11,15 +11,22 @@
 #ifdef NON_MATCHING
 s32 value80125854Get(void);
 
+/**
+ * Build the display commands that clear and fill the frame.
+ *
+ * @behavior Write the depth image, colour image and rectangle commands into the command list, with the image and
+ * frame addresses moved to the kernel segment, fill the frame with the 16 bit fade colour and return the cursor
+ * after the last command.
+ */
 void *frameBuildFillCommands(s32 frame, u32 *cmd) {
     u32 color;
 
     *cmd++ = 0xBC000006;
     *cmd++ = 0;
     *cmd++ = 0xBC000406;
-    *cmd++ = (u32)D_auto_801257C0 + 0x80000000;
+    *cmd++ = (u32)D_auto_801257C0 + K0BASE;
     *cmd++ = 0xBC000806;
-    *cmd++ = frame + 0x80000000;
+    *cmd++ = frame + K0BASE;
     *cmd++ = 0xED000000;
     *cmd++ = 0x5003C0;
     *cmd++ = 0xB900031D;

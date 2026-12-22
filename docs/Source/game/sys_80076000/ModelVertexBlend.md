@@ -236,7 +236,11 @@ No docblock yet.
 void effectSequenceReport(void *arg0, EffectContact *sender, u32 event, void *arg3, void *arg4);
 ```
 
-No docblock yet.
+Answer a contact or position report for a sequence effect.
+
+Behavior:
+
+- Forward event 0 to the damage handler. For event 2, while steps remain, set the report flag and write the position of the followed scene object into the report. Other events and finished sequences fall through to the remaining cases.
 
 ### sequenceContactHandleEvent
 

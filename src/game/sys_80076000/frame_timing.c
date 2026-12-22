@@ -8,6 +8,15 @@
 #include "shared/bt_span_1000_code_8010bfdc.h"
 #include <ultra64.h>
 
+/* The four flag bytes that close a 0x220 byte game state record. */
+typedef struct GameStateTail {
+    u8 reserved000[0x214];
+    u8 value214;
+    u8 value215;
+    u8 value216;
+    u8 value217;
+} GameStateTail;
+
 void frameTimingUpdate(void) {
     u64 now;
     u64 delta;
@@ -122,7 +131,7 @@ void gameRunStageRequest(s32 arg0, s32 arg1, s32 arg2, u16 arg3) {
         D_auto_801B4AB0[2] = state[0x1D0 / 4];
         *(u16 *)&state[0x20C / 4] += *(u16 *)&request[2];
         state[0x1E4 / 4] += request[0];
-        ((u8 *)state)[0x217] = D_80134E64;
+        ((GameStateTail *)state)->value217 = D_80134E64;
         if (state[0] != 7) {
             state[3] = ((s32 *)D_80134E78)[4];
         }
@@ -377,9 +386,9 @@ void debugHandleScreenshot(ScreenshotState *state, ScreenshotRequest *request) {
 loop_3:
     D_8012578C = temp_fp;
     D_auto_801B4AE8 = 1;
-    ((u8 *)snapshot)[0x214] = arg0[0x214];
-    ((u8 *)snapshot)[0x215] = arg0[0x215];
-    ((u8 *)snapshot)[0x216] = arg0[0x216];
+    ((GameStateTail *)snapshot)->value214 = ((GameStateTail *)arg0)->value214;
+    ((GameStateTail *)snapshot)->value215 = ((GameStateTail *)arg0)->value215;
+    ((GameStateTail *)snapshot)->value216 = ((GameStateTail *)arg0)->value216;
     for (word = 0; word < 0x220 / 4; word++) {
         ((u32 *)arg0)[word] = snapshot[word];
     }

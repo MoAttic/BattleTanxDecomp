@@ -26,7 +26,11 @@ No docblock yet.
 f32 aiScoreUnitPathDistance(struct ResetState *context);
 ```
 
-No docblock yet.
+Score a unit by its path distance in the current unit state.
+
+Behavior:
+
+- For the move states 6 and 7 measure the approximate distance to the target point and return the path score, for state 5 return the score constant when the unit leader belongs to a team and for other states return 0.
 
 ### aiScoreInvertContext9318
 

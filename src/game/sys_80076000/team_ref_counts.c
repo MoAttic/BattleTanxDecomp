@@ -206,7 +206,7 @@ void effectKind15Draw(EffectKind15 *node) {
         break;
     case 1:
         sender = (EffectContact *)node->value28;
-        if (sender->header.kind == 0 && !*((u8 *)sender->unit + 1)) {
+        if (sender->header.kind == 0 && !((CombatUnit *)sender->unit)->visible) {
             effectKind15Update(node);
         }
         break;

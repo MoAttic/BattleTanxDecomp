@@ -89,10 +89,17 @@ s16 aiResolveUnitTracking(AiUnitContext *context, f32 *weights, s32 *tracking) {
 INCLUDE_ASM("span_1000", aiResolveUnitTracking);
 #endif
 
+/**
+ * Pick the team unit with the lowest pairing value that has a record flag.
+ *
+ * @behavior Walk the unit ids of the own group of the team, skip the id of the context unit and return the id whose
+ * pairing with the context unit is the lowest and whose unit record has its second byte set. Return 255 when none
+ * qualifies.
+ */
 s16 teamSelectLowestPairing(void *context) {
     f32 best;
     s16 result = 255;
-    void *team = *(void **)context;
+    AiTeam *team = ((AiUnitContext *)context)->team;
     u16 count;
     s16 *ids;
     s16 self;
@@ -102,9 +109,9 @@ s16 teamSelectLowestPairing(void *context) {
     struct UnitPairing *pair;
 
     best = D_80074638;
-    count = *(u16 *)((u8 *)team + 38);
-    self = *(u16 *)((u8 *)context + 24);
-    ids = (s16 *)((u8 *)team + 8);
+    count = team->own.unitCount;
+    self = ((AiUnitContext *)context)->unitId;
+    ids = team->own.unitIds;
     for (i = 0; i < count; i++) {
         id = ids[i];
         target = id;
@@ -335,6 +342,19 @@ void unitAwardKillPair(Unknown800E4584Part1 *first, Unknown800E4584Part1 *second
 }
 #ifdef NON_MATCHING
 
+/* The byte at 0xAD of a unit that its contact handler sets to hold the unit out of the next contact. */
+typedef struct UnitContactLatch {
+    u8 reserved000[0xAD];
+    u8 held;
+} UnitContactLatch;
+
+/**
+ * Handle a contact between a unit and an effect.
+ *
+ * @behavior Resolve the contact by the effect kind. For two units in state 8 that target each other on the same
+ * team, set the contact latch of the one that was targeted. Otherwise apply the damage, status and score changes of
+ * the effect to the unit.
+ */
 void unitHandleContactWithEffect(CombatUnit *unit, void *effect, s32 unused, f32 *point) {
     struct Contact {
         u8 reserved[8];
@@ -360,9 +380,9 @@ void unitHandleContactWithEffect(CombatUnit *unit, void *effect, s32 unused, f32
                 unit->reserved351[0] = 60;
             } else if (playerGetRecord(unit->player)->team == playerGetRecord(other->player)->team) {
                 if (unit->state == 8 && unit->reserved0B0 == (u32)other) {
-                    *((u8 *)unit + 0xAD) = 1;
+                    ((UnitContactLatch *)unit)->held = 1;
                 } else if (other->state == 8 && other->reserved0B0 == (u32)unit) {
-                    *((u8 *)other + 0xAD) = 1;
+                    ((UnitContactLatch *)other)->held = 1;
                 }
                 victim = unit->value98 ? other : (other->value98 ? unit : NULL);
                 if (victim) {

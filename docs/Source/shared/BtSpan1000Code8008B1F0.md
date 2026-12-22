@@ -262,7 +262,11 @@ No docblock yet.
 struct SequenceEffect
 ```
 
-No docblock yet.
+An effect that plays a counted series of steps.
+
+Behavior:
+
+- Hold the step counter and its count after the effect header, and the index of the scene object the effect follows.
 
 ### struct EffectKind0C
 

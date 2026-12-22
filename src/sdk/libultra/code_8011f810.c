@@ -51,6 +51,12 @@ void adpcmDecoderSetParameter(Decoder *decoder, s32 parameter, ALWaveTable *wave
 
 #include "ultra64.h"
 
+/**
+ * Decode a run of ADPCM blocks into audio commands.
+ *
+ * @behavior Read the wave data of the run through the dma callback of the decoder in aligned chunks, then append the
+ * ADPCM decode commands for the blocks to the command list and return its new end.
+ */
 Acmd *adpcmDecodeBlockRun(AudioSource *source, s32 offset, s32 arg2, s32 arg3, Acmd *commands) {
     void *arg0 = source;
     s16 *arg1 = (s16 *)offset;
@@ -101,7 +107,7 @@ Acmd *adpcmDecodeBlockRun(AudioSource *source, s32 offset, s32 arg2, s32 arg3, A
     if ((temp_v1 < (u32) (temp_v0 + var_s3)) && (var_s2 = temp_v1 - temp_v0, ((*(s32 *)((u8 *)(arg0) + 0x24)) != 0))) {
         var_s1 = var_s2 * 2;
         if (var_s2 > 0) {
-            temp_v0_2 = (*(s32 (**)())((u8 *)arg0 + 0x30))((*(s32 *)((u8 *)(arg0) + 0x44)), var_s1, (*(s32 *)((u8 *)(arg0) + 0x34)));
+            temp_v0_2 = ((Decoder *)arg0)->dma((*(s32 *)((u8 *)(arg0) + 0x44)), var_s1, (*(s32 *)((u8 *)(arg0) + 0x34)));
             var_a2 = temp_v0_2 & 7;
             var_a3 = var_s1 + var_a2;
             temp_t1 = arg4 + 8;
@@ -134,7 +140,7 @@ Acmd *adpcmDecodeBlockRun(AudioSource *source, s32 offset, s32 arg2, s32 arg3, A
                 sp4C = var_t1;
                 sp2C = temp_t0;
                 var_s1 = var_s2 * 2;
-                temp_v0_6 = (*(s32 (**)())((u8 *)arg0 + 0x30))((*(s32 *)((u8 *)(arg0) + 0x44)), var_s1, (*(s32 *)((u8 *)(arg0) + 0x34)), var_a3);
+                temp_v0_6 = ((Decoder *)arg0)->dma((*(s32 *)((u8 *)(arg0) + 0x44)), var_s1, (*(s32 *)((u8 *)(arg0) + 0x34)), var_a3);
                 var_t0 = (s16) temp_t0;
                 temp_a1 = temp_v0_6 & 7;
                 temp_v1_2 = var_t0 & 7;
@@ -176,7 +182,7 @@ Acmd *adpcmDecodeBlockRun(AudioSource *source, s32 offset, s32 arg2, s32 arg3, A
             if (var_s3 > 0) {
                 temp_a1_2 = temp_s1 - var_s2_2;
                 sp48 = temp_a1_2;
-                temp_v0_8 = (*(s32 (**)())((u8 *)arg0 + 0x30))(temp_a0, temp_a1_2, (*(s32 *)((u8 *)(arg0) + 0x34)));
+                temp_v0_8 = ((Decoder *)arg0)->dma(temp_a0, temp_a1_2, (*(s32 *)((u8 *)(arg0) + 0x34)));
                 var_a2_3 = temp_v0_8 & 7;
                 temp_a3 = sp48 + var_a2_3;
                 temp_t1_3 = arg4 + 8;

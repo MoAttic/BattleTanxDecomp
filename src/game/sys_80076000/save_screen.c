@@ -1004,7 +1004,7 @@ s32 gameStageRequestInit(s8 arg0, s32 arg1, s32 arg2, s16 arg3, u8 arg4, s32 *ar
     ((Record800D0828A *)D_80134E78)->value1A = (u8) D_80134E67;
     ((Record800D0828A *)D_80134E78)->value1B = (u8) D_80134E69;
     ((Record800D0828A *)D_80134E78)->value19 = arg4;
-    *(Record800D0828C *)((u8 *)D_80134E78 + 0x24) = *var_t3;
+    ((SavedSettings *)D_80134E78)->preset = *(SavedPreset *)var_t3;
     if (controllerPakFindSaveEntry() != 0) {
         cartWaitCommandDone();
     }

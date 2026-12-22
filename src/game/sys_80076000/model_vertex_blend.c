@@ -818,6 +818,13 @@ void sequenceEffectAdvanceStep(SequenceEffect *effect)
         effectKind04ReleaseByOwner(effect);
     }
 }
+/**
+ * Answer a contact or position report for a sequence effect.
+ *
+ * @behavior Forward event 0 to the damage handler. For event 2, while steps remain, set the report flag and write
+ * the position of the followed scene object into the report. Other events and finished sequences fall through to
+ * the remaining cases.
+ */
 void effectSequenceReport(void *arg0, EffectContact *sender, u32 event, void *arg3, void *arg4) {
     SequenceEffect *effect = arg0;
     SceneObject *entry;
@@ -829,7 +836,7 @@ void effectSequenceReport(void *arg0, EffectContact *sender, u32 event, void *ar
     case 2:
         if (effect->step < effect->stepCount - 1) {
             *(s8 *)arg4 = 1;
-            entry = &sceneGet()->objects[*(s16 *)((u8 *)arg0 + 0x14)];
+            entry = &sceneGet()->objects[effect->objectIndex];
             ((f32 *)arg4)[2] = entry->x;
             ((f32 *)arg4)[1] = entry->z;
             return;

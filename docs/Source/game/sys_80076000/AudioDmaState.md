@@ -26,7 +26,11 @@ No docblock yet.
 u32 audioDmaGetBuffer(u32 address, u32 length);
 ```
 
-No docblock yet.
+Find or load the DMA buffer that holds a cartridge address range.
+
+Behavior:
+
+- Walk the used DMA buffers in address order and return the physical address inside the first buffer that covers the range after stamping its last frame. When none covers it, take a free buffer, read the range into it and return its physical address.
 
 ---
 

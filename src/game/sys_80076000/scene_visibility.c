@@ -896,18 +896,24 @@ block_14:
     noopStub80106D08(arg2, (s32) matrix[3][0], (s32) matrix[3][2], (s32) temp_f20, var_v0 & 0xFFFF, sp78);
 }
 
+/**
+ * Queue a model at a point for every view that sees it.
+ *
+ * @behavior For each active view, skip it when the point is out of its range or culled by its view cone. Otherwise
+ * pick the animation command list for the frame and add the draw item for that view.
+ */
 void sceneQueuePointForVisibleViews(s32 session, s32 model, Unknown8008FC9C *xf, void *position, s32 frame)
 {
     s32 count = gameModeGet();
     s32 view;
     f32 *point = position;
-    u8 *camera = (u8 *)session + 0x584;
+    SceneView *camera = ((Scene *)session)->views;
     s32 *offsets = (s32 *)model;
     Gfx **lists = (Gfx **)(session + 0x57C);
 
-    for (view = 0; view < count; view++, camera += 0x2C) {
-        f32 dx = *(f32 *)(camera + 0x24) - point[0];
-        f32 dz = *(f32 *)(camera + 0x20) - point[2];
+    for (view = 0; view < count; view++, camera++) {
+        f32 dx = camera->x - point[0];
+        f32 dz = camera->z - point[2];
         Gfx *commands = NULL;
         u16 animation;
 

@@ -228,7 +228,11 @@ No docblock yet.
 void sceneQueuePointForVisibleViews(s32 session, s32 model, Unknown8008FC9C *xf, void *position, s32 frame);
 ```
 
-No docblock yet.
+Queue a model at a point for every view that sees it.
+
+Behavior:
+
+- For each active view, skip it when the point is out of its range or culled by its view cone. Otherwise pick the animation command list for the frame and add the draw item for that view.
 
 ### soundSetVolumeByNearestPlayer
 

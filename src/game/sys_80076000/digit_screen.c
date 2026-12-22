@@ -4,6 +4,7 @@
 #include "game/mapped_data.h"
 #include "span_1000/code_800e9538.h"
 #include "game/cart_boot.h"
+#include "game/saved_settings.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
 #include "include_asm.h"
 
@@ -2028,7 +2029,7 @@ s32 optionsScreenRun(void) {
             return 8;
         }
         if (D_auto_80135769 != 0xFF) {
-            ((u8 *)D_80134E78)[8] = D_auto_80135769;
+            ((SavedSettings *)D_80134E78)->value08 = D_auto_80135769;
         }
         if (D_80135768) {
             return 11;

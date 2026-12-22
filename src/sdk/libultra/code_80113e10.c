@@ -76,6 +76,12 @@ void pakPackWrite(s32 channel, u16 page, const u8 *source) {
 }
 
 /* Command 2 requests a page from the controller pak. */
+/**
+ * Read one 32 byte page from a controller pak.
+ *
+ * @behavior Send the read command for the page, check the response CRC and, when it matches, copy the 32 data bytes
+ * to the buffer. Retry up to twice on a CRC failure and return the pak status code.
+ */
 s32 pakReadPage(OSMesgQueue *queue, s32 channel, u16 page, void *buffer) {
     s32 result = 0;
     int i;
@@ -111,8 +117,7 @@ s32 pakReadPage(OSMesgQueue *queue, s32 channel, u16 page, void *buffer) {
                 result = PFS_ERR_CONTRFAIL;
             } else {
                 for (i = 0; i < 32; i++) {
-                    *(u8 *)buffer = response.data[i];
-                    buffer = (u8 *)buffer + 1;
+                    *((u8 *)buffer)++ = response.data[i];
                 }
             }
         } else {

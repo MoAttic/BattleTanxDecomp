@@ -8,7 +8,13 @@ Source: `src/game/sys_80076000/unit_ai_state.c`
 
 ## Data
 
-None.
+### struct UnitContactLatch
+
+```c
+struct UnitContactLatch
+```
+
+No docblock yet.
 
 ## Functions
 
@@ -34,7 +40,11 @@ No docblock yet.
 s16 teamSelectLowestPairing(void *context);
 ```
 
-No docblock yet.
+Pick the team unit with the lowest pairing value that has a record flag.
+
+Behavior:
+
+- Walk the unit ids of the own group of the team, skip the id of the context unit and return the id whose pairing with the context unit is the lowest and whose unit record has its second byte set. Return 255 when none qualifies.
 
 ### unitClearPairingsFor
 
@@ -114,7 +124,11 @@ No docblock yet.
 void unitHandleContactWithEffect(CombatUnit *unit, void *effect, s32 unused, f32 *point);
 ```
 
-No docblock yet.
+Handle a contact between a unit and an effect.
+
+Behavior:
+
+- Resolve the contact by the effect kind. For two units in state 8 that target each other on the same team, set the contact latch of the one that was targeted. Otherwise apply the damage, status and score changes of the effect to the unit.
 
 ### unitHandlerEmptyA
 

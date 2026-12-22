@@ -18,7 +18,11 @@ None.
 void effectDrawProfile42Unit(OffsetEffect *effect);
 ```
 
-No docblock yet.
+Draw the profile 42 glow of a unit.
+
+Behavior:
+
+- Blend the environment and primary colours of the profile by the elapsed fraction, build the colour commands and queue the unit model for every visible view at the saved matrix of its owner.
 
 ### effectSpawnProfile39Velocity
 

@@ -8,6 +8,14 @@ Source: `src/game/sys_80076000/frame_timing.c`
 
 ## Data
 
+### struct GameStateTail
+
+```c
+struct GameStateTail
+```
+
+No docblock yet.
+
 ### struct ScreenshotLayer
 
 ```c

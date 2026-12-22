@@ -5,6 +5,18 @@
 #include "game/mapped_data.h"
 #include "span_1000/code_800e9538.h"
 
+/* The filter of a driver voice reaches its update handler at word 2. */
+typedef struct VoiceFilterHandler {
+    u8 reserved00[8];
+    void (*update)();
+} VoiceFilterHandler;
+
+/**
+ * Release the driver voice of a voice.
+ *
+ * @behavior When the voice owns a driver voice, either queue a fade update on its filter or, for an idle driver
+ * voice, move it to the retired list. Then clear the link from the voice to the driver voice.
+ */
 void audioVoiceRelease(void *arg0, void *arg1) {
     void *temp_a0;
     void *temp_a2;
@@ -19,7 +31,7 @@ void audioVoiceRelease(void *arg0, void *arg1) {
                 (*(s16 *)((u8 *)(temp_v0) + 8)) = 0;
                 (*(void **)((u8 *)(temp_v0) + 0xC)) = (void *) (*(void **)((u8 *)(arg1) + 8));
                 temp_a0 = (*(void **)((u8 *)((*(void **)((u8 *)(arg1) + 8))) + 0xC));
-                (*(void (**)())((u8 *)temp_a0 + 8))(temp_a0, 3, temp_v0, arg1);
+                ((VoiceFilterHandler *)temp_a0)->update(temp_a0, 3, temp_v0, arg1);
                 goto block_5;
             }
         } else {

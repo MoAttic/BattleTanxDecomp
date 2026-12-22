@@ -271,11 +271,20 @@ typedef struct EffectKind1D {
     s32 motion, createTick, startTick, value20, owner;
 } EffectKind1D;
 
+/**
+ * An effect that plays a counted series of steps.
+ *
+ * @behavior Hold the step counter and its count after the effect header, and the index of the scene object the
+ * effect follows.
+ */
 typedef struct SequenceEffect {
     EffectHeader header;
     u8 flags;
     u8 stepCount;
     u8 step;
+    u8 reserved0F;
+    u8 reserved10[4];
+    s16 objectIndex;
 } SequenceEffect;
 
 typedef struct EffectKind0C {

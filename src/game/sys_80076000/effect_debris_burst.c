@@ -394,6 +394,12 @@ void objectDrawTransformed(Unknown8008FC9CPart1 *obj) {
 
 #include "game/world_data.h"
 
+/**
+ * Update the debris burst effect of a query object.
+ *
+ * @behavior Read the option flags and heading of the object. Depending on the flags, spawn the burst effect, query
+ * the nearby results and broadcast the burst radius to them.
+ */
 void effectKind12Update(QueryObject *object, s32 *state) {
     f32 pos[3];
     PointZX center;
@@ -403,8 +409,8 @@ void effectKind12Update(QueryObject *object, s32 *state) {
     Scene *scene;
     SceneObject *item;
     u8 *group;
-    u8 *options = (u8 *)object + 0x1D;
-    u16 *heading = (u16 *)((u8 *)object + 0x1E);
+    u8 *options = &object->options;
+    u16 *heading = &object->heading;
     u16 first;
     u32 random;
 

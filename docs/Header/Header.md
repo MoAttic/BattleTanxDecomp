@@ -719,7 +719,7 @@ Page: [BtSpan1000Code8008B1F0](BtSpan1000Code8008B1F0)
 - [BtSpan1000Code8008B1F0 struct EffectKind1F](BtSpan1000Code8008B1F0#struct-effectkind1f): No docblock yet.
 - [BtSpan1000Code8008B1F0 struct EffectKind20](BtSpan1000Code8008B1F0#struct-effectkind20): No docblock yet.
 - [BtSpan1000Code8008B1F0 struct EffectKind1D](BtSpan1000Code8008B1F0#struct-effectkind1d): No docblock yet.
-- [BtSpan1000Code8008B1F0 struct SequenceEffect](BtSpan1000Code8008B1F0#struct-sequenceeffect): No docblock yet.
+- [BtSpan1000Code8008B1F0 struct SequenceEffect](BtSpan1000Code8008B1F0#struct-sequenceeffect): An effect that plays a counted series of steps.
 - [BtSpan1000Code8008B1F0 struct EffectKind0C](BtSpan1000Code8008B1F0#struct-effectkind0c): No docblock yet.
 - [BtSpan1000Code8008B1F0 struct EffectKind23](BtSpan1000Code8008B1F0#struct-effectkind23): No docblock yet.
 - [BtSpan1000Code8008B1F0 struct EffectKind1E](BtSpan1000Code8008B1F0#struct-effectkind1e): No docblock yet.
@@ -743,7 +743,7 @@ Page: [BtSpan1000Code8008F248](BtSpan1000Code8008F248)
 
 Page: [BtSpan1000Code80091A60](BtSpan1000Code80091A60)
 
-- [BtSpan1000Code80091A60 struct QueryObject](BtSpan1000Code80091A60#struct-queryobject): No docblock yet.
+- [BtSpan1000Code80091A60 struct QueryObject](BtSpan1000Code80091A60#struct-queryobject): The scene object a query reads.
 - [BtSpan1000Code80091A60 struct QueryDispatch](BtSpan1000Code80091A60#struct-querydispatch): No docblock yet.
 - [BtSpan1000Code80091A60 struct QueryRecord](BtSpan1000Code80091A60#struct-queryrecord): No docblock yet.
 - [BtSpan1000Code80091A60 struct PolygonPoint](BtSpan1000Code80091A60#struct-polygonpoint): No docblock yet.

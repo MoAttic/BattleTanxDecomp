@@ -26,7 +26,8 @@ typedef struct SynthDriver {
     SynthClient *clients;
     u8 reserved04[0x18];
     s32 deadline, current;
-    u8 reserved24[0x14];
+    s32 (*sourceInit)(void *);
+    u8 reserved28[0x10];
     AudioSource *output;
     s32 voices, channels, rate, blockSize;
 } SynthDriver;
@@ -82,6 +83,12 @@ s32 callbackSetupSource4(s32 *, s32);
 s32 callbackSourceCommand(s32 *, s32, s32 *);
 s32 adpcmDecoderSetParameter(s32 *, s32, s32);
 
+/**
+ * Set up the synth driver for a client configuration.
+ *
+ * @behavior Clear the driver lists, copy the voice count, rate and callbacks from the configuration, allocate the
+ * mix and aux sources from the heap and build one source chain for each voice.
+ */
 void synthDriverInitClient(void *arg0, void *arg1) {
     void *sp48;
     s32 *sp5C;
@@ -135,7 +142,7 @@ void synthDriverInitClient(void *arg0, void *arg1) {
         do {
             audioLinkNode(var_s0, sp48);
             (*(s32 *)((u8 *)(var_s0) + 8)) = 0;
-            callbackSetupSource0((void *)var_s3, *(s32 (**)(void *))((u8 *)arg0 + 0x24), temp_s7);
+            callbackSetupSource0((void *)var_s3, ((SynthDriver *)arg0)->sourceInit, temp_s7);
             adpcmDecoderSetParameter(var_s3, 1, 0);
             callbackSetupResampler((void *)var_s2, temp_s7);
             resamplerSetParameter(var_s2, 1, var_s3);

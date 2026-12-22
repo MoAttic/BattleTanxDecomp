@@ -104,7 +104,11 @@ No docblock yet.
 void effectKind1BReportByKind(void *arg0, void *arg1, void *arg2, s32 *arg3);
 ```
 
-No docblock yet.
+Report a hit on a kind 1B target by the kind of its sender.
+
+Behavior:
+
+- For hit senders, count down the hit points of the target. When they run out and the target is not flagged, spawn the break effects, mark the target and credit the score of the target kind to the hitting player on another team.
 
 ### objectReportValues
 

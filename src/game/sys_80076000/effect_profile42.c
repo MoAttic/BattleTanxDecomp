@@ -13,6 +13,12 @@
 
 #include "shared/bt_span_1000_code_8008011c.h"
 
+/**
+ * Draw the profile 42 glow of a unit.
+ *
+ * @behavior Blend the environment and primary colours of the profile by the elapsed fraction, build the colour
+ * commands and queue the unit model for every visible view at the saved matrix of its owner.
+ */
 void effectDrawProfile42Unit(OffsetEffect *effect) {
     OffsetEffect *item = effect;
     EffectProfile *profile = D_auto_80137940[effect->index];
@@ -39,7 +45,7 @@ void effectDrawProfile42Unit(OffsetEffect *effect) {
     position.z = unit->position[2];
     playerRecordSyncValue450(unit);
     model = D_auto_802D5A30[unit->kind == 0 ? 69 : 70];
-    sceneQueueDrawForVisibleViews((s32)scene, model, (s32)((u8 *)unit + 0x40C), 0, 4, 0,
+    sceneQueueDrawForVisibleViews((s32)scene, model, (s32)&unit->savedMatrix, 0, 4, 0,
                   (s32)commands, 2, &position, 150.0f);
 }
 

@@ -760,6 +760,13 @@ block_172:
 
 #include "game/contact_data.h"
 
+/**
+ * Report a hit on a kind 1B target by the kind of its sender.
+ *
+ * @behavior For hit senders, count down the hit points of the target. When they run out and the target is not
+ * flagged, spawn the break effects, mark the target and credit the score of the target kind to the hitting player
+ * on another team.
+ */
 void effectKind1BReportByKind(void *arg0, void *arg1, void *arg2, s32 *arg3) {
     s32 velocity[3];
     f32 point[3];
@@ -787,7 +794,7 @@ void effectKind1BReportByKind(void *arg0, void *arg1, void *arg2, s32 *arg3) {
             point[0] = (*(f32 *)((u8 *)(arg0) + 0x20));
             point[2] = (*(f32 *)((u8 *)(arg0) + 0x1C));
             effectSpawnKind26((Unknown800ED8C0 *) &point[0], 5);
-            effectSpawnKind08(&point[0], &velocity[0], 0, (*(u16 *)((u8 *)(arg0) + 0x18)), 0, D_auto_80072D84, D_80125FB0[*(s32 *)((u8 *)arg0 + 0x14)], 1, D_80126038[(*(s32 *)((u8 *)(arg0) + 0x14))], (s32) playerGetRecord((*(u16 *)((u8 *)(arg0) + 0x12)))->soundClass);
+            effectSpawnKind08(&point[0], &velocity[0], 0, (*(u16 *)((u8 *)(arg0) + 0x18)), 0, D_auto_80072D84, D_80125FB0[((EffectKind1B *)arg0)->value14], 1, D_80126038[(*(s32 *)((u8 *)(arg0) + 0x14))], (s32) playerGetRecord((*(u16 *)((u8 *)(arg0) + 0x12)))->soundClass);
             (*(u8 *)((u8 *)(arg0) + 0xC)) = (u8) ((*(u8 *)((u8 *)(arg0) + 0xC)) | 1);
             temp_v0_3 = playerGetRecord((*(u16 *)((u8 *)(arg2) + 0x16)));
             if (temp_v0_3->team != (*(u8 *)((u8 *)(arg0) + 0xD))) {

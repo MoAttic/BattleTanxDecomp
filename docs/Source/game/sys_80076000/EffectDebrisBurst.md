@@ -88,7 +88,11 @@ No docblock yet.
 void effectKind12Update(QueryObject *object, s32 *state);
 ```
 
-No docblock yet.
+Update the debris burst effect of a query object.
+
+Behavior:
+
+- Read the option flags and heading of the object. Depending on the flags, spawn the burst effect, query the nearby results and broadcast the burst radius to them.
 
 ### effectSpawnSpinBurst
 

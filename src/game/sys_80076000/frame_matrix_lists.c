@@ -1278,13 +1278,19 @@ int returnConst12320(void) {
     return 0x12320;
 }
 
+/**
+ * Clear the scratch counters and draw group tables for a new frame.
+ *
+ * @behavior Zero the four scratch counters and the draw group rows that the frame used, reset the list counter and
+ * advance the three frame rotation index.
+ */
 void frameResetScratchBuffers(void) {
     D_801B6C10 = 0;
     D_801B6C14 = 0;
     D_801B6C18 = 0;
     D_801B6C1C = 0;
     bzero(D_801C0840, 0x380);
-    bzero((u8 *)D_801C0840 + 0x2680, 0x80);
+    bzero(D_801C0840[0x4D], 0x80);
     D_80125800 = 0;
     D_80125802 = (D_80125802 + 1) % 3;
 }
@@ -2462,7 +2468,7 @@ block_11:
                     commands = (Gfx *)var_a0_2 + (temp_a2->animation & 0x7FF) + frame;
                 }
                 drawGroupAddItem(var_a0_2, var_a1, arg2, arg3, commands, arg7,
-                              var_s0 == *(u8 *)temp_s1 - 1 ? arg5 : arg4);
+                              var_s0 == (*(u8 *)temp_s1) - 1 ? arg5 : arg4);
                 var_s0 += 1;
             } while (var_s0 < (s32) (*(u8 *)((u8 *)(temp_s1) + 0)));
         }

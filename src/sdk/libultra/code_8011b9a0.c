@@ -6,10 +6,15 @@
 #include "game/sys_8011c210.h"
 #include "include_asm.h"
 
+/**
+ * Set the volume of a sequence player.
+ *
+ * @behavior Post a volume event with the new volume on the event queue of the sequence player.
+ */
 void sequenceSetVolume(void *seqp, s16 volume) {
     AudioQueueEvent event;
 
     event.type = 0xA;
     event.payload.volume = volume;
-    audioPostEvent((u8 *)seqp + 0x48, &event.type, 0);
+    audioPostEvent((u8 *)&((ALSeqPlayer *)seqp)->evtq, &event.type, 0);
 }

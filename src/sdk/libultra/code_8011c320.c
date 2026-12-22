@@ -56,6 +56,12 @@ void slotHandlerEmptyB(void) {
 #include "sdk/audio_calls.h"
 #include "sdk/audio_data.h"
 
+/**
+ * Process the events of a sound player that are due.
+ *
+ * @behavior Take each due event of the sound player, start, stop, retune or release the voice of its slot by the
+ * event type with the envelope and pitch of the sound, and repost the repeating events.
+ */
 void audioProcessSoundEvents(void *arg0) {
     struct {
         u8 reserved48[4];
@@ -110,7 +116,7 @@ void audioProcessSoundEvents(void *arg0) {
             audioPostEvent(temp_s7, &local.spF4, (*(s32 *)((u8 *)(arg0) + 0x48)));
         } else {
             temp_s5 = (*(void **)((u8 *)(arg0) + 0x2C));
-            sound = (*(ALSound **)((u8 *)temp_s5 + 0x1C));
+            sound = ((Slot *)temp_s5)->sound;
             switch (temp_v0_2) {
             case 0:
                 if (((*(s32 *)((u8 *)(temp_s5) + 0x28)) == 0) && (sound != NULL)) {

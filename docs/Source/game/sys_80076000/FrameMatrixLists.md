@@ -352,7 +352,11 @@ No docblock yet.
 void frameResetScratchBuffers(void);
 ```
 
-No docblock yet.
+Clear the scratch counters and draw group tables for a new frame.
+
+Behavior:
+
+- Zero the four scratch counters and the draw group rows that the frame used, reset the list counter and advance the three frame rotation index.
 
 ### gfxCopyListWithBranch
 

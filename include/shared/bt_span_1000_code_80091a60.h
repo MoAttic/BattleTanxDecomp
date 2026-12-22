@@ -5,7 +5,13 @@
 #include "shared/bt_gfx.h"
 struct QueryObject;
 
-struct QueryObject { char prefix[0x18]; int index; };
+/**
+ * The scene object a query reads.
+ *
+ * @behavior Hold the pool index of the object, its option flag byte and the heading it faces. Bytes before the
+ * index are not named yet.
+ */
+struct QueryObject { char prefix[0x18]; int index; u8 reserved1C; u8 options; u16 heading; };
 
 
 struct QueryObject;

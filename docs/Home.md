@@ -147,7 +147,7 @@
     - [FrameSubmit](FrameSubmit): 0 types, 1 function
     - [FrameSystemInit](FrameSystemInit): 0 types, 1 function
     - [FrameTextureLoad](FrameTextureLoad): 3 types, 8 functions
-    - [FrameTiming](FrameTiming): 4 types, 13 functions
+    - [FrameTiming](FrameTiming): 5 types, 13 functions
     - [FrameTriangles](FrameTriangles): 0 types, 3 functions
     - [FrameVertexAdd](FrameVertexAdd): 0 types, 3 functions
     - [FrameVertexArray](FrameVertexArray): 0 types, 1 function
@@ -164,7 +164,7 @@
     - [HudLevelResults](HudLevelResults): 0 types, 10 functions
     - [ImageScreenFour](ImageScreenFour): 0 types, 3 functions
     - [ImageScreenOne](ImageScreenOne): 0 types, 4 functions
-    - [ImpactMarker](ImpactMarker): 1 type, 1 function
+    - [ImpactMarker](ImpactMarker): 2 types, 1 function
     - [IndexScreen](IndexScreen): 1 type, 20 functions
     - [IntroScreenDraw](IntroScreenDraw): 0 types, 1 function
     - [IntroScreenOverlay](IntroScreenOverlay): 0 types, 3 functions
@@ -222,7 +222,7 @@
     - [TextDrawNumbers](TextDrawNumbers): 0 types, 5 functions
     - [TextTableSelect](TextTableSelect): 0 types, 3 functions
     - [TextureTable](TextureTable): 1 type, 3 functions
-    - [UnitAiState](UnitAiState): 0 types, 15 functions
+    - [UnitAiState](UnitAiState): 1 type, 15 functions
     - [UnitDamageEvents](UnitDamageEvents): 0 types, 14 functions
     - [UnitDriveSteering](UnitDriveSteering): 6 types, 23 functions
     - [UnitHeading](UnitHeading): 0 types, 10 functions

@@ -130,7 +130,11 @@ No docblock yet.
 s32 pakGetFileStateLocked(s32 arg0, void *arg1, s32 *arg2);
 ```
 
-No docblock yet.
+Read the file states of one controller pak while holding the pak lock.
+
+Behavior:
+
+- Wait for the pak message queue, then read the state of each of the 16 directory slots into consecutive 0x20 byte records, count the files found and blank the record of an empty slot. Stop at the first error and return its code.
 
 ### controllerPakFindFile
 

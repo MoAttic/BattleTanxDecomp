@@ -18,7 +18,11 @@ None.
 void *frameBuildFillCommands(s32 frame, u32 *cmd);
 ```
 
-No docblock yet.
+Build the display commands that clear and fill the frame.
+
+Behavior:
+
+- Write the depth image, colour image and rectangle commands into the command list, with the image and frame addresses moved to the kernel segment, fill the frame with the 16 bit fade colour and return the cursor after the last command.
 
 ---
 

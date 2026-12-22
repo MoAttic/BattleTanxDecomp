@@ -338,6 +338,13 @@ s32 audioPostEvent(s32, s16 *, s32);
 s32 audioVoiceRelease(s32, s32 *);
 #include "sdk/audio_data.h"
 
+/**
+ * Run the events of a sequence player that are due.
+ *
+ * @behavior Take each queued event whose delta has run out, handle it by type (note, volume, oscillator, tempo and
+ * the others), call the oscillator update routine of the player for oscillator events, and return the time to the
+ * next event.
+ */
 ALMicroTime sequencePlayerUpdate(void *arg0) {
     struct {
         u8 reserved48[4];
@@ -441,7 +448,7 @@ ALMicroTime sequencePlayerUpdate(void *arg0) {
         case 22:
             temp_s4 = (*(s32 *)((u8 *)(arg0) + 0x40));
             temp_s1_3 = (*(s32 **)((u8 *)(arg0) + 0x3C));
-            temp_s3_2 = (*(s32 (**)())((u8 *)arg0 + 0x74))(temp_s4, &local.spA8);
+            temp_s3_2 = ((ALSeqPlayer *)arg0)->updateOsc((void *)temp_s4, &local.spA8);
             (*(s8 *)((u8 *)(temp_s1_3) + 0x36)) = (s8) (u32) local.spA8;
             temp_a0_2 = (*(s32 *)((u8 *)(temp_s1_3) + 0x24)) - (*(s32 *)((u8 *)(arg0) + 0x1C));
             temp_a2 = sequenceVoiceGain(temp_s1_3, arg0);
@@ -460,7 +467,7 @@ ALMicroTime sequencePlayerUpdate(void *arg0) {
             temp_s4_2 = (*(s32 *)((u8 *)(arg0) + 0x40));
             temp_s1_4 = (*(s32 **)((u8 *)(arg0) + 0x3C));
             temp_s0_3 = (*(u8 *)((u8 *)(arg0) + 0x44));
-            temp_v0_2 = (*(s32 (**)())((u8 *)arg0 + 0x74))(temp_s4_2, &local.spA8);
+            temp_v0_2 = ((ALSeqPlayer *)arg0)->updateOsc((void *)temp_s4_2, &local.spA8);
             (*(f32 *)((u8 *)(temp_s1_4) + 0x2C)) = local.spA8;
             audioVoicePostPitch((*(s32 *)((u8 *)(arg0) + 0x14)), temp_s1_4 + 4, (*(f32 *)((u8 *)(((*(s32 *)((u8 *)(arg0) + 0x60)) + (temp_s0_3 * 0x10))) + 0xC)) * ((*(f32 *)((u8 *)(temp_s1_4) + 0x28)) * (*(f32 *)((u8 *)(temp_s1_4) + 0x2C))));
             local.spBC = 0x17;

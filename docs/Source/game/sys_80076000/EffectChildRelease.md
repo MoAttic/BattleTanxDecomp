@@ -32,7 +32,11 @@ No docblock yet.
 void effectKind04Spawn(void *arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4);
 ```
 
-No docblock yet.
+Spawn the trail child of an effect and chain it into the child list.
+
+Behavior:
+
+- Allocate a 0x2C byte child record, store the origin, the negated deltas and the lifetime in it, spawn the kind 2B effect that follows it, append the record to the child list and release the oldest record when more than ten are live.
 
 ### effectReleaseChild
 

@@ -98,7 +98,11 @@ No docblock yet.
 void effectKind00Event(void *arg0, QueryObject *arg1, u32 arg2, void *arg3, f32 (*arg4)[4]);
 ```
 
-No docblock yet.
+Handle an event sent to a kind 00 effect that follows a unit.
+
+Behavior:
+
+- Pass damage events to the damage handler. For unit transform events copy the unit angles, its position or its saved matrix into the reply by the requested kind. Other events do nothing.
 
 ### unitClampValues3E0And3E4
 

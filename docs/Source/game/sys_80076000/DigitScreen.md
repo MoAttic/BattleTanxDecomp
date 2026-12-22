@@ -160,6 +160,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [BtSpan1000Code8007A470](BtSpan1000Code8007A470), [Code800E9538](Code800E9538), [MappedData](MappedData), [Sys80076000](Sys80076000)
+- Uses: [BtSpan1000Code8007A470](BtSpan1000Code8007A470), [Code800E9538](Code800E9538), [MappedData](MappedData), [SavedSettings](SavedSettings), [Sys80076000](Sys80076000)
 - Used By: none
 - Related Blobs: none
