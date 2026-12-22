@@ -1,5 +1,5 @@
 <!-- cakeunbake:nav:begin -->
-Prev | [Up](Home) | [Next](CodingScheme)
+Prev | [Up](../Home.md) | [Next](CodingScheme.md)
 <!-- cakeunbake:nav:end -->
 
 # Cartridge Evidence
@@ -78,6 +78,6 @@ Offsets are hexadecimal ROM offsets. For the main span, add `0x80070000` to get 
 ## Related
 
 - Uses: none
-- Used By: [CodingScheme](CodingScheme)
+- Used By: [CodingScheme](CodingScheme.md)
 - Related Blobs: none
 <!-- cakeunbake:related:end -->

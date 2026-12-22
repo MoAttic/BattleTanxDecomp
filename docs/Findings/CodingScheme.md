@@ -1,5 +1,5 @@
 <!-- cakeunbake:nav:begin -->
-[Prev](CartridgeEvidence) | [Up](Home) | [Next](FunctionCoverage)
+[Prev](CartridgeEvidence.md) | [Up](../Home.md) | [Next](FunctionCoverage.md)
 <!-- cakeunbake:nav:end -->
 
 # Coding Scheme
@@ -57,6 +57,6 @@ SDK assembly takes precedence when the same symbol also has a draft.
 ## Related
 
 - Uses: none
-- Used By: [FunctionCoverage](FunctionCoverage)
+- Used By: [FunctionCoverage](FunctionCoverage.md)
 - Related Blobs: none
 <!-- cakeunbake:related:end -->

@@ -1,5 +1,5 @@
 <!-- cakeunbake:nav:begin -->
-[Prev](CodingScheme) | [Up](Home) | Next
+[Prev](CodingScheme.md) | [Up](../Home.md) | Next
 <!-- cakeunbake:nav:end -->
 
 # Function Coverage
