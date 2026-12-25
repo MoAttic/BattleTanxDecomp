@@ -16,14 +16,15 @@ void menuValuesReset800B9C80(void) {
     D_80327C0F = 0;
 }
 
-#ifdef NON_MATCHING
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "span_1000/code_800e9538.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
 #include "game/menu_timing.h"
 #include "game/cart_boot.h"
+#include "shared/bt_menu_render.h"
 
+#ifdef NON_MATCHING
 void legalScreenUpdateState(void) {
     u32 temp_s0;
     u64 temp_ret_10;
@@ -129,20 +130,21 @@ void legalScreenUpdateState(void) {
     }
     D_80132EF0 = 1;
 }
-
-#include "game/mapped_calls.h"
-#include "game/mapped_data.h"
-#include "shared/bt_menu_render.h"
+#else
+INCLUDE_ASM("span_1000", legalScreenUpdateState);
+#endif
 
 void legalScreenDrawState1(void) {
-    u32 *offsets = (u32 *)D_803275F4;
-    u8 *palette = D_803275F4 + offsets[1];
+    u32 base;
+    f32 scale;
 
+    scale = D_80073410;
     gDPSetRenderMode(D_803276D4++, 0x504240, 0);
     gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
+    base = (u32)D_803275F4;
     gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
-    gDPLoadTLUT_pal256(D_803276D4++, palette);
-    gfxDrawTextureTileScaled(&D_803276D4, palette + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_80073410, D_80073410);
+    gDPLoadTLUT_pal256(D_803276D4++, ((u32 *)base)[1] + base);
+    gfxDrawTextureTileScaled(&D_803276D4, ((u32 *)base)[1] + base + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, scale, scale);
     gfxSetTextRenderState(&D_803276D4);
     textSetColor(0xC8U, 0xC8U, 0xC8U, 0xFFU);
     textSetPosition(0, 0x96);
@@ -150,14 +152,16 @@ void legalScreenDrawState1(void) {
 }
 
 void legalScreenDrawState2(void) {
-    u32 *offsets = (u32 *)D_803275F4;
-    u8 *palette = D_803275F4 + offsets[2];
+    u32 base;
+    f32 scale;
 
+    scale = D_80073414;
     gDPSetRenderMode(D_803276D4++, 0x504240, 0);
     gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
+    base = (u32)D_803275F4;
     gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
-    gDPLoadTLUT_pal256(D_803276D4++, palette);
-    gfxDrawTextureTileScaled(&D_803276D4, palette + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_80073414, D_80073414);
+    gDPLoadTLUT_pal256(D_803276D4++, ((u32 *)base)[2] + base);
+    gfxDrawTextureTileScaled(&D_803276D4, ((u32 *)base)[2] + base + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, scale, scale);
     gfxSetTextRenderState(&D_803276D4);
     textSetColor(0xC8U, 0xC8U, 0xC8U, 0xFFU);
     textSetPosition(0, 0x96);
@@ -165,20 +169,23 @@ void legalScreenDrawState2(void) {
 }
 
 void legalScreenDrawState3(void) {
-    u32 *offsets = (u32 *)D_803275F4;
-    u8 *palette = D_803275F4 + offsets[3];
+    u32 base;
+    f32 scale;
 
+    scale = D_80073418;
     gDPSetRenderMode(D_803276D4++, 0x504240, 0);
     gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
+    base = (u32)D_803275F4;
     gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
-    gDPLoadTLUT_pal256(D_803276D4++, palette);
-    gfxDrawTextureTileScaled(&D_803276D4, palette + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_80073418, D_80073418);
+    gDPLoadTLUT_pal256(D_803276D4++, ((u32 *)base)[3] + base);
+    gfxDrawTextureTileScaled(&D_803276D4, ((u32 *)base)[3] + base + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, scale, scale);
     gfxSetTextRenderState(&D_803276D4);
     textSetColor(0xC8U, 0xC8U, 0xC8U, 0xFFU);
     textSetPosition(0, 0x96);
     textDrawLinesCentered(&D_803276D4, &D_80133070, 3, 0xC, 0, 0x140);
 }
 
+#ifdef NON_MATCHING
 void legalScreenDrawState5(void) {
     s32 *var_a1;
     s32 var_a2;
@@ -270,14 +277,16 @@ block_12:
 }
 
 void legalScreenDrawState7(void) {
-    u32 *offsets = (u32 *)D_803275F4;
-    u8 *palette = D_803275F4 + offsets[7];
+    u32 base;
+    f32 scale;
 
+    scale = D_80073420;
     gDPSetRenderMode(D_803276D4++, 0x504240, 0);
     gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
+    base = (u32)D_803275F4;
     gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
-    gDPLoadTLUT_pal256(D_803276D4++, palette);
-    gfxDrawTextureTileScaled(&D_803276D4, palette + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_80073420, D_80073420);
+    gDPLoadTLUT_pal256(D_803276D4++, ((u32 *)base)[7] + base);
+    gfxDrawTextureTileScaled(&D_803276D4, ((u32 *)base)[7] + base + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, scale, scale);
     gfxSetTextRenderState(&D_803276D4);
     textSetColor(0xC8U, 0xC8U, 0xC8U, 0xFFU);
     textSetPosition(0, 0x96);
@@ -338,7 +347,6 @@ block_5:
     }
 }
 
-#include "game/menu_timing.h"
 s32 soundPlayAtVolumeA(s32, s32);
 void legalScreenDrawFrame(f32 arg0) {
     Gfx *temp_v0;
@@ -597,10 +605,6 @@ block_96:
     }
 }
 #else
-INCLUDE_ASM("span_1000", legalScreenUpdateState);
-INCLUDE_ASM("span_1000", legalScreenDrawState1);
-INCLUDE_ASM("span_1000", legalScreenDrawState2);
-INCLUDE_ASM("span_1000", legalScreenDrawState3);
 INCLUDE_ASM("span_1000", legalScreenDrawState5);
 INCLUDE_ASM("span_1000", legalScreenDrawState7);
 INCLUDE_ASM("span_1000", legalScreenDrawState9);

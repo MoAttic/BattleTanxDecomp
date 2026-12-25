@@ -1,8 +1,8 @@
 path	region	start	end	kind
 game/sys_80076000/cart_transfer.c	main	0x80076000	0x800768e4	code
 game/sys_80076000/cart_commands.c	main	0x800768e4	0x80077098	code
-game/sys_80076000/cart_cpu.s	main	0x80077110	0x8007720c	code
-game/sys_80076000/cart_boot.c	main	0x8007720c	0x80077b08	code
+game/sys_80076000/cart_cpu.s	main	0x80077110	0x80077930	code
+game/sys_80076000/cart_boot.c	main	0x80077930	0x80077b08	code
 game/sys_80076000/camera_view.c	main	0x80077b10	0x80078f60	code
 game/sys_80076000/scheduler_loop.c	main	0x80078f60	0x800795a8	code
 game/sys_80076000/audio_messages.c	main	0x800795b0	0x8007961c	code

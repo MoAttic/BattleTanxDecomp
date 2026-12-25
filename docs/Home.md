@@ -143,7 +143,7 @@
     - [block_clear](src/game/sys_80076000/block_clear.md): 0 types, 1 function
     - [camera_effect_mode](src/game/sys_80076000/camera_effect_mode.md): 9 types, 20 functions
     - [camera_view](src/game/sys_80076000/camera_view.md): 0 types, 16 functions
-    - [cart_boot](src/game/sys_80076000/cart_boot.md): 0 types, 6 functions
+    - [cart_boot](src/game/sys_80076000/cart_boot.md): 0 types, 4 functions
     - [cart_commands](src/game/sys_80076000/cart_commands.md): 0 types, 11 functions
     - [cart_transfer](src/game/sys_80076000/cart_transfer.md): 0 types, 15 functions
     - [controller_buttons_held](src/game/sys_80076000/controller_buttons_held.md): 0 types, 5 functions

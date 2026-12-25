@@ -12,22 +12,6 @@ None.
 
 ## Functions
 
-### cartExceptionHandler
-
-```c
-void cartExceptionHandler(void);
-```
-
-No docblock yet.
-
-### cartExceptionSaveContext
-
-```c
-void cartExceptionSaveContext(void);
-```
-
-No docblock yet.
-
 ### cartDmaRead
 
 ```c

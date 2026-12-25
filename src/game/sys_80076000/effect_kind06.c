@@ -252,31 +252,31 @@ block_23:
 }
 
 s32 effectSpawnKind06(f32 arg0, f32 arg1, s32 arg2, s16 arg3, u16 arg4, s32 arg5) {
-    s32 temp_a0;
-    s32 temp_v1;
-    void *temp_a1;
     void *temp_v0;
+    void *temp_a1;
+    s16 kind;
+    u8 variant;
 
     temp_v0 = effectAllocate(0, 6, 0x30);
+    kind = arg5;
     if (temp_v0 == NULL) {
         return -1;
     }
     temp_a1 = sceneGet();
     (*(s32 *)((u8 *)(temp_v0) + 0x20)) = arg2;
-    temp_a0 = arg2 * 0x58;
-    temp_v1 = arg5 & 1;
-    (*(s16 *)((u8 *)(temp_v0) + 0x24)) = (s16) ((*(u16 *)((u8 *)((temp_a0 + (*(s32 *)((u8 *)(temp_a1) + 0x568)))) + 0x54)) + temp_v1);
-    if (temp_v1 & 0xFF) {
-        (*(s16 *)((u8 *)(temp_v0) + 0x26)) = (s16) ((*(u16 *)((u8 *)((temp_a0 + (*(s32 *)((u8 *)(temp_a1) + 0x568)))) + 0x54)) + 2);
+    variant = arg5 & 1;
+    (*(s16 *)((u8 *)(temp_v0) + 0x24)) = variant + (*(u16 *)((u8 *)((arg2 * 0x58 + (*(s32 *)((u8 *)(temp_a1) + 0x568)))) + 0x54));
+    if (variant) {
+        (*(s16 *)((u8 *)(temp_v0) + 0x26)) = (*(u16 *)((u8 *)((arg2 * 0x58 + (*(s32 *)((u8 *)(temp_a1) + 0x568)))) + 0x54)) + 2;
     }
-    (*(s16 *)((u8 *)(temp_v0) + 0x2A)) = 0xA;
     (*(f32 *)((u8 *)(temp_v0) + 0x10)) = arg0;
     (*(f32 *)((u8 *)(temp_v0) + 0xC)) = arg1;
     (*(s16 *)((u8 *)(temp_v0) + 0x18)) = 0;
     (*(s16 *)((u8 *)(temp_v0) + 0x16)) = 0;
     (*(s16 *)((u8 *)(temp_v0) + 0x14)) = arg3;
     (*(u16 *)((u8 *)(temp_v0) + 0x28)) = arg4;
-    (*(s8 *)((u8 *)(temp_v0) + 0x2D)) = (s8) arg5;
+    (*(s16 *)((u8 *)(temp_v0) + 0x2A)) = 0xA;
+    (*(s8 *)((u8 *)(temp_v0) + 0x2D)) = kind;
     (*(s32 *)((u8 *)(temp_v0) + 0x1C)) = spatialRecordInsert(temp_v0, (s32) arg0, (s32) arg1, 0xA, -0xA, 0xA, -0xA, 0x52, 0);
     return 0;
 }

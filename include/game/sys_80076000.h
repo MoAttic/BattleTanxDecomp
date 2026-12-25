@@ -1119,7 +1119,7 @@ extern s16 D_8035BC76;
 extern s16 D_8035BC78;
 extern s32 D_8035BC80[4][4];
 extern u16 D_8035BCC4;
-extern void perspectiveBuildMatrix(void *m, u16 *perspNorm, f32 fovy, f32 aspect, f32 near, f32 far,
+extern void perspectiveBuildMatrix(f32 matrix[4][4], u16 *perspNorm, f32 fovy, f32 aspect, f32 near, f32 far,
                           f32 scale);
 void demoCameraInit(void);
 

@@ -39,7 +39,7 @@ No docblock yet.
 ### cartReadWord
 
 ```c
-int cartReadWord(void *addr);
+int cartReadWord(u32 address);
 ```
 
 No docblock yet.

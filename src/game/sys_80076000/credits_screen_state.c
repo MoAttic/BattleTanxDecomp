@@ -9,13 +9,16 @@ void menuValuesReset800C0880(void) {
     D_80327E30 = 0;
 }
 
-#ifdef NON_MATCHING
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "span_1000/code_800e9538.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
 #include "game/menu_timing.h"
 #include "game/cart_boot.h"
+#include "shared/bt_menu_render.h"
+#include "game/menu_transitions.h"
+
+#ifdef NON_MATCHING
 s32 soundStartWithVolumeC3EA4(s32, s16);
 
 void creditsScreenUpdateState(void) {
@@ -88,20 +91,21 @@ void creditsScreenUpdateState(void) {
     }
     D_80132EF0 = 1;
 }
-
-#include "game/mapped_calls.h"
-#include "game/mapped_data.h"
-#include "shared/bt_menu_render.h"
+#else
+INCLUDE_ASM("span_1000", creditsScreenUpdateState);
+#endif
 
 void creditsScreenDrawState1(void) {
-    u32 *offsets = (u32 *)D_803275F4;
-    u8 *palette = D_803275F4 + offsets[1];
+    u32 base;
+    f32 scale;
 
+    scale = D_80073510;
     gDPSetRenderMode(D_803276D4++, 0x504240, 0);
     gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
+    base = (u32)D_803275F4;
     gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
-    gDPLoadTLUT_pal256(D_803276D4++, palette);
-    gfxDrawTextureTileScaled(&D_803276D4, palette + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_80073510, D_80073510);
+    gDPLoadTLUT_pal256(D_803276D4++, ((u32 *)base)[1] + base);
+    gfxDrawTextureTileScaled(&D_803276D4, ((u32 *)base)[1] + base + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, scale, scale);
     gfxSetTextRenderState(&D_803276D4);
     textSetColor(0xC8U, 0xC8U, 0xC8U, 0xFFU);
     textSetPosition(0, 0x96);
@@ -109,20 +113,23 @@ void creditsScreenDrawState1(void) {
 }
 
 void creditsScreenDrawState2(void) {
-    u32 *offsets = (u32 *)D_803275F4;
-    u8 *palette = D_803275F4 + offsets[2];
+    u32 base;
+    f32 scale;
 
+    scale = D_80073514;
     gDPSetRenderMode(D_803276D4++, 0x504240, 0);
     gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
+    base = (u32)D_803275F4;
     gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
-    gDPLoadTLUT_pal256(D_803276D4++, palette);
-    gfxDrawTextureTileScaled(&D_803276D4, palette + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_80073514, D_80073514);
+    gDPLoadTLUT_pal256(D_803276D4++, ((u32 *)base)[2] + base);
+    gfxDrawTextureTileScaled(&D_803276D4, ((u32 *)base)[2] + base + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, scale, scale);
     gfxSetTextRenderState(&D_803276D4);
     textSetColor(0xC8U, 0xC8U, 0xC8U, 0xFFU);
     textSetPosition(0, 0x96);
     textDrawLinesCentered(&D_803276D4, &D_80133A50, 5, 0xC, 0, 0x140);
 }
 
+#ifdef NON_MATCHING
 void creditsScreenDrawState3(void) {
     s32 *var_a1;
     s32 var_a2;
@@ -371,21 +378,22 @@ block_12:
 }
 
 void creditsScreenDrawState7(void) {
-    u32 *offsets = (u32 *)D_803275F4;
-    u8 *palette = D_803275F4 + offsets[1];
+    u32 base;
+    f32 scale;
 
+    scale = D_80073524;
     gDPSetRenderMode(D_803276D4++, 0x504240, 0);
     gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
+    base = (u32)D_803275F4;
     gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
-    gDPLoadTLUT_pal256(D_803276D4++, palette);
-    gfxDrawTextureTileScaled(&D_803276D4, palette + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_80073524, D_80073524);
+    gDPLoadTLUT_pal256(D_803276D4++, ((u32 *)base)[1] + base);
+    gfxDrawTextureTileScaled(&D_803276D4, ((u32 *)base)[1] + base + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, scale, scale);
     gfxSetTextRenderState(&D_803276D4);
     textSetColor(0xC8U, 0xC8U, 0xC8U, 0xFFU);
     textSetPosition(0, 0x96);
     textDrawLinesCentered(&D_803276D4, &D_80133E14, 3, 0xC, 0, 0x140);
 }
 
-#include "game/menu_transitions.h"
 
 void creditsScreenDrawFrame(f32 arg0) {
     Gfx *temp_v0;
@@ -674,9 +682,6 @@ block_101:
     }
 }
 #else
-INCLUDE_ASM("span_1000", creditsScreenUpdateState);
-INCLUDE_ASM("span_1000", creditsScreenDrawState1);
-INCLUDE_ASM("span_1000", creditsScreenDrawState2);
 INCLUDE_ASM("span_1000", creditsScreenDrawState3);
 INCLUDE_ASM("span_1000", creditsScreenDrawState4);
 INCLUDE_ASM("span_1000", creditsScreenDrawState6);
