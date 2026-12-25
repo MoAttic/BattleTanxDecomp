@@ -4,6 +4,7 @@ import csv
 import json
 import re
 import subprocess
+import sys
 import tomllib
 from itertools import groupby
 from pathlib import Path
@@ -187,6 +188,7 @@ def main():
     for args in [("verify",), ("dig",)]:
         subprocess.run(["cakeunbake", *args], check=True)
     read_map(names, moves)
+    subprocess.run([sys.executable, "-B", "ci/blobs.py"], check=True)
     for args in [("recipe", "status"), ("report",), ("spec",), ("phase",)]:
         subprocess.run(["cakeunbake", *args], check=True)
     raise SystemExit(subprocess.call(["cakeunbake", "lint"]))
