@@ -139,8 +139,8 @@ void hudDrawRotatingOverlay(s32 arg0) {
     frameSetOverlayEnvColor(&local.sp68);
     D_auto_80141122 = (*(u8 *)((u8 *)(&D_8035BC72) + 1));
     D_auto_80141121 = (*(u8 *)((u8 *)(&D_8035BC72) + 1));
-    D_80141120 = (*(u8 *)((u8 *)(&D_8035BC72) + 1));
-    frameOverlaySetPrimColor(&D_80141120);
+    D_80141120[0] = (*(u8 *)((u8 *)(&D_8035BC72) + 1));
+    frameOverlaySetPrimColor(D_80141120);
     var_s0 = 0;
     frameCallList1(&D_auto_801410B8);
     textureLoadBlockFromTable(3, arg0 & 0xFFFF);

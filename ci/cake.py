@@ -1,8 +1,10 @@
 """Feed the mixed compiler US link and mapped source forms to CakeUnbake."""
 import argparse
 import csv
+import json
 import re
 import subprocess
+import tomllib
 from itertools import groupby
 from pathlib import Path
 
@@ -15,6 +17,30 @@ from cakeunbake.phase1.model import FUNCTION_COLUMNS, Symbol, Unit, write_symbol
 
 BUILD = Path("build/us")
 VERSION = Path("versions/us")
+# Compiler output only. INCLUDE_DATA and INCLUDE_RODATA use suffixed sections (.data.D_x), so raw includes never count.
+C_DATA_SECTIONS = {".data", ".rodata", ".rdata", ".sdata"}
+MAP_SECTION = re.compile(r"^ (\.\S+)\s+0x([0-9a-f]+)\s+0x([0-9a-f]+)\s+(\S+\.c\.o)$", re.MULTILINE)
+
+
+def c_data_ranges(link_map, start, end):
+    """The parts of the data segment [start, end) that C definitions placed, read from the GNU ld map."""
+    placed = link_map.partition("Linker script and memory map")[2]
+    if not placed:
+        raise ValueError("the link map has no memory map")
+    ranges = []
+    for name, address, size, _ in MAP_SECTION.findall(placed):
+        low = max(int(address, 16), start)
+        high = min(int(address, 16) + int(size, 16), end)
+        if name in C_DATA_SECTIONS and low < high:
+            ranges.append([low, high])
+    return sorted(ranges)
+
+
+def data_segment():
+    """The address range of the data segment named in cakeunbake.toml."""
+    config = tomllib.loads(Path("cakeunbake.toml").read_text())
+    segment, = [s for s in config["version"][0]["segment"] if s["name"] == "data"]
+    return segment["vram"], segment["vram"] + segment["end"] - segment["rom"]
 
 
 def draft_scores(rows, addresses):
@@ -139,8 +165,8 @@ def read_map(names, moves):
     write_units(VERSION, units)
     write_symbols(VERSION, symbols)
     tsv.write(BUILD / "functions.tsv", FUNCTION_COLUMNS, functions)
-    # The matching link does not establish individual data object provenance.
-    (BUILD / "data-exact.json").write_text("[]\n")
+    exact = c_data_ranges((BUILD / "BattleTanx.map").read_text(), *data_segment())
+    (BUILD / "data-exact.json").write_text(json.dumps(exact) + "\n")
 
 
 def main():

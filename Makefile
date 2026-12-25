@@ -750,7 +750,7 @@ build/%/undefined_syms_auto.txt build/%/undefined_funcs_auto.txt: | asm/%/.extra
 # IDO marks the 64 bit arithmetic helpers as MIPS III without tagging the
 # 32 bit ABI. GNU ld otherwise rejects them alongside the O32 game objects.
 build/%/$(NAME).elf: $$(OBJS_$$*) build/%/link.ld build/%/undefined_syms.ld
-	$(Q)cd build/$* && $(LD) --no-warn-mismatch -T link.ld -o $(NAME).elf
+	$(Q)cd build/$* && $(LD) --no-warn-mismatch -T link.ld -Map $(NAME).map -o $(NAME).elf
 build/%/$(NAME).bin: build/%/$(NAME).elf
 	$(Q)$(OBJCOPY) $(ROM_SECTIONS_$*) -O binary --gap-fill 0 $< $@
 build/%/$(NAME).z64: build/%/$(NAME).bin roms/baserom.%.z64

@@ -1,13 +1,13 @@
 {
   "version": 2,
   "measures": {
-    "fuzzy_match_percent": 62.732,
+    "fuzzy_match_percent": 62.7334,
     "total_code": "705412",
     "matched_code": "292052",
     "matched_code_percent": 41.4016,
     "total_data": "137968",
-    "matched_data": "0",
-    "matched_data_percent": 0.0,
+    "matched_data": "1704",
+    "matched_data_percent": 1.2351,
     "total_functions": 1736,
     "matched_functions": 1433,
     "matched_functions_percent": 82.5461,
@@ -15712,7 +15712,7 @@
     {
       "name": "game/sys_80076000/demo_camera_arith.c",
       "measures": {
-        "fuzzy_match_percent": 49.6482,
+        "fuzzy_match_percent": 49.9842,
         "total_code": "2912",
         "matched_code": "460",
         "matched_code_percent": 15.7967,
@@ -15749,7 +15749,7 @@
         {
           "name": "hudDrawRotatingOverlay",
           "size": "1640",
-          "fuzzy_match_percent": 45.1456,
+          "fuzzy_match_percent": 45.7421,
           "metadata": {
             "virtual_address": "2148485012"
           }
@@ -26723,7 +26723,7 @@
       "id": "game",
       "name": "Game",
       "measures": {
-        "fuzzy_match_percent": 61.0799,
+        "fuzzy_match_percent": 61.0814,
         "total_code": "619876",
         "matched_code": "229560",
         "matched_code_percent": 37.0332,

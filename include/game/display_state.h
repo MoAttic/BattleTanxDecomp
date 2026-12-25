@@ -42,7 +42,7 @@ extern s32 D_auto_80362110;
 extern s32 D_auto_80362120;
 extern s32 D_80075520;
 extern f32 D_80075564;
-extern s32 D_80142CAC;
+extern u8 D_80142CAC[4];
 extern f64 D_auto_80075568;
 extern f32 D_auto_80075570;
 extern f32 D_auto_80075574;

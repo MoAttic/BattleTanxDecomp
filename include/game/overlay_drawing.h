@@ -6,7 +6,7 @@
 
 extern f32 D_80074F88;
 extern f32 D_80074FCC;
-extern u8 D_80141120;
+extern u8 D_80141120[4];
 extern s32 D_80141124;
 extern f32 D_auto_80074FD0;
 extern f32 D_auto_80074FD4;

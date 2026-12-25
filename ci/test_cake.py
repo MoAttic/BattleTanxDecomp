@@ -2,7 +2,24 @@
 import unittest
 from unittest.mock import patch
 
-from cake import classify, move_c_functions, promote
+from cake import c_data_ranges, classify, move_c_functions, promote
+
+
+class DataAccounting(unittest.TestCase):
+    def test_only_compiled_sections_inside_the_segment_count(self):
+        link_map = "\n".join([
+            " .data          0x00000010       0x40 src/ignored_before_the_map.c.o",
+            "Linker script and memory map",
+            " .data          0x00000100       0x20 src/a.c.o",
+            " .data.D_1      0x00000120       0x20 src/a.c.o",
+            " .rodata        0x00000140       0x40 src/b.c.o",
+            " .data          0x00000180       0x10 src/c.s.o",
+        ])
+        self.assertEqual(c_data_ranges(link_map, 0x110, 0x160), [[0x110, 0x120], [0x140, 0x160]])
+
+    def test_a_map_without_a_memory_map_is_refused(self):
+        with self.assertRaises(ValueError):
+            c_data_ranges("", 0, 1)
 
 
 class SourceClassification(unittest.TestCase):

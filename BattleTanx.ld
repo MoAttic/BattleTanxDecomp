@@ -3522,17 +3522,11 @@ SECTIONS
         . = MAX(., 0xC85BC);
         src/span_1000/data_801395bc.c.o(.data.D_801395BC);
         . = MAX(., 0xC8610);
-        src/span_1000/data_801395bc.c.o(.data.D_80139610);
-        . = MAX(., 0xC8620);
-        src/span_1000/data_801395bc.c.o(.data.D_80139620);
-        . = MAX(., 0xC8720);
-        src/span_1000/data_801395bc.c.o(.data.D_80139720);
-        . = MAX(., 0xC8724);
-        src/span_1000/data_801395bc.c.o(.data.D_80139724);
+        src/span_1000/data_801395bc.c.o(.data);
+        . = MAX(., 0xC8A24);
+        src/span_1000/data_801395bc.c.o(.data.D_80139A24);
         . = MAX(., 0xD0050);
-        src/span_1000/data_801395bc.c.o(.data.D_80141050);
-        . = MAX(., 0xD0120);
-        src/span_1000/data_801395bc.c.o(.data.D_80141120);
+        src/span_1000/data_80141050.c.o(.data);
         . = MAX(., 0xD0124);
         src/span_1000/data_801395bc.c.o(.data.D_80141124);
         . = MAX(., 0xD06EC);
@@ -3552,13 +3546,7 @@ SECTIONS
         . = MAX(., 0xD190C);
         src/span_1000/data_801395bc.c.o(.data.D_8014290C);
         . = MAX(., 0xD1B50);
-        src/span_1000/data_801395bc.c.o(.data.D_80142B50);
-        . = MAX(., 0xD1B60);
-        src/span_1000/data_801395bc.c.o(.data.D_80142B60);
-        . = MAX(., 0xD1B70);
-        src/span_1000/data_801395bc.c.o(.data.D_80142B70);
-        . = MAX(., 0xD1CAC);
-        src/span_1000/data_801395bc.c.o(.rodata.D_80142CAC .rdata.D_80142CAC);
+        src/span_1000/data_80142b50.c.o(.data);
         . = MAX(., 0xD1CB0);
         src/span_1000/data_80142cb0.c.o(.data.D_80142CB0);
         . = MAX(., 0xD1CC0);
@@ -4201,6 +4189,8 @@ SECTIONS
         src/span_1000/data_8013578c.c.o(.bss .sbss COMMON);
         src/span_1000/data_8013587c.c.o(.bss .sbss COMMON);
         src/span_1000/data_801395bc.c.o(.bss .sbss COMMON);
+        src/span_1000/data_80141050.c.o(.bss .sbss COMMON);
+        src/span_1000/data_80142b50.c.o(.bss .sbss COMMON);
         src/span_1000/data_80142cb0.c.o(.bss .sbss COMMON);
         src/span_1000/data_80147008.c.o(.bss .sbss COMMON);
     }

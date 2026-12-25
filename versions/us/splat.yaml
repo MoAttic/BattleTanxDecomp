@@ -2976,7 +2976,7 @@ segments:
       - [0xC9610, data, span_1000/D_80139610]
       - [0xC9620, data, span_1000/D_80139620]
       - [0xC9720, data, span_1000/D_80139720]
-      - [0xC9724, data, span_1000/D_80139724]
+      - [0xC9A24, data, span_1000/D_80139A24]
       - [0xD1050, data, span_1000/D_80141050]
       - [0xD1120, data, span_1000/D_80141120]
       - [0xD1124, data, span_1000/D_80141124]
