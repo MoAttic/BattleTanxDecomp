@@ -20,7 +20,7 @@ def verify(span):
     start, stored = span
     if blob_lzari.encode(blob_lzari.decode(stored)) != stored:
         raise ValueError(f"blob at 0x{start:06X} does not re-encode to its ROM bytes")
-    return {"start": start, "end": start + len(stored), "name": f"lzari_{start:06X}", "kind": "lzari"}
+    return {"start": start, "end": start + len(stored), "name": f"lzari_{start:06X}", "kind": "lzari", "exact": True}
 
 
 def read_spans(table, rom_size):

@@ -2,26 +2,36 @@
  "carts": [
   {
    "blobs": {
-    "decoded": 0,
+    "decoded": 2158076,
+    "estimate": 0,
     "total": 7528384
    },
    "cartridge_id": "NUS-NBXE-0",
    "code": {
-    "exact": 292052,
-    "fuzzy": 413360,
+    "exact": 121720,
+    "fuzzy": 583692,
     "matched": 705412,
+    "packed": {
+     "exact": 0,
+     "fuzzy": 0,
+     "total": 0
+    },
     "total": 718160
    },
    "data": {
     "exact": 1704,
     "fuzzy": 0,
     "matched": 1704,
+    "packed": {
+     "exact": 0,
+     "total": 0
+    },
     "total": 137968
    },
    "description": "NTSC release.",
    "functions": {
-    "exact": 1433,
-    "fuzzy": 303,
+    "exact": 649,
+    "fuzzy": 1087,
     "matched": 1736,
     "total": 1736
    },
@@ -51,6 +61,11 @@
    },
    "id": "NBXE",
    "image": "us.z64",
+   "packed_rom": {
+    "exact": 0,
+    "fuzzy": 0,
+    "total": 0
+   },
    "region": "North America",
    "rom_size": 8388608,
    "sha256": "c5b7cf3523de025e3f18e2c8df2deb0eced5613e7c46cb8c6c5a4f22644ead3f",

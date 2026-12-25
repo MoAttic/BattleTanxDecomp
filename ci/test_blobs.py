@@ -19,6 +19,7 @@ class BlobTests(unittest.TestCase):
             packed = blob_lzari.encode(plain)
             self.assertEqual(blob_lzari.decode(packed), plain)
             self.assertEqual(blobs.verify((0x100, packed))["end"], 0x100 + len(packed))
+            self.assertIs(blobs.verify((0x100, packed))["exact"], True)
 
     def test_a_changed_byte_stops_the_run(self):
         packed = blob_lzari.encode(b"battle tank " * 40)

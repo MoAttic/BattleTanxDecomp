@@ -36,6 +36,7 @@ LAB_ = 0
 [[version]]
 name = "us"
 dump = "roms/baserom.us.z64"
+image = "us.z64"
 hash = "535860d941738ac1210c20a9b80114fea0e0ff17"
 cartridge_id = "NUS-NBXE-0"
 region = "North America"

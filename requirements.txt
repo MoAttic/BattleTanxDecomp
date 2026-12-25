@@ -1,3 +1,3 @@
 splat64[mips]==0.50.0
 spimdisasm==1.42.4
-cakeunbake @ git+https://github.com/MoAttic/CakeUnbakeFramework.git@047403ce6c34519364dca3636b16c11395256281
+cakeunbake @ git+https://github.com/MoAttic/CakeUnbakeFramework.git@4f8f1852c109372e7b6803eb176f58032c4a0eb9
