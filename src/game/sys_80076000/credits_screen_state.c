@@ -221,7 +221,7 @@ void creditsScreenDrawState4(void) {
     temp_v0 = D_803276D4;
     temp_f20 = D_8007351C;
     (*(s32 *)((u8 *)(temp_v0) + 8)) = 0xBA000E02;
-    (*(u8 **)((u8 *)(temp_v0) + 0xC)) = (u8 *)0x8000;
+    temp_v0[1].words.w1 = 0x8000;
     temp_v0->words.w0 = 0xB900031D;
     temp_v0->words.w1 = 0x504240;
     (*(s32 *)((u8 *)(temp_v0) + 0x10)) = 0xFC119623;

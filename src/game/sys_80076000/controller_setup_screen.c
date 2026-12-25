@@ -251,7 +251,7 @@ s32 controllerSetupScreenDraw(s32 unused) {
     (*(s32 *)((u8 *)(temp_v0_2) + 8)) = 0xFD100000;
     (*(s32 *)((u8 *)(temp_v0_2) + 0x10)) = 0xE8000000;
     (*(u8 **)((u8 *)(temp_v0_2) + 0x14)) = NULL;
-    (*(u8 **)((u8 *)(temp_v0_2) + 0x1C)) = (u8 *)0x07000000;
+    temp_v0_2[3].words.w1 = 0x07000000;
     (*(s32 *)((u8 *)(temp_v0_2) + 0x20)) = 0xE6000000;
     (*(s32 *)((u8 *)(temp_v0_2) + 0x24)) = 0;
     (*(s32 *)((u8 *)(temp_v0_2) + 0x28)) = 0xF0000000;
@@ -269,7 +269,7 @@ s32 controllerSetupScreenDraw(s32 unused) {
     temp_v0_3->words.w0 = 0xFD100000;
     (*(s32 *)((u8 *)(temp_v0_3) + 8)) = 0xE8000000;
     (*(u8 **)((u8 *)(temp_v0_3) + 0xC)) = NULL;
-    (*(u8 **)((u8 *)(temp_v0_3) + 0x14)) = (u8 *)0x07000000;
+    temp_v0_3[2].words.w1 = 0x07000000;
     (*(s32 *)((u8 *)(temp_v0_3) + 0x18)) = 0xE6000000;
     (*(u8 **)((u8 *)(temp_v0_3) + 0x1C)) = NULL;
     (*(s32 *)((u8 *)(temp_v0_3) + 0x20)) = 0xF0000000;
@@ -288,7 +288,7 @@ s32 controllerSetupScreenDraw(s32 unused) {
     temp_v0_4->words.w0 = sp5C;
     temp_v0_4->words.w1 = 0xFFFCF279;
     (*(s32 *)((u8 *)(temp_v0_4) + 8)) = 0xBA000E02;
-    (*(u8 **)((u8 *)(temp_v0_4) + 0xC)) = (u8 *)0x8000;
+    temp_v0_4[1].words.w1 = 0x8000;
     (*(s32 *)((u8 *)(temp_v0_4) + 0x10)) = 0xFD100000;
     (*(s32 *)((u8 *)(temp_v0_4) + 0x18)) = 0xE8000000;
     (*(u8 **)((u8 *)(temp_v0_4) + 0x1C)) = NULL;
@@ -307,7 +307,7 @@ s32 controllerSetupScreenDraw(s32 unused) {
     temp_v0_5->words.w0 = 0xFD100000;
     (*(s32 *)((u8 *)(temp_v0_5) + 8)) = 0xE8000000;
     (*(u8 **)((u8 *)(temp_v0_5) + 0xC)) = NULL;
-    (*(u8 **)((u8 *)(temp_v0_5) + 0x14)) = (u8 *)0x07000000;
+    temp_v0_5[2].words.w1 = 0x07000000;
     (*(s32 *)((u8 *)(temp_v0_5) + 0x18)) = 0xE6000000;
     (*(u8 **)((u8 *)(temp_v0_5) + 0x1C)) = NULL;
     (*(s32 *)((u8 *)(temp_v0_5) + 0x20)) = 0xF0000000;
@@ -322,7 +322,7 @@ s32 controllerSetupScreenDraw(s32 unused) {
     temp_v0_6->words.w0 = 0xFD100000;
     (*(s32 *)((u8 *)(temp_v0_6) + 8)) = 0xE8000000;
     (*(u8 **)((u8 *)(temp_v0_6) + 0xC)) = NULL;
-    (*(u8 **)((u8 *)(temp_v0_6) + 0x14)) = (u8 *)0x07000000;
+    temp_v0_6[2].words.w1 = 0x07000000;
     (*(s32 *)((u8 *)(temp_v0_6) + 0x18)) = 0xE6000000;
     (*(u8 **)((u8 *)(temp_v0_6) + 0x1C)) = NULL;
     (*(s32 *)((u8 *)(temp_v0_6) + 0x20)) = 0xF0000000;
@@ -338,7 +338,7 @@ s32 controllerSetupScreenDraw(s32 unused) {
     (*(s32 *)((u8 *)(temp_v0_7) + 8)) = 0xE8000000;
     (*(u8 **)((u8 *)(temp_v0_7) + 0xC)) = NULL;
     (*(s32 *)((u8 *)(temp_v0_7) + 0x10)) = 0xF5000100;
-    (*(u8 **)((u8 *)(temp_v0_7) + 0x14)) = (u8 *)0x07000000;
+    temp_v0_7[2].words.w1 = 0x07000000;
     (*(s32 *)((u8 *)(temp_v0_7) + 0x18)) = 0xE6000000;
     (*(u8 **)((u8 *)(temp_v0_7) + 0x1C)) = NULL;
     (*(s32 *)((u8 *)(temp_v0_7) + 0x20)) = 0xF0000000;
@@ -388,7 +388,7 @@ s32 controllerSetupScreenDraw(s32 unused) {
                 (*(u8 **)((u8 *)(temp_v1_2) + 0xC)) = NULL;
                 (*(u8 **)((u8 *)(temp_v1_2) + 0x1C)) = NULL;
                 (*(s32 *)((u8 *)(temp_v1_2) + 0x10)) = sp74;
-                (*(u8 **)((u8 *)(temp_v1_2) + 0x14)) = (u8 *)0x07000000;
+                temp_v1_2[2].words.w1 = 0x07000000;
                 (*(s32 *)((u8 *)(temp_v1_2) + 0x18)) = 0xE6000000;
                 (*(s32 *)((u8 *)(temp_v1_2) + 0x20)) = 0xF0000000;
                 (*(s32 *)((u8 *)(temp_v1_2) + 0x2C)) = 0;
@@ -404,7 +404,7 @@ s32 controllerSetupScreenDraw(s32 unused) {
                 (*(u8 **)((u8 *)(temp_v1_3) + 0xC)) = NULL;
                 (*(u8 **)((u8 *)(temp_v1_3) + 0x1C)) = NULL;
                 (*(s32 *)((u8 *)(temp_v1_3) + 0x10)) = sp74;
-                (*(u8 **)((u8 *)(temp_v1_3) + 0x14)) = (u8 *)0x07000000;
+                temp_v1_3[2].words.w1 = 0x07000000;
                 (*(s32 *)((u8 *)(temp_v1_3) + 0x18)) = 0xE6000000;
                 (*(s32 *)((u8 *)(temp_v1_3) + 0x20)) = 0xF0000000;
                 (*(s32 *)((u8 *)(temp_v1_3) + 0x2C)) = 0;
@@ -420,7 +420,7 @@ s32 controllerSetupScreenDraw(s32 unused) {
             (*(u8 **)((u8 *)(temp_v1_4) + 0xC)) = NULL;
             (*(u8 **)((u8 *)(temp_v1_4) + 0x1C)) = NULL;
             (*(s32 *)((u8 *)(temp_v1_4) + 0x10)) = sp74;
-            (*(u8 **)((u8 *)(temp_v1_4) + 0x14)) = (u8 *)0x07000000;
+            temp_v1_4[2].words.w1 = 0x07000000;
             (*(s32 *)((u8 *)(temp_v1_4) + 0x18)) = 0xE6000000;
             (*(s32 *)((u8 *)(temp_v1_4) + 0x20)) = 0xF0000000;
             temp_v1_4->words.w1 = (u32) &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x60))];
@@ -519,9 +519,9 @@ loop_15:
         (*(s32 *)((u8 *)(temp_v0_8) + 8)) = 0xBA000E02;
         temp_v0_8->words.w0 = 0xFCFFFFFF;
         temp_v0_8->words.w1 = 0xFFFCF279;
-        (*(u8 **)((u8 *)(temp_v0_8) + 0xC)) = (u8 *)0x8000;
+        temp_v0_8[1].words.w1 = 0x8000;
         (*(s32 *)((u8 *)(temp_v0_8) + 0x10)) = 0xB900031D;
-        (*(u8 **)((u8 *)(temp_v0_8) + 0x14)) = (u8 *)0x504240;
+        temp_v0_8[2].words.w1 = 0x504240;
         (*(s32 *)((u8 *)(temp_v0_8) + 0x18)) = 0xFD100000;
         (*(s32 *)((u8 *)(temp_v0_8) + 0x20)) = 0xE8000000;
         (*(s32 *)((u8 *)(temp_v0_8) + 0x24)) = 0;
@@ -541,7 +541,7 @@ loop_15:
         (*(s32 *)((u8 *)(temp_v0_9) + 8)) = 0xE8000000;
         (*(u8 **)((u8 *)(temp_v0_9) + 0xC)) = NULL;
         (*(s32 *)((u8 *)(temp_v0_9) + 0x10)) = 0xF5000100;
-        (*(u8 **)((u8 *)(temp_v0_9) + 0x14)) = (u8 *)0x07000000;
+        temp_v0_9[2].words.w1 = 0x07000000;
         (*(s32 *)((u8 *)(temp_v0_9) + 0x18)) = 0xE6000000;
         (*(u8 **)((u8 *)(temp_v0_9) + 0x1C)) = NULL;
         (*(s32 *)((u8 *)(temp_v0_9) + 0x20)) = 0xF0000000;
@@ -556,7 +556,7 @@ loop_15:
         (*(s32 *)((u8 *)(temp_v0_10) + 8)) = 0xE8000000;
         (*(u8 **)((u8 *)(temp_v0_10) + 0xC)) = NULL;
         (*(s32 *)((u8 *)(temp_v0_10) + 0x10)) = 0xF5000100;
-        (*(u8 **)((u8 *)(temp_v0_10) + 0x14)) = (u8 *)0x07000000;
+        temp_v0_10[2].words.w1 = 0x07000000;
         (*(s32 *)((u8 *)(temp_v0_10) + 0x18)) = 0xE6000000;
         (*(u8 **)((u8 *)(temp_v0_10) + 0x1C)) = NULL;
         (*(s32 *)((u8 *)(temp_v0_10) + 0x20)) = 0xF0000000;
@@ -571,7 +571,7 @@ loop_15:
         (*(s32 *)((u8 *)(temp_v0_11) + 8)) = 0xE8000000;
         (*(u8 **)((u8 *)(temp_v0_11) + 0xC)) = NULL;
         (*(s32 *)((u8 *)(temp_v0_11) + 0x10)) = 0xF5000100;
-        (*(u8 **)((u8 *)(temp_v0_11) + 0x14)) = (u8 *)0x07000000;
+        temp_v0_11[2].words.w1 = 0x07000000;
         (*(s32 *)((u8 *)(temp_v0_11) + 0x18)) = 0xE6000000;
         (*(u8 **)((u8 *)(temp_v0_11) + 0x1C)) = NULL;
         (*(s32 *)((u8 *)(temp_v0_11) + 0x20)) = 0xF0000000;
@@ -586,7 +586,7 @@ loop_15:
         (*(s32 *)((u8 *)(temp_v0_12) + 8)) = 0xE8000000;
         (*(u8 **)((u8 *)(temp_v0_12) + 0xC)) = NULL;
         (*(s32 *)((u8 *)(temp_v0_12) + 0x10)) = 0xF5000100;
-        (*(u8 **)((u8 *)(temp_v0_12) + 0x14)) = (u8 *)0x07000000;
+        temp_v0_12[2].words.w1 = 0x07000000;
         (*(s32 *)((u8 *)(temp_v0_12) + 0x18)) = 0xE6000000;
         (*(u8 **)((u8 *)(temp_v0_12) + 0x1C)) = NULL;
         (*(s32 *)((u8 *)(temp_v0_12) + 0x20)) = 0xF0000000;

@@ -12,8 +12,8 @@ void cartProbeMemorySize(void) {
     u32 size;
     saved = cartDisableInterrupts();
     cartInstallExceptionVector();
-    cartWriteWord(0xB1FFFFF0, 0);
-    cartWriteWord(0xB1FFFFFC, 0);
+    cartWriteWord(CART_HOST_COMMAND, 0);
+    cartWriteWord(CART_HOST_STATUS,0);
     size = D_80000318;
     D_80147370 = 1;
     D_80147372 = 0xFF;
@@ -33,22 +33,22 @@ void cartCommandServerLoop(void) {
     do {
         keep = 1;
         for (;;) {
-            command = cartReadWord((void *)0xB1FFFFF0);
+            command = cartReadWord(CART_HOST_COMMAND);
             if (command != 0) {
                 break;
             }
             cartDelay(1000);
         }
         if (command == 2) {
-            cartWriteWord(0xB1FFFFFC, 0);
+            cartWriteWord(CART_HOST_STATUS,0);
             cartDelay(1000);
         } else {
-            cartWriteWord(0xB1FFFFFC, 0x101);
-            while (cartReadWord((void *)0xB1FFFFF0) == command) {
+            cartWriteWord(CART_HOST_STATUS,0x101);
+            while (cartReadWord(CART_HOST_COMMAND) == command) {
                 cartDelay(500);
             }
-            if (cartReadWord((void *)0xB1FFFFF0) == 2) {
-                cartWriteWord(0xB1FFFFFC, 0);
+            if (cartReadWord(CART_HOST_COMMAND) == 2) {
+                cartWriteWord(CART_HOST_STATUS,0);
             } else {
                 switch (command) {
                 case 16:
@@ -73,7 +73,7 @@ void cartCommandServerLoop(void) {
                     D_80147372 = 0;
                     break;
                 case 22:
-                    cartWriteWord(0xB1FE0000, (D_80147372 << 24) | (D_80147370 << 16));
+                    cartWriteWord(CART_STATE_WINDOW,(D_80147372 << 24) | (D_80147370 << 16));
                     break;
                 case 23:
                     cartTransferRanges(2);
@@ -85,8 +85,8 @@ void cartCommandServerLoop(void) {
                     cartCopyCartImage();
                     break;
                 }
-                cartWriteWord(0xB1FFFFFC, 0);
-                while (cartReadWord((void *)0xB1FFFFF0) == 1) {
+                cartWriteWord(CART_HOST_STATUS,0);
+                while (cartReadWord(CART_HOST_COMMAND) == 1) {
                     cartDelay(500);
                 }
             }
@@ -96,17 +96,17 @@ void cartCommandServerLoop(void) {
 
 INCLUDE_DATA("span_1000", D_80071068);
 s32 cartIssueCommand(s32 command, s32 first, s32 second, s32 third) {
-    cartWriteWord(0xB1FFFFE4U, first);
-    cartWriteWord(0xB1FFFFE8U, second);
-    cartWriteWord(0xB1FFFFECU, third);
-    cartWriteWord(0xB1FFFFE0U, command);
+    cartWriteWord(CART_REQUEST_ARG0, first);
+    cartWriteWord(CART_REQUEST_ARG1, second);
+    cartWriteWord(CART_REQUEST_ARG2, third);
+    cartWriteWord(CART_REQUEST_COMMAND, command);
     do {
         cartDelay(1000);
-        if (cartReadWord((void *)0xB1FFFFF0) != 0) {
+        if (cartReadWord(CART_HOST_COMMAND) != 0) {
             __asm__ volatile("break 1");
         }
-    } while (cartReadWord((void *)0xB1FFFFE0) != 0);
-    return cartReadWord((void *)0xB1FFFFDC);
+    } while (cartReadWord(CART_REQUEST_COMMAND) != 0);
+    return cartReadWord(CART_REQUEST_RESULT);
 }
 
 int stringSize(u8 *arg0) {
@@ -138,7 +138,7 @@ s32 cartCommandString202(u8 *arg0, s32 arg1) {
 
     temp_s2 = cartDisableInterrupts();
     temp_v0 = stringSize(arg0);
-    cartWriteBlock(0xB1FF0000, arg0, temp_v0);
+    cartWriteBlock(CART_DATA_BUFFER,arg0, temp_v0);
     var_s0 = cartIssueCommand(0x202, temp_v0, arg1, 0);
     if (var_s0 & 0x8000) {
         var_s0 |= 0xFFFF0000;
@@ -153,7 +153,7 @@ s32 cartCommandString303(u8 *arg0, s32 arg1) {
 
     temp_s2 = cartDisableInterrupts();
     temp_v0 = stringSize(arg0);
-    cartWriteBlock(0xB1FF0000, arg0, temp_v0);
+    cartWriteBlock(CART_DATA_BUFFER,arg0, temp_v0);
     var_s0 = cartIssueCommand(0x303, temp_v0, arg1, 0);
     if (var_s0 & 0x8000) {
         var_s0 |= 0xFFFF0000;
@@ -196,7 +196,7 @@ s32 cartReadViaCommand(s32 port, u32 destination, u32 length) {
             cartRestoreInterrupts(savedStatus);
             return total;
         }
-        cartReadBlock(0xB1FF0000, (u8 *)destination, received);
+        cartReadBlock(CART_DATA_BUFFER,(u8 *)destination, received);
         destination += received;
         length -= received;
         total += received;
@@ -218,7 +218,7 @@ s32 cartWriteViaCommand(s32 port, u32 source, u32 length) {
         if (request > 0x8000) {
             request = 0x8000;
         }
-        cartWriteBlock(0xB1FF0000, (u8 *)source, request);
+        cartWriteBlock(CART_DATA_BUFFER,(u8 *)source, request);
         sent = cartIssueCommand(0x606, port, request, 0);
         if (sent == 0) {
             cartRestoreInterrupts(savedStatus);

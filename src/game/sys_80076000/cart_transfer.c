@@ -23,10 +23,10 @@ void cartWriteWord(u32 addr, s32 value) {
     *(s32 *)addr = value;
 }
 
-int cartReadWord(void *addr) {
+int cartReadWord(u32 address) {
     while (IO_READ(PI_STATUS_REG) & (PI_STATUS_DMA_BUSY | PI_STATUS_IO_BUSY)) {
     }
-    return *(volatile s32 *)addr;
+    return *(volatile s32 *)address;
 }
 
 void cartDelay(s32 count) {
@@ -37,7 +37,7 @@ void cartDelay(s32 count) {
 u8 cartReadByte(u32 address) {
     s32 shift = (~address & 3) * 8;
 
-    return (u32)cartReadWord((void *)(address & ~3)) >> shift;
+    return (u32)cartReadWord(address & ~3) >> shift;
 }
 
 void cartReadBlock(u32 src, u8 *dst, u32 length) {
@@ -48,7 +48,7 @@ void cartReadBlock(u32 src, u8 *dst, u32 length) {
         length--;
     }
     while (length >= 4) {
-        word = cartReadWord((void *)src);
+        word = cartReadWord(src);
         *dst++ = word >> 24;
         *dst++ = word >> 16;
         *dst++ = word >> 8;
@@ -76,7 +76,7 @@ void cartReadBlockAsWords(unsigned int src, unsigned int dst, unsigned int n) {
         n--;
     }
     while (n >= 4) {
-        w = cartReadWord((void *)src);
+        w = cartReadWord(src);
         cartStoreByteInWord(dst++, w >> 24);
         cartStoreByteInWord(dst++, w >> 16);
         cartStoreByteInWord(dst++, w >> 8);
@@ -94,7 +94,7 @@ void cartWriteByte(u32 address, u8 value)
 {
     s32 shift = (~address & 3) * 8;
     address &= ~3;
-    cartWriteWord(address, (cartReadWord((void *)address) & ~(0xFFu << shift)) | ((u32)value << shift));
+    cartWriteWord(address, (cartReadWord(address) & ~(0xFFu << shift)) | ((u32)value << shift));
 }
 
 void cartWriteBlock(u32 dest, u8 *source, u32 length)
@@ -141,9 +141,9 @@ void cartCopyBytes(u32 dst, u32 src, unsigned int size) {
 }
 
 void cartTransferRanges(u32 mode) {
-    u32 dst = 0xB1FE0000;
-    u32 src = cartReadWord((void *)0xB1FFFFF4);
-    u32 left = cartReadWord((void *)0xB1FFFFF8);
+    u32 dst = CART_STATE_WINDOW;
+    u32 src = cartReadWord(CART_HOST_ADDRESS);
+    u32 left = cartReadWord(CART_HOST_LENGTH);
     u32 n;
     u32 idx;
     u32 fl;
@@ -191,15 +191,15 @@ void cartCopyCartImage(void)
     u32 source;
     u32 size;
     u32 i;
-    source = cartReadWord((void *)0xB1FFFFF4) & 0xB1FFFFFC;
-    size = cartReadWord((void *)0xB1FFFFF8) & 0x01FFFFFC;
-    cartWriteWord(0xB1FFFFFC, 0);
-    while (cartReadWord((void *)0xB0000010) == 0) {
+    source = cartReadWord(CART_HOST_ADDRESS) & 0xB1FFFFFC;
+    size = cartReadWord(CART_HOST_LENGTH) & 0x01FFFFFC;
+    cartWriteWord(CART_HOST_STATUS, 0);
+    while (cartReadWord(CART_ROM_HEADER_CRC) == 0) {
         cartDelay(500);
     }
     for (i = 0; i < size / 4; i++) {
-        cartWriteWord((source & 0xB07FFFFF) + i * 4, cartReadWord((void *)(source + i * 4)));
+        cartWriteWord((source & 0xB07FFFFF) + i * 4, cartReadWord(source + i * 4));
     }
     cartDelay(2000);
-    cartWriteWord(0xB1FFFFF4, 0);
+    cartWriteWord(CART_HOST_ADDRESS, 0);
 }

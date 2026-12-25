@@ -17,7 +17,7 @@ extern int cartReadStatus(void);
 extern void cartWriteStatus(int arg0);
 
 
-extern int cartReadWord(void * arg0);
+extern int cartReadWord(u32 address);
 
 
 extern void cartStoreByteInWord(unsigned int a, unsigned char b);

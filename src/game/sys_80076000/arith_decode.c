@@ -1181,7 +1181,7 @@ void hudDrawForPlayers2(s32 unused) {
     void *temp_v0_2;
     void *temp_v0_4;
     void *var_a1;
-    void *var_a1_2;
+    u32 var_a1_2;
     void *var_s0;
     void *var_s0_2;
 
@@ -1301,9 +1301,9 @@ void hudDrawForPlayers2(s32 unused) {
         var_a3 = 0xFF2FFFFF;
         var_a2 = 0x504240;
         temp_v1_4 = D_8037A174;
-        var_a1_2 = (void *)0xFA000101;
+        var_a1_2 = 0xFA000101;
         (*(s32 *)((u8 *)(temp_v1_4) + 8)) = 0xBA000E02;
-        (*(void **)((u8 *)(temp_v1_4) + 0xC)) = (void *)0x8000;
+        temp_v1_4[1].words.w1 = 0x8000;
         temp_v1_4->words.w0 = 0xFC119623;
         temp_v1_4->words.w1 = 0xFF2FFFFF;
         (*(s32 *)((u8 *)(temp_v1_4) + 0x10)) = 0xB900031D;
@@ -1326,7 +1326,7 @@ void hudDrawForPlayers2(s32 unused) {
                     (*(s32 *)((u8 *)(temp_v1_5) + 0x2C)) = 0x200;
                     (*(s32 *)((u8 *)(temp_v1_5) + 0x30)) = 0xF2000000;
                     (*(s32 *)((u8 *)(temp_v1_5) + 0x38)) = 0xFD100000;
-                    (*(void **)((u8 *)(temp_v1_5) + 0xC)) = (void *)0x07000200;
+                    temp_v1_5[1].words.w1 = 0x07000200;
                     (*(s32 *)((u8 *)(temp_v1_5) + 0x10)) = 0xE6000000;
                     (*(s32 *)((u8 *)(temp_v1_5) + 0x14)) = 0;
                     (*(s32 *)((u8 *)(temp_v1_5) + 0x1C)) = 0x070FF400;
@@ -1334,8 +1334,8 @@ void hudDrawForPlayers2(s32 unused) {
                     (*(s32 *)((u8 *)(temp_v1_5) + 0x24)) = 0;
                     (*(s32 *)((u8 *)(temp_v1_5) + 0x28)) = 0xF5400400;
                     (*(s32 *)((u8 *)(temp_v1_5) + 0x34)) = 0x7C07C;
-                    var_a1_2 = *temp_a0_3 + (D_auto_8037AD78 + 0x20);
-                    temp_v1_5->words.w1 = (u32) var_a1_2;
+                    var_a1_2 = (u32) (*temp_a0_3 + (D_auto_8037AD78 + 0x20));
+                    temp_v1_5->words.w1 = var_a1_2;
                     D_8037A174 = temp_v1_5 + 10;
                     (*(s32 *)((u8 *)(temp_v1_5) + 0x40)) = 0xE8000000;
                     (*(s32 *)((u8 *)(temp_v1_5) + 0x44)) = 0;
@@ -1376,7 +1376,7 @@ void hudDrawForPlayers2(s32 unused) {
                     (*(s32 *)((u8 *)(temp_v1_6) + 0x2C)) = 0x200;
                     (*(s32 *)((u8 *)(temp_v1_6) + 0x30)) = 0xF2000000;
                     (*(s32 *)((u8 *)(temp_v1_6) + 0x38)) = 0xFD100000;
-                    (*(void **)((u8 *)(temp_v1_6) + 0xC)) = (void *)0x07000200;
+                    temp_v1_6[1].words.w1 = 0x07000200;
                     (*(s32 *)((u8 *)(temp_v1_6) + 0x10)) = 0xE6000000;
                     (*(s32 *)((u8 *)(temp_v1_6) + 0x14)) = 0;
                     (*(s32 *)((u8 *)(temp_v1_6) + 0x1C)) = 0x070FF400;
@@ -1384,8 +1384,8 @@ void hudDrawForPlayers2(s32 unused) {
                     (*(s32 *)((u8 *)(temp_v1_6) + 0x24)) = 0;
                     (*(s32 *)((u8 *)(temp_v1_6) + 0x28)) = 0xF5400400;
                     (*(s32 *)((u8 *)(temp_v1_6) + 0x34)) = 0x7C07C;
-                    var_a1_2 = *temp_a0_5 + (D_auto_8037AD78 + 0x20);
-                    temp_v1_6->words.w1 = (u32) var_a1_2;
+                    var_a1_2 = (u32) (*temp_a0_5 + (D_auto_8037AD78 + 0x20));
+                    temp_v1_6->words.w1 = var_a1_2;
                     D_8037A174 = temp_v1_6 + 10;
                     (*(s32 *)((u8 *)(temp_v1_6) + 0x40)) = 0xE8000000;
                     (*(s32 *)((u8 *)(temp_v1_6) + 0x44)) = 0;
@@ -1416,7 +1416,7 @@ void hudDrawForPlayers2(s32 unused) {
             if (sp77 != 0) {
                 temp_t5 = D_8037A174;
                 (*(s32 *)((u8 *)(temp_t5) + 8)) = 0xBA000E02;
-                (*(void **)((u8 *)(temp_t5) + 0xC)) = (void *)0x8000;
+                temp_t5[1].words.w1 = 0x8000;
                 (*(s32 *)((u8 *)(temp_t5) + 0x10)) = 0xB900031D;
                 temp_t5->words.w0 = 0xFC119623;
                 temp_t5->words.w1 = 0xFF2FFFFF;
@@ -1511,7 +1511,7 @@ void hudDrawForPlayers2(s32 unused) {
         temp_v0_6 = D_8037A174;
         temp_v0_6->words.w0 = 0xFD500000;
         (*(s32 *)((u8 *)(temp_v0_6) + 8)) = 0xF5500000;
-        (*(void **)((u8 *)(temp_v0_6) + 0xC)) = (void *)0x07000200;
+        temp_v0_6[1].words.w1 = 0x07000200;
         (*(s32 *)((u8 *)(temp_v0_6) + 0x18)) = 0xF3000000;
         (*(s32 *)((u8 *)(temp_v0_6) + 0x2C)) = 0x200;
         (*(s32 *)((u8 *)(temp_v0_6) + 0x30)) = 0xF2000000;
@@ -1692,7 +1692,7 @@ void hudDrawForPlayers2(s32 unused) {
         }
         temp_t5_2 = D_8037A174;
         (*(s32 *)((u8 *)(temp_t5_2) + 8)) = 0xBA000E02;
-        (*(void **)((u8 *)(temp_t5_2) + 0xC)) = (void *)0x8000;
+        temp_t5_2[1].words.w1 = 0x8000;
         temp_t5_2->words.w1 = 0xFF2FFFFF;
         temp_t5_2->words.w0 = 0xFC119623;
         (*(s32 *)((u8 *)(temp_t5_2) + 0x10)) = 0xB900031D;
@@ -1985,7 +1985,7 @@ void hudDrawForPlayers3(s32 unused) {
     hudDrawPlayerMarkers(3);
     temp_v1_4 = D_8037A174;
     (*(s32 *)((u8 *)(temp_v1_4) + 8)) = 0xBA000E02;
-    (*(void **)((u8 *)(temp_v1_4) + 0xC)) = (void *)0x8000;
+    temp_v1_4[1].words.w1 = 0x8000;
     temp_v1_4->words.w0 = 0xFC119623;
     temp_v1_4->words.w1 = 0xFF2FFFFF;
     (*(s32 *)((u8 *)(temp_v1_4) + 0x10)) = 0xB900031D;
@@ -2006,7 +2006,7 @@ void hudDrawForPlayers3(s32 unused) {
                 (*(s32 *)((u8 *)(temp_v1_5) + 0x2C)) = 0x200;
                 (*(s32 *)((u8 *)(temp_v1_5) + 0x30)) = 0xF2000000;
                 (*(s32 *)((u8 *)(temp_v1_5) + 0x38)) = 0xFD100000;
-                (*(void **)((u8 *)(temp_v1_5) + 0xC)) = (void *)0x07000200;
+                temp_v1_5[1].words.w1 = 0x07000200;
                 (*(s32 *)((u8 *)(temp_v1_5) + 0x10)) = 0xE6000000;
                 (*(s32 *)((u8 *)(temp_v1_5) + 0x14)) = 0;
                 (*(s32 *)((u8 *)(temp_v1_5) + 0x1C)) = 0x070FF400;
@@ -2053,7 +2053,7 @@ void hudDrawForPlayers3(s32 unused) {
                 (*(s32 *)((u8 *)(temp_a0_5) + 0x2C)) = 0x200;
                 (*(s32 *)((u8 *)(temp_a0_5) + 0x30)) = 0xF2000000;
                 (*(s32 *)((u8 *)(temp_a0_5) + 0x38)) = 0xFD100000;
-                (*(void **)((u8 *)(temp_a0_5) + 0xC)) = (void *)0x07000200;
+                temp_a0_5[1].words.w1 = 0x07000200;
                 (*(s32 *)((u8 *)(temp_a0_5) + 0x10)) = 0xE6000000;
                 (*(s32 *)((u8 *)(temp_a0_5) + 0x14)) = 0;
                 (*(s32 *)((u8 *)(temp_a0_5) + 0x1C)) = 0x070FF400;
@@ -2100,7 +2100,7 @@ void hudDrawForPlayers3(s32 unused) {
                 (*(s32 *)((u8 *)(temp_v1_8) + 0x2C)) = 0x200;
                 (*(s32 *)((u8 *)(temp_v1_8) + 0x30)) = 0xF2000000;
                 (*(s32 *)((u8 *)(temp_v1_8) + 0x38)) = 0xFD100000;
-                (*(void **)((u8 *)(temp_v1_8) + 0xC)) = (void *)0x07000200;
+                temp_v1_8[1].words.w1 = 0x07000200;
                 (*(s32 *)((u8 *)(temp_v1_8) + 0x10)) = 0xE6000000;
                 (*(s32 *)((u8 *)(temp_v1_8) + 0x14)) = 0;
                 (*(s32 *)((u8 *)(temp_v1_8) + 0x1C)) = 0x070FF400;
@@ -2138,7 +2138,7 @@ void hudDrawForPlayers3(s32 unused) {
         if (gameGetCurrentState()->unk0 != 7U) {
             temp_t5 = D_8037A174;
             (*(s32 *)((u8 *)(temp_t5) + 8)) = 0xBA000E02;
-            (*(void **)((u8 *)(temp_t5) + 0xC)) = (void *)0x8000;
+            temp_t5[1].words.w1 = 0x8000;
             (*(s32 *)((u8 *)(temp_t5) + 0x10)) = 0xB900031D;
             temp_t5->words.w0 = 0xFC119623;
             temp_t5->words.w1 = 0xFF2FFFFF;
@@ -2257,7 +2257,7 @@ void hudDrawForPlayers3(s32 unused) {
     temp_v0_8 = D_8037A174;
     temp_v0_8->words.w0 = 0xFD500000;
     (*(s32 *)((u8 *)(temp_v0_8) + 8)) = 0xF5500000;
-    (*(void **)((u8 *)(temp_v0_8) + 0xC)) = (void *)0x07000200;
+    temp_v0_8[1].words.w1 = 0x07000200;
     (*(s32 *)((u8 *)(temp_v0_8) + 0x18)) = 0xF3000000;
     (*(s32 *)((u8 *)(temp_v0_8) + 0x2C)) = 0x200;
     (*(s32 *)((u8 *)(temp_v0_8) + 0x30)) = 0xF2000000;
@@ -2513,7 +2513,7 @@ void hudDrawForPlayers3(s32 unused) {
     }
     temp_t5_2 = D_8037A174;
     (*(s32 *)((u8 *)(temp_t5_2) + 8)) = 0xBA000E02;
-    (*(void **)((u8 *)(temp_t5_2) + 0xC)) = (void *)0x8000;
+    temp_t5_2[1].words.w1 = 0x8000;
     temp_t5_2->words.w1 = 0xFF2FFFFF;
     temp_t5_2->words.w0 = 0xFC119623;
     (*(s32 *)((u8 *)(temp_t5_2) + 0x10)) = 0xB900031D;
@@ -2865,7 +2865,7 @@ void hudDrawForPlayers4(s32 unused) {
     hudDrawPlayerMarkers(4);
     temp_v1_4 = D_8037A174;
     (*(s32 *)((u8 *)(temp_v1_4) + 8)) = 0xBA000E02;
-    (*(void **)((u8 *)(temp_v1_4) + 0xC)) = (void *)0x8000;
+    temp_v1_4[1].words.w1 = 0x8000;
     temp_v1_4->words.w0 = 0xFC119623;
     temp_v1_4->words.w1 = 0xFF2FFFFF;
     (*(s32 *)((u8 *)(temp_v1_4) + 0x10)) = 0xB900031D;
@@ -2886,7 +2886,7 @@ void hudDrawForPlayers4(s32 unused) {
                 (*(s32 *)((u8 *)(temp_a0_4) + 0x2C)) = 0x200;
                 (*(s32 *)((u8 *)(temp_a0_4) + 0x30)) = 0xF2000000;
                 (*(s32 *)((u8 *)(temp_a0_4) + 0x38)) = 0xFD100000;
-                (*(void **)((u8 *)(temp_a0_4) + 0xC)) = (void *)0x07000200;
+                temp_a0_4[1].words.w1 = 0x07000200;
                 (*(s32 *)((u8 *)(temp_a0_4) + 0x10)) = 0xE6000000;
                 (*(s32 *)((u8 *)(temp_a0_4) + 0x14)) = 0;
                 (*(s32 *)((u8 *)(temp_a0_4) + 0x1C)) = 0x070FF400;
@@ -2933,7 +2933,7 @@ void hudDrawForPlayers4(s32 unused) {
                 (*(s32 *)((u8 *)(temp_v1_7) + 0x2C)) = 0x200;
                 (*(s32 *)((u8 *)(temp_v1_7) + 0x30)) = 0xF2000000;
                 (*(s32 *)((u8 *)(temp_v1_7) + 0x38)) = 0xFD100000;
-                (*(void **)((u8 *)(temp_v1_7) + 0xC)) = (void *)0x07000200;
+                temp_v1_7[1].words.w1 = 0x07000200;
                 (*(s32 *)((u8 *)(temp_v1_7) + 0x10)) = 0xE6000000;
                 (*(s32 *)((u8 *)(temp_v1_7) + 0x14)) = 0;
                 (*(s32 *)((u8 *)(temp_v1_7) + 0x1C)) = 0x070FF400;
@@ -2980,7 +2980,7 @@ void hudDrawForPlayers4(s32 unused) {
                 (*(s32 *)((u8 *)(temp_a0_7) + 0x2C)) = 0x200;
                 (*(s32 *)((u8 *)(temp_a0_7) + 0x30)) = 0xF2000000;
                 (*(s32 *)((u8 *)(temp_a0_7) + 0x38)) = 0xFD100000;
-                (*(void **)((u8 *)(temp_a0_7) + 0xC)) = (void *)0x07000200;
+                temp_a0_7[1].words.w1 = 0x07000200;
                 (*(s32 *)((u8 *)(temp_a0_7) + 0x10)) = 0xE6000000;
                 (*(s32 *)((u8 *)(temp_a0_7) + 0x14)) = 0;
                 (*(s32 *)((u8 *)(temp_a0_7) + 0x1C)) = 0x070FF400;
@@ -3027,7 +3027,7 @@ void hudDrawForPlayers4(s32 unused) {
                 (*(s32 *)((u8 *)(temp_v1_10) + 0x2C)) = 0x200;
                 (*(s32 *)((u8 *)(temp_v1_10) + 0x30)) = 0xF2000000;
                 (*(s32 *)((u8 *)(temp_v1_10) + 0x38)) = 0xFD100000;
-                (*(void **)((u8 *)(temp_v1_10) + 0xC)) = (void *)0x07000200;
+                temp_v1_10[1].words.w1 = 0x07000200;
                 (*(s32 *)((u8 *)(temp_v1_10) + 0x10)) = 0xE6000000;
                 (*(s32 *)((u8 *)(temp_v1_10) + 0x14)) = 0;
                 (*(s32 *)((u8 *)(temp_v1_10) + 0x1C)) = 0x070FF400;
@@ -3065,7 +3065,7 @@ void hudDrawForPlayers4(s32 unused) {
         if (gameGetCurrentState()->unk0 != 7U) {
             temp_t5 = D_8037A174;
             (*(s32 *)((u8 *)(temp_t5) + 8)) = 0xBA000E02;
-            (*(void **)((u8 *)(temp_t5) + 0xC)) = (void *)0x8000;
+            temp_t5[1].words.w1 = 0x8000;
             (*(s32 *)((u8 *)(temp_t5) + 0x10)) = 0xB900031D;
             temp_t5->words.w0 = 0xFC119623;
             temp_t5->words.w1 = 0xFF2FFFFF;
@@ -3208,7 +3208,7 @@ void hudDrawForPlayers4(s32 unused) {
     temp_v0_10 = D_8037A174;
     temp_v0_10->words.w0 = 0xFD500000;
     (*(s32 *)((u8 *)(temp_v0_10) + 8)) = 0xF5500000;
-    (*(void **)((u8 *)(temp_v0_10) + 0xC)) = (void *)0x07000200;
+    temp_v0_10[1].words.w1 = 0x07000200;
     (*(s32 *)((u8 *)(temp_v0_10) + 0x18)) = 0xF3000000;
     (*(s32 *)((u8 *)(temp_v0_10) + 0x2C)) = 0x200;
     (*(s32 *)((u8 *)(temp_v0_10) + 0x30)) = 0xF2000000;
@@ -3541,7 +3541,7 @@ void hudDrawForPlayers4(s32 unused) {
     }
     temp_t5_2 = D_8037A174;
     (*(s32 *)((u8 *)(temp_t5_2) + 8)) = 0xBA000E02;
-    (*(void **)((u8 *)(temp_t5_2) + 0xC)) = (void *)0x8000;
+    temp_t5_2[1].words.w1 = 0x8000;
     temp_t5_2->words.w1 = 0xFF2FFFFF;
     temp_t5_2->words.w0 = 0xFC119623;
     (*(s32 *)((u8 *)(temp_t5_2) + 0x10)) = 0xB900031D;
@@ -4875,7 +4875,7 @@ void hudDrawStatusPanelDetails(void) {
         temp_f20 = D_auto_80075158;
         (*(s32 *)((u8 *)(temp_v0) + 8)) = 0xBA000E02;
         (*(s32 *)((u8 *)(temp_v0) + 0)) = 0xFCFFFFFF;
-        (*(void **)((u8 *)(temp_v0) + 4)) = (void *)0xFFFCF279;
+        ((Gfx *)temp_v0)->words.w1 = 0xFFFCF279;
         (*(s32 *)((u8 *)(temp_v0) + 0xC)) = 0x8000;
         (*(s32 *)((u8 *)(temp_v0) + 0x10)) = 0xFD100000;
         (*(s32 *)((u8 *)(temp_v0) + 0x18)) = 0xE8000000;
@@ -4895,7 +4895,7 @@ void hudDrawStatusPanelDetails(void) {
         temp_v0_2 = D_8037A174;
         (*(s32 *)((u8 *)(temp_v0_2) + 0)) = 0xFD100000;
         (*(s32 *)((u8 *)(temp_v0_2) + 8)) = 0xE8000000;
-        (*(void **)((u8 *)(temp_v0_2) + 0x14)) = (void *)0x07000000;
+        ((Gfx *)temp_v0_2)[2].words.w1 = 0x07000000;
         (*(s32 *)((u8 *)(temp_v0_2) + 0xC)) = 0;
         (*(s32 *)((u8 *)(temp_v0_2) + 0x10)) = 0xF5000100;
         (*(s32 *)((u8 *)(temp_v0_2) + 0x18)) = 0xE6000000;
@@ -4939,7 +4939,7 @@ block_11:
         temp_v0_3 = D_8037A174;
         (*(s32 *)((u8 *)(temp_v0_3) + 8)) = 0xBA000E02;
         (*(s32 *)((u8 *)(temp_v0_3) + 0)) = 0xFCFFFFFF;
-        (*(void **)((u8 *)(temp_v0_3) + 4)) = (void *)0xFFFCF279;
+        ((Gfx *)temp_v0_3)->words.w1 = 0xFFFCF279;
         (*(s32 *)((u8 *)(temp_v0_3) + 0xC)) = 0x8000;
         (*(s32 *)((u8 *)(temp_v0_3) + 0x10)) = 0xFD100000;
         D_8037A174 = temp_v0_3 + 0x20;
@@ -4971,7 +4971,7 @@ block_11:
                 temp_v0_4 = D_8037A174;
                 (*(s32 *)((u8 *)(temp_v0_4) + 0)) = 0xFD100000;
                 (*(s32 *)((u8 *)(temp_v0_4) + 8)) = 0xE8000000;
-                (*(void **)((u8 *)(temp_v0_4) + 0x14)) = (void *)0x07000000;
+                ((Gfx *)temp_v0_4)[2].words.w1 = 0x07000000;
                 (*(s32 *)((u8 *)(temp_v0_4) + 0x18)) = 0xE6000000;
                 (*(s32 *)((u8 *)(temp_v0_4) + 0x20)) = 0xF0000000;
                 (*(s32 *)((u8 *)(temp_v0_4) + 0xC)) = 0;
@@ -4993,7 +4993,7 @@ block_11:
             temp_v0_5 = D_8037A174;
             (*(s32 *)((u8 *)(temp_v0_5) + 0)) = 0xFD100000;
             (*(s32 *)((u8 *)(temp_v0_5) + 8)) = 0xE8000000;
-            (*(void **)((u8 *)(temp_v0_5) + 0x14)) = (void *)0x07000000;
+            ((Gfx *)temp_v0_5)[2].words.w1 = 0x07000000;
             (*(s32 *)((u8 *)(temp_v0_5) + 0x18)) = 0xE6000000;
             (*(s32 *)((u8 *)(temp_v0_5) + 0x20)) = 0xF0000000;
             (*(s32 *)((u8 *)(temp_v0_5) + 0xC)) = 0;
@@ -5036,7 +5036,7 @@ block_22:
             temp_f20_4 = D_auto_80075168;
             (*(s32 *)((u8 *)(temp_v0_6) + 0)) = 0xFD100000;
             (*(s32 *)((u8 *)(temp_v0_6) + 8)) = 0xE8000000;
-            (*(void **)((u8 *)(temp_v0_6) + 0x14)) = (void *)0x07000000;
+            ((Gfx *)temp_v0_6)[2].words.w1 = 0x07000000;
             (*(s32 *)((u8 *)(temp_v0_6) + 0xC)) = 0;
             (*(s32 *)((u8 *)(temp_v0_6) + 0x10)) = 0xF5000100;
             (*(s32 *)((u8 *)(temp_v0_6) + 0x18)) = 0xE6000000;
@@ -5052,7 +5052,7 @@ block_22:
             temp_v0_7 = D_8037A174;
             (*(s32 *)((u8 *)(temp_v0_7) + 0)) = 0xFD100000;
             (*(s32 *)((u8 *)(temp_v0_7) + 8)) = 0xE8000000;
-            (*(void **)((u8 *)(temp_v0_7) + 0x14)) = (void *)0x07000000;
+            ((Gfx *)temp_v0_7)[2].words.w1 = 0x07000000;
             (*(s32 *)((u8 *)(temp_v0_7) + 0xC)) = 0;
             (*(s32 *)((u8 *)(temp_v0_7) + 0x10)) = 0xF5000100;
             (*(s32 *)((u8 *)(temp_v0_7) + 0x18)) = 0xE6000000;
@@ -5071,7 +5071,7 @@ block_22:
             temp_v0_8 = D_8037A174;
             (*(s32 *)((u8 *)(temp_v0_8) + 0)) = 0xFD100000;
             (*(s32 *)((u8 *)(temp_v0_8) + 8)) = 0xE8000000;
-            (*(void **)((u8 *)(temp_v0_8) + 0x14)) = (void *)0x07000000;
+            ((Gfx *)temp_v0_8)[2].words.w1 = 0x07000000;
             (*(s32 *)((u8 *)(temp_v0_8) + 0x18)) = 0xE6000000;
             (*(s32 *)((u8 *)(temp_v0_8) + 0x20)) = 0xF0000000;
             (*(s32 *)((u8 *)(temp_v0_8) + 0x28)) = 0xE7000000;
