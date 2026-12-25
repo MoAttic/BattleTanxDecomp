@@ -104,4 +104,6 @@ extern void		osSetTLBASID(s32);
 }
 #endif
 
+extern unsigned int __osProbeTLB(void *vaddr);
+
 #endif /* !_OS_TLB_H_ */

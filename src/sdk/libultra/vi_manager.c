@@ -1,5 +1,4 @@
 #include "sdk/device_state.h"
-#include "sdk/vi_manager.h"
 
 OSDevMgr D_auto_80146190 = { 0 };
 OSIoMesg D_auto_803C8840;

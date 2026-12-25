@@ -1,6 +1,6 @@
 #include "sdk/audio_bus.h"
 #include "sdk/voice_commands.h"
-#include "sdk/filter_taps.h"
+#include "sdk/filter_coefficients.h"
 
 FilterState *audioBusInitFilter(AudioBusOwner *owner, s16 index, void *config, void *heap) {
     filterDelayLineInit(&owner->buses[index].filter, config, heap);

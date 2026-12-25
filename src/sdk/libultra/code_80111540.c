@@ -10,9 +10,9 @@ void osCreateThread(OSThread *thread, OSId id, void (*entry)(void *),
     thread->next = NULL;
     thread->queue = NULL;
     thread->context.pc = (u32)entry;
-    thread->context.a0 = (s32)argument;
-    thread->context.sp = (s64)(s32)stack - 16;
-    thread->context.ra = (s32)__osCleanupThread;
+    thread->context.argument0 = (s32)argument;
+    thread->context.stackPointer = (s64)(s32)stack - 16;
+    thread->context.returnAddress = (s32)__osCleanupThread;
     interrupts = OS_IM_ALL;
     thread->context.sr = 0xFF03;
     thread->context.rcp = (interrupts & 0x3F0000) >> 16;

@@ -1,4 +1,3 @@
-#include "sdk/insert_timer.h"
 #include "sdk/device_state.h"
 
 OSTime __osInsertTimer(OsTimer *timer) {

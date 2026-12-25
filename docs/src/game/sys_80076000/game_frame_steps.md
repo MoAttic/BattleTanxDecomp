@@ -72,6 +72,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_span_1000_code_8007a470](../../../include/shared/bt_span_1000_code_8007a470.md), [bt_span_1000_code_80091a60](../../../include/shared/bt_span_1000_code_80091a60.md), [bt_span_1000_code_80094704](../../../include/shared/bt_span_1000_code_80094704.md), [code_8007a470](../../../include/span_1000/code_8007a470.md)
+- Uses: [abi](../../../include/PR/abi.md), [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_span_1000_code_8007a470](../../../include/shared/bt_span_1000_code_8007a470.md), [bt_span_1000_code_80091a60](../../../include/shared/bt_span_1000_code_80091a60.md), [bt_span_1000_code_80094704](../../../include/shared/bt_span_1000_code_80094704.md), [code_8007a470](../../../include/span_1000/code_8007a470.md)
 - Used By: none
 - Related Blobs: none

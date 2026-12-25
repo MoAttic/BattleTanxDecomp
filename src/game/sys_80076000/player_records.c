@@ -7,7 +7,7 @@
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "span_1000/code_800e9538.h"
-#include "game/settings_selection.h"
+#include "span_1000/code_8007a470.h"
 void *sceneGet();
 s32 playerInitCameraView(PlayerRecord *, s16 *);
 s32 aiResetTeamTables();
@@ -315,7 +315,7 @@ PlayerRecord *playerGetRecord(u16 index) {
     return &D_auto_802DE620[index];
 }
 #include "game/sys_80076000.h"
-#include "shared/audio_callbacks.h"
+#include <PR/abi.h>
 #include "shared/bt_span_1000_code_800a5050.h"
 #include <ultra64.h>
 #include "span_1000/code_800a51e8.h"

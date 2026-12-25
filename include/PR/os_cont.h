@@ -30,7 +30,7 @@
 #ifndef _OS_CONT_H_
 #define	_OS_CONT_H_
 
-#include <PR/linkage.h>
+#include <PR/ultratypes.h>
 PR_BEGIN_DECLS
 
 #include <PR/ultratypes.h>
@@ -187,7 +187,6 @@ typedef struct {
 
 /* Controller interface */
 
-#include "sdk/controller_init.h"
 extern s32		osContReset(OSMesgQueue *, OSContStatus *);
 extern s32		osContStartQuery(OSMesgQueue *);
 extern s32		osContStartReadData(OSMesgQueue *);
@@ -201,5 +200,7 @@ extern void		osContGetReadData(OSContPad *);
 #endif  /* defined(_LANGUAGE_C) || defined(_LANGUAGE_C_PLUS_PLUS) */
 
 PR_END_DECLS
+
+s32 osContInit(OSMesgQueue *queue, u8 *pattern, OSContStatus *status);
 
 #endif /* !_OS_CONT_H_ */

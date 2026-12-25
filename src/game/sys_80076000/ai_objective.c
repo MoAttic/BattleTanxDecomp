@@ -1,5 +1,6 @@
 #include "ultra64.h"
 #include "game/sys_80076000.h"
+#include "game/ai_objective.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "span_1000/code_800e9538.h"

@@ -2,8 +2,8 @@
 #define SDK_LIBULTRA_H
 void audioSynthDriverDetach(int arg0);
 
-#include "shared/audio_callbacks.h"
-#include "sdk/pak_select_bank.h"
+#include <PR/abi.h>
+#include "sdk/pak_directory.h"
 #include "shared/bt_span_1000_code_80091a60.h"
 #pragma once
 

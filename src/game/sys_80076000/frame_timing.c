@@ -1,11 +1,11 @@
 #include "include_asm.h"
 
 #include "game/sys_80076000.h"
-#include "shared/audio_callbacks.h"
+#include <PR/abi.h>
 #include "shared/bt_menu_render.h"
 #include "shared/bt_span_1000_code_8007a470.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
-#include "shared/bt_span_1000_code_8010bfdc.h"
+#include "shared/bt_externs.h"
 #include <ultra64.h>
 
 /* The four flag bytes that close a 0x220 byte game state record. */

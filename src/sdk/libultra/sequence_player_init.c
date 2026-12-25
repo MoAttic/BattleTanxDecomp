@@ -8,7 +8,7 @@
 #include "sdk/audio_data.h"
 #include "shared/bt_span_1000_code_80119b60.h"
 
-#include "sdk/audio_heap_allocate.h"
+#include "sdk/audio_utility.h"
 ALMicroTime sequencePlayerUpdate(void *);
 
 void seqPlayerInit(ALSeqPlayer *player, AlSeqpConfig *config) {

@@ -2,7 +2,7 @@
 
 #include "shared/bt_span_1000_code_8011bd50.h"
 #include "sdk/device_state.h"
-#include "shared/audio_callbacks.h"
+#include <PR/abi.h>
 #include "shared/bt_span_1000_code_80091a60.h"
 #include "shared/bt_common_types_d507c48987bb.h"
 /* __osSiRelAccess -- a wrapper that takes no arguments and calls osSendMesg with

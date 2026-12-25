@@ -1,7 +1,6 @@
-#include "sdk/vi_init.h"
 #include "sdk/device_state.h"
 
-#include <PR/r4300.h>
+#include <PR/rcp.h>
 #include "game/mapped_data.h"
 
 void __osViInit(void) {

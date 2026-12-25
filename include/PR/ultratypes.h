@@ -82,4 +82,25 @@ typedef unsigned long   size_t;
 #define NULL    0
 #endif
 
+#ifdef _LANGUAGE_C_PLUS_PLUS
+#define PR_BEGIN_DECLS extern "C" {
+#define PR_END_DECLS }
+#else
+#define PR_BEGIN_DECLS
+#define PR_END_DECLS
+#endif
+
+#define VERSION_D 1
+#define VERSION_E 2
+#define VERSION_F 3
+#define VERSION_G 4
+#define VERSION_H 5
+#define VERSION_I 6
+#define VERSION_J 7
+#define VERSION_K 8
+#define VERSION_L 9
+
+#define OS_MAJOR_VERSION	BUILD_VERSION_STRING /* major version */
+#define OS_MINOR_VERSION	0 /* patch level */
+
 #endif  /* _ULTRATYPES_H_ */

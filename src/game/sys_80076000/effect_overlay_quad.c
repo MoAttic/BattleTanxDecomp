@@ -1,6 +1,8 @@
 #include "game/scene_records.h"
 #include "include_asm.h"
 
+INCLUDE_DATA("span_1000", D_8010CB5C);
+
 #include "shared/bt_span_1000_code_8008b1f0.h"
 #include "game/sys_80076000.h"
 

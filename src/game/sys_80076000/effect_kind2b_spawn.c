@@ -1,5 +1,7 @@
 #include "include_asm.h"
 
+INCLUDE_RODATA("span_1000", D_80075510);
+
 #include "shared/bt_span_1000_code_8008b1f0.h"
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_800f29f0.h"

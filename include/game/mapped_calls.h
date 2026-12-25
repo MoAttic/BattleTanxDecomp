@@ -3,7 +3,7 @@
 
 #include <ultra64.h>
 #include "game/history_queue.h"
-#include "sdk/pak_file_state.h"
+#include "sdk/pak_directory.h"
 #include "sdk/sound_slot.h"
 #include "sdk/voice_lists.h"
 
@@ -77,7 +77,7 @@ void gfxDrawTextureTileScaled(void *list, void *texture, s32 format, s32 size, s
 void voiceNodeInit();
 void voiceEntryReset();
 void channelsResetAll(void *player);
-#include "sdk/audio_copy.h"
+#include "sdk/audio_utility.h"
 int callbackSourceCommand();
 int audioVoiceUpdateEnvelope();
 u8 meshCellEnabled(u16 cell);

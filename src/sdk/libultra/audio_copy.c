@@ -1,4 +1,4 @@
-#include "sdk/audio_copy.h"
+#include "sdk/audio_utility.h"
 
 void audioCopyBytes(void *from, void *to, s32 length) {
     u8 *src = (u8 *)from;

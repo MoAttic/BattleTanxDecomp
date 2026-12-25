@@ -2,7 +2,7 @@
 #define SHARED_BT_SPAN_1000_CODE_800A27D0_H
 #include <ultra64.h>
 #include "shared/bt_callback_control.h"
-#include "shared/bt_callback_word.h"
+#include "shared/bt_callback_state.h"
 extern unsigned char callbackWordFlagGet(CallbackWord * arg0);
 
 

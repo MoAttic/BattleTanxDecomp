@@ -1,4 +1,6 @@
 #include "include_asm.h"
+
+INCLUDE_DATA("span_1000", D_80090ED8);
 #ifdef NON_MATCHING
 #include "ultra64.h"
 #include "game/sys_80076000.h"

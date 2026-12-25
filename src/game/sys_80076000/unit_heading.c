@@ -10,7 +10,7 @@
 
 #include "game/sys_80076000.h"
 #include "shared/bt_unit.h"
-#include "shared/bt_span_1000_code_8010bfdc.h"
+#include "shared/bt_externs.h"
 #include "shared/bt_player.h"
 #include "span_1000/code_8007eba0.h"
 #include "span_1000/code_8008f4ec.h"

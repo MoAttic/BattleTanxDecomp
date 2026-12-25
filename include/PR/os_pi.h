@@ -30,7 +30,7 @@
 #ifndef _OS_PI_H_
 #define	_OS_PI_H_
 
-#include <PR/linkage.h>
+#include <PR/ultratypes.h>
 PR_BEGIN_DECLS
 
 #include "ultratypes.h"

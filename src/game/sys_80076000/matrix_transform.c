@@ -46,7 +46,7 @@ void matrixRotateVectorArray(f32 matrix[4][4], f32 v[3], f32 out[3])
     out[2] = v[0] * matrix[0][2] + v[1] * matrix[1][2] + v[2] * matrix[2][2];
 }
 
-#include "shared/bt_span_1000_code_800a7abc.h"
+#include "game/view_transform.h"
 
 
 
@@ -180,7 +180,7 @@ void matrixViewFromModel(f32 src[4][4], f32 view[4][4], f32 eye[3], f32 at[3]) {
 }
 
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_800a7abc.h"
+#include "game/view_transform.h"
 /* matrixTranspose3x3 -- transposes the 3x3 part of a 4-float-row matrix into another. */
 
 void matrixTranspose3x3(float src[][4], float dst[][4]) {

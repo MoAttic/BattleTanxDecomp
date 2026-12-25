@@ -493,7 +493,7 @@ block_50:
 #else
 INCLUDE_ASM("span_1000", aiProbeObstacleRays);
 #endif
-#include "shared/audio_callbacks.h"
+#include <PR/abi.h>
 #include "shared/bt_span_1000_code_800e21e4.h"
 #include "shared/bt_unit.h"
 

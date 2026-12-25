@@ -1,4 +1,4 @@
-#include "sdk/event_post.h"
+#include "game/sys_8011c210.h"
 #include "sdk/voice_lists.h"
 #include "game/mapped_calls.h"
 

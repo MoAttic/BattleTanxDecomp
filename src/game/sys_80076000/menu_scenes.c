@@ -54,7 +54,7 @@ INCLUDE_ASM("span_1000", titleScreenRun);
 #endif
 
 INCLUDE_ASM("span_1000", func_800AC2C8);
-#include "shared/audio_callbacks.h"
+#include <PR/abi.h>
 #include "shared/bt_span_1000_code_800abfd0.h"
 #include "span_1000/code_800abfd0.h"
 

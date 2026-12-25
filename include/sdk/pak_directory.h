@@ -1,8 +1,8 @@
 #ifndef SDK_PAK_DIRECTORY_H
 #define SDK_PAK_DIRECTORY_H
+#include <ultra64.h>
 
 #include "sdk/controller_io.h"
-#include "sdk/pak_select_bank.h"
 
 typedef union {
     u16 value;
@@ -37,5 +37,9 @@ s32 pakReleaseInodeChain(OSPfs *, u16 *, u8, u16 *, u8, u16 *, s32);
 s32 pakSumPage(OSPfs *, u8, u16 *, u8);
 s32 pakFillPage(OSPfs *, s32, void *, u8);
 s32 pakFindFreePages(OSPfs *, u16 *, s32, s32 *, u8, s32 *, s32 *);
+
+s32 pakGetFileState(OSPfs *pak, s32 index, OsPfsState *state);
+
+s32 pakSelectBank(OSPfs *pak);
 
 #endif

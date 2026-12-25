@@ -1,9 +1,9 @@
 #include "sdk/sound_player.h"
 #include "sdk/sound_slot.h"
-#include "sdk/audio_heap_allocate.h"
-#include "sdk/event_post.h"
+#include "sdk/audio_utility.h"
 #include "sdk/audio_data.h"
 #include "game/mapped_calls.h"
+#include "game/sys_8011c210.h"
 
 void soundPlayerInit(ALSndPlayer *player, AlSndpConfig *config) {
     AlEventListItem *events;

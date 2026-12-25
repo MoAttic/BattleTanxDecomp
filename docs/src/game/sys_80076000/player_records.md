@@ -56,6 +56,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [ai_commands](../../../include/game/ai_commands.md), [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_span_1000_code_800a5050](../../../include/shared/bt_span_1000_code_800a5050.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [abi](../../../include/PR/abi.md), [ai_commands](../../../include/game/ai_commands.md), [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_span_1000_code_800a5050](../../../include/shared/bt_span_1000_code_800a5050.md), [code_8007a470](../../../include/span_1000/code_8007a470.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
 - Used By: none
 - Related Blobs: none

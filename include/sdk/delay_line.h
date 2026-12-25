@@ -1,7 +1,7 @@
 #ifndef SDK_DELAY_LINE_H
 #define SDK_DELAY_LINE_H
 
-#include "sdk/filter_taps.h"
+#include "sdk/filter_coefficients.h"
 
 f32 audioLfoStep(void *tap, s32 count);
 

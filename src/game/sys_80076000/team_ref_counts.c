@@ -56,12 +56,12 @@ void *tableEntry72Get(s32 index)
 }
 
 INCLUDE_ASM("span_1000", func_800A68DC);
-#include "shared/audio_callbacks.h"
+#include <PR/abi.h>
 #include "shared/bt_span_1000_code_800a6864.h"
 #include "shared/bt_span_1000_code_8008f248.h"
 #include "shared/bt_player.h"
 #include "shared/bt_span_1000_code_8008b1f0.h"
-#include "shared/bt_span_1000_code_8010bfdc.h"
+#include "shared/bt_externs.h"
 #include "span_1000/code_800a6864.h"
 #include "game/sys_80076000.h"
 

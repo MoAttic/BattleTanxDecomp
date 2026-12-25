@@ -8,7 +8,7 @@
 #include "shared/bt_span_1000_code_800a6864.h"
 #include "shared/bt_player.h"
 #include "shared/bt_span_1000_code_800e9200.h"
-#include "shared/bt_span_1000_code_800e9b9c.h"
+#include "game/ai_commands.h"
 #include <ultra64.h>
 
 

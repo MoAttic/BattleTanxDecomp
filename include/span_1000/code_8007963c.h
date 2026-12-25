@@ -1,7 +1,7 @@
 #include <ultra64.h>
-#include "sdk/audio_heap_allocate.h"
+#include "sdk/audio_utility.h"
 void seqPlayerInit(ALSeqPlayer *player, AlSeqpConfig *config);
-#include "shared/audio_callbacks.h"
+#include <PR/abi.h>
 #include "shared/bt_span_1000_code_80091a60.h"
 #pragma once
 

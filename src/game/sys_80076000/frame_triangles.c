@@ -1,6 +1,6 @@
 #include "include_asm.h"
 
-#include "shared/bt_triangle.h"
+#include "shared/bt_gfx.h"
 #include <PR/abi.h>
 #include "shared/bt_span_1000_code_800a9fc4.h"
 #include <ultra64.h>

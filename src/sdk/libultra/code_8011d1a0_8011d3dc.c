@@ -1,6 +1,6 @@
 #include "include_asm.h"
 
-#include "shared/bt_span_1000_code_8011d1a0.h"
+#include "sdk/format_calls.h"
 /*
  * Returns the length of a NUL-terminated string: it walks a cursor forward
  * while the byte ahead of it is non-zero and returns the distance covered.

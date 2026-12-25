@@ -126,6 +126,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_callback_control](../../../include/shared/bt_callback_control.md), [bt_callback_word](../../../include/shared/bt_callback_word.md), [bt_navigation_mesh](../../../include/shared/bt_navigation_mesh.md), [bt_player](../../../include/shared/bt_player.md), [bt_records](../../../include/shared/bt_records.md), [bt_span_1000_code_8007a470](../../../include/shared/bt_span_1000_code_8007a470.md), [bt_unit](../../../include/shared/bt_unit.md), [code_80097038](../../../include/span_1000/code_80097038.md), [code_800a27d0](../../../include/span_1000/code_800a27d0.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_callback_control](../../../include/shared/bt_callback_control.md), [bt_callback_state](../../../include/shared/bt_callback_state.md), [bt_navigation_mesh](../../../include/shared/bt_navigation_mesh.md), [bt_player](../../../include/shared/bt_player.md), [bt_records](../../../include/shared/bt_records.md), [bt_span_1000_code_8007a470](../../../include/shared/bt_span_1000_code_8007a470.md), [bt_unit](../../../include/shared/bt_unit.md), [code_80097038](../../../include/span_1000/code_80097038.md), [code_800a27d0](../../../include/span_1000/code_800a27d0.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
 - Used By: none
 - Related Blobs: none

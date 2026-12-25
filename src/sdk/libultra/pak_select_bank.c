@@ -1,4 +1,4 @@
-#include "sdk/pak_select_bank.h"
+#include "sdk/pak_directory.h"
 #include "sdk/libultra.h"
 
 int pakSelectBank(OSPfs *ctx) {

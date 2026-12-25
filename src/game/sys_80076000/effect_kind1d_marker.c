@@ -1,5 +1,7 @@
 #include "game/render_calls.h"
 #include "include_asm.h"
+
+INCLUDE_RODATA("span_1000", D_80075614);
 #include "shared/bt_unit.h"
 #include "shared/bt_span_1000_code_8008b1f0.h"
 #include "shared/bt_span_1000_code_8008f248.h"
@@ -84,7 +86,7 @@ void counter803C4D70Clear(void) {
 
 #include "shared/bt_externs.h"
 #include "shared/bt_span_1000_code_8008011c.h"
-#include "shared/bt_span_1000_code_8010bfdc.h"
+#include "shared/bt_externs.h"
 
 
 void effectKind1DDraw(EffectKind1D *effect) {
@@ -100,7 +102,7 @@ void effectKind1DDraw(EffectKind1D *effect) {
 
 #include "span_1000/code_8008f4ec.h"
 #include "shared/bt_span_1000_code_80107168.h"
-#include "shared/bt_span_1000_code_8010bfdc.h"
+#include "shared/bt_externs.h"
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
@@ -144,7 +146,7 @@ s32 effectSpawnKind1DMarker(Unknown80090A0CPart1 *pos, s32 tag) {
     return 0;
 }
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_8010bfdc.h"
+#include "shared/bt_externs.h"
 void effectKind1DTick(EffectKind1D *effect, s32 *state)
 {
     f32 point[3];
@@ -164,7 +166,7 @@ void effectKind1DTick(EffectKind1D *effect, s32 *state)
     }
 }
 
-#include "shared/bt_span_1000_code_8010bfdc.h"
+#include "shared/bt_externs.h"
 
 
 

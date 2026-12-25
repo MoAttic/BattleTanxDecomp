@@ -1,5 +1,8 @@
 #ifndef GAME_AI_COMMANDS_H
 #define GAME_AI_COMMANDS_H
+#include "shared/bt_common_types_d507c48987bb.h"
+#include <ultra64.h>
+#include "shared/bt_callback_queue.h"
 
 #include "shared/bt_ai_team.h"
 #include "shared/bt_span_1000_code_800d1ad0.h"
@@ -62,5 +65,11 @@ extern AiScoreFunction D_801358C0[];
 extern AiScoreFunction D_auto_80135920[];
 extern AiScoreFunction D_auto_80135980[];
 extern u8 D_auto_8033B450[20][20];
+
+extern void slotClear(int *slot);
+
+extern s32 aiOpDoNothingBBB4(void);
+
+extern struct CallbackDescriptor *D_80137888[0x1E];
 
 #endif

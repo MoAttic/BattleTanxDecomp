@@ -1,6 +1,8 @@
 #include "sdk/format_calls.h"
 #include "include_asm.h"
 
+INCLUDE_RODATA("span_1000", D_80075FF8);
+
 #ifdef NON_MATCHING
 #include "sdk/format_data.h"
 #include <ultra64.h>
@@ -170,8 +172,8 @@ void formatFloatDigitsEmit(FormatState *state, u8 *digits, s16 exponent, s16 cou
 #else
 INCLUDE_ASM("span_1000", formatFloatDigitsEmit);
 #endif
-#include "shared/audio_callbacks.h"
-#include "shared/bt_span_1000_code_80123410.h"
+#include <PR/abi.h>
+#include "sdk/format_data.h"
 
 
 

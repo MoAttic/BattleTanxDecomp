@@ -16,6 +16,8 @@
 
 #include "include_asm.h"
 
+INCLUDE_DATA("span_1000", D_8008633C);
+
 #include "shared/bt_span_1000_code_800824e4.h"
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_8007a470.h"

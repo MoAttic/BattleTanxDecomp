@@ -1,4 +1,3 @@
-#include "sdk/pak_file_state.h"
 #include "sdk/pak_directory.h"
 
 s32 pakGetFileState(OSPfs *pak, s32 index, OsPfsState *state) {

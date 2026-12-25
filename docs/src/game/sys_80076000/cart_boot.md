@@ -12,38 +12,6 @@ None.
 
 ## Functions
 
-### cartFlushDataCache
-
-```c
-void cartFlushDataCache(void);
-```
-
-No docblock yet.
-
-### cartInvalidateInstructionCache
-
-```c
-void cartInvalidateInstructionCache(void);
-```
-
-No docblock yet.
-
-### cartReadStatus
-
-```c
-int cartReadStatus(void);
-```
-
-No docblock yet.
-
-### cartWriteStatus
-
-```c
-void cartWriteStatus(int status);
-```
-
-No docblock yet.
-
 ### cartExceptionHandler
 
 ```c

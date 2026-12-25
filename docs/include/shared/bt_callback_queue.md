@@ -33,5 +33,5 @@ None.
 ## Related
 
 - Uses: none
-- Used By: [ai_queue_run](../../src/game/sys_80076000/ai_queue_run.md)
+- Used By: [ai_commands](../game/ai_commands.md), [ai_queue_run](../../src/game/sys_80076000/ai_queue_run.md)
 - Related Blobs: none

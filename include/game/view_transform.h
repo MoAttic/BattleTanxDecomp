@@ -10,4 +10,6 @@ extern s32 D_0000A378;
 extern s32 D_0000A37C;
 extern s32 D_0000A384;
 
+extern void matrixTranspose3x3(float src[][4], float dst[][4]);
+
 #endif

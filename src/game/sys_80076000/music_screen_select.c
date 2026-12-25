@@ -1,5 +1,7 @@
 #include "include_asm.h"
 
+INCLUDE_DATA("span_1000", D_8007D42C);
+
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 #include "shared/bt_menu_render.h"

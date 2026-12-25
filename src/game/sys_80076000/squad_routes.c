@@ -4,7 +4,7 @@
 
 #include "shared/bt_span_1000_code_800a27d0.h"
 #include <ultra64.h>
-#include "shared/bt_callback_word.h"
+#include "shared/bt_callback_state.h"
 #include "game/sys_80076000.h"
 #include "shared/bt_player.h"
 u8 callbackWordFlagGet(CallbackWord *arg0) {

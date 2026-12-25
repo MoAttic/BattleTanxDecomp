@@ -1,7 +1,6 @@
 #include "include_asm.h"
 
 #include "shared/bt_common_types_d507c48987bb.h"
-#include "shared/bt_span_1000_code_8011b9e0.h"
 #include <ultra64.h>
 #include "game/sys_8011c210.h"
 

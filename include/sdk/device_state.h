@@ -2,12 +2,7 @@
 #define SDK_DEVICE_STATE_H
 
 #include <ultra64.h>
-#include "sdk/insert_timer.h"
-#include "sdk/timer_interrupt.h"
-#include "sdk/vi_init.h"
-#include "sdk/vi_manager.h"
 #include <PR/rcp.h>
-#include "sdk/epi_raw.h"
 
 typedef struct VideoContext {
     u16 state;
@@ -102,4 +97,15 @@ void __osEnqueueAndYield(OSThread **queue);
 u8 *byteCopyForward(u8 *destination, const u8 *source, u32 size);
 
 extern OSPiHandle *D_803C6044;
+
+s32 osEPiRawStartDma(OSPiHandle *handle, s32 direction, u32 offset, void *buffer, u32 size);
+
+OSTime __osInsertTimer(OsTimer *timer);
+
+void __osTimerInterrupt(void);
+
+void __osViInit(void);
+
+void viMgrMain(void *argument);
+
 #endif

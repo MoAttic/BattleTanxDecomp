@@ -1,4 +1,4 @@
-#include "game/settings_selection.h"
+#include "span_1000/code_8007a470.h"
 #include "game/sys_80076000.h"
 
 static inline s32 resolveDuplicateSelection(S *settings, s32 id) {

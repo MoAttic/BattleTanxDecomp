@@ -209,7 +209,7 @@ s32 unitHandleKilled(CombatUnit *unit, u32 attacker, s32 spawn) {
 }
 
 #include "span_1000/code_8008f4ec.h"
-#include "shared/bt_span_1000_code_8010bfdc.h"
+#include "shared/bt_externs.h"
 
 typedef struct DamageShield {
     EffectHeader header;
@@ -1259,7 +1259,7 @@ INCLUDE_ASM("span_1000", unitAwardKillPoints);
 
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
-#include "shared/bt_span_1000_code_8010bfdc.h"
+#include "shared/bt_externs.h"
 #include <ultra64.h>
 #include "shared/bt_span_1000_code_80094704.h"
 

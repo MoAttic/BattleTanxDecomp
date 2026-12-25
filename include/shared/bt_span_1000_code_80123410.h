@@ -1,5 +1,0 @@
-#ifndef SHARED_BT_SPAN_1000_CODE_80123410_H
-#define SHARED_BT_SPAN_1000_CODE_80123410_H
-extern void noopStub80123978(void);
-
-#endif

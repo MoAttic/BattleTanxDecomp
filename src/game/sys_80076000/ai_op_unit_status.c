@@ -43,7 +43,7 @@ INCLUDE_RODATA("span_1000", D_80074794);
 INCLUDE_RODATA("span_1000", D_8007479C);
 INCLUDE_RODATA("span_1000", D_800747A4);
 #include "shared/bt_span_1000_code_800e6fb0.h"
-#include "shared/audio_callbacks.h"
+#include <PR/abi.h>
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 
@@ -113,7 +113,7 @@ f32 aiScoreVisibleUnit(u16 index) {
 }
 
 #include "shared/bt_span_1000_code_800e6fb0.h"
-#include "shared/audio_callbacks.h"
+#include <PR/abi.h>
 #include "shared/bt_span_1000_code_800e78c8.h"
 
 

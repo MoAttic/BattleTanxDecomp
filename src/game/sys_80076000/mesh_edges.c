@@ -7,6 +7,8 @@
 #include "span_1000/code_800e9538.h"
 #include "shared/bt_navigation_mesh.h"
 #include "include_asm.h"
+
+INCLUDE_DATA("span_1000", D_800E1A14);
 #include "shared/bt_span_1000_code_80091a60.h"
 #include "shared/bt_span_1000_code_800e0b00.h"
 #include <ultra64.h>
@@ -87,7 +89,7 @@ void meshDisableKind(u8 kind) {
 u8 meshCellEnabled(u16 cell) {
     return D_80135834->enabled[D_80135834->kinds[cell]];
 }
-#include "shared/audio_callbacks.h"
+#include <PR/abi.h>
 #include "shared/bt_span_1000_code_800e0b00.h"
 
 

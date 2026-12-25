@@ -1,7 +1,8 @@
 path	region	start	end	kind
 game/sys_80076000/cart_transfer.c	main	0x80076000	0x800768e4	code
 game/sys_80076000/cart_commands.c	main	0x800768e4	0x80077098	code
-game/sys_80076000/cart_boot.c	main	0x80077110	0x80077b08	code
+game/sys_80076000/cart_cpu.s	main	0x80077110	0x8007720c	code
+game/sys_80076000/cart_boot.c	main	0x8007720c	0x80077b08	code
 game/sys_80076000/camera_view.c	main	0x80077b10	0x80078f60	code
 game/sys_80076000/scheduler_loop.c	main	0x80078f60	0x800795a8	code
 game/sys_80076000/audio_messages.c	main	0x800795b0	0x8007961c	code
@@ -208,8 +209,7 @@ sdk/libultra/code_80110fe0.c	main	0x801111d8	0x801113a0	code
 sdk/libm/code_801113a0.c	main	0x801113a0	0x80111510	code
 sdk/libultra/code_80111510.c	main	0x80111510	0x80111540	code
 sdk/libultra/code_80111540.c	main	0x80111540	0x80111690	code
-sdk/libultra/__osException.s	main	0x80111690	0x80111bd4	code
-sdk/libultra/code_80111690.c	main	0x80111bd4	0x80111cbc	code
+sdk/libultra/__osException.s	main	0x80111690	0x80111cbc	code
 sdk/libultra/__osEnqueueAndYield.s	main	0x80111cbc	0x80111dbc	code
 sdk/libultra/thread_queue.s	main	0x80111dbc	0x80111fa0	code
 sdk/libultra/code_80111fa0.c	main	0x80111fa0	0x801120a0	code

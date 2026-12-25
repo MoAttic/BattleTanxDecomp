@@ -24,7 +24,7 @@
 #include <PR/mbi.h>
 #include <PR/ultratypes.h>
 #include <PR/sptask.h>
-#include <PR/os_version.h>
+#include <PR/ultratypes.h>
 
 #ifndef MAX
 #define MAX(a,b) (((a)>(b))?(a):(b))
@@ -62,7 +62,7 @@ typedef struct {
 typedef struct {
 	float	col[3];
 	float	pos[3];
-	float	a1, a2;		/* actual color = col/(a1*dist + a2) */
+	float	attenuationScale, attenuationOffset;	/* color = col/(scale*dist + offset) */
 } PositionalLight;
 
 

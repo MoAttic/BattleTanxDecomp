@@ -1,5 +1,5 @@
 #include <ultra64.h>
-#include "shared/audio_callbacks.h"
+#include <PR/abi.h>
 #pragma once
 #include "shared/bt_camera.h"
 

@@ -1,39 +1,6 @@
 #include "include_asm.h"
+#include "game/cart_boot.h"
 
-INCLUDE_ASM("span_1000", cartInstallExceptionVector);
-/* The loop delay slot advances the index even on the last cache line. */
-void cartFlushDataCache(void) {
-    __asm__ volatile(
-        ".set noreorder\n"
-        "lui $8, 0x8000\n"
-        "addiu $9, $8, 0x1ff0\n"
-        "1: cache 1, 0($8)\n"
-        "bne $8, $9, 1b\n"
-        "addiu $8, $8, 16\n"
-        ".set reorder" : : : "$8", "$9", "memory");
-}
-
-void cartInvalidateInstructionCache(void) {
-    __asm__ volatile(
-        ".set noreorder\n"
-        "lui $8, 0x8000\n"
-        "addiu $9, $8, 0x3fe0\n"
-        "1: cache 0, 0($8)\n"
-        "bne $8, $9, 1b\n"
-        "addiu $8, $8, 32\n"
-        ".set reorder" : : : "$8", "$9", "memory");
-}
-
-int cartReadStatus(void) {
-    int status;
-
-    __asm__ volatile("mfc0 %0, $12" : "=r"(status));
-    return status;
-}
-
-void cartWriteStatus(int status) {
-    __asm__ volatile("mtc0 %0, $12" : : "r"(status) : "memory");
-}
 
 #ifdef NON_MATCHING
 void cartExceptionHandler(void) {

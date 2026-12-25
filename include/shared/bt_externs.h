@@ -54,4 +54,9 @@ extern s32 modelCacheAddModel(Unknown800874F4Part1 *bank, s32 index, s32 hold);
 extern f32 D_800749F0;
 extern s32 unitUpdateSpatialBox(Unknown800A75EC *entity, s32 a, s32 b, u16 c);
 extern s32 D_80138FBC;
+
+extern s32 D_801B4AA8;
+
+extern s32 D_802C13F0;
+
 #endif

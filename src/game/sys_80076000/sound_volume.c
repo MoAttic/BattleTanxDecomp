@@ -1,7 +1,7 @@
 #include "include_asm.h"
 
 #include "shared/bt_span_1000_code_8007963c.h"
-#include "shared/audio_callbacks.h"
+#include <PR/abi.h>
 #include <ultra64.h>
 #include "span_1000/code_8007963c.h"
 #include "game/sys_80076000.h"

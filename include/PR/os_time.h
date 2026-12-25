@@ -30,7 +30,7 @@
 #ifndef _OS_TIME_H_
 #define	_OS_TIME_H_
 
-#include <PR/linkage.h>
+#include <PR/ultratypes.h>
 PR_BEGIN_DECLS
 
 #include <PR/ultratypes.h>
@@ -99,12 +99,13 @@ typedef struct OSTimer_s {
 
 extern OSTime		osGetTime(void);
 extern void		osSetTime(OSTime);
-#include "sdk/set_timer.h"
 extern int		osStopTimer(OsTimer *);
 
 
 #endif  /* defined(_LANGUAGE_C) || defined(_LANGUAGE_C_PLUS_PLUS) */
 
 PR_END_DECLS
+
+s32 osSetTimer(OsTimer *timer, OSTime delay, OSTime interval, OSMesgQueue *queue, OSMesg msg);
 
 #endif /* !_OS_TIME_H_ */

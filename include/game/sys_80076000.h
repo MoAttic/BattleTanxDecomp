@@ -3,6 +3,7 @@
 #include "shared/bt_span_1000_code_8007a470.h"
 #include "shared/bt_unit.h"
 #include "shared/bt_ai_team.h"
+#include "game/ai_objective.h"
 struct ResetState;
 struct CombatUnit;
 #ifndef GAME_SYS_80076000_H
@@ -132,21 +133,16 @@ extern s32 aiOpRunUnitRoutine(struct ResetState *);
 extern s32 aiOpRunContextRoutine(struct ResetState *);
 
 extern void aiPushParam(Unknown800E9A00 *context, f32 value);
-extern s32 aiSetRailSpeed(struct ResetState *);
 
-extern s32 aiOpCopyFlagInverted(struct ResetState *context);
 
 s32 aiSetStatusTicks(struct ResetState *context);
 s32 aiOpResetSelectionPath(struct ResetState *context);
-extern s32 aiOpClearSelectionFlag(struct ResetState *context);
 
 extern s8 D_8032900F;
 
-s32 aiOpSpawnModeEffect(struct ResetState *context, s32 action);
 
 extern s32 aiOpClearSelection(struct ResetState *);
 
-extern s32 aiOpCopyFlag(struct ResetState *context);
 
 extern s32 D_80137908;
 
@@ -166,10 +162,7 @@ extern s32 aiOpSelectObjectiveForOwner(struct ResetState *context);
 
 extern s32 aiOpFlagPlayer(struct ResetState *);
 
-extern s32 aiSetObjective(struct ResetState *context);
 
-extern s32 aiClearDeadline(struct ResetState *context);
-extern s32 aiOpRunUnitRoutine4494(struct ResetState *);
 
 extern s32 D_80137900;
 
@@ -203,7 +196,6 @@ extern s32 D_801352A4;
 
 extern s32 aiOpApplyLookup(s32);
 
-extern s32 aiOpUnitCall99D90(struct ResetState *);
 
 extern u8 D_80135778[];
 
@@ -1237,10 +1229,6 @@ void unitStopAndIdle(struct CombatUnit *);
 extern s32 soundSetVolumeByNearestPlayer(s32 soundId, f32 x, f32 z);
 void effectUpdateGrenade(GrenadeEffect *e, s32 *status);
 
-s32 aiOpSetMode8(struct ResetState *context);
-s32 aiOpSetMode3(struct ResetState *context);
-s32 aiOpSetMode2(struct ResetState *context);
-s32 aiOpSetSelectionFlag(struct ResetState *context);
 
 s32 aiRuleSetModes832(struct ResetState *arg0);
 
@@ -1281,10 +1269,6 @@ extern s32 D_80327EE4;
 
 s32 aiOpSetSegmentToOrigin(struct ResetState *);
 s32 aiOpSelectObjectiveFromCommand(struct ResetState *);
-s32 aiOpSetTimerRange(struct ResetState *);
-s32 aiOpClearUnitChildValue18(struct ResetState *);
-s32 aiOpSetDeadline(struct ResetState *);
-s32 aiSetThresholdBelowHealth(struct ResetState *);
 s32 aiSetHealthThreshold(struct ResetState *);
 s32 aiSetMaxHealthThreshold(struct ResetState *);
 s32 aiSetStatusTicksByScore(struct ResetState *);

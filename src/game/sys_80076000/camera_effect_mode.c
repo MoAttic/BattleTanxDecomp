@@ -224,7 +224,7 @@ void cameraUpdateEffectMode(void *data) {
 }
 
 
-#include "shared/bt_span_1000_code_8010bfdc.h"
+#include "shared/bt_externs.h"
 #include "shared/bt_player.h"
 
 #include "game/mapped_data.h"
@@ -489,7 +489,7 @@ void playerAddScoreById(u16 id, s32 amount)
 #include "shared/bt_ai_team.h"
 #include "shared/bt_player.h"
 #include "span_1000/code_8007eba0.h"
-#include "shared/bt_span_1000_code_8010bfdc.h"
+#include "shared/bt_externs.h"
 static inline void showEntityMessage(PlayerRecord *entity, char *text0, char *text1) {
     if (entity->isAi == 0) {
         entity->messageColor = 0x27;
@@ -573,7 +573,7 @@ s32 playerSumValues22And208(void)
 #include "shared/bt_ai_team.h"
 #include "game/sys_80076000.h"
 #include "span_1000/code_800a51e8.h"
-#include "shared/bt_span_1000_code_8010bfdc.h"
+#include "shared/bt_externs.h"
 static inline void setNoticeLines(PlayerRecord *entity, char *text0, char *text1, s32 ticks) {
     if (entity->isAi == 0) {
         entity->messageColor = 0x27;

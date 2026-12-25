@@ -1,9 +1,11 @@
 #include "game/cart_calls.h"
 #include "include_asm.h"
 
+INCLUDE_DATA("span_1000", D_80071000);
+
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_80076000.h"
+#include "game/cart_calls.h"
 #include "shared/bt_span_1000_code_80076068.h"
 void cartProbeMemorySize(void) {
     s32 saved;
@@ -114,7 +116,7 @@ int stringSize(u8 *arg0) {
     }
     return end - arg0;
 }
-#include "shared/bt_span_1000_code_80076000.h"
+#include "game/cart_calls.h"
 #include "game/sys_80076000.h"
 int cartCommand101(void) {
     s32 temp_s0;
@@ -160,7 +162,7 @@ s32 cartCommandString303(u8 *arg0, s32 arg1) {
     return var_s0;
 }
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_80076000.h"
+#include "game/cart_calls.h"
 s32 cartCommand404(s32 arg0) {
     s32 temp_s1;
     s32 var_s0;
@@ -175,7 +177,7 @@ s32 cartCommand404(s32 arg0) {
 }
 
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_80076000.h"
+#include "game/cart_calls.h"
 s32 cartReadViaCommand(s32 port, u32 destination, u32 length) {
     s32 total;
     s32 savedStatus;
@@ -203,7 +205,7 @@ s32 cartReadViaCommand(s32 port, u32 destination, u32 length) {
     return total;
 }
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_80076000.h"
+#include "game/cart_calls.h"
 s32 cartWriteViaCommand(s32 port, u32 source, u32 length) {
     s32 total;
     s32 savedStatus;
@@ -231,7 +233,7 @@ s32 cartWriteViaCommand(s32 port, u32 source, u32 length) {
 }
 
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_80076000.h"
+#include "game/cart_calls.h"
 int cartCommand707(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_s0;
     s32 temp_s0_2;

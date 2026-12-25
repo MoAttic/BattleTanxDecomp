@@ -6,16 +6,10 @@
 #include "game/mapped_data.h"
 #include "span_1000/code_800e9538.h"
 #include "include_asm.h"
-#include "sdk/sequence_find_sound.h"
+#include "sdk/sequence_player_init.h"
 
 #ifdef NON_MATCHING
-#include "sdk/sequence_find_voice.h"
-#include "sdk/sequence_allocate_voice.h"
-#include "sdk/sequence_stop_oscillator.h"
-#include "sdk/sequence_gain.h"
-#include "sdk/sequence_release.h"
-#include "sdk/sequence_release_check.h"
-#include "sdk/sequence_next_event.h"
+#include "sdk/sequence_player_init.h"
 
 f32 floatPowInt(s16);
 s32 audioAllocateVoice(s32, void *, s16 *);

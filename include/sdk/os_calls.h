@@ -27,4 +27,6 @@ void __osLeoResume(void);
 s32 osEPiRawReadIo(OSPiHandle *handle, u32 address, u32 *value);
 s32 osEPiRawWriteIo(OSPiHandle *handle, u32 address, u32 value);
 
+extern void slotClearD6D0(int *arg0);
+
 #endif

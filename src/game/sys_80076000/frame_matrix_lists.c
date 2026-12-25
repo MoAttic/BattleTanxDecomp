@@ -12,7 +12,7 @@
 #include "shared/bt_span_1000_code_80078e30.h"
 #include "include_asm.h"
 
-#include "shared/audio_callbacks.h"
+#include <PR/abi.h>
 #include "shared/bt_common_types_d507c48987bb.h"
 #include "shared/bt_span_1000_code_8007c700.h"
 
@@ -430,7 +430,7 @@ FrameSlot *frameCurrentSlot(void) {
 
     return &frame->slots[frame->index];
 }
-#include "shared/audio_callbacks.h"
+#include <PR/abi.h>
 #include "shared/bt_common_types_d507c48987bb.h"
 #include "shared/bt_span_1000_code_8007eba0.h"
 
@@ -450,7 +450,7 @@ s32 frameFlipLists(void) {
     frame->index ^= 1;
     return count;
 }
-#include "shared/audio_callbacks.h"
+#include <PR/abi.h>
 #include "shared/bt_common_types_d507c48987bb.h"
 #include "shared/bt_span_1000_code_8007eba0.h"
 
@@ -1242,7 +1242,7 @@ void frameDrawSceneLayers(void) {
     }
 }
 #include "game/sys_80076000.h"
-#include "shared/audio_callbacks.h"
+#include <PR/abi.h>
 #include "shared/bt_span_1000_code_8008011c.h"
 #include "span_1000/code_8008011c.h"
 
@@ -1974,7 +1974,7 @@ void frameStoreCameraMatrices(void)
 }
 
 #include "shared/bt_span_1000_code_8008011c.h"
-#include "shared/audio_callbacks.h"
+#include <PR/abi.h>
 #include "game/sys_80076000.h"
 
 s32 value80125854Get(void) {
@@ -2006,7 +2006,7 @@ u8 *scratchPoolAlloc(s32 size)
 }
 
 #include "shared/bt_span_1000_code_8008011c.h"
-#include "shared/audio_callbacks.h"
+#include <PR/abi.h>
 #include "span_1000/code_8008011c.h"
 
 
@@ -2229,7 +2229,7 @@ loop_24:
 INCLUDE_ASM("span_1000", levelSetupForMode);
 #endif
 #include "game/sys_80076000.h"
-#include "shared/audio_callbacks.h"
+#include <PR/abi.h>
 #include "shared/bt_span_1000_code_8008011c.h"
 #include "shared/bt_span_1000_code_80091a60.h"
 #include "span_1000/code_8008011c.h"

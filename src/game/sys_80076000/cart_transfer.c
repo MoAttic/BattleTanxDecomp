@@ -1,7 +1,7 @@
 #include "include_asm.h"
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_80076000.h"
+#include "game/cart_calls.h"
 #include "shared/bt_span_1000_code_80076068.h"
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"

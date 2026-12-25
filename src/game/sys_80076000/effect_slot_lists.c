@@ -7,8 +7,10 @@
 #include "shared/bt_externs.h"
 #include "span_1000/code_8008f4ec.h"
 #include "shared/bt_span_1000_code_8008011c.h"
-#include "shared/bt_span_1000_code_8010bfdc.h"
+#include "shared/bt_externs.h"
 #include "include_asm.h"
+
+INCLUDE_DATA("span_1000", D_8008EC78);
 
 #include <ultra64.h>
 s32 effectKindUsesDefault(s32 arg0) {
@@ -442,8 +444,7 @@ INCLUDE_ASM("span_1000", effectSortEntries);
 #endif
 
 #include "shared/bt_span_1000_code_8008b1f0.h"
-#include "shared/audio_callbacks.h"
-#include "span_1000/code_8008b48c.h"
+#include <PR/abi.h>
 
 
 
@@ -1186,7 +1187,7 @@ void effectDrawKind16Model(void *object) {
 }
 #include "shared/bt_span_1000_code_8008b1f0.h"
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_800a7abc.h"
+#include "game/view_transform.h"
 #include "span_1000/code_8008f4ec.h"
 
 

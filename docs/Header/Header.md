@@ -400,12 +400,7 @@ Page: [bt_callback_state](../include/shared/bt_callback_state.md)
 
 - [bt_callback_state struct CallbackState](../include/shared/bt_callback_state.md#struct-callbackstate): No docblock yet.
 - [bt_callback_state struct CallbackValue](../include/shared/bt_callback_state.md#struct-callbackvalue): No docblock yet.
-
-## include/shared/bt_callback_word.h
-
-Page: [bt_callback_word](../include/shared/bt_callback_word.md)
-
-- [bt_callback_word struct CallbackWord](../include/shared/bt_callback_word.md#struct-callbackword): No docblock yet.
+- [bt_callback_state struct CallbackWord](../include/shared/bt_callback_state.md#struct-callbackword): No docblock yet.
 
 ## include/shared/bt_camera.h
 

@@ -1,4 +1,5 @@
-#include "shared/audio_callbacks.h"
+#include <ultra64.h>
+#include <PR/abi.h>
 #pragma once
 
 typedef struct S S;
@@ -15,3 +16,4 @@ struct S {
 };
 extern S *D_801B4ABC;
 
+s32 settingsGetSelectionValue(S *settings, s32 index);

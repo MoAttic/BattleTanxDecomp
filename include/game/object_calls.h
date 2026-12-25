@@ -41,4 +41,6 @@ void matrixSetYRotationTranslation(f32 matrix[4][4], f32 x, f32 y, f32 z, f32 si
 s32 controllerPakFindFile(s32 channel, s32 *fileNumber);
 s32 controllerStatusLocked(s32 channel);
 
+extern void unitsStopAllSounds(void);
+
 #endif

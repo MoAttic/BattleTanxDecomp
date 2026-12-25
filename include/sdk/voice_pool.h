@@ -4,6 +4,7 @@
 #include "sdk/audio_filters.h"
 
 s32 audioSelectVoice(AlSynth *synth, AudioVoice **result, s16 priority);
-#include "sdk/voice_allocate.h"
+
+s32 audioAllocateVoice(AlSynth *synth, AlVoice *voice, ALVoiceConfig *config);
 
 #endif

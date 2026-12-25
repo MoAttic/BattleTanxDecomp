@@ -1,6 +1,8 @@
 #include "game/render_calls.h"
 #include "include_asm.h"
 
+INCLUDE_DATA("span_1000", D_800ECC04);
+
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 

@@ -208,6 +208,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_span_1000_code_800a9fc4](../../../include/shared/bt_span_1000_code_800a9fc4.md), [code_800aa098](../../../include/span_1000/code_800aa098.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [abi](../../../include/PR/abi.md), [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_span_1000_code_800a9fc4](../../../include/shared/bt_span_1000_code_800a9fc4.md), [code_800aa098](../../../include/span_1000/code_800aa098.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
 - Used By: none
 - Related Blobs: none

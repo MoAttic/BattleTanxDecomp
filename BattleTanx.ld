@@ -8,7 +8,7 @@ SECTIONS
     }
     .span_1000 0x80071000 : AT(0x1000) SUBALIGN(1)
     {
-        src/span_1000/data_80071000.c.o(.data.D_80071000);
+        src/game/sys_80076000/cart_commands.c.o(.data.D_80071000);
         . = MAX(., 0x40);
         . = ALIGN(8) /* src/game/sys_80076000/cart_commands.c.o */;
         src/game/sys_80076000/cart_commands.c.o(.rodata .rdata);
@@ -58,7 +58,7 @@ SECTIONS
         . = MAX(., 0x174);
         src/span_1000/data_80071138.c.o(.data.D_80071174);
         . = MAX(., 0x178);
-        src/span_1000/data_80071178.c.o(.rodata.D_80071178 .rdata.D_80071178);
+        src/game/sys_80076000/game_state_resolve.c.o(.rodata.D_80071178 .rdata.D_80071178);
         . = MAX(., 0x1C8);
         . = ALIGN(8) /* src/game/sys_80076000/game_state_resolve.c.o */;
         src/game/sys_80076000/game_state_resolve.c.o(.rodata .rdata);
@@ -225,7 +225,7 @@ SECTIONS
         . = MAX(., 0xC04);
         src/span_1000/data_80071be8.c.o(.data.D_80071C04);
         . = MAX(., 0xC48);
-        src/span_1000/data_80071c48.c.o(.rodata.D_80071C48 .rdata.D_80071C48);
+        src/game/sys_80076000/effect_falling_debris.c.o(.rodata.D_80071C48 .rdata.D_80071C48);
         . = MAX(., 0xC50);
         . = ALIGN(8) /* src/game/sys_80076000/effect_debris_burst.c.o */;
         src/game/sys_80076000/effect_debris_burst.c.o(.rodata .rdata);
@@ -260,7 +260,7 @@ SECTIONS
         . = MAX(., 0xCF8);
         src/game/sys_80076000/effect_contact.c.o(.rodata .rdata);
         . = MAX(., 0xD84);
-        src/span_1000/data_80071cf8.c.o(.data.D_80071D84);
+        src/game/sys_80076000/effect_contact.c.o(.data.D_80071D84);
         . = MAX(., 0xD88);
         src/span_1000/data_80071d88.c.o(.rodata.D_80071D88 .rdata.D_80071D88);
         . = MAX(., 0xE14);
@@ -628,7 +628,7 @@ SECTIONS
         . = ALIGN(8) /* src/game/sys_80076000/intro_screen_draw.c.o */;
         src/game/sys_80076000/intro_screen_draw.c.o(.rodata .rdata);
         . = MAX(., 0x23B4);
-        src/span_1000/data_800733b4.c.o(.rodata.D_800733B4 .rdata.D_800733B4);
+        src/game/sys_80076000/intro_screen_run.c.o(.rodata.D_800733B4 .rdata.D_800733B4);
         . = MAX(., 0x23B8);
         . = ALIGN(8) /* src/game/sys_80076000/intro_screen_overlay.c.o */;
         src/game/sys_80076000/intro_screen_overlay.c.o(.rodata .rdata);
@@ -1373,15 +1373,15 @@ SECTIONS
         . = MAX(., 0x3B40);
         src/game/sys_80076000/effect_profile39.c.o(.rodata .rdata);
         . = MAX(., 0x3B54);
-        src/span_1000/data_80074b40.c.o(.data.D_80074B54);
+        src/game/sys_80076000/effect_profile39.c.o(.data.D_80074B54);
         . = MAX(., 0x3B58);
         src/game/sys_80076000/effect_profile_sprite.c.o(.rodata .rdata);
         . = MAX(., 0x3B64);
-        src/span_1000/data_80074b58.c.o(.data.D_80074B64);
+        src/game/sys_80076000/effect_profile_sprite.c.o(.data.D_80074B64);
         . = MAX(., 0x3B68);
         src/game/sys_80076000/effect_profile40.c.o(.rodata .rdata);
         . = MAX(., 0x3B70);
-        src/span_1000/data_80074b68.c.o(.data.D_80074B70);
+        src/game/sys_80076000/effect_profile40.c.o(.data.D_80074B70);
         . = MAX(., 0x3BB8);
         src/span_1000/data_80074bb8.c.o(.rodata.D_80074BB8 .rdata.D_80074BB8);
         . = MAX(., 0x3BC4);
@@ -1446,7 +1446,7 @@ SECTIONS
         . = MAX(., 0x3E90);
         src/span_1000/data_80074e70.c.o(.data.D_80074E90);
         . = MAX(., 0x3ED4);
-        src/span_1000/data_80074ed4.c.o(.rodata.D_80074ED4 .rdata.D_80074ED4);
+        src/game/sys_80076000/effect_wall.c.o(.rodata.D_80074ED4 .rdata.D_80074ED4);
         . = MAX(., 0x3EEC);
         src/game/sys_80076000/effect_grenade.c.o(.rodata .rdata);
         . = MAX(., 0x3F0C);
@@ -1591,7 +1591,7 @@ SECTIONS
         . = MAX(., 0x4508);
         src/game/sys_80076000/segment_intersect_point.c.o(.data.D_80075508);
         . = MAX(., 0x4510);
-        src/span_1000/data_80075510.c.o(.rodata.D_80075510 .rdata.D_80075510);
+        src/game/sys_80076000/effect_kind2b_spawn.c.o(.rodata.D_80075510 .rdata.D_80075510);
         . = MAX(., 0x4514);
         src/game/sys_80076000/effect_kind2b_spawn.c.o(.rodata .rdata);
         . = MAX(., 0x4518);
@@ -1621,7 +1621,7 @@ SECTIONS
         . = MAX(., 0x45C8);
         src/span_1000/data_800755c0.c.o(.data.D_800755C8);
         . = MAX(., 0x4614);
-        src/span_1000/data_80075614.c.o(.rodata.D_80075614 .rdata.D_80075614);
+        src/game/sys_80076000/effect_kind1d_marker.c.o(.rodata.D_80075614 .rdata.D_80075614);
         . = MAX(., 0x4618);
         . = ALIGN(8) /* src/game/sys_80076000/effect_barrage.c.o */;
         src/game/sys_80076000/effect_barrage.c.o(.rodata .rdata);
@@ -1630,7 +1630,7 @@ SECTIONS
         . = MAX(., 0x4930);
         src/sdk/libgcc/code_801254a0.c.o(.rodata .rdata);
         . = MAX(., 0x4948);
-        src/span_1000/data_80075930.c.o(.data.D_80075948);
+        src/span_1000/data_80075958.c.o(.data.D_80075948);
         . = MAX(., 0x4958);
         src/span_1000/data_80075958.c.o(.rodata.D_80075958 .rdata.D_80075958);
         . = MAX(., 0x4978);
@@ -1692,7 +1692,7 @@ SECTIONS
         . = MAX(., 0x4E30);
         src/sdk/libultra/resampler_parameter.c.o(.rodata .rdata);
         . = MAX(., 0x4E54);
-        src/span_1000/data_80075e30.c.o(.data.D_80075E54);
+        src/span_1000/data_80075e58.c.o(.data.D_80075E54);
         . = MAX(., 0x4E58);
         src/span_1000/data_80075e58.c.o(.rodata.D_80075E58 .rdata.D_80075E58);
         . = MAX(., 0x4E60);
@@ -1718,7 +1718,7 @@ SECTIONS
         . = MAX(., 0x4FF0);
         src/span_1000/data_80075fe8.c.o(.data.D_80075FF0);
         . = MAX(., 0x4FF8);
-        src/span_1000/data_80075ff8.c.o(.rodata.D_80075FF8 .rdata.D_80075FF8);
+        src/sdk/libultra/code_80123410.c.o(.rodata.D_80075FF8 .rdata.D_80075FF8);
         . = MAX(., 0x5000);
         src/game/sys_80076000/cart_transfer.c.o(.text);
         src/game/sys_80076000/cart_transfer.c.o(.rodata .rdata);
@@ -1735,6 +1735,7 @@ SECTIONS
         . = MAX(., 0x60F0);
         src/span_1000/data_80077098.c.o(.data.D_800770F0);
         . = MAX(., 0x6110);
+        src/game/sys_80076000/cart_cpu.s.o(.text);
         src/game/sys_80076000/cart_boot.c.o(.text);
         src/game/sys_80076000/cart_boot.c.o(.rodata .rdata);
         . = MAX(., 0x6B08);
@@ -1745,7 +1746,7 @@ SECTIONS
         . = MAX(., 0x7F60);
         src/game/sys_80076000/scheduler_loop.c.o(.text);
         . = MAX(., 0x85A8);
-        src/span_1000/data_800795a8.c.o(.data.D_800795A8);
+        src/game/sys_80076000/scheduler_loop.c.o(.data.D_800795A8);
         . = MAX(., 0x85B0);
         src/game/sys_80076000/audio_messages.c.o(.text);
         src/game/sys_80076000/audio_messages.c.o(.rodata .rdata);
@@ -1815,7 +1816,7 @@ SECTIONS
         . = MAX(., 0xC2A0);
         src/game/sys_80076000/music_screen_select.c.o(.text);
         . = MAX(., 0xC42C);
-        src/span_1000/data_8007d42c.c.o(.data.D_8007D42C);
+        src/game/sys_80076000/music_screen_select.c.o(.data.D_8007D42C);
         . = MAX(., 0xC430);
         src/game/sys_80076000/video_fade.c.o(.text);
         src/game/sys_80076000/video_fade.c.o(.rodata .rdata);
@@ -1839,7 +1840,7 @@ SECTIONS
         . = MAX(., 0x12394);
         src/game/sys_80076000/scene_visibility.c.o(.text);
         . = MAX(., 0x1533C);
-        src/span_1000/data_8008633c.c.o(.data.D_8008633C);
+        src/game/sys_80076000/scene_visibility.c.o(.data.D_8008633C);
         . = MAX(., 0x15378);
         src/game/sys_80076000/format_zero_padded.c.o(.text);
         src/game/sys_80076000/format_zero_padded.c.o(.rodata .rdata);
@@ -1850,14 +1851,14 @@ SECTIONS
         . = MAX(., 0x17590);
         src/game/sys_80076000/level_load_init.c.o(.text);
         . = MAX(., 0x19D0C);
-        src/span_1000/data_8008ad0c.c.o(.data.D_8008AD0C);
+        src/game/sys_80076000/level_load_init.c.o(.data.D_8008AD0C);
         . = MAX(., 0x19D10);
         src/game/sys_80076000/effect_allocate.c.o(.text);
         src/game/sys_80076000/effect_allocate.c.o(.rodata .rdata);
         . = MAX(., 0x19DE0);
         src/game/sys_80076000/effect_slot_lists.c.o(.text);
         . = MAX(., 0x1DC78);
-        src/span_1000/data_8008ec78.c.o(.data.D_8008EC78);
+        src/game/sys_80076000/effect_slot_lists.c.o(.data.D_8008EC78);
         . = MAX(., 0x1DC80);
         src/game/sys_80076000/effect_falling_debris.c.o(.text);
         . = MAX(., 0x1E040);
@@ -1865,7 +1866,7 @@ SECTIONS
         src/game/sys_80076000/effect_contact.c.o(.text);
         src/game/sys_80076000/impact_marker.c.o(.text);
         . = MAX(., 0x1FED8);
-        src/span_1000/data_80090ed8.c.o(.data.D_80090ED8);
+        src/game/sys_80076000/impact_marker.c.o(.data.D_80090ED8);
         . = MAX(., 0x1FEE0);
         src/game/sys_80076000/pickup_effect.c.o(.text);
         src/game/sys_80076000/pickup_effect.c.o(.rodata .rdata);
@@ -2068,7 +2069,7 @@ SECTIONS
         . = MAX(., 0x5D214);
         src/game/sys_80076000/save_screen.c.o(.text);
         . = MAX(., 0x5FD28);
-        src/span_1000/data_800d0d28.c.o(.data.D_800D0D28);
+        src/game/sys_80076000/save_screen.c.o(.data.D_800D0D28);
         . = MAX(., 0x5FD30);
         src/game/sys_80076000/image_screen_four.c.o(.text);
         src/game/sys_80076000/image_screen_four.c.o(.rodata .rdata);
@@ -2082,7 +2083,7 @@ SECTIONS
         . = MAX(., 0x62D10);
         src/game/sys_80076000/controller_setup_screen.c.o(.text);
         . = MAX(., 0x68074);
-        src/span_1000/data_800d9074.c.o(.data.D_800D9074);
+        src/game/sys_80076000/controller_setup_screen.c.o(.data.D_800D9074);
         . = MAX(., 0x68080);
         src/game/sys_80076000/index_screen.c.o(.text);
         src/game/sys_80076000/index_screen.c.o(.rodata .rdata);
@@ -2105,7 +2106,7 @@ SECTIONS
         src/game/sys_80076000/mesh_midpoint.c.o(.text);
         src/game/sys_80076000/mesh_edges.c.o(.text);
         . = MAX(., 0x70A14);
-        src/span_1000/data_800e1a14.c.o(.data.D_800E1A14);
+        src/game/sys_80076000/mesh_edges.c.o(.data.D_800E1A14);
         . = MAX(., 0x70A20);
         src/game/sys_80076000/unit_nearest_search.c.o(.text);
         . = MAX(., 0x718DC);
@@ -2180,14 +2181,14 @@ SECTIONS
         . = MAX(., 0x78DA4);
         src/game/sys_80076000/ai_queue_run.c.o(.text);
         . = MAX(., 0x79BA8);
-        src/span_1000/data_800eaba8.c.o(.data.D_800EABA8);
+        src/game/sys_80076000/ai_queue_run.c.o(.data.D_800EABA8);
         . = MAX(., 0x79BB0);
         src/game/sys_80076000/ai_rule_ops.c.o(.text);
         src/game/sys_80076000/ai_rule_ops.c.o(.rodata .rdata);
         . = MAX(., 0x7B3F0);
         src/game/sys_80076000/game_mode_table.c.o(.text);
         . = MAX(., 0x7BC04);
-        src/span_1000/data_800ecc04.c.o(.data.D_800ECC04);
+        src/game/sys_80076000/game_mode_table.c.o(.data.D_800ECC04);
         . = MAX(., 0x7BC1C);
         src/game/sys_80076000/effect_kind10.c.o(.text);
         src/game/sys_80076000/effect_kind10.c.o(.rodata .rdata);
@@ -2210,7 +2211,7 @@ SECTIONS
         . = MAX(., 0x7F738);
         src/game/sys_80076000/effect_gate_events.c.o(.text);
         . = MAX(., 0x81004);
-        src/span_1000/data_800f2004.c.o(.data.D_800F2004);
+        src/game/sys_80076000/effect_gate_events.c.o(.data.D_800F2004);
         . = MAX(., 0x81010);
         src/game/sys_80076000/effect_wall.c.o(.text);
         src/game/sys_80076000/effect_wall.c.o(.rodata .rdata);
@@ -2268,7 +2269,7 @@ SECTIONS
         . = MAX(., 0x9AEFC);
         src/game/sys_80076000/effect_overlay_quad.c.o(.text);
         . = MAX(., 0x9BB5C);
-        src/span_1000/data_8010cb5c.c.o(.data.D_8010CB5C);
+        src/game/sys_80076000/effect_overlay_quad.c.o(.data.D_8010CB5C);
         . = MAX(., 0x9BB60);
         src/game/sys_80076000/effect_kind2d_lines.c.o(.text);
         src/game/sys_80076000/effect_kind2d_lines.c.o(.rodata .rdata);
@@ -2342,9 +2343,6 @@ SECTIONS
         . = MAX(., 0xA0690);
         src/sdk/libultra/__osException.s.o(.text);
         src/sdk/libultra/__osException.s.o(.rodata .rdata);
-        . = MAX(., 0xA0BD4);
-        src/sdk/libultra/code_80111690.c.o(.text);
-        src/sdk/libultra/code_80111690.c.o(.rodata .rdata);
         . = MAX(., 0xA0CBC);
         src/sdk/libultra/__osEnqueueAndYield.s.o(.text);
         src/sdk/libultra/__osEnqueueAndYield.s.o(.rodata .rdata);
@@ -2823,7 +2821,7 @@ SECTIONS
         src/sdk/libultra/code_8011f7f0.c.o(.text);
         src/sdk/libultra/code_8011f7f0.c.o(.rodata .rdata);
         . = MAX(., 0xAE80C);
-        src/span_1000/data_8011f80c.c.o(.data.D_8011F80C);
+        src/sdk/libultra/code_8011f810.c.o(.data.D_8011F80C);
         . = MAX(., 0xAE810);
         src/sdk/libultra/code_8011f810.c.o(.text);
         src/sdk/libultra/code_8011f810.c.o(.rodata .rdata);
@@ -2887,7 +2885,7 @@ SECTIONS
         src/sdk/libultra/code_80121f10.c.o(.text);
         src/sdk/libultra/code_80121f10.c.o(.rodata .rdata);
         . = MAX(., 0xB0F8C);
-        src/span_1000/data_80121f8c.c.o(.data.D_80121F8C);
+        src/sdk/libultra/code_80122750.c.o(.data.D_80121F8C);
         . = MAX(., 0xB0F90);
         src/sdk/libultra/__osProbeTLB.s.o(.text);
         src/sdk/libultra/__osProbeTLB.s.o(.rodata .rdata);
@@ -3623,7 +3621,7 @@ SECTIONS
         . = MAX(., 0xD6024);
         src/span_1000/data_80147008.c.o(.rodata.D_80147024 .rdata.D_80147024);
         . = MAX(., 0xD6038);
-        src/span_1000/data_80147038.c.o(.data.D_80147038);
+        src/span_1000/data_80147008.c.o(.data.D_80147038);
     }
     /* Device handles and system clock in SDK BSS. */
     D_auto_803C5FD0 = 0x803C5FD0;
@@ -3633,7 +3631,6 @@ SECTIONS
     D_auto_803C8858 = 0x803C8858;
     .span_1000.bss (NOLOAD) :
     {
-        src/span_1000/data_80071000.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/cart_commands.c.o(.bss .sbss COMMON);
         src/span_1000/data_80071070.c.o(.bss .sbss COMMON);
         src/span_1000/data_80071084.c.o(.bss .sbss COMMON);
@@ -3643,7 +3640,6 @@ SECTIONS
         src/span_1000/data_800710e8.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/frame_timing.c.o(.bss .sbss COMMON);
         src/span_1000/data_80071138.c.o(.bss .sbss COMMON);
-        src/span_1000/data_80071178.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/game_state_resolve.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/music_screen_select.c.o(.bss .sbss COMMON);
         src/span_1000/data_800713d0.c.o(.bss .sbss COMMON);
@@ -3668,13 +3664,11 @@ SECTIONS
         src/span_1000/data_80071bac.c.o(.bss .sbss COMMON);
         src/span_1000/data_80071bd0.c.o(.bss .sbss COMMON);
         src/span_1000/data_80071be8.c.o(.bss .sbss COMMON);
-        src/span_1000/data_80071c48.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/effect_debris_burst.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/effect_contact.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/impact_marker.c.o(.bss .sbss COMMON);
         src/span_1000/data_80071c7c.c.o(.bss .sbss COMMON);
         src/span_1000/data_80071cc0.c.o(.bss .sbss COMMON);
-        src/span_1000/data_80071cf8.c.o(.bss .sbss COMMON);
         src/span_1000/data_80071d88.c.o(.bss .sbss COMMON);
         src/span_1000/data_80071e90.c.o(.bss .sbss COMMON);
         src/span_1000/data_80071ea8.c.o(.bss .sbss COMMON);
@@ -3729,7 +3723,6 @@ SECTIONS
         src/span_1000/data_80073180.c.o(.bss .sbss COMMON);
         src/span_1000/data_800731b0.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/intro_screen_draw.c.o(.bss .sbss COMMON);
-        src/span_1000/data_800733b4.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/intro_screen_overlay.c.o(.bss .sbss COMMON);
         src/span_1000/data_80073400.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/legal_screen_overlay.c.o(.bss .sbss COMMON);
@@ -3783,9 +3776,6 @@ SECTIONS
         src/span_1000/data_800749f0.c.o(.bss .sbss COMMON);
         src/span_1000/data_80074a08.c.o(.bss .sbss COMMON);
         src/span_1000/data_80074b30.c.o(.bss .sbss COMMON);
-        src/span_1000/data_80074b40.c.o(.bss .sbss COMMON);
-        src/span_1000/data_80074b58.c.o(.bss .sbss COMMON);
-        src/span_1000/data_80074b68.c.o(.bss .sbss COMMON);
         src/span_1000/data_80074bb8.c.o(.bss .sbss COMMON);
         src/span_1000/data_80074bc8.c.o(.bss .sbss COMMON);
         src/span_1000/data_80074c20.c.o(.bss .sbss COMMON);
@@ -3795,7 +3785,6 @@ SECTIONS
         src/span_1000/data_80074df8.c.o(.bss .sbss COMMON);
         src/span_1000/data_80074e4c.c.o(.bss .sbss COMMON);
         src/span_1000/data_80074e70.c.o(.bss .sbss COMMON);
-        src/span_1000/data_80074ed4.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/effect_grenade.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/random_float.c.o(.bss .sbss COMMON);
         src/span_1000/data_80074f50.c.o(.bss .sbss COMMON);
@@ -3807,15 +3796,12 @@ SECTIONS
         src/span_1000/data_80075420.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/segment_intersect.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/segment_intersect_point.c.o(.bss .sbss COMMON);
-        src/span_1000/data_80075510.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/effect_kind2b_spawn.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/effect_overlay_quad.c.o(.bss .sbss COMMON);
         src/span_1000/data_80075564.c.o(.bss .sbss COMMON);
         src/span_1000/data_800755b0.c.o(.bss .sbss COMMON);
         src/span_1000/data_800755c0.c.o(.bss .sbss COMMON);
-        src/span_1000/data_80075614.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/effect_barrage.c.o(.bss .sbss COMMON);
-        src/span_1000/data_80075930.c.o(.bss .sbss COMMON);
         src/span_1000/data_80075958.c.o(.bss .sbss COMMON);
         src/span_1000/data_80075980.c.o(.bss .sbss COMMON);
         src/span_1000/data_800759f0.c.o(.bss .sbss COMMON);
@@ -3827,19 +3813,16 @@ SECTIONS
         src/span_1000/data_80075d60.c.o(.bss .sbss COMMON);
         src/span_1000/data_80075d90.c.o(.bss .sbss COMMON);
         src/span_1000/data_80075da0.c.o(.bss .sbss COMMON);
-        src/span_1000/data_80075e30.c.o(.bss .sbss COMMON);
         src/span_1000/data_80075e58.c.o(.bss .sbss COMMON);
         src/span_1000/data_80075e70.c.o(.bss .sbss COMMON);
         src/span_1000/data_80075ea4.c.o(.bss .sbss COMMON);
         src/span_1000/data_80075ec4.c.o(.bss .sbss COMMON);
         src/span_1000/data_80075fa0.c.o(.bss .sbss COMMON);
         src/span_1000/data_80075fe8.c.o(.bss .sbss COMMON);
-        src/span_1000/data_80075ff8.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/cart_transfer.c.o(.bss .sbss COMMON);
         src/span_1000/data_80077098.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/cart_boot.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/camera_view.c.o(.bss .sbss COMMON);
-        src/span_1000/data_800795a8.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/audio_messages.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/audio_thread_start.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/audio_slots_enable.c.o(.bss .sbss COMMON);
@@ -3860,7 +3843,6 @@ SECTIONS
         src/game/sys_80076000/game_frame_steps.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/game_state_machine.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/game_timers_init.c.o(.bss .sbss COMMON);
-        src/span_1000/data_8007d42c.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/video_fade.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/frame_system_init.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/frame_setup.c.o(.bss .sbss COMMON);
@@ -3869,13 +3851,9 @@ SECTIONS
         src/game/sys_80076000/frame_commands.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/frame_lists.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/frame_matrix_lists.c.o(.bss .sbss COMMON);
-        src/span_1000/data_8008633c.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/format_zero_padded.c.o(.bss .sbss COMMON);
-        src/span_1000/data_8008ad0c.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/effect_allocate.c.o(.bss .sbss COMMON);
-        src/span_1000/data_8008ec78.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/effect_falling_debris.c.o(.bss .sbss COMMON);
-        src/span_1000/data_80090ed8.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/pickup_effect.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/model_vertex_blend.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/effect_child_release.c.o(.bss .sbss COMMON);
@@ -3931,15 +3909,12 @@ SECTIONS
         src/game/sys_80076000/credits_screen_state.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/image_screen_one.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/digit_screen.c.o(.bss .sbss COMMON);
-        src/span_1000/data_800d0d28.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/image_screen_four.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/menu_labels.c.o(.bss .sbss COMMON);
-        src/span_1000/data_800d9074.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/index_screen.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/mesh_load_level.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/history_queue.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/path_history.c.o(.bss .sbss COMMON);
-        src/span_1000/data_800e1a14.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/unit_nearest_search.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/unit_heading_errors.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/object_link.c.o(.bss .sbss COMMON);
@@ -3954,9 +3929,7 @@ SECTIONS
         src/game/sys_80076000/ai_context_init.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/ai_param_stack_reset.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/ai_param_push.c.o(.bss .sbss COMMON);
-        src/span_1000/data_800eaba8.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/ai_rule_ops.c.o(.bss .sbss COMMON);
-        src/span_1000/data_800ecc04.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/effect_kind10.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/effect_profile39.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/effect_profile_sprite.c.o(.bss .sbss COMMON);
@@ -3965,7 +3938,6 @@ SECTIONS
         src/game/sys_80076000/effect_profile42.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/effect_kind06.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/effect_gate_kind21.c.o(.bss .sbss COMMON);
-        src/span_1000/data_800f2004.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/effect_wall.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/random_seed.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/angle_tables.c.o(.bss .sbss COMMON);
@@ -3980,7 +3952,6 @@ SECTIONS
         src/game/sys_80076000/text_draw_lines_centered.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/display_list_end.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/spatial_grid.c.o(.bss .sbss COMMON);
-        src/span_1000/data_8010cb5c.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/effect_kind2d_lines.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/effect_kind1d_marker.c.o(.bss .sbss COMMON);
         src/span_1000/data_8010e158.c.o(.bss .sbss COMMON);
@@ -4002,7 +3973,6 @@ SECTIONS
         src/sdk/libultra/code_80111510.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_80111540.c.o(.bss .sbss COMMON);
         src/sdk/libultra/__osException.s.o(.bss .sbss COMMON);
-        src/sdk/libultra/code_80111690.c.o(.bss .sbss COMMON);
         src/sdk/libultra/__osEnqueueAndYield.s.o(.bss .sbss COMMON);
         src/sdk/libultra/thread_queue.s.o(.bss .sbss COMMON);
         src/sdk/libultra/code_80111fa0.c.o(.bss .sbss COMMON);
@@ -4175,7 +4145,6 @@ SECTIONS
         src/sdk/libultra/code_8011eca4.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_8011ed84.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_8011f7f0.c.o(.bss .sbss COMMON);
-        src/span_1000/data_8011f80c.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_8011f810.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_8011fd90.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_80120360.c.o(.bss .sbss COMMON);
@@ -4202,7 +4171,6 @@ SECTIONS
         src/sdk/libultra/vi_manager.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_80121f00.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_80121f10.c.o(.bss .sbss COMMON);
-        src/span_1000/data_80121f8c.c.o(.bss .sbss COMMON);
         src/sdk/libultra/__osProbeTLB.s.o(.bss .sbss COMMON);
         src/sdk/libultra/code_80122050.c.o(.bss .sbss COMMON);
         src/sdk/libultra/code_801220c0.c.o(.bss .sbss COMMON);
@@ -4237,7 +4205,6 @@ SECTIONS
         src/span_1000/data_801395bc.c.o(.bss .sbss COMMON);
         src/span_1000/data_80142cb0.c.o(.bss .sbss COMMON);
         src/span_1000/data_80147008.c.o(.bss .sbss COMMON);
-        src/span_1000/data_80147038.c.o(.bss .sbss COMMON);
     }
     .retained_D7040 0x000D7040 : AT(0xD7040) SUBALIGN(1)
     {

@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](bt_callback_word.md) | [Up](../../Home.md) | [Next](bt_common_types_d507c48987bb.md)
+[Prev](bt_callback_state.md) | [Up](../../Home.md) | [Next](bt_common_types_d507c48987bb.md)
 
 # bt_camera
 

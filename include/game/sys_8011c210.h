@@ -1,11 +1,11 @@
 #ifndef GAME_SYS_8011C210_H
 #define GAME_SYS_8011C210_H
 
-#include "shared/audio_callbacks.h"
+#include <PR/abi.h>
 #include "shared/bt_span_1000_code_80091a60.h"
 #pragma once
 
-#include "sdk/event_post.h"
+#include "sdk/audio_utility.h"
 
 #include "shared/bt_common_types_d507c48987bb.h"
 #pragma once
@@ -92,5 +92,7 @@ typedef struct AudioQueueEvent {
         } sound;
     } payload;
 } AudioQueueEvent;
+
+void audioPostEvent(u8 *storage, s16 *message, s32 delta);
 
 #endif

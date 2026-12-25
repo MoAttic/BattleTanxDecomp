@@ -1,4 +1,4 @@
-#include "sdk/controller_init.h"
+#include <PR/os_cont.h>
 #include "sdk/controller_io.h"
 #include "sdk/device_state.h"
 #include "game/sys_80076000.h"

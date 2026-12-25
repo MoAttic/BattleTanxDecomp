@@ -134,7 +134,7 @@ __osException:
     beq $t1, $t2, .L__osException_4B0
     nop
     addiu $t2, $zero, 0x2C
-    beq $t1, $t2, send_mesg+0xB4
+    beq $t1, $t2, .L__osException_5F8
     nop
     addiu $t2, $zero, 0x0
     bne $t1, $t2, .L__osException_514
@@ -360,3 +360,66 @@ __osException:
     addiu $a0, $zero, 0x60
     j __osDispatchThread
     nop
+send_mesg:
+    lui $t2, %hi(D_auto_803C7540)
+    addiu $t2, $t2, %lo(D_auto_803C7540)
+    addu $t2, $t2, $a0
+    lw $t1, 0x0($t2)
+    or $s2, $ra, $zero
+    beqz $t1, .L__osException_5F0
+    nop
+    lw $t3, 0x8($t1)
+    lw $t4, 0x10($t1)
+    slt $at, $t3, $t4
+    beqz $at, .L__osException_5F0
+    nop
+    lw $t5, 0xC($t1)
+    addu $t5, $t5, $t3
+    div $zero, $t5, $t4
+    bnez $t4, .L__osException_58C
+    nop
+    break 7
+.L__osException_58C:
+    addiu $at, $zero, -0x1
+    bne $t4, $at, .L__osException_5A4
+    lui $at, (0x80000000 >> 16)
+    bne $t5, $at, .L__osException_5A4
+    nop
+    break 6
+.L__osException_5A4:
+    lw $t4, 0x14($t1)
+    mfhi $t5
+    sll $t5, $t5, 2
+    addu $t4, $t4, $t5
+    lw $t5, 0x4($t2)
+    addiu $t2, $t3, 0x1
+    sw $t5, 0x0($t4)
+    sw $t2, 0x8($t1)
+    lw $t2, 0x0($t1)
+    lw $t3, 0x0($t2)
+    beqz $t3, .L__osException_5F0
+    nop
+    jal __osPopThread
+    or $a0, $t1, $zero
+    or $t2, $v0, $zero
+    lui $a0, %hi(D_801460F8)
+    or $a1, $t2, $zero
+    jal __osEnqueueThread
+    addiu $a0, $a0, %lo(D_801460F8)
+.L__osException_5F0:
+    jr $s2
+    nop
+.L__osException_5F8:
+    lui $at, (0x30000000 >> 16)
+    and $t1, $t0, $at
+    srl $t1, $t1, 28
+    addiu $t2, $zero, 0x1
+    bne $t1, $t2, .L__osException_514
+    nop
+    lw $k1, 0x118($k0)
+    lui $at, (0x20000000 >> 16)
+    addiu $t1, $zero, 0x1
+    or $k1, $k1, $at
+    sw $t1, 0x18($k0)
+    beq $zero, $zero, .L__osException_4FC
+    sw $k1, 0x118($k0)

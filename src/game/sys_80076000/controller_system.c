@@ -9,7 +9,7 @@
 
 #include "shared/bt_span_1000_code_800a8940.h"
 #include "game/sys_80076000.h"
-#include "shared/audio_callbacks.h"
+#include <PR/abi.h>
 #include "shared/bt_span_1000_code_80091a60.h"
 #include "shared/bt_common_types_d507c48987bb.h"
 #include "shared/bt_menu_render.h"

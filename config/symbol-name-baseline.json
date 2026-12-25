@@ -2,14 +2,6 @@
   "schema": 1,
   "revision": "6b945db370d68a04efa94386ac78ea6757bf06d9",
   "files": {
-    "include/PR/r4300.h": [
-      {
-        "reason": "__R4300_H__: reserved identifier (elf-gcc, coff-mingw, macho-clang, android-clang, msvc)",
-        "lines": [
-          22
-        ]
-      }
-    ],
     "include/PR/abi.h": [
       {
         "reason": "_ABI_H_: reserved identifier (elf-gcc, coff-mingw, macho-clang, android-clang, msvc)",
@@ -136,25 +128,9 @@
         ]
       }
     ],
-    "include/PR/os.h": [
-      {
-        "reason": "_OS_H_: reserved identifier (elf-gcc, coff-mingw, macho-clang, android-clang, msvc)",
-        "lines": [
-          31
-        ]
-      }
-    ],
     "include/PR/os_ai.h": [
       {
         "reason": "_OS_AI_H_: reserved identifier (elf-gcc, coff-mingw, macho-clang, android-clang, msvc)",
-        "lines": [
-          31
-        ]
-      }
-    ],
-    "include/PR/os_cache.h": [
-      {
-        "reason": "_OS_CACHE_H_: reserved identifier (elf-gcc, coff-mingw, macho-clang, android-clang, msvc)",
         "lines": [
           31
         ]
@@ -192,14 +168,6 @@
         ]
       }
     ],
-    "include/PR/os_error.h": [
-      {
-        "reason": "_OS_ERROR_H_: reserved identifier (elf-gcc, coff-mingw, macho-clang, android-clang, msvc)",
-        "lines": [
-          31
-        ]
-      }
-    ],
     "include/PR/os_exception.h": [
       {
         "reason": "_OS_EXCEPTION_H_: reserved identifier (elf-gcc, coff-mingw, macho-clang, android-clang, msvc)",
@@ -221,14 +189,6 @@
         "reason": "_OS_GBPAK_H_: reserved identifier (elf-gcc, coff-mingw, macho-clang, android-clang, msvc)",
         "lines": [
           11
-        ]
-      }
-    ],
-    "include/PR/os_gio.h": [
-      {
-        "reason": "_OS_GIO_H_: reserved identifier (elf-gcc, coff-mingw, macho-clang, android-clang, msvc)",
-        "lines": [
-          31
         ]
       }
     ],
@@ -288,30 +248,6 @@
         ]
       }
     ],
-    "include/PR/os_reg.h": [
-      {
-        "reason": "_OS_REG_H_: reserved identifier (elf-gcc, coff-mingw, macho-clang, android-clang, msvc)",
-        "lines": [
-          31
-        ]
-      }
-    ],
-    "include/PR/os_rsp.h": [
-      {
-        "reason": "_OS_RSP_H_: reserved identifier (elf-gcc, coff-mingw, macho-clang, android-clang, msvc)",
-        "lines": [
-          31
-        ]
-      }
-    ],
-    "include/PR/os_si.h": [
-      {
-        "reason": "_OS_SI_H_: reserved identifier (elf-gcc, coff-mingw, macho-clang, android-clang, msvc)",
-        "lines": [
-          31
-        ]
-      }
-    ],
     "include/PR/os_system.h": [
       {
         "reason": "_OS_SYSTEM_H_: reserved identifier (elf-gcc, coff-mingw, macho-clang, android-clang, msvc)",
@@ -347,14 +283,6 @@
         "reason": "_OS_TLB_H_: reserved identifier (elf-gcc, coff-mingw, macho-clang, android-clang, msvc)",
         "lines": [
           31
-        ]
-      }
-    ],
-    "include/PR/os_version.h": [
-      {
-        "reason": "_OS_VERSION_H_: reserved identifier (elf-gcc, coff-mingw, macho-clang, android-clang, msvc)",
-        "lines": [
-          11
         ]
       }
     ],

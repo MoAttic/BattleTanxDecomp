@@ -9,4 +9,6 @@ s32 cartCommandString303(u8 *arg0, s32 arg1);
 s32 cartCommand404(s32 arg0);
 int cartCommand707(s32 arg0, s32 arg1, s32 arg2);
 
+extern void cartRestoreInterrupts(int a);
+
 #endif

@@ -10,7 +10,7 @@
 #include "shared/bt_span_1000_code_800e5328.h"
 #include "span_1000/code_80097038.h"
 #include "span_1000/code_800e21e4.h"
-#include "shared/bt_span_1000_code_800e9b9c.h"
+#include "game/ai_commands.h"
 #include "include_asm.h"
 
 #include "shared/bt_span_1000_code_8008b1f0.h"

@@ -8,6 +8,8 @@
 #include "shared/bt_span_1000_code_800abfd0.h"
 #include "include_asm.h"
 
+INCLUDE_RODATA("span_1000", D_800733B4);
+
 s32 introScreenRun(void)
 {
     Gfx *dl;

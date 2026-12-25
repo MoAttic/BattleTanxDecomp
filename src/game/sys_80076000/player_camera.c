@@ -632,7 +632,7 @@ INCLUDE_ASM("span_1000", playerUpdateCameraControl);
 #endif
 #include "shared/bt_span_1000_code_800a27d0.h"
 #include "span_1000/code_800a27d0.h"
-#include "shared/bt_callback_word.h"
+#include "shared/bt_callback_state.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
 
 /* playerGetCamera -- the camera a player record carries (no load: the argument plus 0x48). */

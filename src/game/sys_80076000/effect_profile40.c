@@ -5,6 +5,8 @@
 #include "span_1000/code_800e9538.h"
 #include "include_asm.h"
 
+INCLUDE_DATA("span_1000", D_80074B70);
+
 #include "shared/bt_span_1000_code_8008b1f0.h"
 #include "span_1000/code_8008f4ec.h"
 #include "shared/bt_span_1000_code_800f29f0.h"

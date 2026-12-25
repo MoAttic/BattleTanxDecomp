@@ -1,5 +1,7 @@
 #include "include_asm.h"
 
+INCLUDE_RODATA("span_1000", D_80071C48);
+
 #include <ultra64.h>
 #include "game/mapped_data.h"
 #include "game/sys_80076000.h"

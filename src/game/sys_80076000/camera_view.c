@@ -374,7 +374,7 @@ void cameraResetMotion(AttachedCamera *camera) {
 }
 
 #include "game/mapped_calls.h"
-#include "shared/bt_span_1000_code_8010bfdc.h"
+#include "shared/bt_externs.h"
 
 void *cameraEffectCreate(f32 x, f32 z, u16 angle, s8 mode, u8 index) {
     CameraEffect *effect;

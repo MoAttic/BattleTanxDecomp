@@ -1,4 +1,4 @@
-#include "sdk/filter_taps.h"
+#include "sdk/filter_coefficients.h"
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"

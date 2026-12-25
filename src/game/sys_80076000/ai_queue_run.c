@@ -6,6 +6,8 @@
 #include "span_1000/code_800e9538.h"
 #include "include_asm.h"
 
+INCLUDE_DATA("span_1000", D_800EABA8);
+
 #include "shared/bt_unit.h"
 #include "shared/bt_ai_team.h"
 #include "shared/bt_span_1000_code_800e0b00.h"
@@ -39,7 +41,7 @@ INCLUDE_DATA("span_1000", D_800749A4);
 INCLUDE_RODATA("span_1000", D_800749A8);
 INCLUDE_DATA("span_1000", D_800749AC);
 #ifdef NON_MATCHING
-#include "shared/bt_span_1000_code_800e9b9c.h"
+#include "game/ai_commands.h"
 
 typedef struct AiPlay {
     s32 action;
@@ -128,7 +130,7 @@ void aiScorePlayerOptions(struct ResetState *context) {
 INCLUDE_ASM("span_1000", aiScorePlayerOptions);
 #endif
 INCLUDE_ASM("span_1000", func_800EA1AC);
-#include "shared/bt_span_1000_code_800e9b9c.h"
+#include "game/ai_commands.h"
 /* slotClear -- clears the word the argument points at.
  *
  * The whole function is the store, which rides the return's delay slot. Nothing says the target
@@ -139,7 +141,7 @@ void slotClear(int *slot) {
     *slot = 0;
 }
 
-#include "span_1000/code_800ea1fc.h"
+#include "game/ai_commands.h"
 
 void callbackStackPush(Unknown800E26DCPart1 *stack, s32 play) {
     u32 count = stack->value00;
@@ -151,9 +153,9 @@ void callbackStackPush(Unknown800E26DCPart1 *stack, s32 play) {
 }
 #include "game/sys_80076000.h"
 #include "shared/bt_callback_queue.h"
-#include "shared/bt_span_1000_code_800e9b9c.h"
+#include "game/ai_commands.h"
 #include <ultra64.h>
-#include "span_1000/code_800ea1fc.h"
+#include "game/ai_commands.h"
 
 void counterDecrement(s32 *arg0) {
     *arg0 -= 1;

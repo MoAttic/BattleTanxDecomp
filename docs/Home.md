@@ -51,8 +51,7 @@
   - [bt_ai_team](include/shared/bt_ai_team.md): 4 types, 0 functions
   - [bt_callback_control](include/shared/bt_callback_control.md): 1 type, 0 functions
   - [bt_callback_queue](include/shared/bt_callback_queue.md): 2 types, 0 functions
-  - [bt_callback_state](include/shared/bt_callback_state.md): 2 types, 0 functions
-  - [bt_callback_word](include/shared/bt_callback_word.md): 1 type, 0 functions
+  - [bt_callback_state](include/shared/bt_callback_state.md): 3 types, 0 functions
   - [bt_camera](include/shared/bt_camera.md): 2 types, 0 functions
   - [bt_common_types_d507c48987bb](include/shared/bt_common_types_d507c48987bb.md): 3 types, 0 functions
   - [bt_gfx](include/shared/bt_gfx.md): 8 types, 0 functions
@@ -144,7 +143,7 @@
     - [block_clear](src/game/sys_80076000/block_clear.md): 0 types, 1 function
     - [camera_effect_mode](src/game/sys_80076000/camera_effect_mode.md): 9 types, 20 functions
     - [camera_view](src/game/sys_80076000/camera_view.md): 0 types, 16 functions
-    - [cart_boot](src/game/sys_80076000/cart_boot.md): 0 types, 10 functions
+    - [cart_boot](src/game/sys_80076000/cart_boot.md): 0 types, 6 functions
     - [cart_commands](src/game/sys_80076000/cart_commands.md): 0 types, 11 functions
     - [cart_transfer](src/game/sys_80076000/cart_transfer.md): 0 types, 15 functions
     - [controller_buttons_held](src/game/sys_80076000/controller_buttons_held.md): 0 types, 5 functions

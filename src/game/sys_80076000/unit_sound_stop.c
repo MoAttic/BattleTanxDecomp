@@ -397,7 +397,7 @@ void unitStopSounds(Unknown80097B04Raw0 *arg0) {
         (arg0->value4F0) = -1;
     }
 }
-#include "shared/bt_span_1000_code_80097038.h"
+#include "game/object_calls.h"
 
 
 

@@ -2,7 +2,7 @@
 #define GAME_OBJECT_TABLES_H
 
 #include <ultra64.h>
-#include "game/settings_selection.h"
+#include "span_1000/code_8007a470.h"
 
 extern f32 D_80071894;
 extern s16 D_auto_802D5A30;

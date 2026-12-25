@@ -1,5 +1,5 @@
 #include "ultra64.h"
-#include "sdk/sequence_find_sound.h"
+#include "sdk/sequence_player_init.h"
 
 ALSound *sequenceFindSound(ALSeqPlayer *player, u8 key, u8 velocity, u8 channel) {
     ALInstrument *instrument = player->chanState[channel].instrument;

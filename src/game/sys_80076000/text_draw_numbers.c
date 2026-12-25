@@ -43,7 +43,7 @@ void textDrawNumber(void *context, s64 value) {
     D_803B75A0 = 1;
 }
 
-#include "shared/bt_span_1000_code_8011d1a0.h"
+#include "sdk/format_calls.h"
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 

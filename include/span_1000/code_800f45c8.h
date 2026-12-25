@@ -1,4 +1,4 @@
-#include "shared/audio_callbacks.h"
+#include <PR/abi.h>
 #pragma once
 
 extern int D_8035CD30[314];

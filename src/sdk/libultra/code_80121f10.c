@@ -1,6 +1,6 @@
 #include "include_asm.h"
 
-#include "shared/bt_span_1000_code_80121f10.h"
+#include <PR/os_tlb.h>
 /* osVirtualToPhysical -- turns a virtual address into a physical one. An address in KSEG0
  * (0x80000000..0x9FFFFFFF) or KSEG1 (0xA0000000..0xBFFFFFFF) is masked with 0x1FFFFFFF;
  * anything else is handed to __osProbeTLB. The `sltu` comparisons fix the address and the

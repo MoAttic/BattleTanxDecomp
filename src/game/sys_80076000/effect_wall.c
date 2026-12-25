@@ -8,6 +8,8 @@
 #include "span_1000/code_8008f4ec.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
 #include "include_asm.h"
+
+INCLUDE_RODATA("span_1000", D_80074ED4);
 #include "shared/bt_span_1000_code_8008b1f0.h"
 
 #include "shared/bt_span_1000_code_800f29f0.h"
@@ -52,9 +54,8 @@ void *effectSpawnKind17(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
 }
 
-#include "shared/audio_callbacks.h"
+#include <PR/abi.h>
 #include "shared/bt_callback_state.h"
-#include "shared/bt_span_1000_code_800f01d0.h"
 #include "game/sys_80076000.h"
 
 

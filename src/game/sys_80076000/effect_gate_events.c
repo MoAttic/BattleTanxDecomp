@@ -9,12 +9,14 @@
 #include "shared/bt_span_1000_code_800f29f0.h"
 #include "include_asm.h"
 
+INCLUDE_DATA("span_1000", D_800F2004);
+
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_8008011c.h"
 #include "shared/bt_span_1000_code_80091a60.h"
 #include "shared/bt_unit.h"
 #include "span_1000/code_8008f4ec.h"
-#include "shared/bt_span_1000_code_8010bfdc.h"
+#include "shared/bt_externs.h"
 static inline void releaseGate(EffectKind21 *effect)
 {
     SceneObject *object = &sceneGet()->objects[effect->slot];

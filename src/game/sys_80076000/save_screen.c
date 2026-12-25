@@ -8,6 +8,8 @@
 #include "game/cart_boot.h"
 #include "include_asm.h"
 
+INCLUDE_DATA("span_1000", D_800D0D28);
+
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 #include "shared/bt_menu_render.h"

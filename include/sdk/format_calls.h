@@ -12,4 +12,6 @@ void formatFloatConversion(void *arg0, u8 arg1);
 /* code_80124060 */
 void formatIntegerDigits(void *state, s32 conversion);
 
+extern int audioStringLength(unsigned char *s);
+
 #endif

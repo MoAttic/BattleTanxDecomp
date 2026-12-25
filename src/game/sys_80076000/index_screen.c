@@ -3,7 +3,7 @@
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "span_1000/code_800e9538.h"
-#include "shared/bt_span_1000_code_8011d1a0.h"
+#include "sdk/format_calls.h"
 #include "game/cart_boot.h"
 #include "include_asm.h"
 
@@ -1511,7 +1511,7 @@ INCLUDE_ASM("span_1000", passwordFormatForLevel);
 #endif
 #include "shared/bt_span_1000_code_800d1ad0.h"
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_8011d1a0.h"
+#include "sdk/format_calls.h"
 
 static inline s32 decodePassword(unsigned char *password, u32 *outValue)
 {

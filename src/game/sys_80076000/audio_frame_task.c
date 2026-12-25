@@ -1,7 +1,7 @@
 #include "include_asm.h"
 
 #include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_80121f10.h"
+#include <PR/os_tlb.h>
 
 s32 audioBuildFrameTask(AudioFrameInfo *frame, AudioFrameInfo *previous) {
     s32 commandCount;

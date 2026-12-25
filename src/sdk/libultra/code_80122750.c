@@ -1,6 +1,8 @@
 #include "sdk/format_calls.h"
 #include "include_asm.h"
 
+INCLUDE_DATA("span_1000", D_80121F8C);
+
 #ifdef NON_MATCHING
 #include <ultra64.h>
 #include "sdk/format_data.h"

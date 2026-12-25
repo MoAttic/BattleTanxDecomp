@@ -6,6 +6,8 @@
 #include "game/cart_boot.h"
 #include "include_asm.h"
 
+INCLUDE_DATA("span_1000", D_800D9074);
+
 #include "shared/bt_menu_render.h"
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"

@@ -26,4 +26,6 @@ extern f64 D_80075FF8;
 extern s32 D_auto_80075FEC;
 extern u8 D_80147010[], D_80147024[];
 
+extern void noopStub80123978(void);
+
 #endif

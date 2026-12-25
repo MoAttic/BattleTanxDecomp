@@ -7,6 +7,8 @@
 
 #include "include_asm.h"
 
+INCLUDE_DATA("span_1000", D_800795A8);
+
 #include "shared/bt_span_1000_code_80078e30.h"
 #include <ultra64.h>
 #include "span_1000/code_80078e30.h"

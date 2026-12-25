@@ -1,4 +1,4 @@
-#include "sdk/set_timer.h"
+#include <PR/os_time.h>
 #include "sdk/device_state.h"
 
 s32 osSetTimer(OsTimer *timer, OSTime delay, OSTime interval, OSMesgQueue *queue, OSMesg msg) {

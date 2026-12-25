@@ -568,7 +568,7 @@ INCLUDE_ASM("span_1000", effectSpawnModelDebris);
 INCLUDE_ASM("span_1000", effectSpawnModelDebrisAt);
 #endif
 #include "shared/bt_span_1000_code_8008f248.h"
-#include "shared/audio_callbacks.h"
+#include <PR/abi.h>
 #include "shared/bt_span_1000_code_8008b1f0.h"
 #include "span_1000/code_8008f4ec.h"
 
