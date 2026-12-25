@@ -67,6 +67,41 @@ void effectModelDrawTilted(ModelEffect *effect) {
     }
 }
 
+/** The record of a destructible prop effect. */
+typedef struct Kind06Effect {
+    u8 reserved00[12];
+    f32 z, x;
+    u16 angle, heading;
+    s16 state;
+    u8 reserved1A[2];
+    s32 record;
+    s32 object;
+    s16 model, brokenModel;
+    u16 range;
+    s16 health;
+    u8 reserved2C;
+    u8 flags;
+} Kind06Effect;
+
+/** The object that struck the prop. */
+typedef struct Kind06Striker {
+    u8 reserved000[0x3B4];
+    f32 power;
+} Kind06Striker;
+
+/** The hit event of a prop: a kind other than zero is refused. */
+typedef struct Kind06Hit {
+    u8 reserved00[8];
+    s32 kind;
+    Kind06Striker *striker;
+} Kind06Hit;
+
+/** Where the hit landed and the direction it came from. */
+typedef struct Kind06Impact {
+    u8 reserved00[12];
+    u16 heading;
+} Kind06Impact;
+
 #ifdef NON_MATCHING
 u16 angleFromRadiansShifted(f32);
 s32 spatialQueryBox(AreaBox *, s32, s32 *, s32 *);
@@ -250,103 +285,97 @@ block_23:
         *temp_v0_5 |= 0xF0;
     }
 }
+#else
+INCLUDE_ASM("span_1000", effectKind06Update);
+#endif
 
-s32 effectSpawnKind06(f32 arg0, f32 arg1, s32 arg2, s16 arg3, u16 arg4, s32 arg5) {
-    void *temp_v0;
-    void *temp_a1;
+/**
+ * Place a destructible prop effect on a scene object.
+ *
+ * @behavior Take the models after the object model of the variant, register a spatial record around the position and
+ * return 0, or -1 when no effect slot is free.
+ */
+s32 effectSpawnKind06(f32 x, f32 z, s32 object, s16 angle, u16 range, s32 flags) {
+    Kind06Effect *effect;
+    Scene *scene;
     s16 kind;
     u8 variant;
 
-    temp_v0 = effectAllocate(0, 6, 0x30);
-    kind = arg5;
-    if (temp_v0 == NULL) {
+    effect = effectAllocate(0, 6, sizeof(Kind06Effect));
+    kind = flags;
+    if (effect == NULL) {
         return -1;
     }
-    temp_a1 = sceneGet();
-    (*(s32 *)((u8 *)(temp_v0) + 0x20)) = arg2;
-    variant = arg5 & 1;
-    (*(s16 *)((u8 *)(temp_v0) + 0x24)) = variant + (*(u16 *)((u8 *)((arg2 * 0x58 + (*(s32 *)((u8 *)(temp_a1) + 0x568)))) + 0x54));
+    scene = sceneGet();
+    effect->object = object;
+    variant = flags & 1;
+    effect->model = variant + scene->objects[object].model;
     if (variant) {
-        (*(s16 *)((u8 *)(temp_v0) + 0x26)) = (*(u16 *)((u8 *)((arg2 * 0x58 + (*(s32 *)((u8 *)(temp_a1) + 0x568)))) + 0x54)) + 2;
+        effect->brokenModel = scene->objects[object].model + 2;
     }
-    (*(f32 *)((u8 *)(temp_v0) + 0x10)) = arg0;
-    (*(f32 *)((u8 *)(temp_v0) + 0xC)) = arg1;
-    (*(s16 *)((u8 *)(temp_v0) + 0x18)) = 0;
-    (*(s16 *)((u8 *)(temp_v0) + 0x16)) = 0;
-    (*(s16 *)((u8 *)(temp_v0) + 0x14)) = arg3;
-    (*(u16 *)((u8 *)(temp_v0) + 0x28)) = arg4;
-    (*(s16 *)((u8 *)(temp_v0) + 0x2A)) = 0xA;
-    (*(s8 *)((u8 *)(temp_v0) + 0x2D)) = kind;
-    (*(s32 *)((u8 *)(temp_v0) + 0x1C)) = spatialRecordInsert(temp_v0, (s32) arg0, (s32) arg1, 0xA, -0xA, 0xA, -0xA, 0x52, 0);
+    effect->x = x;
+    effect->z = z;
+    effect->state = 0;
+    effect->heading = 0;
+    effect->angle = angle;
+    effect->range = range;
+    effect->health = 10;
+    effect->flags = kind;
+    effect->record = spatialRecordInsert((s32)effect, (s32)x, (s32)z, 10, -10, 10, -10, 0x52, 0);
     return 0;
 }
 
-void effectKind06EventHit(void *arg0, void *arg1, void *arg2, s32 *arg3) {
-    struct {
-        f32 sp20;
-        s32 sp24;
-        f32 sp28;
-    } local;
-    f32 temp_f2;
-    s16 temp_a0;
-    s16 temp_v0;
-    s16 var_v1;
-    s32 temp_a0_2;
-    s32 var_v0;
-    u8 *temp_v0_2;
-    void *temp_s3;
+/**
+ * Damage a destructible prop effect.
+ *
+ * @behavior Take the strength of the striker from the health of the prop. A prop without health breaks: it leaves the
+ * update list, throws debris when its variant has a broken model and drops its spatial record.
+ */
+void effectKind06EventHit(Kind06Effect *effect, Kind06Hit *hit, Kind06Impact *impact, s32 *reply) {
+    f32 origin[3];
+    f32 damage;
+    s16 health;
+    s32 next;
+    s32 record;
+    Scene *scene;
 
-    if ((*(s32 *)((u8 *)(arg1) + 8)) == 0) {
-        temp_a0 = (*(s16 *)((u8 *)(arg0) + 0x2A));
-        if (temp_a0 != 0) {
-            temp_f2 = (*(f32 *)((u8 *)((*(void **)((u8 *)(arg1) + 0xC))) + 0x3B4)) * D_80074C20;
-            var_v1 = temp_a0 - 1;
-            if (D_auto_80074C24 < temp_f2) {
-                var_v1 = temp_a0 - (s16) (s32) temp_f2;
+    if (hit->kind == 0) {
+        health = effect->health;
+        if (health != 0) {
+            damage = hit->striker->power * D_80074C20;
+            next = health - 1;
+            if (D_auto_80074C24 < damage) {
+                next = health - (s16)(s32)damage;
             }
-            temp_v0 = var_v1 & ((s32) ~var_v1 >> 0x1F);
-            (*(s16 *)((u8 *)(arg0) + 0x2A)) = temp_v0;
-            if ((temp_v0 << 0x10) != 0) {
-                *arg3 = 0;
-                return;
+            if ((effect->health = next & (~(s16)next >> 31)) == 0) {
+                modeFlagsClear(effect->record, 0x10);
             }
-            modeFlagsClear((*(s32 *)((u8 *)(arg0) + 0x1C)), 0x10);
-            *arg3 = 0;
+            *reply = 0;
             return;
         }
-        temp_s3 = sceneGet();
-        soundSetVolumeByNearestPlayer(7, (*(f32 *)((u8 *)(arg0) + 0x10)), (*(f32 *)((u8 *)(arg0) + 0xC)));
-        effectMoveToFreeList(arg0);
-        if ((*(u8 *)((u8 *)(arg0) + 0x2D)) & 1) {
-            local.sp24 = 0;
-            local.sp20 = (*(f32 *)((u8 *)(arg0) + 0x10));
-            local.sp28 = (*(f32 *)((u8 *)(arg0) + 0xC));
-            effectSpawnModelDebrisAt((s32) (*(s16 *)((u8 *)(arg0) + 0x26)), &local.sp20, 0, (s32) (*(u16 *)((u8 *)(arg0) + 0x14)), 0, 0, 8);
-            effectSpawnModelDebrisAt((s32) (*(s16 *)((u8 *)(arg0) + 0x26)), &local.sp20, 0, ((*(u16 *)((u8 *)(arg0) + 0x14)) + 0x2000) & 0xFFFF, 0, 0, 8);
+        scene = sceneGet();
+        soundSetVolumeByNearestPlayer(7, effect->x, effect->z);
+        effectMoveToFreeList(effect);
+        if (effect->flags & 1) {
+            origin[0] = effect->x;
+            origin[1] = 0.0f;
+            origin[2] = effect->z;
+            effectSpawnModelDebrisAt(effect->brokenModel, origin, 0, effect->angle, 0, 0, 8);
+            effectSpawnModelDebrisAt(effect->brokenModel, origin, 0, (effect->angle + 0x2000) & 0xFFFF, 0, 0, 8);
         }
-        (*(s16 *)((u8 *)(arg0) + 0x18)) = 1;
-        (*(u16 *)((u8 *)(arg0) + 0x16)) = (u16) (*(u16 *)((u8 *)(arg2) + 0xC));
-        temp_v0_2 = ((*(s32 *)((u8 *)(arg0) + 0x20)) * 0x58) + (*(s32 *)((u8 *)(temp_s3) + 0x568));
-        *temp_v0_2 &= 0xF;
-        temp_a0_2 = (*(s32 *)((u8 *)(arg0) + 0x1C));
-        if (temp_a0_2 < 0) {
-            var_v0 = 4;
-        } else {
-            spatialRecordRemove(temp_a0_2);
-            (*(s32 *)((u8 *)(arg0) + 0x1C)) = -1;
-            var_v0 = 4;
+        effect->state = 1;
+        effect->heading = impact->heading;
+        scene->objects[effect->object].flags &= 0xF;
+        record = effect->record;
+        if (record >= 0) {
+            spatialRecordRemove(record);
+            effect->record = -1;
         }
-        goto block_15;
+        *reply = 4;
+    } else {
+        *reply = 1;
     }
-    var_v0 = 1;
-block_15:
-    *arg3 = var_v0;
 }
-#else
-INCLUDE_ASM("span_1000", effectKind06Update);
-INCLUDE_ASM("span_1000", effectSpawnKind06);
-INCLUDE_ASM("span_1000", effectKind06EventHit);
-#endif
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 #include "shared/bt_records.h"
@@ -438,7 +467,7 @@ void effectKind06Event(SceneMarker *marker, s32 sender, u32 event, f32 *point, s
 
     switch (event) {
     case 0:
-        effectKind06EventHit(marker, (void *)sender, point, reply);
+        effectKind06EventHit((Kind06Effect *)marker, (Kind06Hit *)sender, (Kind06Impact *)point, reply);
         break;
     case 2:
         if (!marker->active) {

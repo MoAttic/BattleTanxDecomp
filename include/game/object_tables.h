@@ -30,7 +30,7 @@ s32 effectSpawnKind09(s32, s32, s32, s16, s32, s32, s32, s32, s32);
 s32 matrixSetYRotationScaled(f32 *, f32, f32, u16);
 s32 matrixTransformPoint(f32 *, f32 *, s32 *);
 s32 effectSpawnKind10(s32, s32, s32, s32, s32, s32, s32, s32, s32);
-s32 effectSpawnKind06(f32, f32, s32, u16, s32, s32);
+s32 effectSpawnKind06(f32, f32, s32, s16, u16, s32);
 s32 effectSpawnKind21Gate(f32, f32, u8 *, s32, u16, s32, s32, s32, s32);
 s32 spatialRecordInsert(s32, s32, s32, s32, s32);
 void *effectSpawnKind05Sprite(s32, s32, s32, s16, s32, s32, s32, s32, s32, s32);

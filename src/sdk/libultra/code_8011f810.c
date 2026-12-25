@@ -142,7 +142,7 @@ Acmd *adpcmDecodeBlockRun(AudioSource *source, s32 offset, s32 arg2, s32 arg3, A
                 sp4C = var_t1;
                 sp2C = temp_t0;
                 var_s1 = var_s2 * 2;
-                temp_v0_6 = ((Decoder *)arg0)->dma((*(s32 *)((u8 *)(arg0) + 0x44)), var_s1, (*(s32 *)((u8 *)(arg0) + 0x34)), var_a3);
+                temp_v0_6 = ((Decoder *)arg0)->dma((*(s32 *)((u8 *)(arg0) + 0x44)), var_s1, (*(s32 *)((u8 *)(arg0) + 0x34)));
                 var_t0 = (s16) temp_t0;
                 temp_a1 = temp_v0_6 & 7;
                 temp_v1_2 = var_t0 & 7;

@@ -1262,8 +1262,8 @@ rom	vram	bytes	symbol	module	body
 0x07F2D0	0x800EF2D0	176	effectModelPlaceObject	src/game/sys_80076000/effect_kind06.c	C
 0x07F380	0x800EF380	192	effectModelDrawTilted	src/game/sys_80076000/effect_kind06.c	C
 0x07F440	0x800EF440	1348	effectKind06Update	src/game/sys_80076000/effect_kind06.c	draft
-0x07F984	0x800EF984	340	effectSpawnKind06	src/game/sys_80076000/effect_kind06.c	draft
-0x07FAD8	0x800EFAD8	464	effectKind06EventHit	src/game/sys_80076000/effect_kind06.c	draft
+0x07F984	0x800EF984	340	effectSpawnKind06	src/game/sys_80076000/effect_kind06.c	C
+0x07FAD8	0x800EFAD8	464	effectKind06EventHit	src/game/sys_80076000/effect_kind06.c	C
 0x07FCA8	0x800EFCA8	40	effectReportValuesEFCA8	src/game/sys_80076000/effect_kind06.c	C
 0x07FCD0	0x800EFCD0	380	effectHitFaceSource	src/game/sys_80076000/effect_kind06.c	C
 0x07FE4C	0x800EFE4C	380	effectHitFaceSourceAlt	src/game/sys_80076000/effect_kind06.c	C
@@ -1469,7 +1469,7 @@ rom	vram	bytes	symbol	module	body
 0x0A1510	0x80111510	48	osCreateMesgQueue	src/sdk/libultra/code_80111510.c	C
 0x0A1540	0x80111540	336	osCreateThread	src/sdk/libultra/code_80111540.c	C
 0x0A1690	0x80111690	1348	__osException	src/sdk/libultra/__osException.s	sdk
-0x0A1BD4	0x80111BD4	232	send_mesg	src/sdk/libultra/code_80111690.c	fragment
+0x0A1BD4	0x80111BD4	232	send_mesg	src/sdk/libultra/__osException.s	fragment
 0x0A1CBC	0x80111CBC	256	__osEnqueueAndYield	src/sdk/libultra/__osEnqueueAndYield.s	sdk
 0x0A1DBC	0x80111DBC	72	__osEnqueueThread	src/sdk/libultra/thread_queue.s	sdk
 0x0A1E04	0x80111E04	16	__osPopThread	src/sdk/libultra/thread_queue.s	sdk

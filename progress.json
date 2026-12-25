@@ -7,8 +7,8 @@
    },
    "cartridge_id": "NUS-NBXE-0",
    "code": {
-    "exact": 278632,
-    "fuzzy": 426780,
+    "exact": 284884,
+    "fuzzy": 420528,
     "matched": 705412,
     "total": 718160
    },
@@ -20,8 +20,8 @@
    },
    "description": "NTSC release.",
    "functions": {
-    "exact": 1415,
-    "fuzzy": 321,
+    "exact": 1426,
+    "fuzzy": 310,
     "matched": 1736,
     "total": 1736
    },

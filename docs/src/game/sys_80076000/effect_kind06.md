@@ -16,6 +16,38 @@ struct ModelEffect
 
 No docblock yet.
 
+### struct Kind06Effect
+
+```c
+struct Kind06Effect
+```
+
+The record of a destructible prop effect.
+
+### struct Kind06Striker
+
+```c
+struct Kind06Striker
+```
+
+The object that struck the prop.
+
+### struct Kind06Hit
+
+```c
+struct Kind06Hit
+```
+
+The hit event of a prop: a kind other than zero is refused.
+
+### struct Kind06Impact
+
+```c
+struct Kind06Impact
+```
+
+Where the hit landed and the direction it came from.
+
 ### struct SceneMarker
 
 ```c
@@ -53,18 +85,26 @@ No docblock yet.
 ### effectSpawnKind06
 
 ```c
-s32 effectSpawnKind06(f32 arg0, f32 arg1, s32 arg2, s16 arg3, u16 arg4, s32 arg5);
+s32 effectSpawnKind06(f32 x, f32 z, s32 object, s16 angle, u16 range, s32 flags);
 ```
 
-No docblock yet.
+Place a destructible prop effect on a scene object.
+
+Behavior:
+
+- Take the models after the object model of the variant, register a spatial record around the position and return 0, or -1 when no effect slot is free.
 
 ### effectKind06EventHit
 
 ```c
-void effectKind06EventHit(void *arg0, void *arg1, void *arg2, s32 *arg3);
+void effectKind06EventHit(Kind06Effect *effect, Kind06Hit *hit, Kind06Impact *impact, s32 *reply);
 ```
 
-No docblock yet.
+Damage a destructible prop effect.
+
+Behavior:
+
+- Take the strength of the striker from the health of the prop. A prop without health breaks: it leaves the update list, throws debris when its variant has a broken model and drops its spatial record.
 
 ### effectReportValuesEFCA8
 
