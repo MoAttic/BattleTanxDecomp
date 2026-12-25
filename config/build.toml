@@ -652,6 +652,36 @@ toolchain = "ido-5.3"
 cflags = ["-O3"]
 omit = ["-O2"]
 
+[file."src/sdk/libultra/code_801153b0_80115d7c.c"]
+toolchain = "ido-5.3"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_80117cb0.c"]
+toolchain = "ido-5.3"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_80114c00.c"]
+toolchain = "ido-5.3"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_80116ee0.c"]
+toolchain = "ido-5.3"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_80118af0.c"]
+toolchain = "ido-5.3"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_80124060.c"]
+toolchain = "ido-5.3"
+cflags = ["-O3"]
+omit = ["-O2"]
+
 [file."src/sdk/libultra/sequence_events.c"]
 toolchain = "ido-5.3"
 cflags = ["-O3"]

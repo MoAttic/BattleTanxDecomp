@@ -1648,9 +1648,9 @@ SECTIONS
         . = MAX(., 0x4A08);
         src/span_1000/data_80075a00.c.o(.data.D_80075A08);
         . = MAX(., 0x4A10);
-        src/span_1000/data_80075a10.c.o(.rodata.D_80075A10 .rdata.D_80075A10);
+        src/sdk/libultra/code_80118af0.c.o(.rodata .rdata);
         . = MAX(., 0x4A2C);
-        src/span_1000/data_80075a10.c.o(.data.D_80075A2C);
+        src/span_1000/data_80075a00.c.o(.data.D_80075A2C);
         . = MAX(., 0x4A30);
         src/span_1000/data_80075a30.c.o(.rodata.D_80075A30 .rdata.D_80075A30);
         . = MAX(., 0x4A38);
@@ -2510,7 +2510,6 @@ SECTIONS
         src/sdk/libultra/code_801189f0.c.o(.rodata .rdata);
         . = MAX(., 0xA7AF0);
         src/sdk/libultra/code_80118af0.c.o(.text);
-        src/sdk/libultra/code_80118af0.c.o(.rodata .rdata);
         src/sdk/libultra/pi_raw_io.c.o(.text);
         src/sdk/libultra/pi_raw_io.c.o(.rodata .rdata);
         . = MAX(., 0xA8020);
@@ -3806,7 +3805,6 @@ SECTIONS
         src/span_1000/data_80075980.c.o(.bss .sbss COMMON);
         src/span_1000/data_800759f0.c.o(.bss .sbss COMMON);
         src/span_1000/data_80075a00.c.o(.bss .sbss COMMON);
-        src/span_1000/data_80075a10.c.o(.bss .sbss COMMON);
         src/span_1000/data_80075a30.c.o(.bss .sbss COMMON);
         src/span_1000/data_80075c80.c.o(.bss .sbss COMMON);
         src/span_1000/data_80075d18.c.o(.bss .sbss COMMON);

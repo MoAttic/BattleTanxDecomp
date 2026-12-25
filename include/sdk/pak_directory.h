@@ -11,6 +11,11 @@ typedef union {
     } parts;
 } PakPage;
 
+/** The inode table of one bank: the page that follows each page of a file. */
+typedef struct PakInode {
+    PakPage page[128];
+} PakInode;
+
 typedef struct PakEntry {
     u32 game;
     u16 company;

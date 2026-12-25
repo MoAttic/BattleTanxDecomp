@@ -1,57 +1,61 @@
-#include "include_asm.h"
+#include "sdk/pak_directory.h"
 
-#ifdef NON_MATCHING
-#include "sdk/libultra.h"
-
+/**
+ * Read or write the inode table of a controller pak bank.
+ *
+ * @behavior Writing stores the checksum in the first byte pair and writes the table and its mirror. Reading checks
+ * the checksum: a bad table is read again from the mirror and written back, a good one refreshes the mirror.
+ */
 s32 pakTransferInode(OSPfs *pak, u16 *inode, u8 direction, u8 bank) {
-    u8 *data = (u8 *)inode;
-    s32 primary = pak->inode_table + bank * 8;
-    s32 mirror = pak->minode_table + bank * 8;
-    s32 start = bank ? 1 : pak->inode_start_page;
-    s32 result;
+    u8 sum;
     s32 i;
-    u8 checksum;
+    s32 result;
+    s32 offset;
+    u8 *address;
 
-    if (pak->activebank) {
+    if (pak->activebank != 0) {
         pak->activebank = 0;
         result = pakSelectBank(pak);
-        if (result) {
+        if (result != 0) {
             return result;
         }
     }
+    offset = bank > 0 ? 1 : pak->inode_start_page;
     if (direction == OS_WRITE) {
-        data[1] = pakSumBytes(data + start * 2, 256 - start * 2);
+        ((PakInode *)inode)->page[0].parts.index = pakSumBytes((u8 *)(((PakInode *)inode)->page + offset), (128 - offset) * 2);
     }
     for (i = 0; i < 8; i++) {
+        address = (u8 *)((PakInode *)inode)->page + i * 32;
         if (direction == OS_WRITE) {
-            pakWritePage(pak->queue, pak->channel, primary + i, data + i * 32, 0);
-            result = pakWritePage(pak->queue, pak->channel, mirror + i, data + i * 32, 0);
+            result = pakWritePage(pak->queue, pak->channel, pak->inode_table + bank * 8 + i, address, 0);
+            result = pakWritePage(pak->queue, pak->channel, pak->minode_table + bank * 8 + i, address, 0);
         } else {
-            result = pakReadPage(pak->queue, pak->channel, primary + i, data + i * 32);
+            result = pakReadPage(pak->queue, pak->channel, pak->inode_table + bank * 8 + i, address);
         }
-        if (result) {
+        if (result != 0) {
             return result;
         }
     }
     if (direction == OS_READ) {
-        checksum = pakSumBytes(data + start * 2, 256 - start * 2);
-        if (data[1] != checksum) {
+        sum = pakSumBytes((u8 *)(((PakInode *)inode)->page + offset), (128 - offset) * 2);
+        if (((PakInode *)inode)->page[0].parts.index != sum) {
             for (i = 0; i < 8; i++) {
-                pakReadPage(pak->queue, pak->channel, mirror + i, data + i * 32);
+                address = (u8 *)((PakInode *)inode)->page + i * 32;
+                result = pakReadPage(pak->queue, pak->channel, pak->minode_table + bank * 8 + i, address);
             }
-            /* The cartridge compares the mirror byte with the original sum. */
-            if (data[1] != checksum) {
+            if (((PakInode *)inode)->page[0].parts.index != sum) {
                 return PFS_ERR_INCONSISTENT;
             }
+            for (i = 0; i < 8; i++) {
+                address = (u8 *)((PakInode *)inode)->page + i * 32;
+                result = pakWritePage(pak->queue, pak->channel, pak->inode_table + bank * 8 + i, address, 0);
+            }
         } else {
-            primary = mirror;
-        }
-        for (i = 0; i < 8; i++) {
-            pakWritePage(pak->queue, pak->channel, primary + i, data + i * 32, 0);
+            for (i = 0; i < 8; i++) {
+                address = (u8 *)((PakInode *)inode)->page + i * 32;
+                result = pakWritePage(pak->queue, pak->channel, pak->minode_table + bank * 8 + i, address, 0);
+            }
         }
     }
     return 0;
 }
-#else
-INCLUDE_ASM("span_1000", pakTransferInode);
-#endif

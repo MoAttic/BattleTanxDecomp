@@ -1,9 +1,6 @@
 #include <ultra64.h>
 
-typedef struct {
-    s64 quotient;
-    s64 remainder;
-} Division64;
+#include "sdk/divide.h"
 
 Division64 divideWithRemainder64(s64 numerator, s64 denominator) {
     Division64 result;

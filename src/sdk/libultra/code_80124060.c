@@ -1,46 +1,47 @@
-#include "sdk/format_calls.h"
-#include "include_asm.h"
-
-#ifdef NON_MATCHING
-#include <ultra64.h>
 #include "sdk/device_state.h"
+#include "sdk/divide.h"
+#include "sdk/format_calls.h"
 
-#include "sdk/format_data.h"
+/**
+ * Write the digits of an integer conversion.
+ *
+ * @behavior Take the radix and digit set from the conversion code, write the value of the state into its buffer and
+ * set the digit count and the zeros that the precision or the zero flag ask for.
+ */
+void formatIntegerDigits(FormatState *state, char code) {
+    char digits[24];
+    const char *alphabet;
+    int base;
+    int i;
+    u64 value;
 
-void formatIntegerDigits(void *state, s32 conversion)
-{
-    u8 digits[24];
-    u8 code = conversion;
-    u8 *alphabet = code == 'X' ? D_80147024 : D_80147010;
-    u64 value = *(u64 *)state;
-    u32 radix = code == 'o' ? 8 : (code == 'x' || code == 'X') ? 16 : 10;
-    s32 *fields = state;
-    s32 precision = fields[9];
-    s32 offset = sizeof(digits);
-    s32 padding;
-
-    if ((code == 'd' || code == 'i') && (s64)value < 0) {
+    alphabet = (code == 'X') ? (const char *)D_80147024 : (const char *)D_80147010;
+    base = (code == 'o') ? 8 : ((code != 'x' && code != 'X') ? 10 : 16);
+    i = 24;
+    value = state->value;
+    if ((code == 'd' || code == 'i') && (s64)state->value < 0) {
         value = -value;
     }
-    if (value || precision) {
-        do {
-            digits[--offset] = alphabet[value % radix];
-            value /= radix;
-        } while (value && offset);
+    if (value != 0 || state->precision != 0) {
+        digits[--i] = alphabet[value % base];
     }
-    *(u64 *)state = value;
-    fields[5] = sizeof(digits) - offset;
-    byteCopyForward((u8 *)fields[2], digits + offset, fields[5]);
-    if (fields[5] < precision) {
-        fields[4] = precision - fields[5];
+    state->value = value / base;
+    while ((s64)state->value > 0 && i > 0) {
+        Division64 division;
+
+        division = divideWithRemainder64(state->value, base);
+        state->value = division.quotient;
+        digits[--i] = alphabet[division.remainder];
     }
-    if (precision < 0 && (fields[12] & 0x14) == 0x10) {
-        padding = fields[10] - fields[3] - fields[4] - fields[5];
-        if (padding > 0) {
-            fields[4] += padding;
+    state->length = 24 - i;
+    byteCopyForward(state->buffer, (u8 *)digits + i, state->length);
+    if (state->length < state->precision) {
+        state->leadingZeros = state->precision - state->length;
+    }
+    if (state->precision < 0 && (state->flags & 0x14) == 0x10) {
+        i = state->width - state->prefix - state->leadingZeros - state->length;
+        if (i > 0) {
+            state->leadingZeros += i;
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", formatIntegerDigits);
-#endif

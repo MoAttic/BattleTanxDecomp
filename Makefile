@@ -53,6 +53,8 @@ COMPILE_gcc_2_8_1_sn64 = $(CC_gcc_2_8_1_sn64) -quiet $(CFLAGS) $(@:.o=.i) -o $(@
 COMPILE_ido_5_3 = $(CC_ido_5_3) -Wab,-r4300_mul $(CFLAGS) -c $(@:.o=.i) -o $@ $(if $(RODATA_SIZE),&& python3 -I ci/trim_rodata.py $@ $(RODATA_SIZE))
 build/us/src/sdk/libultra/resampler_parameter.c.o: RODATA_SIZE := 0x24
 build/us/src/sdk/libultra/resampler_parameter.c.o: ci/trim_rodata.py
+build/us/src/sdk/libultra/code_80118af0.c.o: RODATA_SIZE := 0x1C
+build/us/src/sdk/libultra/code_80118af0.c.o: ci/trim_rodata.py
 COMPILE_ido_7_1 = $(CC_ido_7_1) -Wab,-r4300_mul $(CFLAGS) -c $(@:.o=.i) -o $@
 # The [file] rows of config/build.toml.
 FILE.src/game/sys_80076000/ai_status.c := gcc_2_7_2_kmc
@@ -373,6 +375,24 @@ OMIT.src/sdk/libultra/pak_select_bank.c := -O2
 FILE.src/sdk/libultra/resampler_parameter.c := ido_5_3
 CFLAGS.src/sdk/libultra/resampler_parameter.c := -O3
 OMIT.src/sdk/libultra/resampler_parameter.c := -O2
+FILE.src/sdk/libultra/code_801153b0_80115d7c.c := ido_5_3
+CFLAGS.src/sdk/libultra/code_801153b0_80115d7c.c := -O1
+OMIT.src/sdk/libultra/code_801153b0_80115d7c.c := -O2
+FILE.src/sdk/libultra/code_80117cb0.c := ido_5_3
+CFLAGS.src/sdk/libultra/code_80117cb0.c := -O1
+OMIT.src/sdk/libultra/code_80117cb0.c := -O2
+FILE.src/sdk/libultra/code_80114c00.c := ido_5_3
+CFLAGS.src/sdk/libultra/code_80114c00.c := -O1
+OMIT.src/sdk/libultra/code_80114c00.c := -O2
+FILE.src/sdk/libultra/code_80116ee0.c := ido_5_3
+CFLAGS.src/sdk/libultra/code_80116ee0.c := -O1
+OMIT.src/sdk/libultra/code_80116ee0.c := -O2
+FILE.src/sdk/libultra/code_80118af0.c := ido_5_3
+CFLAGS.src/sdk/libultra/code_80118af0.c := -O1
+OMIT.src/sdk/libultra/code_80118af0.c := -O2
+FILE.src/sdk/libultra/code_80124060.c := ido_5_3
+CFLAGS.src/sdk/libultra/code_80124060.c := -O3
+OMIT.src/sdk/libultra/code_80124060.c := -O2
 FILE.src/sdk/libultra/sequence_events.c := ido_5_3
 CFLAGS.src/sdk/libultra/sequence_events.c := -O3
 OMIT.src/sdk/libultra/sequence_events.c := -O2

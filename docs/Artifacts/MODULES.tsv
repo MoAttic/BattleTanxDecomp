@@ -1520,8 +1520,8 @@ rom	vram	bytes	symbol	module	body
 0x0A4858	0x80114858	280	matrixUnpackFixed	src/sdk/libultra/code_80114520_80114858.c	draft
 0x0A4970	0x80114970	560	perspectiveBuildMatrix	src/sdk/libultra/code_80114970.c	C
 0x0A4BA0	0x80114BA0	96	perspectiveBuildPacked	src/sdk/libultra/perspective_fixed.c	C
-0x0A4C00	0x80114C00	1156	pakCreateFile	src/sdk/libultra/code_80114c00.c	draft
-0x0A5084	0x80115084	612	pakFindFreePages	src/sdk/libultra/code_80114c00.c	draft
+0x0A4C00	0x80114C00	1156	pakCreateFile	src/sdk/libultra/code_80114c00.c	C
+0x0A5084	0x80115084	612	pakFindFreePages	src/sdk/libultra/code_80114c00.c	C
 0x0A52E8	0x801152E8	200	pakFillPage	src/sdk/libultra/pak_fill_page.c	C
 0x0A53B0	0x801153B0	92	pakSumBytes	src/sdk/libultra/code_801153b0.c	C
 0x0A540C	0x8011540C	104	pakChecksumId	src/sdk/libultra/code_801153b0.c	C
@@ -1529,7 +1529,7 @@ rom	vram	bytes	symbol	module	body
 0x0A588C	0x8011588C	408	pakRestoreId	src/sdk/libultra/code_801153b0_80115474.c	C
 0x0A5A24	0x80115A24	604	pakCheckIdPageA	src/sdk/libultra/code_801153b0_80115a24.c	C
 0x0A5C80	0x80115C80	252	pakVerifyId	src/sdk/libultra/code_801153b0_80115c80.c	C
-0x0A5D7C	0x80115D7C	800	pakTransferInode	src/sdk/libultra/code_801153b0_80115d7c.c	draft
+0x0A5D7C	0x80115D7C	800	pakTransferInode	src/sdk/libultra/code_801153b0_80115d7c.c	C
 0x0A609C	0x8011609C	116	pakSelectBank	src/sdk/libultra/pak_select_bank.c	C
 0x0A6110	0x80116110	736	pakDeleteFile	src/sdk/libultra/code_80116110.c	C
 0x0A63F0	0x801163F0	568	pakReleaseInodeChain	src/sdk/libultra/code_80116110.c	C
@@ -1538,14 +1538,14 @@ rom	vram	bytes	symbol	module	body
 0x0A6A10	0x80116A10	336	pakCountFreePages	src/sdk/libultra/pak_free_space.c	C
 0x0A6B60	0x80116B60	272	pakCheckStatus	src/sdk/libultra/code_80116b60.c	C
 0x0A6C70	0x80116C70	624	pakInitSystem	src/sdk/libultra/code_80116c70.c	C
-0x0A6EE0	0x80116EE0	1732	pakRepairDirectory	src/sdk/libultra/code_80116ee0.c	draft
+0x0A6EE0	0x80116EE0	1732	pakRepairDirectory	src/sdk/libultra/code_80116ee0.c	C
 0x0A75A4	0x801175A4	436	pakMapInodeReferences	src/sdk/libultra/pak_map_references.c	C
 0x0A7758	0x80117758	488	pakCountInodeReferences	src/sdk/libultra/pak_count_references.c	C
 0x0A7940	0x80117940	416	pakDetectPattern	src/sdk/libultra/pak_detect.c	C
 0x0A7AE0	0x80117AE0	252	pakPackStatusRequest	src/sdk/libultra/pak_status_request.c	C
 0x0A7BDC	0x80117BDC	212	pakDecodeStatus	src/sdk/libultra/pak_decode_status.c	C
 0x0A7CB0	0x80117CB0	252	pakFollowPage	src/sdk/libultra/pak_follow_page.c	C
-0x0A7DAC	0x80117DAC	1028	pakTransferFileRange	src/sdk/libultra/code_80117cb0.c	draft
+0x0A7DAC	0x80117DAC	1028	pakTransferFileRange	src/sdk/libultra/code_80117cb0.c	C
 0x0A81B0	0x801181B0	608	pakCheckIdPageB	src/sdk/libultra/code_801181b0.c	C
 0x0A8410	0x80118410	448	pakFindEntry	src/sdk/libultra/code_80118410.c	C
 0x0A85D0	0x801185D0	272	osPiStartDma	src/sdk/libultra/code_801185d0.c	C
@@ -1553,7 +1553,7 @@ rom	vram	bytes	symbol	module	body
 0x0A8830	0x80118830	48	osPiGetCmdQueue	src/sdk/libultra/code_801186e0.c	C
 0x0A8860	0x80118860	400	osCreatePiManager	src/sdk/libultra/code_80118860.c	C
 0x0A89F0	0x801189F0	256	osCartRomInit	src/sdk/libultra/code_801189f0.c	C
-0x0A8AF0	0x80118AF0	1168	__osDevMgrMain	src/sdk/libultra/code_80118af0.c	draft
+0x0A8AF0	0x80118AF0	1168	__osDevMgrMain	src/sdk/libultra/code_80118af0.c	C
 0x0A8F80	0x80118F80	80	osEPiRawReadIo	src/sdk/libultra/pi_raw_io.c	C
 0x0A8FD0	0x80118FD0	80	osEPiRawWriteIo	src/sdk/libultra/pi_raw_io.c	C
 0x0A9020	0x80119020	32	osGetThreadPri	src/sdk/libultra/code_80119020.c	C
@@ -1752,7 +1752,7 @@ rom	vram	bytes	symbol	module	body
 0x0B3980	0x80123980	1360	formatFloatConversion	src/sdk/libultra/code_80123410.c	draft
 0x0B3ED0	0x80123ED0	256	divideWithRemainder64	src/sdk/libultra/code_80123ed0.c	C
 0x0B3FD0	0x80123FD0	144	divideWithRemainder32	src/sdk/libultra/code_80123ed0.c	C
-0x0B4060	0x80124060	672	formatIntegerDigits	src/sdk/libultra/code_80124060.c	draft
+0x0B4060	0x80124060	672	formatIntegerDigits	src/sdk/libultra/code_80124060.c	C
 0x0B4300	0x80124300	80	osYieldThread	src/sdk/libultra/code_80124300.c	C
 0x0B4350	0x80124350	1516	__divdi3	src/sdk/libgcc/code_80124350.c	C
 0x0B4940	0x80124940	1400	__moddi3	src/sdk/libgcc/code_80124940.c	C

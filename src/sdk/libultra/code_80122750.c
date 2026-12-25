@@ -8,7 +8,6 @@ INCLUDE_DATA("span_1000", D_80121F8C);
 #include "sdk/format_data.h"
 
 void formatFloatConversion(void *, u8);
-void formatIntegerDigits(void *, s32);
 int audioStringLength(u8 *);
 
 static u32 nextWord(u8 **args) {
