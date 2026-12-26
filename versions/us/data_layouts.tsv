@@ -1,0 +1,716 @@
+vram	type	count	evidence
+80125550	s32	1	every access (lw at 800766A8) has this width
+80125554	s32	1	every access (lw at 80076704) has this width
+80125558	s32	1	every access (sw at 80076980) has this width
+80125568	s32	1	every access (sw at 80076990) has this width
+80125710	s32	1	every access (sw at 80079B98) has this width
+80125764	s32	1	every access (lw at 800795D0) has this width
+80125768	s32	1	every access (sw at 80079B14) has this width
+8012576C	s32	1	every access (sw at 80079B1C) has this width
+80125770	s32	1	every access (sw at 80079B24) has this width
+80125774	u16	1	every access (lhu at 8007983C) has this width
+80125778	s32	1	every access (lw at 8007A778) has this width
+80125780	u8	1	every access (lbu at 8007C110) has this width
+80125784	s32	1	every access (lw at 8007C130) has this width
+80125788	s32	1	every access (sw at 8007AED8) has this width
+8012578C	s32	1	every access (lw at 80078950) has this width
+80125790	s32	1	every access (lw at 800CCF30) has this width
+80125794	s32	1	every access (lw at 8007D354) has this width
+80125798	u8	1	every access (lbu at 8007B4AC) has this width
+80125799	u8	1	every access (sb at 8007BE1C) has this width
+8012579A	u8	1	every access (lbu at 800CC0BC) has this width
+8012579B	u8	1	every access (lbu at 8007B4DC) has this width
+8012579D	u8	1	every access (sb at 8007AC0C) has this width
+801257A0	s32	1	every access (sw at 8007ACF0) has this width
+801257A4	s32	1	every access (sw at 8007ACF8) has this width
+801257A8	s32	1	every access (sw at 8007ACE0) has this width
+801257AC	s32	1	every access (sw at 8007ACE8) has this width
+801257B0	f32	1	every access (lwc1 at 80078AC4) has this width
+801257B4	s32	1	every access (lw at 8007AEC8) has this width
+801257C0	s32	1	every access (sw at 8007D818) has this width
+801257C4	u8	1	every access (sb at 8007D45C) has this width
+801257C5	u8	1	every access (sb at 8007D468) has this width
+801257C6	u8	1	every access (sb at 8007D474) has this width
+801257C7	u8	1	every access (lbu at 8007E084) has this width
+801257C8	s32	1	every access (sw at 8007D530) has this width
+801257D0	s32	1	every access (sw at 8007E144) has this width
+801257E0	u8	1	every access (lbu at 80080504) has this width
+801257E1	u8	1	every access (lbu at 80080510) has this width
+801257E2	u8	1	every access (lbu at 8008051C) has this width
+801257E3	u8	1	every access (lbu at 800804F0) has this width
+801257F0	u8	1	every access (lbu at 80080424) has this width
+801257F1	u8	1	every access (lbu at 800803FC) has this width
+801257F2	u8	1	every access (lbu at 8008041C) has this width
+801257F3	u8	1	every access (lbu at 800803DC) has this width
+801257F4	u8	1	every access (lbu at 80080414) has this width
+801257F5	u8	1	every access (lbu at 80080030) has this width
+80125802	u8	1	every access (lbu at 8008062C) has this width
+80125808	gfx	8	code at 8009D8AC takes its address
+80125850	s32	1	every access (lw at 80081AC4) has this width
+80125854	u8	1	every access (lbu at 80081A34) has this width
+8012585C	f32	1	every access (swc1 at 80081BA4) has this width
+8012596C	f32	1	every access (lwc1 at 80088D60) has this width
+801259DC	u8	1	every access (lbu at 80088D7C) has this width
+801259DD	u8	1	every access (lbu at 80088D88) has this width
+801259DE	u8	1	every access (lbu at 80088D94) has this width
+80125A30	s16	1	every access (lh at 80086B08) has this width
+80125A68	s32	1	every access (sw at 800865EC) has this width
+80125A6C	s32	1	every access (sw at 8008674C) has this width
+80125A70	s32	1	every access (lw at 800DDA78) has this width
+80125A74	s32	1	every access (lw at 800DDA8C) has this width
+80125A78	s32	1	every access (sw at 800865FC) has this width
+80125A7C	s32	1	every access (sw at 8008675C) has this width
+80125A80	s32	1	every access (sw at 800868AC) has this width
+80125A84	s32	1	every access (sw at 800869CC) has this width
+80125A88	s32	1	every access (sw at 8008660C) has this width
+80125A8C	s32	1	every access (sw at 8008676C) has this width
+80125A90	s32	1	every access (sw at 800868BC) has this width
+80125A94	s32	1	every access (sw at 800869DC) has this width
+80125A98	s32	1	every access (sw at 8008661C) has this width
+80125A9C	s32	1	every access (sw at 8008677C) has this width
+80125AA0	s32	1	every access (sw at 800868CC) has this width
+80125AA4	s32	1	every access (sw at 800869EC) has this width
+80125AA8	s32	1	every access (sw at 8008662C) has this width
+80125AAC	s32	1	every access (sw at 8008678C) has this width
+80125AB0	s32	1	every access (sw at 800868DC) has this width
+80125AB4	s32	1	every access (sw at 800869FC) has this width
+80125AB8	s32	1	every access (sw at 8008663C) has this width
+80125ABC	s32	1	every access (sw at 8008679C) has this width
+80125AC0	s32	1	every access (sw at 800868EC) has this width
+80125AC4	s32	1	every access (sw at 80086A0C) has this width
+80125AC8	s32	1	every access (sw at 8008664C) has this width
+80125ACC	s32	1	every access (sw at 800867AC) has this width
+80125AD0	s32	1	every access (sw at 800868FC) has this width
+80125AD4	s32	1	every access (sw at 80086A1C) has this width
+80125AD8	s32	1	every access (sw at 8008665C) has this width
+80125ADC	s32	1	every access (sw at 800867BC) has this width
+80125AE0	s32	1	every access (sw at 8008690C) has this width
+80125AE4	s32	1	every access (sw at 80086A2C) has this width
+80125AE8	s32	1	every access (sw at 8008666C) has this width
+80125AEC	s32	1	every access (sw at 800867CC) has this width
+80125AF0	s32	1	every access (sw at 8008691C) has this width
+80125AF4	s32	1	every access (sw at 80086A3C) has this width
+80125AF8	s32	1	every access (sw at 8008667C) has this width
+80125AFC	s32	1	every access (sw at 800867DC) has this width
+80125B00	s32	1	every access (sw at 8008692C) has this width
+80125B04	s32	1	every access (sw at 80086A4C) has this width
+80125B08	s32	1	every access (sw at 8008668C) has this width
+80125B0C	s32	1	every access (sw at 800867EC) has this width
+80125B10	s32	1	every access (sw at 8008693C) has this width
+80125B14	s32	1	every access (sw at 80086A5C) has this width
+80125B18	s32	1	every access (sw at 8008669C) has this width
+80125B1C	s32	1	every access (sw at 800867FC) has this width
+80125B20	s32	1	every access (sw at 8008694C) has this width
+80125B24	s32	1	every access (sw at 80086A6C) has this width
+80125B28	s32	1	every access (sw at 800866AC) has this width
+80125B2C	s32	1	every access (sw at 8008680C) has this width
+80125B30	s32	1	every access (sw at 8008695C) has this width
+80125B34	s32	1	every access (sw at 80086A7C) has this width
+80125B38	s32	1	every access (sw at 800866BC) has this width
+80125B3C	s32	1	every access (sw at 8008681C) has this width
+80125B40	s32	1	every access (sw at 8008696C) has this width
+80125B44	s32	1	every access (sw at 80086A8C) has this width
+80125B48	s32	1	every access (sw at 800866CC) has this width
+80125B4C	s32	1	every access (sw at 8008682C) has this width
+80125B50	s32	1	every access (sw at 8008697C) has this width
+80125B54	s32	1	every access (sw at 80086A9C) has this width
+80125B58	s32	1	every access (sw at 800866DC) has this width
+80125B5C	s32	1	every access (sw at 8008683C) has this width
+80125B60	s32	1	every access (sw at 8008698C) has this width
+80125B64	s32	1	every access (sw at 80086AAC) has this width
+80125B68	s32	1	every access (sw at 800866EC) has this width
+80125B6C	s32	1	every access (sw at 8008684C) has this width
+80125B70	s32	1	every access (sw at 8008699C) has this width
+80125B74	s32	1	every access (sw at 80086ABC) has this width
+80125B78	s32	1	every access (sw at 800866FC) has this width
+80125B7C	s32	1	every access (sw at 8008685C) has this width
+80125B80	s32	1	every access (sw at 800869AC) has this width
+80125B84	s32	1	every access (sw at 80086ACC) has this width
+80125BE8	s32	1	every access (sw at 8008670C) has this width
+80125BEC	s32	1	every access (sw at 8008686C) has this width
+80125BF0	s32	1	every access (sw at 800869BC) has this width
+80125BF4	s32	1	every access (sw at 80086ADC) has this width
+80125BF8	s32	1	every access (sw at 8008671C) has this width
+80125BFC	s32	1	every access (sw at 8008687C) has this width
+80125C08	s32	1	every access (sw at 8008672C) has this width
+80125C0C	s32	1	every access (sw at 8008688C) has this width
+80125C18	s32	1	every access (sw at 8008673C) has this width
+80125C1C	s32	1	every access (sw at 8008689C) has this width
+80125C40	s32	1	every access (lw at 8008ADA4) has this width
+80125CD0	s32	1	every access (lw at 8008D37C) has this width
+80125CE0	s32	1	every access (lw at 800910B0) has this width
+80125D40	s32	1	every access (sw at 80093D34) has this width
+80125D44	s32	1	every access (sw at 80093D3C) has this width
+80125E60	s32	1	every access (lw at 80096B8C) has this width
+80125E64	s32	1	every access (lw at 80096CB0) has this width
+80125E68	s32	1	every access (lw at 80096C48) has this width
+80125E6C	s32	1	every access (lw at 80096BE0) has this width
+80125EB0	s32	1	every access (lw at 80096B18) has this width
+80125EC0	u8	1	every access (lbu at 80098864) has this width
+80125EC3	u8	1	every access (lbu at 8009888C) has this width
+80125ED4	u8	1	every access (lbu at 80098820) has this width
+80125EF0	f32	1	every access (lwc1 at 80097540) has this width
+80125EF4	f32	1	every access (lwc1 at 800975C0) has this width
+80125EF8	f32	1	every access (lwc1 at 8009763C) has this width
+80125EFC	f32	1	every access (lwc1 at 80097534) has this width
+80125F00	f32	1	every access (lwc1 at 800975B4) has this width
+80125F04	f32	1	every access (lwc1 at 80097630) has this width
+80125F08	f32	1	every access (lwc1 at 8009754C) has this width
+80125F0C	f32	1	every access (lwc1 at 800975CC) has this width
+80125F10	f32	1	every access (lwc1 at 80097648) has this width
+80125F18	f32	1	every access (lwc1 at 800974E4) has this width
+80125F1C	f32	1	every access (lwc1 at 80097564) has this width
+80125F20	f32	1	every access (lwc1 at 800975E0) has this width
+80125F24	str	1	code at 800974F4 takes its address, printable and terminated
+80125F94	f32	1	every access (lwc1 at 8009B9D4) has this width
+80125FA0	s32	1	every access (lw at 800979D4) has this width
+80125FB0	s32	1	every access (lw at 800A0E1C) has this width
+80125FC8	s16	1	every access (lh at 800A1A3C) has this width
+80125FD0	s32	1	every access (lw at 800A1D60) has this width
+80125FD4	s32	1	every access (lw at 800A1D6C) has this width
+80125FD8	s32	1	every access (lw at 800A1D78) has this width
+80126010	u16	1	every access (lhu at 800A15E0) has this width
+80126018	f32	1	every access (lwc1 at 800A0F70) has this width
+80126038	f32	1	every access (lwc1 at 800A0D8C) has this width
+80126048	s32	1	every access (lw at 800A2690) has this width
+80126058	s32	1	every access (lw at 800A1C04) has this width
+80126068	f32	1	every access (lwc1 at 800A1C24) has this width
+8012607C	u8	1	every access (lbu at 800A1570) has this width
+80126080	f32	1	every access (lwc1 at 800A18C0) has this width
+801260A0	u8	1	every access (lbu at 80087E44) has this width
+801260A1	u8	1	every access (lbu at 800A3018) has this width
+801260A2	u8	1	every access (addiu at 800A2F98) has this width
+801260A3	u8	1	every access (addiu at 800A2FC8) has this width
+801260A4	u8	1	every access (lbu at 80088A14) has this width
+801260A5	u8	1	every access (lbu at 80092A08) has this width
+801260A6	u8	1	every access (lbu at 80092A18) has this width
+801260A7	u8	1	every access (lbu at 80092A28) has this width
+801260A8	s16	1	every access (lh at 800A5230) has this width
+80126114	u16	1	every access (sh at 800A3874) has this width
+80126116	u8	1	every access (sb at 800A3830) has this width
+80126128	p	6	code at 800A3C28 takes its address, each word is an address
+80126140	p	5	code at 800A3C4C takes its address, each word is an address
+80126154	p	29	code at 80101FF0 takes its address, each word is an address
+801261EC	p	29	code at 80102018 takes its address, each word is an address
+80126290	u8	1	every access (lbu at 800A6124) has this width
+80126291	u8	1	every access (lbu at 800A6134) has this width
+80126292	u8	1	every access (lbu at 800A6144) has this width
+801262C0	s32	1	every access (lw at 800A624C) has this width
+801262C4	s32	1	every access (sw at 800D6BA4) has this width
+801262D0	s32	1	every access (sw at 800A6020) has this width
+801262D4	s32	1	every access (lw at 800A6640) has this width
+801266D0	f32	1	every access (lwc1 at 800A6EC0) has this width
+801266D4	f32	1	every access (lwc1 at 800A6EB0) has this width
+801266F0	u8	1	every access (lbu at 800A6F8C) has this width
+801266F4	s32	1	every access (lw at 800A695C) has this width
+80126700	f32	1	every access (lwc1 at 800A7990) has this width
+80126704	f32	1	every access (lwc1 at 800A7ACC) has this width
+80126710	s32	1	every access (sw at 800A9270) has this width
+80126714	s32	1	every access (lw at 8007ABB8) has this width
+80126718	u8	1	every access (addiu at 800A9754) has this width
+80126724	u8	1	every access (lbu at 800A95A4) has this width
+8012672C	u16	1	every access (lhu at 800A9730) has this width
+80126730	s32	1	every access (lw at 800A9738) has this width
+80126770	gfx	13	code at 800AA424 takes its address
+801267D8	gfx	12	follows the display list at 80126770
+80126838	gfx	13	follows the display list at 80126770
+801268A0	gfx	12	follows the display list at 80126770
+80126900	gfx	13	follows the display list at 80126770
+80126968	gfx	15	follows the display list at 80126770
+801269E0	gfx	15	follows the display list at 80126770
+80126A60	i4:64x64	1	I4 64x64 of TextureInfo 80132260, named by table 801322D0
+80127260	i4:64x64	1	I4 64x64 of TextureInfo 80132260, named by table 801322D0
+80127A60	i4:64x64	1	I4 64x64 of TextureInfo 80132260, named by table 801322D0
+80128260	i4:64x64	1	I4 64x64 of TextureInfo 80132260, named by table 801322D0
+80128A60	i4:64x64	1	I4 64x64 of TextureInfo 80132260, named by table 801322D0
+80129260	i4:64x64	1	I4 64x64 of TextureInfo 80132260, named by table 801322D0
+80129A60	i4:64x64	1	I4 64x64 of TextureInfo 80132260, named by table 801322D0
+8012A260	i4:64x64	1	I4 64x64 of TextureInfo 80132260, named by table 801322D0
+8012AA60	i4:64x64	1	I4 64x64 of TextureInfo 80132260, named by table 8013229C
+8012B260	i4:64x64	1	I4 64x64 of TextureInfo 80132260, named by table 8013229C
+8012BA60	i4:64x64	1	I4 64x64 of TextureInfo 80132260, named by table 8013229C
+8012C260	i4:64x64	1	I4 64x64 of TextureInfo 80132260, named by table 8013229C
+8012CA60	i4:64x64	1	I4 64x64 of TextureInfo 80132260, named by table 8013229C
+8012D260	i4:64x64	1	I4 64x64 of TextureInfo 80132260, named by table 8013229C
+8012DA60	i4:64x64	1	I4 64x64 of TextureInfo 80132260, named by table 8013229C
+8012E260	i4:64x64	1	I4 64x64 of TextureInfo 80132260, named by table 8013229C
+8012EA60	i4:64x64	1	I4 64x64 of TextureInfo 80132260, named by table 801322C0
+8012F260	i4:64x64	1	I4 64x64 of TextureInfo 80132260, named by table 801322C0
+8012FA60	i4:64x64	1	I4 64x64 of TextureInfo 80132260, named by table 801322C0
+80130260	i4:128x32	1	I4 128x32 of TextureInfo 8013226C, named by table 801322F4
+80130A60	i4:128x32	1	I4 128x32 of TextureInfo 8013226C, named by table 801322F4
+80131260	i4:128x32	1	I4 128x32 of TextureInfo 8013226C, named by table 801322F4
+80131A60	i4:128x32	1	I4 128x32 of TextureInfo 8013226C, named by table 801322F4
+80132260	FrameTexture	1	textureTableGetInfo returns it, include/shared/bt_gfx.h FrameTexture
+8013226C	FrameTexture	1	textureTableGetInfo returns it, include/shared/bt_gfx.h FrameTexture
+8013227C	p	1	TextureTable.info of textureTableGetInfo
+80132280	u32	1	TextureTable id word between the info pointers
+80132284	p	1	TextureTable.info of textureTableGetInfo
+80132288	u32	1	TextureTable id word between the info pointers
+8013228C	p	1	TextureTable.info of textureTableGetInfo
+80132290	u32	1	TextureTable id word between the info pointers
+80132294	p	1	TextureTable.info of textureTableGetInfo
+80132298	u32	1	TextureTable id word between the info pointers
+8013229C	p	8	tableLookupClamped returns its entry, clamped by the count
+801322BC	u16	1	tableLookupClamped clamps the index with it
+801322C0	p	3	tableLookupClamped returns its entry, clamped by the count
+801322CC	u16	1	tableLookupClamped clamps the index with it
+801322D0	p	8	tableLookupClamped returns its entry, clamped by the count
+801322F0	u16	1	tableLookupClamped clamps the index with it
+801322F4	p	4	tableLookupClamped returns its entry, clamped by the count
+80132310	str	1	code at 800AD53C takes its address, printable and terminated
+8013246C	str	1	code at 800AD790 takes its address, printable and terminated
+80132490	str	1	code at 800ADCAC takes its address, printable and terminated
+801324A0	str	1	code at 800ADCC0 takes its address, printable and terminated
+801324C4	str	1	code at 800ADCE8 takes its address, printable and terminated
+801324CC	str	1	code at 800B89F0 takes its address, printable and terminated
+8013250C	str	1	code at 800B8A10 takes its address, printable and terminated
+8013259C	str	1	code at 800B8A28 takes its address, printable and terminated
+80132634	str	1	code at 800ACA30 takes its address, printable and terminated
+80132660	str	1	code at 800ACA6C takes its address, printable and terminated
+8013269C	str	1	code at 800ACA84 takes its address, printable and terminated
+801326C4	str	1	code at 800AE73C takes its address, printable and terminated
+80132704	str	1	code at 800AE750 takes its address, printable and terminated
+8013273C	str	1	code at 800AE778 takes its address, printable and terminated
+80132754	str	1	code at 800AE9EC takes its address, printable and terminated
+80132778	str	1	code at 800AEED4 takes its address, printable and terminated
+801327A8	str	1	code at 800AEEE8 takes its address, printable and terminated
+801327C8	str	1	code at 800AEF10 takes its address, printable and terminated
+801327EC	str	1	code at 800B9A1C takes its address, printable and terminated
+8013281C	str	1	code at 800B9A90 takes its address, printable and terminated
+8013285C	str	1	code at 800B9B04 takes its address, printable and terminated
+801328D8	str	1	code at 800B9B78 takes its address, printable and terminated
+8013297C	str	1	code at 800B9BC4 takes its address, printable and terminated
+80132994	str	1	code at 800AF41C takes its address, printable and terminated
+801329C8	str	1	code at 800AF458 takes its address, printable and terminated
+80132A04	str	1	code at 800AF4AC takes its address, printable and terminated
+80132A34	str	1	code at 800AF9B8 takes its address, printable and terminated
+80132A78	str	1	code at 800AF9F4 takes its address, printable and terminated
+80132AA8	str	1	code at 800AFA48 takes its address, printable and terminated
+80132AC8	str	1	code at 800B8EE8 takes its address, printable and terminated
+80132B04	str	1	code at 800B8F08 takes its address, printable and terminated
+80132BB0	str	1	code at 800B8F20 takes its address, printable and terminated
+80132C30	str	1	code at 800B8F38 takes its address, printable and terminated
+80132C9C	str	1	code at 800ACF64 takes its address, printable and terminated
+80132CBC	str	1	code at 800B08FC takes its address, printable and terminated
+80132CD8	str	1	code at 800B0938 takes its address, printable and terminated
+80132CE8	str	1	code at 800B0CC8 takes its address, printable and terminated
+80132D40	str	1	code at 800B119C takes its address, printable and terminated
+80132D6C	str	1	code at 800B11D4 takes its address, printable and terminated
+80132D88	str	1	code at 800B1210 takes its address, printable and terminated
+80132DA0	str	1	code at 800B1470 takes its address, printable and terminated
+80132E58	str	1	code at 800B1480 takes its address, printable and terminated
+80132EF0	u8	1	every access (sb at 800B8674) has this width
+80132F00	str	1	code at 800BCBCC takes its address, printable and terminated
+80132F4C	str	1	code at 800BCC30 takes its address, printable and terminated
+80132F80	str	1	code at 800BCC7C takes its address, printable and terminated
+80132FE0	str	1	code at 800BA930 takes its address, printable and terminated
+80133030	str	1	code at 800BAB2C takes its address, printable and terminated
+80133070	str	1	code at 800BAD28 takes its address, printable and terminated
+801330C4	str	1	code at 800BCDF8 takes its address, printable and terminated
+801330E4	str	1	code at 800BCE60 takes its address, printable and terminated
+80133100	str	1	code at 800BCEA8 takes its address, printable and terminated
+80133148	str	1	code at 800BB1DC takes its address, printable and terminated
+801331A8	str	1	code at 800BB1F0 takes its address, printable and terminated
+801331D0	str	1	code at 800BB200 takes its address, printable and terminated
+80133220	str	1	code at 800BCF98 takes its address, printable and terminated
+80133298	str	1	code at 800BB420 takes its address, printable and terminated
+801332FC	str	1	code at 800BD0FC takes its address, printable and terminated
+80133360	str	1	code at 800BD154 takes its address, printable and terminated
+80133394	str	1	code at 800BB65C takes its address, printable and terminated
+80133418	str	1	code at 800BB66C takes its address, printable and terminated
+801334C0	str	1	code at 800C06C4 takes its address, printable and terminated
+80133538	str	1	code at 800C072C takes its address, printable and terminated
+80133594	str	1	code at 800C0794 takes its address, printable and terminated
+801335E8	str	1	code at 800C07E0 takes its address, printable and terminated
+80133620	str	1	code at 800BDE18 takes its address, printable and terminated
+8013365C	str	1	code at 800BDE28 takes its address, printable and terminated
+801336A0	str	1	code at 800BDE38 takes its address, printable and terminated
+801336F0	str	1	code at 800BE37C takes its address, printable and terminated
+80133778	str	1	code at 800BE38C takes its address, printable and terminated
+801337C8	str	1	code at 800BE39C takes its address, printable and terminated
+80133820	str	1	code at 800BE67C takes its address, printable and terminated
+801338BC	str	1	code at 800BE7F4 takes its address, printable and terminated
+80133964	str	1	code at 800BE96C takes its address, printable and terminated
+80133A00	str	1	code at 800C10A8 takes its address, printable and terminated
+80133A50	str	1	code at 800C12A4 takes its address, printable and terminated
+80133AF4	str	1	code at 800C1758 takes its address, printable and terminated
+80133B58	str	1	code at 800C176C takes its address, printable and terminated
+80133BB0	str	1	code at 800C177C takes its address, printable and terminated
+80133BCC	str	1	code at 800C1B00 takes its address, printable and terminated
+80133C38	str	1	code at 800C3E04 takes its address, printable and terminated
+80133CAC	str	1	code at 800C3E5C takes its address, printable and terminated
+80133D2C	str	1	code at 800C1FD8 takes its address, printable and terminated
+80133D7C	str	1	code at 800C1FEC takes its address, printable and terminated
+80133DAC	str	1	code at 800C1FFC takes its address, printable and terminated
+80133E14	str	1	code at 800C221C takes its address, printable and terminated
+80133E80	str	1	code at 800C497C takes its address, printable and terminated
+80133FAC	str	1	code at 800C54A0 takes its address, printable and terminated
+80133FE0	u16	1	every access (lhu at 800C5FC8) has this width
+80134010	s32	1	every access (lw at 800C63DC) has this width
+80134020	s32	1	every access (lw at 8007B7EC) has this width
+80134024	s32	1	every access (lw at 8007B7F4) has this width
+80134028	s32	1	every access (lw at 8007B7FC) has this width
+8013402C	s32	1	every access (lw at 8007B804) has this width
+80134030	s32	1	every access (lw at 800C75C0) has this width
+80134058	s32	1	every access (lw at 800C8180) has this width
+80134080	s32	1	every access (lw at 800C8174) has this width
+801340A8	str	1	the pointer at 80134960 names it, printable and terminated
+80134184	str	1	the pointer at 80134964 names it, printable and terminated
+8013425C	str	1	the pointer at 80134968 names it, printable and terminated
+80134324	str	1	the pointer at 8013496C names it, printable and terminated
+80134400	str	1	the pointer at 80134970 names it, printable and terminated
+801344F0	str	1	the pointer at 80134974 names it, printable and terminated
+801345C4	str	1	the pointer at 80134978 names it, printable and terminated
+801346A8	str	1	the pointer at 8013497C names it, printable and terminated
+80134794	str	1	the pointer at 80134980 names it, printable and terminated
+8013487C	str	1	the pointer at 80134984 names it, printable and terminated
+80134960	p	10	code at 800C7BC0 takes its address, each word is an address
+80134988	f32	1	every access (lwc1 at 800C7120) has this width
+8013498C	f32	1	every access (lwc1 at 800C7180) has this width
+80134990	f32	1	every access (lwc1 at 800C71E0) has this width
+80134994	f32	1	every access (lwc1 at 800C7240) has this width
+80134A28	s32	1	every access (lw at 800C63EC) has this width
+80134A50	s32	1	every access (lw at 800C6534) has this width
+80134AA8	s32	1	every access (sw at 800C823C) has this width
+80134AAC	p	10	code at 800C9594 takes its address, each word is an address
+80134AD4	s32	1	every access (lw at 800C9094) has this width
+80134AFC	s32	1	every access (lw at 800C91C0) has this width
+80134B88	s32	1	every access (lw at 800CA900) has this width
+80134BB0	s32	1	every access (lw at 800CA8F4) has this width
+80134E00	str	1	the pointer at 80134E40 names it, printable and terminated
+80134E0C	str	1	the pointer at 80134E44 names it, printable and terminated
+80134E1C	str	1	the pointer at 80134E48 names it, printable and terminated
+80134E28	str	1	the pointer at 80134E4C names it, printable and terminated
+80134E34	str	1	the pointer at 80134E50 names it, printable and terminated
+80134E40	p	5	code at 800CB274 takes its address, each word is an address
+80134E54	s32	1	every access (lw at 800CAF68) has this width
+80134E58	s32	1	every access (lw at 8007B5C8) has this width
+80134E5C	s32	1	every access (lw at 8007AAE8) has this width
+80134E60	s32	1	every access (lw at 800CCC7C) has this width
+80134E64	u8	1	every access (lbu at 8007B454) has this width
+80134E65	u8	1	every access (lbu at 800911F8) has this width
+80134E66	u8	1	every access (lbu at 800913E0) has this width
+80134E67	u8	1	every access (lbu at 800889F4) has this width
+80134E68	u8	1	every access (sb at 8007B308) has this width
+80134E69	u8	1	every access (lbu at 800911E0) has this width
+80134E70	s32	1	every access (sw at 800CF4F4) has this width
+80134E74	u8	1	every access (lbu at 800CB0D4) has this width
+80134E75	u8	1	every access (sb at 8007ABF4) has this width
+80134E78	s32	1	every access (lw at 8007B47C) has this width
+80134E80	str	1	code at 800D1090 takes its address, printable and terminated
+80134E8C	str	1	code at 800D10B4 takes its address, printable and terminated
+80134EB8	str	1	code at 800D10D8 takes its address, printable and terminated
+80134EE4	str	1	code at 800D10FC takes its address, printable and terminated
+80134F10	str	1	code at 800D1120 takes its address, printable and terminated
+80134F3C	str	1	code at 800D1144 takes its address, printable and terminated
+80134F6C	str	1	code at 800D1168 takes its address, printable and terminated
+80134F9C	str	1	code at 800D118C takes its address, printable and terminated
+80134FD4	s32	1	every access (lw at 800D3A84) has this width
+80134FD8	s32	1	every access (sw at 800D3AA8) has this width
+80134FDC	s32	1	every access (sw at 800D3AB8) has this width
+80135020	u8	1	every access (lbu at 800D561C) has this width
+80135034	s32	1	every access (lw at 800D554C) has this width
+80135044	s32	1	every access (lw at 800D4620) has this width
+80135058	str	1	code at 800D57B8 takes its address, printable and terminated
+801351E4	str	1	code at 800D5870 takes its address, printable and terminated
+80135210	p	5	code at 800D7B88 takes its address, each word is an address
+80135224	p	5	code at 800D7C4C takes its address, each word is an address
+8013523B	u8	1	every access (lbu at 800D7428) has this width
+8013524F	u8	1	every access (lbu at 800D7434) has this width
+80135263	u8	1	every access (lbu at 800D7440) has this width
+801352A4	s32	1	every access (sw at 800D68FC) has this width
+801352B0	u8	1	every access (lbu at 800DAD20) has this width
+801352CC	u8	1	every access (lbu at 800DA118) has this width
+801352CD	u8	1	every access (lbu at 800DA130) has this width
+80135304	str	1	the pointer at 801354EC names it, printable and terminated
+80135320	str	1	the pointer at 801354F0 names it, printable and terminated
+80135328	str	1	the pointer at 801354F4 names it, printable and terminated
+80135344	str	1	the pointer at 801354F8 names it, printable and terminated
+8013535C	str	1	the pointer at 801354FC names it, printable and terminated
+80135378	str	1	the pointer at 80135500 names it, printable and terminated
+80135384	str	1	the pointer at 80135508 names it, printable and terminated
+80135398	str	1	the pointer at 80135504 names it, printable and terminated
+801353B0	str	1	the pointer at 8013550C names it, printable and terminated
+801353D4	str	1	the pointer at 80135510 names it, printable and terminated
+801353F4	str	1	the pointer at 80135514 names it, printable and terminated
+80135408	str	1	the pointer at 80135518 names it, printable and terminated
+8013541C	str	1	the pointer at 8013551C names it, printable and terminated
+8013543C	str	1	the pointer at 80135520 names it, printable and terminated
+80135444	str	1	the pointer at 80135524 names it, printable and terminated
+8013544C	str	1	the pointer at 80135528 names it, printable and terminated
+8013545C	str	1	the pointer at 8013552C names it, printable and terminated
+80135474	str	1	the pointer at 80135530 names it, printable and terminated
+80135488	str	1	the pointer at 80135534 names it, printable and terminated
+8013549C	str	1	the pointer at 80135538 names it, printable and terminated
+801354A8	str	1	the pointer at 8013553C names it, printable and terminated
+801354B0	str	1	the pointer at 80135540 names it, printable and terminated
+801354B8	str	1	the pointer at 80135544 names it, printable and terminated
+801354C0	str	1	the pointer at 80135548 names it, printable and terminated
+801354C8	str	1	the pointer at 8013554C names it, printable and terminated
+801354D0	str	1	the pointer at 80135550 names it, printable and terminated
+801354D8	str	1	the pointer at 80135554 names it, printable and terminated
+801354E4	str	1	the pointer at 80135558 names it, printable and terminated
+801354EC	p	28	code at 800D9F30 takes its address, each word is an address
+80135570	s32	1	every access (addiu at 800D9B40) has this width
+801355E4	u8	1	every access (lbu at 800D9DE8) has this width
+801355E5	u8	1	every access (lbu at 800D9E04) has this width
+801355F4	s32	1	every access (lw at 800D9E9C) has this width
+8013566C	s32	1	every access (lw at 800D9B34) has this width
+80135674	s32	1	every access (sw at 8007B5F4) has this width
+80135680	u8	1	every access (addiu at 800DBBE0) has this width
+8013568C	u8	1	every access (addiu at 800DBD00) has this width
+80135724	p	15	code at 800DBEC4 takes its address, each word is an address
+80135760	u8	1	every access (lbu at 800998B4) has this width
+80135761	u8	1	every access (lbu at 80097A10) has this width
+80135762	u8	1	every access (lbu at 800983E4) has this width
+80135763	u8	1	every access (lbu at 80098420) has this width
+80135765	u8	1	every access (lbu at 80097788) has this width
+80135766	u8	1	every access (lbu at 800CB2C4) has this width
+80135767	u8	1	every access (lbu at 800C7F90) has this width
+80135768	u8	1	every access (lbu at 800CC13C) has this width
+80135769	u8	1	every access (lbu at 800CC118) has this width
+8013576A	u8	1	every access (lbu at 800977CC) has this width
+8013576B	u8	1	every access (lbu at 80078268) has this width
+8013576F	u8	1	every access (lbu at 800CC154) has this width
+80135770	u8	1	every access (lbu at 800B870C) has this width
+80135771	u8	1	every access (lbu at 8008AC30) has this width
+80135772	u8	1	every access (lbu at 800A32D8) has this width
+80135773	u8	1	every access (lbu at 800C8050) has this width
+80135774	u8	1	every access (lbu at 800CC0CC) has this width
+80135775	u8	1	every access (lbu at 80081E3C) has this width
+80135776	u8	1	every access (lbu at 80081EAC) has this width
+80135778	u8	1	every access (lbu at 800DCFE4) has this width
+8013578C	s32	1	every access (lw at 800DD254) has this width
+80135790	s32	1	every access (lw at 800DD260) has this width
+80135810	s32	1	every access (sw at 800DD7D4) has this width
+80135814	s32	1	every access (sw at 800DD7FC) has this width
+80135820	u8	1	every access (sb at 80088D50) has this width
+80135830	s32	1	every access (lw at 800DFA70) has this width
+80135834	s32	1	every access (lw at 8009799C) has this width
+80135838	u16	1	every access (lhu at 800DE4D0) has this width
+8013583C	s32	1	every access (sw at 800E0588) has this width
+80135840	f32	1	every access (lwc1 at 800DF35C) has this width
+80135878	str	1	code at 800E6B4C takes its address, printable and terminated
+80135890	s32	1	every access (sw at 800E5160) has this width
+80135894	u16	1	every access (lhu at 800E4C44) has this width
+8013589D	u8	1	every access (lbu at 800E51FC) has this width
+8013589E	u8	1	every access (sb at 800E5220) has this width
+8013589F	u8	1	every access (lbu at 800E5234) has this width
+801358C0	p	22	code at 800E97D4 takes its address, each word is an address
+80135920	p	24	code at 800E978C takes its address, each word is an address
+80135980	p	28	code at 800E9748 takes its address, each word is an address
+80135CF8	s32	1	every access (lw at 800E9FA4) has this width
+80137888	s32	1	every access (lw at 800EA1C8) has this width
+80137900	s32	1	every access (sw at 800EC5CC) has this width
+80137904	s32	1	every access (sw at 800EC384) has this width
+80137908	s32	1	every access (sw at 800ECAF0) has this width
+8013790C	s32	1	every access (lw at 800EC404) has this width
+80137940	p	63	code at 800EDB94 takes its address, each word is an address
+80137A3C	p	1	the pointer at 80138F74 names it, each word is an address
+80137C7C	p	1	the pointer at 80138F64 names it, each word is an address
+80137D3C	p	1	the pointer at 80138F44 names it, each word is an address
+80137DFC	p	1	the pointer at 80138F48 names it, each word is an address
+80137EBC	p	1	the pointer at 80138F4C names it, each word is an address
+80137F7C	p	1	the pointer at 80138F50 names it, each word is an address
+8013803C	p	1	the pointer at 80138F54 names it, each word is an address
+801380FC	p	1	the pointer at 80138F58 names it, each word is an address
+801381BC	p	1	the pointer at 80138F84 names it, each word is an address
+8013827C	p	1	the pointer at 80138F78 names it, each word is an address
+8013833C	p	1	the pointer at 80138F7C names it, each word is an address
+801383FC	p	1	the pointer at 80138F68 names it, each word is an address
+801384BC	p	1	the pointer at 80138F6C names it, each word is an address
+8013857C	p	1	the pointer at 80138F70 names it, each word is an address
+8013863C	p	1	the pointer at 80138F80 names it, each word is an address
+801386FC	p	1	the pointer at 80138F3C names it, each word is an address
+801387BC	p	1	the pointer at 80138F60 names it, each word is an address
+8013887C	p	1	the pointer at 80138F88 names it, each word is an address
+8013893C	p	1	the pointer at 80138F8C names it, each word is an address
+801389FC	p	1	the pointer at 80138F90 names it, each word is an address
+80138ABC	p	1	the pointer at 80138F94 names it, each word is an address
+80138B7C	p	1	the pointer at 80138F98 names it, each word is an address
+80138C3C	p	1	the pointer at 80138F9C names it, each word is an address
+80138CFC	p	1	the pointer at 80138FA0 names it, each word is an address
+80138DBC	p	1	the pointer at 80138FA4 names it, each word is an address
+80138E7C	p	1	the pointer at 80138FA8 names it, each word is an address
+80138F3C	p	28	code at 800ED9BC takes its address, each word is an address
+80138FBC	s32	1	every access (lw at 800ED8E8) has this width
+80139048	p	33	code at 800EDECC takes its address, each word is an address
+8013FFC0	f64	1	every access (ldc1 at 8011EEA8) has this width
+8013FFF4	s32	1	every access (sw at 8012266C) has this width
+8013FFF8	s32	1	every access (lw at 8011EE18) has this width
+8013FFFC	s32	1	every access (sw at 8007102C) has this width
+80140001	u8	1	every access (addiu at 800760F4) has this width
+80140005	u8	1	every access (lbu at 80112EE8) has this width
+80140007	u8	1	every access (lbu at 80112F28) has this width
+8014000C	s32	1	every access (lw at 8007B6D4) has this width
+80140018	s32	1	every access (lw at 800EEFA4) has this width
+8014001C	s32	1	every access (addiu at 8007CD90) has this width
+80140024	f32	1	every access (lwc1 at 800EEF88) has this width
+80140032	u16	1	every access (sh at 80121A58) has this width
+80140044	s32	1	every access (lw at 8011DE4C) has this width
+80140118	s32	1	every access (lw at 80111708) has this width
+8014011C	s32	1	every access (sw at 80111D08) has this width
+80140128	s32	1	every access (lw at 80111D88) has this width
+8014012C	s32	1	every access (sw at 80111D28) has this width
+80140180	f64	1	every access (sdc1 at 80111D10) has this width
+80140188	f64	1	every access (sdc1 at 80111D14) has this width
+80140190	f64	1	every access (sdc1 at 80111D18) has this width
+80140198	f64	1	every access (sdc1 at 80111D1C) has this width
+801401A0	f64	1	every access (sdc1 at 80111D20) has this width
+801401A8	f64	1	every access (sdc1 at 80111D24) has this width
+80140218	f64	1	every access (ldc1 at 80077354) has this width
+80140220	f64	1	every access (ldc1 at 800773A8) has this width
+80140228	f64	1	every access (ldc1 at 80077358) has this width
+80140230	f64	1	every access (ldc1 at 800773AC) has this width
+80140238	f64	1	every access (ldc1 at 8007735C) has this width
+80140240	f64	1	every access (ldc1 at 800773B0) has this width
+80140248	f64	1	every access (ldc1 at 80077360) has this width
+80140250	f64	1	every access (ldc1 at 800773B4) has this width
+80140258	f64	1	every access (ldc1 at 80077364) has this width
+80140260	f64	1	every access (ldc1 at 800773B8) has this width
+80140268	f64	1	every access (ldc1 at 80077368) has this width
+80140270	f64	1	every access (ldc1 at 800773BC) has this width
+80140278	f64	1	every access (ldc1 at 8007736C) has this width
+80140280	f64	1	every access (ldc1 at 800773C0) has this width
+80140288	f64	1	every access (ldc1 at 80077370) has this width
+80140290	f64	1	every access (ldc1 at 800773C4) has this width
+80140298	f64	1	every access (ldc1 at 80077374) has this width
+801402A0	f64	1	every access (ldc1 at 800773C8) has this width
+801402A8	f64	1	every access (ldc1 at 80077378) has this width
+801402B0	f64	1	every access (ldc1 at 800773CC) has this width
+801402B8	f64	1	every access (ldc1 at 8007737C) has this width
+801402C0	f64	1	every access (ldc1 at 800773D0) has this width
+801402C8	f64	1	every access (ldc1 at 80077380) has this width
+801402D0	f64	1	every access (ldc1 at 800773D4) has this width
+801402D8	f64	1	every access (ldc1 at 80077384) has this width
+801402E0	f64	1	every access (ldc1 at 800773D8) has this width
+801402E8	f64	1	every access (ldc1 at 80077388) has this width
+801402F0	f64	1	every access (ldc1 at 800773DC) has this width
+801402F8	f64	1	every access (ldc1 at 8007738C) has this width
+80140308	f64	1	every access (ldc1 at 80077390) has this width
+80140318	s32	1	every access (lw at 8007733C) has this width
+8014031C	s32	1	every access (lw at 80077348) has this width
+80140320	u8	1	every access (sb at 8007729C) has this width
+80140322	u8	1	every access (sb at 800772A0) has this width
+80140338	s32	1	every access (lw at 80077220) has this width
+8014033C	s32	1	every access (sw at 800772A8) has this width
+80141308	s32	1	every access (lw at 800F5B2C) has this width
+8014130C	s32	1	every access (lw at 800F5B20) has this width
+80141310	s32	1	every access (lw at 80100AE0) has this width
+80141314	s32	1	every access (lw at 80100A90) has this width
+80141318	s32	1	every access (lw at 80101550) has this width
+8014131C	s32	1	every access (lw at 80101570) has this width
+80141320	f32	1	every access (lwc1 at 8010135C) has this width
+80141324	f32	1	every access (lwc1 at 801013D0) has this width
+80141328	u8	1	every access (lbu at 80101034) has this width
+80141329	u8	1	every access (lbu at 80101040) has this width
+80141560	s32	1	every access (lw at 800F5B04) has this width
+8014160C	u16	1	every access (lhu at 800F8550) has this width
+80141610	u16	1	every access (lhu at 800F8574) has this width
+80141614	u16	1	every access (lhu at 800F843C) has this width
+80141618	u16	1	every access (lhu at 800F8460) has this width
+8014161C	u16	1	every access (lhu at 800FA390) has this width
+80141624	u16	1	every access (lhu at 800FA3B4) has this width
+8014162C	u16	1	every access (lhu at 800FA27C) has this width
+80141634	u16	1	every access (lhu at 800FA2A0) has this width
+8014163C	u16	1	every access (lhu at 800FCB24) has this width
+80141644	u16	1	every access (lhu at 800FCB44) has this width
+8014164C	u16	1	every access (lhu at 800FCA0C) has this width
+80141654	u16	1	every access (lhu at 800FCA30) has this width
+801416EC	s32	1	every access (sw at 8007F778) has this width
+801416F0	s32	1	every access (sw at 80105284) has this width
+801416F4	s32	1	every access (lw at 800F5BBC) has this width
+801416F8	s32	1	every access (lw at 800F5A90) has this width
+80141768	s32	1	every access (lw at 800F5ABC) has this width
+8014176C	s32	1	every access (lw at 800F5AB0) has this width
+80141770	s32	1	every access (lw at 800F6294) has this width
+80141774	s32	1	every access (lw at 800F638C) has this width
+80141878	str	1	the pointer at 80142690 names it, printable and terminated
+801419B8	str	1	the pointer at 80142698 names it, printable and terminated
+80141AB4	str	1	the pointer at 801426A0 names it, printable and terminated
+80141BF4	str	1	the pointer at 801426A8 names it, printable and terminated
+80141D18	str	1	the pointer at 801426B8 names it, printable and terminated
+80141DA4	str	1	the pointer at 801426C0 names it, printable and terminated
+80141EE0	str	1	the pointer at 801426C8 names it, printable and terminated
+80142008	str	1	the pointer at 801426D8 names it, printable and terminated
+80142124	str	1	the pointer at 801426E0 names it, printable and terminated
+8014223C	str	1	the pointer at 801426E8 names it, printable and terminated
+8014236C	str	1	the pointer at 801426F8 names it, printable and terminated
+80142464	str	1	the pointer at 80142700 names it, printable and terminated
+80142564	str	1	the pointer at 80142710 names it, printable and terminated
+8014268C	s32	1	every access (lw at 800F60BC) has this width
+80142690	p	1	code at 800F60B0 takes its address, each word is an address
+80142714	str	1	the pointer at 801427C8 names it, printable and terminated
+80142724	str	1	the pointer at 801427CC names it, printable and terminated
+80142738	str	1	the pointer at 801427D0 names it, printable and terminated
+8014274C	str	1	the pointer at 801427D4 names it, printable and terminated
+80142760	str	1	the pointer at 801427DC names it, printable and terminated
+80142774	str	1	the pointer at 801427E4 names it, printable and terminated
+8014278C	str	1	the pointer at 801427F0 names it, printable and terminated
+801427A4	str	1	the pointer at 801427EC names it, printable and terminated
+801427B8	str	1	the pointer at 80142808 names it, printable and terminated
+801427C8	p	4	code at 800F59C0 takes its address, each word is an address
+8014280C	str	1	the pointer at 80142894 names it, printable and terminated
+80142820	str	1	the pointer at 80142898 names it, printable and terminated
+8014282C	str	1	the pointer at 8014289C names it, printable and terminated
+80142844	str	1	the pointer at 801428A8 names it, printable and terminated
+80142858	str	1	the pointer at 801428B0 names it, printable and terminated
+80142870	str	1	the pointer at 801428BC names it, printable and terminated
+80142888	str	1	the pointer at 801428D4 names it, printable and terminated
+80142894	p	4	code at 800F59D0 takes its address, each word is an address
+801428D8	s32	1	every access (lw at 800F646C) has this width
+801428DC	s32	1	every access (lw at 800F64E0) has this width
+801428E0	s32	1	every access (lw at 800F64E8) has this width
+80142904	s32	1	every access (lw at 80105338) has this width
+80142908	u8	1	every access (lbu at 801052EC) has this width
+80142909	u8	1	every access (lbu at 801052F8) has this width
+8014290A	u8	1	every access (lbu at 80105304) has this width
+8014290B	u8	1	every access (lbu at 80105310) has this width
+8014290C	p	1	code at 80105350 takes its address, each word is an address
+80142CC0	u16	1	every access (lhu at 8010C9EC) has this width
+80142CD0	s32	1	every access (lw at 8010CBE8) has this width
+80142CD5	u8	1	every access (sb at 8010CF1C) has this width
+80142CD6	u8	1	every access (sb at 8010CF14) has this width
+80142DEC	s32	1	every access (lw at 8007B328) has this width
+80142DF4	s32	1	every access (lw at 800F6BE8) has this width
+80145D60	u8	1	every access (lbu at 801105F8) has this width
+80145D70	s32	1	every access (lw at 80110FE8) has this width
+80145D80	s32	1	every access (lw at 80111924) has this width
+80145DA0	s32	1	every access (lw at 8007ADA4) has this width
+80145DA4	s32	1	every access (lw at 8007ADAC) has this width
+80145DA8	s32	1	every access (lw at 80110494) has this width
+80145DB0	s32	1	every access (addiu at 8011178C) has this width
+80145DC0	s32	1	every access (lw at 801185D8) has this width
+80145DC4	s32	1	every access (sw at 8011893C) has this width
+80145DC8	s32	1	every access (lw at 8011884C) has this width
+80145DCC	s32	1	every access (sw at 80118940) has this width
+80145DD0	s32	1	every access (sw at 80118980) has this width
+80145DD4	s32	1	every access (sw at 80118984) has this width
+80145DD8	s32	1	every access (sw at 80118988) has this width
+80145DDC	s32	1	every access (lw at 8011315C) has this width
+80145DE0	s32	1	every access (lw at 80112ED0) has this width
+80145DF0	s32	1	every access (lw at 801188B0) has this width
+80145E00	s32	1	every access (sw at 8011BD68) has this width
+80145E10	s32	1	every access (lw at 8011B334) has this width
+80145FB0	s16	1	every access (lh at 8011F028) has this width
+801460AE	s16	1	every access (lh at 8011F07C) has this width
+801460F8	p	1	code at 80111AE4 takes its address, each word is an address
+801460FC	p	1	code at 8011164C takes its address, each word is an address
+80146100	s32	1	every access (lw at 801116DC) has this width
+80146104	s32	1	every access (sw at 80111BA8) has this width
+80146110	s32	1	every access (lw at 8011BD08) has this width
+80146180	p	1	code at 80121A44 takes its address, each word is an address
+80146184	p	1	code at 801219D8 takes its address, each word is an address
+80146190	s32	1	every access (lw at 80121BA4) has this width
+80146194	s32	1	every access (sw at 80121C8C) has this width
+80146198	s32	1	every access (sw at 80121C90) has this width
+8014619C	s32	1	every access (sw at 80121C94) has this width
+801461A0	s32	1	every access (sw at 80121CB8) has this width
+801461A4	s32	1	every access (sw at 80121CBC) has this width
+801461A8	s32	1	every access (sw at 80121CC0) has this width
+801461B0	OSViMode	45	include/sdk/device_state.h OSViMode D_801461B0, 45 modes of 80 bytes
+80146FC0	str	1	code at 80122E10 takes its address, printable and terminated
+80146FE4	str	1	code at 80122E18 takes its address, printable and terminated
+80147010	str	1	code at 8012409C takes its address, printable and terminated
+80147024	str	1	code at 80124094 takes its address, printable and terminated
