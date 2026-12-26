@@ -66,7 +66,31 @@ No docblock yet.
 
 Behavior:
 
-- The stored form of EffectProfile (game/offset_effect.h) from its offset 4. D_80137940 names the profile, and nothing reads the 4 bytes before timing. The effect code reads timing as u16 duration or u32 period.
+- The stored form of EffectProfile (game/offset_effect.h). D_80137940 names the profile, and nothing reads the first 4 bytes. The effect code reads timing as u16 duration or u32 period.
+
+### struct SpawnRequest
+
+```c
+struct SpawnRequest
+```
+
+No docblock yet.
+
+Behavior:
+
+- The request playerInitCameraView fills for each unit and passes to unitSpawnDeathEffectSlot, which takes the place from x, y, z and heading unless fromPointTable names the table entry at pointIndex.
+
+### struct PlacementSpot
+
+```c
+struct PlacementSpot
+```
+
+No docblock yet.
+
+Behavior:
+
+- One place unitUpdateDriveControl tries to move a unit to. It tries 5 of them in order.
 
 ### struct SelectionEntry
 
