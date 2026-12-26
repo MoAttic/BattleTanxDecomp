@@ -805,66 +805,66 @@ vram	type	count	evidence
 8013903C	u8	4	D_80139048[31] points here, colorLerpRgba reads 4 color bytes
 80139040	u8	4	D_80139048[32] points here, colorLerpRgba reads 4 color bytes
 80139048	p	33	code at 800EDECC takes its address, each word is an address
-801390CC	EffectProfileRecord	1	D_80137940[36] points here, the effect draw and spawn code reads these fields
-801390E0	EffectProfileRecord	1	D_80137940[37] points here, the effect draw and spawn code reads these fields
-801390F4	EffectProfileRecord	1	D_80137940[38] points here, the effect draw and spawn code reads these fields
-80139108	EffectProfileRecord	1	D_80137940[35] points here, the effect draw and spawn code reads these fields
-8013911C	EffectProfileRecord	1	D_80137940[32] points here, the effect draw and spawn code reads these fields
-80139130	EffectProfileRecord	1	D_80137940[33] points here, the effect draw and spawn code reads these fields
-80139144	EffectProfileRecord	1	D_80137940[34] points here, the effect draw and spawn code reads these fields
-80139158	EffectProfileRecord	1	D_80137940[18] points here, the effect draw and spawn code reads these fields
-8013916C	EffectProfileRecord	1	D_80137940[19] points here, the effect draw and spawn code reads these fields
-80139180	EffectProfileRecord	1	D_80137940[20] points here, the effect draw and spawn code reads these fields
-80139194	EffectProfileRecord	1	D_80137940[21] points here, the effect draw and spawn code reads these fields
-801391A8	EffectProfileRecord	1	D_80137940[22] points here, the effect draw and spawn code reads these fields
-801391BC	EffectProfileRecord	1	D_80137940[42] points here, the effect draw and spawn code reads these fields
-801391D0	EffectProfileRecord	1	D_80137940[0] points here, the effect draw and spawn code reads these fields
-801391E4	EffectProfileRecord	1	D_80137940[1] points here, the effect draw and spawn code reads these fields
-801391F8	EffectProfileRecord	1	D_80137940[2] points here, the effect draw and spawn code reads these fields
-8013920C	EffectProfileRecord	1	D_80137940[3] points here, the effect draw and spawn code reads these fields
-80139220	EffectProfileRecord	1	D_80137940[4] points here, the effect draw and spawn code reads these fields
-80139234	EffectProfileRecord	1	D_80137940[5] points here, the effect draw and spawn code reads these fields
-80139248	EffectProfileRecord	1	D_80137940[29] points here, the effect draw and spawn code reads these fields
-8013925C	EffectProfileRecord	1	D_80137940[30] points here, the effect draw and spawn code reads these fields
-80139270	EffectProfileRecord	1	D_80137940[31] points here, the effect draw and spawn code reads these fields
-80139284	EffectProfileRecord	1	D_80137940[6] points here, the effect draw and spawn code reads these fields
-80139298	EffectProfileRecord	1	D_80137940[7] points here, the effect draw and spawn code reads these fields
-801392AC	EffectProfileRecord	1	D_80137940[8] points here, the effect draw and spawn code reads these fields
-801392C0	EffectProfileRecord	1	D_80137940[9] points here, the effect draw and spawn code reads these fields
-801392D4	EffectProfileRecord	1	D_80137940[23] points here, the effect draw and spawn code reads these fields
-801392E8	EffectProfileRecord	1	D_80137940[10] points here, the effect draw and spawn code reads these fields
-801392FC	EffectProfileRecord	1	D_80137940[11] points here, the effect draw and spawn code reads these fields
-80139310	EffectProfileRecord	1	D_80137940[12] points here, the effect draw and spawn code reads these fields
-80139324	EffectProfileRecord	1	D_80137940[13] points here, the effect draw and spawn code reads these fields
-80139338	EffectProfileRecord	1	D_80137940[14] points here, the effect draw and spawn code reads these fields
-8013934C	EffectProfileRecord	1	D_80137940[27] points here, the effect draw and spawn code reads these fields
-80139360	EffectProfileRecord	1	D_80137940[28] points here, the effect draw and spawn code reads these fields
-80139374	EffectProfileRecord	1	D_80137940[15] points here, the effect draw and spawn code reads these fields
-80139388	EffectProfileRecord	1	D_80137940[16] points here, the effect draw and spawn code reads these fields
-8013939C	EffectProfileRecord	1	D_80137940[17] points here, the effect draw and spawn code reads these fields
-801393B0	EffectProfileRecord	1	D_80137940[39] points here, the effect draw and spawn code reads these fields
-801393C4	EffectProfileRecord	1	D_80137940[40] points here, the effect draw and spawn code reads these fields
-801393D8	EffectProfileRecord	1	D_80137940[41] points here, the effect draw and spawn code reads these fields
-801393EC	EffectProfileRecord	1	D_80137940[43] points here, the effect draw and spawn code reads these fields
-80139400	EffectProfileRecord	1	D_80137940[44] points here, the effect draw and spawn code reads these fields
-80139414	EffectProfileRecord	1	D_80137940[45] points here, the effect draw and spawn code reads these fields
-80139428	EffectProfileRecord	1	D_80137940[46] points here, the effect draw and spawn code reads these fields
-8013943C	EffectProfileRecord	1	D_80137940[47] points here, the effect draw and spawn code reads these fields
-80139450	EffectProfileRecord	1	D_80137940[48] points here, the effect draw and spawn code reads these fields
-80139464	EffectProfileRecord	1	D_80137940[49] points here, the effect draw and spawn code reads these fields
-80139478	EffectProfileRecord	1	D_80137940[50] points here, the effect draw and spawn code reads these fields
-8013948C	EffectProfileRecord	1	D_80137940[51] points here, the effect draw and spawn code reads these fields
-801394A0	EffectProfileRecord	1	D_80137940[52] points here, the effect draw and spawn code reads these fields
-801394B4	EffectProfileRecord	1	D_80137940[53] points here, the effect draw and spawn code reads these fields
-801394C8	EffectProfileRecord	1	D_80137940[54] points here, the effect draw and spawn code reads these fields
-801394DC	EffectProfileRecord	1	D_80137940[55] points here, the effect draw and spawn code reads these fields
-801394F0	EffectProfileRecord	1	D_80137940[56] points here, the effect draw and spawn code reads these fields
-80139504	EffectProfileRecord	1	D_80137940[57] points here, the effect draw and spawn code reads these fields
-80139518	EffectProfileRecord	1	D_80137940[58] points here, the effect draw and spawn code reads these fields
-8013952C	EffectProfileRecord	1	D_80137940[59] points here, the effect draw and spawn code reads these fields
-80139540	EffectProfileRecord	1	D_80137940[60] points here, the effect draw and spawn code reads these fields
-80139554	EffectProfileRecord	1	D_80137940[61] points here, the effect draw and spawn code reads these fields
-80139568	EffectProfileRecord	1	D_80137940[62] points here, the effect draw and spawn code reads these fields
+801390D0	EffectProfileRecord	1	D_80137940[36] points 4 bytes before, the effect draw and spawn code reads these fields
+801390E4	EffectProfileRecord	1	D_80137940[37] points 4 bytes before, the effect draw and spawn code reads these fields
+801390F8	EffectProfileRecord	1	D_80137940[38] points 4 bytes before, the effect draw and spawn code reads these fields
+8013910C	EffectProfileRecord	1	D_80137940[35] points 4 bytes before, the effect draw and spawn code reads these fields
+80139120	EffectProfileRecord	1	D_80137940[32] points 4 bytes before, the effect draw and spawn code reads these fields
+80139134	EffectProfileRecord	1	D_80137940[33] points 4 bytes before, the effect draw and spawn code reads these fields
+80139148	EffectProfileRecord	1	D_80137940[34] points 4 bytes before, the effect draw and spawn code reads these fields
+8013915C	EffectProfileRecord	1	D_80137940[18] points 4 bytes before, the effect draw and spawn code reads these fields
+80139170	EffectProfileRecord	1	D_80137940[19] points 4 bytes before, the effect draw and spawn code reads these fields
+80139184	EffectProfileRecord	1	D_80137940[20] points 4 bytes before, the effect draw and spawn code reads these fields
+80139198	EffectProfileRecord	1	D_80137940[21] points 4 bytes before, the effect draw and spawn code reads these fields
+801391AC	EffectProfileRecord	1	D_80137940[22] points 4 bytes before, the effect draw and spawn code reads these fields
+801391C0	EffectProfileRecord	1	D_80137940[42] points 4 bytes before, the effect draw and spawn code reads these fields
+801391D4	EffectProfileRecord	1	D_80137940[0] points 4 bytes before, the effect draw and spawn code reads these fields
+801391E8	EffectProfileRecord	1	D_80137940[1] points 4 bytes before, the effect draw and spawn code reads these fields
+801391FC	EffectProfileRecord	1	D_80137940[2] points 4 bytes before, the effect draw and spawn code reads these fields
+80139210	EffectProfileRecord	1	D_80137940[3] points 4 bytes before, the effect draw and spawn code reads these fields
+80139224	EffectProfileRecord	1	D_80137940[4] points 4 bytes before, the effect draw and spawn code reads these fields
+80139238	EffectProfileRecord	1	D_80137940[5] points 4 bytes before, the effect draw and spawn code reads these fields
+8013924C	EffectProfileRecord	1	D_80137940[29] points 4 bytes before, the effect draw and spawn code reads these fields
+80139260	EffectProfileRecord	1	D_80137940[30] points 4 bytes before, the effect draw and spawn code reads these fields
+80139274	EffectProfileRecord	1	D_80137940[31] points 4 bytes before, the effect draw and spawn code reads these fields
+80139288	EffectProfileRecord	1	D_80137940[6] points 4 bytes before, the effect draw and spawn code reads these fields
+8013929C	EffectProfileRecord	1	D_80137940[7] points 4 bytes before, the effect draw and spawn code reads these fields
+801392B0	EffectProfileRecord	1	D_80137940[8] points 4 bytes before, the effect draw and spawn code reads these fields
+801392C4	EffectProfileRecord	1	D_80137940[9] points 4 bytes before, the effect draw and spawn code reads these fields
+801392D8	EffectProfileRecord	1	D_80137940[23] points 4 bytes before, the effect draw and spawn code reads these fields
+801392EC	EffectProfileRecord	1	D_80137940[10] points 4 bytes before, the effect draw and spawn code reads these fields
+80139300	EffectProfileRecord	1	D_80137940[11] points 4 bytes before, the effect draw and spawn code reads these fields
+80139314	EffectProfileRecord	1	D_80137940[12] points 4 bytes before, the effect draw and spawn code reads these fields
+80139328	EffectProfileRecord	1	D_80137940[13] points 4 bytes before, the effect draw and spawn code reads these fields
+8013933C	EffectProfileRecord	1	D_80137940[14] points 4 bytes before, the effect draw and spawn code reads these fields
+80139350	EffectProfileRecord	1	D_80137940[27] points 4 bytes before, the effect draw and spawn code reads these fields
+80139364	EffectProfileRecord	1	D_80137940[28] points 4 bytes before, the effect draw and spawn code reads these fields
+80139378	EffectProfileRecord	1	D_80137940[15] points 4 bytes before, the effect draw and spawn code reads these fields
+8013938C	EffectProfileRecord	1	D_80137940[16] points 4 bytes before, the effect draw and spawn code reads these fields
+801393A0	EffectProfileRecord	1	D_80137940[17] points 4 bytes before, the effect draw and spawn code reads these fields
+801393B4	EffectProfileRecord	1	D_80137940[39] points 4 bytes before, the effect draw and spawn code reads these fields
+801393C8	EffectProfileRecord	1	D_80137940[40] points 4 bytes before, the effect draw and spawn code reads these fields
+801393DC	EffectProfileRecord	1	D_80137940[41] points 4 bytes before, the effect draw and spawn code reads these fields
+801393F0	EffectProfileRecord	1	D_80137940[43] points 4 bytes before, the effect draw and spawn code reads these fields
+80139404	EffectProfileRecord	1	D_80137940[44] points 4 bytes before, the effect draw and spawn code reads these fields
+80139418	EffectProfileRecord	1	D_80137940[45] points 4 bytes before, the effect draw and spawn code reads these fields
+8013942C	EffectProfileRecord	1	D_80137940[46] points 4 bytes before, the effect draw and spawn code reads these fields
+80139440	EffectProfileRecord	1	D_80137940[47] points 4 bytes before, the effect draw and spawn code reads these fields
+80139454	EffectProfileRecord	1	D_80137940[48] points 4 bytes before, the effect draw and spawn code reads these fields
+80139468	EffectProfileRecord	1	D_80137940[49] points 4 bytes before, the effect draw and spawn code reads these fields
+8013947C	EffectProfileRecord	1	D_80137940[50] points 4 bytes before, the effect draw and spawn code reads these fields
+80139490	EffectProfileRecord	1	D_80137940[51] points 4 bytes before, the effect draw and spawn code reads these fields
+801394A4	EffectProfileRecord	1	D_80137940[52] points 4 bytes before, the effect draw and spawn code reads these fields
+801394B8	EffectProfileRecord	1	D_80137940[53] points 4 bytes before, the effect draw and spawn code reads these fields
+801394CC	EffectProfileRecord	1	D_80137940[54] points 4 bytes before, the effect draw and spawn code reads these fields
+801394E0	EffectProfileRecord	1	D_80137940[55] points 4 bytes before, the effect draw and spawn code reads these fields
+801394F4	EffectProfileRecord	1	D_80137940[56] points 4 bytes before, the effect draw and spawn code reads these fields
+80139508	EffectProfileRecord	1	D_80137940[57] points 4 bytes before, the effect draw and spawn code reads these fields
+8013951C	EffectProfileRecord	1	D_80137940[58] points 4 bytes before, the effect draw and spawn code reads these fields
+80139530	EffectProfileRecord	1	D_80137940[59] points 4 bytes before, the effect draw and spawn code reads these fields
+80139544	EffectProfileRecord	1	D_80137940[60] points 4 bytes before, the effect draw and spawn code reads these fields
+80139558	EffectProfileRecord	1	D_80137940[61] points 4 bytes before, the effect draw and spawn code reads these fields
+8013956C	EffectProfileRecord	1	D_80137940[62] points 4 bytes before, the effect draw and spawn code reads these fields
 8013FFC0	f64	1	every access (ldc1 at 8011EEA8) has this width
 8013FFF4	s32	1	every access (sw at 8012266C) has this width
 8013FFF8	s32	1	every access (lw at 8011EE18) has this width

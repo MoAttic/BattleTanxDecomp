@@ -108,40 +108,6 @@ def shape(kind, structs):
     return -(-size // align) * align, align
 
 
-def unread(kind, structs):
-    """The (offset, size) of each field of one element that no code reads, named unread*."""
-    if kind not in structs:
-        return []
-    found, at = [], 0
-    for field, name, dimensions in fields(structs[kind][1]):
-        size, align = shape(field, structs)
-        at = -(-at // align) * align
-        length = 1
-        for n in dimensions:
-            length *= n
-        if name.startswith("unread"):
-            found.append((at, size * length))
-        else:
-            found += [(at + size * n + low, width) for n in range(length) for low, width in unread(field, structs)]
-        at += size * length
-    return found
-
-
-def counted(layout, size, structs):
-    """The address ranges [start, end) of one layout that count as matched: the symbol less its unread fields."""
-    ranges, start = [], layout.vram
-    each = size // layout.count
-    for element in range(layout.count):
-        for offset, width in unread(layout.type, structs):
-            low = layout.vram + element * each + offset
-            if low > start:
-                ranges.append([start, low])
-            start = low + width
-    if layout.vram + size > start:
-        ranges.append([start, layout.vram + size])
-    return ranges
-
-
 def number(raw, kind):
     """The C text of one number, which compiles back to the same bytes."""
     fmt = ">" + SCALARS[kind][0]
@@ -308,8 +274,7 @@ def match():
         text, size = renderer.definition(layout)
         definitions.append(text)
         sizes[f"data_{layout.vram:08X}"] = size
-    merge([[a.vram, a.vram + sizes[f"data_{a.vram:08X}"]] for a in layouts])
-    ranges = merge([part for a in layouts for part in counted(a, sizes[f"data_{a.vram:08X}"], renderer.structs)])
+    ranges = merge([[a.vram, a.vram + sizes[f"data_{a.vram:08X}"]] for a in layouts])
     head = "#include <ultra64.h>\n"
     head += "".join(f'#include "{header.relative_to("include")}"\n' for header in RECORD_HEADERS)
     head += "".join(f"extern u8 ref_{a:08X}[];\n" for a in sorted(renderer.refs))
