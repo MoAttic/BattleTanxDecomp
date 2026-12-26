@@ -9,6 +9,7 @@ import tomllib
 from itertools import groupby
 from pathlib import Path
 
+import data_match
 from cakeunbake import plugin, project, tsv
 from cakeunbake.binary.elf import Elf
 from cakeunbake.binary.mips import mask_relocated, similarity
@@ -166,7 +167,8 @@ def read_map(names, moves):
     write_units(VERSION, units)
     write_symbols(VERSION, symbols)
     tsv.write(BUILD / "functions.tsv", FUNCTION_COLUMNS, functions)
-    exact = c_data_ranges((BUILD / "BattleTanx.map").read_text(), *data_segment())
+    linked_data = c_data_ranges((BUILD / "BattleTanx.map").read_text(), *data_segment())
+    exact = data_match.merge(linked_data + data_match.match())
     (BUILD / "data-exact.json").write_text(json.dumps(exact) + "\n")
 
 

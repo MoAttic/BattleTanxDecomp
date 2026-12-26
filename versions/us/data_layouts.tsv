@@ -49,6 +49,7 @@ vram	type	count	evidence
 80125850	s32	1	every access (lw at 80081AC4) has this width
 80125854	u8	1	every access (lbu at 80081A34) has this width
 8012585C	f32	1	every access (swc1 at 80081BA4) has this width
+80125860	gfx	15	code at 80085340 takes its address, state commands up to the next address
 8012596C	f32	1	every access (lwc1 at 80088D60) has this width
 801259DC	u8	1	every access (lbu at 80088D7C) has this width
 801259DD	u8	1	every access (lbu at 80088D88) has this width

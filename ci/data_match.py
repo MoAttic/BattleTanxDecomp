@@ -53,14 +53,14 @@ def read_layouts(path):
 
 
 def records(headers):
-    """The struct declarations of the headers: {name: body}. A body is read when a layout uses it."""
+    """The struct declarations of the headers: {name: (C type, body)}. A body is read when a layout uses it."""
     found = {}
     for header in headers:
         text = re.sub(r"/\*.*?\*/|//[^\n]*", "", header.read_text(), flags=re.DOTALL)
         for body, name in re.findall(r"typedef struct\s*\w*\s*\{([^{}]*)\}\s*(\w+)\s*;", text):
-            found[name] = body
+            found[name] = (name, body)
         for name, body in re.findall(r"(?<!typedef )\bstruct (\w+)\s*\{([^{}]*)\}\s*;", text):
-            found[name] = body
+            found[name] = (f"struct {name}", body)
     return found
 
 
@@ -90,7 +90,7 @@ def shape(kind, structs):
     if kind not in structs:
         raise ValueError(f"unknown type {kind}")
     size, align = 0, 1
-    for field, _, dimensions in fields(structs[kind]):
+    for field, _, dimensions in fields(structs[kind][1]):
         each, bound = shape(field, structs)
         for length in dimensions:
             each *= length
@@ -141,7 +141,7 @@ class Renderer:
         if kind in SCALARS:
             return number(self.rom[offset:offset + SCALARS[kind][1]], kind)
         items, at = [], 0
-        for field, _, dimensions in fields(self.structs[kind]):
+        for field, _, dimensions in fields(self.structs[kind][1]):
             size, align = shape(field, self.structs)
             at = -(-at // align) * align
             text, used = self.array(field, offset + at, dimensions)
@@ -179,11 +179,8 @@ class Renderer:
             row = width // 2
             texels, size = self.array("u8", offset, [layout.count * height, row])
             return f"u8 {name}[{layout.count * height}][{row}] = {texels};\n", size
-        ctype = {"p": "void *"}.get(kind, kind)
-        if kind not in SCALARS and kind != "p":
-            tagged = re.search(rf"struct {kind}\s*\{{", "".join(path.read_text() for path in RECORD_HEADERS))
-            ctype = f"struct {kind}" if tagged else kind
         values, size = self.array(kind, offset, [layout.count])
+        ctype = "void *" if kind == "p" else kind if kind in SCALARS else self.structs[kind][0]
         return f"{ctype} {name}[{layout.count}] = {values};\n", size
 
 
