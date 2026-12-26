@@ -53,10 +53,10 @@ typedef struct StageRecord {
 
 /**
  * @behavior The stored form of EffectProfile (game/offset_effect.h). D_80137940 names the profile, and nothing
- * reads the 4 reserved bytes. The effect code reads timing as u16 duration or u32 period.
+ * reads the first 4 bytes. The effect code reads timing as u16 duration or u32 period.
  */
 typedef struct EffectProfileRecord {
-    u8 reserved[4];
+    u8 unreadHead[4];
     u32 timing;
     s16 initialSize;
     s16 finalSize;
@@ -68,8 +68,8 @@ typedef struct EffectProfileRecord {
 } EffectProfileRecord;
 
 /**
- * @behavior The request playerInitCameraView fills for each player and passes to unitSpawnDeathEffectSlot. The
- * names of the last three fields are their offsets, since one writer is all that is read.
+ * @behavior The request playerInitCameraView fills for each unit and passes to unitSpawnDeathEffectSlot, which
+ * takes the place from x, y, z and heading unless fromPointTable names the table entry at pointIndex.
  */
 typedef struct SpawnRequest {
     u8 selected;
@@ -78,10 +78,10 @@ typedef struct SpawnRequest {
     f32 y;
     f32 z;
     u16 heading;
-    u8 value12;
-    u16 value14;
-    u8 value16;
-    s32 value18;
+    u8 fromPointTable;
+    u16 pointIndex;
+    u8 chosen;
+    s32 unitKind;
 } SpawnRequest;
 
 /** @behavior One place unitUpdateDriveControl tries to move a unit to. It tries 5 of them in order. */
