@@ -140,6 +140,8 @@ class Renderer:
             return self.pointer(offset)
         if kind in SCALARS:
             return number(self.rom[offset:offset + SCALARS[kind][1]], kind)
+        if kind not in self.structs:
+            raise ValueError(f"unknown type {kind}")
         items, at = [], 0
         for field, _, dimensions in fields(self.structs[kind][1]):
             size, align = shape(field, self.structs)

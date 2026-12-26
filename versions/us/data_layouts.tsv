@@ -681,15 +681,6 @@ vram	type	count	evidence
 80145DA0	s32	1	every access (lw at 8007ADA4) has this width
 80145DA4	s32	1	every access (lw at 8007ADAC) has this width
 80145DA8	s32	1	every access (lw at 80110494) has this width
-80145DB0	s32	1	every access (addiu at 8011178C) has this width
-80145DC0	s32	1	every access (lw at 801185D8) has this width
-80145DC4	s32	1	every access (sw at 8011893C) has this width
-80145DC8	s32	1	every access (lw at 8011884C) has this width
-80145DCC	s32	1	every access (sw at 80118940) has this width
-80145DD0	s32	1	every access (sw at 80118980) has this width
-80145DD4	s32	1	every access (sw at 80118984) has this width
-80145DD8	s32	1	every access (sw at 80118988) has this width
-80145DDC	s32	1	every access (lw at 8011315C) has this width
 80145DE0	s32	1	every access (lw at 80112ED0) has this width
 80145DF0	s32	1	every access (lw at 801188B0) has this width
 80145E00	s32	1	every access (sw at 8011BD68) has this width
@@ -701,15 +692,6 @@ vram	type	count	evidence
 80146100	s32	1	every access (lw at 801116DC) has this width
 80146104	s32	1	every access (sw at 80111BA8) has this width
 80146110	s32	1	every access (lw at 8011BD08) has this width
-80146180	p	1	code at 80121A44 takes its address, each word is an address
-80146184	p	1	code at 801219D8 takes its address, each word is an address
-80146190	s32	1	every access (lw at 80121BA4) has this width
-80146194	s32	1	every access (sw at 80121C8C) has this width
-80146198	s32	1	every access (sw at 80121C90) has this width
-8014619C	s32	1	every access (sw at 80121C94) has this width
-801461A0	s32	1	every access (sw at 80121CB8) has this width
-801461A4	s32	1	every access (sw at 80121CBC) has this width
-801461A8	s32	1	every access (sw at 80121CC0) has this width
 801461B0	OSViMode	45	include/sdk/device_state.h OSViMode D_801461B0, 45 modes of 80 bytes
 80146FC0	str	1	code at 80122E10 takes its address, printable and terminated
 80146FE4	str	1	code at 80122E18 takes its address, printable and terminated
