@@ -4,7 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from data_match import VRAM_BASE, Layout, Renderer, merge, number, read_layouts, records, shape, verify
+from data_match import (VRAM_BASE, Layout, Renderer, counted, merge, number, read_layouts, records, shape, unread,
+                        verify)
 
 BASE = VRAM_BASE + 0x100
 HEADER = "typedef struct {\n    u8 type; /* mode */\n    u32 regs[2];\n} Mode;\nstruct Info { u16 width, height; };\n"
@@ -59,6 +60,21 @@ class Definitions(unittest.TestCase):
         self.assertIn("[2][2] = { { 0x0, 0x1 }, { 0x2, 0x3 } }", text)
         with self.assertRaises(ValueError):
             renderer(b"\x01\0").definition(Layout(BASE, "str", 1, "x"))
+
+    def test_function_pointer_fields_are_pointers(self):
+        made = renderer(bytes(8))
+        made.structs["Step"] = ("Step", "s32 (*handler)(void *effect, s32 a); s32 a;")
+        self.assertEqual(shape("Step", made.structs), (8, 4))
+        self.assertEqual(made.value("Step", 0x100), "{ 0, 0 }")
+
+    def test_unread_fields_are_not_counted(self):
+        structs = renderer(b"").structs
+        structs["Inner"] = ("Inner", "u8 unread00[4]; u32 used;")
+        structs["Outer"] = ("Outer", "u16 used; Inner inner[2];")
+        self.assertEqual(unread("Outer", structs), [(4, 4), (12, 4)])
+        self.assertEqual(counted(Layout(BASE, "Inner", 2, "x"), 16, structs),
+                         [[BASE + 4, BASE + 8], [BASE + 12, BASE + 16]])
+        self.assertEqual(counted(Layout(BASE, "u32", 2, "x"), 8, structs), [[BASE, BASE + 8]])
 
     def test_an_unknown_type_is_refused(self):
         with self.assertRaises(ValueError):

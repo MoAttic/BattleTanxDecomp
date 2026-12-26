@@ -16,7 +16,12 @@ import pygfxd
 LAYOUTS = Path("versions/us/data_layouts.tsv")
 ROM = Path("roms/baserom.us.z64")
 WORK = Path("build/us/data_match")
-RECORD_HEADERS = (Path("include/PR/os_vi.h"), Path("include/shared/bt_gfx.h"))
+RECORD_HEADERS = (
+    Path("include/PR/os_vi.h"), Path("include/shared/bt_gfx.h"), Path("include/shared/bt_callback_queue.h"),
+    Path("include/shared/bt_span_1000_code_8007c700.h"), Path("include/shared/bt_span_1000_code_8008b1f0.h"),
+    Path("include/game/data_records.h"),
+)
+FUNCTION_POINTER = re.compile(r"[A-Za-z_]\w* \(\s*\*\s*(\w+)\s*\)\s*\([^()]*\)$")
 # The data segment's address less its ROM offset.
 VRAM_BASE = 0x80070000
 COLUMNS = ["vram", "type", "count", "evidence"]
@@ -68,6 +73,10 @@ def fields(body):
     """The (type, name, dimensions) of each field of a struct body."""
     found = []
     for statement in filter(None, (" ".join(part.split()) for part in body.split(";"))):
+        pointer = FUNCTION_POINTER.match(statement)
+        if pointer:
+            found.append(("p", pointer[1], []))
+            continue
         match = re.match(r"([A-Za-z_]\w*)\s+(.+)$", statement)
         if not match:
             raise ValueError(f"cannot read the field {statement!r}")
@@ -97,6 +106,40 @@ def shape(kind, structs):
         size = -(-size // bound) * bound + each
         align = max(align, bound)
     return -(-size // align) * align, align
+
+
+def unread(kind, structs):
+    """The (offset, size) of each field of one element that no code reads, named unread*."""
+    if kind not in structs:
+        return []
+    found, at = [], 0
+    for field, name, dimensions in fields(structs[kind][1]):
+        size, align = shape(field, structs)
+        at = -(-at // align) * align
+        length = 1
+        for n in dimensions:
+            length *= n
+        if name.startswith("unread"):
+            found.append((at, size * length))
+        else:
+            found += [(at + size * n + low, width) for n in range(length) for low, width in unread(field, structs)]
+        at += size * length
+    return found
+
+
+def counted(layout, size, structs):
+    """The address ranges [start, end) of one layout that count as matched: the symbol less its unread fields."""
+    ranges, start = [], layout.vram
+    each = size // layout.count
+    for element in range(layout.count):
+        for offset, width in unread(layout.type, structs):
+            low = layout.vram + element * each + offset
+            if low > start:
+                ranges.append([start, low])
+            start = low + width
+    if layout.vram + size > start:
+        ranges.append([start, layout.vram + size])
+    return ranges
 
 
 def number(raw, kind):
@@ -265,8 +308,10 @@ def match():
         text, size = renderer.definition(layout)
         definitions.append(text)
         sizes[f"data_{layout.vram:08X}"] = size
-    ranges = merge([[a.vram, a.vram + sizes[f"data_{a.vram:08X}"]] for a in layouts])
-    head = '#include <ultra64.h>\n#include "shared/bt_gfx.h"\n'
+    merge([[a.vram, a.vram + sizes[f"data_{a.vram:08X}"]] for a in layouts])
+    ranges = merge([part for a in layouts for part in counted(a, sizes[f"data_{a.vram:08X}"], renderer.structs)])
+    head = "#include <ultra64.h>\n"
+    head += "".join(f'#include "{header.relative_to("include")}"\n' for header in RECORD_HEADERS)
     head += "".join(f"extern u8 ref_{a:08X}[];\n" for a in sorted(renderer.refs))
     symbols, data = build(head + "".join(definitions), renderer.refs)
     verify(layouts, sizes, symbols, data, rom)

@@ -200,6 +200,7 @@ vram	type	count	evidence
 801262C4	s32	1	every access (sw at 800D6BA4) has this width
 801262D0	s32	1	every access (sw at 800A6020) has this width
 801262D4	s32	1	every access (lw at 800A6640) has this width
+801262D8	SelectionEntry	14	tableEntry72Get indexes 72 byte entries, 14 end at the text at 801266C8
 801266D0	f32	1	every access (lwc1 at 800A6EC0) has this width
 801266D4	f32	1	every access (lwc1 at 800A6EB0) has this width
 801266F0	u8	1	every access (lbu at 800A6F8C) has this width
@@ -501,42 +502,369 @@ vram	type	count	evidence
 801358C0	p	22	code at 800E97D4 takes its address, each word is an address
 80135920	p	24	code at 800E978C takes its address, each word is an address
 80135980	p	28	code at 800E9748 takes its address, each word is an address
-80135CF8	s32	1	every access (lw at 800E9FA4) has this width
-80137888	s32	1	every access (lw at 800EA1C8) has this width
+80135A50	AiPlay	7	D_80135CF8[1] points here, aiScorePlayerOptions reads to action 0
+80135A88	AiPlay	7	D_80135CF8[2] points here, aiScorePlayerOptions reads to action 0
+80135AC0	AiPlay	9	D_80135CF8[3] points here, aiScorePlayerOptions reads to action 0
+80135B08	AiPlay	12	D_80135CF8[4] points here, aiScorePlayerOptions reads to action 0
+80135B68	AiPlay	9	D_80135CF8[5] points here, aiScorePlayerOptions reads to action 0
+80135BB0	AiPlay	11	D_80135CF8[6] points here, aiScorePlayerOptions reads to action 0
+80135C08	AiPlay	6	D_80135CF8[7] points here, aiScorePlayerOptions reads to action 0
+80135C38	AiPlay	7	D_80135CF8[8] points here, aiScorePlayerOptions reads to action 0
+80135C70	AiPlay	8	D_80135CF8[9] points here, aiScorePlayerOptions reads to action 0
+80135CB0	AiPlay	9	D_80135CF8[10] points here, aiScorePlayerOptions reads to action 0
+80135CF8	p	11	aiScorePlayerOptions indexes this pointer table by the player's play set (lw at 800E9FA4)
+80135D30	CallbackDescriptor	4	D_80137888[1] points here, aiRunQueuedActions and aiPushAction read these records
+80135D70	RuleTerm	2	thresholds of rule 0 of 80135D80 names it, read to key 0
+80135D80	Rule	3	aiSelectRuleAction call at 800EABE0 reads rules to action 0 or 5
+80135DA4	RuleTerm	2	thresholds of rule 0 of 80135DB4 names it, read to key 0
+80135DB4	Rule	2	aiSelectRuleAction call at 800EAC64 reads rules to action 0 or 5
+80135DCC	RuleTerm	2	thresholds of rule 0 of 80135DDC names it, read to key 0
+80135DDC	Rule	2	aiSelectRuleAction call at 800EACD0 reads rules to action 0 or 5
+80135DF4	CallbackDescriptor	3	D_80137888[2] points here, aiRunQueuedActions and aiPushAction read these records
+80135E24	CallbackDescriptor	3	D_80137888[3] points here, aiRunQueuedActions and aiPushAction read these records
+80135E54	RuleTerm	2	thresholds of rule 0 of 80135E64 names it, read to key 0
+80135E64	Rule	2	aiSelectRuleAction call at 800EAD5C reads rules to action 0 or 5
+80135E7C	CallbackDescriptor	7	D_80137888[4] points here, aiRunQueuedActions and aiPushAction read these records
+80135EEC	RuleTerm	3	thresholds of rule 0 of 80135F84 names it, read to key 0
+80135F04	RuleTerm	2	weights of rule 0 of 80135F84 names it, read to key 0
+80135F14	RuleTerm	2	thresholds of rule 1 of 80135F84 names it, read to key 0
+80135F24	RuleTerm	3	weights of rule 2 of 80135F84 names it, read to key 0
+80135F3C	RuleTerm	3	weights of rule 3 of 80135F84 names it, read to key 0
+80135F54	RuleTerm	3	weights of rule 4 of 80135F84 names it, read to key 0
+80135F6C	RuleTerm	3	weights of rule 5 of 80135F84, past the 5 read, names it, read to key 0
+80135F84	Rule	7	aiSelectRuleAction call at 800EAD84 reads rules to action 0 or 5, entries 6 to 7 are the same table past the 5 read
+80135FD8	CallbackDescriptor	7	D_80137888[5] points here, aiRunQueuedActions and aiPushAction read these records
+80136048	RuleTerm	2	thresholds of rule 0 of 80136078 names it, read to key 0
+80136058	RuleTerm	2	thresholds of rule 1 of 80136078 names it, read to key 0
+80136068	RuleTerm	2	thresholds of rule 2 of 80136078 names it, read to key 0
+80136078	Rule	4	aiSelectRuleAction call at 800EAFF4 reads rules to action 0 or 5
+801360A8	RuleTerm	2	thresholds of rule 0 of 801360E8 names it, read to key 0
+801360B8	RuleTerm	2	thresholds of rule 1 of 801360E8 names it, read to key 0
+801360C8	RuleTerm	2	thresholds of rule 2 of 801360E8 names it, read to key 0
+801360D8	RuleTerm	2	thresholds of rule 3 of 801360E8 names it, read to key 0
+801360E8	Rule	5	aiSelectRuleAction call at 800EB03C reads rules to action 0 or 5
+80136124	RuleTerm	2	thresholds of rule 0 of 80136164 names it, read to key 0
+80136134	RuleTerm	4	thresholds of rule 1 of 80136164 names it, read to key 0
+80136154	RuleTerm	2	thresholds of rule 2 of 80136164 names it, read to key 0
+80136164	Rule	4	aiSelectRuleAction call at 800EB064 reads rules to action 0 or 5
+80136194	RuleTerm	3	thresholds of rule 0 of 801361CC names it, read to key 0
+801361AC	RuleTerm	2	thresholds of rule 1 of 801361CC names it, read to key 0
+801361BC	RuleTerm	2	thresholds of rule 2 of 801361CC names it, read to key 0
+801361CC	Rule	4	aiSelectRuleAction call at 800EB0F8 reads rules to action 0 or 5
+801361FC	CallbackDescriptor	4	D_80137888[6] points here, aiRunQueuedActions and aiPushAction read these records
+8013623C	RuleTerm	2	thresholds of rule 0 of 8013624C names it, read to key 0
+8013624C	Rule	3	aiSelectRuleAction call at 800EB140 reads rules to action 0 or 5
+80136270	RuleTerm	2	thresholds of rule 0 of 80136280 names it, read to key 0
+80136280	Rule	2	aiSelectRuleAction call at 800EB188 reads rules to action 0 or 5
+80136298	RuleTerm	2	thresholds of rule 0 of 801362A8 names it, read to key 0
+801362A8	Rule	2	aiSelectRuleAction call at 800EB1D0 reads rules to action 0 or 5
+801362C0	CallbackDescriptor	3	D_80137888[7] points here, aiRunQueuedActions and aiPushAction read these records
+801362F0	CallbackDescriptor	8	D_80137888[8] points here, aiRunQueuedActions and aiPushAction read these records
+80136370	RuleTerm	2	thresholds of rule 0 of 80136390 names it, read to key 0
+80136380	RuleTerm	2	thresholds of rule 1 of 80136390 names it, read to key 0
+80136390	Rule	4	aiSelectRuleAction call at 800EB288 reads rules to action 0 or 5
+801363C0	RuleTerm	2	thresholds of rule 0 of 801363E0 names it, read to key 0
+801363D0	RuleTerm	2	thresholds of rule 1 of 801363E0 names it, read to key 0
+801363E0	Rule	3	aiSelectRuleAction call at 800EB2B4 reads rules to action 0 or 5
+80136404	RuleTerm	2	thresholds of rule 0 of 80136424 names it, read to key 0
+80136414	RuleTerm	2	thresholds of rule 1 of 80136424 names it, read to key 0
+80136424	Rule	3	aiSelectRuleAction call at 800EB320 reads rules to action 0 or 5
+80136448	RuleTerm	2	thresholds of rule 0 of 80136458 names it, read to key 0
+80136458	Rule	2	aiSelectRuleAction call at 800EB348 reads rules to action 0 or 5
+80136470	RuleTerm	2	thresholds of rule 0 of 80136480 names it, read to key 0
+80136480	Rule	2	aiSelectRuleAction call at 800EB3A4 reads rules to action 0 or 5
+80136498	CallbackDescriptor	3	D_80137888[9] points here, aiRunQueuedActions and aiPushAction read these records
+801364C8	RuleTerm	2	thresholds of rule 0 of 801364E8 names it, read to key 0
+801364D8	RuleTerm	2	thresholds of rule 1 of 801364E8 names it, read to key 0
+801364E8	Rule	3	aiSelectRuleAction call at 800EB400 reads rules to action 0 or 5
+8013650C	RuleTerm	2	thresholds of rule 0 of 8013652C names it, read to key 0
+8013651C	RuleTerm	2	thresholds of rule 1 of 8013652C names it, read to key 0
+8013652C	Rule	3	aiSelectRuleAction call at 800EB428 reads rules to action 0 or 5
+80136550	RuleTerm	2	thresholds of rule 0 of 80136560 names it, read to key 0
+80136560	Rule	2	aiSelectRuleAction call at 800EB48C reads rules to action 0 or 5
+80136578	CallbackDescriptor	3	D_80137888[10] points here, aiRunQueuedActions and aiPushAction read these records
+801365A8	CallbackDescriptor	2	D_80137888[11] points here, aiRunQueuedActions and aiPushAction read these records
+801365C8	CallbackDescriptor	2	D_80137888[12] points here, aiRunQueuedActions and aiPushAction read these records
+801365E8	CallbackDescriptor	5	D_80137888[13] points here, aiRunQueuedActions and aiPushAction read these records
+80136638	RuleTerm	2	thresholds of rule 0 of 80136658 names it, read to key 0
+80136648	RuleTerm	2	thresholds of rule 1 of 80136658 names it, read to key 0
+80136658	Rule	4	aiSelectRuleAction call at 800EB584 reads rules to action 0 or 5
+80136688	RuleTerm	2	thresholds of rule 0 of 801366A8 names it, read to key 0
+80136698	RuleTerm	2	thresholds of rule 1 of 801366A8 names it, read to key 0
+801366A8	Rule	3	aiSelectRuleAction call at 800EB5D0 reads rules to action 0 or 5
+801366CC	RuleTerm	2	thresholds of rule 0 of 801366DC names it, read to key 0
+801366DC	Rule	2	aiSelectRuleAction call at 800EB650 reads rules to action 0 or 5
+801366F4	CallbackDescriptor	5	D_80137888[14] points here, aiRunQueuedActions and aiPushAction read these records
+80136744	RuleTerm	2	thresholds of rule 0 of 80136774 names it, read to key 0
+80136754	RuleTerm	2	thresholds of rule 1 of 80136774 names it, read to key 0
+80136764	RuleTerm	2	thresholds of rule 2 of 80136774 names it, read to key 0
+80136774	Rule	5	aiSelectRuleAction call at 800EB6B8 reads rules to action 0 or 5
+801367B0	CallbackDescriptor	8	D_80137888[15] points here, aiRunQueuedActions and aiPushAction read these records
+80136830	RuleTerm	2	thresholds of rule 0 of 80136930 names it, read to key 0
+80136840	RuleTerm	2	thresholds of rule 1 of 80136930 names it, read to key 0
+80136850	RuleTerm	3	thresholds of rule 2 of 80136930 names it, read to key 0
+80136868	RuleTerm	4	weights of rule 2 of 80136930 names it, read to key 0
+80136888	RuleTerm	3	thresholds of rule 3 of 80136930 names it, read to key 0
+801368A0	RuleTerm	4	weights of rule 3 of 80136930 names it, read to key 0
+801368C0	RuleTerm	3	thresholds of rule 4 of 80136930 names it, read to key 0
+801368D8	RuleTerm	4	weights of rule 4 of 80136930 names it, read to key 0
+801368F8	RuleTerm	3	thresholds of rule 5 of 80136930, past the 5 read, names it, read to key 0
+80136910	RuleTerm	4	weights of rule 5 of 80136930, past the 5 read, names it, read to key 0
+80136930	Rule	8	aiSelectRuleAction call at 800EB828 reads rules to action 0 or 5, entries 6 to 8 are the same table past the 5 read
+80136990	RuleTerm	2	thresholds of rule 0 of 80136A90 names it, read to key 0
+801369A0	RuleTerm	2	thresholds of rule 1 of 80136A90 names it, read to key 0
+801369B0	RuleTerm	3	thresholds of rule 2 of 80136A90 names it, read to key 0
+801369C8	RuleTerm	4	weights of rule 2 of 80136A90 names it, read to key 0
+801369E8	RuleTerm	3	thresholds of rule 3 of 80136A90 names it, read to key 0
+80136A00	RuleTerm	4	weights of rule 3 of 80136A90 names it, read to key 0
+80136A20	RuleTerm	3	thresholds of rule 4 of 80136A90 names it, read to key 0
+80136A38	RuleTerm	4	weights of rule 4 of 80136A90 names it, read to key 0
+80136A58	RuleTerm	3	thresholds of rule 5 of 80136A90, past the 5 read, names it, read to key 0
+80136A70	RuleTerm	4	weights of rule 5 of 80136A90, past the 5 read, names it, read to key 0
+80136A90	Rule	8	aiSelectRuleAction call at 800EB898 reads rules to action 0 or 5, entries 6 to 8 are the same table past the 5 read
+80136AF0	RuleTerm	2	thresholds of rule 0 of 80136B00 names it, read to key 0
+80136B00	Rule	2	aiSelectRuleAction call at 800EB908 reads rules to action 0 or 5
+80136B18	RuleTerm	2	thresholds of rule 0 of 80136C18 names it, read to key 0
+80136B28	RuleTerm	2	thresholds of rule 1 of 80136C18 names it, read to key 0
+80136B38	RuleTerm	3	thresholds of rule 2 of 80136C18 names it, read to key 0
+80136B50	RuleTerm	4	weights of rule 2 of 80136C18 names it, read to key 0
+80136B70	RuleTerm	3	thresholds of rule 3 of 80136C18 names it, read to key 0
+80136B88	RuleTerm	4	weights of rule 3 of 80136C18 names it, read to key 0
+80136BA8	RuleTerm	3	thresholds of rule 4 of 80136C18 names it, read to key 0
+80136BC0	RuleTerm	4	weights of rule 4 of 80136C18 names it, read to key 0
+80136BE0	RuleTerm	3	thresholds of rule 5 of 80136C18, past the 5 read, names it, read to key 0
+80136BF8	RuleTerm	4	weights of rule 5 of 80136C18, past the 5 read, names it, read to key 0
+80136C18	Rule	8	aiSelectRuleAction call at 800EB978 reads rules to action 0 or 5, entries 6 to 8 are the same table past the 5 read
+80136C78	RuleTerm	2	thresholds of rule 0 of 80136D78 names it, read to key 0
+80136C88	RuleTerm	2	thresholds of rule 1 of 80136D78 names it, read to key 0
+80136C98	RuleTerm	3	thresholds of rule 2 of 80136D78 names it, read to key 0
+80136CB0	RuleTerm	4	weights of rule 2 of 80136D78 names it, read to key 0
+80136CD0	RuleTerm	3	thresholds of rule 3 of 80136D78 names it, read to key 0
+80136CE8	RuleTerm	4	weights of rule 3 of 80136D78 names it, read to key 0
+80136D08	RuleTerm	3	thresholds of rule 4 of 80136D78 names it, read to key 0
+80136D20	RuleTerm	4	weights of rule 4 of 80136D78 names it, read to key 0
+80136D40	RuleTerm	3	thresholds of rule 5 of 80136D78, past the 5 read, names it, read to key 0
+80136D58	RuleTerm	4	weights of rule 5 of 80136D78, past the 5 read, names it, read to key 0
+80136D78	Rule	8	aiSelectRuleAction call at 800EB9E8 reads rules to action 0 or 5, entries 6 to 8 are the same table past the 5 read
+80136DD8	RuleTerm	2	thresholds of rule 0 of 80136ED8 names it, read to key 0
+80136DE8	RuleTerm	2	thresholds of rule 1 of 80136ED8 names it, read to key 0
+80136DF8	RuleTerm	3	thresholds of rule 2 of 80136ED8 names it, read to key 0
+80136E10	RuleTerm	4	weights of rule 2 of 80136ED8 names it, read to key 0
+80136E30	RuleTerm	3	thresholds of rule 3 of 80136ED8 names it, read to key 0
+80136E48	RuleTerm	4	weights of rule 3 of 80136ED8 names it, read to key 0
+80136E68	RuleTerm	3	thresholds of rule 4 of 80136ED8 names it, read to key 0
+80136E80	RuleTerm	4	weights of rule 4 of 80136ED8 names it, read to key 0
+80136EA0	RuleTerm	3	thresholds of rule 5 of 80136ED8, past the 5 read, names it, read to key 0
+80136EB8	RuleTerm	4	weights of rule 5 of 80136ED8, past the 5 read, names it, read to key 0
+80136ED8	Rule	8	aiSelectRuleAction call at 800EBA58 reads rules to action 0 or 5, entries 6 to 8 are the same table past the 5 read
+80136F38	RuleTerm	2	thresholds of rule 0 of 80137038 names it, read to key 0
+80136F48	RuleTerm	2	thresholds of rule 1 of 80137038 names it, read to key 0
+80136F58	RuleTerm	3	thresholds of rule 2 of 80137038 names it, read to key 0
+80136F70	RuleTerm	4	weights of rule 2 of 80137038 names it, read to key 0
+80136F90	RuleTerm	3	thresholds of rule 3 of 80137038 names it, read to key 0
+80136FA8	RuleTerm	4	weights of rule 3 of 80137038 names it, read to key 0
+80136FC8	RuleTerm	3	thresholds of rule 4 of 80137038 names it, read to key 0
+80136FE0	RuleTerm	4	weights of rule 4 of 80137038 names it, read to key 0
+80137000	RuleTerm	3	thresholds of rule 5 of 80137038, past the 5 read, names it, read to key 0
+80137018	RuleTerm	4	weights of rule 5 of 80137038, past the 5 read, names it, read to key 0
+80137038	Rule	8	aiSelectRuleAction call at 800EBAC8 reads rules to action 0 or 5, entries 6 to 8 are the same table past the 5 read
+80137098	CallbackDescriptor	4	D_80137888[16] points here, aiRunQueuedActions and aiPushAction read these records
+801370D8	RuleTerm	2	thresholds of rule 0 of 801370E8 names it, read to key 0
+801370E8	Rule	2	aiSelectRuleAction call at 800EBB68 reads rules to action 0 or 5
+80137100	CallbackDescriptor	3	D_80137888[17] points here, aiRunQueuedActions and aiPushAction read these records
+80137130	CallbackDescriptor	3	D_80137888[18] points here, aiRunQueuedActions and aiPushAction read these records
+80137160	CallbackDescriptor	5	D_80137888[19] points here, aiRunQueuedActions and aiPushAction read these records
+801371B0	RuleTerm	2	thresholds of rule 0 of 801371D0 names it, read to key 0
+801371C0	RuleTerm	2	thresholds of rule 1 of 801371D0 names it, read to key 0
+801371D0	Rule	4	aiSelectRuleAction call at 800EBC2C reads rules to action 0 or 5
+80137200	RuleTerm	2	thresholds of rule 0 of 80137210 names it, read to key 0
+80137210	Rule	2	aiSelectRuleAction call at 800EBC54 reads rules to action 0 or 5
+80137228	RuleTerm	2	thresholds of rule 0 of 80137248 names it, read to key 0
+80137238	RuleTerm	2	thresholds of rule 1 of 80137248 names it, read to key 0
+80137248	Rule	3	aiSelectRuleAction call at 800EBC7C reads rules to action 0 or 5
+8013726C	RuleTerm	2	thresholds of rule 0 of 8013728C names it, read to key 0
+8013727C	RuleTerm	2	thresholds of rule 1 of 8013728C names it, read to key 0
+8013728C	Rule	3	aiSelectRuleAction call at 800EBCA4 reads rules to action 0 or 5
+801372B0	CallbackDescriptor	5	D_80137888[20] points here, aiRunQueuedActions and aiPushAction read these records
+80137300	RuleTerm	2	thresholds of rule 0 of 80137310 names it, read to key 0
+80137310	Rule	3	aiSelectRuleAction call at 800EBCCC reads rules to action 0 or 5
+80137334	RuleTerm	2	thresholds of rule 0 of 80137354 names it, read to key 0
+80137344	RuleTerm	2	thresholds of rule 1 of 80137354 names it, read to key 0
+80137354	Rule	3	aiSelectRuleAction call at 800EBD14 reads rules to action 0 or 5
+80137378	RuleTerm	2	thresholds of rule 0 of 80137398 names it, read to key 0
+80137388	RuleTerm	2	thresholds of rule 1 of 80137398 names it, read to key 0
+80137398	Rule	3	aiSelectRuleAction call at 800EBD5C reads rules to action 0 or 5
+801373BC	CallbackDescriptor	5	D_80137888[21] points here, aiRunQueuedActions and aiPushAction read these records
+8013740C	RuleTerm	2	thresholds of rule 0 of 8013741C names it, read to key 0
+8013741C	Rule	3	aiSelectRuleAction call at 800EBDC4 reads rules to action 0 or 5
+80137440	RuleTerm	2	thresholds of rule 0 of 80137460 names it, read to key 0
+80137450	RuleTerm	2	thresholds of rule 1 of 80137460 names it, read to key 0
+80137460	Rule	3	aiSelectRuleAction call at 800EBE0C reads rules to action 0 or 5
+80137484	RuleTerm	2	thresholds of rule 0 of 801374A4 names it, read to key 0
+80137494	RuleTerm	2	thresholds of rule 1 of 801374A4 names it, read to key 0
+801374A4	Rule	3	aiSelectRuleAction call at 800EBE54 reads rules to action 0 or 5
+801374C8	CallbackDescriptor	4	D_80137888[22] points here, aiRunQueuedActions and aiPushAction read these records
+80137508	RuleTerm	2	thresholds of rule 0 of 80137518 names it, read to key 0
+80137518	Rule	3	aiSelectRuleAction call at 800EBEBC reads rules to action 0 or 5
+8013753C	RuleTerm	2	thresholds of rule 0 of 8013755C names it, read to key 0
+8013754C	RuleTerm	2	thresholds of rule 1 of 8013755C names it, read to key 0
+8013755C	Rule	3	aiSelectRuleAction call at 800EBF38 reads rules to action 0 or 5
+80137580	RuleTerm	2	thresholds of rule 0 of 801375A0 names it, read to key 0
+80137590	RuleTerm	2	thresholds of rule 1 of 801375A0 names it, read to key 0
+801375A0	Rule	3	aiSelectRuleAction call at 800EBFB4 reads rules to action 0 or 5
+801375C4	CallbackDescriptor	4	D_80137888[23] points here, aiRunQueuedActions and aiPushAction read these records
+80137604	RuleTerm	2	thresholds of rule 0 of 80137614 names it, read to key 0
+80137614	Rule	3	aiSelectRuleAction call at 800EBFDC reads rules to action 0 or 5
+80137638	RuleTerm	2	thresholds of rule 0 of 80137648 names it, read to key 0
+80137648	Rule	2	aiSelectRuleAction call at 800EC024 reads rules to action 0 or 5
+80137660	RuleTerm	2	thresholds of rule 0 of 80137670 names it, read to key 0
+80137670	Rule	2	aiSelectRuleAction call at 800EC06C reads rules to action 0 or 5
+80137688	CallbackDescriptor	2	D_80137888[24] points here, aiRunQueuedActions and aiPushAction read these records
+801376A8	CallbackDescriptor	5	D_80137888[25] points here, aiRunQueuedActions and aiPushAction read these records
+801376F8	RuleTerm	2	thresholds of rule 0 of 80137708 names it, read to key 0
+80137708	Rule	2	aiSelectRuleAction call at 800EC10C reads rules to action 0 or 5
+80137720	RuleTerm	2	thresholds of rule 0 of 80137730 names it, read to key 0
+80137730	Rule	2	aiSelectRuleAction call at 800EC160 reads rules to action 0 or 5
+80137748	RuleTerm	2	thresholds of rule 0 of 80137758 names it, read to key 0
+80137758	Rule	2	aiSelectRuleAction call at 800EC1B4 reads rules to action 0 or 5
+80137770	CallbackDescriptor	5	D_80137888[26] points here, aiRunQueuedActions and aiPushAction read these records
+801377C0	RuleTerm	2	thresholds of rule 0 of 801377D0 names it, read to key 0
+801377D0	Rule	2	aiSelectRuleAction call at 800EC250 reads rules to action 0 or 5
+801377E8	RuleTerm	2	thresholds of rule 0 of 801377F8 names it, read to key 0
+801377F8	Rule	2	aiSelectRuleAction call at 800EC2A4 reads rules to action 0 or 5
+80137810	RuleTerm	2	thresholds of rule 0 of 80137820 names it, read to key 0
+80137820	Rule	2	aiSelectRuleAction call at 800EC2F8 reads rules to action 0 or 5
+80137838	CallbackDescriptor	3	D_80137888[27] points here, aiRunQueuedActions and aiPushAction read these records
+80137868	CallbackDescriptor	2	D_80137888[28] points here, aiRunQueuedActions and aiPushAction read these records
+80137888	p	29	aiPushAction and aiQueueRunUntil index this pointer table by action kind
 80137900	s32	1	every access (sw at 800EC5CC) has this width
 80137904	s32	1	every access (sw at 800EC384) has this width
 80137908	s32	1	every access (sw at 800ECAF0) has this width
 8013790C	s32	1	every access (lw at 800EC404) has this width
 80137940	p	63	code at 800EDB94 takes its address, each word is an address
-80137A3C	p	1	the pointer at 80138F74 names it, each word is an address
-80137C7C	p	1	the pointer at 80138F64 names it, each word is an address
-80137D3C	p	1	the pointer at 80138F44 names it, each word is an address
-80137DFC	p	1	the pointer at 80138F48 names it, each word is an address
-80137EBC	p	1	the pointer at 80138F4C names it, each word is an address
-80137F7C	p	1	the pointer at 80138F50 names it, each word is an address
-8013803C	p	1	the pointer at 80138F54 names it, each word is an address
-801380FC	p	1	the pointer at 80138F58 names it, each word is an address
-801381BC	p	1	the pointer at 80138F84 names it, each word is an address
-8013827C	p	1	the pointer at 80138F78 names it, each word is an address
-8013833C	p	1	the pointer at 80138F7C names it, each word is an address
-801383FC	p	1	the pointer at 80138F68 names it, each word is an address
-801384BC	p	1	the pointer at 80138F6C names it, each word is an address
-8013857C	p	1	the pointer at 80138F70 names it, each word is an address
-8013863C	p	1	the pointer at 80138F80 names it, each word is an address
-801386FC	p	1	the pointer at 80138F3C names it, each word is an address
-801387BC	p	1	the pointer at 80138F60 names it, each word is an address
-8013887C	p	1	the pointer at 80138F88 names it, each word is an address
-8013893C	p	1	the pointer at 80138F8C names it, each word is an address
-801389FC	p	1	the pointer at 80138F90 names it, each word is an address
-80138ABC	p	1	the pointer at 80138F94 names it, each word is an address
-80138B7C	p	1	the pointer at 80138F98 names it, each word is an address
-80138C3C	p	1	the pointer at 80138F9C names it, each word is an address
-80138CFC	p	1	the pointer at 80138FA0 names it, each word is an address
-80138DBC	p	1	the pointer at 80138FA4 names it, each word is an address
-80138E7C	p	1	the pointer at 80138FA8 names it, each word is an address
+80137A3C	EffectScriptStep	15	D_80138F3C[14] points here, effectRunScript reads to handler 0 or the next script
+80137BBC	EffectScriptStep	1	D_80138F3C[1] points here, effectRunScript reads to handler 0 or the next script
+80137C7C	EffectScriptStep	3	D_80138F3C[10] points here, effectRunScript reads to handler 0 or the next script
+80137D3C	EffectScriptStep	2	D_80138F3C[2] points here, effectRunScript reads to handler 0 or the next script
+80137DFC	EffectScriptStep	2	D_80138F3C[3] points here, effectRunScript reads to handler 0 or the next script
+80137EBC	EffectScriptStep	2	D_80138F3C[4] points here, effectRunScript reads to handler 0 or the next script
+80137F7C	EffectScriptStep	2	D_80138F3C[5] points here, effectRunScript reads to handler 0 or the next script
+8013803C	EffectScriptStep	2	D_80138F3C[6] points here, effectRunScript reads to handler 0 or the next script
+801380FC	EffectScriptStep	2	D_80138F3C[7] points here, effectRunScript reads to handler 0 or the next script
+801381BC	EffectScriptStep	2	D_80138F3C[18] points here, effectRunScript reads to handler 0 or the next script
+8013827C	EffectScriptStep	2	D_80138F3C[15] points here, effectRunScript reads to handler 0 or the next script
+8013833C	EffectScriptStep	2	D_80138F3C[16] points here, effectRunScript reads to handler 0 or the next script
+801383FC	EffectScriptStep	3	D_80138F3C[11] points here, effectRunScript reads to handler 0 or the next script
+801384BC	EffectScriptStep	3	D_80138F3C[12] points here, effectRunScript reads to handler 0 or the next script
+8013857C	EffectScriptStep	3	D_80138F3C[13] points here, effectRunScript reads to handler 0 or the next script
+8013863C	EffectScriptStep	3	D_80138F3C[17] points here, effectRunScript reads to handler 0 or the next script
+801386FC	EffectScriptStep	16	D_80138F3C[0] points here, effectRunScript reads to handler 0 or the next script
+801387BC	EffectScriptStep	9	D_80138F3C[9] points here, effectRunScript reads to handler 0 or the next script
+8013887C	EffectScriptStep	3	D_80138F3C[19] points here, effectRunScript reads to handler 0 or the next script
+8013893C	EffectScriptStep	14	D_80138F3C[20] points here, effectRunScript reads to handler 0 or the next script
+801389FC	EffectScriptStep	2	D_80138F3C[21] points here, effectRunScript reads to handler 0 or the next script
+80138ABC	EffectScriptStep	2	D_80138F3C[22] points here, effectRunScript reads to handler 0 or the next script
+80138B7C	EffectScriptStep	2	D_80138F3C[23] points here, effectRunScript reads to handler 0 or the next script
+80138C3C	EffectScriptStep	3	D_80138F3C[24] points here, effectRunScript reads to handler 0 or the next script
+80138CFC	EffectScriptStep	2	D_80138F3C[25] points here, effectRunScript reads to handler 0 or the next script
+80138DBC	EffectScriptStep	6	D_80138F3C[26] points here, effectRunScript reads to handler 0 or the next script
+80138E7C	EffectScriptStep	5	D_80138F3C[27] points here, effectRunScript reads to handler 0 or the next script
 80138F3C	p	28	code at 800ED9BC takes its address, each word is an address
 80138FBC	s32	1	every access (lw at 800ED8E8) has this width
+80138FC0	u8	4	D_80139048[8] points here, colorLerpRgba reads 4 color bytes
+80138FC4	u8	4	D_80139048[7] points here, colorLerpRgba reads 4 color bytes
+80138FC8	u8	4	D_80139048[0] points here, colorLerpRgba reads 4 color bytes
+80138FCC	u8	4	D_80139048[1] points here, colorLerpRgba reads 4 color bytes
+80138FD0	u8	4	D_80139048[18] points here, colorLerpRgba reads 4 color bytes
+80138FD4	u8	4	D_80139048[16] points here, colorLerpRgba reads 4 color bytes
+80138FD8	u8	4	D_80139048[24] points here, colorLerpRgba reads 4 color bytes
+80138FDC	u8	4	D_80139048[2] points here, colorLerpRgba reads 4 color bytes
+80138FE0	u8	4	D_80139048[22] points here, colorLerpRgba reads 4 color bytes
+80138FE4	u8	4	D_80139048[19] points here, colorLerpRgba reads 4 color bytes
+80138FE8	u8	4	D_80139048[21] points here, colorLerpRgba reads 4 color bytes
+80138FEC	u8	4	D_80139048[3] points here, colorLerpRgba reads 4 color bytes
+80138FF0	u8	4	D_80139048[15] points here, colorLerpRgba reads 4 color bytes
+80138FF4	u8	4	D_80139048[4] points here, colorLerpRgba reads 4 color bytes
+80138FF8	u8	4	D_80139048[5] points here, colorLerpRgba reads 4 color bytes
+80138FFC	u8	4	D_80139048[6] points here, colorLerpRgba reads 4 color bytes
+80139000	u8	4	D_80139048[9] points here, colorLerpRgba reads 4 color bytes
+80139004	u8	4	D_80139048[10] points here, colorLerpRgba reads 4 color bytes
+80139008	u8	4	D_80139048[11] points here, colorLerpRgba reads 4 color bytes
+8013900C	u8	4	D_80139048[12] points here, colorLerpRgba reads 4 color bytes
+80139010	u8	4	D_80139048[13] points here, colorLerpRgba reads 4 color bytes
+80139014	u8	4	D_80139048[14] points here, colorLerpRgba reads 4 color bytes
+80139018	u8	4	D_80139048[17] points here, colorLerpRgba reads 4 color bytes
+8013901C	u8	4	D_80139048[20] points here, colorLerpRgba reads 4 color bytes
+80139020	u8	4	D_80139048[23] points here, colorLerpRgba reads 4 color bytes
+80139024	u8	4	D_80139048[25] points here, colorLerpRgba reads 4 color bytes
+80139028	u8	4	D_80139048[26] points here, colorLerpRgba reads 4 color bytes
+8013902C	u8	4	D_80139048[27] points here, colorLerpRgba reads 4 color bytes
+80139030	u8	4	D_80139048[28] points here, colorLerpRgba reads 4 color bytes
+80139034	u8	4	D_80139048[29] points here, colorLerpRgba reads 4 color bytes
+80139038	u8	4	D_80139048[30] points here, colorLerpRgba reads 4 color bytes
+8013903C	u8	4	D_80139048[31] points here, colorLerpRgba reads 4 color bytes
+80139040	u8	4	D_80139048[32] points here, colorLerpRgba reads 4 color bytes
 80139048	p	33	code at 800EDECC takes its address, each word is an address
+801390CC	EffectProfileRecord	1	D_80137940[36] points here, the effect draw and spawn code reads these fields
+801390E0	EffectProfileRecord	1	D_80137940[37] points here, the effect draw and spawn code reads these fields
+801390F4	EffectProfileRecord	1	D_80137940[38] points here, the effect draw and spawn code reads these fields
+80139108	EffectProfileRecord	1	D_80137940[35] points here, the effect draw and spawn code reads these fields
+8013911C	EffectProfileRecord	1	D_80137940[32] points here, the effect draw and spawn code reads these fields
+80139130	EffectProfileRecord	1	D_80137940[33] points here, the effect draw and spawn code reads these fields
+80139144	EffectProfileRecord	1	D_80137940[34] points here, the effect draw and spawn code reads these fields
+80139158	EffectProfileRecord	1	D_80137940[18] points here, the effect draw and spawn code reads these fields
+8013916C	EffectProfileRecord	1	D_80137940[19] points here, the effect draw and spawn code reads these fields
+80139180	EffectProfileRecord	1	D_80137940[20] points here, the effect draw and spawn code reads these fields
+80139194	EffectProfileRecord	1	D_80137940[21] points here, the effect draw and spawn code reads these fields
+801391A8	EffectProfileRecord	1	D_80137940[22] points here, the effect draw and spawn code reads these fields
+801391BC	EffectProfileRecord	1	D_80137940[42] points here, the effect draw and spawn code reads these fields
+801391D0	EffectProfileRecord	1	D_80137940[0] points here, the effect draw and spawn code reads these fields
+801391E4	EffectProfileRecord	1	D_80137940[1] points here, the effect draw and spawn code reads these fields
+801391F8	EffectProfileRecord	1	D_80137940[2] points here, the effect draw and spawn code reads these fields
+8013920C	EffectProfileRecord	1	D_80137940[3] points here, the effect draw and spawn code reads these fields
+80139220	EffectProfileRecord	1	D_80137940[4] points here, the effect draw and spawn code reads these fields
+80139234	EffectProfileRecord	1	D_80137940[5] points here, the effect draw and spawn code reads these fields
+80139248	EffectProfileRecord	1	D_80137940[29] points here, the effect draw and spawn code reads these fields
+8013925C	EffectProfileRecord	1	D_80137940[30] points here, the effect draw and spawn code reads these fields
+80139270	EffectProfileRecord	1	D_80137940[31] points here, the effect draw and spawn code reads these fields
+80139284	EffectProfileRecord	1	D_80137940[6] points here, the effect draw and spawn code reads these fields
+80139298	EffectProfileRecord	1	D_80137940[7] points here, the effect draw and spawn code reads these fields
+801392AC	EffectProfileRecord	1	D_80137940[8] points here, the effect draw and spawn code reads these fields
+801392C0	EffectProfileRecord	1	D_80137940[9] points here, the effect draw and spawn code reads these fields
+801392D4	EffectProfileRecord	1	D_80137940[23] points here, the effect draw and spawn code reads these fields
+801392E8	EffectProfileRecord	1	D_80137940[10] points here, the effect draw and spawn code reads these fields
+801392FC	EffectProfileRecord	1	D_80137940[11] points here, the effect draw and spawn code reads these fields
+80139310	EffectProfileRecord	1	D_80137940[12] points here, the effect draw and spawn code reads these fields
+80139324	EffectProfileRecord	1	D_80137940[13] points here, the effect draw and spawn code reads these fields
+80139338	EffectProfileRecord	1	D_80137940[14] points here, the effect draw and spawn code reads these fields
+8013934C	EffectProfileRecord	1	D_80137940[27] points here, the effect draw and spawn code reads these fields
+80139360	EffectProfileRecord	1	D_80137940[28] points here, the effect draw and spawn code reads these fields
+80139374	EffectProfileRecord	1	D_80137940[15] points here, the effect draw and spawn code reads these fields
+80139388	EffectProfileRecord	1	D_80137940[16] points here, the effect draw and spawn code reads these fields
+8013939C	EffectProfileRecord	1	D_80137940[17] points here, the effect draw and spawn code reads these fields
+801393B0	EffectProfileRecord	1	D_80137940[39] points here, the effect draw and spawn code reads these fields
+801393C4	EffectProfileRecord	1	D_80137940[40] points here, the effect draw and spawn code reads these fields
+801393D8	EffectProfileRecord	1	D_80137940[41] points here, the effect draw and spawn code reads these fields
+801393EC	EffectProfileRecord	1	D_80137940[43] points here, the effect draw and spawn code reads these fields
+80139400	EffectProfileRecord	1	D_80137940[44] points here, the effect draw and spawn code reads these fields
+80139414	EffectProfileRecord	1	D_80137940[45] points here, the effect draw and spawn code reads these fields
+80139428	EffectProfileRecord	1	D_80137940[46] points here, the effect draw and spawn code reads these fields
+8013943C	EffectProfileRecord	1	D_80137940[47] points here, the effect draw and spawn code reads these fields
+80139450	EffectProfileRecord	1	D_80137940[48] points here, the effect draw and spawn code reads these fields
+80139464	EffectProfileRecord	1	D_80137940[49] points here, the effect draw and spawn code reads these fields
+80139478	EffectProfileRecord	1	D_80137940[50] points here, the effect draw and spawn code reads these fields
+8013948C	EffectProfileRecord	1	D_80137940[51] points here, the effect draw and spawn code reads these fields
+801394A0	EffectProfileRecord	1	D_80137940[52] points here, the effect draw and spawn code reads these fields
+801394B4	EffectProfileRecord	1	D_80137940[53] points here, the effect draw and spawn code reads these fields
+801394C8	EffectProfileRecord	1	D_80137940[54] points here, the effect draw and spawn code reads these fields
+801394DC	EffectProfileRecord	1	D_80137940[55] points here, the effect draw and spawn code reads these fields
+801394F0	EffectProfileRecord	1	D_80137940[56] points here, the effect draw and spawn code reads these fields
+80139504	EffectProfileRecord	1	D_80137940[57] points here, the effect draw and spawn code reads these fields
+80139518	EffectProfileRecord	1	D_80137940[58] points here, the effect draw and spawn code reads these fields
+8013952C	EffectProfileRecord	1	D_80137940[59] points here, the effect draw and spawn code reads these fields
+80139540	EffectProfileRecord	1	D_80137940[60] points here, the effect draw and spawn code reads these fields
+80139554	EffectProfileRecord	1	D_80137940[61] points here, the effect draw and spawn code reads these fields
+80139568	EffectProfileRecord	1	D_80137940[62] points here, the effect draw and spawn code reads these fields
 8013FFC0	f64	1	every access (ldc1 at 8011EEA8) has this width
 8013FFF4	s32	1	every access (sw at 8012266C) has this width
 8013FFF8	s32	1	every access (lw at 8011EE18) has this width
@@ -673,8 +1001,40 @@ vram	type	count	evidence
 80142CD0	s32	1	every access (lw at 8010CBE8) has this width
 80142CD5	u8	1	every access (sb at 8010CF1C) has this width
 80142CD6	u8	1	every access (sb at 8010CF14) has this width
-80142DEC	s32	1	every access (lw at 8007B328) has this width
-80142DF4	s32	1	every access (lw at 800F6BE8) has this width
+80142CF0	s16	4	the GameSettings at 801262F0 names it, gameSettingsMerge reads 4 of s16
+80142CF8	s16	4	the GameSettings at 80142E04 names it, gameSettingsMerge reads 4 of s16
+80142D00	s16	4	the GameSettings at 80142E94 names it, gameSettingsMerge reads 4 of s16
+80142D08	s16	4	the GameSettings at 80142F24 names it, gameSettingsMerge reads 4 of s16
+80142D10	s16	4	the GameSettings at 80142E04 names it, gameSettingsMerge reads 4 of s16
+80142D18	s16	4	the GameSettings at 80142E94 names it, gameSettingsMerge reads 4 of s16
+80142D20	s16	4	the GameSettings at 80142F24 names it, gameSettingsMerge reads 4 of s16
+80142D28	s16	4	the GameSettings at 801438A4 names it, gameSettingsMerge reads 4 of s16
+80142D30	s16	4	the GameSettings at 80143934 names it, gameSettingsMerge reads 4 of s16
+80142D38	s16	4	the GameSettings at 80144124 names it, gameSettingsMerge reads 4 of s16
+80142D40	s16	4	the GameSettings at 801441B4 names it, gameSettingsMerge reads 4 of s16
+80142D48	s16	4	the GameSettings at 80142E28 names it, gameSettingsMerge reads 4 of s16
+80142D50	s16	4	the GameSettings at 80142EB8 names it, gameSettingsMerge reads 4 of s16
+80142D58	s16	4	the GameSettings at 80142F48 names it, gameSettingsMerge reads 4 of s16
+80142D60	s16	4	the GameSettings at 801438C8 names it, gameSettingsMerge reads 4 of s16
+80142D68	s16	4	the GameSettings at 80143958 names it, gameSettingsMerge reads 4 of s16
+80142D70	s16	4	the GameSettings at 801439E8 names it, gameSettingsMerge reads 4 of s16
+80142D78	s16	4	the GameSettings at 80144148 names it, gameSettingsMerge reads 4 of s16
+80142D80	s16	4	the GameSettings at 801441D8 names it, gameSettingsMerge reads 4 of s16
+80142D88	s16	4	the GameSettings at 80144268 names it, gameSettingsMerge reads 4 of s16
+80142D90	s16	4	the GameSettings at 801449C8 names it, gameSettingsMerge reads 4 of s16
+80142D98	s16	4	the GameSettings at 80144A58 names it, gameSettingsMerge reads 4 of s16
+80142DA0	s16	4	the GameSettings at 80144AE8 names it, gameSettingsMerge reads 4 of s16
+80142DA8	s16	4	the GameSettings at 80143048 names it, gameSettingsMerge reads 4 of s16
+80142DB0	s16	4	the GameSettings at 801430D8 names it, gameSettingsMerge reads 4 of s16
+80142DB8	s16	4	the GameSettings at 80143168 names it, gameSettingsMerge reads 4 of s16
+80142DC0	s16	4	the GameSettings at 80142E28 names it, gameSettingsMerge reads 4 of s16
+80142DC8	s16	4	the GameSettings at 80142EB8 names it, gameSettingsMerge reads 4 of s16
+80142DD0	s16	4	the GameSettings at 80142F48 names it, gameSettingsMerge reads 4 of s16
+80142DE8	StageRecord	17	gameRunStageRequest indexes 17 records of 0x220 bytes (8007AE4C loops)
+80145208	GameSettings	1	gameStartStageFromMode copies these 36 bytes into a stage layer
+8014522C	GameSettings	1	gameStartStageFromMode copies these 36 bytes into a stage layer
+80145250	GameSettings	1	gameStartStageFromMode copies these 36 bytes into a stage layer
+80145274	GameSettings	1	gameStartStageFromMode copies these 36 bytes into a stage layer
 80145D60	u8	1	every access (lbu at 801105F8) has this width
 80145D70	s32	1	every access (lw at 80110FE8) has this width
 80145D80	s32	1	every access (lw at 80111924) has this width

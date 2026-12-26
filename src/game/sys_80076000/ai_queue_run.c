@@ -42,11 +42,7 @@ INCLUDE_RODATA("span_1000", D_800749A8);
 INCLUDE_DATA("span_1000", D_800749AC);
 #ifdef NON_MATCHING
 #include "game/ai_commands.h"
-
-typedef struct AiPlay {
-    s32 action;
-    f32 (*evaluate)(AiScoreContext *);
-} AiPlay;
+#include "game/data_records.h"
 
 typedef struct AiCandidate {
     u16 id;
@@ -388,16 +384,7 @@ void aiRunOpForPlayer(u16 arg0) {
     }
 }
 #ifdef NON_MATCHING
-typedef struct RuleTerm {
-    s32 key;
-    f32 value;
-} RuleTerm;
-
-struct Rule {
-    s32 action;
-    RuleTerm *thresholds;
-    RuleTerm *weights;
-};
+#include "game/data_records.h"
 
 s32 aiSelectRuleAction(void *context, struct Rule *rules) {
     s32 eligible[5];
