@@ -7,7 +7,7 @@ on:  # Generated file: every job calls ci/run
 permissions:
   contents: read
 env:
-  CAKEUNBAKE_REF: 4f8f1852c109372e7b6803eb176f58032c4a0eb9
+  CAKEUNBAKE_REF: 19f593f282cddbe89c6c169424b1b9ac236cb6d4
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -20,6 +20,11 @@ jobs:
           python-version: "3.12"
       - name: Pin the framework
         run: grep -q "CakeUnbakeFramework.git@${CAKEUNBAKE_REF}" requirements.txt
+      - name: Commit messages
+        run: python3 tools/tree_check.py --commits "$START" "$END"
+        env:
+          START: ${{ github.event.pull_request.base.sha || github.event.before }}
+          END: ${{ github.event.pull_request.head.sha || github.sha }}
       - run: sh ci/run check
       - name: Stage US objdiff report
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

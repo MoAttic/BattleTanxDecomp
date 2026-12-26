@@ -45,6 +45,11 @@ status`, `cakeunbake report`, `cakeunbake phase` and `cakeunbake lint`.
 The final exit status preserves lint failures. See the
 [baseline and counting rules](docs/Findings/FunctionCoverage.md).
 
+## License
+
+Every file here is CC0. Import CakeUnbakeFramework, which is under the GPL, and never copy its code into a file.
+`tools/tree_check.py` compares each Python file with the framework.
+
 ## Pull requests
 
 Run `make` before opening a pull request; every version must still match.

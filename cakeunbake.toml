@@ -1,6 +1,7 @@
 [project]
 name = "BattleTanx"
-plugin = "n64"
+console = "n64"
+languages = ["c", "asm"]
 
 [report]
 map_version = "us"

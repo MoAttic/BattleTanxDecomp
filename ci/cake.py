@@ -47,7 +47,7 @@ def data_segment():
 def draft_scores(rows, addresses):
     """Compare guarded objects at their mapped addresses, without linking them into the ROM."""
     config = project.load(Path.cwd())
-    program = load_program(plugin.load(config.plugin), config.versions[0])
+    program = load_program(plugin.load(config.console), config.versions[0])
     drafts = {row["module"] for row in rows if row["body"] == "draft"}
     objects = {path: Path("build/nmraw/us") / (path + ".o") for path in sorted(drafts)}
     if objects:

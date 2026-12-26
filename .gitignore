@@ -4,7 +4,8 @@
 /asm/
 /build/
 /roms/
-/tools/
+/tools/*
+!/tools/tree_check.py
 /local.mk
 *.z64
 *.n64

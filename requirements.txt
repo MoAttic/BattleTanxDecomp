@@ -1,3 +1,6 @@
 splat64[mips]==0.50.0
 spimdisasm==1.42.4
-cakeunbake @ git+https://github.com/MoAttic/CakeUnbakeFramework.git@4f8f1852c109372e7b6803eb176f58032c4a0eb9
+cakeunbake @ git+https://github.com/MoAttic/CakeUnbakeFramework.git@19f593f282cddbe89c6c169424b1b9ac236cb6d4
+cakeunbake-n64 @ git+https://github.com/MoAttic/CakeUnbakeFramework.git@19f593f282cddbe89c6c169424b1b9ac236cb6d4#subdirectory=plugins/consoles/n64
+cakeunbake-c @ git+https://github.com/MoAttic/CakeUnbakeFramework.git@19f593f282cddbe89c6c169424b1b9ac236cb6d4#subdirectory=plugins/languages/c
+cakeunbake-asm @ git+https://github.com/MoAttic/CakeUnbakeFramework.git@19f593f282cddbe89c6c169424b1b9ac236cb6d4#subdirectory=plugins/languages/asm
