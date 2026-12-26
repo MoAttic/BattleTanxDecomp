@@ -25,7 +25,7 @@ A matching decompilation of *BattleTanx* for the Nintendo 64.
 ## Dependencies
 
 <!-- dependencies -->
-- [CakeUnbakeFramework](https://github.com/MoAttic/CakeUnbakeFramework)
+- [CakeUnbake](https://github.com/MoAttic/CakeUnbake)
 - [GCC 2.7.2](https://github.com/decompals/mips-gcc-2.7.2)
 - [abumas](https://github.com/MoAttic/AbuMasN64)
 <!-- /dependencies -->

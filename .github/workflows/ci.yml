@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Pin the framework
-        run: grep -q "CakeUnbakeFramework.git@${CAKEUNBAKE_REF}" requirements.txt
+        run: grep -q "CakeUnbake.git@${CAKEUNBAKE_REF}" requirements.txt
       - name: Commit messages
         run: python3 tools/tree_check.py --commits "$START" "$END"
         env:

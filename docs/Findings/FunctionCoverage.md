@@ -4,7 +4,7 @@
 
 # Function Coverage
 
-CakeUnbakeFramework `148cbdb98222` read the US dump with the N64 plugin.
+CakeUnbake `148cbdb98222` read the US dump with the N64 plugin.
 The dig found 1,063 strings, 22 rows of hints and no confirmed source files.
 The reconstructed names follow [CodingScheme](CodingScheme).
 All 16 steps of `recipes/main.toml` report applied.

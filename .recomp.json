@@ -6,7 +6,7 @@
   "type": "decomp",
   "project": "BattleTanxDecomp",
   "status": "in-progress",
-  "toolchain": "CakeUnbakeFramework",
+  "toolchain": "CakeUnbake",
   "approach": "Matching C decompilation of the Nintendo 64 ROM using GCC 2.7.2 and IDO 7.1.",
   "original": {
     "region": "USA",

@@ -24,7 +24,7 @@ other paths in `local.mk`.
 
 ## CakeUnbake
 
-The matching Makefile needs no CakeUnbakeFramework helper. Its local passes are
+The matching Makefile needs no CakeUnbake helper. Its local passes are
 `ci/fill_data.py` and `ci/trim_text.py`, plus `ci/trim_rodata.py`.
 
 Make downloads the AbuMasN64 v0.5.0 release asset into `tools/abumas` and checks
@@ -47,7 +47,7 @@ The final exit status preserves lint failures. See the
 
 ## License
 
-Every file here is CC0. Import CakeUnbakeFramework, which is under the GPL, and never copy its code into a file.
+Every file here is CC0. Import CakeUnbake, which is under the GPL, and never copy its code into a file.
 `tools/tree_check.py` compares each Python file with the framework.
 
 ## Pull requests
