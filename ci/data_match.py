@@ -28,7 +28,7 @@ COLUMNS = ["vram", "type", "count", "evidence"]
 # C type, struct format and byte size of each plain element.
 SCALARS = {
     "u8": ("B", 1), "s8": ("b", 1), "u16": ("H", 2), "s16": ("h", 2), "u32": ("I", 4), "s32": ("i", 4),
-    "f32": ("f", 4), "f64": ("d", 8),
+    "f32": ("f", 4), "f64": ("d", 8), "u64": ("Q", 8),
 }
 IMAGE = re.compile(r"i4:(\d+)x(\d+)$")
 STRING_BYTES = re.compile(rb"[ -~\n\t]*$")
@@ -115,7 +115,7 @@ def number(raw, kind):
     if kind not in ("f32", "f64"):
         if kind.startswith("s"):
             return "(-2147483647 - 1)" if value == -0x80000000 else str(value)
-        return f"0x{value:X}" + ("U" if kind == "u32" else "")
+        return f"0x{value:X}" + {"u32": "U", "u64": "ULL"}.get(kind, "")
     for digits in range(1, 18):
         text = f"{value:.{digits}g}"
         if struct.pack(fmt, float(text)) == raw:

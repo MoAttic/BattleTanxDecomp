@@ -23,6 +23,7 @@ class Numbers(unittest.TestCase):
         self.assertEqual(number(struct.pack(">f", 0.1), "f32"), "0.1f")
         self.assertEqual(number(struct.pack(">i", -2147483648), "s32"), "(-2147483647 - 1)")
         self.assertEqual(number(b"\xff\xff", "s16"), "-1")
+        self.assertEqual(number(bytes(range(1, 9)), "u64"), "0x102030405060708ULL")
 
     def test_a_value_without_a_spelling_is_refused(self):
         with self.assertRaises(ValueError):

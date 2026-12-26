@@ -1,9 +1,11 @@
 vram	type	count	evidence
-80125550	s32	1	every access (lw at 800766A8) has this width
-80125554	s32	1	every access (lw at 80076704) has this width
-80125558	s32	1	every access (sw at 80076980) has this width
-80125568	s32	1	every access (sw at 80076990) has this width
+80125550	s32	16	the loop at 800766C8 walks 8 byte end and type pairs, the last end is FFFFFFFF
+801255A0	f32	72	D_80126128 and D_80126140 point at these 12 records of 24 bytes, cameraRebuildViewMatrix reads 6 words of each
+801256C0	f32	6	cameraSetEyeOffset takes its address, cameraRebuildViewMatrix reads 6 words
+801256D8	f32	6	cameraSetTargetOffset takes its address, cameraRebuildViewMatrix reads 6 words
+801256F0	f32	6	cameraSetEyeOffsetBlended takes its address, cameraRebuildViewMatrix reads 6 words
 80125710	s32	1	every access (sw at 80079B98) has this width
+80125714	u32	20	audio reads track i as words i and i + 1 from the word before D_80125718, to the next zero
 80125764	s32	1	every access (lw at 800795D0) has this width
 80125768	s32	1	every access (sw at 80079B14) has this width
 8012576C	s32	1	every access (sw at 80079B1C) has this width
@@ -34,10 +36,7 @@ vram	type	count	evidence
 801257C7	u8	1	every access (lbu at 8007E084) has this width
 801257C8	s32	1	every access (sw at 8007D530) has this width
 801257D0	s32	1	every access (sw at 8007E144) has this width
-801257E0	u8	1	every access (lbu at 80080504) has this width
-801257E1	u8	1	every access (lbu at 80080510) has this width
-801257E2	u8	1	every access (lbu at 8008051C) has this width
-801257E3	u8	1	every access (lbu at 800804F0) has this width
+801257E0	u8	16	the viewport loop at 80080504 reads 4 RGBA bytes per player, 4 players
 801257F0	u8	1	every access (lbu at 80080424) has this width
 801257F1	u8	1	every access (lbu at 800803FC) has this width
 801257F2	u8	1	every access (lbu at 8008041C) has this width
@@ -50,106 +49,22 @@ vram	type	count	evidence
 80125854	u8	1	every access (lbu at 80081A34) has this width
 8012585C	f32	1	every access (swc1 at 80081BA4) has this width
 80125860	gfx	15	code at 80085340 takes its address, state commands up to the next address
-8012596C	f32	1	every access (lwc1 at 80088D60) has this width
-801259DC	u8	1	every access (lbu at 80088D7C) has this width
-801259DD	u8	1	every access (lbu at 80088D88) has this width
-801259DE	u8	1	every access (lbu at 80088D94) has this width
-80125A30	s16	1	every access (lh at 80086B08) has this width
-80125A68	s32	1	every access (sw at 800865EC) has this width
-80125A6C	s32	1	every access (sw at 8008674C) has this width
-80125A70	s32	1	every access (lw at 800DDA78) has this width
-80125A74	s32	1	every access (lw at 800DDA8C) has this width
-80125A78	s32	1	every access (sw at 800865FC) has this width
-80125A7C	s32	1	every access (sw at 8008675C) has this width
-80125A80	s32	1	every access (sw at 800868AC) has this width
-80125A84	s32	1	every access (sw at 800869CC) has this width
-80125A88	s32	1	every access (sw at 8008660C) has this width
-80125A8C	s32	1	every access (sw at 8008676C) has this width
-80125A90	s32	1	every access (sw at 800868BC) has this width
-80125A94	s32	1	every access (sw at 800869DC) has this width
-80125A98	s32	1	every access (sw at 8008661C) has this width
-80125A9C	s32	1	every access (sw at 8008677C) has this width
-80125AA0	s32	1	every access (sw at 800868CC) has this width
-80125AA4	s32	1	every access (sw at 800869EC) has this width
-80125AA8	s32	1	every access (sw at 8008662C) has this width
-80125AAC	s32	1	every access (sw at 8008678C) has this width
-80125AB0	s32	1	every access (sw at 800868DC) has this width
-80125AB4	s32	1	every access (sw at 800869FC) has this width
-80125AB8	s32	1	every access (sw at 8008663C) has this width
-80125ABC	s32	1	every access (sw at 8008679C) has this width
-80125AC0	s32	1	every access (sw at 800868EC) has this width
-80125AC4	s32	1	every access (sw at 80086A0C) has this width
-80125AC8	s32	1	every access (sw at 8008664C) has this width
-80125ACC	s32	1	every access (sw at 800867AC) has this width
-80125AD0	s32	1	every access (sw at 800868FC) has this width
-80125AD4	s32	1	every access (sw at 80086A1C) has this width
-80125AD8	s32	1	every access (sw at 8008665C) has this width
-80125ADC	s32	1	every access (sw at 800867BC) has this width
-80125AE0	s32	1	every access (sw at 8008690C) has this width
-80125AE4	s32	1	every access (sw at 80086A2C) has this width
-80125AE8	s32	1	every access (sw at 8008666C) has this width
-80125AEC	s32	1	every access (sw at 800867CC) has this width
-80125AF0	s32	1	every access (sw at 8008691C) has this width
-80125AF4	s32	1	every access (sw at 80086A3C) has this width
-80125AF8	s32	1	every access (sw at 8008667C) has this width
-80125AFC	s32	1	every access (sw at 800867DC) has this width
-80125B00	s32	1	every access (sw at 8008692C) has this width
-80125B04	s32	1	every access (sw at 80086A4C) has this width
-80125B08	s32	1	every access (sw at 8008668C) has this width
-80125B0C	s32	1	every access (sw at 800867EC) has this width
-80125B10	s32	1	every access (sw at 8008693C) has this width
-80125B14	s32	1	every access (sw at 80086A5C) has this width
-80125B18	s32	1	every access (sw at 8008669C) has this width
-80125B1C	s32	1	every access (sw at 800867FC) has this width
-80125B20	s32	1	every access (sw at 8008694C) has this width
-80125B24	s32	1	every access (sw at 80086A6C) has this width
-80125B28	s32	1	every access (sw at 800866AC) has this width
-80125B2C	s32	1	every access (sw at 8008680C) has this width
-80125B30	s32	1	every access (sw at 8008695C) has this width
-80125B34	s32	1	every access (sw at 80086A7C) has this width
-80125B38	s32	1	every access (sw at 800866BC) has this width
-80125B3C	s32	1	every access (sw at 8008681C) has this width
-80125B40	s32	1	every access (sw at 8008696C) has this width
-80125B44	s32	1	every access (sw at 80086A8C) has this width
-80125B48	s32	1	every access (sw at 800866CC) has this width
-80125B4C	s32	1	every access (sw at 8008682C) has this width
-80125B50	s32	1	every access (sw at 8008697C) has this width
-80125B54	s32	1	every access (sw at 80086A9C) has this width
-80125B58	s32	1	every access (sw at 800866DC) has this width
-80125B5C	s32	1	every access (sw at 8008683C) has this width
-80125B60	s32	1	every access (sw at 8008698C) has this width
-80125B64	s32	1	every access (sw at 80086AAC) has this width
-80125B68	s32	1	every access (sw at 800866EC) has this width
-80125B6C	s32	1	every access (sw at 8008684C) has this width
-80125B70	s32	1	every access (sw at 8008699C) has this width
-80125B74	s32	1	every access (sw at 80086ABC) has this width
-80125B78	s32	1	every access (sw at 800866FC) has this width
-80125B7C	s32	1	every access (sw at 8008685C) has this width
-80125B80	s32	1	every access (sw at 800869AC) has this width
-80125B84	s32	1	every access (sw at 80086ACC) has this width
-80125BE8	s32	1	every access (sw at 8008670C) has this width
-80125BEC	s32	1	every access (sw at 8008686C) has this width
-80125BF0	s32	1	every access (sw at 800869BC) has this width
-80125BF4	s32	1	every access (sw at 80086ADC) has this width
-80125BF8	s32	1	every access (sw at 8008671C) has this width
-80125BFC	s32	1	every access (sw at 8008687C) has this width
-80125C08	s32	1	every access (sw at 8008672C) has this width
-80125C0C	s32	1	every access (sw at 8008688C) has this width
-80125C18	s32	1	every access (sw at 8008673C) has this width
-80125C1C	s32	1	every access (sw at 8008689C) has this width
+801258D8	gfx	15	gfxListPatchApply compares each command with 15 patterns from here
+8012596C	f32	28	levelLoadAndInit indexes by stage, 28 stages
+801259DC	u8	84	levelLoadAndInit reads an RGB triple per stage, 28 stages
+80125A30	s16	28	viewDistanceLimit indexes by stage, 28 stages
+80125A68	u32	112	levelAssetRangesInit fills 28 RomAsset records of 4 words, levelLoadAndInit indexes them
 80125C40	s32	1	every access (lw at 8008ADA4) has this width
-80125CD0	s32	1	every access (lw at 8008D37C) has this width
-80125CE0	s32	1	every access (lw at 800910B0) has this width
+80125C44	u8	138	effectUpdateAllLists reads [mode][46] and its callers pass modes 0, 1 and 2
+80125CD0	s32	4	randomNext() & 3 indexes it (lw at 8008D37C)
+80125CE0	s32	23	effectDrawTargetModel indexes by pickup kind, stringBuffer802D5BA0Clear clears 23 weights
 80125D40	s32	1	every access (sw at 80093D34) has this width
 80125D44	s32	1	every access (sw at 80093D3C) has this width
-80125E60	s32	1	every access (lw at 80096B8C) has this width
-80125E64	s32	1	every access (lw at 80096CB0) has this width
-80125E68	s32	1	every access (lw at 80096C48) has this width
-80125E6C	s32	1	every access (lw at 80096BE0) has this width
+80125D50	u32	68	controllerGetPreset returns records of 68 bytes, 4 records end at the next named address
+80125E60	s32	20	the input loop at 80096B8C indexes 20 byte records, 4 records end at D_80125EB0
 80125EB0	s32	1	every access (lw at 80096B18) has this width
-80125EC0	u8	1	every access (lbu at 80098864) has this width
-80125EC3	u8	1	every access (lbu at 8009888C) has this width
-80125ED4	u8	1	every access (lbu at 80098820) has this width
+80125EC0	u8	17	unitFireWeapon indexes by weapon kind, CombatUnit.ammo has 17 kinds
+80125ED4	u8	17	unitFireWeapon indexes by weapon kind, CombatUnit.ammo has 17 kinds
 80125EF0	f32	1	every access (lwc1 at 80097540) has this width
 80125EF4	f32	1	every access (lwc1 at 800975C0) has this width
 80125EF8	f32	1	every access (lwc1 at 8009763C) has this width
@@ -162,22 +77,25 @@ vram	type	count	evidence
 80125F18	f32	1	every access (lwc1 at 800974E4) has this width
 80125F1C	f32	1	every access (lwc1 at 80097564) has this width
 80125F20	f32	1	every access (lwc1 at 800975E0) has this width
-80125F24	str	1	code at 800974F4 takes its address, printable and terminated
-80125F94	f32	1	every access (lwc1 at 8009B9D4) has this width
+80125F24	f32	1	unitSpawnDeathEffectSlot loads it with lwc1
+80125F28	f32	1	unitSpawnDeathEffectSlot loads it with lwc1
+80125F2C	f32	1	unitSpawnDeathEffectSlot loads it with lwc1
+80125F94	f32	3	soundSetPitch calls index it by unit kind, 3 words to the next named address
 80125FA0	s32	1	every access (lw at 800979D4) has this width
-80125FB0	s32	1	every access (lw at 800A0E1C) has this width
-80125FC8	s16	1	every access (lh at 800A1A3C) has this width
-80125FD0	s32	1	every access (lw at 800A1D60) has this width
-80125FD4	s32	1	every access (lw at 800A1D6C) has this width
-80125FD8	s32	1	every access (lw at 800A1D78) has this width
-80126010	u16	1	every access (lhu at 800A15E0) has this width
-80126018	f32	1	every access (lwc1 at 800A0F70) has this width
-80126038	f32	1	every access (lwc1 at 800A0D8C) has this width
-80126048	s32	1	every access (lw at 800A2690) has this width
-80126058	s32	1	every access (lw at 800A1C04) has this width
-80126068	f32	1	every access (lwc1 at 800A1C24) has this width
+80125FB0	s32	4	effectKind1BUpdate indexes it by size variant, 4 entries to the next table
+80125FC0	s16	4	effectKind1BUpdate indexes it by size variant, 4 entries to the next table
+80125FC8	s16	4	effectKind1BUpdate indexes it by size variant, 4 entries to the next table
+80125FD0	f32	12	effectKind1BUpdate copies a 12 byte vector per size variant, 4 variants
+80126000	s32	4	effectKind1BUpdate indexes it by size variant, 4 entries to the next table
+80126010	u16	4	effectKind1BUpdate indexes it by size variant, 4 entries to the next table
+80126018	f32	4	effectKind1BUpdate indexes it by size variant, 4 entries to the next table
+80126028	s32	4	effectKind1BUpdate indexes it by size variant, 4 entries to the next table
+80126038	f32	4	effectKind1BUpdate indexes it by size variant, 4 entries to the next table
+80126048	s32	4	effectKind1BUpdate indexes it by size variant, 4 entries to the next table
+80126058	s32	4	effectKind1BUpdate indexes it by size variant, 4 entries to the next table
+80126068	f32	5	effectKind1BUpdate indexes it by the effect byte at 0xE, 5 words to the next name
 8012607C	u8	1	every access (lbu at 800A1570) has this width
-80126080	f32	1	every access (lwc1 at 800A18C0) has this width
+80126080	f32	5	effectKind1BUpdate indexes it by refCountGet, 5 floats before bytes no code reads
 801260A0	u8	1	every access (lbu at 80087E44) has this width
 801260A1	u8	1	every access (lbu at 800A3018) has this width
 801260A2	u8	1	every access (addiu at 800A2F98) has this width
@@ -186,31 +104,27 @@ vram	type	count	evidence
 801260A5	u8	1	every access (lbu at 80092A08) has this width
 801260A6	u8	1	every access (lbu at 80092A18) has this width
 801260A7	u8	1	every access (lbu at 80092A28) has this width
-801260A8	s16	1	every access (lh at 800A5230) has this width
+801260A8	s16	40	playerShowTimedMessage indexes by message, PlayerRecord.messageTicks has 40
 80126114	u16	1	every access (sh at 800A3874) has this width
 80126116	u8	1	every access (sb at 800A3830) has this width
 80126128	p	6	code at 800A3C28 takes its address, each word is an address
-80126140	p	5	code at 800A3C4C takes its address, each word is an address
-80126154	p	29	code at 80101FF0 takes its address, each word is an address
-801261EC	p	29	code at 80102018 takes its address, each word is an address
-80126290	u8	1	every access (lbu at 800A6124) has this width
-80126291	u8	1	every access (lbu at 800A6134) has this width
-80126292	u8	1	every access (lbu at 800A6144) has this width
-801262C0	s32	1	every access (lw at 800A624C) has this width
-801262C4	s32	1	every access (sw at 800D6BA4) has this width
+80126140	p	6	playerCameraAttachToUnit reads [2][3] camera offset pointers
+80126158	p	37	hudDrawCornerMessage reads D_80126154[message], runs to the second table
+801261EC	p	39	hudDrawCornerMessage reads the second line of each message, to the last pointer
+80126290	u8	44	gameInitPlayersFromState reads 3 bytes of 4 byte color entry i, 11 entries
+801262C0	s32	4	controllerSetupScreenDraw writes one per player, 4 players
 801262D0	s32	1	every access (sw at 800A6020) has this width
 801262D4	s32	1	every access (lw at 800A6640) has this width
 801262D8	SelectionEntry	14	tableEntry72Get indexes 72 byte entries, 14 end at the text at 801266C8
-801266D0	f32	1	every access (lwc1 at 800A6EC0) has this width
-801266D4	f32	1	every access (lwc1 at 800A6EB0) has this width
+801266D0	f32	8	effectNodeRelease reads x and z of 8 byte offset i, 4 entries to D_801266F0
 801266F0	u8	1	every access (lbu at 800A6F8C) has this width
 801266F4	s32	1	every access (lw at 800A695C) has this width
 80126700	f32	1	every access (lwc1 at 800A7990) has this width
 80126704	f32	1	every access (lwc1 at 800A7ACC) has this width
 80126710	s32	1	every access (sw at 800A9270) has this width
 80126714	s32	1	every access (lw at 8007ABB8) has this width
-80126718	u8	1	every access (addiu at 800A9754) has this width
-80126724	u8	1	every access (lbu at 800A95A4) has this width
+80126718	u8	16	the save screen compares 16 name bytes with each note
+80126728	u8	4	pakCreateFile takes it as the 4 byte extension name
 8012672C	u16	1	every access (lhu at 800A9730) has this width
 80126730	s32	1	every access (lw at 800A9738) has this width
 80126770	gfx	13	code at 800AA424 takes its address
@@ -349,14 +263,12 @@ vram	type	count	evidence
 80133E80	str	1	code at 800C497C takes its address, printable and terminated
 80133FAC	str	1	code at 800C54A0 takes its address, printable and terminated
 80133FE0	u16	1	every access (lhu at 800C5FC8) has this width
-80134010	s32	1	every access (lw at 800C63DC) has this width
-80134020	s32	1	every access (lw at 8007B7EC) has this width
-80134024	s32	1	every access (lw at 8007B7F4) has this width
-80134028	s32	1	every access (lw at 8007B7FC) has this width
-8013402C	s32	1	every access (lw at 8007B804) has this width
-80134030	s32	1	every access (lw at 800C75C0) has this width
-80134058	s32	1	every access (lw at 800C8180) has this width
-80134080	s32	1	every access (lw at 800C8174) has this width
+80133FE4	s32	10	digitScreenRun indexes it by tank choice, 10 choices
+80134010	s32	4	one tank choice per player, 4 players
+80134020	s32	4	one tank id per player, 4 players
+80134030	s32	10	digitScreenDraw indexes it by tank choice, choices are 0 to 9
+80134058	u32	10	menuLoadBundleForDigit reads a ROM start per tank choice
+80134080	u32	10	menuLoadBundleForDigit reads a ROM end per tank choice
 801340A8	str	1	the pointer at 80134960 names it, printable and terminated
 80134184	str	1	the pointer at 80134964 names it, printable and terminated
 8013425C	str	1	the pointer at 80134968 names it, printable and terminated
@@ -368,18 +280,24 @@ vram	type	count	evidence
 80134794	str	1	the pointer at 80134980 names it, printable and terminated
 8013487C	str	1	the pointer at 80134984 names it, printable and terminated
 80134960	p	10	code at 800C7BC0 takes its address, each word is an address
-80134988	f32	1	every access (lwc1 at 800C7120) has this width
-8013498C	f32	1	every access (lwc1 at 800C7180) has this width
-80134990	f32	1	every access (lwc1 at 800C71E0) has this width
-80134994	f32	1	every access (lwc1 at 800C7240) has this width
-80134A28	s32	1	every access (lw at 800C63EC) has this width
-80134A50	s32	1	every access (lw at 800C6534) has this width
+80134988	f32	40	digitScreenDraw reads 4 stat floats per tank choice, 10 choices
+80134A28	s32	10	digitScreenDraw indexes it by tank choice, choices are 0 to 9
+80134A50	s32	10	digitScreenDraw indexes it by tank choice, choices are 0 to 9
+80134A80	s32	10	menuRunSelectionScreen indexes it by tank choice, choices are 0 to 9
 80134AA8	s32	1	every access (sw at 800C823C) has this width
 80134AAC	p	10	code at 800C9594 takes its address, each word is an address
-80134AD4	s32	1	every access (lw at 800C9094) has this width
-80134AFC	s32	1	every access (lw at 800C91C0) has this width
-80134B88	s32	1	every access (lw at 800CA900) has this width
-80134BB0	s32	1	every access (lw at 800CA8F4) has this width
+80134AD4	s32	10	screenDraw03Menu indexes it by tank choice, choices are 0 to 9
+80134AFC	s32	10	screenDraw03Menu indexes it by tank choice, choices are 0 to 9
+80134B24	s32	5	screenDraw03Menu indexes it by player state, the state tables D_80135224 have 5
+80134B38	s32	4	screenDraw03Menu reads one screen position per player
+80134B48	s32	4	screenDraw03Menu reads one screen position per player
+80134B58	s32	4	screenDraw03Menu reads one screen position per player
+80134B68	s32	4	screenDraw03Menu reads one screen position per player
+80134B78	s32	4	screenDraw03Menu reads one screen position per player
+80134B88	u32	10	loadMenuAssetOnce reads a ROM start per tank choice
+80134BB0	u32	10	loadMenuAssetOnce reads a ROM end per tank choice
+80134BE0	u8	512	optionsScreenDraw loads this CI4 64x16 texture, 256 16 bit texels
+80134DE0	u16	16	optionsScreenDraw loads it as the 16 entry palette of that texture
 80134E00	str	1	the pointer at 80134E40 names it, printable and terminated
 80134E0C	str	1	the pointer at 80134E44 names it, printable and terminated
 80134E1C	str	1	the pointer at 80134E48 names it, printable and terminated
@@ -408,23 +326,29 @@ vram	type	count	evidence
 80134F3C	str	1	code at 800D1144 takes its address, printable and terminated
 80134F6C	str	1	code at 800D1168 takes its address, printable and terminated
 80134F9C	str	1	code at 800D118C takes its address, printable and terminated
+80134FC0	s32	5	rangeTableFind walks these thresholds, 5 to the next named address
 80134FD4	s32	1	every access (lw at 800D3A84) has this width
 80134FD8	s32	1	every access (sw at 800D3AA8) has this width
 80134FDC	s32	1	every access (sw at 800D3AB8) has this width
-80135020	u8	1	every access (lbu at 800D561C) has this width
-80135034	s32	1	every access (lw at 800D554C) has this width
-80135044	s32	1	every access (lw at 800D4620) has this width
-80135058	str	1	code at 800D57B8 takes its address, printable and terminated
-801351E4	str	1	code at 800D5870 takes its address, printable and terminated
+80134FF0	s32	4	controllerSetupScreenDraw reads one screen position per player
+80135000	s32	4	controllerSetupScreenDraw reads one screen position per player
+80135010	s32	4	controllerSetupScreenDraw reads one screen position per player
+80135020	u8	17	controllerSetupScreenDraw indexes it by weapon bit, its loop stops at 17
+80135034	s32	4	controllerSetupScreenDraw reads the line count of each of 4 control layouts
+80135044	s32	4	controllerSetupScreenDraw reads a text offset per language state, 4 before the strings
+80135058	u8	396	controllerSetupScreenDraw reads 4 layouts of 11 labels of 9 bytes
+801351E4	u8	36	controllerSetupScreenDraw reads one of 4 mode names of 9 bytes
 80135210	p	5	code at 800D7B88 takes its address, each word is an address
 80135224	p	5	code at 800D7C4C takes its address, each word is an address
-8013523B	u8	1	every access (lbu at 800D7428) has this width
-8013524F	u8	1	every access (lbu at 800D7434) has this width
-80135263	u8	1	every access (lbu at 800D7440) has this width
+80135238	s32	5	menuDrawPlayerSelectFrame reads the low byte of word i as one color channel, 5 states
+8013524C	s32	5	menuDrawPlayerSelectFrame reads the low byte of word i as one color channel, 5 states
+80135260	s32	5	menuDrawPlayerSelectFrame reads the low byte of word i as one color channel, 5 states
+80135274	s32	4	menuDrawPlayerSelectFrame reads one screen position per player
+80135284	s32	4	menuDrawPlayerSelectFrame reads one screen position per player
+80135294	s32	4	menuDrawPlayerSelectFrame reads one screen position per player
 801352A4	s32	1	every access (sw at 800D68FC) has this width
-801352B0	u8	1	every access (lbu at 800DAD20) has this width
-801352CC	u8	1	every access (lbu at 800DA118) has this width
-801352CD	u8	1	every access (lbu at 800DA130) has this width
+801352B0	u8	28	menuHandleIndexInput maps the 28 names of D_801354EC to a stage
+801352CC	u8	56	indexScreenDraw reads an x and y byte per stage, 28 stages
 80135304	str	1	the pointer at 801354EC names it, printable and terminated
 80135320	str	1	the pointer at 801354F0 names it, printable and terminated
 80135328	str	1	the pointer at 801354F4 names it, printable and terminated
@@ -454,14 +378,15 @@ vram	type	count	evidence
 801354D8	str	1	the pointer at 80135554 names it, printable and terminated
 801354E4	str	1	the pointer at 80135558 names it, printable and terminated
 801354EC	p	28	code at 800D9F30 takes its address, each word is an address
-80135570	s32	1	every access (addiu at 800D9B40) has this width
-801355E4	u8	1	every access (lbu at 800D9DE8) has this width
-801355E5	u8	1	every access (lbu at 800D9E04) has this width
-801355F4	s32	1	every access (lw at 800D9E9C) has this width
+8013555C	s32	5	indexScreenDraw indexes it with a D_80135570 value, 0 to 4
+80135570	s32	29	indexScreenDraw indexes by the selected name, 28 and one end mark
+801355E4	u8	16	indexScreenDraw reads x and y bytes in pairs, 8 pairs to the next table
+801355F4	s32	28	indexScreenDraw indexes by the selected name, 28
 8013566C	s32	1	every access (lw at 800D9B34) has this width
 80135674	s32	1	every access (sw at 8007B5F4) has this width
-80135680	u8	1	every access (addiu at 800DBBE0) has this width
-8013568C	u8	1	every access (addiu at 800DBD00) has this width
+80135680	str	1	menuHandleCodeEntryInput reads a letter from it, terminated
+8013568C	str	1	menuHandleCodeEntryInput reads a letter from it, terminated
+80135698	u8	140	passwordApplyProgress compares 14 codes of 10 letters
 80135724	p	15	code at 800DBEC4 takes its address, each word is an address
 80135760	u8	1	every access (lbu at 800998B4) has this width
 80135761	u8	1	every access (lbu at 80097A10) has this width
@@ -482,9 +407,8 @@ vram	type	count	evidence
 80135774	u8	1	every access (lbu at 800CC0CC) has this width
 80135775	u8	1	every access (lbu at 80081E3C) has this width
 80135776	u8	1	every access (lbu at 80081EAC) has this width
-80135778	u8	1	every access (lbu at 800DCFE4) has this width
-8013578C	s32	1	every access (lw at 800DD254) has this width
-80135790	s32	1	every access (lw at 800DD260) has this width
+80135778	u8	16	passwordEncode indexes it by 4 bits of the key
+8013578C	s32	32	bitsXorStrideTable loops over 16 start and stride pairs
 80135810	s32	1	every access (sw at 800DD7D4) has this width
 80135814	s32	1	every access (sw at 800DD7FC) has this width
 80135820	u8	1	every access (sb at 80088D50) has this width
@@ -492,14 +416,15 @@ vram	type	count	evidence
 80135834	s32	1	every access (lw at 8009799C) has this width
 80135838	u16	1	every access (lhu at 800DE4D0) has this width
 8013583C	s32	1	every access (sw at 800E0588) has this width
-80135840	f32	1	every access (lwc1 at 800DF35C) has this width
-80135878	str	1	code at 800E6B4C takes its address, printable and terminated
+80135840	f32	5	pathStepCost indexes a penalty by kind, 5 floats before bytes no code reads
+80135860	f32	6	aiResolveUnitTracking reads weights 0 to 5
+80135878	f32	6	aiResolveUnitTracking reads weights 0 to 5
 80135890	s32	1	every access (sw at 800E5160) has this width
 80135894	u16	1	every access (lhu at 800E4C44) has this width
 8013589D	u8	1	every access (lbu at 800E51FC) has this width
 8013589E	u8	1	every access (sb at 800E5220) has this width
 8013589F	u8	1	every access (lbu at 800E5234) has this width
-801358C0	p	22	code at 800E97D4 takes its address, each word is an address
+801358C0	p	24	aiEvaluateScore indexes score functions, the table runs to D_80135920
 80135920	p	24	code at 800E978C takes its address, each word is an address
 80135980	p	28	code at 800E9748 takes its address, each word is an address
 80135A50	AiPlay	7	D_80135CF8[1] points here, aiScorePlayerOptions reads to action 0
@@ -740,7 +665,7 @@ vram	type	count	evidence
 80137900	s32	1	every access (sw at 800EC5CC) has this width
 80137904	s32	1	every access (sw at 800EC384) has this width
 80137908	s32	1	every access (sw at 800ECAF0) has this width
-8013790C	s32	1	every access (lw at 800EC404) has this width
+8013790C	s32	13	gameModeTableGet indexes by D_80137904, the table runs to D_80137940
 80137940	p	63	code at 800EDB94 takes its address, each word is an address
 80137A3C	EffectScriptStep	15	D_80138F3C[14] points here, effectRunScript reads to handler 0 or the next script
 80137BBC	EffectScriptStep	1	D_80138F3C[1] points here, effectRunScript reads to handler 0 or the next script
@@ -865,6 +790,9 @@ vram	type	count	evidence
 80139544	EffectProfileRecord	1	D_80137940[60] points 4 bytes before, the effect draw and spawn code reads these fields
 80139558	EffectProfileRecord	1	D_80137940[61] points 4 bytes before, the effect draw and spawn code reads these fields
 8013956C	EffectProfileRecord	1	D_80137940[62] points 4 bytes before, the effect draw and spawn code reads these fields
+80139600	u8	4	effectDrawWall blends it with colorLerpRgba, 4 color bytes
+80139604	u8	4	effectDrawWall blends it with colorLerpRgba, 4 color bytes
+80139608	u8	4	effectDrawWall blends it with colorLerpRgba, 4 color bytes
 8013FFC0	f64	1	every access (ldc1 at 8011EEA8) has this width
 8013FFF4	s32	1	every access (sw at 8012266C) has this width
 8013FFF8	s32	1	every access (lw at 8011EE18) has this width
@@ -924,37 +852,34 @@ vram	type	count	evidence
 80140322	u8	1	every access (sb at 800772A0) has this width
 80140338	s32	1	every access (lw at 80077220) has this width
 8014033C	s32	1	every access (sw at 800772A8) has this width
-80141308	s32	1	every access (lw at 800F5B2C) has this width
-8014130C	s32	1	every access (lw at 800F5B20) has this width
-80141310	s32	1	every access (lw at 80100AE0) has this width
-80141314	s32	1	every access (lw at 80100A90) has this width
-80141318	s32	1	every access (lw at 80101550) has this width
-8014131C	s32	1	every access (lw at 80101570) has this width
-80141320	f32	1	every access (lwc1 at 8010135C) has this width
-80141324	f32	1	every access (lwc1 at 801013D0) has this width
-80141328	u8	1	every access (lbu at 80101034) has this width
-80141329	u8	1	every access (lbu at 80101040) has this width
-80141560	s32	1	every access (lw at 800F5B04) has this width
-8014160C	u16	1	every access (lhu at 800F8550) has this width
-80141610	u16	1	every access (lhu at 800F8574) has this width
-80141614	u16	1	every access (lhu at 800F843C) has this width
-80141618	u16	1	every access (lhu at 800F8460) has this width
-8014161C	u16	1	every access (lhu at 800FA390) has this width
-80141624	u16	1	every access (lhu at 800FA3B4) has this width
-8014162C	u16	1	every access (lhu at 800FA27C) has this width
-80141634	u16	1	every access (lhu at 800FA2A0) has this width
-8014163C	u16	1	every access (lhu at 800FCB24) has this width
-80141644	u16	1	every access (lhu at 800FCB44) has this width
-8014164C	u16	1	every access (lhu at 800FCA0C) has this width
-80141654	u16	1	every access (lhu at 800FCA30) has this width
+80141124	u8	4	colorLerpRgba reads 4 color bytes
+80141128	u8	4	colorLerpRgba reads 4 color bytes
+8014112C	u8	4	colorLerpRgba reads 4 color bytes
+80141130	u8	4	colorLerpRgba reads 4 color bytes
+80141148	u8	448	the HUD draw loads it as one IA8 8x56 texture, 224 16 bit texels
+80141308	HudIcon	15	arith_decode.c HUD code loads and lays out record i of 40 bytes, records end at D_80141560
+80141560	s32	28	the HUD draw and gameLoadStageAssets index an icon by stage, 28 stages
+801415D0	u8	48	the HUD draw takes colors at offsets 0, 0xC and 0x24, 12 colors to the next table
+80141600	u8	12	the HUD draw reads two tables of two 3 byte colors
+8014160C	u16	2	indexed lhu, 2 halfwords to the next table
+80141610	u16	2	hudDrawForPlayers reads a position per player of the split, to the next table
+80141614	u16	2	hudDrawForPlayers reads a position per player of the split, to the next table
+80141618	u16	2	hudDrawForPlayers reads a position per player of the split, to the next table
+8014161C	u16	4	hudDrawForPlayers reads a position per player, 4 players
+80141624	u16	4	hudDrawForPlayers reads a position per player, 4 players
+8014162C	u16	4	hudDrawForPlayers reads a position per player, 4 players
+80141634	u16	4	hudDrawForPlayers reads a position per player, 4 players
+8014163C	u16	4	hudDrawForPlayers reads a position per player, 4 players
+80141644	u16	4	hudDrawForPlayers reads a position per player, 4 players
+8014164C	u16	4	hudDrawForPlayers reads a position per player, 4 players
+80141654	u16	4	hudDrawForPlayers reads a position per player, 4 players
+8014165C	s32	17	hudDrawForPlayers indexes by weapon kind, 17 kinds
+801416A0	s32	17	hudDrawForPlayers indexes by weapon kind, 17 kinds
 801416EC	s32	1	every access (sw at 8007F778) has this width
 801416F0	s32	1	every access (sw at 80105284) has this width
 801416F4	s32	1	every access (lw at 800F5BBC) has this width
-801416F8	s32	1	every access (lw at 800F5A90) has this width
-80141768	s32	1	every access (lw at 800F5ABC) has this width
-8014176C	s32	1	every access (lw at 800F5AB0) has this width
-80141770	s32	1	every access (lw at 800F6294) has this width
-80141774	s32	1	every access (lw at 800F638C) has this width
+801416F8	s32	28	gameLoadStageAssets indexes an image by stage, 28 stages
+80141768	StageImage	17	gameLoadStageAssets loads image i and hudDrawAll draws it, records end at the text
 80141878	str	1	the pointer at 80142690 names it, printable and terminated
 801419B8	str	1	the pointer at 80142698 names it, printable and terminated
 80141AB4	str	1	the pointer at 801426A0 names it, printable and terminated
@@ -968,8 +893,7 @@ vram	type	count	evidence
 8014236C	str	1	the pointer at 801426F8 names it, printable and terminated
 80142464	str	1	the pointer at 80142700 names it, printable and terminated
 80142564	str	1	the pointer at 80142710 names it, printable and terminated
-8014268C	s32	1	every access (lw at 800F60BC) has this width
-80142690	p	1	code at 800F60B0 takes its address, each word is an address
+8014268C	TextBlock	17	textDrawLinesLeft calls read a count and line list per entry, to the next string
 80142714	str	1	the pointer at 801427C8 names it, printable and terminated
 80142724	str	1	the pointer at 801427CC names it, printable and terminated
 80142738	str	1	the pointer at 801427D0 names it, printable and terminated
@@ -979,7 +903,7 @@ vram	type	count	evidence
 8014278C	str	1	the pointer at 801427F0 names it, printable and terminated
 801427A4	str	1	the pointer at 801427EC names it, printable and terminated
 801427B8	str	1	the pointer at 80142808 names it, printable and terminated
-801427C8	p	4	code at 800F59C0 takes its address, each word is an address
+801427C8	p	17	gameLoadStageAssets indexes by settings, 17 to D_8014280C
 8014280C	str	1	the pointer at 80142894 names it, printable and terminated
 80142820	str	1	the pointer at 80142898 names it, printable and terminated
 8014282C	str	1	the pointer at 8014289C names it, printable and terminated
@@ -987,20 +911,25 @@ vram	type	count	evidence
 80142858	str	1	the pointer at 801428B0 names it, printable and terminated
 80142870	str	1	the pointer at 801428BC names it, printable and terminated
 80142888	str	1	the pointer at 801428D4 names it, printable and terminated
-80142894	p	4	code at 800F59D0 takes its address, each word is an address
+80142894	p	17	gameLoadStageAssets indexes by settings, 17 to D_801428D8
 801428D8	s32	1	every access (lw at 800F646C) has this width
 801428DC	s32	1	every access (lw at 800F64E0) has this width
 801428E0	s32	1	every access (lw at 800F64E8) has this width
-80142904	s32	1	every access (lw at 80105338) has this width
-80142908	u8	1	every access (lbu at 801052EC) has this width
-80142909	u8	1	every access (lbu at 801052F8) has this width
-8014290A	u8	1	every access (lbu at 80105304) has this width
-8014290B	u8	1	every access (lbu at 80105310) has this width
-8014290C	p	1	code at 80105350 takes its address, each word is an address
+801428E4	s32	4	hudDrawStatus reads one position per player, 4 players
+801428F4	s32	4	hudDrawStatus reads one position per player, 4 players
+80142904	CreditLine	48	creditsDrawScroll loops over 48 lines
+80142CB0	u8	4	colorLerpRgba reads 4 color bytes
+80142CB4	u8	4	colorLerpRgba reads 4 color bytes
+80142CB8	u8	4	colorLerpRgba reads 4 color bytes
+80142CBC	u8	4	colorLerpRgba reads 4 color bytes
 80142CC0	u16	1	every access (lhu at 8010C9EC) has this width
 80142CD0	s32	1	every access (lw at 8010CBE8) has this width
 80142CD5	u8	1	every access (sb at 8010CF1C) has this width
 80142CD6	u8	1	every access (sb at 8010CF14) has this width
+80142CD8	u8	4	colorLerpRgba reads 4 color bytes
+80142CDC	u8	4	colorLerpRgba reads 4 color bytes
+80142CE0	u8	4	colorLerpRgba reads 4 color bytes
+80142CE4	u8	4	colorLerpRgba reads 4 color bytes
 80142CF0	s16	4	the GameSettings at 801262F0 names it, gameSettingsMerge reads 4 of s16
 80142CF8	s16	4	the GameSettings at 80142E04 names it, gameSettingsMerge reads 4 of s16
 80142D00	s16	4	the GameSettings at 80142E94 names it, gameSettingsMerge reads 4 of s16
@@ -1035,23 +964,34 @@ vram	type	count	evidence
 8014522C	GameSettings	1	gameStartStageFromMode copies these 36 bytes into a stage layer
 80145250	GameSettings	1	gameStartStageFromMode copies these 36 bytes into a stage layer
 80145274	GameSettings	1	gameStartStageFromMode copies these 36 bytes into a stage layer
+801452A0	u64	256	frameSystemInit sets it as the graphics OSTask ucode_data, the RSP loads 0x800 bytes
+80145AA0	u64	88	audioBuildFrameTask sets it as the audio OSTask ucodeData, 0x2C0 bytes to D_80145D60
 80145D60	u8	1	every access (lbu at 801105F8) has this width
 80145D70	s32	1	every access (lw at 80110FE8) has this width
 80145D80	s32	1	every access (lw at 80111924) has this width
 80145DA0	s32	1	every access (lw at 8007ADA4) has this width
 80145DA4	s32	1	every access (lw at 8007ADAC) has this width
 80145DA8	s32	1	every access (lw at 80110494) has this width
+80145DC0	u32	7	the OSDevMgr of the PI manager, 7 words
 80145DE0	s32	1	every access (lw at 80112ED0) has this width
 80145DF0	s32	1	every access (lw at 801188B0) has this width
 80145E00	s32	1	every access (sw at 8011BD68) has this width
 80145E10	s32	1	every access (lw at 8011B334) has this width
-80145FB0	s16	1	every access (lh at 8011F028) has this width
-801460AE	s16	1	every access (lh at 8011F07C) has this width
+80145E20	s32	26	filterDelayLineInit takes it as an effect preset of 2 words and 8 per section
+80145E88	s32	34	filterDelayLineInit takes it as an effect preset of 2 words and 8 per section
+80145F10	s32	10	filterDelayLineInit takes it as an effect preset of 2 words and 8 per section
+80145F38	s32	10	filterDelayLineInit takes it as an effect preset of 2 words and 8 per section
+80145F60	s32	10	filterDelayLineInit takes it as an effect preset of 2 words and 8 per section
+80145F88	s32	10	filterDelayLineInit takes it as an effect preset of 2 words and 8 per section
+80145FB0	s16	128	audio envelope code reads pan i from the start and 127 - i from the end
+801460B0	f64	8	audioVolumeRampRate indexes 8 doubles
 801460F8	p	1	code at 80111AE4 takes its address, each word is an address
 801460FC	p	1	code at 8011164C takes its address, each word is an address
 80146100	s32	1	every access (lw at 801116DC) has this width
 80146104	s32	1	every access (sw at 80111BA8) has this width
 80146110	s32	1	every access (lw at 8011BD08) has this width
+80146120	u32	24	__osViInit keeps two 48 byte OSViContext records here
+80146190	u32	7	the OSDevMgr of the VI manager, 7 words
 801461B0	OSViMode	45	include/sdk/device_state.h OSViMode D_801461B0, 45 modes of 80 bytes
 80146FC0	str	1	code at 80122E10 takes its address, printable and terminated
 80146FE4	str	1	code at 80122E18 takes its address, printable and terminated

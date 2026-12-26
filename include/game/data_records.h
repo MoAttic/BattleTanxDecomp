@@ -78,4 +78,41 @@ typedef struct SelectionEntry {
     s32 secondDropReward;
 } SelectionEntry;
 
+/**
+ * @behavior One HUD map of 40 bytes. The HUD code loads the image from the ROM range, centers it by width and
+ * height, scales world positions by the spans and draws the marker at the position of the split screen layout.
+ */
+typedef struct HudIcon {
+    u32 start;
+    u32 end;
+    s32 width;
+    s32 height;
+    s32 x;
+    s32 y;
+    f32 spanX;
+    f32 spanZ;
+    u8 markers[4][2];
+} HudIcon;
+
+/** @behavior A stage image. gameLoadStageAssets loads the ROM range and hudDrawAll draws it at this size. */
+typedef struct StageImage {
+    u32 start;
+    u32 end;
+    s32 width;
+    s32 height;
+} StageImage;
+
+/** @behavior One text block. textDrawLinesLeft gets the line list and its count. */
+typedef struct TextBlock {
+    s32 count;
+    char **lines;
+} TextBlock;
+
+/** @behavior One credits line. creditsDrawScroll selects the font, sets the color and centers the text. */
+typedef struct CreditLine {
+    s32 font;
+    u8 color[4];
+    char *text;
+} CreditLine;
+
 #endif
