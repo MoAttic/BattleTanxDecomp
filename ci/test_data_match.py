@@ -114,7 +114,7 @@ class References(unittest.TestCase):
         check([row], {"data_8013FFC0": 4}, found)
         for bad in (Layout(0x8013FFE0, "s32", 1, "every access (lw at 0000100C) has this width"),
                     Layout(0x8013FFC0, "u16", 2, "every access (lw at 00001004) has this width"),
-                    Layout(0x8013FFC0, "p", 1, "code at 00001004 takes its address")):
+                    Layout(0x8013FFC0, "p", 1, "code at 0000100C takes its address")):
             with self.assertRaises(ValueError):
                 check([bad], {f"data_{bad.vram:08X}": 4}, found)
 

@@ -112,4 +112,4 @@ def check(layouts, sizes, references):
         if match:
             pc = int(match[1], 16)
             if not any(address == layout.vram for address, _ in at.get(pc, [])):
-                raise ValueError(f"{layout.vram:08X}: {pc:08X} does not take its address")
+                raise ValueError(f"{layout.vram:08X}: {pc:08X} does not reach its address")

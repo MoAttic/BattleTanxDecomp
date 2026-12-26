@@ -72,6 +72,21 @@ Offsets are hexadecimal ROM offsets. For the main span, add `0x80070000` to get 
 - The module table describes source forms. The framework also counts handwritten assembly and partial credit.
 - A zero similarity in the generated map can mean a local score was unavailable.
 
+## Unmatched program data
+
+The data segment is `0x80125550..0x80147040`, 137,968 bytes. `ci/data_match.py` and the linked C files place 106,476 of them.
+The other 31,492 bytes are not counted and are not restated as raw bytes.
+
+- 30,252 bytes at `0x80139A24..0x80141050` render as RGBA16 sky pictures.
+  The register tracking scan in `ci/data_refs.py` finds no code reference into the range.
+  No word of the dump names it as a RAM or uncached address. The sine table before it ends where it starts.
+  Some words equal a ROM offset or physical address of the range by value. None is read as a pointer by known code.
+  The bytes are taken to be leftovers of the build, which is an inference from the absence of a reader.
+- The other 1,240 bytes are zero words, leftover text and small tables with no reader found.
+- An earlier scan kept a `lui` high half in a register after the register was overwritten.
+  It gave 59 rows (367 bytes) inside the picture readers that do not exist. Those rows are removed,
+  and `ci/data_match.py` now refuses a row whose cited instruction does not reach it.
+
 <!-- cakeunbake:related:begin -->
 ---
 
