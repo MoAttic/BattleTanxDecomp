@@ -9,13 +9,13 @@ A matching decompilation of *BattleTanx* for the Nintendo 64.
 ## Progress
 
 <!-- progress -->
-<pre><code>all  [█████████████████▒░░]  87.93% (~94.88%)  7,376,223 of 8,388,608 bytes</code><br><code>us   [█████████████████▒░░]  87.93% (~94.88%)  7,376,223 of 8,388,608 bytes</code></pre>
+<pre><code>all  [█████████████████▒▒░]  88.75% (~95.71%)  7,445,269 of 8,388,608 bytes</code><br><code>us   [█████████████████▒▒░]  88.75% (~95.71%)  7,445,269 of 8,388,608 bytes</code></pre>
 
 <a href="https://itsmo.me/attic/cake-unbake/nbx/"><img src="docs/Artifacts/overview-us.svg" width="720"></a>
 
 | us (NUS-NBXE-0, North America). NTSC release. SHA256 `c5b7cf3523de025e3f18e2c8df2deb0eced5613e7c46cb8c6c5a4f22644ead3f` |
 |---|
-| <pre><code>code      [███▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░]  16.94% (~98.22%)  121,720 of 718,160</code><br><code>data      [░░░░░░░░░░░░░░░░░░░░]   1.23%  1,704 of 137,968</code><br><code>functions [███████▒▒▒▒▒▒▒▒▒▒▒▒▒]  37.38% (~100.00%)  649 of 1,736</code><br><code>blobs     [███████████████████░]  96.28%  7,248,703 of 7,528,384</code></pre> |
+| <pre><code>code      [███▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒░]  16.94% (~98.22%)  121,720 of 718,160</code><br><code>data      [██████████░░░░░░░░░░]  51.28%  70,750 of 137,968</code><br><code>functions [███████▒▒▒▒▒▒▒▒▒▒▒▒▒]  37.38% (~100.00%)  649 of 1,736</code><br><code>blobs     [███████████████████░]  96.28%  7,248,703 of 7,528,384</code></pre> |
 <!-- /progress -->
 
 ## License
