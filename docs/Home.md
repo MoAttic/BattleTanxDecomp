@@ -35,7 +35,7 @@
 - game
   - [ai_commands](include/game/ai_commands.md): 6 types, 0 functions
   - [billboard](include/game/billboard.md): 2 types, 0 functions
-  - [data_records](include/game/data_records.md): 6 types, 0 functions
+  - [data_records](include/game/data_records.md): 10 types, 0 functions
   - [depth_samples](include/game/depth_samples.md): 1 type, 0 functions
   - [effect_colors](include/game/effect_colors.md): 0 types, 1 function
   - [frame_lists](include/game/frame_lists.md): 2 types, 0 functions

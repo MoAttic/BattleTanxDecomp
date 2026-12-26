@@ -80,6 +80,54 @@ Behavior:
 
 - One entry of the 72 byte table tableEntry72Get indexes.
 
+### struct HudIcon
+
+```c
+struct HudIcon
+```
+
+No docblock yet.
+
+Behavior:
+
+- One HUD map of 40 bytes. The HUD code loads the image from the ROM range, centers it by width and height, scales world positions by the spans and draws the marker at the position of the split screen layout.
+
+### struct StageImage
+
+```c
+struct StageImage
+```
+
+No docblock yet.
+
+Behavior:
+
+- A stage image. gameLoadStageAssets loads the ROM range and hudDrawAll draws it at this size.
+
+### struct TextBlock
+
+```c
+struct TextBlock
+```
+
+No docblock yet.
+
+Behavior:
+
+- One text block. textDrawLinesLeft gets the line list and its count.
+
+### struct CreditLine
+
+```c
+struct CreditLine
+```
+
+No docblock yet.
+
+Behavior:
+
+- One credits line. creditsDrawScroll selects the font, sets the color and centers the text.
+
 ## Functions
 
 None.

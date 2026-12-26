@@ -296,6 +296,10 @@ Page: [data_records](../include/game/data_records.md)
 - [data_records struct StageRecord](../include/game/data_records.md#struct-stagerecord): No docblock yet.
 - [data_records struct EffectProfileRecord](../include/game/data_records.md#struct-effectprofilerecord): No docblock yet.
 - [data_records struct SelectionEntry](../include/game/data_records.md#struct-selectionentry): No docblock yet.
+- [data_records struct HudIcon](../include/game/data_records.md#struct-hudicon): No docblock yet.
+- [data_records struct StageImage](../include/game/data_records.md#struct-stageimage): No docblock yet.
+- [data_records struct TextBlock](../include/game/data_records.md#struct-textblock): No docblock yet.
+- [data_records struct CreditLine](../include/game/data_records.md#struct-creditline): No docblock yet.
 
 ## include/game/depth_samples.h
 
