@@ -8,34 +8,10 @@ Source: `src/game/sys_80076000/ai_queue_run.c`
 
 ## Data
 
-### struct AiPlay
-
-```c
-struct AiPlay
-```
-
-No docblock yet.
-
 ### struct AiCandidate
 
 ```c
 struct AiCandidate
-```
-
-No docblock yet.
-
-### struct RuleTerm
-
-```c
-struct RuleTerm
-```
-
-No docblock yet.
-
-### struct Rule
-
-```c
-struct Rule
 ```
 
 No docblock yet.
@@ -142,6 +118,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [ai_commands](../../../include/game/ai_commands.md), [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_ai_team](../../../include/shared/bt_ai_team.md), [bt_callback_queue](../../../include/shared/bt_callback_queue.md), [bt_unit](../../../include/shared/bt_unit.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [ai_commands](../../../include/game/ai_commands.md), [data_records](../../../include/game/data_records.md), [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_ai_team](../../../include/shared/bt_ai_team.md), [bt_callback_queue](../../../include/shared/bt_callback_queue.md), [bt_unit](../../../include/shared/bt_unit.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
 - Used By: none
 - Related Blobs: none

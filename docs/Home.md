@@ -35,6 +35,7 @@
 - game
   - [ai_commands](include/game/ai_commands.md): 6 types, 0 functions
   - [billboard](include/game/billboard.md): 2 types, 0 functions
+  - [data_records](include/game/data_records.md): 6 types, 0 functions
   - [depth_samples](include/game/depth_samples.md): 1 type, 0 functions
   - [effect_colors](include/game/effect_colors.md): 0 types, 1 function
   - [frame_lists](include/game/frame_lists.md): 2 types, 0 functions
@@ -115,7 +116,7 @@
     - [ai_parameter_address](src/game/sys_80076000/ai_parameter_address.md): 0 types, 1 function
     - [ai_parameters](src/game/sys_80076000/ai_parameters.md): 0 types, 4 functions
     - [ai_player_dispatch](src/game/sys_80076000/ai_player_dispatch.md): 0 types, 12 functions
-    - [ai_queue_run](src/game/sys_80076000/ai_queue_run.md): 4 types, 12 functions
+    - [ai_queue_run](src/game/sys_80076000/ai_queue_run.md): 1 type, 12 functions
     - [ai_rule_ops](src/game/sys_80076000/ai_rule_ops.md): 0 types, 113 functions
     - [ai_score_elapsed](src/game/sys_80076000/ai_score_elapsed.md): 0 types, 5 functions
     - [ai_score_linked_player](src/game/sys_80076000/ai_score_linked_player.md): 8 types, 16 functions

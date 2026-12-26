@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](billboard.md) | [Up](../../Home.md) | [Next](effect_colors.md)
+[Prev](data_records.md) | [Up](../../Home.md) | [Next](effect_colors.md)
 
 # depth_samples
 
