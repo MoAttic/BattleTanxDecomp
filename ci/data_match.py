@@ -2,7 +2,8 @@
 
 versions/us/data_layouts.tsv states the address, type, element count and evidence of each program data symbol that no
 linked C file defines. Typed C is written from the dump under build/us/data_match, compiled and linked, and every
-symbol must equal its ROM bytes. The values and the generated sources stay out of the repository.
+symbol must equal its ROM bytes. Evidence that names an instruction must hold in the code (data_refs). The values and
+the generated sources stay out of the repository.
 """
 import csv
 import re
@@ -12,6 +13,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 import pygfxd
+
+import data_refs
 
 LAYOUTS = Path("versions/us/data_layouts.tsv")
 ROM = Path("roms/baserom.us.z64")
@@ -275,8 +278,9 @@ def match():
         definitions.append(text)
         sizes[f"data_{layout.vram:08X}"] = size
     ranges = merge([[a.vram, a.vram + sizes[f"data_{a.vram:08X}"]] for a in layouts])
+    data_refs.check(layouts, sizes, data_refs.program_references(rom, data_refs.function_starts()))
     head = "#include <ultra64.h>\n"
-    head += "".join(f'#include "{header.relative_to("include")}"\n' for header in RECORD_HEADERS)
+    head +="".join(f'#include "{header.relative_to("include")}"\n' for header in RECORD_HEADERS)
     head += "".join(f"extern u8 ref_{a:08X}[];\n" for a in sorted(renderer.refs))
     symbols, data = build(head + "".join(definitions), renderer.refs)
     verify(layouts, sizes, symbols, data, rom)

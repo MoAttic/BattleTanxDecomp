@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 
 from data_match import VRAM_BASE, Layout, Renderer, merge, number, read_layouts, records, shape, verify
+from data_refs import check, scan
 
 BASE = VRAM_BASE + 0x100
 HEADER = "typedef struct {\n    u8 type; /* mode */\n    u32 regs[2];\n} Mode;\nstruct Info { u16 width, height; };\n"
@@ -88,6 +89,34 @@ class Verification(unittest.TestCase):
         self.assertEqual(merge([[8, 12], [0, 4], [4, 8]]), [[0, 12]])
         with self.assertRaises(ValueError):
             merge([[0, 8], [4, 12]])
+
+
+def code(*words):
+    return scan(struct.pack(f">{len(words)}I", *words), 0x1000, {0x1000})
+
+
+# lui v0,0x8014; lw v1,-64(v0); lw v0,0(a0); lw v1,-32(v0)
+OVERWRITTEN = (0x3C028014, 0x8C43FFC0, 0x8C820000, 0x8C43FFE0)
+
+
+class References(unittest.TestCase):
+    def test_a_register_keeps_a_high_half_only_until_it_is_written(self):
+        self.assertEqual(dict(code(*OVERWRITTEN)), {0x8013FFC0: [(0x1004, "lw")]})
+
+    def test_an_indexed_access_reports_its_base_and_a_call_drops_it(self):
+        # lui v0,0x8013; addiu v0,v0,0x10; addu v0,v0,a0; sw zero,4(v0); jal; nop; lw v1,0(v0)
+        found = code(0x3C028013, 0x24420010, 0x00441021, 0xAC400004, 0x0C000000, 0, 0x8C430000)
+        self.assertEqual(dict(found), {0x80130010: [(0x1004, "addiu")], 0x80130014: [(0x100C, "sw")]})
+
+    def test_evidence_must_name_an_instruction_that_reaches_the_row(self):
+        found = code(*OVERWRITTEN)
+        row = Layout(0x8013FFC0, "s32", 1, "every access (lw at 00001004) has this width")
+        check([row], {"data_8013FFC0": 4}, found)
+        for bad in (Layout(0x8013FFE0, "s32", 1, "every access (lw at 0000100C) has this width"),
+                    Layout(0x8013FFC0, "u16", 2, "every access (lw at 00001004) has this width"),
+                    Layout(0x8013FFC0, "p", 1, "code at 00001004 takes its address")):
+            with self.assertRaises(ValueError):
+                check([bad], {f"data_{bad.vram:08X}": 4}, found)
 
 
 class Layouts(unittest.TestCase):
