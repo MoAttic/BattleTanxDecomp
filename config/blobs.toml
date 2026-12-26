@@ -1,9 +1,52 @@
-# Packed assets of each version: ROM [start, end) of every LZARI stream. ci/blobs.py decodes and re-encodes each
-# one and fails unless the bytes are the same. Alignment bytes after a stream are not part of it.
-schema = 1
+# Packed assets of each version by ROM offset. ci/blobs.py decodes and re-encodes each one and lists only the bytes
+# the encoder writes again. Spans are [start, end); table entries are ROM offsets of pointer tables the game reads.
+schema = 2
 
-[lzari]
-us = [
+[us]
+# Level assets among the LZARI streams. Their model records name the display list blocks of the next two regions.
+levels = [0x738900, 0x73B2F0, 0x742D50, 0x7472C0, 0x74F0F8, 0x754EF0, 0x756FA0, 0x75EC90, 0x767ED8, 0x76FE40, 0x771EA8, 0x77A370, 0x783328, 0x78A978, 0x7909F8, 0x797320, 0x79EB38, 0x7A6188, 0x7A8868, 0x7ADEE8, 0x7B0F40, 0x7B4508]
+geometry = [0x3EA970, 0x49C740]
+textures = [0x5A1110, 0x6F9C40]
+viewports = [0xD7040, 0xD7360]
+sequences = { table = 0x0B5714, count = 19 }
+banks = [
+    { ctl = [0x215620, 0x217EC0], tbl = [0x100000, 0x215620] },
+    { ctl = [0x298D60, 0x29A710], tbl = [0x217EC0, 0x298D60] },
+]
+demos = [
+    [0x319B30, 0x334630],
+    [0x334630, 0x348DB0],
+    [0x348DB0, 0x364100],
+    [0x364100, 0x3747F0],
+    [0x3747F0, 0x380670],
+    [0x380670, 0x383CC0],
+    [0x383CC0, 0x38BBE0],
+    [0x38BBE0, 0x3A0820],
+    [0x3A0820, 0x3B9630],
+    [0x3B9630, 0x3C1550],
+    [0x3C1550, 0x3D16D0],
+]
+# Each image of an offset container, in order.
+containers = [
+    [0x308290, 0x30BFE0, ["ci4", "ci4", "ci4", "ci4", "ci4", "ci4", "ci4", "ci4", "ci4", "ci4", "ci4", "ci4", "ci4", "ci4", "ci4", "ci4", "ci4", "ci4", "ci4", "ci4", "ci4", "ci4", "ci4"]],
+    [0x30BFE0, 0x3102D0, ["ci8", "ci8", "ci8", "ci8", "ci8", "ci8", "ci8", "ci8"]],
+    [0x3102D0, 0x312D90, ["ci4", "ci4", "ci4", "ci4", "ci4", "ci4", "ci4", "ci4", "ci4", "ci4", "ci4", "ci4", "ci4", "ci4", "ci4", "ci4", "ci4", "ci4", "ci4"]],
+    [0x312D90, 0x316C60, ["ci8", "ci8", "ci8", "ci8", "ci8", "ci8", "ci8", "ci8", "ci8", "ci8", "ci8", "ci8"]],
+    [0x316C60, 0x319B30, ["ci8", "ci8", "ci8", "ia16"]],
+    [0x49C740, 0x49DCD0, ["ci8"]],
+]
+fonts = [
+    [0x2C3E50, 0x2CB230],
+    [0x2CB230, 0x2D2790],
+]
+images = [
+    { table = 0x0D1768, count = 17, stride = 16, format = "ci8" },
+    { table = 0x0D1330, count = 14, stride = 40, format = "ci4" },
+]
+text = [[0x7E3210, 0x7E3250]]
+fill = [[0x7EA060, 0x800000, 0xFF]]
+# LZARI streams. Alignment bytes after a stream are not part of it.
+lzari = [
     [0x2D2790, 0x2E2CCA],
     [0x2E2CD0, 0x2E620A],
     [0x2E6210, 0x2E9B2E],
