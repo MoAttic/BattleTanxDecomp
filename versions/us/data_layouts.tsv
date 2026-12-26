@@ -972,7 +972,6 @@ vram	type	count	evidence
 80145DA0	s32	1	every access (lw at 8007ADA4) has this width
 80145DA4	s32	1	every access (lw at 8007ADAC) has this width
 80145DA8	s32	1	every access (lw at 80110494) has this width
-80145DC0	u32	7	the OSDevMgr of the PI manager, 7 words
 80145DE0	s32	1	every access (lw at 80112ED0) has this width
 80145DF0	s32	1	every access (lw at 801188B0) has this width
 80145E00	s32	1	every access (sw at 8011BD68) has this width
@@ -991,7 +990,6 @@ vram	type	count	evidence
 80146104	s32	1	every access (sw at 80111BA8) has this width
 80146110	s32	1	every access (lw at 8011BD08) has this width
 80146120	u32	24	__osViInit keeps two 48 byte OSViContext records here
-80146190	u32	7	the OSDevMgr of the VI manager, 7 words
 801461B0	OSViMode	45	include/sdk/device_state.h OSViMode D_801461B0, 45 modes of 80 bytes
 80146FC0	str	1	code at 80122E10 takes its address, printable and terminated
 80146FE4	str	1	code at 80122E18 takes its address, printable and terminated
