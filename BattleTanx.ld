@@ -1841,7 +1841,7 @@ SECTIONS
         src/game/sys_80076000/scene_visibility.c.o(.text);
         . = MAX(., 0x1533C);
         src/game/sys_80076000/scene_visibility.c.o(.data.D_8008633C);
-        . = MAX(., 0x15378);
+        . = MAX(., 0x15340);
         src/game/sys_80076000/format_zero_padded.c.o(.text);
         src/game/sys_80076000/format_zero_padded.c.o(.rodata .rdata);
         . = MAX(., 0x153F4);
@@ -1872,7 +1872,7 @@ SECTIONS
         src/game/sys_80076000/pickup_effect.c.o(.rodata .rdata);
         . = MAX(., 0x2076C);
         src/game/sys_80076000/pickup_effect.c.o(.data.D_8009176C);
-        . = MAX(., 0x207C4);
+        . = MAX(., 0x20770);
         src/game/sys_80076000/model_vertex_blend.c.o(.text);
         . = MAX(., 0x22D2C);
         src/game/sys_80076000/model_vertex_blend.c.o(.data.D_80093D2C);
@@ -2189,7 +2189,7 @@ SECTIONS
         src/game/sys_80076000/game_mode_table.c.o(.text);
         . = MAX(., 0x7BC04);
         src/game/sys_80076000/game_mode_table.c.o(.data.D_800ECC04);
-        . = MAX(., 0x7BC1C);
+        . = MAX(., 0x7BC10);
         src/game/sys_80076000/effect_kind10.c.o(.text);
         src/game/sys_80076000/effect_kind10.c.o(.rodata .rdata);
         . = MAX(., 0x7CB20);

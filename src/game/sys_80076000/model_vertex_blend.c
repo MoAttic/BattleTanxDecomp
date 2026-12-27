@@ -15,7 +15,21 @@
 
 struct Unknown800917C4;
 
+/**
+ * Weigh a moment of a span on a parabola.
+ *
+ * @behavior Return 256 times one minus the square of the distance from the end over the square of the duration, so
+ * the weight is 0 at elapsed 0 and 256 when elapsed equals the duration.
+ *
+ * @param elapsed time passed since the start of the span
+ * @param duration length of the span, not zero
+ * @return weight in 1/256 steps
+ */
+s32 fadeParabolaWeight(s32 elapsed, s32 duration) {
+    s32 remaining = duration - elapsed;
 
+    return ((duration * duration - remaining * remaining) << 8) / (duration * duration);
+}
 
 
 /*

@@ -173,7 +173,7 @@
     - [effect_gate_kind21](src/game/sys_80076000/effect_gate_kind21.md): 0 types, 5 functions
     - [effect_grenade](src/game/sys_80076000/effect_grenade.md): 0 types, 2 functions
     - [effect_kind06](src/game/sys_80076000/effect_kind06.md): 6 types, 9 functions
-    - [effect_kind10](src/game/sys_80076000/effect_kind10.md): 0 types, 13 functions
+    - [effect_kind10](src/game/sys_80076000/effect_kind10.md): 0 types, 14 functions
     - [effect_kind1b_target](src/game/sys_80076000/effect_kind1b_target.md): 5 types, 13 functions
     - [effect_kind1d_marker](src/game/sys_80076000/effect_kind1d_marker.md): 1 type, 12 functions
     - [effect_kind2b_spawn](src/game/sys_80076000/effect_kind2b_spawn.md): 0 types, 1 function
@@ -239,7 +239,7 @@
     - [mesh_edges](src/game/sys_80076000/mesh_edges.md): 0 types, 8 functions
     - [mesh_load_level](src/game/sys_80076000/mesh_load_level.md): 0 types, 7 functions
     - [mesh_midpoint](src/game/sys_80076000/mesh_midpoint.md): 0 types, 1 function
-    - [model_vertex_blend](src/game/sys_80076000/model_vertex_blend.md): 6 types, 27 functions
+    - [model_vertex_blend](src/game/sys_80076000/model_vertex_blend.md): 6 types, 28 functions
     - [music_screen_select](src/game/sys_80076000/music_screen_select.md): 1 type, 2 functions
     - [music_start](src/game/sys_80076000/music_start.md): 0 types, 2 functions
     - [music_stop](src/game/sys_80076000/music_stop.md): 0 types, 1 function

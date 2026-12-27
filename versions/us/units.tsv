@@ -39,7 +39,7 @@ game/sys_80076000/frame_commands.c	main	0x8007dc5c	0x8007e138	code
 game/sys_80076000/frame_lists.c	main	0x8007e140	0x8007e320	code
 game/sys_80076000/frame_matrix_lists.c	main	0x8007e320	0x80083394	code
 game/sys_80076000/scene_visibility.c	main	0x80083394	0x8008633c	code
-game/sys_80076000/format_zero_padded.c	main	0x80086378	0x800863f4	code
+game/sys_80076000/format_zero_padded.c	main	0x80086340	0x800863f4	code
 game/sys_80076000/level_asset_ranges.c	main	0x800863f4	0x80086b48	code
 game/sys_80076000/vertex_color_scale.c	main	0x80086b48	0x80088590	code
 game/sys_80076000/level_load_init.c	main	0x80088590	0x8008ad0c	code
@@ -50,7 +50,7 @@ game/sys_80076000/effect_debris_burst.c	main	0x8008f040	0x80090b1c	code
 game/sys_80076000/effect_contact.c	main	0x80090b1c	0x80090be0	code
 game/sys_80076000/impact_marker.c	main	0x80090be0	0x80090ed8	code
 game/sys_80076000/pickup_effect.c	main	0x80090ee0	0x8009176c	code
-game/sys_80076000/model_vertex_blend.c	main	0x800917c4	0x80093d2c	code
+game/sys_80076000/model_vertex_blend.c	main	0x80091770	0x80093d2c	code
 game/sys_80076000/effect_child_release.c	main	0x80093d30	0x8009405c	code
 game/sys_80076000/view_cone.c	main	0x80094060	0x800942a8	code
 game/sys_80076000/view_quad_culling.c	main	0x800942a8	0x800949b8	code
@@ -160,7 +160,7 @@ game/sys_80076000/ai_score_member_kind.c	main	0x800e9b9c	0x800e9da4	code
 game/sys_80076000/ai_queue_run.c	main	0x800e9da4	0x800eaba8	code
 game/sys_80076000/ai_rule_ops.c	main	0x800eabb0	0x800ec3f0	code
 game/sys_80076000/game_mode_table.c	main	0x800ec3f0	0x800ecc04	code
-game/sys_80076000/effect_kind10.c	main	0x800ecc1c	0x800edb20	code
+game/sys_80076000/effect_kind10.c	main	0x800ecc10	0x800edb20	code
 game/sys_80076000/effect_profile39.c	main	0x800edb20	0x800ede64	code
 game/sys_80076000/effect_profile_sprite.c	main	0x800ede64	0x800ee000	code
 game/sys_80076000/effect_profile40.c	main	0x800ee000	0x800ee4d4	code

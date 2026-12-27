@@ -12,6 +12,25 @@ None.
 
 ## Functions
 
+### effectKind10FinishReturn2
+
+```c
+int effectKind10FinishReturn2(void *unused, int *out);
+```
+
+Report a finished effect with result 2.
+
+Behavior:
+
+- Store 2 through the second argument and return 2. The first argument is not read.
+
+Parameters:
+
+- `unused`: not read
+- `out`: receives 2
+
+Returns: 2
+
 ### effectSpawnKind10
 
 ```c

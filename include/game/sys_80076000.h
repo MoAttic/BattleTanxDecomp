@@ -1178,6 +1178,9 @@ s32 passwordDecodeFields(unsigned char *code, s32 *level, s32 *stage, s32 *score
 extern char D_80071560[];
 extern char D_80071564[];
 char *formatZeroPadded(s32 value, s32 digits, char *out);
+s32 intPower(s32 base, s32 exponent);
+s32 fadeParabolaWeight(s32 elapsed, s32 duration);
+int effectKind10FinishReturn2(void *unused, int *out);
 
 extern u8 D_802DF360[];
 extern void *D_802DF380[];

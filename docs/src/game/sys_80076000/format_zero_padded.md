@@ -15,10 +15,21 @@ None.
 ### intPower
 
 ```c
-static inline s32 intPower(s32 base, s32 exponent);
+inline s32 intPower(s32 base, s32 exponent);
 ```
 
-No docblock yet.
+Raise an integer to a non negative integer power.
+
+Behavior:
+
+- Multiply a result of one by the base once for each step of the exponent and return it. An exponent of zero or less returns one.
+
+Parameters:
+
+- `base`: number to multiply by
+- `exponent`: count of multiplications
+
+Returns: base raised to the exponent
 
 ### formatZeroPadded
 

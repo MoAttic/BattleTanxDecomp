@@ -2,7 +2,17 @@
 
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-static inline s32 intPower(s32 base, s32 exponent)
+/**
+ * Raise an integer to a non negative integer power.
+ *
+ * @behavior Multiply a result of one by the base once for each step of the exponent and return it. An exponent of
+ * zero or less returns one.
+ *
+ * @param base number to multiply by
+ * @param exponent count of multiplications
+ * @return base raised to the exponent
+ */
+inline s32 intPower(s32 base, s32 exponent)
 {
     s32 result;
     s32 i;

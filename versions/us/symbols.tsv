@@ -235,6 +235,7 @@ sceneMarkModelRef	0x80085de4	52	func	game/sys_80076000/scene_visibility.c
 sceneMarkPlayerModelRefs	0x80085e18	1180	func	game/sys_80076000/scene_visibility.c
 viewDistanceStepDown	0x800862b4	52	func	game/sys_80076000/scene_visibility.c
 viewDistanceStepUp	0x800862e8	84	func	game/sys_80076000/scene_visibility.c
+intPower	0x80086340	56	func	game/sys_80076000/format_zero_padded.c
 formatZeroPadded	0x80086378	124	func	game/sys_80076000/format_zero_padded.c
 levelGetName	0x800863f4	492	func	game/sys_80076000/level_asset_ranges.c
 levelAssetRangesInit	0x800865e0	1288	func	game/sys_80076000/level_asset_ranges.c
@@ -320,6 +321,7 @@ pickupEffectSpawn	0x800911a0	524	func	game/sys_80076000/pickup_effect.c
 effectKind03Update	0x800913ac	604	func	game/sys_80076000/pickup_effect.c
 effectPickupHandlerA	0x80091608	176	func	game/sys_80076000/pickup_effect.c
 effectPickupHandlerB	0x800916b8	180	func	game/sys_80076000/pickup_effect.c
+fadeParabolaWeight	0x80091770	84	func	game/sys_80076000/model_vertex_blend.c
 recordCopyUnk8UnkA	0x800917c4	20	func	game/sys_80076000/model_vertex_blend.c
 pairArrayCopy	0x800917d8	60	func	game/sys_80076000/model_vertex_blend.c
 displayListCopyVertexTexCoords	0x80091814	136	func	game/sys_80076000/model_vertex_blend.c
@@ -1210,6 +1212,7 @@ timerReset8033B628	0x800ecb34	52	func	game/sys_80076000/game_mode_table.c
 tableEntryOrNull8033B610	0x800ecb68	48	func	game/sys_80076000/game_mode_table.c
 value80137908Get	0x800ecb98	16	func	game/sys_80076000/game_mode_table.c
 modeSelectDefaultValue	0x800ecba8	92	func	game/sys_80076000/game_mode_table.c
+effectKind10FinishReturn2	0x800ecc10	12	func	game/sys_80076000/effect_kind10.c
 effectSpawnKind10	0x800ecc1c	276	func	game/sys_80076000/effect_kind10.c
 effectKind10Explode	0x800ecd30	284	func	game/sys_80076000/effect_kind10.c
 effectKind10HandleContact	0x800ece4c	1292	func	game/sys_80076000/effect_kind10.c

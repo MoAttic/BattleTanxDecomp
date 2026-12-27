@@ -58,6 +58,25 @@ No docblock yet.
 
 ## Functions
 
+### fadeParabolaWeight
+
+```c
+s32 fadeParabolaWeight(s32 elapsed, s32 duration);
+```
+
+Weigh a moment of a span on a parabola.
+
+Behavior:
+
+- Return 256 times one minus the square of the distance from the end over the square of the duration, so the weight is 0 at elapsed 0 and 256 when elapsed equals the duration.
+
+Parameters:
+
+- `elapsed`: time passed since the start of the span
+- `duration`: length of the span, not zero
+
+Returns: weight in 1/256 steps
+
 ### recordCopyUnk8UnkA
 
 ```c

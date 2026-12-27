@@ -239,6 +239,7 @@ rom	vram	bytes	symbol	module	body
 0x015E18	0x80085E18	1180	sceneMarkPlayerModelRefs	src/game/sys_80076000/scene_visibility.c	draft
 0x0162B4	0x800862B4	52	viewDistanceStepDown	src/game/sys_80076000/scene_visibility.c	C
 0x0162E8	0x800862E8	84	viewDistanceStepUp	src/game/sys_80076000/scene_visibility.c	C
+0x016340	0x80086340	56	intPower	src/game/sys_80076000/format_zero_padded.c	C
 0x016378	0x80086378	124	formatZeroPadded	src/game/sys_80076000/format_zero_padded.c	C
 0x0163F4	0x800863F4	492	levelGetName	src/game/sys_80076000/level_asset_ranges.c	C
 0x0165E0	0x800865E0	1288	levelAssetRangesInit	src/game/sys_80076000/level_asset_ranges.c	C
@@ -326,6 +327,7 @@ rom	vram	bytes	symbol	module	body
 0x0213AC	0x800913AC	604	effectKind03Update	src/game/sys_80076000/pickup_effect.c	draft
 0x021608	0x80091608	176	effectPickupHandlerA	src/game/sys_80076000/pickup_effect.c	C
 0x0216B8	0x800916B8	180	effectPickupHandlerB	src/game/sys_80076000/pickup_effect.c	C
+0x021770	0x80091770	84	fadeParabolaWeight	src/game/sys_80076000/model_vertex_blend.c	C
 0x0217C4	0x800917C4	20	recordCopyUnk8UnkA	src/game/sys_80076000/model_vertex_blend.c	C
 0x0217D8	0x800917D8	60	pairArrayCopy	src/game/sys_80076000/model_vertex_blend.c	C
 0x021814	0x80091814	136	displayListCopyVertexTexCoords	src/game/sys_80076000/model_vertex_blend.c	draft
@@ -1228,6 +1230,7 @@ rom	vram	bytes	symbol	module	body
 0x07CB68	0x800ECB68	48	tableEntryOrNull8033B610	src/game/sys_80076000/game_mode_table.c	C
 0x07CB98	0x800ECB98	16	value80137908Get	src/game/sys_80076000/game_mode_table.c	C
 0x07CBA8	0x800ECBA8	92	modeSelectDefaultValue	src/game/sys_80076000/game_mode_table.c	C
+0x07CC10	0x800ECC10	12	effectKind10FinishReturn2	src/game/sys_80076000/effect_kind10.c	C
 0x07CC1C	0x800ECC1C	276	effectSpawnKind10	src/game/sys_80076000/effect_kind10.c	C
 0x07CD30	0x800ECD30	284	effectKind10Explode	src/game/sys_80076000/effect_kind10.c	C
 0x07CE4C	0x800ECE4C	1292	effectKind10HandleContact	src/game/sys_80076000/effect_kind10.c	draft

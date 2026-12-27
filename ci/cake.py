@@ -157,7 +157,7 @@ def read_map(names, moves):
             state, score = classify(row, text, addresses, scores)
             functions.append((name, row["vram"], size, path, state, score, module, form))
         units.append(Unit(path, "main", start, address + size, "code"))
-    if len(symbols) != 1736 or len(set(s.address for s in symbols)) != 1736:
+    if len(symbols) != 1739 or len(set(s.address for s in symbols)) != 1739:
         raise ValueError("unexpected US function boundaries")
     if names or moves:
         with ledger.open("w", newline="") as output:

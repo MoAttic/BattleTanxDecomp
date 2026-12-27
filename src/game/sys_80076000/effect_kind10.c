@@ -9,6 +9,20 @@
 #include "include_asm.h"
 #include "shared/bt_span_1000_code_8008b1f0.h"
 
+/**
+ * Report a finished effect with result 2.
+ *
+ * @behavior Store 2 through the second argument and return 2. The first argument is not read.
+ *
+ * @param unused not read
+ * @param out receives 2
+ * @return 2
+ */
+int effectKind10FinishReturn2(void *unused, int *out) {
+    *out = 2;
+    return 2;
+}
+
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 #include "span_1000/code_8008f4ec.h"
