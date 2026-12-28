@@ -46,7 +46,7 @@ class DisplayListTests(unittest.TestCase):
         return listing + vertex + junk
 
     def test_geometry_round_trips_and_leaves_unaddressed_bytes_out(self):
-        self.assertEqual(claimed("display_list", self.block()), [[0x1000, 0x1030]])
+        self.assertEqual(claimed("display_list", self.block()), [[0x1000, 0x1028]])
         self.assertEqual(claimed("display_list", self.block(b"leftover")), [[0x1000, 0x1028]])
 
     def test_texture_takes_its_format_from_the_render_tile(self):
@@ -58,7 +58,22 @@ class DisplayListTests(unittest.TestCase):
         commands, regions = blob_gfx.decode_block(data)
         self.assertEqual(commands[-1][0], "end")
         self.assertEqual(regions[0][1], (2, 0))
-        self.assertEqual(claimed("material", data), [[0x1000, 0x1038]])
+        self.assertEqual(claimed("material", data), [[0x1000, 0x1028], [0x1030, 0x1038]])
+
+    def test_tile_states_after_the_end_and_the_palette_record_are_written(self):
+        listing = b"".join([
+            command(0xFD100000, 48), command(0xF0000000, 0x0703C000), command(0xB8000000, 0),
+            command(0xF5400000, 0x00100000), command(0xF2000000, 0x000FC0FC),
+        ])
+        data = listing.ljust(48, b"\0") + bytes(range(32)) + struct.pack(">II", 0, 16)
+        self.assertEqual(claimed("material", data), [[0x1000, 0x1028], [0x1030, 0x1058]])
+        self.assertEqual(claimed("material", data[:-1] + b"\x11"), [[0x1000, 0x1028], [0x1030, 0x1050]])
+
+    def test_a_chain_of_blocks_is_written_whole(self):
+        chain = self.block(b"") * 2
+        self.assertEqual(claimed("chain", chain), [[0x1000, 0x1000 + len(chain)]])
+        with self.assertRaises(ValueError):
+            claimed("chain", chain + bytes(8))
 
     def test_unknown_opcodes_reserved_bits_and_missing_end_are_refused(self):
         for data in (command(0x99000000, 0), command(0xB8000000, 1), command(0xBF000000, 0)):
@@ -79,24 +94,28 @@ class ImageTests(unittest.TestCase):
     def test_images_containers_and_fonts(self):
         palette = bytes(range(32))
         image = palette + bytes([0x12, 0x34])
-        self.assertEqual(claimed("image", image + b"\x55" * 30, (blob_images.CI4, 4)), [[0x1000, 0x1022]])
+        self.assertEqual(claimed("image", image + b"\x55" * 30, blob_images.CI4), [[0x1000, 0x1040]])
         container = struct.pack(">III", 2, 12, 12 + len(image)) + image + image
         self.assertEqual(claimed("container", container, [blob_images.CI4] * 2), [[0x1000, 0x1000 + len(container)]])
         sheet = 0xA0
         font = struct.pack(">6i", 1, 2, 0, 4, 2, sheet) + bytes(128) + bytes(4) + bytes(sheet - 0x9C) + bytes(range(8))
         fonts = struct.pack(">II", 1, 8) + font
-        self.assertEqual(claimed("font", fonts), [[0x1000, 0x1000 + len(fonts)]])
+        self.assertEqual(claimed("font", fonts), [[0x1000, 0x10A4], [0x10A8, 0x1000 + len(fonts)]])
 
 
 class AudioTests(unittest.TestCase):
     BOOK = (2, 1, *([0] * 16))
 
-    def test_frames_round_trip_and_a_clipped_frame_is_left_out(self):
+    def test_frames_round_trip_through_saturation(self):
         frame = bytes([0x20]) + bytes(range(8))
         self.assertEqual(claimed("vadpcm", frame * 2, self.BOOK), [[0x1000, 0x1012]])
         loud = (2, 1, *([0] * 8), *([32767] * 8))
         clipping = bytes([0xC0]) + b"\x77" * 8
-        self.assertEqual(claimed("vadpcm", clipping, loud), [])
+        self.assertEqual(claimed("vadpcm", clipping * 2, loud), [[0x1000, 0x1012]])
+        headers, samples = blob_audio.decode_wave(clipping, loud)
+        self.assertGreater(max(samples), 32767)
+        with self.assertRaises(ValueError):
+            blob_audio.encode_wave(headers, [samples[0] + 1, *samples[1:]], loud)
 
     def test_bank_round_trips(self):
         records = {
@@ -144,6 +163,11 @@ class TableTests(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 blobs.read_table(document, 64)
+
+    def test_only_short_aligned_zero_runs_are_padding(self):
+        rom = bytes(8) + b"\1" * 8 + bytes(40)
+        spans = [("image", [[0, 4], [8, 12], [16, 20], [40, 44], [48, 52]])]
+        self.assertEqual(blobs.padding(rom, spans), ("padding", [[4, 8], [44, 48]]))
 
     def test_overlapping_results_are_refused_and_neighbours_join(self):
         rows = blobs.entries([("image", [[0, 8]]), ("image", [[8, 12]]), ("fill", [[12, 16]])])

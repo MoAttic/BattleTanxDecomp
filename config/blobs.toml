@@ -1,6 +1,6 @@
 # Packed assets of each version by ROM offset. ci/blobs.py decodes and re-encodes each one and lists only the bytes
 # the encoder writes again. Spans are [start, end); table entries are ROM offsets of pointer tables the game reads.
-schema = 2
+schema = 3
 
 [us]
 # Level assets among the LZARI streams. Their model records name the display list blocks of the next two regions.
@@ -8,6 +8,8 @@ levels = [0x738900, 0x73B2F0, 0x742D50, 0x7472C0, 0x74F0F8, 0x754EF0, 0x756FA0, 
 geometry = [0x3EA970, 0x49C740]
 textures = [0x5A1110, 0x6F9C40]
 viewports = [0xD7040, 0xD7360]
+# Display list blocks laid end to end that no level model record names.
+chains = [[0x42F2E8, 0x42F3E8], [0x441540, 0x441EF0], [0x467750, 0x467860]]
 sequences = { table = 0x0B5714, count = 19 }
 banks = [
     { ctl = [0x215620, 0x217EC0], tbl = [0x100000, 0x215620] },

@@ -1,7 +1,7 @@
 """Colour indexed images, offset containers of them and the bitmap fonts.
 
 Every `decode_*` takes the stored bytes and every `encode_*` returns (offset, bytes) pieces rebuilt from the
-decoded values. Widths and heights come from the game's own tables and draw calls.
+decoded values. An image reaches as far as the game's table says, which is past its drawn size for some rows.
 """
 import struct
 
@@ -14,19 +14,13 @@ IA16 = (3, 2)
 PALETTES = {CI4: 16, CI8: 256}
 
 
-def _pixel_bytes(texel, count):
-    bits = count * sum(blob_gfx.TEXELS[texel])
-    return (bits + 7) // 8
-
-
-def decode_indexed(data, texel, count=None):
-    """(palette, indices) of a palette followed by `count` indices, or by indices up to the end of `data`."""
+def decode_indexed(data, texel):
+    """(format, palette, indices) of a palette followed by indices up to the end of `data`."""
     head = 2 * PALETTES[texel]
-    size = len(data) - head if count is None else _pixel_bytes(texel, count)
-    if size <= 0 or head + size > len(data):
+    if len(data) <= head:
         raise ValueError("indexed image does not fit its bytes")
     palette = blob_gfx.decode_texels(data[:head], blob_gfx.RGBA16)
-    return texel, palette, blob_gfx.decode_texels(data[head:head + size], texel)
+    return texel, palette, blob_gfx.decode_texels(data[head:], texel)
 
 
 def encode_indexed(image):

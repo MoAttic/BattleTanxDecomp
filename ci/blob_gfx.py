@@ -1,8 +1,10 @@
 """F3DEX display lists with the vertices, textures and palettes they load, and viewports.
 
 A block is a display list ending in gSPEndDisplayList, followed by the data its commands address by offset from
-the block start. `decode_block` turns every command into named fields and every addressed range into vertices or
-texels. `encode_block` writes them back as (offset, bytes) pieces. Bytes no command addresses are not written.
+the block start. Tile state commands the game patches from may sit between the end and that data, and a 16 colour
+palette is followed by a record of a zero word and its colour count. `decode_block` turns every command into named
+fields and every addressed range into vertices or texels. `encode_block` writes them back as (offset, bytes) pieces.
+Other bytes no command addresses are not written. A chain is blocks laid end to end.
 """
 import struct
 
@@ -43,6 +45,10 @@ TEXELS = {
     (3, 2): (8, 8), (4, 0): (4,), (4, 1): (8,),
 }
 RGBA16 = (0, 2)
+# Commands of the tile state tables after a list's end, and the record after a small palette.
+VARIANTS = (OPCODES["set_tile"], OPCODES["tile_size"])
+PALETTE_RECORD = ">II"
+RECORDED_COLOURS = 16
 
 
 def _layout(fields):
@@ -160,16 +166,47 @@ def decode_block(data):
         raise ValueError("display list has no end")
     if pending:
         raise ValueError("texture is loaded and never given a format")
+    at = 8 * len(commands)
+    limit = min((offset for offset, _, _ in regions if offset >= at), default=len(data))
+    while at + 8 <= limit and data[at] in VARIANTS:
+        commands.append(decode_command(int.from_bytes(data[at:at + 8], "big")))
+        at += 8
+    size = struct.calcsize(PALETTE_RECORD)
+    for offset, kind, values in list(regions):
+        after = offset + 2 * len(values)
+        if (kind == RGBA16 and len(values) == RECORDED_COLOURS and after + size <= len(data)
+                and struct.unpack_from(PALETTE_RECORD, data, after) == (0, len(values))):
+            regions.append((after, "palette_record", len(values)))
     return commands, regions
+
+
+def encode_region(kind, values):
+    if kind == "vertices":
+        return encode_vertices(values)
+    if kind == "palette_record":
+        return struct.pack(PALETTE_RECORD, 0, values)
+    return encode_texels(values, kind)
 
 
 def encode_block(block):
     commands, regions = block
     pieces = [(0, b"".join(encode_command(name, values) for name, values in commands))]
-    for offset, kind, values in regions:
-        encoded = encode_vertices(values) if kind == "vertices" else encode_texels(values, kind)
-        pieces.append((offset, encoded))
+    pieces.extend((offset, encode_region(kind, values)) for offset, kind, values in regions)
     return pieces
+
+
+def decode_chain(data):
+    """[(offset, block)] of blocks laid end to end that fill `data`."""
+    chain, at = [], 0
+    while at < len(data):
+        block = decode_block(data[at:])
+        chain.append((at, block))
+        at += max(offset + len(part) for offset, part in encode_block(block))
+    return chain
+
+
+def encode_chain(chain):
+    return [(start + offset, part) for start, block in chain for offset, part in encode_block(block)]
 
 
 def decode_viewports(data):

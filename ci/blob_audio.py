@@ -1,8 +1,7 @@
 """libaudio sound banks (the .ctl files) and the VADPCM sample tables they describe (the .tbl files).
 
 A bank is read into its records, each kept at its offset, and written back record by record. A wave is read into
-16 bit samples plus the predictor and scale of every frame, and each frame is coded again from those samples. A
-frame whose samples clipped no longer says what was stored, so it is left out of the pieces.
+its samples plus the predictor and scale of every frame, and each frame is coded again from those samples.
 """
 import struct
 
@@ -140,8 +139,16 @@ def _predict(book, predictor, history, residuals, index):
     return total >> 11
 
 
+def _saturate(value):
+    return max(-32768, min(32767, value))
+
+
 def decode_wave(data, book):
-    """([(scale, predictor) per frame], samples) of ADPCM frames."""
+    """([(scale, predictor) per frame], samples) of ADPCM frames.
+
+    A sample is the synthesis sum before the 16 bit saturation, so playback hears it saturated while the stored
+    residual stays recoverable from it.
+    """
     if len(data) % FRAME:
         raise ValueError("wave ends inside a frame")
     headers, samples = [], []
@@ -156,38 +163,37 @@ def decode_wave(data, book):
             residuals = [(n - 16 if n > 7 else n) << scale for n in nibbles[half:half + 8]]
             out = []
             for i in range(8):
-                value = _predict(book, predictor, history, residuals, i) + residuals[i]
-                out.append(max(-32768, min(32767, value)))
+                out.append(_predict(book, predictor, history, residuals, i) + residuals[i])
             samples.extend(out)
-            history = out[-2:]
+            history = [_saturate(value) for value in out[-2:]]
     return headers, samples
 
 
 def encode_wave(headers, samples, book):
-    """The frames as bytes, or None in place of a frame that clipped."""
+    """The frames as bytes. A sample its frame's scale cannot reach is refused."""
     frames = []
     history = [0, 0]
     for number, (scale, predictor) in enumerate(headers):
-        nibbles, clipped = [], False
+        nibbles = []
         for half in (0, 8):
             out = samples[number * SAMPLES + half:number * SAMPLES + half + 8]
             residuals = []
             for i, value in enumerate(out):
                 residual = value - _predict(book, predictor, history, residuals, i)
                 step, rest = divmod(residual, 1 << scale)
-                clipped = clipped or value in (-32768, 32767) or bool(rest) or not -8 <= step <= 7
+                if rest or not -8 <= step <= 7:
+                    raise ValueError(f"sample {value} of frame {number} is out of reach of scale {scale}")
                 residuals.append(residual)
                 nibbles.append(step & 15)
-            history = out[-2:]
+            history = [_saturate(value) for value in out[-2:]]
         packed = bytes((nibbles[i] << 4) | nibbles[i + 1] for i in range(0, SAMPLES, 2))
-        frames.append(None if clipped else bytes([(scale << 4) | predictor]) + packed)
-    return frames
+        frames.append(bytes([(scale << 4) | predictor]) + packed)
+    return b"".join(frames)
 
 
 def adpcm_pieces(data, book):
     headers, samples = decode_wave(data, book)
-    return [(number * FRAME, frame) for number, frame in enumerate(encode_wave(headers, samples, book))
-            if frame is not None]
+    return [(0, encode_wave(headers, samples, book))]
 
 
 def decode_raw(data):

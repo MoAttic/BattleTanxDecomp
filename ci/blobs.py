@@ -1,7 +1,8 @@
 """Round trip every known blob of the US ROM and write build/us/blobs-decoded.json for `cakeunbake report`.
 
 config/blobs.toml names where each asset sits. Each one is decoded and encoded again, and only the bytes the
-encoder writes are listed. A written byte that differs from the ROM stops the run.
+encoder writes are listed, plus the zero alignment between them. A written byte that differs from the ROM stops
+the run.
 """
 import hashlib
 import json
@@ -19,9 +20,9 @@ import blob_lzari
 TABLE = Path("config/blobs.toml")
 ROM = Path("roms/baserom.us.z64")
 OUT = Path("build/us/blobs-decoded.json")
-SCHEMA = 2
-KEYS = ("lzari", "levels", "geometry", "textures", "viewports", "sequences", "banks", "demos", "containers", "fonts",
-        "images", "text", "fill")
+SCHEMA = 3
+KEYS = ("lzari", "levels", "geometry", "textures", "chains", "viewports", "sequences", "banks", "demos", "containers",
+        "fonts", "images", "text", "fill")
 TEXELS = {"ci4": blob_images.CI4, "ci8": blob_images.CI8, "ia16": blob_images.IA16}
 ALIGNMENT = 16
 LEVEL_HEADER = 0x24
@@ -37,11 +38,12 @@ def _pieces(kind, data, args):
         return [(0, stored)]
     if kind in ("display_list", "material"):
         return blob_gfx.encode_block(blob_gfx.decode_block(data))
+    if kind == "chain":
+        return blob_gfx.encode_chain(blob_gfx.decode_chain(data))
     if kind == "viewport":
         return blob_gfx.encode_viewports(blob_gfx.decode_viewports(data))
     if kind == "image":
-        texel, count = args
-        return blob_images.encode_indexed(blob_images.decode_indexed(data, texel, count))
+        return blob_images.encode_indexed(blob_images.decode_indexed(data, args))
     if kind == "container":
         return blob_images.encode_container(blob_images.decode_container(data, args))
     if kind == "font":
@@ -85,14 +87,14 @@ def verify(job):
         if data[offset:offset + len(part)] != part:
             raise ValueError(f"{kind} at 0x{start:06X} does not re-encode to its ROM bytes at +0x{offset:X}")
         written.append((start + offset, start + offset + len(part)))
-    written = merge(written)
-    # Zero padding up to the next aligned address is what the encoder's own alignment writes.
-    gaps = zip([stop for _, stop in written], [begin for begin, _ in written[1:]] + [start + len(data)])
-    for low, high in list(gaps):
-        aligned = high % 8 == 0 or high == start + len(data)
-        if 0 < high - low < ALIGNMENT and aligned and not any(data[low - start:high - start]):
-            written.append([low, high])
     return kind, merge(written)
+
+
+def padding(rom, results):
+    """The zero runs shorter than the alignment that end where the next written bytes begin on an 8 byte address."""
+    written = merge(span for _, spans in results for span in spans)
+    return "padding", [[low, high] for (_, low), (high, _) in zip(written, written[1:])
+                       if high - low < ALIGNMENT and high % 8 == 0 and not any(rom[low:high])]
 
 
 def read_table(document, rom_size):
@@ -168,14 +170,15 @@ def asset_jobs(rom, table):
     bounds = [pointer - 0xB0000000 for pointer in struct.unpack_from(f">{count + 1}I", rom, where)]
     jobs += [job("midi", start, stop) for start, stop in zip(bounds, bounds[1:])]
     jobs += [job("demo", start, stop) for start, stop in table["demos"]]
+    jobs += [job("chain", start, stop) for start, stop in table["chains"]]
     jobs += [job("container", start, stop, [TEXELS[k] for k in kinds]) for start, stop, kinds in table["containers"]]
     jobs += [job("font", start, stop) for start, stop in table["fonts"]]
     images = {}
     for group in table["images"]:
         texel = TEXELS[group["format"]]
         for i in range(group["count"]):
-            start, stop, width, height = struct.unpack_from(">4I", rom, group["table"] + i * group["stride"])
-            entry = job("image", start - 0xB0000000, stop - 0xB0000000, (texel, width * height))
+            start, stop = struct.unpack_from(">2I", rom, group["table"] + i * group["stride"])
+            entry = job("image", start - 0xB0000000, stop - 0xB0000000, texel)
             if images.setdefault(entry[1], entry) != entry:
                 raise ValueError(f"two image table rows disagree about 0x{entry[1]:06X}")
     jobs += list(images.values())
@@ -213,7 +216,7 @@ def main():
     jobs = streams + block_jobs(rom, table, levels) + asset_jobs(rom, table)
     with ProcessPoolExecutor() as pool:
         results = list(pool.map(verify, jobs, chunksize=4))
-    rows = entries(results)
+    rows = entries([*results, padding(rom, results)])
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(rows, indent=0) + "\n")
     totals = {}
