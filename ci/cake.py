@@ -24,25 +24,25 @@ C_DATA_SECTIONS = {".data", ".rodata", ".rdata", ".sdata"}
 MAP_SECTION = re.compile(r"^ (\.\S+)\s+0x([0-9a-f]+)\s+0x([0-9a-f]+)\s+(\S+\.c\.o)$", re.MULTILINE)
 
 
-def c_data_ranges(link_map, start, end):
-    """The parts of the data segment [start, end) that C definitions placed, read from the GNU ld map."""
+def c_data_ranges(link_map, segments):
+    """The parts of the data segments [(start, end)] that C definitions placed, read from the GNU ld map."""
     placed = link_map.partition("Linker script and memory map")[2]
     if not placed:
         raise ValueError("the link map has no memory map")
     ranges = []
     for name, address, size, _ in MAP_SECTION.findall(placed):
-        low = max(int(address, 16), start)
-        high = min(int(address, 16) + int(size, 16), end)
-        if name in C_DATA_SECTIONS and low < high:
-            ranges.append([low, high])
+        for start, end in segments:
+            low = max(int(address, 16), start)
+            high = min(int(address, 16) + int(size, 16), end)
+            if name in C_DATA_SECTIONS and low < high:
+                ranges.append([low, high])
     return sorted(ranges)
 
 
-def data_segment():
-    """The address range of the data segment named in cakeunbake.toml."""
+def data_segments():
+    """The address ranges of the segments cakeunbake.toml names as data."""
     config = tomllib.loads(Path("cakeunbake.toml").read_text())
-    segment, = [s for s in config["version"][0]["segment"] if s["name"] == "data"]
-    return segment["vram"], segment["vram"] + segment["end"] - segment["rom"]
+    return [(s["vram"], s["vram"] + s["end"] - s["rom"]) for s in config["version"][0]["segment"] if not s.get("code", True)]
 
 
 def draft_scores(rows, addresses):
@@ -167,7 +167,7 @@ def read_map(names, moves):
     write_units(VERSION, units)
     write_symbols(VERSION, symbols)
     tsv.write(BUILD / "functions.tsv", FUNCTION_COLUMNS, functions)
-    linked_data = c_data_ranges((BUILD / "BattleTanx.map").read_text(), *data_segment())
+    linked_data = c_data_ranges((BUILD / "BattleTanx.map").read_text(), data_segments())
     exact = data_match.merge(linked_data + data_match.match())
     (BUILD / "data-exact.json").write_text(json.dumps(exact) + "\n")
 

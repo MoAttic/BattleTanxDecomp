@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from data_match import VRAM_BASE, Layout, Renderer, merge, number, read_layouts, records, shape, verify
-from data_refs import check, scan
+from data_refs import check, copy_length, scan
 
 BASE = VRAM_BASE + 0x100
 HEADER = "typedef struct {\n    u8 type; /* mode */\n    u32 regs[2];\n} Mode;\nstruct Info { u16 width, height; };\n"
@@ -61,6 +61,8 @@ class Definitions(unittest.TestCase):
         self.assertIn("[2][2] = { { 0x0, 0x1 }, { 0x2, 0x3 } }", text)
         with self.assertRaises(ValueError):
             renderer(b"\x01\0").definition(Layout(BASE, "str", 1, "x"))
+        self.assertEqual(renderer(b"a\r\n\0").definition(Layout(BASE, "str", 1, "x")),
+                         (f'char data_{BASE:08X}[] = "a\\r\\n";\n', 4))
 
     def test_function_pointer_fields_are_pointers(self):
         made = renderer(bytes(8))
@@ -111,12 +113,34 @@ class References(unittest.TestCase):
     def test_evidence_must_name_an_instruction_that_reaches_the_row(self):
         found = code(*OVERWRITTEN)
         row = Layout(0x8013FFC0, "s32", 1, "every access (lw at 00001004) has this width")
-        check([row], {"data_8013FFC0": 4}, found)
+        check([row], {"data_8013FFC0": 4}, found, b"")
         for bad in (Layout(0x8013FFE0, "s32", 1, "every access (lw at 0000100C) has this width"),
                     Layout(0x8013FFC0, "u16", 2, "every access (lw at 00001004) has this width"),
                     Layout(0x8013FFC0, "p", 1, "code at 0000100C takes its address")):
             with self.assertRaises(ValueError):
-                check([bad], {f"data_{bad.vram:08X}": 4}, found)
+                check([bad], {f"data_{bad.vram:08X}": 4}, found, b"")
+
+
+# addiu a2,a2,0x1AA0; addiu t0,a2,32; loop: lw v0..a1,0..12(a2); addiu a2,a2,16; bne a2,t0; nop; lw v0,0(a2); jr ra
+COPY = (0x24C61AA0, 0x24C80020, 0x8CC20000, 0x8CC30004, 0x8CC40008, 0x8CC5000C, 0x24C60010, 0x14C8FFFA, 0,
+        0x8CC20000, 0x03E00008)
+
+
+class Copies(unittest.TestCase):
+    def test_a_struct_copy_reads_its_loop_and_the_words_left_over(self):
+        self.assertEqual(copy_length(struct.pack(f">{len(COPY)}I", *COPY)), 36)
+
+    def test_other_code_is_not_a_copy(self):
+        for words in (COPY[1:], COPY[:2], (*COPY[:3], 0, *COPY[4:])):
+            self.assertEqual(copy_length(struct.pack(f">{len(words)}I", *words)), 0)
+
+    def test_a_copy_row_states_exactly_the_bytes_copied(self):
+        rom = bytes(0x100) + struct.pack(f">{len(COPY)}I", *COPY)
+        found = {0x80071AA0: [(BASE, "addiu")]}
+        row = Layout(0x80071AA0, "u32", 9, f"code at {BASE:08X} takes its address and copies these 36 bytes")
+        check([row], {"data_80071AA0": 36}, found, rom)
+        with self.assertRaises(ValueError):
+            check([row], {"data_80071AA0": 32}, found, rom)
 
 
 class Layouts(unittest.TestCase):

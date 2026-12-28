@@ -4,7 +4,7 @@
    "blobs": {
     "decoded": 7329663,
     "estimate": 0,
-    "total": 7528384
+    "total": 7507904
    },
    "cartridge_id": "NUS-NBXE-0",
    "code": {
@@ -16,17 +16,17 @@
      "fuzzy": 0,
      "total": 0
     },
-    "total": 718160
+    "total": 718224
    },
    "data": {
-    "exact": 106476,
+    "exact": 123870,
     "fuzzy": 0,
-    "matched": 106476,
+    "matched": 123870,
     "packed": {
      "exact": 0,
      "total": 0
     },
-    "total": 137968
+    "total": 158384
    },
    "description": "NTSC release.",
    "functions": {

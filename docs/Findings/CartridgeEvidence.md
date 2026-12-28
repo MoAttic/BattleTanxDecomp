@@ -74,8 +74,13 @@ Offsets are hexadecimal ROM offsets. For the main span, add `0x80070000` to get 
 
 ## Unmatched program data
 
-The data segment is `0x80125550..0x80147040`, 137,968 bytes. `ci/data_match.py` and the linked C files place 106,476 of them.
-The other 31,492 bytes are not counted and are not restated as raw bytes.
+The report has two data segments, 158,384 bytes together. `ci/data_match.py` and the linked C files place 123,870 of them.
+The other 34,514 bytes are not counted and are not restated as raw bytes.
+
+- `boot_data` is `0x80071040..0x80076000`, 20,416 bytes. 17,394 are placed and 3,022 are not.
+  The `entry` code segment before it, `0x80071000..0x80071040`, is the boot stub the header entry point names.
+  It is still included raw, so it counts as unmatched code.
+- `data` is `0x80125550..0x80147040`, 137,968 bytes. 106,476 are placed and 31,492 are not:
 
 - 30,252 bytes at `0x80139A24..0x80141050` render as RGBA16 sky pictures.
   The register tracking scan in `ci/data_refs.py` finds no code reference into the range.

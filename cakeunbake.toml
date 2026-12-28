@@ -46,6 +46,19 @@ description = "NTSC release."
 sha256 = "c5b7cf3523de025e3f18e2c8df2deb0eced5613e7c46cb8c6c5a4f22644ead3f"
 
 [[version.segment]]
+name = "entry"
+rom = 0x1000
+end = 0x1040
+vram = 0x80071000
+
+[[version.segment]]
+name = "boot_data"
+rom = 0x1040
+end = 0x6000
+vram = 0x80071040
+code = false
+
+[[version.segment]]
 name = "main"
 rom = 0x6000
 end = 0xb5550

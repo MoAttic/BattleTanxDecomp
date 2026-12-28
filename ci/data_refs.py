@@ -12,8 +12,9 @@ import struct
 from pathlib import Path
 
 SYMBOLS = Path("versions/us/symbols.tsv")
-# The ROM offsets of the code, and the code address less its ROM offset.
-CODE = (0x1000, 0xB5550)
+# The ROM offsets of the code, the boot entry and the main span, and the code address less its ROM offset. The bytes
+# between them are program data, which must never be read as instructions.
+CODE = ((0x1000, 0x1040), (0x6000, 0xB5550))
 VRAM_BASE = 0x80070000
 ACCESS = {
     0x20: ("lb", 1), 0x21: ("lh", 2), 0x22: ("lwl", None), 0x23: ("lw", 4), 0x24: ("lbu", 1), 0x25: ("lhu", 2),
@@ -30,6 +31,8 @@ NO_RD = {0x08, 0x0C, 0x0D, 0x0F, 0x11, 0x13, 0x18, 0x19, 0x1A, 0x1B}
 CALLER_SAVED = (*range(1, 16), 24, 25, 31)
 ACCESS_EVIDENCE = re.compile(r"every access \((\w+) at ([0-9A-F]{8})\) has this width$")
 ADDRESS_EVIDENCE = re.compile(r"code at ([0-9A-F]{8}) takes its address")
+COPY_EVIDENCE = re.compile(r"code at ([0-9A-F]{8}) takes its address and copies these (\d+) bytes$")
+ADDIU, LW, BNE = 0x09, 0x23, 0x05
 
 
 def function_starts(path=SYMBOLS):
@@ -87,10 +90,53 @@ def scan(code, start, starts):
 
 
 def program_references(rom, starts):
-    return scan(rom[CODE[0]:CODE[1]], CODE[0] + VRAM_BASE, starts)
+    found = collections.defaultdict(list)
+    for low, high in CODE:
+        for address, uses in scan(rom[low:high], low + VRAM_BASE, starts).items():
+            found[address].extend(uses)
+    return found
 
 
-def check(layouts, sizes, references):
+def fields(word):
+    """The opcode, rs, rt and signed immediate of an instruction."""
+    return word >> 26, (word >> 21) & 31, (word >> 16) & 31, signed(word & 0xFFFF)
+
+
+def copy_length(code):
+    """The bytes a compiler's struct copy reads, or 0 when the code is not one.
+
+    `code` starts at the addiu that takes the source address. The copy sets an end pointer N bytes on, loads four words
+    a pass until the source reaches it, and may load the words left over.
+    """
+    words = [fields(word) for (word,) in struct.iter_unpack(">I", code[:len(code) // 4 * 4])]
+    if not words or words[0][0] != ADDIU:
+        return 0
+    source = words[0][2]
+    ends = [(index, rt, low) for index, (op, rs, rt, low) in enumerate(words[1:12], 1)
+            if op == ADDIU and rs == source and rt != source and low > 0 and low % 16 == 0]
+    if not ends:
+        return 0
+    first, end, length = ends[0]
+    branch = next((index for index in range(first + 1, min(first + 24, len(words) - 1))
+                   if words[index][0] == BNE and {words[index][1], words[index][2]} == {source, end}), None)
+    if branch is None:
+        return 0
+    body = words[first + 1:branch + 2]
+    loads = sorted(low for op, rs, _, low in body if op == LW and rs == source)
+    steps = [low for op, rs, rt, low in body if op == ADDIU and rs == source and rt == source]
+    if loads != [0, 4, 8, 12] or steps != [16]:
+        return 0
+    left = 0
+    for op, rs, rt, low in words[branch + 2:branch + 10]:
+        if op == LW and rs == source and low == left:
+            left += 4
+        # A jump, a branch or a write of the source register ends the copy.
+        if op in (0x02, 0x03, 0x04, BNE) or (op in (ADDIU, LW, 0x0F) and rt == source):
+            break
+    return length + left
+
+
+def check(layouts, sizes, references, rom):
     """Refuse a layout whose evidence names an instruction that does not reach it, or a width another one breaks."""
     at = collections.defaultdict(list)
     for address, uses in references.items():
@@ -113,3 +159,9 @@ def check(layouts, sizes, references):
             pc = int(match[1], 16)
             if not any(address == layout.vram for address, _ in at.get(pc, [])):
                 raise ValueError(f"{layout.vram:08X}: {pc:08X} does not reach its address")
+        match = COPY_EVIDENCE.match(layout.evidence)
+        if match:
+            offset = int(match[1], 16) - VRAM_BASE
+            copied = copy_length(rom[offset:offset + 0x80])
+            if not copied == int(match[2]) == size:
+                raise ValueError(f"{layout.vram:08X}: {match[1]} copies {copied} bytes, the row states {size}")

@@ -15,11 +15,12 @@ class DataAccounting(unittest.TestCase):
             " .rodata        0x00000140       0x40 src/b.c.o",
             " .data          0x00000180       0x10 src/c.s.o",
         ])
-        self.assertEqual(c_data_ranges(link_map, 0x110, 0x160), [[0x110, 0x120], [0x140, 0x160]])
+        self.assertEqual(c_data_ranges(link_map, [(0x110, 0x160)]), [[0x110, 0x120], [0x140, 0x160]])
+        self.assertEqual(c_data_ranges(link_map, [(0x170, 0x190), (0x100, 0x110)]), [[0x100, 0x110], [0x170, 0x180]])
 
     def test_a_map_without_a_memory_map_is_refused(self):
         with self.assertRaises(ValueError):
-            c_data_ranges("", 0, 1)
+            c_data_ranges("", [(0, 1)])
 
 
 class SourceClassification(unittest.TestCase):

@@ -25,7 +25,7 @@ RECORD_HEADERS = (
     Path("include/game/data_records.h"),
 )
 FUNCTION_POINTER = re.compile(r"[A-Za-z_]\w* \(\s*\*\s*(\w+)\s*\)\s*\([^()]*\)$")
-# The data segment's address less its ROM offset.
+# The address less the ROM offset of both data segments.
 VRAM_BASE = 0x80070000
 COLUMNS = ["vram", "type", "count", "evidence"]
 # C type, struct format and byte size of each plain element.
@@ -34,7 +34,7 @@ SCALARS = {
     "f32": ("f", 4), "f64": ("d", 8), "u64": ("Q", 8),
 }
 IMAGE = re.compile(r"i4:(\d+)x(\d+)$")
-STRING_BYTES = re.compile(rb"[ -~\n\t]*$")
+STRING_BYTES = re.compile(rb"[ -~\n\r\t]*$")
 
 
 @dataclass(frozen=True)
@@ -183,7 +183,7 @@ class Renderer:
             if layout.count != 1 or not STRING_BYTES.match(text):
                 raise ValueError(f"{layout.vram:08X} is not one printable string")
             escaped = text.decode("ascii").replace("\\", "\\\\").replace('"', '\\"')
-            escaped = escaped.replace("\n", "\\n").replace("\t", "\\t")
+            escaped = escaped.replace("\n", "\\n").replace("\r", "\\r").replace("\t", "\\t")
             return f'char {name}[] = "{escaped}";\n', len(text) + 1
         if kind == "gfx":
             size = 8 * layout.count
@@ -278,7 +278,7 @@ def match():
         definitions.append(text)
         sizes[f"data_{layout.vram:08X}"] = size
     ranges = merge([[a.vram, a.vram + sizes[f"data_{a.vram:08X}"]] for a in layouts])
-    data_refs.check(layouts, sizes, data_refs.program_references(rom, data_refs.function_starts()))
+    data_refs.check(layouts, sizes, data_refs.program_references(rom, data_refs.function_starts()), rom)
     head = "#include <ultra64.h>\n"
     head +="".join(f'#include "{header.relative_to("include")}"\n' for header in RECORD_HEADERS)
     head += "".join(f"extern u8 ref_{a:08X}[];\n" for a in sorted(renderer.refs))
