@@ -105,8 +105,7 @@ void u16QueueRemoveLast(U16HistoryQueue *queue) {
     historyQueueDropOldest(queue, (u16)(queue->count - 1));
 }
 
-inline void historyTruncate(void *data, u16 length) {
-    U16HistoryQueue *queue = data;
+inline void historyTruncate(U16HistoryQueue *queue, u16 length) {
     u16 i;
     u16 count;
     u16 edge;
@@ -184,8 +183,13 @@ s32 meshPointInCell(struct PolygonPoint *point, u16 id) {
     return !outside;
 }
 
-#ifdef NON_MATCHING
-s16 meshPathHistoryRebuild(U16HistoryQueue *queue, struct PolygonPoint *point) {
+/**
+ * Start the path of a unit again from the cell it was found in last, and walk it to a point.
+ * @param queue the path
+ * @param point the point
+ * @return the cell the path ends in
+ */
+u16 meshPathHistoryRebuild(U16HistoryQueue *queue, struct PolygonPoint *point) {
     historyTruncate(queue, 0);
     historyQueuePush(queue, (u16)D_80135838 * 3);
     meshPathStepCell(queue, &D_80328450, point, 0, 1);
@@ -194,6 +198,7 @@ s16 meshPathHistoryRebuild(U16HistoryQueue *queue, struct PolygonPoint *point) {
 
 s32 meshCornerNeighbor(u16);
 
+#ifdef NON_MATCHING
 s32 meshPathStepCell(void *arg0, struct PolygonPoint *arg1, struct PolygonPoint *arg2, s32 arg3, s32 arg4) {
     s32 sp10[3];
     struct PolygonPoint *sp20;
@@ -360,7 +365,6 @@ loop_34:
     return (s32) sp36;
 }
 #else
-INCLUDE_ASM("span_1000", meshPathHistoryRebuild);
 INCLUDE_ASM("span_1000", meshPathStepCell);
 #endif
 

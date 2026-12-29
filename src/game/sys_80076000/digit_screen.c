@@ -273,7 +273,7 @@ s32 digitScreenRun(void) {
         result = menuHandleDigitInput();
         frameInitTarget();
         D_803276D4 = D_803276D0 + D_803276D8 * 0x2200;
-        digitScreenDraw(1.0f);
+        digitScreenDraw(D_800735F0);
         gSPEndDisplayList(D_803276D4++);
         frameCallList0(D_803276D0 + D_803276D8 * 0x2200);
         D_803276D8 = (D_803276D8 + 1 < 3) ? D_803276D8 + 1 : 0;
@@ -1203,7 +1203,6 @@ inline void screenLoadImage2(void)
 }
 
 #ifdef NON_MATCHING
-
 void optionsScreenDraw(s32 unused) {
     s32 sp44;
     s32 sp4C;
@@ -1390,93 +1389,108 @@ void optionsScreenDraw(s32 unused) {
     gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(12) + 0x200), 2, 1, 9, 9, 0x20, 0x20, D_auto_803275F8 + 0x24, 0xCE, 9, 9, 0, 0, 1.0f, 1.0f);
     tableSelectMode((u32) sp44);
 }
+#else
+INCLUDE_ASM("span_1000", optionsScreenDraw);
+#endif
 
 #include "shared/bt_menu_render.h"
 void optionsScreenDraw(s32);
 
+/**
+ * Run the options until they are left, then draw three more frames and prepare the choice.
+ * @return TODO
+ */
 s32 optionsScreenRun(void) {
+    s32 next = 2;
     s32 i;
     u8 done;
-    u8 *settings;
+    s32 shown;
 
     screenLoadImage2();
+    shown = 1;
     do {
         flag802E17D0Set();
         flag802E17D0WaitClear();
         done = menuHandleOptionsInput();
         frameInitTarget();
-        D_803276D4 = D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx));
+        D_803276D4 = D_803276D0 + D_803276D8 * 0x2200;
         optionsScreenDraw(D_803276D8);
         gSPEndDisplayList(D_803276D4++);
-        frameCallList0(D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx)));
-        D_803276D8 = D_803276D8 + 1 < 3 ? D_803276D8 + 1 : 0;
+        frameCallList0(D_803276D0 + D_803276D8 * 0x2200);
+        D_803276D8 = (D_803276D8 + 1 < 3) ? D_803276D8 + 1 : 0;
         audioSlotsEnableAll();
         frameSubmitFramebuffer();
-    } while (!done);
+    } while (done == 0 && shown);
     for (i = 0; i < 3; i++) {
         frameInitTarget();
-        D_803276D4 = D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx));
+        D_803276D4 = D_803276D0 + D_803276D8 * 0x2200;
         optionsScreenDraw(D_803276D8);
         gSPEndDisplayList(D_803276D4++);
-        frameCallList0(D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx)));
-        D_803276D8 = D_803276D8 + 1 < 3 ? D_803276D8 + 1 : 0;
+        frameCallList0(D_803276D0 + D_803276D8 * 0x2200);
+        D_803276D8 = (D_803276D8 + 1 < 3) ? D_803276D8 + 1 : 0;
         audioSlotsEnableAll();
         frameSubmitFramebuffer();
     }
     switch (D_80134E54) {
     case 2:
-        return 5;
+        next = 5;
+        break;
+    case 4:
+        textEntryReset();
+        next = 9;
+        break;
+    case 5:
+        if (!controllerPakFindSaveEntryAlt()) {
+            if (!D_8012579D) {
+                D_803283B8[0] = ((SavedSettings *)D_80134E78)->controllerPreset;
+                *(SavedPreset *)D_803282A8 = ((SavedSettings *)D_80134E78)->preset;
+            }
+            next = 11;
+        } else {
+            D_80134E75 = 2;
+            next = 10;
+        }
+        break;
+    case 6:
+        if (D_80134E5C == 4) {
+            return 7;
+        }
+        if (D_80134E5C != 0) {
+            next = 7;
+        } else if (D_auto_8012579A) {
+            next = 3;
+        } else {
+            if (!D_auto_80135774) {
+                saveSettingsInitDefaults();
+            } else {
+                D_80134E64 = ((SavedSettings *)D_80134E78)->difficulty;
+            }
+            D_auto_80135774 = 0;
+            if (D_auto_80135767) {
+                next = 8;
+            } else {
+                if (D_auto_80135769 != 0xFF) {
+                    ((SavedSettings *)D_80134E78)->level = D_auto_80135769;
+                }
+                if (D_80135768) {
+                    next = 11;
+                } else if (D_auto_8013576F) {
+                    next = 19;
+                } else {
+                    next = 12;
+                }
+            }
+        }
+        break;
     case 3:
         gameModeSet80137904(11);
         value801416F0SetFA();
+        next = 13;
         D_80327B4C = 2;
-        return 13;
-    case 4:
-        textEntryReset();
-        return 9;
-    case 5:
-        if (controllerPakFindSaveEntryAlt()) {
-            D_80134E75 = 2;
-            return 10;
-        }
-        if (!D_8012579D) {
-            settings = D_80134E78;
-            D_803283B8[0] = settings[0x19];
-            memcpy(D_803282A8[0], settings + 0x24, sizeof(D_803282A8[0]));
-        }
-        return 11;
-    case 6:
-        if (D_80134E5C) {
-            return 7;
-        }
-        if (D_auto_8012579A) {
-            return 3;
-        }
-        settings = D_80134E78;
-        if (!D_auto_80135774) {
-            saveSettingsInitDefaults();
-        } else {
-            D_80134E64 = settings[0x16];
-        }
-        D_auto_80135774 = 0;
-        if (D_auto_80135767) {
-            return 8;
-        }
-        if (D_auto_80135769 != 0xFF) {
-            ((SavedSettings *)D_80134E78)->level = D_auto_80135769;
-        }
-        if (D_80135768) {
-            return 11;
-        }
-        return D_auto_8013576F ? 19 : 12;
-    default:
-        return 2;
+        break;
     }
+    return next;
 }
-#else
-INCLUDE_ASM("span_1000", optionsScreenDraw);
-INCLUDE_ASM("span_1000", optionsScreenRun);
-#endif
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_8007a470.h"
 #include "span_1000/code_800abfd0.h"

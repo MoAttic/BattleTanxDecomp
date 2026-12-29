@@ -878,7 +878,7 @@ s32 gameRunScreenStateMachine(s32 mode);
 struct AiUnitContext;
 int aiOpCopyValue20ToPlayer(struct AiUnitContext *context);
 
-extern s8 D_8012579D;
+extern u8 D_8012579D;
 
 extern void soundPostVolume(void *sound, s16 volume);
 

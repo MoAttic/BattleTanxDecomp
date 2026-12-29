@@ -4,6 +4,7 @@
 #include <ultra64.h>
 
 extern f32 D_800735E0;
+extern f32 D_800735F0;
 extern f32 D_800736F4;
 extern f32 D_80073798;
 extern f32 D_800738A8;

@@ -620,7 +620,7 @@ SECTIONS
         . = MAX(., 0x25E0);
         src/span_1000/data_800735a0.c.o(.rodata.D_800735E0 .rdata.D_800735E0);
         . = MAX(., 0x25F0);
-        src/game/sys_80076000/digit_screen.c.o(.rodata .rdata);
+        src/span_1000/data_800735a0.c.o(.rodata.D_800735F0 .rdata.D_800735F0);
         . = MAX(., 0x25F4);
         src/span_1000/data_800735a0.c.o(.data.D_800735F4);
         . = MAX(., 0x2698);
@@ -660,7 +660,7 @@ SECTIONS
         . = MAX(., 0x2798);
         src/span_1000/data_80073710.c.o(.rodata.D_80073798 .rdata.D_80073798);
         . = MAX(., 0x27A8);
-        src/span_1000/data_80073710.c.o(.rodata.D_800737A8 .rdata.D_800737A8);
+        src/game/sys_80076000/digit_screen.c.o(.rodata .rdata);
         . = MAX(., 0x27BC);
         src/span_1000/data_80073710.c.o(.data.D_800737BC);
         . = MAX(., 0x27C0);
