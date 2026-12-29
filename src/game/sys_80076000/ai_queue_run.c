@@ -96,7 +96,7 @@ void aiScorePlayerOptions(struct AiUnitContext *context) {
             if (value > highest) {
                 highest = value;
                 best = &candidates[i];
-                if (highest >= D_8007495C) break;
+                if (highest >= 1.0f) break;
             }
         }
         if (best) {

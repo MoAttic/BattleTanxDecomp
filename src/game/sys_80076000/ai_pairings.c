@@ -149,7 +149,7 @@ void aiPairingEvaluate(void *pairing) {
     }
 
     if (!first->selection.target || !second->selection.target) {
-        if (distance > D_80074650 || !unitIsState2(first) || !unitIsState2(second)) return;
+        if (distance > 400.0f || !unitIsState2(first) || !unitIsState2(second)) return;
         if ((first->flags | second->flags) & 4) return;
         if (!first->selection.target && !second->selection.target) return;
         reverse = first->selection.target != NULL;
@@ -159,8 +159,8 @@ void aiPairingEvaluate(void *pairing) {
         toFirst = pointDistanceApprox(b, first->selection.target);
         if (!unitIsState2(first) || !unitIsState2(second)) return;
         if ((first->flags | second->flags) & 4) return;
-        if (targets > D_auto_80074654 && toSecond > D_auto_80074654 &&
-            toFirst > D_auto_80074654 && (!previous || distance > D_auto_80074654)) return;
+        if (targets > 400.0f && toSecond > 400.0f &&
+            toFirst > 400.0f && (!previous || distance > 400.0f)) return;
         pair->flags[1] = 1;
         if (!first->route.steering || !second->route.steering) return;
         if (second->selection.mode == 8 && ((CombatUnit *)second->selection.link)->carriedBoxes) {
@@ -214,7 +214,7 @@ static inline s32 unitTurretAimsAt(CombatUnit *unit, s16 id) {
 }
 
 /**
- * Tell each active unit when a tracked turret starts or stops aiming at it. |
+ * Tell each active unit when a tracked turret starts or stops aiming at it.
  */
 inline void aiSetParametersForActiveUnits(void) {
     CombatUnit *unit;
@@ -391,9 +391,9 @@ void aiUnitSelectGoal(CombatUnit *unit, void *command, f32 *point, s32 *flags, f
     void *temp_v0;
     void *temp_v1_2;
 
-    var_f20 = D_auto_80074660;
+    var_f20 = 16000.0f;
     var_s3 = 0;
-    temp_f22 = floatGetConstant4E4() * D_8007465C;
+    temp_f22 = floatGetConstant4E4() * 0.5f;
     if (flags != NULL) {
         var_s3 = *flags;
     }
@@ -442,7 +442,7 @@ block_40:
         }
         break;
     case 9:
-        if ((*(f32 *)((u8 *)(unit) + 0x33C)) < D_auto_8007469C) {
+        if ((*(f32 *)((u8 *)(unit) + 0x33C)) < 40.0f) {
             unitClearTurnStateFull(unit);
         } else {
             unitSetGoalPoint(unit, command + 8);
@@ -462,7 +462,7 @@ block_40:
         temp_s2 = command + 8;
         local.sp10 = unit->position[2];
         temp_f0 = pointDistanceApprox(&local.sp10, temp_s2);
-        if ((temp_f0 < D_auto_800746A0) && ((temp_f0 < D_auto_800746A4) || ((*(u16 *)((u8 *)(unit) + 0x13C)) == 1))) {
+        if ((temp_f0 < 500.0f) && ((temp_f0 < 300.0f) || ((*(u16 *)((u8 *)(unit) + 0x13C)) == 1))) {
             unitSetGoalPoint(unit, NULL);
         } else if (var_s3 != 0) {
             (*(s8 *)((u8 *)(unit) + 0x35B)) = meshPathSearchRun(unit->path, point, temp_s2, unit);
@@ -501,9 +501,9 @@ block_40:
     if (!(var_f20 <= temp_f22)) {
         *a = temp_f22 / var_f20;
     } else {
-        *a = D_auto_800746A8;
+        *a = 1.0f;
     }
-    *b = var_f20 / D_auto_800746AC;
+    *b = var_f20 / 16000.0f;
 }
 #else
 INCLUDE_ASM("span_1000", aiUnitSelectGoal);

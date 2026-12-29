@@ -7,11 +7,15 @@
 /* Menu drawing and timer interfaces reconstructed from the callee argument
  * reads. Existing scalar return contracts are retained when this caller
  * ignores their result. The timer returns its 64-bit O32 v0/v1 pair. */
+/* The address of a picture of the unpacked screen: the screen begins with the offsets of its pictures. The sum is made of
+ * numbers, as the cartridge makes it. A picture is a palette of 0x200 bytes and its pixels. */
+#define SCREEN_PICTURE(index) (((u32 *)D_803275F4)[index] + (u32)D_803275F4)
+
 s32 soundStopSlot(s32);
 void screenTransitionSetup(s32 previous, s32 next);
 s32 titleScreenRun(void);
 s32 introScreenRun(void);
-s32 warningScreenRun(void);
+#include "game/warning_screen_draw.h"
 s32 creditsImageScreenRun(void);
 s32 imageScreen1Run(void);
 s32 digitScreenRun(void);
@@ -41,7 +45,7 @@ void introScreenDrawState10(void);
 void introScreenDrawState11(void);
 void introScreenDrawState12(void);
 s32 stringLength(const u8 *text);
-int soundStartWithVolumeB9C34(int, s16);
+#include "game/legal_screen_state.h"
 void gfxAppendFilledRect(Gfx **, int, int, int, int, int, int, int, int);
 void tableSelectIndex(s32);
 void textSetPosition(int, int);

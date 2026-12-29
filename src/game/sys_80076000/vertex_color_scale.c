@@ -65,28 +65,28 @@ void vertexColorsScale(s32 arg0, FrameVertex *arg1, f32 arg2) {
         do {
             temp_fv1 = (f32) var_a1->cn[0] * arg2;
             var_v1 = 0xFF;
-            if (!(D_800716F8 < temp_fv1)) {
-                if (D_800716FC <= temp_fv1) {
-                    var_v1 = (s32) (temp_fv1 - D_800716FC) | 0x80000000;
+            if (!(255.0f < temp_fv1)) {
+                if (2147483600.0f <= temp_fv1) {
+                    var_v1 = (s32) (temp_fv1 - 2147483600.0f) | 0x80000000;
                 } else {
                     var_v1 = (s32) temp_fv1;
                 }
             }
             temp_fv1_2 = (f32) var_a1->cn[1] * arg2;
             var_a1->cn[0] = (u8) var_v1;
-            if (D_800716F8 < temp_fv1_2) {
+            if (255.0f < temp_fv1_2) {
                 var_v1_2 = 0xFF;
-            } else if (D_800716FC <= temp_fv1_2) {
-                var_v1_2 = (s32) (temp_fv1_2 - D_800716FC) | 0x80000000;
+            } else if (2147483600.0f <= temp_fv1_2) {
+                var_v1_2 = (s32) (temp_fv1_2 - 2147483600.0f) | 0x80000000;
             } else {
                 var_v1_2 = (s32) temp_fv1_2;
             }
             temp_fv1_3 = (f32) var_a1->cn[2] * arg2;
             var_a1->cn[1] = (u8) var_v1_2;
-            if (D_800716F8 < temp_fv1_3) {
+            if (255.0f < temp_fv1_3) {
                 var_v0 = 0xFF;
-            } else if (D_800716FC <= temp_fv1_3) {
-                var_v0 = (s32) (temp_fv1_3 - D_800716FC) | 0x80000000;
+            } else if (2147483600.0f <= temp_fv1_3) {
+                var_v0 = (s32) (temp_fv1_3 - 2147483600.0f) | 0x80000000;
             } else {
                 var_v0 = (s32) temp_fv1_3;
             }
@@ -120,7 +120,7 @@ void displayListScaleVertexColors(s32 *arg0, f32 arg1) {
                     do {
                         temp_f2 = (f32) ((FrameVertex *)var_a1)->cn[0] * arg1;
                         var_v1 = 0xFF;
-                        if (!(D_80071700 < temp_f2)) {
+                        if (!(255.0f < temp_f2)) {
                             if (2.1474836e+09f <= temp_f2) {
                                 var_v1 = (s32) (temp_f2 - 2.1474836e+09f) | 0x80000000;
                             } else {
@@ -129,7 +129,7 @@ void displayListScaleVertexColors(s32 *arg0, f32 arg1) {
                         }
                         temp_f2_2 = (f32) ((FrameVertex *)var_a1)->cn[1] * arg1;
                         ((FrameVertex *)var_a1)->cn[0] = (u8) var_v1;
-                        if (D_80071700 < temp_f2_2) {
+                        if (255.0f < temp_f2_2) {
                             var_v1_2 = 0xFF;
                         } else if (2.1474836e+09f <= temp_f2_2) {
                             var_v1_2 = (s32) (temp_f2_2 - 2.1474836e+09f) | 0x80000000;
@@ -138,7 +138,7 @@ void displayListScaleVertexColors(s32 *arg0, f32 arg1) {
                         }
                         temp_f2_3 = (f32) ((FrameVertex *)var_a1)->cn[2] * arg1;
                         ((FrameVertex *)var_a1)->cn[1] = (u8) var_v1_2;
-                        if (D_80071700 < temp_f2_3) {
+                        if (255.0f < temp_f2_3) {
                             var_v0 = 0xFF;
                         } else if (2.1474836e+09f <= temp_f2_3) {
                             var_v0 = (s32) (temp_f2_3 - 2.1474836e+09f) | 0x80000000;

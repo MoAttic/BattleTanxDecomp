@@ -95,7 +95,7 @@ void effectDrawOverlayDisc(EffectKind2B *obj) {
         var_a3 += 0x10;
     } while (var_a2 != (&D_80075520 + 0x40));
     *var_a3 = *var_a2;
-    var_f20 = D_80075564;
+    var_f20 = 1.0f;
     var_s1 = 0xFF;
     temp_v1 = (*(u8 *)((u8 *)(obj) + 0x30));
     temp_fp = sceneGet(temp_a0, temp_a1, var_a2, var_a3);
@@ -109,7 +109,7 @@ void effectDrawOverlayDisc(EffectKind2B *obj) {
         } else {
             var_a0 = 1;
             do {
-                temp_v1_3 = (s32) ((f64) ((f32) var_a0 * (D_auto_80075570 / (f32) (*(s16 *)((u8 *)(obj) + 0x34)))) + D_auto_80075568);
+                temp_v1_3 = (s32) ((f64) ((f32) var_a0 * (127.0f / (f32) (*(s16 *)((u8 *)(obj) + 0x34)))) + 0.5);
                 var_a0 += 2;
             } while (temp_v1_3 < 2);
             (*(f32 *)((u8 *)(obj) + 0x38)) = (f32) temp_v1_3;
@@ -124,11 +124,11 @@ block_25:
         if ((*(u8 *)((u8 *)(obj) + 0x30)) != 3) {
             menuAppendBackgroundList(1);
             if (obj->shape != 0) {
-                var_f22 = D_auto_80075584;
+                var_f22 = 500.0f;
                 textureLoadTileFromTable(0U, (u16) (*(u8 *)((u8 *)(obj) + 0x3C)), 0);
                 var_a0_2 = 0;
             } else {
-                var_f22 = D_auto_80075580;
+                var_f22 = 20.0f;
                 textureLoadTileFromTable(2U, (u16) (*(u8 *)((u8 *)(obj) + 0x3C)), 0);
                 var_a0_2 = 2;
             }
@@ -167,7 +167,7 @@ block_25:
         (*(s16 *)((u8 *)(obj) + 0x34)) = (s16) (temp_v0_3 - 1);
         if ((temp_v0_3 << 0x10) > 0) {
             temp_v0_4 = (*(u8 *)((u8 *)(obj) + 0x3E));
-            var_f20 = (f32) ((temp_v0_4 ^ ((s32) (temp_v0_4 << 0x18) >> 0x1F)) & 0x7F) / D_auto_80075574;
+            var_f20 = (f32) ((temp_v0_4 ^ ((s32) (temp_v0_4 << 0x18) >> 0x1F)) & 0x7F) / 127.0f;
         } else {
             (*(u8 *)((u8 *)(obj) + 0x30)) = 2U;
             (*(f32 *)((u8 *)(obj) + 0x38)) = (f32) (var_f20 / (f32) (s16) (*(u16 *)((u8 *)(obj) + 0x36)));
@@ -184,9 +184,9 @@ block_25:
         if ((temp_v0_5 << 0x10) > 0) {
             temp_f2 = var_f20;
             var_f20 -= (f32) (s16) temp_v1_4 * (*(f32 *)((u8 *)(obj) + 0x38));
-            temp_f2_2 = (temp_f2 - var_f20) * D_auto_80075578;
-            if (D_auto_8007557C <= temp_f2_2) {
-                var_s1 = (s32) (temp_f2_2 - D_auto_8007557C) | 0x80000000;
+            temp_f2_2 = (temp_f2 - var_f20) * 255.0f;
+            if (2147483600.0f <= temp_f2_2) {
+                var_s1 = (s32) (temp_f2_2 - 2147483600.0f) | 0x80000000;
             } else {
                 var_s1 = (s32) temp_f2_2;
             }
@@ -239,7 +239,7 @@ void effectDrawOverlayQuad(void *obj) {
     gfxAppendSlotMatrixList1(2);
     var_s5 = 0;
     temp_a0 = (*(u8 *)((u8 *)(obj) + 0x3E));
-    temp_f20 = D_80075588;
+    temp_f20 = 127.0f;
     modeCount = gameModeGet();
     colorLerpRgba(envColor, &D_80142CB0, &D_auto_80142CB4, (f32) ((temp_a0 ^ ((s32) (temp_a0 << 0x18) >> 0x1F)) & 0x7F) / temp_f20);
     temp_a0_2 = (*(u8 *)((u8 *)(obj) + 0x3F));

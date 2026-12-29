@@ -5,23 +5,9 @@
 
 extern f32 D_80071BC0;
 extern f64 D_80071BD0;
-extern f32 D_auto_80071BC4;
-extern f32 D_auto_80071BC8;
-extern f32 D_auto_80071BD8;
-extern f32 D_auto_80071BDC;
 extern f64 D_80071EA8;
-extern f64 D_auto_80071EB0;
-extern f32 D_auto_80071EB8;
-extern f32 D_auto_80071EBC;
 extern s32 D_auto_803B8258;
-extern f32 D_auto_80072A3C;
-extern f32 D_80072A88;
-extern f64 D_auto_80072AB0;
-extern f64 D_auto_80072AB8;
-extern f64 D_auto_80072AC0;
-extern f64 D_auto_80072AC8;
 extern s32 D_801B4AA8;
-extern f32 D_auto_80072D84;
 extern f32 D_auto_80074ABC;
 extern f32 D_auto_80074AC0;
 extern s32 D_auto_80074AC4;
@@ -42,6 +28,5 @@ extern f32 D_auto_80074B00;
 extern s32 D_auto_80074C10;
 extern f32 D_80074DBC;
 extern s32 D_auto_80074DAC;
-extern f32 D_auto_80074DC0;
 
 #endif

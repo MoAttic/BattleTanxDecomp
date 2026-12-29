@@ -11,7 +11,7 @@ void menuCallSceneInit1(void) {
 #include "game/sys_80076000.h"
 #include "shared/bt_menu_render.h"
 
-void menuDrawTitleText(void) {
+inline void menuDrawTitleText(void) {
     gfxAppendFilledRect(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, 0xFF);
     gfxSetTextRenderState(&D_803276D4);
     textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
@@ -20,15 +20,20 @@ void menuDrawTitleText(void) {
     textDrawStringCentered(&D_803276D4, &D_800731B0, 0, 0x140);
 }
 
-#ifdef NON_MATCHING
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
+
+/**
+ * Show the title until the controllers are read: draw it each frame and look for the pads twice a second.
+ * @return TODO
+ */
 s32 titleScreenRun(void) {
-    u64 next = 0;
+    u64 next;
     u64 now;
 
     fontInitTable(1);
+    next = 0;
     do {
         do {
             frameInitTarget();
@@ -36,9 +41,7 @@ s32 titleScreenRun(void) {
             menuDrawTitleText();
             gSPEndDisplayList(D_803276D4++);
             frameCallList0(D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx)));
-            if (++D_803276D8 >= 3) {
-                D_803276D8 = 0;
-            }
+            D_803276D8 = ++D_803276D8 < 3 ? D_803276D8 : 0;
             audioSlotsEnableAll();
             frameSubmitFramebuffer();
             now = osGetTime() * 1000000ULL / D_80145DA0;
@@ -48,9 +51,6 @@ s32 titleScreenRun(void) {
     } while (D_80126714 == 0);
     return 0;
 }
-#else
-INCLUDE_ASM("span_1000", titleScreenRun);
-#endif
 
 INCLUDE_ASM("span_1000", func_800AC2C8);
 #include <PR/abi.h>
@@ -66,20 +66,20 @@ void value803276E0Clear(void) {
     D_803276E0 = 0;
 }
 
-#ifdef NON_MATCHING
 #include "game/cart_boot.h"
 
-static void menuLoadScene(u8 *start, u8 *end, u32 capacity) {
+static inline void menuLoadScene(u8 *start, u8 *end, u32 capacity) {
     u32 size = end - start;
 
     cartDmaRead(start, D_auto_80327604, size);
     arithDecompressBlock(size, D_auto_80327604, capacity, D_803275F4);
 }
 
-static u64 menuTimeUsec(void) {
+static inline u64 menuTimeUsec(void) {
     return osGetTime() * 1000000ULL / D_80145DA0;
 }
 
+#ifdef NON_MATCHING
 void introScreenUpdateState(void) {
     s32 music;
 
@@ -156,42 +156,23 @@ void introScreenUpdateState(void) {
     audioForwardCall80079C20(music);
     musicSetVolume((s16)((u32)D_80125794 << 12));
 }
+#else
+INCLUDE_ASM("span_1000", introScreenUpdateState);
+#endif
 
+/**
+ * Draw the first intro page: one full screen picture and its text, faded in and out.
+ */
 void introScreenDrawState01(void) {
-    Gfx *temp_v0;
+    f32 scale;
 
-    temp_v0 = D_803276D4;
-    (*(s32 *)((u8 *)(temp_v0) + 8)) = 0xBA000E02;
-    (*(s32 *)((u8 *)(temp_v0) + 0xC)) = 0x8000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x10)) = 0xFC119623;
-    (*(s32 *)((u8 *)(temp_v0) + 0x18)) = 0xFA000101;
-    temp_v0->words.w0 = 0xB900031D;
-    temp_v0->words.w1 = 0x504240;
-    (*(s32 *)((u8 *)(temp_v0) + 0x14)) = 0xFF2FFFFF;
-    (*(s32 *)((u8 *)(temp_v0) + 0x1C)) = (s32) (D_8032770C | ~0xFF);
-    (*(s32 *)((u8 *)(temp_v0) + 0x20)) = 0xFD100000;
-    D_803276D4 = temp_v0 + 8;
-    D_803276D4 = temp_v0 + 0x10;
-    D_803276D4 = temp_v0 + 0x18;
-    D_803276D4 = temp_v0 + 0x20;
-    D_803276D4 = temp_v0 + 0x28;
-    D_803276D4 = temp_v0 + 0x30;
-    (*(s32 *)((u8 *)(temp_v0) + 0x28)) = 0xE8000000;
-    D_803276D4 = temp_v0 + 0x38;
-    (*(s32 *)((u8 *)(temp_v0) + 0x34)) = 0x07000000;
-    D_803276D4 = temp_v0 + 0x40;
-    (*(s32 *)((u8 *)(temp_v0) + 0x38)) = 0xE6000000;
-    D_803276D4 = temp_v0 + 0x48;
-    (*(s32 *)((u8 *)(temp_v0) + 0x40)) = 0xF0000000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x2C)) = 0;
-    (*(s32 *)((u8 *)(temp_v0) + 0x30)) = 0xF5000100;
-    (*(s32 *)((u8 *)(temp_v0) + 0x3C)) = 0;
-    (*(s32 *)((u8 *)(temp_v0) + 0x44)) = 0x073FC000;
-    D_803276D4 = temp_v0 + 0x50;
-    (*(s32 *)((u8 *)(temp_v0) + 0x48)) = 0xE7000000;
-    (*(u8 **)((u8 *)(temp_v0) + 0x24)) = &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 4))];
-    (*(s32 *)((u8 *)(temp_v0) + 0x4C)) = 0;
-    gfxDrawTextureTileScaled(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 4))] + 0x200, 2, 1, 0x140, 0xF0, 0x20, 0x20, 0, 0, 0x140, 0xF0, 0, 0, D_800731D8, D_800731D8);
+    scale = 1.0f;
+    gDPSetRenderMode(D_803276D4++, 0x504240, 0);
+    gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
+    gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, D_8032770C);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(1));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(1) + 0x200), 2, 1, 0x140, 0xF0, 0x20, 0x20, 0, 0, 0x140, 0xF0, 0, 0, scale, scale);
     gfxSetTextRenderState(&D_803276D4);
     textSetColor(0xC8, 0xC8, 0xC8, D_8032770C);
     textSetPosition(0, 0x3A);
@@ -199,41 +180,17 @@ void introScreenDrawState01(void) {
     gfxAppendFilledRect(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, D_80327730);
 }
 
+/**
+ * Draw the second intro page: one picture in the frame and its text.
+ */
 void introScreenDrawState02(void) {
-    Gfx *temp_v0;
 
-    temp_v0 = D_803276D4;
-    (*(s32 *)((u8 *)(temp_v0) + 8)) = 0xBA000E02;
-    (*(s32 *)((u8 *)(temp_v0) + 0xC)) = 0x8000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x1C)) = -1;
-    temp_v0->words.w0 = 0xB900031D;
-    temp_v0->words.w1 = 0x504240;
-    (*(s32 *)((u8 *)(temp_v0) + 0x10)) = 0xFC119623;
-    (*(s32 *)((u8 *)(temp_v0) + 0x14)) = 0xFF2FFFFF;
-    (*(s32 *)((u8 *)(temp_v0) + 0x18)) = 0xFA000101;
-    (*(s32 *)((u8 *)(temp_v0) + 0x20)) = 0xFD100000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x28)) = 0xE8000000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x34)) = 0x07000000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x38)) = 0xE6000000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x40)) = 0xF0000000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x48)) = 0xE7000000;
-    D_803276D4 = temp_v0 + 8;
-    D_803276D4 = temp_v0 + 0x10;
-    D_803276D4 = temp_v0 + 0x18;
-    D_803276D4 = temp_v0 + 0x20;
-    D_803276D4 = temp_v0 + 0x28;
-    (*(s32 *)((u8 *)(temp_v0) + 0x2C)) = 0;
-    (*(s32 *)((u8 *)(temp_v0) + 0x30)) = 0xF5000100;
-    (*(s32 *)((u8 *)(temp_v0) + 0x3C)) = 0;
-    (*(s32 *)((u8 *)(temp_v0) + 0x44)) = 0x073FC000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x4C)) = 0;
-    D_803276D4 = temp_v0 + 0x30;
-    (*(u8 **)((u8 *)(temp_v0) + 0x24)) = &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 8))];
-    D_803276D4 = temp_v0 + 0x38;
-    D_803276D4 = temp_v0 + 0x40;
-    D_803276D4 = temp_v0 + 0x48;
-    D_803276D4 = temp_v0 + 0x50;
-    gfxDrawTextureTileScaled(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 8))] + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_800731DC, D_800731DC);
+    gDPSetRenderMode(D_803276D4++, 0x504240, 0);
+    gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
+    gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, 255);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(2));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(2) + 0x200), 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, 1.0f, 1.0f);
     gfxSetTextRenderState(&D_803276D4);
     textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
     textSetPosition(0, 0x96);
@@ -242,302 +199,119 @@ void introScreenDrawState02(void) {
     gfxAppendFilledRect(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, D_80327760);
 }
 
+/**
+ * Draw an intro page of three pictures that fade in one after another, with the text of the current one.
+ */
 void introScreenDrawState03(void) {
-    s32 *var_a1;
-    f32 temp_f20;
-    Gfx *temp_v0;
-    Gfx *temp_v0_2;
-    Gfx *temp_v0_3;
 
-    temp_v0 = D_803276D4;
-    temp_f20 = D_800731E0;
-    temp_v0[1].words.w0 = 0xBA000E02;
-    temp_v0[1].words.w1 = 0x8000;
-    temp_v0[0].words.w0 = 0xB900031D;
-    temp_v0[0].words.w1 = 0x504240;
-    temp_v0[2].words.w0 = 0xFC119623;
-    temp_v0[2].words.w1 = 0xFF2FFFFF;
-    temp_v0[3].words.w0 = 0xFA000101;
-    temp_v0[3].words.w1 = (s32) (D_80327794 | ~0xFF);
-    temp_v0[4].words.w0 = 0xFD100000;
-    D_803276D4 = temp_v0 + 6;
-    temp_v0[5].words.w0 = 0xE8000000;
-    D_803276D4 = temp_v0 + 7;
-    temp_v0[5].words.w1 = 0;
-    temp_v0[6].words.w0 = 0xF5000100;
-    temp_v0[6].words.w1 = 0x07000000;
-    D_803276D4 = temp_v0 + 9;
-    temp_v0[7].words.w0 = 0xE6000000;
-    temp_v0[7].words.w1 = 0;
-    temp_v0[8].words.w0 = 0xF0000000;
-    temp_v0[8].words.w1 = 0x073FC000;
-    D_803276D4 = temp_v0 + 10;
-    temp_v0[9].words.w0 = 0xE7000000;
-    temp_v0[4].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0xC)) + D_803275F4);
-    temp_v0[9].words.w1 = 0;
-    gfxDrawTextureTileScaled(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0xC)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0x22, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
-    temp_v0_2 = D_803276D4;
-    temp_v0_2[0].words.w0 = 0xFA000101;
-    temp_v0_2[0].words.w1 = (s32) (D_80327795 | ~0xFF);
-    temp_v0_2[1].words.w0 = 0xFD100000;
-    temp_v0_2[2].words.w0 = 0xE8000000;
-    temp_v0_2[3].words.w1 = 0x07000000;
-    temp_v0_2[2].words.w1 = 0;
-    temp_v0_2[3].words.w0 = 0xF5000100;
-    temp_v0_2[4].words.w0 = 0xE6000000;
-    temp_v0_2[4].words.w1 = 0;
-    temp_v0_2[5].words.w0 = 0xF0000000;
-    temp_v0_2[5].words.w1 = 0x073FC000;
-    temp_v0_2[6].words.w0 = 0xE7000000;
-    temp_v0_2[6].words.w1 = 0;
-    temp_v0_2[1].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0x10)) + D_803275F4);
-    D_803276D4 = temp_v0_2 + 7;
-    gfxDrawTextureTileScaled(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x10)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0x76, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
-    temp_v0_3 = D_803276D4;
-    temp_v0_3[0].words.w0 = 0xFA000101;
-    temp_v0_3[0].words.w1 = (s32) (D_80327796 | ~0xFF);
-    temp_v0_3[1].words.w0 = 0xFD100000;
-    temp_v0_3[2].words.w0 = 0xE8000000;
-    temp_v0_3[3].words.w1 = 0x07000000;
-    temp_v0_3[2].words.w1 = 0;
-    temp_v0_3[3].words.w0 = 0xF5000100;
-    temp_v0_3[4].words.w0 = 0xE6000000;
-    temp_v0_3[4].words.w1 = 0;
-    temp_v0_3[5].words.w0 = 0xF0000000;
-    temp_v0_3[5].words.w1 = 0x073FC000;
-    temp_v0_3[6].words.w0 = 0xE7000000;
-    temp_v0_3[6].words.w1 = 0;
-    temp_v0_3[1].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0x14)) + D_803275F4);
-    D_803276D4 = temp_v0_3 + 7;
-    gfxDrawTextureTileScaled(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x14)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0xCA, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
+    gDPSetRenderMode(D_803276D4++, 0x504240, 0);
+    gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
+    gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, D_80327794);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(3));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(3) + 0x200), 2, 1, 0x54, 0x72, 0x20, 0x20, 0x22, 0x13, 0x54, 0x72, 0, 0, 1.0f, 1.0f);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, D_80327795);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(4));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(4) + 0x200), 2, 1, 0x54, 0x72, 0x20, 0x20, 0x76, 0x13, 0x54, 0x72, 0, 0, 1.0f, 1.0f);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, D_80327796);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(5));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(5) + 0x200), 2, 1, 0x54, 0x72, 0x20, 0x20, 0xCA, 0x13, 0x54, 0x72, 0, 0, 1.0f, 1.0f);
     gfxSetTextRenderState(&D_803276D4);
     textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
     textSetPosition(0, 0x96);
     switch (D_80327790) {
     case 0:
-        var_a1 = &D_80132490;
-block_10:
-        textDrawLinesCentered(&D_803276D4, var_a1, 1, 0xC, 0, 0x140);
-        return;
+        textDrawLinesCentered(&D_803276D4, &D_80132490, 1, 0xC, 0, 0x140);
+        break;
     case 1:
-        var_a1 = &D_801324A0;
-        goto block_10;
+        textDrawLinesCentered(&D_803276D4, &D_801324A0, 1, 0xC, 0, 0x140);
+        break;
     case 2:
         textDrawLinesCentered(&D_803276D4, &D_auto_801324C4, 1, 0xC, 0, 0x140);
         gfxAppendFilledRect(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, D_80327734);
-        return;
+        break;
     }
 }
 
+/**
+ * Draw an intro page of three pictures that fade in one after another, with the text of the current one.
+ */
 void introScreenDrawState05(void) {
-    s32 *var_a1;
-    f32 temp_f20;
-    Gfx *temp_v0;
-    Gfx *temp_v0_2;
-    Gfx *temp_v0_3;
 
-    temp_v0 = D_803276D4;
-    temp_f20 = D_800731E4;
-    temp_v0[1].words.w0 = 0xBA000E02;
-    temp_v0[1].words.w1 = 0x8000;
-    temp_v0[0].words.w0 = 0xB900031D;
-    temp_v0[0].words.w1 = 0x504240;
-    temp_v0[2].words.w0 = 0xFC119623;
-    temp_v0[2].words.w1 = 0xFF2FFFFF;
-    temp_v0[3].words.w0 = 0xFA000101;
-    temp_v0[3].words.w1 = (s32) (D_80327808 | ~0xFF);
-    temp_v0[4].words.w0 = 0xFD100000;
-    D_803276D4 = temp_v0 + 6;
-    temp_v0[5].words.w0 = 0xE8000000;
-    D_803276D4 = temp_v0 + 7;
-    temp_v0[5].words.w1 = 0;
-    temp_v0[6].words.w0 = 0xF5000100;
-    temp_v0[6].words.w1 = 0x07000000;
-    D_803276D4 = temp_v0 + 9;
-    temp_v0[7].words.w0 = 0xE6000000;
-    temp_v0[7].words.w1 = 0;
-    temp_v0[8].words.w0 = 0xF0000000;
-    temp_v0[8].words.w1 = 0x073FC000;
-    D_803276D4 = temp_v0 + 10;
-    temp_v0[9].words.w0 = 0xE7000000;
-    temp_v0[4].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 4)) + D_803275F4);
-    temp_v0[9].words.w1 = 0;
-    gfxDrawTextureTileScaled(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 4)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0x22, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
-    temp_v0_2 = D_803276D4;
-    temp_v0_2[0].words.w0 = 0xFA000101;
-    temp_v0_2[0].words.w1 = (s32) (D_80327809 | ~0xFF);
-    temp_v0_2[1].words.w0 = 0xFD100000;
-    temp_v0_2[2].words.w0 = 0xE8000000;
-    temp_v0_2[3].words.w1 = 0x07000000;
-    temp_v0_2[2].words.w1 = 0;
-    temp_v0_2[3].words.w0 = 0xF5000100;
-    temp_v0_2[4].words.w0 = 0xE6000000;
-    temp_v0_2[4].words.w1 = 0;
-    temp_v0_2[5].words.w0 = 0xF0000000;
-    temp_v0_2[5].words.w1 = 0x073FC000;
-    temp_v0_2[6].words.w0 = 0xE7000000;
-    temp_v0_2[6].words.w1 = 0;
-    temp_v0_2[1].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 8)) + D_803275F4);
-    D_803276D4 = temp_v0_2 + 7;
-    gfxDrawTextureTileScaled(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 8)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0x76, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
-    temp_v0_3 = D_803276D4;
-    temp_v0_3[0].words.w0 = 0xFA000101;
-    temp_v0_3[0].words.w1 = (s32) (D_8032780A | ~0xFF);
-    temp_v0_3[1].words.w0 = 0xFD100000;
-    temp_v0_3[2].words.w0 = 0xE8000000;
-    temp_v0_3[3].words.w1 = 0x07000000;
-    temp_v0_3[2].words.w1 = 0;
-    temp_v0_3[3].words.w0 = 0xF5000100;
-    temp_v0_3[4].words.w0 = 0xE6000000;
-    temp_v0_3[4].words.w1 = 0;
-    temp_v0_3[5].words.w0 = 0xF0000000;
-    temp_v0_3[5].words.w1 = 0x073FC000;
-    temp_v0_3[6].words.w0 = 0xE7000000;
-    temp_v0_3[6].words.w1 = 0;
-    temp_v0_3[1].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0xC)) + D_803275F4);
-    D_803276D4 = temp_v0_3 + 7;
-    gfxDrawTextureTileScaled(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0xC)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0xCA, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
+    gDPSetRenderMode(D_803276D4++, 0x504240, 0);
+    gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
+    gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, D_80327808);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(1));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(1) + 0x200), 2, 1, 0x54, 0x72, 0x20, 0x20, 0x22, 0x13, 0x54, 0x72, 0, 0, 1.0f, 1.0f);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, D_80327809);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(2));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(2) + 0x200), 2, 1, 0x54, 0x72, 0x20, 0x20, 0x76, 0x13, 0x54, 0x72, 0, 0, 1.0f, 1.0f);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, D_8032780A);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(3));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(3) + 0x200), 2, 1, 0x54, 0x72, 0x20, 0x20, 0xCA, 0x13, 0x54, 0x72, 0, 0, 1.0f, 1.0f);
     gfxSetTextRenderState(&D_803276D4);
     textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
     textSetPosition(0x28, 0x96);
     switch (D_8032780C) {
     case 0:
-        var_a1 = &D_80132634;
-block_10:
-        textDrawLinesLeft(&D_803276D4, var_a1, 2, 0xC, D_80327B30);
-        return;
+        textDrawLinesLeft(&D_803276D4, &D_80132634, 2, 0xC, D_80327B30);
+        break;
     case 1:
-        var_a1 = &D_80132660;
-        goto block_10;
+        textDrawLinesLeft(&D_803276D4, &D_80132660, 2, 0xC, D_80327B30);
+        break;
     case 2:
         textDrawLinesLeft(&D_803276D4, &D_8013269C, 1, 0xC, D_80327B30);
         gfxAppendFilledRect(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, (s32) D_8032780B);
-        return;
+        break;
     }
 }
 
+/**
+ * Draw an intro page of three pictures that fade in one after another, with the text of the current one.
+ */
 void introScreenDrawState06(void) {
-    s32 *var_a1;
-    f32 temp_f20;
-    Gfx *temp_v0;
-    Gfx *temp_v0_2;
-    Gfx *temp_v0_3;
 
-    temp_v0 = D_803276D4;
-    temp_f20 = D_800731E8;
-    temp_v0[1].words.w0 = 0xBA000E02;
-    temp_v0[1].words.w1 = 0x8000;
-    temp_v0[0].words.w0 = 0xB900031D;
-    temp_v0[0].words.w1 = 0x504240;
-    temp_v0[2].words.w0 = 0xFC119623;
-    temp_v0[2].words.w1 = 0xFF2FFFFF;
-    temp_v0[3].words.w0 = 0xFA000101;
-    temp_v0[3].words.w1 = (s32) (D_80327848 | ~0xFF);
-    temp_v0[4].words.w0 = 0xFD100000;
-    D_803276D4 = temp_v0 + 6;
-    temp_v0[5].words.w0 = 0xE8000000;
-    D_803276D4 = temp_v0 + 7;
-    temp_v0[5].words.w1 = 0;
-    temp_v0[6].words.w0 = 0xF5000100;
-    temp_v0[6].words.w1 = 0x07000000;
-    D_803276D4 = temp_v0 + 9;
-    temp_v0[7].words.w0 = 0xE6000000;
-    temp_v0[7].words.w1 = 0;
-    temp_v0[8].words.w0 = 0xF0000000;
-    temp_v0[8].words.w1 = 0x073FC000;
-    D_803276D4 = temp_v0 + 10;
-    temp_v0[9].words.w0 = 0xE7000000;
-    temp_v0[4].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0x10)) + D_803275F4);
-    temp_v0[9].words.w1 = 0;
-    gfxDrawTextureTileScaled(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x10)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0x22, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
-    temp_v0_2 = D_803276D4;
-    temp_v0_2[0].words.w0 = 0xFA000101;
-    temp_v0_2[0].words.w1 = (s32) (D_80327849 | ~0xFF);
-    temp_v0_2[1].words.w0 = 0xFD100000;
-    temp_v0_2[2].words.w0 = 0xE8000000;
-    temp_v0_2[3].words.w1 = 0x07000000;
-    temp_v0_2[2].words.w1 = 0;
-    temp_v0_2[3].words.w0 = 0xF5000100;
-    temp_v0_2[4].words.w0 = 0xE6000000;
-    temp_v0_2[4].words.w1 = 0;
-    temp_v0_2[5].words.w0 = 0xF0000000;
-    temp_v0_2[5].words.w1 = 0x073FC000;
-    temp_v0_2[6].words.w0 = 0xE7000000;
-    temp_v0_2[6].words.w1 = 0;
-    temp_v0_2[1].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0x14)) + D_803275F4);
-    D_803276D4 = temp_v0_2 + 7;
-    gfxDrawTextureTileScaled(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x14)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0x76, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
-    temp_v0_3 = D_803276D4;
-    temp_v0_3[0].words.w0 = 0xFA000101;
-    temp_v0_3[0].words.w1 = (s32) (D_8032784A | ~0xFF);
-    temp_v0_3[1].words.w0 = 0xFD100000;
-    temp_v0_3[2].words.w0 = 0xE8000000;
-    temp_v0_3[3].words.w1 = 0x07000000;
-    temp_v0_3[2].words.w1 = 0;
-    temp_v0_3[3].words.w0 = 0xF5000100;
-    temp_v0_3[4].words.w0 = 0xE6000000;
-    temp_v0_3[4].words.w1 = 0;
-    temp_v0_3[5].words.w0 = 0xF0000000;
-    temp_v0_3[5].words.w1 = 0x073FC000;
-    temp_v0_3[6].words.w0 = 0xE7000000;
-    temp_v0_3[6].words.w1 = 0;
-    temp_v0_3[1].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0x18)) + D_803275F4);
-    D_803276D4 = temp_v0_3 + 7;
-    gfxDrawTextureTileScaled(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x18)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0xCA, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
+    gDPSetRenderMode(D_803276D4++, 0x504240, 0);
+    gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
+    gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, D_80327848);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(4));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(4) + 0x200), 2, 1, 0x54, 0x72, 0x20, 0x20, 0x22, 0x13, 0x54, 0x72, 0, 0, 1.0f, 1.0f);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, D_80327849);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(5));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(5) + 0x200), 2, 1, 0x54, 0x72, 0x20, 0x20, 0x76, 0x13, 0x54, 0x72, 0, 0, 1.0f, 1.0f);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, D_8032784A);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(6));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(6) + 0x200), 2, 1, 0x54, 0x72, 0x20, 0x20, 0xCA, 0x13, 0x54, 0x72, 0, 0, 1.0f, 1.0f);
     gfxSetTextRenderState(&D_803276D4);
     textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
     textSetPosition(0x28, 0x96);
     switch (D_8032784C) {
     case 0:
-        var_a1 = &D_801326C4;
-block_10:
-        textDrawLinesLeft(&D_803276D4, var_a1, 2, 0xC, D_80327B30);
-        return;
+        textDrawLinesLeft(&D_803276D4, &D_801326C4, 2, 0xC, D_80327B30);
+        break;
     case 1:
-        var_a1 = &D_80132704;
-        goto block_10;
+        textDrawLinesLeft(&D_803276D4, &D_80132704, 2, 0xC, D_80327B30);
+        break;
     case 2:
         textDrawLinesLeft(&D_803276D4, &D_8013273C, 1, 0xC, D_80327B30);
         gfxAppendFilledRect(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, (s32) D_8032784B);
-        return;
+        break;
     }
 }
 
+/**
+ * Draw an intro page with one picture and one line of text, under a fade.
+ */
 void introScreenDrawState07(void) {
-    Gfx *temp_v0;
 
-    temp_v0 = D_803276D4;
-    (*(s32 *)((u8 *)(temp_v0) + 8)) = 0xBA000E02;
-    (*(s32 *)((u8 *)(temp_v0) + 0xC)) = 0x8000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x1C)) = -1;
-    temp_v0->words.w0 = 0xB900031D;
-    temp_v0->words.w1 = 0x504240;
-    (*(s32 *)((u8 *)(temp_v0) + 0x10)) = 0xFC119623;
-    (*(s32 *)((u8 *)(temp_v0) + 0x14)) = 0xFF2FFFFF;
-    (*(s32 *)((u8 *)(temp_v0) + 0x18)) = 0xFA000101;
-    (*(s32 *)((u8 *)(temp_v0) + 0x20)) = 0xFD100000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x28)) = 0xE8000000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x34)) = 0x07000000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x38)) = 0xE6000000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x40)) = 0xF0000000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x48)) = 0xE7000000;
-    D_803276D4 = temp_v0 + 8;
-    D_803276D4 = temp_v0 + 0x10;
-    D_803276D4 = temp_v0 + 0x18;
-    D_803276D4 = temp_v0 + 0x20;
-    D_803276D4 = temp_v0 + 0x28;
-    D_803276D4 = temp_v0 + 0x30;
-    (*(s32 *)((u8 *)(temp_v0) + 0x2C)) = 0;
-    (*(s32 *)((u8 *)(temp_v0) + 0x30)) = 0xF5000100;
-    (*(s32 *)((u8 *)(temp_v0) + 0x3C)) = 0;
-    (*(s32 *)((u8 *)(temp_v0) + 0x44)) = 0x073FC000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x4C)) = 0;
-    D_803276D4 = temp_v0 + 0x38;
-    (*(u8 **)((u8 *)(temp_v0) + 0x24)) = &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x1C))];
-    D_803276D4 = temp_v0 + 0x40;
-    D_803276D4 = temp_v0 + 0x48;
-    D_803276D4 = temp_v0 + 0x50;
-    gfxDrawTextureTileScaled(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x1C))] + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_800731EC, D_800731EC);
+    gDPSetRenderMode(D_803276D4++, 0x504240, 0);
+    gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
+    gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, 255);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(7));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(7) + 0x200), 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, 1.0f, 1.0f);
     gfxSetTextRenderState(&D_803276D4);
     textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
     textSetPosition(0x28, 0x96);
@@ -545,596 +319,290 @@ void introScreenDrawState07(void) {
     gfxAppendFilledRect(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, D_80327880);
 }
 
+/**
+ * Draw an intro page of three pictures that fade in one after another, with the text of the current one.
+ */
 void introScreenDrawState08(void) {
-    s32 *var_a1;
-    s32 var_a2;
-    f32 temp_f20;
-    Gfx *temp_v0;
-    Gfx *temp_v0_2;
-    Gfx *temp_v0_3;
 
-    temp_v0 = D_803276D4;
-    temp_f20 = D_800731F0;
-    temp_v0[1].words.w0 = 0xBA000E02;
-    temp_v0[1].words.w1 = 0x8000;
-    temp_v0[0].words.w0 = 0xB900031D;
-    temp_v0[0].words.w1 = 0x504240;
-    temp_v0[2].words.w0 = 0xFC119623;
-    temp_v0[2].words.w1 = 0xFF2FFFFF;
-    temp_v0[3].words.w0 = 0xFA000101;
-    temp_v0[3].words.w1 = (s32) (D_803278B8 | ~0xFF);
-    temp_v0[4].words.w0 = 0xFD100000;
-    D_803276D4 = temp_v0 + 6;
-    temp_v0[5].words.w0 = 0xE8000000;
-    D_803276D4 = temp_v0 + 7;
-    temp_v0[5].words.w1 = 0;
-    temp_v0[6].words.w0 = 0xF5000100;
-    temp_v0[6].words.w1 = 0x07000000;
-    D_803276D4 = temp_v0 + 9;
-    temp_v0[7].words.w0 = 0xE6000000;
-    temp_v0[7].words.w1 = 0;
-    temp_v0[8].words.w0 = 0xF0000000;
-    temp_v0[8].words.w1 = 0x073FC000;
-    D_803276D4 = temp_v0 + 10;
-    temp_v0[9].words.w0 = 0xE7000000;
-    temp_v0[4].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0x20)) + D_803275F4);
-    temp_v0[9].words.w1 = 0;
-    gfxDrawTextureTileScaled(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x20)) + D_803275F4 + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, temp_f20, temp_f20);
-    temp_v0_2 = D_803276D4;
-    temp_v0_2[0].words.w0 = 0xFA000101;
-    temp_v0_2[0].words.w1 = (s32) (D_803278B9 | ~0xFF);
-    temp_v0_2[1].words.w0 = 0xFD100000;
-    temp_v0_2[2].words.w0 = 0xE8000000;
-    temp_v0_2[3].words.w1 = 0x07000000;
-    temp_v0_2[2].words.w1 = 0;
-    temp_v0_2[3].words.w0 = 0xF5000100;
-    temp_v0_2[4].words.w0 = 0xE6000000;
-    temp_v0_2[4].words.w1 = 0;
-    temp_v0_2[5].words.w0 = 0xF0000000;
-    temp_v0_2[5].words.w1 = 0x073FC000;
-    temp_v0_2[6].words.w0 = 0xE7000000;
-    temp_v0_2[6].words.w1 = 0;
-    temp_v0_2[1].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0x24)) + D_803275F4);
-    D_803276D4 = temp_v0_2 + 7;
-    gfxDrawTextureTileScaled(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x24)) + D_803275F4 + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, temp_f20, temp_f20);
-    temp_v0_3 = D_803276D4;
-    temp_v0_3[0].words.w0 = 0xFA000101;
-    temp_v0_3[0].words.w1 = (s32) (D_803278BA | ~0xFF);
-    temp_v0_3[1].words.w0 = 0xFD100000;
-    temp_v0_3[2].words.w0 = 0xE8000000;
-    temp_v0_3[3].words.w1 = 0x07000000;
-    temp_v0_3[2].words.w1 = 0;
-    temp_v0_3[3].words.w0 = 0xF5000100;
-    temp_v0_3[4].words.w0 = 0xE6000000;
-    temp_v0_3[4].words.w1 = 0;
-    temp_v0_3[5].words.w0 = 0xF0000000;
-    temp_v0_3[5].words.w1 = 0x073FC000;
-    temp_v0_3[6].words.w0 = 0xE7000000;
-    temp_v0_3[6].words.w1 = 0;
-    temp_v0_3[1].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0x28)) + D_803275F4);
-    D_803276D4 = temp_v0_3 + 7;
-    gfxDrawTextureTileScaled(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x28)) + D_803275F4 + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, temp_f20, temp_f20);
+    gDPSetRenderMode(D_803276D4++, 0x504240, 0);
+    gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
+    gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, D_803278B8);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(8));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(8) + 0x200), 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, 1.0f, 1.0f);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, D_803278B9);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(9));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(9) + 0x200), 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, 1.0f, 1.0f);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, D_803278BA);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(10));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(10) + 0x200), 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, 1.0f, 1.0f);
     gfxSetTextRenderState(&D_803276D4);
     textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
     textSetPosition(0x28, 0x96);
     switch (D_803278BC) {
     case 0:
-        var_a1 = &D_80132778;
-        var_a2 = 2;
-block_10:
-        textDrawLinesCentered(&D_803276D4, var_a1, var_a2, 0xC, 0, 0x140);
-        return;
+        textDrawLinesCentered(&D_803276D4, &D_80132778, 2, 0xC, 0, 0x140);
+        break;
     case 1:
-        var_a1 = &D_801327A8;
-        var_a2 = 1;
-        goto block_10;
+        textDrawLinesCentered(&D_803276D4, &D_801327A8, 1, 0xC, 0, 0x140);
+        break;
     case 2:
         textDrawLinesCentered(&D_803276D4, &D_801327C8, 1, 0xC, 0, 0x140);
         gfxAppendFilledRect(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, (s32) D_803278BB);
-        return;
+        break;
     }
 }
 
+/**
+ * Draw an intro page of three pictures that fade in one after another, with the text of the current one.
+ */
 void introScreenDrawState0A(void) {
-    s32 *var_a1;
-    f32 temp_f20;
-    Gfx *temp_v0;
-    Gfx *temp_v0_2;
-    Gfx *temp_v0_3;
 
-    temp_v0 = D_803276D4;
-    temp_f20 = D_800731F4;
-    temp_v0[1].words.w0 = 0xBA000E02;
-    temp_v0[1].words.w1 = 0x8000;
-    temp_v0[0].words.w0 = 0xB900031D;
-    temp_v0[0].words.w1 = 0x504240;
-    temp_v0[2].words.w0 = 0xFC119623;
-    temp_v0[2].words.w1 = 0xFF2FFFFF;
-    temp_v0[3].words.w0 = 0xFA000101;
-    temp_v0[3].words.w1 = (s32) (D_80327920 | ~0xFF);
-    temp_v0[4].words.w0 = 0xFD100000;
-    D_803276D4 = temp_v0 + 6;
-    temp_v0[5].words.w0 = 0xE8000000;
-    D_803276D4 = temp_v0 + 7;
-    temp_v0[5].words.w1 = 0;
-    temp_v0[6].words.w0 = 0xF5000100;
-    temp_v0[6].words.w1 = 0x07000000;
-    D_803276D4 = temp_v0 + 9;
-    temp_v0[7].words.w0 = 0xE6000000;
-    temp_v0[7].words.w1 = 0;
-    temp_v0[8].words.w0 = 0xF0000000;
-    temp_v0[8].words.w1 = 0x073FC000;
-    D_803276D4 = temp_v0 + 10;
-    temp_v0[9].words.w0 = 0xE7000000;
-    temp_v0[4].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 4)) + D_803275F4);
-    temp_v0[9].words.w1 = 0;
-    gfxDrawTextureTileScaled(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 4)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0x22, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
-    temp_v0_2 = D_803276D4;
-    temp_v0_2[0].words.w0 = 0xFA000101;
-    temp_v0_2[0].words.w1 = (s32) (D_80327921 | ~0xFF);
-    temp_v0_2[1].words.w0 = 0xFD100000;
-    temp_v0_2[2].words.w0 = 0xE8000000;
-    temp_v0_2[3].words.w1 = 0x07000000;
-    temp_v0_2[2].words.w1 = 0;
-    temp_v0_2[3].words.w0 = 0xF5000100;
-    temp_v0_2[4].words.w0 = 0xE6000000;
-    temp_v0_2[4].words.w1 = 0;
-    temp_v0_2[5].words.w0 = 0xF0000000;
-    temp_v0_2[5].words.w1 = 0x073FC000;
-    temp_v0_2[6].words.w0 = 0xE7000000;
-    temp_v0_2[6].words.w1 = 0;
-    temp_v0_2[1].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 8)) + D_803275F4);
-    D_803276D4 = temp_v0_2 + 7;
-    gfxDrawTextureTileScaled(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 8)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0x76, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
-    temp_v0_3 = D_803276D4;
-    temp_v0_3[0].words.w0 = 0xFA000101;
-    temp_v0_3[0].words.w1 = (s32) (D_80327922 | ~0xFF);
-    temp_v0_3[1].words.w0 = 0xFD100000;
-    temp_v0_3[2].words.w0 = 0xE8000000;
-    temp_v0_3[3].words.w1 = 0x07000000;
-    temp_v0_3[2].words.w1 = 0;
-    temp_v0_3[3].words.w0 = 0xF5000100;
-    temp_v0_3[4].words.w0 = 0xE6000000;
-    temp_v0_3[4].words.w1 = 0;
-    temp_v0_3[5].words.w0 = 0xF0000000;
-    temp_v0_3[5].words.w1 = 0x073FC000;
-    temp_v0_3[6].words.w0 = 0xE7000000;
-    temp_v0_3[6].words.w1 = 0;
-    temp_v0_3[1].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0xC)) + D_803275F4);
-    D_803276D4 = temp_v0_3 + 7;
-    gfxDrawTextureTileScaled(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0xC)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0xCA, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
+    gDPSetRenderMode(D_803276D4++, 0x504240, 0);
+    gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
+    gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, D_80327920);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(1));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(1) + 0x200), 2, 1, 0x54, 0x72, 0x20, 0x20, 0x22, 0x13, 0x54, 0x72, 0, 0, 1.0f, 1.0f);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, D_80327921);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(2));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(2) + 0x200), 2, 1, 0x54, 0x72, 0x20, 0x20, 0x76, 0x13, 0x54, 0x72, 0, 0, 1.0f, 1.0f);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, D_80327922);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(3));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(3) + 0x200), 2, 1, 0x54, 0x72, 0x20, 0x20, 0xCA, 0x13, 0x54, 0x72, 0, 0, 1.0f, 1.0f);
     switch (D_803278F0) {
     case 0:
         gfxSetTextRenderState(&D_803276D4);
         textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
         textSetPosition(0x28, 0x96);
-        var_a1 = &D_80132994;
-block_10:
-        textDrawLinesCentered(&D_803276D4, var_a1, 2, 0xC, 0, 0x140);
-        return;
+        textDrawLinesCentered(&D_803276D4, &D_80132994, 2, 0xC, 0, 0x140);
+        break;
     case 1:
         gfxSetTextRenderState(&D_803276D4);
         textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
         textSetPosition(0x28, 0x96);
-        var_a1 = &D_801329C8;
-        goto block_10;
+        textDrawLinesCentered(&D_803276D4, &D_801329C8, 2, 0xC, 0, 0x140);
+        break;
     case 2:
         gfxSetTextRenderState(&D_803276D4);
         textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
         textSetPosition(0x28, 0x96);
         textDrawLinesCentered(&D_803276D4, &D_80132A04, 2, 0xC, 0, 0x140);
         gfxAppendFilledRect(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, (s32) D_80327923);
-        return;
+        break;
     }
 }
 
-static void menuBeginPanels(void) {
+/**
+ * Draw an intro page of three pictures that fade in one after another, with the text of the current one, under a
+ * fade.
+ */
+void introScreenDrawState0B(void) {
     gDPSetRenderMode(D_803276D4++, 0x504240, 0);
     gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
     gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
-}
-
-static void menuDrawPanel(s32 index, u8 alpha, s32 x, s32 width, f32 scale) {
-    u8 *palette = D_803275F4 + ((u32 *)D_803275F4)[index];
-
-    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, alpha);
-    gDPLoadTLUT_pal256(D_803276D4++, palette);
-    gfxDrawTextureTileScaled(&D_803276D4, palette + 512, 2, 1, width, 114, 32, 32,
-                  x, 19, width, 114, 0, 0, scale, scale);
-}
-
-void introScreenDrawState0B(void) {
-    char *text;
-
-    menuBeginPanels();
-    menuDrawPanel(4, D_80327970, 34, 84, D_800731F8);
-    menuDrawPanel(5, D_80327971, 118, 84, D_800731F8);
-    menuDrawPanel(6, D_80327972, 202, 84, D_800731F8);
-    if ((u32)D_80327948 <= 2) {
-        gfxSetTextRenderState((Gfx **)&D_803276D4);
-        textSetColor(200, 200, 200, 255);
-        textSetPosition(40, 150);
-        text = D_80327948 == 0 ? D_80132A34 : (D_80327948 == 1 ? D_80132A78 : D_80132AA8);
-        textDrawLinesCentered(&D_803276D4, (u8 *)text, D_80327948 == 2 ? 1 : 2, 12, 0, 320);
-        if (D_80327948 == 2) {
-            gfxAppendFilledRect(&D_803276D4, 0, 0, 320, 240, 0, 0, 0, D_80327978);
-        }
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, D_80327970);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(4));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(4) + 0x200), 2, 1, 0x54, 0x72, 0x20, 0x20, 0x22, 0x13, 0x54, 0x72, 0, 0, 1.0f, 1.0f);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, D_80327971);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(5));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(5) + 0x200), 2, 1, 0x54, 0x72, 0x20, 0x20, 0x76, 0x13, 0x54, 0x72, 0, 0, 1.0f, 1.0f);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, D_80327972);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(6));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(6) + 0x200), 2, 1, 0x54, 0x72, 0x20, 0x20, 0xCA, 0x13, 0x54, 0x72, 0, 0, 1.0f, 1.0f);
+    switch (D_80327948) {
+    case 0:
+        gfxSetTextRenderState(&D_803276D4);
+        textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
+        textSetPosition(0x28, 0x96);
+        textDrawLinesCentered(&D_803276D4, D_80132A34, 2, 0xC, 0, 0x140);
+        break;
+    case 1:
+        gfxSetTextRenderState(&D_803276D4);
+        textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
+        textSetPosition(0x28, 0x96);
+        textDrawLinesCentered(&D_803276D4, D_80132A78, 2, 0xC, 0, 0x140);
+        break;
+    case 2:
+        gfxSetTextRenderState(&D_803276D4);
+        textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
+        textSetPosition(0x28, 0x96);
+        textDrawLinesCentered(&D_803276D4, D_80132AA8, 1, 0xC, 0, 0x140);
+        gfxAppendFilledRect(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, D_80327978);
+        break;
     }
-    gfxAppendFilledRect(&D_803276D4, 0, 0, 320, 240, 0, 0, 0, D_80327974);
+    gfxAppendFilledRect(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, D_80327974);
 }
 
+/**
+ * Draw an intro page of five pictures that fade over each other, with one white flash.
+ */
 void introScreenDrawState0C(void) {
-    menuBeginPanels();
-    menuDrawPanel(7, D_803279D8, 34, 252, D_800731FC);
-    menuDrawPanel(8, D_803279D9, 34, 252, D_800731FC);
-    menuDrawPanel(9, D_803279DA, 34, 252, D_800731FC);
-    menuDrawPanel(10, D_803279DB, 34, 252, D_800731FC);
-    menuDrawPanel(11, D_803279DC, 34, 252, D_800731FC);
+    gDPSetRenderMode(D_803276D4++, 0x504240, 0);
+    gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
+    gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, D_803279D8);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(7));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(7) + 0x200), 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, 1.0f, 1.0f);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, D_803279D9);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(8));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(8) + 0x200), 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, 1.0f, 1.0f);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, D_803279DA);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(9));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(9) + 0x200), 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, 1.0f, 1.0f);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, D_803279DB);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(10));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(10) + 0x200), 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, 1.0f, 1.0f);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, D_803279DC);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(11));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(11) + 0x200), 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, 1.0f, 1.0f);
     if (D_803279E8) {
-        gfxAppendFilledRect(&D_803276D4, 0, 0, 320, 240, 255, 255, 255, 255);
-        D_803279E9 = D_803279E8 = 0;
+        gfxAppendFilledRect(&D_803276D4, 0, 0, 0x140, 0xF0, 0xFF, 0xFF, 0xFF, 0xFF);
+        D_803279E9 = 0;
+        D_803279E8 = 0;
     }
-    gfxAppendFilledRect(&D_803276D4, 0, 0, 320, 240, 0, 0, 0, D_803279E4);
+    gfxAppendFilledRect(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, D_803279E4);
 }
 
+/**
+ * Draw an intro page with one full screen picture under two fades.
+ */
 void introScreenDrawState0D(void) {
-    Gfx *temp_v0;
 
-    temp_v0 = D_803276D4;
-    (*(s32 *)((u8 *)(temp_v0) + 8)) = 0xBA000E02;
-    (*(s32 *)((u8 *)(temp_v0) + 0xC)) = 0x8000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x1C)) = -1;
-    temp_v0->words.w0 = 0xB900031D;
-    temp_v0->words.w1 = 0x504240;
-    (*(s32 *)((u8 *)(temp_v0) + 0x10)) = 0xFC119623;
-    (*(s32 *)((u8 *)(temp_v0) + 0x14)) = 0xFF2FFFFF;
-    (*(s32 *)((u8 *)(temp_v0) + 0x18)) = 0xFA000101;
-    (*(s32 *)((u8 *)(temp_v0) + 0x20)) = 0xFD100000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x28)) = 0xE8000000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x34)) = 0x07000000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x38)) = 0xE6000000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x40)) = 0xF0000000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x2C)) = 0;
-    (*(s32 *)((u8 *)(temp_v0) + 0x30)) = 0xF5000100;
-    (*(s32 *)((u8 *)(temp_v0) + 0x3C)) = 0;
-    (*(s32 *)((u8 *)(temp_v0) + 0x44)) = 0x073FC000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x48)) = 0xE7000000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x4C)) = 0;
-    (*(u8 **)((u8 *)(temp_v0) + 0x24)) = &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))];
-    D_803276D4 = temp_v0 + 8;
-    D_803276D4 = temp_v0 + 0x10;
-    D_803276D4 = temp_v0 + 0x18;
-    D_803276D4 = temp_v0 + 0x20;
-    D_803276D4 = temp_v0 + 0x28;
-    D_803276D4 = temp_v0 + 0x30;
-    D_803276D4 = temp_v0 + 0x38;
-    D_803276D4 = temp_v0 + 0x40;
-    D_803276D4 = temp_v0 + 0x48;
-    D_803276D4 = temp_v0 + 0x50;
-    gfxDrawTextureTileScaled(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))] + 0x200, 2, 1, 0x140, 0xF0, 0x20, 0x20, 0, 0, 0x140, 0xF0, 0, 0, D_80073200, D_80073200);
+    gDPSetRenderMode(D_803276D4++, 0x504240, 0);
+    gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
+    gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, 255);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(12));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(12) + 0x200), 2, 1, 0x140, 0xF0, 0x20, 0x20, 0, 0, 0x140, 0xF0, 0, 0, 1.0f, 1.0f);
     gfxAppendFilledRect(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, D_80327A10);
     gfxAppendFilledRect(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, D_80327A0C);
 }
 
+/**
+ * Draw an intro page of three pictures that fade in one after another, with the text of the current one.
+ */
 void introScreenDrawState0F(void) {
-    s32 *var_a1;
-    f32 temp_f20;
-    Gfx *temp_v0;
-    Gfx *temp_v0_2;
-    Gfx *temp_v0_3;
 
-    temp_v0 = D_803276D4;
-    temp_f20 = D_80073204;
-    temp_v0[1].words.w0 = 0xBA000E02;
-    temp_v0[1].words.w1 = 0x8000;
-    temp_v0[0].words.w0 = 0xB900031D;
-    temp_v0[0].words.w1 = 0x504240;
-    temp_v0[2].words.w0 = 0xFC119623;
-    temp_v0[2].words.w1 = 0xFF2FFFFF;
-    temp_v0[3].words.w0 = 0xFA000101;
-    temp_v0[3].words.w1 = (s32) (D_80327A90 | ~0xFF);
-    temp_v0[4].words.w0 = 0xFD100000;
-    D_803276D4 = temp_v0 + 6;
-    temp_v0[5].words.w0 = 0xE8000000;
-    D_803276D4 = temp_v0 + 7;
-    temp_v0[5].words.w1 = 0;
-    temp_v0[6].words.w0 = 0xF5000100;
-    temp_v0[6].words.w1 = 0x07000000;
-    D_803276D4 = temp_v0 + 9;
-    temp_v0[7].words.w0 = 0xE6000000;
-    temp_v0[7].words.w1 = 0;
-    temp_v0[8].words.w0 = 0xF0000000;
-    temp_v0[8].words.w1 = 0x073FC000;
-    D_803276D4 = temp_v0 + 10;
-    temp_v0[9].words.w0 = 0xE7000000;
-    temp_v0[4].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 4)) + D_803275F4);
-    temp_v0[9].words.w1 = 0;
-    gfxDrawTextureTileScaled(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 4)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0x22, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
-    temp_v0_2 = D_803276D4;
-    temp_v0_2[0].words.w0 = 0xFA000101;
-    temp_v0_2[0].words.w1 = (s32) (D_80327A91 | ~0xFF);
-    temp_v0_2[1].words.w0 = 0xFD100000;
-    temp_v0_2[2].words.w0 = 0xE8000000;
-    temp_v0_2[3].words.w1 = 0x07000000;
-    temp_v0_2[2].words.w1 = 0;
-    temp_v0_2[3].words.w0 = 0xF5000100;
-    temp_v0_2[4].words.w0 = 0xE6000000;
-    temp_v0_2[4].words.w1 = 0;
-    temp_v0_2[5].words.w0 = 0xF0000000;
-    temp_v0_2[5].words.w1 = 0x073FC000;
-    temp_v0_2[6].words.w0 = 0xE7000000;
-    temp_v0_2[6].words.w1 = 0;
-    temp_v0_2[1].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 8)) + D_803275F4);
-    D_803276D4 = temp_v0_2 + 7;
-    gfxDrawTextureTileScaled(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 8)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0x76, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
-    temp_v0_3 = D_803276D4;
-    temp_v0_3[0].words.w0 = 0xFA000101;
-    temp_v0_3[0].words.w1 = (s32) (D_80327A92 | ~0xFF);
-    temp_v0_3[1].words.w0 = 0xFD100000;
-    temp_v0_3[2].words.w0 = 0xE8000000;
-    temp_v0_3[3].words.w1 = 0x07000000;
-    temp_v0_3[2].words.w1 = 0;
-    temp_v0_3[3].words.w0 = 0xF5000100;
-    temp_v0_3[4].words.w0 = 0xE6000000;
-    temp_v0_3[4].words.w1 = 0;
-    temp_v0_3[5].words.w0 = 0xF0000000;
-    temp_v0_3[5].words.w1 = 0x073FC000;
-    temp_v0_3[6].words.w0 = 0xE7000000;
-    temp_v0_3[6].words.w1 = 0;
-    temp_v0_3[1].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0xC)) + D_803275F4);
-    D_803276D4 = temp_v0_3 + 7;
-    gfxDrawTextureTileScaled(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0xC)) + D_803275F4 + 0x200, 2, 1, 0x54, 0x72, 0x20, 0x20, 0xCA, 0x13, 0x54, 0x72, 0, 0, temp_f20, temp_f20);
+    gDPSetRenderMode(D_803276D4++, 0x504240, 0);
+    gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
+    gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, D_80327A90);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(1));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(1) + 0x200), 2, 1, 0x54, 0x72, 0x20, 0x20, 0x22, 0x13, 0x54, 0x72, 0, 0, 1.0f, 1.0f);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, D_80327A91);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(2));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(2) + 0x200), 2, 1, 0x54, 0x72, 0x20, 0x20, 0x76, 0x13, 0x54, 0x72, 0, 0, 1.0f, 1.0f);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, D_80327A92);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(3));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(3) + 0x200), 2, 1, 0x54, 0x72, 0x20, 0x20, 0xCA, 0x13, 0x54, 0x72, 0, 0, 1.0f, 1.0f);
     switch (D_80327A68) {
     case 0:
         gfxSetTextRenderState(&D_803276D4);
         textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
         textSetPosition(0x28, 0x96);
-        var_a1 = &D_80132C9C;
-block_11:
-        textDrawLinesCentered(&D_803276D4, var_a1, 1, 0xC, 0, 0x140);
-        return;
+        textDrawLinesCentered(&D_803276D4, &D_80132C9C, 1, 0xC, 0, 0x140);
+        break;
     case 1:
         gfxSetTextRenderState(&D_803276D4);
         textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
         textSetPosition(0x28, 0x96);
-        var_a1 = &D_80132CBC;
-        goto block_11;
+        textDrawLinesCentered(&D_803276D4, &D_80132CBC, 1, 0xC, 0, 0x140);
+        break;
     case 2:
         gfxSetTextRenderState(&D_803276D4);
         textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
         textSetPosition(0x28, 0x96);
-        var_a1 = &D_auto_80132CD8;
-        goto block_11;
+        textDrawLinesCentered(&D_803276D4, &D_auto_80132CD8, 1, 0xC, 0, 0x140);
+        break;
     }
 }
 
+/**
+ * Draw an intro page where a second picture fades in over the first, with its text.
+ */
 void introScreenDrawState10(void) {
-    Gfx *temp_v0;
-    Gfx *temp_v0_2;
-    f32 temp_f20;
 
-    temp_v0 = D_803276D4;
-    temp_f20 = D_80073208;
-    (*(s32 *)((u8 *)(temp_v0) + 8)) = 0xBA000E02;
-    temp_v0[1].words.w1 = 0x8000;
-    temp_v0->words.w0 = 0xB900031D;
-    temp_v0->words.w1 = 0x504240;
-    (*(s32 *)((u8 *)(temp_v0) + 0x10)) = 0xFC119623;
-    (*(s32 *)((u8 *)(temp_v0) + 0x14)) = 0xFF2FFFFF;
-    (*(s32 *)((u8 *)(temp_v0) + 0x18)) = 0xFA000101;
-    (*(s32 *)((u8 *)(temp_v0) + 0x1C)) = (s32) (D_80327AA0 | ~0xFF);
-    (*(s32 *)((u8 *)(temp_v0) + 0x20)) = 0xFD100000;
-    D_803276D4 = temp_v0 + 8;
-    D_803276D4 = temp_v0 + 0x10;
-    D_803276D4 = temp_v0 + 0x18;
-    D_803276D4 = temp_v0 + 0x20;
-    D_803276D4 = temp_v0 + 0x28;
-    D_803276D4 = temp_v0 + 0x30;
-    D_803276D4 = temp_v0 + 0x38;
-    (*(s32 *)((u8 *)(temp_v0) + 0x28)) = 0xE8000000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x2C)) = 0;
-    (*(s32 *)((u8 *)(temp_v0) + 0x30)) = 0xF5000100;
-    D_803276D4 = temp_v0 + 0x40;
-    D_803276D4 = temp_v0 + 0x48;
-    (*(s32 *)((u8 *)(temp_v0) + 0x34)) = 0x07000000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x38)) = 0xE6000000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x3C)) = 0;
-    (*(s32 *)((u8 *)(temp_v0) + 0x40)) = 0xF0000000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x44)) = 0x073FC000;
-    D_803276D4 = temp_v0 + 0x50;
-    (*(s32 *)((u8 *)(temp_v0) + 0x48)) = 0xE7000000;
-    (*(u8 **)((u8 *)(temp_v0) + 0x24)) = &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x10))];
-    (*(s32 *)((u8 *)(temp_v0) + 0x4C)) = 0;
-    gfxDrawTextureTileScaled(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x10))] + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, temp_f20, temp_f20);
-    temp_v0_2 = D_803276D4;
-    temp_v0_2->words.w0 = 0xFA000101;
-    temp_v0_2->words.w1 = D_80327AA1 | ~0xFF;
-    (*(s32 *)((u8 *)(temp_v0_2) + 8)) = 0xFD100000;
-    (*(s32 *)((u8 *)(temp_v0_2) + 0x10)) = 0xE8000000;
-    (*(s32 *)((u8 *)(temp_v0_2) + 0x14)) = 0;
-    (*(s32 *)((u8 *)(temp_v0_2) + 0x18)) = 0xF5000100;
-    (*(s32 *)((u8 *)(temp_v0_2) + 0x1C)) = 0x07000000;
-    (*(s32 *)((u8 *)(temp_v0_2) + 0x20)) = 0xE6000000;
-    (*(s32 *)((u8 *)(temp_v0_2) + 0x24)) = 0;
-    (*(s32 *)((u8 *)(temp_v0_2) + 0x28)) = 0xF0000000;
-    (*(s32 *)((u8 *)(temp_v0_2) + 0x2C)) = 0x073FC000;
-    (*(s32 *)((u8 *)(temp_v0_2) + 0x30)) = 0xE7000000;
-    (*(s32 *)((u8 *)(temp_v0_2) + 0x34)) = 0;
-    (*(u8 **)((u8 *)(temp_v0_2) + 0xC)) = &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x14))];
-    D_803276D4 = temp_v0_2 + 8;
-    D_803276D4 = temp_v0_2 + 0x10;
-    D_803276D4 = temp_v0_2 + 0x18;
-    D_803276D4 = temp_v0_2 + 0x20;
-    D_803276D4 = temp_v0_2 + 0x28;
-    D_803276D4 = temp_v0_2 + 0x30;
-    D_803276D4 = temp_v0_2 + 0x38;
-    gfxDrawTextureTileScaled(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x14))] + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, temp_f20, temp_f20);
+    gDPSetRenderMode(D_803276D4++, 0x504240, 0);
+    gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
+    gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, D_80327AA0);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(4));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(4) + 0x200), 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, 1.0f, 1.0f);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, D_80327AA1);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(5));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(5) + 0x200), 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, 1.0f, 1.0f);
     gfxSetTextRenderState(&D_803276D4);
     textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
     textSetPosition(0x28, 0x96);
     textDrawLinesCentered(&D_803276D4, &D_80132CE8, 3, 0xC, 0, 0x140);
 }
 
+/**
+ * Draw an intro page of three pictures that fade in one after another, with the text of the current one.
+ */
 void introScreenDrawState11(void) {
-    s32 *var_a1;
-    s32 var_a2;
-    f32 temp_f20;
-    Gfx *temp_v0;
-    Gfx *temp_v0_2;
-    Gfx *temp_v0_3;
 
-    temp_v0 = D_803276D4;
-    temp_f20 = D_8007320C;
-    temp_v0[1].words.w0 = 0xBA000E02;
-    temp_v0[1].words.w1 = 0x8000;
-    temp_v0[0].words.w0 = 0xB900031D;
-    temp_v0[0].words.w1 = 0x504240;
-    temp_v0[2].words.w0 = 0xFC119623;
-    temp_v0[2].words.w1 = 0xFF2FFFFF;
-    temp_v0[3].words.w0 = 0xFA000101;
-    temp_v0[3].words.w1 = -1;
-    temp_v0[4].words.w0 = 0xFD100000;
-    temp_v0[5].words.w0 = 0xE8000000;
-    temp_v0[6].words.w1 = 0x07000000;
-    temp_v0[7].words.w0 = 0xE6000000;
-    temp_v0[8].words.w0 = 0xF0000000;
-    temp_v0[5].words.w1 = 0;
-    temp_v0[6].words.w0 = 0xF5000100;
-    temp_v0[7].words.w1 = 0;
-    temp_v0[8].words.w1 = 0x073FC000;
-    temp_v0[9].words.w0 = 0xE7000000;
-    temp_v0[9].words.w1 = 0;
-    temp_v0[4].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0x18)) + D_803275F4);
-    D_803276D4 = temp_v0 + 10;
-    gfxDrawTextureTileScaled(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x18)) + D_803275F4 + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, temp_f20, temp_f20);
-    temp_v0_2 = D_803276D4;
-    temp_v0_2[0].words.w0 = 0xFA000101;
-    temp_v0_2[0].words.w1 = (s32) (D_80327AD9 | ~0xFF);
-    temp_v0_2[1].words.w0 = 0xFD100000;
-    temp_v0_2[2].words.w0 = 0xE8000000;
-    temp_v0_2[3].words.w1 = 0x07000000;
-    temp_v0_2[4].words.w0 = 0xE6000000;
-    temp_v0_2[5].words.w0 = 0xF0000000;
-    temp_v0_2[2].words.w1 = 0;
-    temp_v0_2[3].words.w0 = 0xF5000100;
-    temp_v0_2[4].words.w1 = 0;
-    temp_v0_2[5].words.w1 = 0x073FC000;
-    temp_v0_2[6].words.w0 = 0xE7000000;
-    temp_v0_2[6].words.w1 = 0;
-    temp_v0_2[1].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0x1C)) + D_803275F4);
-    D_803276D4 = temp_v0_2 + 7;
-    gfxDrawTextureTileScaled(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x1C)) + D_803275F4 + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, temp_f20, temp_f20);
-    temp_v0_3 = D_803276D4;
-    temp_v0_3[0].words.w0 = 0xFA000101;
-    temp_v0_3[0].words.w1 = (s32) (D_80327ADA | ~0xFF);
-    temp_v0_3[1].words.w0 = 0xFD100000;
-    temp_v0_3[2].words.w0 = 0xE8000000;
-    temp_v0_3[3].words.w1 = 0x07000000;
-    temp_v0_3[4].words.w0 = 0xE6000000;
-    temp_v0_3[5].words.w0 = 0xF0000000;
-    temp_v0_3[2].words.w1 = 0;
-    temp_v0_3[3].words.w0 = 0xF5000100;
-    temp_v0_3[4].words.w1 = 0;
-    temp_v0_3[5].words.w1 = 0x073FC000;
-    temp_v0_3[6].words.w0 = 0xE7000000;
-    temp_v0_3[6].words.w1 = 0;
-    temp_v0_3[1].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 0x20)) + D_803275F4);
-    D_803276D4 = temp_v0_3 + 7;
-    gfxDrawTextureTileScaled(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 0x20)) + D_803275F4 + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, temp_f20, temp_f20);
+    gDPSetRenderMode(D_803276D4++, 0x504240, 0);
+    gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
+    gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, 255);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(6));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(6) + 0x200), 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, 1.0f, 1.0f);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, D_80327AD9);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(7));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(7) + 0x200), 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, 1.0f, 1.0f);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, D_80327ADA);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(8));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(8) + 0x200), 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, 1.0f, 1.0f);
     switch (D_80327AB0) {
     case 0:
         gfxSetTextRenderState(&D_803276D4);
         textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
         textSetPosition(0x28, 0x96);
-        var_a1 = &D_80132D40;
-        var_a2 = 2;
-block_12:
-        textDrawLinesCentered(&D_803276D4, var_a1, var_a2, 0xC, 0, 0x140);
-        return;
+        textDrawLinesCentered(&D_803276D4, &D_80132D40, 2, 0xC, 0, 0x140);
+        break;
     case 1:
         gfxSetTextRenderState(&D_803276D4);
         textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
         textSetPosition(0x28, 0x96);
-        var_a1 = &D_80132D6C;
-block_11:
-        var_a2 = 1;
-        goto block_12;
+        textDrawLinesCentered(&D_803276D4, &D_80132D6C, 1, 0xC, 0, 0x140);
+        break;
     case 2:
         gfxSetTextRenderState(&D_803276D4);
         textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
         textSetPosition(0x28, 0x96);
-        var_a1 = &D_80132D88;
-        goto block_11;
+        textDrawLinesCentered(&D_803276D4, &D_80132D88, 1, 0xC, 0, 0x140);
+        break;
     }
 }
 
+#ifdef NON_MATCHING
+/**
+ * Draw the last intro page: one picture and the text of the current part, under two fades.
+ */
 void introScreenDrawState12(void) {
-    Gfx *temp_v0;
-    u8 *var_a1;
 
-    temp_v0 = D_803276D4;
-    (*(s32 *)((u8 *)(temp_v0) + 8)) = 0xBA000E02;
-    (*(s32 *)((u8 *)(temp_v0) + 0xC)) = 0x8000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x1C)) = -1;
-    temp_v0->words.w0 = 0xB900031D;
-    temp_v0->words.w1 = 0x504240;
-    (*(s32 *)((u8 *)(temp_v0) + 0x10)) = 0xFC119623;
-    (*(s32 *)((u8 *)(temp_v0) + 0x14)) = 0xFF2FFFFF;
-    (*(s32 *)((u8 *)(temp_v0) + 0x18)) = 0xFA000101;
-    (*(s32 *)((u8 *)(temp_v0) + 0x20)) = 0xFD100000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x28)) = 0xE8000000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x34)) = 0x07000000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x38)) = 0xE6000000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x40)) = 0xF0000000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x48)) = 0xE7000000;
-    D_803276D4 = temp_v0 + 8;
-    D_803276D4 = temp_v0 + 0x10;
-    D_803276D4 = temp_v0 + 0x18;
-    D_803276D4 = temp_v0 + 0x20;
-    D_803276D4 = temp_v0 + 0x28;
-    (*(s32 *)((u8 *)(temp_v0) + 0x2C)) = 0;
-    (*(s32 *)((u8 *)(temp_v0) + 0x30)) = 0xF5000100;
-    (*(s32 *)((u8 *)(temp_v0) + 0x3C)) = 0;
-    (*(s32 *)((u8 *)(temp_v0) + 0x44)) = 0x073FC000;
-    (*(s32 *)((u8 *)(temp_v0) + 0x4C)) = 0;
-    D_803276D4 = temp_v0 + 0x30;
-    (*(u8 **)((u8 *)(temp_v0) + 0x24)) = &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x24))];
-    D_803276D4 = temp_v0 + 0x38;
-    D_803276D4 = temp_v0 + 0x40;
-    D_803276D4 = temp_v0 + 0x48;
-    D_803276D4 = temp_v0 + 0x50;
-    gfxDrawTextureTileScaled(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x24))] + 0x200, 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, D_auto_80073210, D_auto_80073210);
+    gDPSetRenderMode(D_803276D4++, 0x504240, 0);
+    gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
+    gDPSetCombine(D_803276D4++, 0x119623, 0xFF2FFFFF);
+    gDPSetPrimColor(D_803276D4++, 1, 1, 255, 255, 255, 255);
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(9));
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(9) + 0x200), 2, 1, 0xFC, 0x72, 0x20, 0x20, 0x22, 0x13, 0xFC, 0x72, 0, 0, 1.0f, 1.0f);
     gfxSetTextRenderState(&D_803276D4);
     textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
     textSetPosition(0x28, 0x96);
     switch (D_80327AF8) {
     case 0:
-        var_a1 = &D_80132DA0;
-block_5:
-        textDrawLinesCentered(&D_803276D4, var_a1, 5, 0xC, 0, 0x140);
+        textDrawLinesCentered(&D_803276D4, &D_80132DA0, 5, 0xC, 0, 0x140);
         break;
     case 1:
-        var_a1 = &D_auto_80132E58;
-        goto block_5;
+        textDrawLinesCentered(&D_803276D4, &D_auto_80132E58, 5, 0xC, 0, 0x140);
+        break;
     }
     gfxAppendFilledRect(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, D_80327B00);
     gfxAppendFilledRect(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, D_80327AFC);
 }
 #else
-INCLUDE_ASM("span_1000", introScreenUpdateState);
-INCLUDE_ASM("span_1000", introScreenDrawState01);
-INCLUDE_ASM("span_1000", introScreenDrawState02);
-INCLUDE_ASM("span_1000", introScreenDrawState03);
-INCLUDE_ASM("span_1000", introScreenDrawState05);
-INCLUDE_ASM("span_1000", introScreenDrawState06);
-INCLUDE_ASM("span_1000", introScreenDrawState07);
-INCLUDE_ASM("span_1000", introScreenDrawState08);
-INCLUDE_ASM("span_1000", introScreenDrawState0A);
-INCLUDE_ASM("span_1000", introScreenDrawState0B);
-INCLUDE_ASM("span_1000", introScreenDrawState0C);
-INCLUDE_ASM("span_1000", introScreenDrawState0D);
-INCLUDE_ASM("span_1000", introScreenDrawState0F);
-INCLUDE_ASM("span_1000", introScreenDrawState10);
-INCLUDE_ASM("span_1000", introScreenDrawState11);
 INCLUDE_ASM("span_1000", introScreenDrawState12);
 #endif

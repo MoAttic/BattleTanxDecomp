@@ -4,7 +4,7 @@
 #pragma once
 struct CombatUnit;
 
-extern void *effectAllocate(u8 group, s32 kind, s32 size);
+#include "game/effect_allocate.h"
 extern int spatialRecordInsert(int, int, int, int, int, int, int, int, int);
 
 extern unsigned char D_802D5BA0[];

@@ -297,7 +297,34 @@ void playerAddPoint(s32 arg0, f32 *arg1, s32 arg2, s32 arg3) {
     }
 }
 
-#ifdef NON_MATCHING
+/**
+ * Give a player the bunker an object marks, when the player takes part and has none yet.
+ * @param owner the number of the player
+ * @param point the place of the bunker
+ * @param scene the scene
+ * @param object the object
+ */
+static inline void playerAddStation(s32 owner, f32 *point, Scene *scene, SceneObject *object) {
+    PlayerRecord *player;
+    PlayerStation *station;
+
+    if (owner < playerGetCount()) {
+        player = playerGetRecord(owner);
+        if (player->pointCount != 1) {
+            player->points[player->pointCount].x = object->x;
+            player->points[player->pointCount].z = object->z;
+            station = (PlayerStation *)effectSpawnKind14Station(owner, point, scene, object);
+            if (player->pointCount == 0) {
+                player->pointId = (s32)station;
+            }
+            player->pointCount++;
+        }
+    }
+}
+
+/**
+ * Make a bunker for each player from the marked objects of the scene.
+ */
 void effectSpawnStationsForPlayers(void) {
     Scene *scene = sceneGet();
     SceneBound *bound;
@@ -305,7 +332,7 @@ void effectSpawnStationsForPlayers(void) {
     PlayerRecord *player;
     PlayerStation *station;
     s32 i, j;
-    u8 owner;
+    s32 owner;
 
     for (i = 0; i < scene->boundCount; i++) {
         bound = &scene->bounds[i];
@@ -316,35 +343,18 @@ void effectSpawnStationsForPlayers(void) {
             }
             switch (object->kind) {
             case 11:
-                owner = D_801260A4[0];
+                playerAddStation(D_801260A4[0], &object->z, scene, object);
                 break;
             case 12:
-                owner = D_auto_801260A5;
+                playerAddStation(D_auto_801260A5, &object->z, scene, object);
                 break;
             case 13:
-                owner = D_auto_801260A6;
+                playerAddStation(D_auto_801260A6, &object->z, scene, object);
                 break;
             case 14:
-                owner = D_auto_801260A7;
+                playerAddStation(D_auto_801260A7, &object->z, scene, object);
                 break;
-            default:
-                continue;
-            }
-            if (owner < playerGetCount()) {
-                player = playerGetRecord(owner);
-                if (player->pointCount != 1) {
-                    player->points[player->pointCount].x = object->x;
-                    player->points[player->pointCount].z = object->z;
-                    station = (PlayerStation *)effectSpawnKind14Station(owner, &object->z, scene, object);
-                    if (player->pointCount == 0) {
-                        player->pointId = (s32)station;
-                    }
-                    player->pointCount++;
-                }
             }
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", effectSpawnStationsForPlayers);
-#endif

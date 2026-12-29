@@ -426,7 +426,7 @@ block_5:
             var_s3 = 2;
             break;
         }
-        areaBoxInitForShape((*(f32 *)((u8 *)(arg0) + 0x1C)), (*(f32 *)((u8 *)(arg0) + 0x20)), ((*(u16 *)((u8 *)(arg0) + 0x24)) + 0x200) & 0xFFFF, var_s3, &sp60, D_800755B0);
+        areaBoxInitForShape((*(f32 *)((u8 *)(arg0) + 0x1C)), (*(f32 *)((u8 *)(arg0) + 0x20)), ((*(u16 *)((u8 *)(arg0) + 0x24)) + 0x200) & 0xFFFF, var_s3, &sp60, 1.0f);
         var_s1 = 0;
         if ((spatialQueryBox(&sp60, 0x10, hits, &sp78) & 0xFF) && (var_s0 = hits, (sp78 > 0))) {
 loop_24:

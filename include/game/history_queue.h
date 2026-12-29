@@ -8,7 +8,7 @@ struct InlineBuffer;
 void historyInit(void);
 float historyDistanceLimit(void);
 struct InlineBuffer *historyInitBuffer(struct InlineBuffer *buffer);
-u16 historyAt(U16HistoryQueue *ring, u16 index);
+s32 historyAt(U16HistoryQueue *ring, u16 index);
 u16 historyPeekLast(U16HistoryQueue *queue);
 void historyCheckBlocked(U16HistoryQueue *queue);
 

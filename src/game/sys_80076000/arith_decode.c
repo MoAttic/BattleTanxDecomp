@@ -360,7 +360,7 @@ s32 hudDrawAll(void) {
             D_8037A174 = temp_v0_2 + 0x30;
             D_8037A174 = temp_v0_2 + 0x38;
             D_8037A174 = temp_v0_2 + 0x40;
-            gfxDrawTextureTileScaled(&D_8037A174, D_auto_8037FD88 + (&D_auto_8037FD88 + 0x1F8), 2, 1, 9, 9, 0x20, 0x20, 0x8E, 0x8C, 9, 9, 0, 0, D_80075030, D_80075030);
+            gfxDrawTextureTileScaled(&D_8037A174, D_auto_8037FD88 + (&D_auto_8037FD88 + 0x1F8), 2, 1, 9, 9, 0x20, 0x20, 0x8E, 0x8C, 9, 9, 0, 0, 1.0f, 1.0f);
         }
         goto block_63;
     }
@@ -473,7 +473,7 @@ s32 hudDrawAll(void) {
             D_8037A174 = temp_t7 + 0x78;
             D_8037A174 = temp_t7 + 0x80;
             D_8037A174 = temp_t7 + 0x88;
-            gfxDrawTextureTileScaled(&D_8037A174, &D_auto_80382D80 + 0x200, 2, 1, *(&D_auto_80141770 + temp_a3), *(&D_auto_80141774 + temp_a3), 0x20, 0x20, (s32) (0x140 - *(&D_auto_80141770 + temp_a3)) / 2, 0x26 - var_a1, *(&D_auto_80141770 + temp_a3), *(&D_auto_80141774 + temp_a3), 0, 0, D_auto_80075034, D_auto_80075034);
+            gfxDrawTextureTileScaled(&D_8037A174, &D_auto_80382D80 + 0x200, 2, 1, *(&D_auto_80141770 + temp_a3), *(&D_auto_80141774 + temp_a3), 0x20, 0x20, (s32) (0x140 - *(&D_auto_80141770 + temp_a3)) / 2, 0x26 - var_a1, *(&D_auto_80141770 + temp_a3), *(&D_auto_80141774 + temp_a3), 0, 0, 1.0f, 1.0f);
         }
         if ((u32) temp_s1 < 3U) {
             if (D_auto_80362110 != temp_s1) {
@@ -1210,7 +1210,7 @@ void hudDrawForPlayers2(s32 unused) {
         return;
     }
     var_s2 = 0;
-    temp_f20 = D_80075040;
+    temp_f20 = 1.0f;
     do {
         temp_s1 = var_s2 & 0xFFFF;
         if ((playerGetRecord(temp_s1)->state == 0) || (playerGetRecord(temp_s1)->state == 2)) {
@@ -1895,7 +1895,7 @@ void hudDrawForPlayers3(s32 unused) {
         hudDrawStatusThreePlayers();
         return;
     }
-    temp_f20 = D_80075044;
+    temp_f20 = 1.0f;
     do {
         temp_s1 = var_s2 & 0xFFFF;
         if ((playerGetRecord(temp_s1)->state == 0) || (playerGetRecord(temp_s1)->state == 2)) {
@@ -2775,7 +2775,7 @@ void hudDrawForPlayers4(s32 unused) {
         hudDrawStatusFourPlayers();
         return;
     }
-    temp_f20 = D_80075048;
+    temp_f20 = 1.0f;
     do {
         temp_s1 = var_s2 & 0xFFFF;
         if ((playerGetRecord(temp_s1)->state == 0) || (playerGetRecord(temp_s1)->state == 2)) {
@@ -3719,7 +3719,7 @@ void hudDrawBarsPlayers12(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     D_8037A174 = temp_v0 + 17;
     temp_v0[16].words.w0 = 0xB900031D;
     temp_v0[16].words.w1 = 0x0F0A4000;
-    temp_f0 = (s32) (((f32) arg2 / (f32) arg3) * D_8007504C);
+    temp_f0 = (s32) (((f32) arg2 / (f32) arg3) * 16.0f);
     var_t3 = 0;
     if (temp_f0 > 0) {
         do {
@@ -3815,7 +3815,7 @@ void hudDrawBarsPlayers34(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     D_8037A174 = temp_v0 + 17;
     temp_v0[16].words.w0 = 0xB900031D;
     temp_v0[16].words.w1 = 0x0F0A4000;
-    temp_f0 = (s32) (((f32) arg2 / (f32) arg3) * D_80075050);
+    temp_f0 = (s32) (((f32) arg2 / (f32) arg3) * 10.0f);
     var_t3 = 0;
     if (temp_f0 > 0) {
         do {
@@ -4049,7 +4049,7 @@ void hudDrawPlayerMarkers(s32 views) {
                 unit = unitGetRecord(player->unitIds[k]);
                 if (unit->visible && !unit->protectedUntil) {
                     point[0] = unit->position[0];
-                    point[1] = D_80075078;
+                    point[1] = 50.0f;
                     point[2] = unit->position[2];
                     if (!playerProjectPointToScreen(point, screen, i)) {
                         x = (s32)screen[0] * 4;
@@ -4191,7 +4191,7 @@ block_6:
         (*(s32 *)((u8 *)(temp_v0_2) + 0x78)) = 0xE7000000;
         (*(s32 *)((u8 *)(temp_v0_2) + 0x7C)) = 0;
         D_8037A174 = temp_v0_2 + 16;
-        gfxDrawTextureTileScaledAlt(&D_8037A174, D_auto_8037A178 + 0x20, D_auto_8037A178, *(s32 *)((u8 *)&D_auto_80141310 + temp_v1), *(s32 *)((u8 *)&D_auto_80141314 + temp_v1), 0x20, 0x20, sp6C, var_fp, *(s32 *)((u8 *)&D_auto_80141310 + temp_v1), *(s32 *)((u8 *)&D_auto_80141314 + temp_v1), 0, 0, D_8007507C, D_8007507C);
+        gfxDrawTextureTileScaledAlt(&D_8037A174, D_auto_8037A178 + 0x20, D_auto_8037A178, *(s32 *)((u8 *)&D_auto_80141310 + temp_v1), *(s32 *)((u8 *)&D_auto_80141314 + temp_v1), 0x20, 0x20, sp6C, var_fp, *(s32 *)((u8 *)&D_auto_80141310 + temp_v1), *(s32 *)((u8 *)&D_auto_80141314 + temp_v1), 0, 0, 1.0f, 1.0f);
     } else {
         temp_v0_3 = D_8037A174;
         temp_v0_3->words.w0 = 0xE7000000;
@@ -4284,8 +4284,8 @@ block_6:
     var_s7_2 = 0;
     if (sp64 > 0) {
         temp_s2_2 = temp_s2 * 0x28;
-        temp_f20 = D_auto_80075080;
-        temp_f22 = D_auto_80075088;
+        temp_f20 = 2147483648.0;
+        temp_f22 = 3.0f;
         do {
             temp_s6_2 = playerGetRecord(var_s7_2 & 0xFFFF);
             if (D_80134E5C == 0) {
@@ -4321,7 +4321,7 @@ block_38:
                                 if (temp_f4 < 0.0f) {
                                     sp40[0] = (f32) ((s32) *(s32 *)((u8 *)&D_auto_80141310 + temp_s2_2) / 2) * ((*(f32 *)((u8 *)(temp_v0_7) + 0x2C)) / temp_f4);
                                     sp48 = (f32) ((s32) *(s32 *)((u8 *)&D_auto_80141314 + temp_s2_2) / 2) * ((*(f32 *)((u8 *)(temp_v0_7) + 0x24)) / *(f32 *)((u8 *)&D_auto_80141324 + temp_s2_2));
-                                    temp_f2 = (f64) (*(f32 *)((u8 *)(temp_v0_7) + 0x34)) * D_80075090;
+                                    temp_f2 = (f64) (*(f32 *)((u8 *)(temp_v0_7) + 0x34)) * 182.04444444;
                                     if (temp_f20 <= temp_f2) {
                                         var_t0 = (s32) (temp_f2 - temp_f20) | (s32) &D_auto_80005000;
                                     } else {
@@ -4330,7 +4330,7 @@ block_38:
                                 } else {
                                     sp40[0] = (f32) ((s32) *(s32 *)((u8 *)&D_auto_80141310 + temp_s2_2) / 2) * ((*(f32 *)((u8 *)(temp_v0_7) + 0x24)) / temp_f4);
                                     sp48 = (f32) ((s32) *(s32 *)((u8 *)&D_auto_80141314 + temp_s2_2) / 2) * ((*(f32 *)((u8 *)(temp_v0_7) + 0x2C)) / *(f32 *)((u8 *)&D_auto_80141324 + temp_s2_2));
-                                    temp_f2_2 = (f64) (*(f32 *)((u8 *)(temp_v0_7) + 0x34)) * D_auto_80075098;
+                                    temp_f2_2 = (f64) (*(f32 *)((u8 *)(temp_v0_7) + 0x34)) * 182.04444444;
                                     if (temp_f20 <= temp_f2_2) {
                                         var_t0 = (s32) (temp_f2_2 - temp_f20) | (s32) &D_auto_7FFF9000;
                                     } else {
@@ -4363,7 +4363,7 @@ block_57:
                                     var_f2 = (*(f32 *)((u8 *)(temp_v0_7) + 0x2C));
                                 }
                                 sp48 = (f32) ((s32) *(s32 *)((u8 *)&D_auto_80141314 + temp_s2_2) / 2) * (var_f2 / *(f32 *)((u8 *)&D_auto_80141324 + temp_s2_2));
-                                gfxAppendFilledRect(&D_8037A174, (s32) ((f32) (sp6C + *(s32 *)((u8 *)&D_auto_80141318 + temp_s2_2)) + sp40[0]) - 1, (s32) (((f32) (var_fp + *(s32 *)((u8 *)&D_auto_8014131C + temp_s2_2)) + sp48) - D_auto_800750A0), 2, 2, (s32) (*(u8 *)((u8 *)(var_s4_2) + 0)), (s32) (*(u8 *)((u8 *)(var_s4_2) + 1)), (s32) (*(u8 *)((u8 *)(var_s4_2) + 2)), 0xFF);
+                                gfxAppendFilledRect(&D_8037A174, (s32) ((f32) (sp6C + *(s32 *)((u8 *)&D_auto_80141318 + temp_s2_2)) + sp40[0]) - 1, (s32) (((f32) (var_fp + *(s32 *)((u8 *)&D_auto_8014131C + temp_s2_2)) + sp48) - 1.0f), 2, 2, (s32) (*(u8 *)((u8 *)(var_s4_2) + 0)), (s32) (*(u8 *)((u8 *)(var_s4_2) + 1)), (s32) (*(u8 *)((u8 *)(var_s4_2) + 2)), 0xFF);
                             }
                         }
                     }
@@ -4398,7 +4398,7 @@ block_78:
                                     if (temp_f4_3 < 0.0f) {
                                         sp40[0] = (f32) ((s32) *(s32 *)((u8 *)&D_auto_80141310 + temp_s2_2) / 2) * ((*(f32 *)((u8 *)(temp_v0_8) + 0x2C)) / temp_f4_3);
                                         sp48 = (f32) ((s32) *(s32 *)((u8 *)&D_auto_80141314 + temp_s2_2) / 2) * ((*(f32 *)((u8 *)(temp_v0_8) + 0x24)) / *(f32 *)((u8 *)&D_auto_80141324 + temp_s2_2));
-                                        temp_f2_3 = (f64) (*(f32 *)((u8 *)(temp_v0_8) + 0x34)) * D_800750A8;
+                                        temp_f2_3 = (f64) (*(f32 *)((u8 *)(temp_v0_8) + 0x34)) * 182.04444444;
                                         if (temp_f20 <= temp_f2_3) {
                                             var_t0_2 = (s32) (temp_f2_3 - temp_f20) | (s32) &D_auto_80005000;
                                         } else {
@@ -4407,7 +4407,7 @@ block_78:
                                     } else {
                                         sp40[0] = (f32) ((s32) *(s32 *)((u8 *)&D_auto_80141310 + temp_s2_2) / 2) * ((*(f32 *)((u8 *)(temp_v0_8) + 0x24)) / temp_f4_3);
                                         sp48 = (f32) ((s32) *(s32 *)((u8 *)&D_auto_80141314 + temp_s2_2) / 2) * ((*(f32 *)((u8 *)(temp_v0_8) + 0x2C)) / *(f32 *)((u8 *)&D_auto_80141324 + temp_s2_2));
-                                        temp_f2_4 = (f64) (*(f32 *)((u8 *)(temp_v0_8) + 0x34)) * D_auto_800750B0;
+                                        temp_f2_4 = (f64) (*(f32 *)((u8 *)(temp_v0_8) + 0x34)) * 182.04444444;
                                         if (temp_f20 <= temp_f2_4) {
                                             var_t0_2 = (s32) (temp_f2_4 - temp_f20) | (s32) &D_auto_7FFF9000;
                                         } else {
@@ -4445,7 +4445,7 @@ block_94:
                                     var_f2_2 = (*(f32 *)((u8 *)(temp_v0_8) + 0x2C));
                                 }
                                 sp48 = (f32) ((s32) *(s32 *)((u8 *)&D_auto_80141314 + temp_s2_2) / 2) * (var_f2_2 / *(f32 *)((u8 *)&D_auto_80141324 + temp_s2_2));
-                                gfxAppendFilledRect(&D_8037A174, (s32) ((f32) (sp6C + *(s32 *)((u8 *)&D_auto_80141318 + temp_s2_2)) + sp40[0]) - 1, (s32) (((f32) (var_fp + *(s32 *)((u8 *)&D_auto_8014131C + temp_s2_2)) + sp48) - D_auto_800750B8), 2, 2, (s32) (*(u8 *)((u8 *)(var_s3) + 0)), (s32) (*(u8 *)((u8 *)(var_s3) + 1)), (s32) (*(u8 *)((u8 *)(var_s3) + 2)), 0xFF);
+                                gfxAppendFilledRect(&D_8037A174, (s32) ((f32) (sp6C + *(s32 *)((u8 *)&D_auto_80141318 + temp_s2_2)) + sp40[0]) - 1, (s32) (((f32) (var_fp + *(s32 *)((u8 *)&D_auto_8014131C + temp_s2_2)) + sp48) - 1.0f), 2, 2, (s32) (*(u8 *)((u8 *)(var_s3) + 0)), (s32) (*(u8 *)((u8 *)(var_s3) + 1)), (s32) (*(u8 *)((u8 *)(var_s3) + 2)), 0xFF);
                             }
                         }
                     }
@@ -4699,7 +4699,7 @@ void hudDrawStatusPanelSmall(s32 arg0, s32 arg1) {
     textSetPosition(0, arg1 + 5);
     textDrawStringCentered(&D_8037A174, &D_800750BC, arg0, arg0 + 0x86);
     temp_v0 = D_8037A174;
-    temp_f20 = D_800750D4;
+    temp_f20 = 1.0f;
     temp_v0[1].words.w0 = 0xBA000E02;
     temp_v0[0].words.w0 = 0xFCFFFFFF;
     temp_v0[0].words.w1 = 0xFFFCF279;
@@ -4856,7 +4856,7 @@ void hudDrawStatusPanelDetails(void) {
         textDrawString(&D_8037A174, &D_80075114);
         temp_v0 = D_8037A174;
         temp_s5 = (u8 *)&D_auto_8037FD88 - 8;
-        temp_f20 = D_auto_80075158;
+        temp_f20 = 1.0f;
         (*(s32 *)((u8 *)(temp_v0) + 8)) = 0xBA000E02;
         (*(s32 *)((u8 *)(temp_v0) + 0)) = 0xFCFFFFFF;
         ((Gfx *)temp_v0)->words.w1 = 0xFFFCF279;
@@ -4950,7 +4950,7 @@ block_11:
                 var_a1 = (*(s32 *)((u8 *)(&D_auto_8037FD88) + 0)) + (u8 *)&D_auto_8037FF80;
             } else {
                 x = 129;
-                scale = temp_f20_2 = D_auto_80075160;
+                scale = temp_f20_2 = 1.0f;
                 gfxDrawTextureTileScaled(&D_8037A174, (*(s32 *)((u8 *)(&D_auto_8037FD88) + 0)) + &D_auto_8037FF80, 2, 1, 9, 9, 0x20, 0x20, 0x2E, 0x9C, 9, 9, 0, 0, temp_f20_2, temp_f20_2);
                 temp_v0_4 = D_8037A174;
                 (*(s32 *)((u8 *)(temp_v0_4) + 0)) = 0xFD100000;
@@ -4972,7 +4972,7 @@ block_11:
             break;
         }
         if (callbackWordValueGet(temp_s1) == 0) {
-            temp_f20_3 = D_auto_80075164;
+            temp_f20_3 = 1.0f;
             gfxDrawTextureTileScaled(&D_8037A174, (*(s32 *)((u8 *)(&D_auto_8037FD88) + 0)) + &D_auto_8037FF80, 2, 1, 9, 9, 0x20, 0x20, 0x66, 0x9C, 9, 9, 0, 0, temp_f20_3, temp_f20_3);
             temp_v0_5 = D_8037A174;
             (*(s32 *)((u8 *)(temp_v0_5) + 0)) = 0xFD100000;
@@ -5017,7 +5017,7 @@ block_22:
         (*(s32 *)((u8 *)(temp_v1_2) + 0xC)) = 0x8000;
         if (callbackWordValueGet(temp_s1) == 0) {
             temp_v0_6 = D_8037A174;
-            temp_f20_4 = D_auto_80075168;
+            temp_f20_4 = 1.0f;
             (*(s32 *)((u8 *)(temp_v0_6) + 0)) = 0xFD100000;
             (*(s32 *)((u8 *)(temp_v0_6) + 8)) = 0xE8000000;
             ((Gfx *)temp_v0_6)[2].words.w1 = 0x07000000;
@@ -5241,7 +5241,7 @@ void hudDrawStatusThreePlayers(void) {
     textSetPosition(0xBC, 0x60);
     textDrawString(&D_8037A174, &D_80075114);
     temp_v0_4 = D_8037A174;
-    temp_f20 = D_80075174;
+    temp_f20 = 1.0f;
     temp_v0_4[1].words.w0 = 0xBA000E02;
     temp_v0_4[0].words.w0 = 0xFCFFFFFF;
     temp_v0_4[0].words.w1 = 0xFFFCF279;
@@ -5381,7 +5381,7 @@ void hudDrawStatusFourPlayers(void) {
     tableSelectIndex(4);
     var_s5 = 0;
     if (D_auto_8037A140 > 0) {
-        temp_f20 = D_80075178;
+        temp_f20 = 1.0f;
         sp44 = 0xF5000100;
         var_s0 = 0 & 0xFFFF;
         do {

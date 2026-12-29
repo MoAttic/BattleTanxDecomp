@@ -2309,8 +2309,8 @@ void sceneAddModelPartDrawItem(Scene *level, s32 arg1, void *arg2, void *arg3, s
             sp24 = (*(f32 *)((u8 *)(arg2) + 0x30));
             sp20 = (*(f32 *)((u8 *)(arg2) + 0x38));
         } else {
-            sp24 = (f32) (*(s32 *)((u8 *)(arg3) + 0x18)) / D_800714B4;
-            sp20 = (f32) (*(s32 *)((u8 *)(arg3) + 0x1C)) / D_800714B4;
+            sp24 = (f32) (*(s32 *)((u8 *)(arg3) + 0x18)) / 65536.0f;
+            sp20 = (f32) (*(s32 *)((u8 *)(arg3) + 0x1C)) / 65536.0f;
         }
         temp_a1 = (*(u8 *)((u8 *)(temp_v1) + 0));
         if (temp_a1 != 2) {
@@ -2320,17 +2320,17 @@ void sceneAddModelPartDrawItem(Scene *level, s32 arg1, void *arg2, void *arg3, s
                 temp_f6 = level->views[index].x - sp24;
                 temp_f0 = level->views[index].z - sp20;
                 temp_f4 = (temp_f6 * temp_f6) + (temp_f0 * temp_f0);
-                if (D_auto_800714BC < temp_f4) {
+                if (2890000.0f < temp_f4) {
                     var_a0 = 2;
                 } else {
-                    var_condition_bit = D_auto_800714C0 < temp_f4;
+                    var_condition_bit = 1000000.0f < temp_f4;
                     goto block_11;
                 }
             }
         } else {
             temp_f6_2 = level->views[index].x - sp24;
             temp_f0_2 = level->views[index].z - sp20;
-            var_condition_bit = D_auto_800714B8 < ((temp_f6_2 * temp_f6_2) + (temp_f0_2 * temp_f0_2));
+            var_condition_bit = 90000.0f < ((temp_f6_2 * temp_f6_2) + (temp_f0_2 * temp_f0_2));
 block_11:
             var_a0 = 0;
             if (var_condition_bit) {
@@ -2390,8 +2390,8 @@ void sceneAddBillboardPartDrawItem(Scene *arg0, s32 arg1, void *arg2, void *arg3
             sp24 = (*(f32 *)((u8 *)(arg2) + 0x30));
             sp20 = (*(f32 *)((u8 *)(arg2) + 0x38));
         } else {
-            sp24 = (f32) (*(s32 *)((u8 *)(arg3) + 0x18)) / D_800714C4;
-            sp20 = (f32) (*(s32 *)((u8 *)(arg3) + 0x1C)) / D_800714C4;
+            sp24 = (f32) (*(s32 *)((u8 *)(arg3) + 0x18)) / 65536.0f;
+            sp20 = (f32) (*(s32 *)((u8 *)(arg3) + 0x1C)) / 65536.0f;
         }
         temp_a1 = (*(u8 *)((u8 *)(temp_v1) + 0));
         if (temp_a1 != 2) {
@@ -2401,17 +2401,17 @@ void sceneAddBillboardPartDrawItem(Scene *arg0, s32 arg1, void *arg2, void *arg3
                 temp_f6 = arg0->views[arg7].x - sp24;
                 temp_f0 = arg0->views[arg7].z - sp20;
                 temp_f4 = (temp_f6 * temp_f6) + (temp_f0 * temp_f0);
-                if (D_auto_800714CC < temp_f4) {
+                if (2890000.0f < temp_f4) {
                     var_a0 = 2;
                 } else {
-                    var_condition_bit = D_auto_800714D0 < temp_f4;
+                    var_condition_bit = 1000000.0f < temp_f4;
                     goto block_11;
                 }
             }
         } else {
             temp_f6_2 = arg0->views[arg7].x - sp24;
             temp_f0_2 = arg0->views[arg7].z - sp20;
-            var_condition_bit = D_auto_800714C8 < ((temp_f6_2 * temp_f6_2) + (temp_f0_2 * temp_f0_2));
+            var_condition_bit = 90000.0f < ((temp_f6_2 * temp_f6_2) + (temp_f0_2 * temp_f0_2));
 block_11:
             var_a0 = 0;
             if (var_condition_bit) {

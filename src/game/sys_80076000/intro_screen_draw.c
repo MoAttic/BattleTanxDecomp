@@ -1,3 +1,4 @@
+#include "game/intro_screen_draw.h"
 #include "include_asm.h"
 
 #include "shared/bt_span_1000_code_800abfd0.h"
@@ -9,8 +10,10 @@
 #include "game/sys_80076000.h"
 
 #include "span_1000/code_800abfd0.h"
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
 
-/* Shared scale immediately before this routine's literal pool. */
+/* The scale of the last intro page. It stands in front of the constants of the drawer, which begin at a multiple of eight. */
 const f32 D_80073210 = 1.0f;
 
 void introScreenDrawFrame(f32 unused) {

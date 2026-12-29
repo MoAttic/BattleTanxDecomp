@@ -28,7 +28,7 @@ void imageScreen1Draw(void) {
     f32 temp_f20;
 
     temp_v0 = D_803276D4;
-    temp_f20 = D_auto_800735DC;
+    temp_f20 = 1.0f;
     D_803276D4 = temp_v0 + 8;
     D_803276D4 = temp_v0 + 0x10;
     D_803276D4 = temp_v0 + 0x18;

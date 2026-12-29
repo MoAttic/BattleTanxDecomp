@@ -185,7 +185,7 @@ block_17:
             D_803275F4 = var_v0_4;
         }
         D_auto_80327674 = 1;
-        (*sp24)(D_auto_80073194);
+        (*sp24)(1.0f);
         D_auto_803275F8 = var_s0;
         if (temp_s3 < 5U) {
             switch (temp_v0) {

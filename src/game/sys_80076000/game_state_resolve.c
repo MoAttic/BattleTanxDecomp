@@ -269,8 +269,8 @@ void gameStageUpdatePlayerResults(void) {
     var_s4 = 0;
     if ((*(s32 *)((u8 *)(temp_s3) + 0x1D0)) > 0) {
         temp_s5 = (*(u8 *)((u8 *)(temp_s3) + 0x217)) & 0xFF;
-        temp_f22 = D_80071348;
-        temp_f20 = D_auto_8007134C;
+        temp_f22 = 100.0f;
+        temp_f20 = 2147483600.0f;
         do {
             temp_s0 = var_s4 & 0xFFFF;
             temp_v0_2 = playerGetRecord(temp_s0);

@@ -103,15 +103,15 @@ s32 unitSpawnDeathEffectSlot(s32 arg0, void *arg1) {
             (*(f32 *)((u8 *)(temp_s1) + 0x24)) = (f32) (*(f32 *)((u8 *)(temp_v0_3) + 0));
             (*(s32 *)((u8 *)(temp_s1) + 0x28)) = 0;
             (*(f32 *)((u8 *)(temp_s1) + 0x2C)) = (f32) (*(f32 *)((u8 *)(temp_v0_3) + 4));
-            temp_f0 = (f32) ((f64) (*(u16 *)((u8 *)(temp_v0_3) + 8)) * D_80072150);
+            temp_f0 = (f32) ((f64) (*(u16 *)((u8 *)(temp_v0_3) + 8)) * 0.0054931640625);
             (*(f32 *)((u8 *)(temp_s1) + 0x34)) = temp_f0;
             (*(f32 *)((u8 *)(temp_s1) + 0x400)) = temp_f0;
-            (*(f32 *)((u8 *)(temp_s1) + 0x3FC)) = (f32) ((f64) (*(u16 *)((u8 *)(temp_v0_3) + 0xA)) * D_80072150);
+            (*(f32 *)((u8 *)(temp_s1) + 0x3FC)) = (f32) ((f64) (*(u16 *)((u8 *)(temp_v0_3) + 0xA)) * 0.0054931640625);
         } else {
             (*(f32 *)((u8 *)(temp_s1) + 0x24)) = (f32) (*(f32 *)((u8 *)(arg1) + 4));
             (*(s32 *)((u8 *)(temp_s1) + 0x28)) = (s32) (*(s32 *)((u8 *)(arg1) + 8));
             (*(f32 *)((u8 *)(temp_s1) + 0x2C)) = (f32) (*(f32 *)((u8 *)(arg1) + 0xC));
-            temp_f0_2 = (f32) ((f64) (*(u16 *)((u8 *)(arg1) + 0x10)) * D_auto_80072158);
+            temp_f0_2 = (f32) ((f64) (*(u16 *)((u8 *)(arg1) + 0x10)) * 0.0054931640625);
             (*(f32 *)((u8 *)(temp_s1) + 0x34)) = temp_f0_2;
             (*(f32 *)((u8 *)(temp_s1) + 0x3FC)) = temp_f0_2;
             (*(f32 *)((u8 *)(temp_s1) + 0x400)) = (f32) (*(f32 *)((u8 *)(temp_s1) + 0x34));
@@ -154,7 +154,7 @@ s32 unitSpawnDeathEffectSlot(s32 arg0, void *arg1) {
                             } else {
                                 var_v0 = angleFromRadiansLookup((*(f32 *)((u8 *)(temp_s1) + 0x4D8)));
                             }
-                            temp_f0_3 = (f32) ((f64) ((var_v0 & 0xFFFF) + 0xC000) * D_auto_80072160);
+                            temp_f0_3 = (f32) ((f64) ((var_v0 & 0xFFFF) + 0xC000) * 0.0054931640625);
                             (*(f32 *)((u8 *)(temp_s1) + 0x34)) = temp_f0_3;
                             (*(f32 *)((u8 *)(temp_s1) + 0x3FC)) = temp_f0_3;
                             (*(s32 *)((u8 *)(temp_s1) + 0x4E8)) = 0;
@@ -188,9 +188,9 @@ block_23:
         case 1:
             (*(s32 *)((u8 *)(temp_s1) + 0x20)) = 0x1E;
             (*(f32 *)((u8 *)(temp_s1) + 0x3B8)) = (f32) D_80125F18;
-            (*(f32 *)((u8 *)(temp_s1) + 0x378)) = (f32) (D_auto_80072168 / D_auto_80125F24);
-            (*(f32 *)((u8 *)(temp_s1) + 0x380)) = (f32) D_auto_80072168;
-            (*(f32 *)((u8 *)(temp_s1) + 0x37C)) = (f32) (D_auto_80072168 / ((D_auto_80125F24 / D_auto_8007216C) * D_auto_80072170));
+            (*(f32 *)((u8 *)(temp_s1) + 0x378)) = (f32) (1.0f / D_auto_80125F24);
+            (*(f32 *)((u8 *)(temp_s1) + 0x380)) = (f32) 1.0f;
+            (*(f32 *)((u8 *)(temp_s1) + 0x37C)) = (f32) (1.0f / ((D_auto_80125F24 / 12.0f) * 6554.0f));
             (*(f32 *)((u8 *)(temp_s1) + 0x3BC)) = (f32) D_auto_80125EFC;
             (*(f32 *)((u8 *)(temp_s1) + 0x3C0)) = (f32) D_80125EF0;
             (*(f32 *)((u8 *)(temp_s1) + 0x3C4)) = (f32) D_auto_80125F08;
@@ -198,9 +198,9 @@ block_23:
         case 0:
             (*(s32 *)((u8 *)(temp_s1) + 0x20)) = 0x64;
             (*(f32 *)((u8 *)(temp_s1) + 0x3B8)) = (f32) D_auto_80125F1C;
-            (*(f32 *)((u8 *)(temp_s1) + 0x378)) = (f32) (D_auto_80072174 / D_auto_80125F28);
-            (*(f32 *)((u8 *)(temp_s1) + 0x380)) = (f32) D_auto_80072174;
-            (*(f32 *)((u8 *)(temp_s1) + 0x37C)) = (f32) (D_auto_80072174 / ((D_auto_80125F28 / D_auto_80072178) * D_auto_8007217C));
+            (*(f32 *)((u8 *)(temp_s1) + 0x378)) = (f32) (1.0f / D_auto_80125F28);
+            (*(f32 *)((u8 *)(temp_s1) + 0x380)) = (f32) 1.0f;
+            (*(f32 *)((u8 *)(temp_s1) + 0x37C)) = (f32) (1.0f / ((D_auto_80125F28 / 12.0f) * 6554.0f));
             (*(f32 *)((u8 *)(temp_s1) + 0x3BC)) = (f32) D_auto_80125F00;
             (*(f32 *)((u8 *)(temp_s1) + 0x3C0)) = (f32) D_auto_80125EF4;
             (*(f32 *)((u8 *)(temp_s1) + 0x3C4)) = (f32) D_auto_80125F0C;
@@ -208,9 +208,9 @@ block_23:
         case 2:
             (*(s32 *)((u8 *)(temp_s1) + 0x20)) = 0xC8;
             (*(f32 *)((u8 *)(temp_s1) + 0x3B8)) = (f32) D_auto_80125F20;
-            (*(f32 *)((u8 *)(temp_s1) + 0x378)) = (f32) (D_auto_80072180 / D_auto_80125F2C);
-            (*(f32 *)((u8 *)(temp_s1) + 0x380)) = (f32) D_auto_80072180;
-            (*(f32 *)((u8 *)(temp_s1) + 0x37C)) = (f32) (D_auto_80072180 / ((D_auto_80125F2C / D_auto_80072184) * D_auto_80072188));
+            (*(f32 *)((u8 *)(temp_s1) + 0x378)) = (f32) (1.0f / D_auto_80125F2C);
+            (*(f32 *)((u8 *)(temp_s1) + 0x380)) = (f32) 1.0f;
+            (*(f32 *)((u8 *)(temp_s1) + 0x37C)) = (f32) (1.0f / ((D_auto_80125F2C / 12.0f) * 6554.0f));
             (*(f32 *)((u8 *)(temp_s1) + 0x3BC)) = (f32) D_auto_80125F04;
             (*(f32 *)((u8 *)(temp_s1) + 0x3C0)) = (f32) D_auto_80125EF8;
             (*(f32 *)((u8 *)(temp_s1) + 0x3C4)) = (f32) D_auto_80125F10;
@@ -280,8 +280,8 @@ block_23:
             (*(s32 *)((u8 *)(temp_s1) + 0xC)) = 0xF4240;
         }
         (*(s32 *)((u8 *)(temp_s1) + 0x10)) = 0;
-        (*(f32 *)((u8 *)(temp_s1) + 0x4A8)) = (f32) D_auto_800721A0;
-        heading = (u16)(u32)(((CombatUnit *)temp_s1)->hullHeading * D_80072190);
+        (*(f32 *)((u8 *)(temp_s1) + 0x4A8)) = (f32) 1.0f;
+        heading = (u16)(u32)(((CombatUnit *)temp_s1)->hullHeading * 182.04444444);
         temp_a0 = (*(s32 *)((u8 *)(temp_s1) + 0x18));
         switch (temp_a0) {
         default:

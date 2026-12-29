@@ -95,7 +95,6 @@ extern s32 D_800714E8;
 extern f32 D_80072800;
 extern f32 D_80072884;
 extern s32 D_80125EC0;
-extern s32 D_auto_80072840;
 extern s32 D_auto_80072844;
 extern f32 D_auto_80072888;
 extern f32 D_auto_8007288C;

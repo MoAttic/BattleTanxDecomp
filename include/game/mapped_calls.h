@@ -43,7 +43,7 @@ void sceneMarkPlayerModelRefs();
 void levelAssetRangesInit();
 void effectProfile40BuildEntries(void *position, s32 radius);
 void effectProfile40NotifyEntries(s32 radius);
-void *effectSlotFree(s32 group, s32 kind, s32 size);
+#include "game/effect_allocate.h"
 s32 effectSpawnKind08(void *, void *, s16, u16, u16, f32, s32, u8, f32, s32);
 struct CombatUnit;
 void unitPlayHitSound(struct CombatUnit *unit, s32 sound);
@@ -61,7 +61,7 @@ void saveSettingsInitDefaults(void);
 s32 controllerPakFindSaveEntry(void);
 void cartWaitCommandDone(void);
 void controllerInitBindings();
-s32 historyQueueDropOldest();
+s32 historyQueueDropOldest(U16HistoryQueue *queue, u16 amount);
 void historyTruncate(void *data, u16 length);
 s32 meshFindNearestCell();
 void *unitFindNearestShotKind1A(struct CombatUnit *unit);
@@ -125,10 +125,10 @@ void matrixTransformPoint(f32 m[4][4], struct Vec3f *in, struct Vec3f *out);
 void matrixRotateXByAngle(f32 source[4][4], f32 output[4][4], u16 angle);
 s32 controllerPakWritePageVerified(s32 arg0, s32 arg1, s32 *arg2);
 void introScreenUpdateState(void);
-void introScreenDrawFrame(f32 unused);
-s32 warningScreenUpdateState(void);
-void warningScreenDrawFrame(f32 unused);
-s32 digitScreenDraw();
+#include "game/intro_screen_draw.h"
+#include "game/warning_screen_state.h"
+#include "game/warning_screen_draw.h"
+s32 digitScreenDraw(f32 unused);
 s32 menuHandleDigitInput();
 void loadMenuAssetOnce(s32 index);
 s32 settingsScreenDraw(s32 unused);
@@ -138,7 +138,7 @@ void menuSelectionReset();
 void menuSetupPlayerSlotsB(void);
 s32 menuDrawPlayerSelectFrame(s32 unused);
 s32 playerSelectHandleInput(void);
-s32 indexScreenDraw();
+s32 indexScreenDraw(f32 unused);
 s32 historyQueuePush(struct U16HistoryQueue *queue, u16 value);
 s16 meshPathHistoryRebuild();
 s32 meshPathStepCell();

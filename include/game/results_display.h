@@ -5,13 +5,6 @@
 
 extern f32 D_80074188;
 extern f32 D_800742D0;
-extern f32 D_auto_8007418C;
-extern f32 D_auto_80074190;
-extern f32 D_auto_80074194;
-extern f32 D_auto_80074198;
-extern f32 D_auto_800742D4;
-extern f32 D_auto_800742D8;
-extern f32 D_auto_800742DC;
 extern s32 D_80074148;
 extern s32 D_80074150;
 extern s32 D_8007417C;

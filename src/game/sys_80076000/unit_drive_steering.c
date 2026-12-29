@@ -139,7 +139,7 @@ block_9:
                     var_f2 = positionDistanceApprox(arg0 + 0x24, (*(s32 *)((u8 *)(arg0) + 0xAC)) + 0x24);
                     break;
                 default:
-                    var_f2 = D_800745D4;
+                    var_f2 = 16000.0f;
                     break;
                 }
                 var_v0 = 1;
@@ -151,8 +151,8 @@ block_9:
                     if ((*(u8 *)((u8 *)(arg0) + 0x349)) != 0) {
                         temp_f0_2 = (*(f32 *)((u8 *)(arg0) + 0x33C));
                         var_f22 = var_f20_2;
-                        if (temp_f0_2 < D_auto_800745D8) {
-                            var_f22 = (var_f20_2 + (D_auto_800745DC - (temp_f0_2 / D_auto_800745D8))) / D_auto_800745E0;
+                        if (temp_f0_2 < 40.0f) {
+                            var_f22 = (var_f20_2 + (1.0f - (temp_f0_2 / 40.0f))) / 2.0f;
                         }
                     } else {
                         var_f22 = var_f20_2;
@@ -164,14 +164,14 @@ block_9:
                         (*(s8 *)((u8 *)(temp_s1) + 0x15)) = 1;
                     }
                 }
-                var_f20 = (D_auto_800745E4 - var_f20_2) * D_auto_800745E8;
+                var_f20 = (1.0f - var_f20_2) * 200.0f;
                 if (sp20 > 0) {
                     var_f20 = -var_f20;
                 }
             }
         }
         (*(f32 *)((u8 *)(arg1) + 4)) = var_f20;
-        (*(f32 *)((u8 *)(arg1) + 0)) = (f32) ((var_f22 * D_auto_800745EC * temp_f26) / D_auto_800745F0);
+        (*(f32 *)((u8 *)(arg1) + 0)) = (f32) ((var_f22 * 80.0f * temp_f26) / 16.0f);
         aiSetParameter(arg0, 0x1008, var_f22);
         aiSetParameter(arg0, 0x1009, 0.0f);
     }
@@ -235,7 +235,7 @@ block_6:
         if ((*(s32 *)((u8 *)(arg0) + 0x18)) == 1) {
             temp_s2 = (*(void **)((u8 *)(arg0) + 0xB8));
             var_s3 = 0;
-            if ((temp_s2 != 0) && (unitDistanceToPoint(arg0, temp_s2) <= D_800745F4)) {
+            if ((temp_s2 != 0) && (unitDistanceToPoint(arg0, temp_s2) <= 500.0f)) {
                 var_s3 = 1;
             }
             if ((*(s32 *)((u8 *)(arg0) + 0x98)) == 0) {
@@ -250,7 +250,7 @@ block_6:
                         var_f2 = positionDistanceApprox(arg0 + 0x24, (*(s32 *)((u8 *)(arg0) + 0xAC)) + 0x24);
                         break;
                     default:
-                        var_f2 = D_auto_800745F8;
+                        var_f2 = 16000.0f;
                         break;
                     }
                     var_v0 = 1;
@@ -294,7 +294,7 @@ block_36:
         } else {
             temp_a1 = (*(void **)((u8 *)(arg0) + 0xB8));
             var_s2 = 0;
-            if ((temp_a1 != 0) && (unitDistanceToPoint(arg0, temp_a1) <= D_auto_800745FC)) {
+            if ((temp_a1 != 0) && (unitDistanceToPoint(arg0, temp_a1) <= 500.0f)) {
                 var_s2 = 1;
             }
             if ((*(s32 *)((u8 *)(arg0) + 0x18)) == 2) {
@@ -572,11 +572,11 @@ void *aiFindNearestPlayerUnit(s32 arg0, PointZX *out, s32 arg2) {
         } else {
             from.x = player->points[0].x;
             from.z = player->points[0].z;
-            center.x = (station->corners[0].x + station->corners[1].x) / D_80074628;
-            center.z = (station->corners[0].z + station->corners[1].z) / D_80074628;
+            center.x = (station->corners[0].x + station->corners[1].x) / 2.0f;
+            center.z = (station->corners[0].z + station->corners[1].z) / 2.0f;
             delta.x = center.x - from.x;
             delta.z = center.z - from.z;
-            scale = D_auto_8007462C / vectorLengthApprox(&delta.z);
+            scale = 5.0f / vectorLengthApprox(&delta.z);
             delta.x *= scale;
             delta.z *= scale;
             out->x = center.x + delta.x;

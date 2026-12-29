@@ -140,12 +140,12 @@ block_29:
                 case 0x200000:
                     temp_v0_3 = (*(s8 *)((u8 *)(var_s0) + 0));
                     if (temp_v0_3 < 0) {
-                        if (D_auto_800728B8 < (f64) -temp_v0_3) {
+                        if (3.0 < (f64) -temp_v0_3) {
                             goto block_45;
                         }
                         goto block_54;
                     }
-                    if (D_800728B0 < (f64) temp_v0_3) {
+                    if (3.0 < (f64) temp_v0_3) {
 block_45:
                         sp20[1] = (f32) (*(s8 *)((u8 *)(var_s0) + 0));
                     } else {
@@ -157,12 +157,12 @@ block_54:
                 case 0x400000:
                     temp_v0_4 = (*(s8 *)((u8 *)(var_s0) + 1));
                     if (temp_v0_4 < 0) {
-                        if (D_auto_800728C8 < (f64) -temp_v0_4) {
+                        if (3.0 < (f64) -temp_v0_4) {
                             goto block_53;
                         }
                         goto block_54;
                     }
-                    if (D_auto_800728C0 < (f64) temp_v0_4) {
+                    if (3.0 < (f64) temp_v0_4) {
 block_53:
                         sp20[1] = (f32) (*(s8 *)((u8 *)(var_s0) + 1));
                     } else {
@@ -173,11 +173,11 @@ block_53:
                     temp_a0_5 = (*(s32 *)((u8 *)(var_s0) + 4));
                     var_f2 = 0.0f;
                     if (temp_a0_5 & temp_v1_3) {
-                        var_f2 = D_auto_800728D0;
+                        var_f2 = 80.0f;
                     }
                     var_f0 = var_f2;
                     if (temp_a0_5 & (*(s32 *)((u8 *)(temp_s1) + 0x34))) {
-                        var_f0 = var_f2 - D_auto_800728D4;
+                        var_f0 = var_f2 - 80.0f;
                     }
                     sp20[1] = var_f0;
                     break;
@@ -187,12 +187,12 @@ block_53:
                 case 0x200000:
                     temp_v0_5 = (*(s8 *)((u8 *)(var_s0) + 0));
                     if (temp_v0_5 < 0) {
-                        if (D_auto_800728E0 < (f64) -temp_v0_5) {
+                        if (3.0 < (f64) -temp_v0_5) {
                             goto block_73;
                         }
                         goto block_82;
                     }
-                    if (D_auto_800728D8 < (f64) temp_v0_5) {
+                    if (3.0 < (f64) temp_v0_5) {
 block_73:
                         var_f0_2 = (f32) (*(s8 *)((u8 *)(var_s0) + 0));
                     } else {
@@ -204,12 +204,12 @@ block_82:
                 case 0x400000:
                     temp_v0_6 = (*(s8 *)((u8 *)(var_s0) + 1));
                     if (temp_v0_6 < 0) {
-                        if (D_auto_800728F0 < (f64) -temp_v0_6) {
+                        if (3.0 < (f64) -temp_v0_6) {
                             goto block_81;
                         }
                         goto block_82;
                     }
-                    if (D_auto_800728E8 < (f64) temp_v0_6) {
+                    if (3.0 < (f64) temp_v0_6) {
 block_81:
                         var_f0_2 = (f32) (*(s8 *)((u8 *)(var_s0) + 1));
                     } else {
@@ -220,15 +220,15 @@ block_81:
                     temp_a0_6 = (*(s32 *)((u8 *)(var_s0) + 4));
                     var_f2_2 = 0.0f;
                     if (temp_a0_6 & temp_v1_4) {
-                        var_f2_2 = D_auto_800728F8;
+                        var_f2_2 = 80.0f;
                     }
                     var_f0_2 = var_f2_2;
                     if (temp_a0_6 & (*(s32 *)((u8 *)(temp_s1) + 0x3C))) {
-                        var_f0_2 = var_f2_2 - D_auto_800728FC;
+                        var_f0_2 = var_f2_2 - 80.0f;
                     }
                     break;
                 }
-                sp20[2] = -var_f0_2 / D_auto_80072900;
+                sp20[2] = -var_f0_2 / 80.0f;
                 sp30 = ((*(s32 *)((u8 *)(var_s0) + 4)) & (*(s32 *)((u8 *)(temp_s1) + 0x14))) != 0;
                 unitUpdateDriveAuto((*(void **)((u8 *)(arg0) + 0xC)), &sp20[0]);
             } else {
@@ -237,12 +237,12 @@ block_81:
                 case 0x200000:
                     temp_v0_7 = (*(s8 *)((u8 *)(var_s0) + 0));
                     if (temp_v0_7 < 0) {
-                        if (D_auto_80072910 < (f64) -temp_v0_7) {
+                        if (3.0 < (f64) -temp_v0_7) {
                             goto block_101;
                         }
                         goto block_110;
                     }
-                    if (D_80072908 < (f64) temp_v0_7) {
+                    if (3.0 < (f64) temp_v0_7) {
 block_101:
                         sp20[0] = (f32) (*(s8 *)((u8 *)(var_s0) + 0));
                     } else {
@@ -254,12 +254,12 @@ block_110:
                 case 0x400000:
                     temp_v0_8 = (*(s8 *)((u8 *)(var_s0) + 1));
                     if (temp_v0_8 < 0) {
-                        if (D_auto_80072920 < (f64) -temp_v0_8) {
+                        if (3.0 < (f64) -temp_v0_8) {
                             goto block_109;
                         }
                         goto block_110;
                     }
-                    if (D_auto_80072918 < (f64) temp_v0_8) {
+                    if (3.0 < (f64) temp_v0_8) {
 block_109:
                         sp20[0] = (f32) (*(s8 *)((u8 *)(var_s0) + 1));
                     } else {
@@ -270,11 +270,11 @@ block_109:
                     temp_a0_7 = (*(s32 *)((u8 *)(var_s0) + 4));
                     var_f2_3 = 0.0f;
                     if (temp_a0_7 & temp_v1_5) {
-                        var_f2_3 = D_auto_80072928;
+                        var_f2_3 = 80.0f;
                     }
                     var_f0_3 = var_f2_3;
                     if (temp_a0_7 & (*(s32 *)((u8 *)(temp_s1) + 0x24))) {
-                        var_f0_3 = var_f2_3 - D_auto_8007292C;
+                        var_f0_3 = var_f2_3 - 80.0f;
                     }
                     sp20[0] = var_f0_3;
                     break;
@@ -284,12 +284,12 @@ block_109:
                 case 0x200000:
                     temp_v0_9 = (*(s8 *)((u8 *)(var_s0) + 0));
                     if (temp_v0_9 < 0) {
-                        if (D_auto_80072938 < (f64) -temp_v0_9) {
+                        if (3.0 < (f64) -temp_v0_9) {
                             goto block_129;
                         }
                         goto block_138;
                     }
-                    if (D_auto_80072930 < (f64) temp_v0_9) {
+                    if (3.0 < (f64) temp_v0_9) {
 block_129:
                         sp20[1] = (f32) (*(s8 *)((u8 *)(var_s0) + 0));
                     } else {
@@ -301,12 +301,12 @@ block_138:
                 case 0x400000:
                     temp_v0_10 = (*(s8 *)((u8 *)(var_s0) + 1));
                     if (temp_v0_10 < 0) {
-                        if (D_auto_80072948 < (f64) -temp_v0_10) {
+                        if (3.0 < (f64) -temp_v0_10) {
                             goto block_137;
                         }
                         goto block_138;
                     }
-                    if (D_auto_80072940 < (f64) temp_v0_10) {
+                    if (3.0 < (f64) temp_v0_10) {
 block_137:
                         sp20[1] = (f32) (*(s8 *)((u8 *)(var_s0) + 1));
                     } else {
@@ -317,11 +317,11 @@ block_137:
                     temp_a0_8 = (*(s32 *)((u8 *)(var_s0) + 4));
                     var_f2_4 = 0.0f;
                     if (temp_a0_8 & temp_v1_6) {
-                        var_f2_4 = D_auto_80072950;
+                        var_f2_4 = 80.0f;
                     }
                     var_f0_4 = var_f2_4;
                     if (temp_a0_8 & (*(s32 *)((u8 *)(temp_s1) + 0x2C))) {
-                        var_f0_4 = var_f2_4 - D_auto_80072954;
+                        var_f0_4 = var_f2_4 - 80.0f;
                     }
                     sp20[1] = var_f0_4;
                     break;
@@ -331,12 +331,12 @@ block_137:
                 case 0x200000:
                     temp_v0_11 = (*(s8 *)((u8 *)(var_s0) + 0));
                     if (temp_v0_11 < 0) {
-                        if (D_auto_80072960 < (f64) -temp_v0_11) {
+                        if (3.0 < (f64) -temp_v0_11) {
                             goto block_157;
                         }
                         goto block_166;
                     }
-                    if (D_auto_80072958 < (f64) temp_v0_11) {
+                    if (3.0 < (f64) temp_v0_11) {
 block_157:
                         var_f0_5 = -(f32) (*(s8 *)((u8 *)(var_s0) + 0));
                     } else {
@@ -348,12 +348,12 @@ block_166:
                 case 0x400000:
                     temp_v0_12 = (*(s8 *)((u8 *)(var_s0) + 1));
                     if (temp_v0_12 < 0) {
-                        if (D_auto_80072970 < (f64) -temp_v0_12) {
+                        if (3.0 < (f64) -temp_v0_12) {
                             goto block_165;
                         }
                         goto block_166;
                     }
-                    if (D_auto_80072968 < (f64) temp_v0_12) {
+                    if (3.0 < (f64) temp_v0_12) {
 block_165:
                         var_f0_5 = -(f32) (*(s8 *)((u8 *)(var_s0) + 1));
                     } else {
@@ -364,11 +364,11 @@ block_165:
                     temp_a0_9 = (*(s32 *)((u8 *)(var_s0) + 4));
                     var_f2_5 = 0.0f;
                     if (temp_a0_9 & temp_v1_7) {
-                        var_f2_5 = D_auto_80072978;
+                        var_f2_5 = 80.0f;
                     }
                     var_f0_6 = var_f2_5;
                     if (temp_a0_9 & (*(s32 *)((u8 *)(temp_s1) + 0x1C))) {
-                        var_f0_6 = var_f2_5 - D_auto_8007297C;
+                        var_f0_6 = var_f2_5 - 80.0f;
                     }
                     var_f0_5 = -var_f0_6;
                     break;
@@ -454,7 +454,7 @@ void effectKind00EventDamage(void *arg0, QueryObject *arg1, HitReport *hit, u32 
             if (((EffectHeader *)arg1)->kind == 2 && ((EffectKind02 *)arg1)->ignored == unit->shield) {
                 break;
             }
-            if (((EffectHeader *)arg1)->kind == 34 && *(s32 *)((u8 *)arg1 + 0x2C) == unit->shield) {
+            if (((EffectHeader *)arg1)->kind == 34 && ((RayEffect *)arg1)->ignored == unit->shield) {
                 break;
             }
             if (D_802C3804[((EffectHeader *)unit->shield)->kind].callback != NULL) {
@@ -501,7 +501,7 @@ void effectKind00EventDamage(void *arg0, QueryObject *arg1, HitReport *hit, u32 
     }
 }
 
-void unitApplyDamageEvent(EffectKind00 *context, void *unused, BlastReport *event) {
+inline void unitApplyDamageEvent(EffectKind00 *context, void *unused, BlastReport *event) {
     CombatUnit *unit = context->unit;
 
     unitTakeDamage((CombatUnit *)unit, event->damage, event->owner, 0);
@@ -549,7 +549,7 @@ static inline Vec3f unitTilt(CombatUnit *unit) {
  * @param arg2 what to follow, 0 for the body, 1 for the saved matrix, 2 for the turret
  * @param arg3 the matrix to fill
  */
-void unitBuildAttachMatrix(void *arg0, s32 unused1, s32 *arg2, f32 (*arg3)[4]) {
+inline void unitBuildAttachMatrix(void *arg0, s32 unused1, s32 *arg2, f32 (*arg3)[4]) {
     CombatUnit *unit = ((EffectContact *)arg0)->unit;
     Vec3f angles;
 
@@ -570,7 +570,7 @@ void unitBuildAttachMatrix(void *arg0, s32 unused1, s32 *arg2, f32 (*arg3)[4]) {
         break;
     }
 }
-void unitCheckValue1CPositive(EffectKind00 *object, s32 arg1, s32 arg2, s8 *result)
+inline void unitCheckValue1CPositive(EffectKind00 *object, s32 arg1, s32 arg2, s8 *result)
 {
     if (object->unit->health > 0) {
         *result = 2;
@@ -600,7 +600,7 @@ static inline s32 unitDebrisModel(CombatUnit *unit) {
  * @param unused1 not read
  * @param arg2 the report of the blast
  */
-void effectKind00EventBlast(void *arg0, s32 unused1, void *arg2) {
+void effectKind00EventBlast(void *arg0, s32 unused1, void *arg2, s32 unused3) {
     EffectKind00 *effect = arg0;
     BlastReport *blast = arg2;
     CombatUnit *unit;
@@ -635,7 +635,7 @@ void effectKind00EventBlast(void *arg0, s32 unused1, void *arg2) {
 #include "shared/bt_menu_render.h"
 #include "shared/bt_unit.h"
 
-void contactUnitStopSounds(EffectKind00 *contact)
+inline void contactUnitStopSounds(EffectKind00 *contact)
 {
     CombatUnit *unit;
 
@@ -657,160 +657,44 @@ void contactUnitStopSounds(EffectKind00 *contact)
 
 #include "shared/bt_span_1000_code_8008b1f0.h"
 
-void unitReferenceGetPosition(EffectKind00 *reference, f32 position[3]) {
+inline void unitReferenceGetPosition(EffectKind00 *reference, f32 position[3]) {
     *(Vec3f *)position = *(Vec3f *)reference->unit->position;
 }
-#ifdef NON_MATCHING
 #include "game/contact_data.h"
 
 /**
- * Handle an event sent to a kind 00 effect that follows a unit.
- *
- * @behavior Pass damage events to the damage handler. For unit transform events copy the unit angles, its position
- * or its saved matrix into the reply by the requested kind. Other events do nothing.
+ * Hand an event sent to a unit to the part that answers it.
+ * @param arg0 the contact of the unit
+ * @param arg1 the effect that sends the event
+ * @param arg2 the event number
+ * @param arg3 the report of the event
+ * @param arg4 where the answer goes
  */
 void effectKind00Event(void *arg0, QueryObject *arg1, u32 arg2, void *arg3, f32 (*arg4)[4]) {
-    f32 sp10;
-    f32 sp14;
-    s32 sp18;
-    f32 sp20;
-    f32 sp24;
-    s32 sp28;
-    CombatUnit *temp_s0;
-    CombatUnit *temp_s0_2;
-    CombatUnit *temp_s1;
-    CombatUnit *temp_v0;
-    f32 (*var_a3)[4];
-    f32 *var_a1;
-    f32 var_f0_3;
-    f32 var_f2;
-    f64 var_f0;
-    f64 var_f0_2;
-    s32 temp_a0;
-    s32 temp_a0_2;
-    s32 temp_a0_3;
-    s32 temp_a2;
-    s32 var_v0;
-    s32 var_v0_2;
-    f32 (*var_a2)[4];
-
     switch (arg2) {
     case 0:
         effectKind00EventDamage(arg0, arg1, arg3, (u32 *)arg4);
-        return;
+        break;
     case 1:
-        temp_a2 = (*(s32 *)((u8 *)(arg3) + 0));
-        temp_s0 = (*(CombatUnit **)((u8 *)(arg0) + 0xC));
-        var_a3 = arg4;
-        switch (temp_a2) {
-        case 0:
-            var_a1 = &temp_s0->pitch;
-block_23:
-            matrixFromEulerRadians(arg4, var_a1);
-            vec3CopyToUnk30(arg4, temp_s0->position);
-            return;
-        case 1:
-            var_a2 = temp_s0->savedMatrix.matrix;
-            do {
-                var_a3[0][0] = var_a2[0][0];
-                var_a3[0][1] = var_a2[0][1];
-                var_a3[0][2] = var_a2[0][2];
-                var_a3[0][3] = var_a2[0][3];
-                var_a2++;
-                var_a3++;
-            } while (var_a2 != temp_s0->savedMatrix.matrix + 4);
-            return;
-        case 2:
-            sp24 = 0.0f;
-            sp20 = temp_s0->shakePitch;
-            sp28 = *(s32 *)&temp_s0->shakeRoll;
-            sp10 = sp20;
-            sp14 = sp24;
-            sp18 = sp28;
-            var_f2 = temp_s0->turretHeading - temp_s0->viewHeading;
-            var_f0 = (f64) var_f2;
-            if (D_auto_80072AB0 < var_f0) {
-                do {
-                    var_f2 = (f32) (var_f0 - D_auto_80072AB8);
-                    var_f0 = (f64) var_f2;
-                } while (D_auto_80072AB0 < var_f0);
-            }
-            var_f0_2 = (f64) var_f2;
-            if (var_f0_2 < D_auto_80072AC0) {
-                do {
-                    var_f2 = (f32) (var_f0_2 + D_auto_80072AC8);
-                    var_f0_2 = (f64) var_f2;
-                } while (var_f0_2 < D_auto_80072AC0);
-            }
-            if (var_f2 > 0.0f) {
-                var_f0_3 = temp_s0->turretHeading - 0.0f;
-                goto block_21;
-            }
-            if (var_f2 < D_80072A88) {
-                var_f0_3 = temp_s0->turretHeading + 0.0f;
-block_21:
-                temp_s0->viewHeading = var_f0_3;
-            }
-            var_a1 = &sp10;
-            sp14 = temp_s0->viewHeading;
-            goto block_23;
-        }
+        unitBuildAttachMatrix(arg0, 0, arg3, arg4);
         break;
     case 2:
-        if ((*(CombatUnit **)((u8 *)(arg0) + 0xC))->health > 0) {
-            (*(s8 *)((u8 *)(arg4) + 0)) = 2;
-            (*(s8 *)((u8 *)(arg0) + 0x10)) = 0;
-            return;
-        }
-    default:
-        return;
+        unitCheckValue1CPositive(arg0, 0, 0, (s8 *)arg4);
+        break;
     case 3:
-        effectKind00EventBlast(arg0, 0, arg3);
-        return;
+        effectKind00EventBlast(arg0, 0, arg3, 0);
+        break;
     case 4:
-        temp_s0_2 = (*(CombatUnit **)((u8 *)(arg0) + 0xC));
-        temp_a0 = temp_s0_2->engineSound;
-        if (temp_a0 != -1) {
-            soundStopSlot(temp_a0);
-            temp_s0_2->engineSound = -1;
-        }
-        temp_a0_2 = temp_s0_2->moveSound;
-        if (temp_a0_2 != -1) {
-            soundStopSlot(temp_a0_2);
-            temp_s0_2->moveSound = -1;
-        }
-        temp_a0_3 = temp_s0_2->derailSound;
-        if (temp_a0_3 != -1) {
-            soundStopSlot(temp_a0_3);
-            temp_s0_2->derailSound = -1;
-            return;
-        }
+        contactUnitStopSounds(arg0);
         break;
     case 6:
-        temp_v0 = (*(CombatUnit **)((u8 *)(arg0) + 0xC));
-        arg4[0][0] = temp_v0->position[0];
-        arg4[0][1] = temp_v0->position[1];
-        arg4[0][2] = temp_v0->position[2];
-        return;
+        unitReferenceGetPosition(arg0, (f32 *)arg4);
+        break;
     case 7:
-        temp_s1 = (*(CombatUnit **)((u8 *)(arg0) + 0xC));
-        unitTakeDamage(temp_s1, (*(s32 *)((u8 *)(arg3) + 8)), (*(s32 *)((u8 *)(arg3) + 0xC)), 0);
-        var_v0 = (*(s32 *)((u8 *)(arg3) + 8));
-        if (var_v0 < 0) {
-            var_v0 += 3;
-        }
-        temp_s1->pitchShock += (f32) (var_v0 >> 2);
-        var_v0_2 = (*(s32 *)((u8 *)(arg3) + 8));
-        if (var_v0_2 < 0) {
-            var_v0_2 += 3;
-        }
-        temp_s1->rollShock += (f32) (var_v0_2 >> 2);
+        unitApplyDamageEvent(arg0, NULL, arg3);
         break;
     }
 }
-#else
-INCLUDE_ASM("span_1000", effectKind00Event);
-#endif
 
 void unitClampValues3E0And3E4(CombatUnit *t, f32 x, f32 y)
 {

@@ -424,7 +424,7 @@ void unitFireWeapon(void *arg0, void *arg1, s32 arg2, s32 arg3) {
             switch (temp_v1) {
             case 16:
                 temp_a1 = (*(s32 *)((u8 *)(arg0) + 0x20));
-                temp_v0 = (*(s32 *)((u8 *)(arg0) + 0x1C)) + (s32) ((f32) (*(s32 *)((u8 *)(arg0) + 0x20)) * D_auto_80072288);
+                temp_v0 = (*(s32 *)((u8 *)(arg0) + 0x1C)) + (s32) ((f32) (*(s32 *)((u8 *)(arg0) + 0x20)) * 0.3f);
                 (*(s32 *)((u8 *)(arg0) + 0x1C)) = temp_v0;
                 if (temp_a1 < temp_v0) {
                     (*(s32 *)((u8 *)(arg0) + 0x1C)) = temp_a1;
@@ -486,11 +486,11 @@ block_163:
             case 1:
             case 3:
                 words48.sp48 = 0;
-                words48.sp50 = D_auto_8007228C;
-                words48.sp4C = D_auto_80072290;
+                words48.sp50 = 45.0f;
+                words48.sp4C = 36.0f;
                 matrixTransformPoint(arg0 + 0x40C, &words48.sp48, &sp58[0]);
-                temp_f20 = D_auto_800722A0;
-                (*(f32 *)((u8 *)(arg0) + 0x3D0)) = (f32) ((f64) (*(f32 *)((u8 *)(arg0) + 0x3D0)) + D_80072298);
+                temp_f20 = 110.0f;
+                (*(f32 *)((u8 *)(arg0) + 0x3D0)) = (f32) ((f64) (*(f32 *)((u8 *)(arg0) + 0x3D0)) + -2.5);
                 sp30[0] = sp58[0];
                 sp30[1] = sp58[1];
                 sp30[2] = sp58[2];
@@ -535,19 +535,19 @@ block_163:
                 temp_s0 = playerGetRecord((*(u8 *)((u8 *)(arg0) + 4)));
                 words80.sp80 = 0;
                 if ((*(s32 *)((u8 *)(arg0) + 0x18)) == 1) {
-                    var_f0 = D_auto_800722A4;
-                    var_f2 = D_auto_800722A8;
+                    var_f0 = 19.0f;
+                    var_f2 = 25.0f;
                 } else {
-                    var_f0 = D_auto_800722AC;
-                    var_f2 = D_auto_800722B0;
+                    var_f0 = 45.0f;
+                    var_f2 = 36.0f;
                 }
                 words80.sp88 = var_f0;
                 words80.sp84 = var_f2;
                 matrixTransformPoint(arg0 + 0x40C, &words80.sp80, &sp90[0]);
-                (*(f32 *)((u8 *)(arg0) + 0x3D0)) = (f32) ((f64) (*(f32 *)((u8 *)(arg0) + 0x3D0)) + D_800722B8);
-                var_f20 = D_auto_800722C0;
+                (*(f32 *)((u8 *)(arg0) + 0x3D0)) = (f32) ((f64) (*(f32 *)((u8 *)(arg0) + 0x3D0)) + -2.5);
+                var_f20 = 40.0f;
                 if (temp_s0->skill == 0) {
-                    var_f20 = D_auto_800722C4;
+                    var_f20 = 30.0f;
                 }
                 sp68[0] = sp90[0];
                 sp68[1] = sp90[1];
@@ -589,8 +589,8 @@ block_163:
                 }
                 goto block_139;
             case 2:
-                wordsB0.spB8 = D_auto_800722C8;
-                wordsB0.spB4 = D_auto_800722CC;
+                wordsB0.spB8 = 19.0f;
+                wordsB0.spB4 = 25.0f;
                 var_f0_2 = D_auto_800722D0;
                 if ((*(u8 *)((u8 *)(arg1) + 8)) & 1) {
                     var_f0_2 = D_auto_800722D4;
@@ -598,8 +598,8 @@ block_163:
                 wordsB0.spB0 = var_f0_2;
                 (*(u8 *)((u8 *)(arg1) + 8)) = (u8) ((*(u8 *)((u8 *)(arg1) + 8)) ^ 1);
                 matrixTransformPoint(arg0 + 0x54, &wordsB0.spB0, &spC0[0]);
-                temp_f20_2 = D_auto_800722E0;
-                (*(f32 *)((u8 *)(arg0) + 0x3D0)) = (f32) ((f64) (*(f32 *)((u8 *)(arg0) + 0x3D0)) + D_auto_800722D8);
+                temp_f20_2 = 110.0f;
+                (*(f32 *)((u8 *)(arg0) + 0x3D0)) = (f32) ((f64) (*(f32 *)((u8 *)(arg0) + 0x3D0)) + -2.0);
                 spA0[0] = spC0[0];
                 spA0[1] = spC0[1];
                 spA0[2] = spC0[2];
@@ -621,22 +621,22 @@ block_163:
             case 4:
                 wordsF8.spF8 = 0;
                 if ((*(s32 *)((u8 *)(arg0) + 0x18)) == 1) {
-                    var_f0_3 = D_auto_800722E4;
-                    var_f2_2 = D_auto_800722E8;
+                    var_f0_3 = 19.0f;
+                    var_f2_2 = 25.0f;
                 } else {
-                    var_f0_3 = D_auto_800722EC;
-                    var_f2_2 = D_auto_800722F0;
+                    var_f0_3 = 45.0f;
+                    var_f2_2 = 36.0f;
                 }
                 wordsF8.sp100 = var_f0_3;
                 wordsF8.spFC = var_f2_2;
                 matrixTransformPoint(arg0 + 0x40C, &wordsF8.spF8, &sp108[0]);
-                (*(f32 *)((u8 *)(arg0) + 0x3D0)) = (f32) ((f64) (*(f32 *)((u8 *)(arg0) + 0x3D0)) + D_800722F8);
+                (*(f32 *)((u8 *)(arg0) + 0x3D0)) = (f32) ((f64) (*(f32 *)((u8 *)(arg0) + 0x3D0)) + 3.0);
                 spD0[2] = sp108[2];
                 spD0[0] = sp108[0];
                 spD0[1] = sp108[1];
-                temp_f0 = (*(f32 *)((u8 *)(arg0) + 0x42C)) * D_auto_80072300;
+                temp_f0 = (*(f32 *)((u8 *)(arg0) + 0x42C)) * 50.0f;
                 spE0[1] = temp_f0;
-                temp_f2 = (*(f32 *)((u8 *)(arg0) + 0x434)) * D_auto_80072300;
+                temp_f2 = (*(f32 *)((u8 *)(arg0) + 0x434)) * 50.0f;
                 spE8[0] = -temp_f0;
                 spE0[0] = temp_f2;
                 spE8[1] = temp_f2;
@@ -647,10 +647,10 @@ block_163:
                 }
                 var_s0_3 = 0;
                 if ((*(u16 *)((u8 *)(arg0) + 0x14)) & 0x2000) {
-                    temp_f22 = D_auto_80072304;
-                    temp_f20_3 = D_auto_80072308;
+                    temp_f22 = 10.0f;
+                    temp_f20_3 = 200.0f;
 loop_73:
-                    temp_f0_2 = randomFloatScaled(D_auto_8007230C) - D_auto_80072310;
+                    temp_f0_2 = randomFloatScaled(6.0f) - 3.0f;
                     spF0[1] = (-spE8[1] * temp_f0_2) / temp_f20_3;
                     spF0[0] = (-spE8[0] * temp_f0_2) / temp_f20_3;
                     sp118[1] = spE0[1] + ((spE8[1] * temp_f0_2) / temp_f22);
@@ -672,10 +672,10 @@ loop_73:
                     spF0[0] = 0.0f;
                     temp_s1 = var_fp & 0xFFFF;
                     effectSpawnKind02(&spD0[0], &spE0[0], &spF0[0], temp_s1, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 0xE, 0, 0x10, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0);
-                    spF0[1] = -spE8[1] / D_auto_80072318;
-                    spF0[0] = -spE8[0] / D_auto_80072318;
-                    spE0[1] += spE8[1] / D_auto_80072314;
-                    spE0[0] += spE8[0] / D_auto_80072314;
+                    spF0[1] = -spE8[1] / 200.0f;
+                    spF0[0] = -spE8[0] / 200.0f;
+                    spE0[1] += spE8[1] / 10.0f;
+                    spE0[0] += spE8[0] / 10.0f;
                     if (effectSpawnKind02(&spD0[0], &spE0[0], &spF0[0], temp_s1, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 0xE, 0, 0x10, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0) >= 0) {
                         soundSetVolumeByNearestPlayer(0xA, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
                         (*(s32 *)((u8 *)(arg1) + 4)) = (s32) D_801B4AA8;
@@ -684,10 +684,10 @@ loop_73:
                         }
                         (*(s32 *)((u8 *)(arg0) + 0x4B4)) = (s32) D_801B4AA8;
                     }
-                    spF0[1] = spE8[1] / D_auto_80072320;
-                    spF0[0] = spE8[0] / D_auto_80072320;
-                    spE0[1] -= spE8[1] / D_auto_8007231C;
-                    spE0[0] -= spE8[0] / D_auto_8007231C;
+                    spF0[1] = spE8[1] / 200.0f;
+                    spF0[0] = spE8[0] / 200.0f;
+                    spE0[1] -= spE8[1] / 5.0f;
+                    spE0[0] -= spE8[0] / 5.0f;
                     effectSpawnKind02(&spD0[0], &spE0[0], &spF0[0], var_fp & 0xFFFF, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 0xE, 0, 0x10, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0);
                 }
                 goto block_139;
@@ -695,11 +695,11 @@ loop_73:
             case 10:
                 words130.sp130 = 0;
                 if ((*(s32 *)((u8 *)(arg0) + 0x18)) == 1) {
-                    var_f0_4 = D_auto_80072324;
-                    var_f2_3 = D_auto_80072328;
+                    var_f0_4 = 19.0f;
+                    var_f2_3 = 25.0f;
                 } else {
-                    var_f0_4 = D_auto_8007232C;
-                    var_f2_3 = D_auto_80072330;
+                    var_f0_4 = 45.0f;
+                    var_f2_3 = 36.0f;
                 }
                 words130.sp138 = var_f0_4;
                 words130.sp134 = var_f2_3;
@@ -707,9 +707,9 @@ loop_73:
                 sp120[0] = sp140[0];
                 sp120[1] = sp140[1];
                 sp120[2] = sp140[2];
-                temp_f2_2 = (*(f32 *)((u8 *)(arg0) + 0x3FC)) * D_auto_80072334;
-                if (D_auto_80072338 <= temp_f2_2) {
-                    var_s0_4 = (s32) (temp_f2_2 - D_auto_80072338) | 0x80000000;
+                temp_f2_2 = (*(f32 *)((u8 *)(arg0) + 0x3FC)) * (65536.0f / 360.0f);
+                if (2147483600.0f <= temp_f2_2) {
+                    var_s0_4 = (s32) (temp_f2_2 - 2147483600.0f) | 0x80000000;
                 } else {
                     var_s0_4 = (s32) temp_f2_2;
                 }
@@ -736,8 +736,8 @@ loop_73:
             case 6:
             case 7:
                 words160.sp160 = 0;
-                words160.sp168 = D_auto_8007233C;
-                words160.sp164 = D_auto_80072340;
+                words160.sp168 = 45.0f;
+                words160.sp164 = 36.0f;
                 matrixTransformPoint(arg0 + 0x40C, &words160.sp160, &sp170[0]);
                 sp150[0] = sp170[0];
                 sp150[1] = sp170[1];
@@ -761,9 +761,9 @@ loop_73:
                 goto block_139;
             case 12:
                 if ((*(u16 *)((u8 *)(arg0) + 0x14)) & 0x2000) {
-                    temp_f0_3 = -(*(f32 *)((u8 *)(arg0) + 0x74)) * D_auto_80072344;
+                    temp_f0_3 = -(*(f32 *)((u8 *)(arg0) + 0x74)) * 100.0f;
                     sp180[1] = temp_f0_3;
-                    temp_f2_3 = -(*(f32 *)((u8 *)(arg0) + 0x7C)) * D_auto_80072344;
+                    temp_f2_3 = -(*(f32 *)((u8 *)(arg0) + 0x7C)) * 100.0f;
                     sp188[0] = -temp_f0_3;
                     sp180[0] = temp_f2_3;
                     sp188[1] = temp_f2_3;
@@ -785,19 +785,19 @@ loop_73:
                 sp190[1] = (*(s32 *)((u8 *)(&D_80072238) + 4));
                 sp190[2] = (*(s32 *)((u8 *)(&D_80072238) + 8));
                 if ((*(u16 *)((u8 *)(arg0) + 0x14)) & 0x2000) {
-                    temp_f0_4 = -(*(f32 *)((u8 *)(arg0) + 0x74)) * D_auto_80072348;
+                    temp_f0_4 = -(*(f32 *)((u8 *)(arg0) + 0x74)) * 100.0f;
                     sp1B0[1] = temp_f0_4;
-                    temp_f2_4 = -(*(f32 *)((u8 *)(arg0) + 0x7C)) * D_auto_80072348;
+                    temp_f2_4 = -(*(f32 *)((u8 *)(arg0) + 0x7C)) * 100.0f;
                     sp1B8[0] = -temp_f0_4;
                     sp1B0[0] = temp_f2_4;
                     sp1B8[1] = temp_f2_4;
                     sp188[1] = (*(f32 *)((u8 *)(arg0) + 0x24));
                     sp188[0] = (*(f32 *)((u8 *)(arg0) + 0x2C));
-                    temp_f2_5 = ((*(f32 *)((u8 *)(arg0) + 0x34)) * D_auto_8007234C) + D_auto_80072350;
-                    if (!(D_auto_80072354 <= temp_f2_5)) {
+                    temp_f2_5 = ((*(f32 *)((u8 *)(arg0) + 0x34)) * (65536.0f / 360.0f)) + 32768.0f;
+                    if (!(2147483600.0f <= temp_f2_5)) {
                         var_v0_4 = (s32) temp_f2_5 & 0xFFFF;
                     } else {
-                        var_v0_4 = ((s32) (temp_f2_5 - D_auto_80072354) | 0x80000000) & 0xFFFF;
+                        var_v0_4 = ((s32) (temp_f2_5 - 2147483600.0f) | 0x80000000) & 0xFFFF;
                     }
                     effectSpawnKind1E(&sp188[0], &sp1B0[0], &sp1B8[0], (*(u8 *)((u8 *)(arg0) + 4)), var_v0_4, 1);
                     (*(s16 *)((u8 *)(arg0) + 0x49A)) = 1;
@@ -821,10 +821,10 @@ block_127:
                 spE8[0] = sp1A0[2];
                 sp180[1] = (*(f32 *)((u8 *)(arg0) + 0x24));
                 sp180[0] = (*(f32 *)((u8 *)(arg0) + 0x2C));
-                temp_f2_6 = ((*(f32 *)((u8 *)(arg0) + 0x34)) * D_auto_80072360) + D_auto_80072364;
+                temp_f2_6 = ((*(f32 *)((u8 *)(arg0) + 0x34)) * (65536.0f / 360.0f)) + 32768.0f;
                 temp_a0_3 = (*(u8 *)((u8 *)(playerGetRecord((*(u8 *)((u8 *)(arg0) + 4)))) + 0x1AE));
-                if (D_auto_80072368 <= temp_f2_6) {
-                    var_a3_2 = (s32) (temp_f2_6 - D_auto_80072368) | 0x80000000;
+                if (2147483600.0f <= temp_f2_6) {
+                    var_a3_2 = (s32) (temp_f2_6 - 2147483600.0f) | 0x80000000;
                 } else {
                     var_a3_2 = (s32) temp_f2_6;
                 }
@@ -833,8 +833,8 @@ block_127:
                 }
                 break;
             case 14:
-                temp_f20_4 = D_auto_80072370;
-                sp1B0[1] = D_auto_8007236C;
+                temp_f20_4 = 90.0f;
+                sp1B0[1] = 50.0f;
                 sp1B0[0] = (*(f32 *)((u8 *)(arg0) + 0x24)) + temp_f20_4;
                 sp1B8[0] = (*(f32 *)((u8 *)(arg0) + 0x2C));
                 effectSpawnKind26(&sp1B0[0], 0x11);
@@ -881,43 +881,43 @@ void unitUpdateShake(void *arg0) {
     temp_f4 = (*(f32 *)((u8 *)(arg0) + 0x3E8));
     if ((f64) temp_f4 != 0.0) {
         (*(f32 *)((u8 *)(arg0) + 0x3E8)) = (f32) (temp_f4 - (*(f32 *)((u8 *)(arg0) + 0x3EC)));
-        (*(f32 *)((u8 *)(arg0) + 0x3EC)) = (f32) ((f64) (*(f32 *)((u8 *)(arg0) + 0x3EC)) + D_80072378);
+        (*(f32 *)((u8 *)(arg0) + 0x3EC)) = (f32) ((f64) (*(f32 *)((u8 *)(arg0) + 0x3EC)) + 0.75);
         if ((f64) (*(f32 *)((u8 *)(arg0) + 0x3E8)) < 0.0) {
             (*(f32 *)((u8 *)(arg0) + 0x3E8)) = 0.0f;
             (*(f32 *)((u8 *)(arg0) + 0x3EC)) = 0.0f;
         }
-        if (D_auto_80072380 < (f64) (*(f32 *)((u8 *)(arg0) + 0x3E8))) {
-            (*(f32 *)((u8 *)(arg0) + 0x3E8)) = (f32) D_auto_80072388;
+        if (8.0 < (f64) (*(f32 *)((u8 *)(arg0) + 0x3E8))) {
+            (*(f32 *)((u8 *)(arg0) + 0x3E8)) = (f32) 8.0f;
         }
     }
     temp_f10 = D_auto_802D8150 - (((*(f32 *)((u8 *)(arg0) + 0x38C)) * (*(f32 *)((u8 *)(arg0) + 0x74))) + ((*(f32 *)((u8 *)(arg0) + 0x390)) * (*(f32 *)((u8 *)(arg0) + 0x7C))));
     temp_f4_2 = D_auto_802D8154 - (((*(f32 *)((u8 *)(arg0) + 0x38C)) * (*(f32 *)((u8 *)(arg0) + 0x7C))) + ((*(f32 *)((u8 *)(arg0) + 0x390)) * -(*(f32 *)((u8 *)(arg0) + 0x74))));
     D_auto_802D8150 = temp_f10;
     D_auto_802D8154 = temp_f4_2;
-    (*(f32 *)((u8 *)(arg0) + 0x3D0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x3D0)) + (temp_f10 / D_auto_8007238C));
-    (*(f32 *)((u8 *)(arg0) + 0x3D4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x3D4)) + (temp_f4_2 / D_auto_8007238C));
+    (*(f32 *)((u8 *)(arg0) + 0x3D0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x3D0)) + (temp_f10 / 30.0f));
+    (*(f32 *)((u8 *)(arg0) + 0x3D4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x3D4)) + (temp_f4_2 / 30.0f));
     if ((*(f32 *)((u8 *)(arg0) + 0x3B4)) != 0.0f) {
-        temp_f20 = D_auto_80072390;
-        temp_f22 = D_auto_80072394;
+        temp_f20 = 0.5f;
+        temp_f22 = 0.25f;
         (*(f32 *)((u8 *)(arg0) + 0x3C8)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x3C8)) + (randomFloatScaled(temp_f20) - temp_f22));
         (*(f32 *)((u8 *)(arg0) + 0x3CC)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x3CC)) + (randomFloatScaled(temp_f20) - temp_f22));
     }
     (*(f32 *)((u8 *)(arg0) + 0x3C8)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x3C8)) + (*(f32 *)((u8 *)(arg0) + 0x3D0)));
     (*(f32 *)((u8 *)(arg0) + 0x3CC)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x3CC)) + (*(f32 *)((u8 *)(arg0) + 0x3D4)));
-    (*(f32 *)((u8 *)(arg0) + 0x3D0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x3D0)) - ((*(f32 *)((u8 *)(arg0) + 0x3C8)) / D_auto_80072398));
+    (*(f32 *)((u8 *)(arg0) + 0x3D0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x3D0)) - ((*(f32 *)((u8 *)(arg0) + 0x3C8)) / 1.3f));
     temp_f6 = (*(f32 *)((u8 *)(arg0) + 0x3D0));
-    (*(f32 *)((u8 *)(arg0) + 0x3D4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x3D4)) - ((*(f32 *)((u8 *)(arg0) + 0x3CC)) / D_auto_80072398));
+    (*(f32 *)((u8 *)(arg0) + 0x3D4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x3D4)) - ((*(f32 *)((u8 *)(arg0) + 0x3CC)) / 1.3f));
     temp_f0 = (*(f32 *)((u8 *)(arg0) + 0x3D4));
-    temp_f22_2 = D_auto_800723A0;
+    temp_f22_2 = 10.0f;
     var_f4 = (*(f32 *)((u8 *)(arg0) + 0x3C8));
-    (*(f32 *)((u8 *)(arg0) + 0x3D0)) = (f32) (temp_f6 - (temp_f6 / D_auto_8007239C));
-    (*(f32 *)((u8 *)(arg0) + 0x3D4)) = (f32) (temp_f0 - (temp_f0 / D_auto_8007239C));
+    (*(f32 *)((u8 *)(arg0) + 0x3D0)) = (f32) (temp_f6 - (temp_f6 / 2.5f));
+    (*(f32 *)((u8 *)(arg0) + 0x3D4)) = (f32) (temp_f0 - (temp_f0 / 2.5f));
     if (temp_f22_2 < var_f4) {
         var_f4 = temp_f22_2;
     }
     (*(f32 *)((u8 *)(arg0) + 0x3C8)) = var_f4;
-    if (var_f4 < D_auto_800723A4) {
-        var_f4 = D_auto_800723A4;
+    if (var_f4 < -10.0f) {
+        var_f4 = -10.0f;
     }
     var_f0 = (*(f32 *)((u8 *)(arg0) + 0x3CC));
     (*(f32 *)((u8 *)(arg0) + 0x3C8)) = var_f4;
@@ -925,11 +925,11 @@ void unitUpdateShake(void *arg0) {
         var_f0 = temp_f22_2;
     }
     (*(f32 *)((u8 *)(arg0) + 0x3CC)) = var_f0;
-    if (var_f0 < D_auto_800723A4) {
-        var_f0 = D_auto_800723A4;
+    if (var_f0 < -10.0f) {
+        var_f0 = -10.0f;
     }
     (*(f32 *)((u8 *)(arg0) + 0x3CC)) = var_f0;
-    temp_f20_2 = D_auto_800723A8;
+    temp_f20_2 = 2.0f;
     (*(f32 *)((u8 *)(arg0) + 0x3D8)) = (f32) (randomFloatScaled((*(f32 *)((u8 *)(arg0) + 0x3E0))) - ((*(f32 *)((u8 *)(arg0) + 0x3E0)) / temp_f20_2));
     temp_f6_2 = (*(f32 *)((u8 *)(arg0) + 0x3E0));
     temp_f2 = (*(f32 *)((u8 *)(arg0) + 0x3E4));
@@ -954,236 +954,154 @@ void unitPlayHitSound(CombatUnit *unit, s32 sound) {
         unit->hitSoundTicks = 32;
     }
 }
-#ifdef NON_MATCHING
 s32 playerAddKill(s32, s32);
 
-void unitAwardKillPoints(void *arg0, s32 arg1, s32 arg2) {
-    s32 var_a3;
-    s32 temp_a0;
-    s32 temp_a1;
-    s32 temp_a1_2;
-    s32 temp_s2;
-    s32 temp_v0;
-    s32 temp_v0_3;
-    s32 temp_v0_5;
-    s32 temp_v1;
-    s32 var_a0;
-    s32 var_v0;
-    s32 var_v0_3;
-    s32 var_v1;
-    s32 var_v1_2;
-    u16 var_v0_2;
-    u32 temp_v1_2;
-    u32 temp_v1_5;
-    void *temp_a0_2;
-    void *temp_a0_3;
-    void *temp_v0_2;
-    void *temp_v0_4;
-    void *temp_v1_3;
-    void *temp_v1_4;
-    void *temp_v1_6;
-
-    temp_s2 = playerGetRecord((*(u8 *)((u8 *)(arg0) + 4)));
-    var_v0 = arg1 < 0x14U;
-    if ((value80137900Get() == 0) && (arg2 != 0)) {
-        soundSetVolumeByNearestPlayer(0x2B, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
-        playerShowTimedMessage(temp_s2, arg1 + 0xB, 0x40400000);
-        playerRecordAddScore(temp_s2, 0x64);
-        var_v0 = arg1 < 0x14U;
+/* Give a unit ammunition for a special weapon. A unit without a special weapon takes it up. */
+#define UNIT_ADD_SPECIAL(unit, weapon, count)  \
+    {                                          \
+        (unit)->ammo[weapon] += (count);       \
+        if ((unit)->specialWeapon == 0) {      \
+            (unit)->specialWeapon = (weapon);  \
+        }                                      \
     }
-    if (var_v0 != 0) {
-        switch (arg1) {
-        case 0:
-            temp_a1 = (*(s32 *)((u8 *)(arg0) + 0x1C));
-            temp_v1 = (*(s32 *)((u8 *)(arg0) + 0x20));
-            if (temp_a1 >= temp_v1) {
-                (*(u16 *)((u8 *)(arg0) + 0x4A0)) = (u16) ((*(u16 *)((u8 *)(arg0) + 0x4A0)) + 1);
-                if ((*(s32 *)((u8 *)(arg0) + 0x474)) == 0) {
-                    (*(s32 *)((u8 *)(arg0) + 0x474)) = 0x10;
-                    return;
-                }
-            } else {
-                temp_a0 = (*(s32 *)((u8 *)(arg0) + 0x20));
-                temp_v0 = temp_a1 + (s32) ((f32) temp_v1 * D_auto_80072410);
-                (*(s32 *)((u8 *)(arg0) + 0x1C)) = temp_v0;
-                if (temp_a0 < temp_v0) {
-                    (*(s32 *)((u8 *)(arg0) + 0x1C)) = temp_a0;
-                    return;
-                }
-                return;
-            }
-            break;
-        case 3:
-            (*(u16 *)((u8 *)(arg0) + 0x48A)) = (u16) ((*(u16 *)((u8 *)(arg0) + 0x48A)) + 5);
-            if ((*(s32 *)((u8 *)(arg0) + 0x474)) == 0) {
-                (*(s32 *)((u8 *)(arg0) + 0x474)) = 5;
-                return;
-            }
-            break;
-        case 7:
-            (*(u16 *)((u8 *)(arg0) + 0x496)) = (u16) ((*(u16 *)((u8 *)(arg0) + 0x496)) + 5);
-            if ((*(s32 *)((u8 *)(arg0) + 0x474)) == 0) {
-                (*(s32 *)((u8 *)(arg0) + 0x474)) = 0xB;
-                return;
-            }
-            break;
-        case 1:
-            (*(u16 *)((u8 *)(arg0) + 0x48C)) = (u16) ((*(u16 *)((u8 *)(arg0) + 0x48C)) + 1);
-            if ((*(s32 *)((u8 *)(arg0) + 0x474)) == 0) {
-                (*(s32 *)((u8 *)(arg0) + 0x474)) = 6;
-                return;
-            }
-            break;
-        case 15:
-            (*(u16 *)((u8 *)(arg0) + 0x48E)) = (u16) ((*(u16 *)((u8 *)(arg0) + 0x48E)) + 5);
-            if ((*(s32 *)((u8 *)(arg0) + 0x474)) == 0) {
-                (*(s32 *)((u8 *)(arg0) + 0x474)) = 7;
-                return;
-            }
-            break;
-        case 2:
-            (*(u16 *)((u8 *)(arg0) + 0x488)) = (u16) ((*(u16 *)((u8 *)(arg0) + 0x488)) + 5);
-            if ((*(s32 *)((u8 *)(arg0) + 0x474)) == 0) {
-                (*(s32 *)((u8 *)(arg0) + 0x474)) = 4;
-                return;
-            }
-            break;
-        case 9:
-            (*(u16 *)((u8 *)(arg0) + 0x498)) = (u16) ((*(u16 *)((u8 *)(arg0) + 0x498)) + 5);
-            if ((*(s32 *)((u8 *)(arg0) + 0x474)) == 0) {
-                (*(s32 *)((u8 *)(arg0) + 0x474)) = 0xC;
-                return;
-            }
-            break;
-        case 10:
-            var_v0_2 = (*(u16 *)((u8 *)(arg0) + 0x49A)) + 2;
-block_26:
-            (*(u16 *)((u8 *)(arg0) + 0x49A)) = var_v0_2;
-            if ((*(s32 *)((u8 *)(arg0) + 0x474)) == 0) {
-                (*(s32 *)((u8 *)(arg0) + 0x474)) = 0xD;
-                return;
-            }
-            break;
-        case 19:
-            var_v0_2 = (*(u16 *)((u8 *)(arg0) + 0x49A)) + 1;
-            goto block_26;
-        case 5:
-            temp_v1_2 = (*(u32 *)((u8 *)(arg0) + 0x468));
-            switch (temp_v1_2) {
-            default:
-                var_v1 = temp_v1_2 * 2;
-                if (temp_v1_2 != 1) {
-                    return;
-                }
-block_34:
-                temp_v1_3 = var_v1 + arg0;
-                (*(u16 *)((u8 *)(temp_v1_3) + 0x480)) = (u16) ((*(u16 *)((u8 *)(temp_v1_3) + 0x480)) + 0x1E);
-                temp_v0_2 = ((*(u32 *)((u8 *)(arg0) + 0x468)) * 2) + arg0;
-                (*(u16 *)((u8 *)(temp_v0_2) + 0x480)) = (u16) (*(u16 *)((u8 *)(temp_v0_2) + 0x480));
-                return;
-            case 3:
-                var_v1 = (*(u32 *)((u8 *)(arg0) + 0x468)) * 2;
-                goto block_34;
-            case 2:
-                temp_v1_4 = ((*(u32 *)((u8 *)(arg0) + 0x468)) * 2) + arg0;
-                (*(u16 *)((u8 *)(arg0) + 0x484)) = (u16) ((*(u16 *)((u8 *)(arg0) + 0x484)) + 0x46);
-                (*(u16 *)((u8 *)(temp_v1_4) + 0x480)) = (u16) (*(u16 *)((u8 *)(temp_v1_4) + 0x480));
-                return;
-            }
-            break;
-        case 11:
-            temp_a1_2 = (*(s32 *)((u8 *)(arg0) + 0x20));
-            temp_v0_3 = (*(s32 *)((u8 *)(arg0) + 0x1C)) + (s32) ((f32) (*(s32 *)((u8 *)(arg0) + 0x20)) * D_auto_80072414);
-            (*(s32 *)((u8 *)(arg0) + 0x1C)) = temp_v0_3;
-            if (temp_a1_2 < temp_v0_3) {
-                (*(s32 *)((u8 *)(arg0) + 0x1C)) = temp_a1_2;
-            }
-            if (D_80134E69 == 0) {
-                temp_v1_5 = (*(u32 *)((u8 *)(arg0) + 0x468));
-                switch (temp_v1_5) {
-                default:
-                    var_v1_2 = temp_v1_5 * 2;
-                    if (temp_v1_5 != 1) {
-                        return;
-                    }
-block_45:
-                    temp_v1_6 = var_v1_2 + arg0;
-                    (*(u16 *)((u8 *)(temp_v1_6) + 0x480)) = (u16) ((*(u16 *)((u8 *)(temp_v1_6) + 0x480)) + 0xF);
-                    return;
-                case 3:
-                    var_v1_2 = (*(u32 *)((u8 *)(arg0) + 0x468)) * 2;
-                    goto block_45;
-                case 2:
-                    (*(u16 *)((u8 *)(arg0) + 0x484)) = (u16) ((*(u16 *)((u8 *)(arg0) + 0x484)) + 0x23);
-                    return;
-                }
-            }
-            break;
-        case 4:
-            (*(u16 *)((u8 *)(arg0) + 0x14)) = (u16) ((*(u16 *)((u8 *)(arg0) + 0x14)) | 0x80);
-            return;
-        case 8:
-            temp_a0_2 = (*(void **)((u8 *)(arg0) + 0x4FC));
-            if ((temp_a0_2 != NULL) && ((*(s32 *)((u8 *)(arg0) + 0x500)) == (*(s32 *)((u8 *)(temp_a0_2) + 4)))) {
-                (*(s32 *)((u8 *)(temp_a0_2) + 0x18)) = (s32) ((*(s32 *)((u8 *)(temp_a0_2) + 0x18)) + 0x64);
-                return;
-            }
-            var_a0 = (s32) (*(f32 *)((u8 *)(arg0) + 0x24));
-            var_a3 = 0x64;
-block_56:
-            temp_v0_4 = effectSpawnKind17(var_a0, (s32) (*(f32 *)((u8 *)(arg0) + 0x2C)), (*(u8 *)((u8 *)(arg0) + 4)), var_a3, (*(s32 *)((u8 *)(arg0) + 0x504)));
-            (*(void **)((u8 *)(arg0) + 0x4FC)) = temp_v0_4;
-            if (temp_v0_4 != NULL) {
-                (*(s32 *)((u8 *)(arg0) + 0x500)) = (s32) (*(s32 *)((u8 *)(temp_v0_4) + 4));
-                return;
-            }
-            break;
-        case 18:
-            temp_a0_3 = (*(void **)((u8 *)(arg0) + 0x4FC));
-            if ((temp_a0_3 != NULL) && ((*(s32 *)((u8 *)(arg0) + 0x500)) == (*(s32 *)((u8 *)(temp_a0_3) + 4)))) {
-                (*(s32 *)((u8 *)(temp_a0_3) + 0x18)) = (s32) ((*(s32 *)((u8 *)(temp_a0_3) + 0x18)) + 0x19);
-                return;
-            }
-            var_a0 = (s32) (*(f32 *)((u8 *)(arg0) + 0x24));
-            var_a3 = 0x19;
-            goto block_56;
-        case 12:
-            if (D_80134E68 != 0) {
-                temp_v0_5 = (*(s32 *)((u8 *)(arg0) + 0xC));
-                var_v0_3 = temp_v0_5 + 0x384;
-                if (temp_v0_5 == 0) {
-                    (*(s32 *)((u8 *)(arg0) + 8)) = 0xF0;
-                    var_v0_3 = D_801B4AA8 + 0x384;
-                }
-                (*(s32 *)((u8 *)(arg0) + 0xC)) = var_v0_3;
-                return;
-            }
-            (*(u16 *)((u8 *)(arg0) + 0x49E)) = (u16) ((*(u16 *)((u8 *)(arg0) + 0x49E)) + 1);
-            if ((*(s32 *)((u8 *)(arg0) + 0x474)) == 0) {
-                (*(s32 *)((u8 *)(arg0) + 0x474)) = 0xF;
-                return;
-            }
-            break;
-        case 13:
-            playerAddKill(temp_s2, 0);
-            return;
-        case 16:
-            (*(u16 *)((u8 *)(arg0) + 0x49C)) = (u16) ((*(u16 *)((u8 *)(arg0) + 0x49C)) + 3);
-            if ((*(s32 *)((u8 *)(arg0) + 0x474)) == 0) {
-                (*(s32 *)((u8 *)(arg0) + 0x474)) = 0xE;
-                return;
-            }
-            break;
-        case 14:
-            playerAddScoreById((*(u8 *)((u8 *)(arg0) + 4)), 0x384);
-            break;
-        }
+
+/**
+ * Mend a unit by a part of its full health.
+ * @param unit the combat unit
+ * @param part the part from 0 to 1
+ */
+static inline void unitMend(CombatUnit *unit, f32 part) {
+    unit->health += (s32)(unit->maxHealth * part);
+    if (unit->health > unit->maxHealth) {
+        unit->health = unit->maxHealth;
     }
 }
 
-#else
-INCLUDE_ASM("span_1000", unitAwardKillPoints);
-#endif
+/**
+ * Give a unit a shield, or make the one it has stronger.
+ * @param unit the combat unit
+ * @param strength the strength
+ */
+static inline void unitAddShield(CombatUnit *unit, s32 strength) {
+    EffectKind17 *shield = (EffectKind17 *)unit->shield;
+
+    if (shield != NULL && unit->shieldSerial == shield->header.serial) {
+        shield->strength += strength;
+        return;
+    }
+    unit->shield = (s32)effectSpawnKind17((s32)unit->position[0], (s32)unit->position[2], unit->player, strength, (s32)unit->effect);
+    if (unit->shield) {
+        unit->shieldSerial = ((EffectKind17 *)unit->shield)->header.serial;
+    }
+}
+
+/**
+ * Give a unit what a pickup holds: health, ammunition, a shield, points or an extra unit, with a sound and a message
+ * for a player at the pad.
+ * @param arg0 the combat unit
+ * @param arg1 the kind of the pickup
+ * @param arg2 0 to give it without points and message
+ */
+void unitAwardKillPoints(void *arg0, s32 arg1, s32 arg2) {
+    CombatUnit *unit = arg0;
+    PlayerRecord *player = playerGetRecord(unit->player);
+
+    if (value80137900Get() == 0 && arg2 != 0) {
+        soundSetVolumeByNearestPlayer(0x2B, unit->position[0], unit->position[2]);
+        playerShowTimedMessage(player, arg1 + 11, 3.0f);
+        playerRecordAddScore(player, 100);
+    }
+    switch (arg1) {
+    case 0:
+        if (unit->health >= unit->maxHealth) {
+            UNIT_ADD_SPECIAL(unit, 16, 1);
+        } else {
+            unitMend(unit, 0.3f);
+        }
+        break;
+    case 3:
+        UNIT_ADD_SPECIAL(unit, 5, 5);
+        break;
+    case 7:
+        UNIT_ADD_SPECIAL(unit, 11, 5);
+        break;
+    case 1:
+        UNIT_ADD_SPECIAL(unit, 6, 1);
+        break;
+    case 15:
+        UNIT_ADD_SPECIAL(unit, 7, 5);
+        break;
+    case 2:
+        UNIT_ADD_SPECIAL(unit, 4, 5);
+        break;
+    case 9:
+        UNIT_ADD_SPECIAL(unit, 12, 5);
+        break;
+    case 10:
+        UNIT_ADD_SPECIAL(unit, 13, 2);
+        break;
+    case 19:
+        UNIT_ADD_SPECIAL(unit, 13, 1);
+        break;
+    case 5:
+        switch ((u32)unit->mainWeapon) {
+        case 1:
+        case 3:
+            unit->ammo[unit->mainWeapon] += 30;
+            unit->ammo[unit->mainWeapon] = unit->ammo[unit->mainWeapon];
+            break;
+        case 2:
+            unit->ammo[2] += 70;
+            unit->ammo[unit->mainWeapon] = unit->ammo[unit->mainWeapon];
+            break;
+        }
+        break;
+    case 11:
+        unitMend(unit, 0.2f);
+        if (D_80134E69 == 0) {
+            switch ((u32)unit->mainWeapon) {
+            case 1:
+            case 3:
+                unit->ammo[unit->mainWeapon] += 15;
+                break;
+            case 2:
+                unit->ammo[2] += 35;
+                break;
+            }
+        }
+        break;
+    case 4:
+        unit->flags |= 0x80;
+        break;
+    case 8:
+        unitAddShield(unit, 100);
+        break;
+    case 18:
+        unitAddShield(unit, 25);
+        break;
+    case 12:
+        if (D_80134E68) {
+            if (unit->protectedUntil == 0) {
+                unit->hitGlow = 240;
+                unit->protectedUntil = D_801B4AA8 + 900;
+            } else {
+                unit->protectedUntil += 900;
+            }
+        } else {
+            UNIT_ADD_SPECIAL(unit, 15, 1);
+        }
+        break;
+    case 13:
+        playerAddKill(player, 0);
+        break;
+    case 16:
+        UNIT_ADD_SPECIAL(unit, 14, 3);
+        break;
+    case 14:
+        playerAddScoreById(unit->player, 900);
+        break;
+    }
+}
 
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
@@ -2138,7 +2056,7 @@ void unitHeadingDeltaWrapped(void *arg0, f32 arg1, f32 arg2, s32 arg3) {
     s32 var_a0_2;
 
     temp_f2 = arg0Record->heading;
-    var_f20 = ((f32) (arg3 & 0xFFFF) * D_80072710) - temp_f2;
+    var_f20 = ((f32) (arg3 & 0xFFFF) * 0.005493164f) - temp_f2;
     if (var_f20 < -1.8e+02f) {
         var_f20 += 3.6e+02f;
     }
@@ -2224,43 +2142,43 @@ void unitUpdateDriveDemo(CombatUnit *arg0, void *arg1) {
             arg0->weaponReady[1] = 1;
         }
         temp_f2 = arg0->heading;
-        var_f20 = ((f32) (*(u16 *)((u8 *)(arg1) + 8)) * D_8007273C) - temp_f2;
+        var_f20 = ((f32) (*(u16 *)((u8 *)(arg1) + 8)) * 0.005493164f) - temp_f2;
         temp_f24 = (*(f32 *)((u8 *)(arg1) + 0));
         temp_f26 = (*(f32 *)((u8 *)(arg1) + 4));
-        if (var_f20 < D_auto_80072740) {
-            var_f20 += D_auto_80072744;
+        if (var_f20 < -180.0f) {
+            var_f20 += 360.0f;
         }
-        if (D_auto_80072748 < var_f20) {
-            var_f20 -= D_auto_8007274C;
+        if (180.0f < var_f20) {
+            var_f20 -= 360.0f;
         }
-        temp_f2_2 = temp_f2 * D_auto_80072750;
-        if (D_auto_80072754 <= temp_f2_2) {
-            var_a0 = (s32) (temp_f2_2 - D_auto_80072754) | 0x80000000;
+        temp_f2_2 = temp_f2 * (65536.0f / 360.0f);
+        if (2147483600.0f <= temp_f2_2) {
+            var_a0 = (s32) (temp_f2_2 - 2147483600.0f) | 0x80000000;
         } else {
             var_a0 = (s32) temp_f2_2;
         }
-        temp_f4 = arg0->heading * D_auto_80072758;
+        temp_f4 = arg0->heading * (65536.0f / 360.0f);
         temp_f22 = angleSin(var_a0 & 0xFFFF);
-        if (!(D_auto_8007275C <= temp_f4)) {
+        if (!(2147483600.0f <= temp_f4)) {
             var_a0_2 = (s32) temp_f4;
         } else {
-            var_a0_2 = (s32) (temp_f4 - D_auto_8007275C) | 0x80000000;
+            var_a0_2 = (s32) (temp_f4 - 2147483600.0f) | 0x80000000;
         }
-        temp_f2_3 = ((temp_f22 * (temp_f24 - arg0->position[0])) + (angleCos(var_a0_2 & 0xFFFF) * (temp_f26 - arg0->position[2]))) * D_auto_80072760;
-        temp_f0 = var_f20 * D_auto_80072764;
+        temp_f2_3 = ((temp_f22 * (temp_f24 - arg0->position[0])) + (angleCos(var_a0_2 & 0xFFFF) * (temp_f26 - arg0->position[2]))) * 13.0f;
+        temp_f0 = var_f20 * 0.0055555557f;
         arg0->leftTreadSpeed = (u8) (s32) (temp_f2_3 + temp_f0);
         arg0->rightTreadSpeed = (u8) (s32) (temp_f2_3 - temp_f0);
         arg0->leftTreadOffset += arg0->leftTreadSpeed;
         arg0->rightTreadOffset += arg0->rightTreadSpeed;
         arg0->position[0] = (*(f32 *)((u8 *)(arg1) + 0));
         arg0->position[2] = (*(f32 *)((u8 *)(arg1) + 4));
-        arg0->heading = (f32) (*(u16 *)((u8 *)(arg1) + 8)) * D_auto_80072768;
+        arg0->heading = (f32) (*(u16 *)((u8 *)(arg1) + 8)) * 0.005493164f;
         temp_f2_4 = arg0->heading;
-        temp_f8 = temp_f2_4 * D_auto_8007276C;
+        temp_f8 = temp_f2_4 * (65536.0f / 360.0f);
         arg0->hullHeading = temp_f2_4;
-        arg0->turretHeading = (f32) (*(u16 *)((u8 *)(arg1) + 0xA)) * D_auto_80072768;
-        if (D_auto_80072770 <= temp_f8) {
-            var_a3 = (s32) (temp_f8 - D_auto_80072770) | 0x80000000;
+        arg0->turretHeading = (f32) (*(u16 *)((u8 *)(arg1) + 0xA)) * 0.005493164f;
+        if (2147483600.0f <= temp_f8) {
+            var_a3 = (s32) (temp_f8 - 2147483600.0f) | 0x80000000;
         } else {
             var_a3 = (s32) temp_f8;
         }
@@ -2273,7 +2191,7 @@ void unitUpdateDriveDemo(CombatUnit *arg0, void *arg1) {
             reply[3] = (*(s32 *)((u8 *)(&D_80072498) + 0xC));
             var_s2 = 0;
             if (sp258 > 0) {
-                temp_f20 = D_auto_80072774;
+                temp_f20 = 0.1f;
                 do {
                     if ((u32) (*(u32 *)((u8 *)(var_s0) + 0)) >= 4U) {
                         if (arg0->matrix.matrix[2][0] < 0.0f) {
@@ -2305,11 +2223,11 @@ void unitUpdateDriveDemo(CombatUnit *arg0, void *arg1) {
                                 }
                             } else {
 block_43:
-                                arg0->pitchVelocity -= D_auto_80072778;
+                                arg0->pitchVelocity -= 1.2f;
                             }
                             break;
                         case 5:
-                            arg0->pitchVelocity = (f32) ((f64) arg0->pitchVelocity - D_80072780);
+                            arg0->pitchVelocity = (f32) ((f64) arg0->pitchVelocity - 6.0);
                             break;
                         case 3:
                             unitAwardKillPoints(arg0, reply[1], 1);
@@ -2319,11 +2237,11 @@ block_43:
                             }
                             break;
                         }
-                    } else if ((arg0->hitSoundTicks == 0) && (D_auto_80072788 < (f64) arg0->speed) && (unitIsState1(arg0) != 0)) {
+                    } else if ((arg0->hitSoundTicks == 0) && (0.3 < (f64) arg0->speed) && (unitIsState1(arg0) != 0)) {
                         temp_f2_5 = arg0->speed;
                         temp_a0 = soundPlayEffectSlot(0x11, 0);
-                        if (temp_f2_5 < D_auto_80072790) {
-                            soundSetVolume(temp_a0, (s16) (s32) (2.0f * temp_f2_5 * D_auto_80072794));
+                        if (temp_f2_5 < 0.5f) {
+                            soundSetVolume(temp_a0, (s16) (s32) (2.0f * temp_f2_5 * 28672.0f));
                         }
                         arg0->hitSoundTicks = 0x20;
                     }
@@ -2335,25 +2253,25 @@ block_43:
         unitUpdateShake(arg0);
         matrixIdentity((f32 (*)[4]) &sp18[0]);
         matrixIdentity((f32 (*)[4]) &sp58[0]);
-        temp_f2_6 = (arg0->tiltRoll) * D_auto_80072798;
-        if (!(D_auto_8007279C <= temp_f2_6)) {
+        temp_f2_6 = (arg0->tiltRoll) * (65536.0f / 360.0f);
+        if (!(2147483600.0f <= temp_f2_6)) {
             var_a2 = (s32) temp_f2_6;
         } else {
-            var_a2 = (s32) (temp_f2_6 - D_auto_8007279C) | 0x80000000;
+            var_a2 = (s32) (temp_f2_6 - 2147483600.0f) | 0x80000000;
         }
         matrixRotateZByAngle((EffectMatrix16 *) &sp58[0], (EffectMatrix16 *) &sp18[0], var_a2 & 0xFFFF);
-        temp_f2_7 = (arg0->tiltPitch) * D_auto_800727A0;
-        if (!(D_auto_800727A4 <= temp_f2_7)) {
+        temp_f2_7 = (arg0->tiltPitch) * (65536.0f / 360.0f);
+        if (!(2147483600.0f <= temp_f2_7)) {
             var_a2_2 = (s32) temp_f2_7;
         } else {
-            var_a2_2 = (s32) (temp_f2_7 - D_auto_800727A4) | 0x80000000;
+            var_a2_2 = (s32) (temp_f2_7 - 2147483600.0f) | 0x80000000;
         }
         matrixRotateXByAngle((f32 (*)[4]) &sp18[0], (f32 (*)[4]) &sp58[0], var_a2_2 & 0xFFFF);
-        temp_f2_8 = arg0->hullHeading * D_auto_800727A8;
-        if (!(D_auto_800727AC <= temp_f2_8)) {
+        temp_f2_8 = arg0->hullHeading * (65536.0f / 360.0f);
+        if (!(2147483600.0f <= temp_f2_8)) {
             var_a2_3 = (s32) temp_f2_8;
         } else {
-            var_a2_3 = (s32) (temp_f2_8 - D_auto_800727AC) | 0x80000000;
+            var_a2_3 = (s32) (temp_f2_8 - 2147483600.0f) | 0x80000000;
         }
         matrixRotateYByAngle((f32 (*)[4]) &sp58[0], (f32 (*)[4]) &sp18[0], var_a2_3 & 0xFFFF);
         matrixIdentity((f32 (*)[4]) &sp98[0]);
@@ -2361,25 +2279,25 @@ block_43:
         matrixMultiply4x4((f32 (*)[4]) &sp18[0], (f32 (*)[4]) &sp98[0], (f32 (*)[4]) &arg0->matrix);
         matrixIdentity((f32 (*)[4]) &sp18[0]);
         matrixIdentity((f32 (*)[4]) &sp58[0]);
-        temp_f2_9 = (arg0->tiltRoll) * D_auto_800727B0;
-        if (!(D_auto_800727B4 <= temp_f2_9)) {
+        temp_f2_9 = (arg0->tiltRoll) * (65536.0f / 360.0f);
+        if (!(2147483600.0f <= temp_f2_9)) {
             var_a2_4 = (s32) temp_f2_9;
         } else {
-            var_a2_4 = (s32) (temp_f2_9 - D_auto_800727B4) | 0x80000000;
+            var_a2_4 = (s32) (temp_f2_9 - 2147483600.0f) | 0x80000000;
         }
         matrixRotateZByAngle((EffectMatrix16 *) &sp58[0], (EffectMatrix16 *) &sp18[0], var_a2_4 & 0xFFFF);
-        temp_f2_10 = (arg0->tiltPitch) * D_auto_800727B8;
-        if (!(D_auto_800727BC <= temp_f2_10)) {
+        temp_f2_10 = (arg0->tiltPitch) * (65536.0f / 360.0f);
+        if (!(2147483600.0f <= temp_f2_10)) {
             var_a2_5 = (s32) temp_f2_10;
         } else {
-            var_a2_5 = (s32) (temp_f2_10 - D_auto_800727BC) | 0x80000000;
+            var_a2_5 = (s32) (temp_f2_10 - 2147483600.0f) | 0x80000000;
         }
         matrixRotateXByAngle((f32 (*)[4]) &sp18[0], (f32 (*)[4]) &sp58[0], var_a2_5 & 0xFFFF);
-        temp_f2_11 = arg0->turretHeading * D_auto_800727C0;
-        if (!(D_auto_800727C4 <= temp_f2_11)) {
+        temp_f2_11 = arg0->turretHeading * (65536.0f / 360.0f);
+        if (!(2147483600.0f <= temp_f2_11)) {
             var_a2_6 = (s32) temp_f2_11;
         } else {
-            var_a2_6 = (s32) (temp_f2_11 - D_auto_800727C4) | 0x80000000;
+            var_a2_6 = (s32) (temp_f2_11 - 2147483600.0f) | 0x80000000;
         }
         matrixRotateYByAngle((f32 (*)[4]) &sp58[0], (f32 (*)[4]) &sp18[0], var_a2_6 & 0xFFFF);
         matrixIdentity((f32 (*)[4]) &sp98[0]);
@@ -2442,13 +2360,13 @@ block_87:
             if (arg0->engineSound == -1) {
                 arg0->engineSound = soundPlayEffectSlot(0x10, 1);
             }
-            soundSetPitch(arg0->engineSound, arg0->speed + D_auto_800727EC);
+            soundSetPitch(arg0->engineSound, arg0->speed + 0.8f);
             soundSetVolume(arg0->engineSound, 0x3800);
-            if (D_auto_800727F0 < (f64) arg0->speed) {
+            if (0.5 < (f64) arg0->speed) {
                 if (arg0->moveSound == -1) {
                     arg0->moveSound = soundPlayEffectSlot(0x12, 1);
                 }
-                soundSetVolume(arg0->moveSound, (s16) (s32) (2.0f * (arg0->speed - D_auto_800727F8) * D_auto_800727FC));
+                soundSetVolume(arg0->moveSound, (s16) (s32) (2.0f * (arg0->speed - 0.5f) * 28672.0f));
                 return;
             }
             temp_a0_2 = arg0->moveSound;

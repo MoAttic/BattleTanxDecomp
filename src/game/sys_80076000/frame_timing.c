@@ -384,7 +384,7 @@ block_12:
         D_801B4AC8 = temp_v0_2;
         D_auto_801B4ACC = temp_v1_2;
         D_801B4AA8 = 0;
-        D_801257B0 = D_8007116C;
+        D_801257B0 = 1.0f;
         if (temp_a0_2 == 8) {
             var_a0 = gameModeTableGet(temp_a0_2);
         } else {
@@ -416,7 +416,7 @@ block_12:
         D_801B4AA8 = 0;
         D_auto_801B4BF9 = 1;
         D_auto_801B4BF8 = 0;
-        D_801257B0 = D_auto_80071170;
+        D_801257B0 = 1.0f;
         fontInitTable(0);
         if ((D_8012578C != 0) && (D_auto_80125798 == 0)) {
 loop_23:

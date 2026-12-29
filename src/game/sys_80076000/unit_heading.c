@@ -151,7 +151,7 @@ s32 unitUpdateSpatialBox(CombatUnit *entity, s32 a, s32 b, u16 angle) {
     }
     unit->position[0] = unit->motion.posX = x.value;
     unit->position[2] = unit->motion.posZ = z.value;
-    unit->heading = unit->hullHeading = unit->turretHeading = angle * D_80072AD0;
+    unit->heading = unit->hullHeading = unit->turretHeading = angle * 0.005493164f;
     spatialRecordRemove(unit->record);
     unit->record = spatialRecordInsert((s32)unit->effect, (s32)x.value, (s32)z.value,
                                    -radius, radius, -back, front, 0x4D6, angle);
@@ -185,23 +185,28 @@ s32 entityFindReachablePoint(CombatUnit *entity)
     }
     return -1;
 }
-#ifdef NON_MATCHING
 #include "shared/bt_span_1000_code_80107168.h"
 
+/**
+ * Whether the ground under a unit is free: the box of its kind holds nothing but the unit itself.
+ * @param unit the combat unit
+ * @return 1 when it is free
+ */
 s32 unitQueryNearbyByKind(CombatUnit *unit) {
     AreaBox box;
     struct QueryResult *hits[16];
     s32 count;
-    u16 heading = (u32)(unit->heading * D_80072AD4);
+    u16 heading = (u32)(unit->heading * (65536.0f / 360.0f));
     f32 x = unit->position[0];
     f32 z = unit->position[2];
+    AreaBox *area = &box;
 
     switch (unit->kind) {
     case 0:
         areaBoxInit(&box, x, z, -35, 35, -73, 81, heading);
         break;
     case 1:
-        areaBoxInit(&box, x, z, -26, 26, -38, 26, heading);
+        areaBoxInit(area, x, z, -26, 26, -38, 26, heading);
         break;
     case 2:
         areaBoxInit(&box, x, z, -60, 60, -75, 81, heading);
@@ -213,9 +218,6 @@ s32 unitQueryNearbyByKind(CombatUnit *unit) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("span_1000", unitQueryNearbyByKind);
-#endif
 INCLUDE_ASM("span_1000", func_800A037C);
 #include "game/sys_80076000.h"
 #include "shared/bt_unit.h"

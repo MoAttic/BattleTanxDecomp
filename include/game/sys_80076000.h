@@ -458,9 +458,9 @@ int cartIssueCommand(int arg0, int arg1, int arg2, int arg3);
 
 s32 soundPostPan(s32, s32);
 
-extern s8 D_80327D2D;
+extern u8 D_80327D2D;
 
-extern s8 D_80327C10;
+extern u8 D_80327C10;
 
 void aiScorePlayerOptions(struct AiUnitContext *context);
 
@@ -849,9 +849,9 @@ extern void cartCopyCartImage(void);
 extern u32 D_801471C8;
 void cartCommandServerLoop(void);
 
-extern void menuValuesReset800B9C80(void);
-extern void menuValuesReset800BD1F0(void);
-extern void menuValuesReset800C0880(void);
+#include "game/legal_screen_state.h"
+#include "game/warning_screen_state.h"
+#include "game/credits_screen_state.h"
 extern void value80327E50Clear(void);
 extern s32 gameStartStageFromMode(s32 mode);
 extern s8 D_801B4AE0;
@@ -1021,8 +1021,8 @@ void sequenceEffectAdvanceStepFlagged(EffectKind05 *effect);
 extern f32 D_800730B0;
 void matrixIdentity(f32 matrix[4][4]);
 
-extern s8 D_80327E31;
-s32 menuReadConfirmButtons(void);
+extern u8 D_80327E31;
+#include "game/credits_screen_draw.h"
 
 void frameSetTextureShift(s32 arg0, s32 arg1);
 
@@ -1328,8 +1328,7 @@ s32 aiOpSelectRuleStatusTicks(struct AiUnitContext *context);
 
 extern void frameInitTarget(void);
 extern void flag802E17D0Set(void);
-extern void legalScreenUpdateState(void);
-extern void legalScreenDrawFrame(f32);
+#include "game/legal_screen_draw.h"
 extern u8 inputReadHoldFlagsA(void);
 extern void gameModeSet80137904(s32);
 extern f32 D_80073440;
@@ -1347,11 +1346,7 @@ extern s32 D_80134020[4];
 extern s32 D_80134A80[];
 s32 menuRunSelectionScreen(void);
 
-extern void creditsScreenUpdateState(void);
-extern void creditsScreenDrawFrame(f32);
-extern f32 D_80073570;
 extern s32 D_80327E40;
-s32 creditsScreenRun(void);
 
 extern void screenDraw09Menu(s32 index);
 s32 screenRunLoop(void);

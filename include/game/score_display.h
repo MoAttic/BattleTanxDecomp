@@ -6,10 +6,6 @@
 extern char D_80073C80[];
 extern f32 D_80074044;
 extern f32 D_8007411C;
-extern f32 D_auto_80074048;
-extern f32 D_auto_8007404C;
-extern f32 D_auto_80074120;
-extern f32 D_auto_80074124;
 extern s32 D_80073F50;
 extern s32 D_80073F58;
 extern s32 D_80073F70;

@@ -38,7 +38,7 @@ typedef struct EffectKind01 {
     f32 z;
     s16 angle;
     s32 handle;
-    s8 active;
+    u8 active;
 } EffectKind01;
 
 /* Kind 0x02: an accelerating shot. mode 1 draws a model, the other modes leave a trail. */
@@ -338,6 +338,17 @@ typedef struct EffectKind17 {
     f32 z, x;
     s32 strength, record, owner;
 } EffectKind17;
+/* Kind 0x22: a shot that flies along a ray. */
+typedef struct RayEffect {
+    EffectHeader header;
+    f32 position[3], velocity[3];
+    s32 travelled;
+    f32 range;
+    s32 ignored;
+    s16 angle, ticksLeft;
+    u8 mode, trailVariant, enabled, damage, player;
+} RayEffect;
+
 typedef struct EffectKind0B { EffectHeader header; s32 active; } EffectKind0B;
 typedef struct EffectKind12 {
     EffectHeader header;

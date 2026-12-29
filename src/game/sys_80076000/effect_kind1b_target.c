@@ -270,7 +270,7 @@ void effectKind1BUpdate(void *arg0, s32 *arg1) {
     temp_f26 = D_80126038[temp_s4];
     if ((*(u8 *)((u8 *)(arg0) + 0xC)) & 8) {
         if ((*(s32 *)((u8 *)(arg0) + 0x28)) < D_801B4AA8) {
-            temp_f0 = temp_f26 * D_80072C94;
+            temp_f0 = temp_f26 * 45.0f;
             temp_f2 = (s32) temp_f0;
             temp_f2_2 = (s32) -temp_f0;
             areaBoxInit(&sp68, (s32) (*(f32 *)((u8 *)(arg0) + 0x20)), (s32) (*(f32 *)((u8 *)(arg0) + 0x1C)), temp_f2_2, temp_f2, temp_f2_2, temp_f2, 0U);
@@ -280,7 +280,7 @@ void effectKind1BUpdate(void *arg0, s32 *arg1) {
                 (*(u8 *)((u8 *)(arg0) + 0x30)) = 0xFFU;
                 (*(u16 *)((u8 *)(arg0) + 0x2C)) = (u16) D_auto_80126010[(*(s32 *)((u8 *)(arg0) + 0x14))];
                 effectKind1BFindIdleTarget(arg0);
-                temp_f2_3 = (s32) (temp_f26 * D_auto_80072C98);
+                temp_f2_3 = (s32) (temp_f26 * -45.0f);
                 (*(s32 *)((u8 *)(arg0) + 0x24)) = spatialRecordInsert(arg0, (s32) (*(f32 *)((u8 *)(arg0) + 0x20)), (s32) (*(f32 *)((u8 *)(arg0) + 0x1C)), temp_f2_3, temp_f2, temp_f2_3, temp_f2, 0xD6, 0);
             }
         }
@@ -300,7 +300,7 @@ void effectKind1BUpdate(void *arg0, s32 *arg1) {
             temp_v1_2 = (*(u8 *)((u8 *)(arg0) + 0xC));
             if (temp_v1_2 & 0x14) {
                 (*(u8 *)((u8 *)(arg0) + 0xC)) = (u8) ((temp_v1_2 | 8) & 0xEF);
-                var_v0_2 = D_801B4AA8 + (s32) ((temp_s7->resurrection / D_auto_80072C9C) * D_auto_80072CA0 * *(f32 *)((u8 *)&D_80126080 + (refCountGet((*(u8 *)((u8 *)(arg0) + 0xD))) * 4)));
+                var_v0_2 = D_801B4AA8 + (s32) ((temp_s7->resurrection / 100.0f) * 1800.0f * *(f32 *)((u8 *)&D_80126080 + (refCountGet((*(u8 *)((u8 *)(arg0) + 0xD))) * 4)));
                 goto block_172;
             }
             *arg1 = 2;
@@ -316,7 +316,7 @@ void effectKind1BUpdate(void *arg0, s32 *arg1) {
         temp_a0 = (*(u16 *)((u8 *)(arg0) + 0x2E));
         if ((temp_a0 & 0xFFFF) != 0xFF) {
             temp_v0_3 = unitGetRecord((s16) temp_a0);
-            if (((*(u8 *)((u8 *)(temp_v0_3) + 1)) != 0) && (temp_f6 = (*(f32 *)((u8 *)(temp_v0_3) + 0x24)) - (*(f32 *)((u8 *)(arg0) + 0x20)), temp_f20 = (*(f32 *)((u8 *)(temp_v0_3) + 0x2C)) - (*(f32 *)((u8 *)(arg0) + 0x1C)), temp_f12 = (temp_f6 * temp_f6) + (temp_f20 * temp_f20), !(D_auto_80072CA4 < temp_f12))) {
+            if (((*(u8 *)((u8 *)(temp_v0_3) + 1)) != 0) && (temp_f6 = (*(f32 *)((u8 *)(temp_v0_3) + 0x24)) - (*(f32 *)((u8 *)(arg0) + 0x20)), temp_f20 = (*(f32 *)((u8 *)(temp_v0_3) + 0x2C)) - (*(f32 *)((u8 *)(arg0) + 0x1C)), temp_f12 = (temp_f6 * temp_f6) + (temp_f20 * temp_f20), !(25000000.0f < temp_f12))) {
                 var_v0_3 = 1;
                 if (temp_f6 == 0.0f) {
                     var_v0_3 = 0;
@@ -344,18 +344,18 @@ void effectKind1BUpdate(void *arg0, s32 *arg1) {
                 if ((u32) (temp_a3 & 0xFFFF) < (u32) (temp_a2 & 0xFFFF)) {
                     temp_f2_4 = D_801257B0 * (f32) *(s16 *)((u8 *)&D_auto_80125FC8 + temp_v0_4);
                     temp_a2_2 = temp_a0_2 & 0xFFFF;
-                    if (!(D_auto_80072CA8 <= temp_f2_4)) {
+                    if (!(2147483600.0f <= temp_f2_4)) {
                         var_v1_2 = (s32) temp_f2_4;
                         var_a0 = temp_a3 & 0xFFFF;
                     } else {
-                        var_v1_2 = (s32) (temp_f2_4 - D_auto_80072CA8) | 0x80000000;
+                        var_v1_2 = (s32) (temp_f2_4 - 2147483600.0f) | 0x80000000;
                         var_a0 = temp_a3 & 0xFFFF;
                     }
                     var_v0_4 = temp_a2_2 + var_a0;
                     if (var_a0 >= (u32) (var_v1_2 & 0xFFFF)) {
                         temp_f2_5 = D_801257B0 * (f32) *(s16 *)((u8 *)&D_auto_80125FC8 + (temp_s4 * 2));
-                        if (D_auto_80072CAC <= temp_f2_5) {
-                            var_v0_5 = ((s32) (temp_f2_5 - D_auto_80072CAC) | 0x80000000) & 0xFFFF;
+                        if (2147483600.0f <= temp_f2_5) {
+                            var_v0_5 = ((s32) (temp_f2_5 - 2147483600.0f) | 0x80000000) & 0xFFFF;
                         } else {
                             var_v0_5 = (s32) temp_f2_5 & 0xFFFF;
                         }
@@ -364,18 +364,18 @@ void effectKind1BUpdate(void *arg0, s32 *arg1) {
                 } else {
                     temp_f2_6 = D_801257B0 * (f32) *(s16 *)((u8 *)&D_auto_80125FC8 + temp_v0_4);
                     temp_a3_2 = temp_a0_2 & 0xFFFF;
-                    if (!(D_auto_80072CB0 <= temp_f2_6)) {
+                    if (!(2147483600.0f <= temp_f2_6)) {
                         var_v1_3 = (s32) temp_f2_6;
                         var_a0_2 = temp_a2 & 0xFFFF;
                     } else {
-                        var_v1_3 = (s32) (temp_f2_6 - D_auto_80072CB0) | 0x80000000;
+                        var_v1_3 = (s32) (temp_f2_6 - 2147483600.0f) | 0x80000000;
                         var_a0_2 = temp_a2 & 0xFFFF;
                     }
                     var_v0_4 = temp_a3_2 - var_a0_2;
                     if (var_a0_2 >= (u32) (var_v1_3 & 0xFFFF)) {
                         temp_f2_7 = D_801257B0 * (f32) *(s16 *)((u8 *)&D_auto_80125FC8 + (temp_s4 * 2));
-                        if (D_auto_80072CB4 <= temp_f2_7) {
-                            var_v0_6 = ((s32) (temp_f2_7 - D_auto_80072CB4) | 0x80000000) & 0xFFFF;
+                        if (2147483600.0f <= temp_f2_7) {
+                            var_v0_6 = ((s32) (temp_f2_7 - 2147483600.0f) | 0x80000000) & 0xFFFF;
                         } else {
                             var_v0_6 = (s32) temp_f2_7 & 0xFFFF;
                         }
@@ -393,7 +393,7 @@ void effectKind1BUpdate(void *arg0, s32 *arg1) {
                     if (unitIsState2(temp_v0_3) == 0) {
                         var_f0_2 = temp_f20_2;
                     } else {
-                        var_f0_2 = temp_f20_2 * D_auto_80072CB8;
+                        var_f0_2 = temp_f20_2 * 4.0f;
                     }
                     temp_f20_3 = (f64) (*(s32 *)((u8 *)(arg0) + 0x28));
                     temp_f24 = (f64) D_801B4AA8;
@@ -565,18 +565,18 @@ block_111:
                 if ((u32) (temp_a2_3 & 0xFFFF) < (u32) (temp_a1 & 0xFFFF)) {
                     temp_f2_9 = D_801257B0 * (f32) *(s16 *)((u8 *)&D_auto_80125FC8 + temp_v0_8);
                     temp_a1_2 = temp_a0_5 & 0xFFFF;
-                    if (!(D_auto_80072CBC <= temp_f2_9)) {
+                    if (!(2147483600.0f <= temp_f2_9)) {
                         var_v1_6 = (s32) temp_f2_9;
                         var_a0_5 = temp_a2_3 & 0xFFFF;
                     } else {
-                        var_v1_6 = (s32) (temp_f2_9 - D_auto_80072CBC) | 0x80000000;
+                        var_v1_6 = (s32) (temp_f2_9 - 2147483600.0f) | 0x80000000;
                         var_a0_5 = temp_a2_3 & 0xFFFF;
                     }
                     var_v0_9 = temp_a1_2 + var_a0_5;
                     if (var_a0_5 >= (u32) (var_v1_6 & 0xFFFF)) {
                         temp_f2_10 = D_801257B0 * (f32) *(s16 *)((u8 *)&D_auto_80125FC8 + (temp_s4 * 2));
-                        if (D_auto_80072CC0 <= temp_f2_10) {
-                            var_v0_10 = ((s32) (temp_f2_10 - D_auto_80072CC0) | 0x80000000) & 0xFFFF;
+                        if (2147483600.0f <= temp_f2_10) {
+                            var_v0_10 = ((s32) (temp_f2_10 - 2147483600.0f) | 0x80000000) & 0xFFFF;
                         } else {
                             var_v0_10 = (s32) temp_f2_10 & 0xFFFF;
                         }
@@ -585,18 +585,18 @@ block_111:
                 } else {
                     temp_f2_11 = D_801257B0 * (f32) *(s16 *)((u8 *)&D_auto_80125FC8 + temp_v0_8);
                     temp_a2_4 = temp_a0_5 & 0xFFFF;
-                    if (!(D_auto_80072CC4 <= temp_f2_11)) {
+                    if (!(2147483600.0f <= temp_f2_11)) {
                         var_v1_7 = (s32) temp_f2_11;
                         var_a0_6 = temp_a1 & 0xFFFF;
                     } else {
-                        var_v1_7 = (s32) (temp_f2_11 - D_auto_80072CC4) | 0x80000000;
+                        var_v1_7 = (s32) (temp_f2_11 - 2147483600.0f) | 0x80000000;
                         var_a0_6 = temp_a1 & 0xFFFF;
                     }
                     var_v0_9 = temp_a2_4 - var_a0_6;
                     if (var_a0_6 >= (u32) (var_v1_7 & 0xFFFF)) {
                         temp_f2_12 = D_801257B0 * (f32) *(s16 *)((u8 *)&D_auto_80125FC8 + (temp_s4 * 2));
-                        if (D_auto_80072CC8 <= temp_f2_12) {
-                            var_v0_11 = ((s32) (temp_f2_12 - D_auto_80072CC8) | 0x80000000) & 0xFFFF;
+                        if (2147483600.0f <= temp_f2_12) {
+                            var_v0_11 = ((s32) (temp_f2_12 - 2147483600.0f) | 0x80000000) & 0xFFFF;
                         } else {
                             var_v0_11 = (s32) temp_f2_12 & 0xFFFF;
                         }
@@ -740,7 +740,7 @@ void effectKind1BReportByKind(void *arg0, void *arg1, void *arg2, s32 *arg3) {
             point[0] = (*(f32 *)((u8 *)(arg0) + 0x20));
             point[2] = (*(f32 *)((u8 *)(arg0) + 0x1C));
             effectSpawnKind26((Vec3f *) &point[0], 5);
-            effectSpawnKind08(&point[0], &velocity[0], 0, (*(u16 *)((u8 *)(arg0) + 0x18)), 0, D_auto_80072D84, D_80125FB0[((EffectKind1B *)arg0)->sizeIndex], 1, D_80126038[(*(s32 *)((u8 *)(arg0) + 0x14))], (s32) playerGetRecord((*(u16 *)((u8 *)(arg0) + 0x12)))->soundClass);
+            effectSpawnKind08(&point[0], &velocity[0], 0, (*(u16 *)((u8 *)(arg0) + 0x18)), 0, 1.5f, D_80125FB0[((EffectKind1B *)arg0)->sizeIndex], 1, D_80126038[(*(s32 *)((u8 *)(arg0) + 0x14))], (s32) playerGetRecord((*(u16 *)((u8 *)(arg0) + 0x12)))->soundClass);
             (*(u8 *)((u8 *)(arg0) + 0xC)) = (u8) ((*(u8 *)((u8 *)(arg0) + 0xC)) | 1);
             temp_v0_3 = playerGetRecord((*(u16 *)((u8 *)(arg2) + 0x16)));
             if (temp_v0_3->team != (*(u8 *)((u8 *)(arg0) + 0xD))) {

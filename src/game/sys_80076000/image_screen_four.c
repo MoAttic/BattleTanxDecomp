@@ -62,7 +62,7 @@ void imageScreen4Draw(void) {
         temp_t5[16].words.w1 = 0;
         D_803276D4 = temp_t5 + 17;
         temp_t5[11].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 4)) + D_803275F4);
-        gfxDrawTextureTileScaled(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 4)) + D_803275F4 + 0x200, 2, 1, 0xB4, 0x3E, 0x20, 0x20, 0x46, 0x59, 0xB4, 0x3E, 0, 0, D_80073C70, D_80073C70);
+        gfxDrawTextureTileScaled(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 4)) + D_803275F4 + 0x200, 2, 1, 0xB4, 0x3E, 0x20, 0x20, 0x46, 0x59, 0xB4, 0x3E, 0, 0, 1.0f, 1.0f);
         return;
     }
     gfxSetTextRenderState(&D_803276D4);

@@ -582,8 +582,8 @@ s32 meshFindNearestCell(f32 *point) {
                 center[1] += vertex->x;
                 center[0] += vertex->y;
             }
-            center[1] /= D_8007441C;
-            center[0] /= D_8007441C;
+            center[1] /= 3.0f;
+            center[0] /= 3.0f;
             distance = pointDistanceApprox(point, center);
             if (distance < best) {
                 best = (u16)distance;

@@ -38,7 +38,7 @@ s32 angleFromRadiansLookup(f32 radians) {
     s32 next;
     f64 fraction;
 
-    if (radians == D_80074F58) {
+    if (radians == -1.0f) {
         index = 128;
     } else {
         index = 0;
@@ -52,7 +52,7 @@ s32 angleFromRadiansLookup(f32 radians) {
             step >>= 1;
         }
     }
-    fraction = (D_80139720[index] - radians) * D_80074F60 / (D_80139720[index] - D_80139720[index + 1]);
+    fraction = (D_80139720[index] - radians) * 256.0 / (D_80139720[index] - D_80139720[index + 1]);
     return (u16)((index << 8) + (u32)fraction);
 }
 #else
@@ -76,8 +76,8 @@ void gfxDrawTextureTileScaled(void *list, void *texture, s32 format, s32 size, s
                    s32 tileWidth, s32 tileHeight, s32 x, s32 y, s32 drawWidth, s32 drawHeight,
                    s32 offsetX, s32 offsetY, f32 scaleX, f32 scaleY) {
     Gfx *cmd = *(Gfx **)list;
-    s32 dx = (s32)(scaleX * D_80074F70);
-    s32 dy = (s32)(scaleY * D_80074F70);
+    s32 dx = (s32)(scaleX * 1024.0f);
+    s32 dy = (s32)(scaleY * 1024.0f);
     s32 stepX = (s32)(tileWidth / scaleX);
     s32 stepY = (s32)(tileHeight / scaleY);
     s32 bytes = size == G_IM_SIZ_32b ? 2 : size;
@@ -111,8 +111,8 @@ void gfxDrawTextureTileScaledAlt(void *list, void *texture, s32 format, s32 widt
                    s32 tileWidth, s32 tileHeight, s32 x, s32 y, s32 drawWidth, s32 drawHeight,
                    s32 offsetX, s32 offsetY, f32 scaleX, f32 scaleY) {
     Gfx *cmd = *(Gfx **)list;
-    s32 dx = (s32)(scaleX * D_80074F74);
-    s32 dy = (s32)(scaleY * D_80074F74);
+    s32 dx = (s32)(scaleX * 1024.0f);
+    s32 dy = (s32)(scaleY * 1024.0f);
     s32 stepX = (s32)(tileWidth / scaleX);
     s32 stepY = (s32)(tileHeight / scaleY);
     s32 line = (((tileWidth + 1) >> 1) + 7) >> 3;

@@ -683,7 +683,7 @@ s32 spatialRayCastInt(f32 *start, f32 *end, s32 mask, SpatialHit *hit, s32 ignor
     if (!integerSqrt(dx * dx + dz * dz)) {
         return 0;
     }
-    best = D_80075490;
+    best = 3.4e+38f;
     for (id = D_803B8240; id != -1; id = record->next) {
         record = &D_803B8248[id];
         if ((record->mode & mask) && record->owner != ignore &&

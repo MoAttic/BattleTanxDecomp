@@ -5,29 +5,94 @@
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include <ultra64.h>
-#include "game/mapped_calls.h"
 #include "shared/bt_span_1000_code_800d1ad0.h"
-
 #include "include_asm.h"
-
-#include <ultra64.h>
-#include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_800dad5c.h"
+#include "shared/bt_navigation_mesh.h"
+#include "shared/bt_ai_team.h"
+#include "shared/bt_span_1000_code_8007a470.h"
+#include "shared/bt_unit.h"
+#include "game/navigation_data.h"
+#include "span_1000/code_800dda08.h"
+
+void historyInit(void) {
+}
+
+float historyDistanceLimit(void) {
+    f32 distance;
+    f32 limit;
+
+    distance = (f32)viewDistance;
+    limit = historyDefaultDistance;
+    if (historyDistanceThreshold < distance) {
+        limit = distance * historyDistanceScale;
+    }
+    return limit;
+}
+
+InlineBuffer *historyInitBuffer(InlineBuffer *buffer) {
+    buffer->entries = buffer->data;
+    buffer->readIndex = 0;
+    buffer->oldestIndex = 0;
+    buffer->count = 0;
+    buffer->historyCount = 0;
+    buffer->capacity = 0xF8;
+    return buffer;
+}
+
+s32 historyAt(U16HistoryQueue *ring, u16 index) {
+    if (index < ring->count) {
+        return ring->data[(ring->readIndex + index) % ring->capacity];
+    }
+    return 0;
+}
+
+u16 historyPeekLast(U16HistoryQueue *queue) {
+    u16 index;
+    u16 result;
+
+    if (!queue->count) {
+        return 0;
+    }
+    index = queue->count - 1;
+    if (index < queue->count) {
+        result = queue->data[(queue->readIndex + index) % queue->capacity];
+    } else {
+        result = 0;
+    }
+    return result;
+}
+
+inline void historyCheckBlocked(U16HistoryQueue *queue) {
+    u16 i;
+    u16 count;
+    u16 edge;
+
+    queue->blocked = 1;
+    for (i = 0; i < (count = queue->count); i++) {
+        if (i >= count) {
+            edge = 0;
+        } else {
+            edge = queue->data[(queue->readIndex + i) % queue->capacity];
+        }
+        if (meshCellEnabled(edge / 3)) {
+            queue->blocked = 0;
+        }
+    }
+}
 
 #ifdef NON_MATCHING
-s32 historyQueueDropOldest(U16HistoryQueue *queue, s32 amount) {
-    u16 skip = amount;
-
+s32 historyQueueDropOldest(U16HistoryQueue *queue, u16 amount) {
     if (queue->count < 2) {
         historyCheckBlocked(queue);
         return 0;
     }
-    if (skip >= queue->count) {
-        skip = queue->count - 1;
+    if (amount > queue->count - 1) {
+        amount = queue->count - 1;
     }
-    queue->count -= skip;
-    queue->historyCount += skip;
-    queue->readIndex = (queue->readIndex + skip) % queue->capacity;
+    queue->readIndex = (queue->readIndex + amount) % queue->capacity;
+    queue->count -= amount;
+    queue->historyCount += amount;
     historyCheckBlocked(queue);
     return 1;
 }
@@ -62,7 +127,6 @@ void historyTruncate(void *data, u16 length) {
     }
 }
 
-#include "shared/bt_span_1000_code_800d1ad0.h"
 
 s32 historyQueuePush(U16HistoryQueue *queue, u16 value) {
     u16 index;
@@ -97,7 +161,6 @@ u16 historyQueuePop(U16HistoryQueue *queue) {
     return value;
 }
 
-#include "shared/bt_navigation_mesh.h"
 
 s32 meshPointInCell(struct PolygonPoint *point, u16 id) {
     struct Triangle { MeshCorner corners[3]; } *cell = (struct Triangle *)meshTrianglesForCell(id);
@@ -300,10 +363,6 @@ loop_34:
 INCLUDE_ASM("span_1000", meshPathHistoryRebuild);
 INCLUDE_ASM("span_1000", meshPathStepCell);
 #endif
-#include "game/sys_80076000.h"
-#include "shared/bt_ai_team.h"
-#include "shared/bt_span_1000_code_8007a470.h"
-#include "shared/bt_unit.h"
 
 
 void bufferClearBB8(void) {
@@ -391,7 +450,6 @@ void meshPathScoreUnitsNearCell(s32 arg0, s32 arg1, void *arg2) {
     }
 }
 
-#include "game/navigation_data.h"
 
 void meshPathSearchExpand(void *arg0, s32 unused1, void *arg2, s32 unused3, void *arg4, s32 arg5) {
     U16HistoryQueue queue;

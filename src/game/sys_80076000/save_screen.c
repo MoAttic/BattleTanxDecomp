@@ -314,7 +314,7 @@ s32 saveScreenRun(void) {
         saveScreenDraw();
         gSPEndDisplayList(D_803276D4++);
         frameCallList0(D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx)));
-        D_803276D8 = (D_803276D8 + 1) % 3;
+        D_803276D8 = D_803276D8 + 1 < 3 ? D_803276D8 + 1 : 0;
         audioSlotsEnableAll();
         frameSubmitFramebuffer();
     } while (!action);

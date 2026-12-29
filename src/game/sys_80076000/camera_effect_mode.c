@@ -319,7 +319,7 @@ loop_2:
             temp_a2 = (*(u16 *)((u8 *)(temp_s2) + 8));
             sp80 = temp_a2;
             spA7 = (*(u8 *)((u8 *)(temp_s2) + 0x10));
-            areaBoxInitForShape(sp78[0], sp78[1], temp_a2, sp94, &sp20, D_80072DF8);
+            areaBoxInitForShape(sp78[0], sp78[1], temp_a2, sp94, &sp20, 1.0f);
             if (spatialQueryBox(&sp20, 0x10, &sp38[0], &sp88[0]) & 0xFF) {
                 var_s1 = 0;
                 if (sp88[0] > 0) {

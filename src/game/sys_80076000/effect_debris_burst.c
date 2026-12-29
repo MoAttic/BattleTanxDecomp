@@ -276,9 +276,9 @@ void effectSpawnKind11(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 angleX, s32 
                     var_s0 += 2;
                 } while (*var_s0 != 0xB8000000);
             }
-            (*(f32 *)((u8 *)(temp_v0) + 0x18)) = (f32) ((sp60[0] + sp70[0]) / D_80071CC0);
-            (*(f32 *)((u8 *)(temp_s2) + 4)) = (f32) ((sp60[1] + sp70[1]) / D_80071CC0);
-            (*(f32 *)((u8 *)(temp_s2) + 8)) = (f32) ((sp60[2] + sp70[2]) / D_80071CC0);
+            (*(f32 *)((u8 *)(temp_v0) + 0x18)) = (f32) ((sp60[0] + sp70[0]) / 2.0f);
+            (*(f32 *)((u8 *)(temp_s2) + 4)) = (f32) ((sp60[1] + sp70[1]) / 2.0f);
+            (*(f32 *)((u8 *)(temp_s2) + 8)) = (f32) ((sp60[2] + sp70[2]) / 2.0f);
         } else {
             (*(f32 *)((u8 *)(temp_v0) + 0x18)) = 0.0f;
             (*(f32 *)((u8 *)(temp_v0) + 0x1C)) = 0.0f;
@@ -288,17 +288,17 @@ void effectSpawnKind11(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 angleX, s32 
         temp_s2_2 = ((u16) arg9 + (randomNext() % (u32) (spA6 - (u16) arg9))) & 0xFFFF;
         temp_f20 = angleSin(temp_s2_2);
         if ((u8) arg13 & 8) {
-            temp_f22 = D_auto_80071CC4;
-            temp_f24 = D_auto_80071CC8;
+            temp_f22 = 0.2f;
+            temp_f24 = 0.9f;
             temp_s0_2 = temp_s0 & 0xFFFF;
-            (*(f32 *)((u8 *)(temp_v0) + 0x28)) = (f32) ((randomFloatScaled(temp_f22) + temp_f24) * D_auto_80071CCC);
-            temp_f26 = D_auto_80071CD0;
+            (*(f32 *)((u8 *)(temp_v0) + 0x28)) = (f32) ((randomFloatScaled(temp_f22) + temp_f24) * -2.0f);
+            temp_f26 = 2.5f;
             temp_f20_2 = angleSin(temp_s0_2);
             (*(f32 *)((u8 *)(temp_v0) + 0x24)) = (f32) (temp_f20_2 * temp_f26 * (randomFloatScaled(temp_f22) + temp_f24));
             temp_f20_3 = angleCos(temp_s0_2);
             var_f20 = temp_f20_3 * temp_f26 * (randomFloatScaled(temp_f22) + temp_f24);
         } else {
-            temp_f22_2 = D_auto_80071CD4;
+            temp_f22_2 = 8.0f;
             temp_f20_4 = temp_f20 * temp_f22_2;
             temp_s0_3 = temp_s0 & 0xFFFF;
             (*(f32 *)((u8 *)(temp_v0) + 0x24)) = (f32) (temp_f20_4 * angleSin(temp_s0_3) * arg10);
@@ -318,7 +318,7 @@ void effectSpawnKind11(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 angleX, s32 
         (*(u16 *)((u8 *)(temp_v0) + 0x34)) = sp96;
         (*(f32 *)((u8 *)(temp_v0) + 0x14)) = (f32) ((*(f32 *)((u8 *)(temp_v0) + 0x14)) + sp10.z);
         if ((u8) arg13 & 8) {
-            (*(f32 *)((u8 *)(temp_v0) + 0x10)) = (f32) ((*(f32 *)((u8 *)(temp_v0) + 0x10)) - randomFloatScaled(D_auto_80071CD8));
+            (*(f32 *)((u8 *)(temp_v0) + 0x10)) = (f32) ((*(f32 *)((u8 *)(temp_v0) + 0x10)) - randomFloatScaled(30.0f));
         }
     }
 }
@@ -497,7 +497,7 @@ void effectSpawnModelDebris(s32 arg0, f32 *arg1, u16 arg2, s32 arg3, u16 arg4, u
         do {
             temp_s1 = (randomNext() % 1280) & 0xFFFF;
             temp_s0 = (randomNext() % 1280) & 0xFFFF;
-            effectSpawnKind11(sp3C, (s32) sp46, arg3 & 0xFFFF, arg4 & 0xFFFF, temp_s1, temp_s0, (randomNext() % 1280) & 0xFFFF, (s32) arg5, 0x4000, 0x2000, D_80071CEC, (*(s32 *)((u8 *)(temp_v0) + 0x578)) + (((*(u16 *)((u8 *)(temp_s3) + 2)) + var_s2) * 0xC), arg6, 0);
+            effectSpawnKind11(sp3C, (s32) sp46, arg3 & 0xFFFF, arg4 & 0xFFFF, temp_s1, temp_s0, (randomNext() % 1280) & 0xFFFF, (s32) arg5, 0x4000, 0x2000, 2.0f, (*(s32 *)((u8 *)(temp_v0) + 0x578)) + (((*(u16 *)((u8 *)(temp_s3) + 2)) + var_s2) * 0xC), arg6, 0);
             var_s2 += 1;
         } while (var_s2 < (s32) (*(u8 *)((u8 *)(temp_s3) + 0)));
     }
@@ -539,7 +539,7 @@ void effectSpawnModelDebrisAt(s32 sound, f32 *position, s32 arg2, s32 arg3, s32 
             } else {
                 var_a1 = temp_s6;
             }
-            effectSpawnKind11(sp3C, (s32) sp46, (s32) sp4E, (s32) sp56, (temp_ret % 1280) & 0xFFFF, (temp_ret_2 % 1280) & 0xFFFF, (temp_ret_3 % 1280) & 0xFFFF, (temp_ret_4 % 65535) & 0xFFFF, 0x2000, 0, D_80071CF0, (*(s32 *)((u8 *)(temp_v0) + 0x578)) + (((*(u16 *)((u8 *)(temp_s5) + 2)) + var_s1) * 0xC), arg5, var_a1);
+            effectSpawnKind11(sp3C, (s32) sp46, (s32) sp4E, (s32) sp56, (temp_ret % 1280) & 0xFFFF, (temp_ret_2 % 1280) & 0xFFFF, (temp_ret_3 % 1280) & 0xFFFF, (temp_ret_4 % 65535) & 0xFFFF, 0x2000, 0, 1.0f, (*(s32 *)((u8 *)(temp_v0) + 0x578)) + (((*(u16 *)((u8 *)(temp_s5) + 2)) + var_s1) * 0xC), arg5, var_a1);
             var_s1 += 1;
         } while (var_s1 < (s32) (*(u8 *)((u8 *)(temp_s5) + 0)));
     }

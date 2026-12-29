@@ -55,27 +55,21 @@ void effectDrawGateKind21(EffectKind21 *effect) {
     }
 }
 
-#ifdef NON_MATCHING
-/** Take the object of a finished gate out of the visible models. */
-static inline void gateFinishObject(EffectKind21 *effect) {
-    Scene *scene = sceneGet();
-    SceneObject *object;
-
-    scene->objects[effect->slot].flags |= 0xF0;
-    object = &scene->objects[effect->slot];
-    if ((object->flags & 0xF) == 0xF) {
-        object->flags &= 0xF0;
-    }
-}
-
+/**
+ * Move a gate one step: a broken gate bursts into debris, any other one sinks and is taken out when its count ends.
+ * @param arg0 the gate
+ * @param arg1 gets 2 when it is broken and 1 when it has sunk
+ */
 void effectKind21Update(void *arg0, s32 *arg1) {
     EffectKind21 *effect = arg0;
     Vec3f position;
     Vec3f point;
+    Scene *scene;
     SceneObject *object;
 
     if (effect->flags & 2) {
-        object = &sceneGet()->objects[effect->slot];
+        scene = sceneGet();
+        object = &scene->objects[effect->slot];
         position.x = object->x;
         position.y = 0;
         position.z = object->z;
@@ -98,15 +92,16 @@ void effectKind21Update(void *arg0, s32 *arg1) {
     }
     if (++effect->count >= 15) {
         effectSwapObjectModel(effect);
-        gateFinishObject(effect);
+        scene = sceneGet();
+        scene->objects[effect->slot].flags |= 0xF0;
+        if ((scene->objects[effect->slot].flags & 0xF) == 0xF) {
+            scene->objects[effect->slot].flags &= 0xF0;
+        }
         modeFlagsClear(effect->record, 4);
         effect->flags &= 0xFB;
         *arg1 = 1;
     }
 }
-#else
-INCLUDE_ASM("span_1000", effectKind21Update);
-#endif
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 #include "span_1000/code_8008f4ec.h"

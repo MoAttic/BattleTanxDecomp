@@ -143,13 +143,13 @@ void playerInitCameraView(void *arg0, void *arg1) {
     } while ((u32) (var_v1_2 & 0xFFFF) < 2U);
     (*(f32 *)((u8 *)(arg0) + 0x190)) = (f32) temp_s0->aggressiveness;
     (*(f32 *)((u8 *)(arg0) + 0x194)) = (f32) temp_s0->intelligence;
-    (*(f32 *)((u8 *)(arg0) + 0x330)) = (f32) (temp_s0->aggressiveness * D_80072DA0);
+    (*(f32 *)((u8 *)(arg0) + 0x330)) = (f32) (temp_s0->aggressiveness * 100.0f);
     (*(s32 *)((u8 *)(arg0) + 0x198)) = 0;
     (*(s32 *)((u8 *)(arg0) + 0x19C)) = 0;
     (*(s32 *)((u8 *)(arg0) + 0x1A0)) = 0;
     (*(s8 *)((u8 *)(arg0) + 0x1A4)) = 1;
     (*(s8 *)((u8 *)(arg0) + 0x1A5)) = 1;
-    (*(f32 *)((u8 *)(arg0) + 0x334)) = (f32) (temp_s0->intelligence * D_80072DA0);
+    (*(f32 *)((u8 *)(arg0) + 0x334)) = (f32) (temp_s0->intelligence * 100.0f);
     (*(s16 *)((u8 *)(arg0) + 0x1A8)) = 0xFF;
     (*(s16 *)((u8 *)(arg0) + 0x1AA)) = 0xFF;
     (*(s16 *)((u8 *)(arg0) + 0x1AC)) = 0;
@@ -176,16 +176,16 @@ void playerInitCameraView(void *arg0, void *arg1) {
         temp_v1_2 = (*(s32 *)((u8 *)(arg0) + 0x30C));
         switch (temp_v1_2) {
         case 0:
-            var_f0 = D_auto_80072DA4;
+            var_f0 = 80.0f;
             (*(f32 *)((u8 *)(arg0) + 0x310)) = var_f0;
             break;
         case 2:
-            var_f0 = D_auto_80072DA8;
+            var_f0 = 120.0f;
             (*(f32 *)((u8 *)(arg0) + 0x310)) = var_f0;
             break;
         default:
         case 1:
-            var_f0 = D_auto_80072DAC;
+            var_f0 = 100.0f;
             (*(f32 *)((u8 *)(arg0) + 0x310)) = var_f0;
             break;
         }
@@ -372,26 +372,26 @@ void playerInitCameraView(void *arg0, void *arg1) {
     temp_v1_9 = (*(s32 *)((u8 *)(arg1) + 0xC));
     if (temp_v1_9 != 0) {
         if (temp_v1_9 == &D_auto_010001E0) {
-            var_f20 = D_auto_80072DB0;
+            var_f20 = 2.1913044f;
         } else {
             temp_v1_10 = (*(s32 *)((u8 *)(sp24) + 0x1CC));
             if ((temp_v1_10 == 2) || ((temp_v1_10 == 3) && ((*(u16 *)((u8 *)(arg1) + 0)) == 0))) {
-                var_f20 = D_auto_80072DB4;
+                var_f20 = 2.6666667f;
             } else {
-                var_f20 = D_auto_80072DB8;
+                var_f20 = 1.3333334f;
             }
         }
         var_a0_2 = arg0 + 0x100;
         if (value80125854Get() & 0xFF) {
-            nearPlane = D_auto_80072DBC;
+            nearPlane = 16.0f;
             farPlane = viewDistanceLimit();
             var_a0_2 = arg0 + 0x100;
             var_a1_2 = arg0 + 0xFC;
-            var_f4 = D_auto_80072DC0;
+            var_f4 = 1.0f;
         } else {
-            nearPlane = D_auto_80072DC4;
-            farPlane = D_auto_80072DC8;
-            var_f4 = D_auto_80072DCC;
+            nearPlane = 16.0f;
+            farPlane = 5000.0f;
+            var_f4 = 1.0f;
             var_a1_2 = arg0 + 0xFC;
         }
         perspectiveBuildMatrix(var_a0_2, var_a1_2, 37.0f, var_f20, nearPlane, farPlane, var_f4);
@@ -543,8 +543,8 @@ s32 playerUpdateCameraControl(s16 *arg0) {
         } else if (var_s0 != 0) {
             player->respawnTick = (s32) (D_801B4AA8 + player->respawnDelay);
             if ((gameGetCurrentState()->mode == 0U) && (player->reserves <= 0)) {
-                temp_f2 = ((*(f32 *)((u8 *)(arg0) + 0x318)) / D_80072DD0) * D_auto_80072DD8;
-                temp_v0 = player->respawnDelay + (s32) (((*(f32 *)((u8 *)(arg0) + 0x318)) / D_80072DD0) * D_auto_80072DD4);
+                temp_f2 = ((*(f32 *)((u8 *)(arg0) + 0x318)) / 100.0f) * 360.0f;
+                temp_v0 = player->respawnDelay + (s32) (((*(f32 *)((u8 *)(arg0) + 0x318)) / 100.0f) * 30.0f);
                 player->respawnDelay = temp_v0;
                 if (temp_f2 < (f32) temp_v0) {
                     player->respawnDelay = (s32) temp_f2;

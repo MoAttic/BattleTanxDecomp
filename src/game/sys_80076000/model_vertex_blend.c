@@ -94,7 +94,7 @@ INCLUDE_ASM("span_1000", displayListCopyVertexTexCoords);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void colorPointLerp(s32 t, FrameVertex *start, FrameVertex *end, FrameVertex *out)
+inline void colorPointLerp(s32 t, FrameVertex *start, FrameVertex *end, FrameVertex *out)
 {
     out->ob[0] = start->ob[0] + (((end->ob[0] - start->ob[0]) * t) >> 8);
     out->ob[1] = start->ob[1] + (((end->ob[1] - start->ob[1]) * t) >> 8);
@@ -104,7 +104,7 @@ void colorPointLerp(s32 t, FrameVertex *start, FrameVertex *end, FrameVertex *ou
     out->cn[2] = start->cn[2] + (((s32)(end->cn[2] - start->cn[2]) * t) >> 8);
 }
 
-void colorPointLerpArray(s32 t, s32 count, FrameVertex *start, FrameVertex *end, FrameVertex *out)
+inline void colorPointLerpArray(s32 t, s32 count, FrameVertex *start, FrameVertex *end, FrameVertex *out)
 {
     s32 i;
 
@@ -126,29 +126,32 @@ static s16 sceneBlendComponent(s32 from, s32 to, s32 weight) {
 }
 
 void modelBlendVertices(s32 weight, Gfx *start, Gfx *end, Gfx *output) {
-    Gfx *source = weight == 256 ? end : start;
-    Vtx *from, *to, *dst;
-    u32 command, offset, count;
-    s32 i, axis;
+    Vtx *vertices;
+    s32 i, offset;
 
-    for (i = 0; start[i].words.w0 != ((u32)G_ENDDL << 24); i++) {
-        command = source[i].words.w0;
-        if ((command >> 24) != G_VTX) {
-            continue;
+    if (weight == 0) {
+        for (i = 0; start[i].words.w0 != 0xB8000000; i++) {
+            if (*(u8 *)&start[i] == G_VTX) {
+                vertices = (Vtx *)start[i].words.w1;
+                offset = (u8 *)vertices - (u8 *)start;
+                bcopy(vertices, (u8 *)output + offset, (start[i].dma.len >> 10) * sizeof(Vtx));
+            }
         }
-        from = (Vtx *)source[i].words.w1;
-        offset = (u8 *)from - (u8 *)source;
-        dst = (Vtx *)((u8 *)output + offset);
-        count = (command >> 10) & 63;
-        if (weight == 0 || weight == 256) {
-            bcopy(from, dst, count * sizeof(Vtx));
-            continue;
+    } else if (weight == 256) {
+        for (i = 0; start[i].words.w0 != 0xB8000000; i++) {
+            if (*(u8 *)&end[i] == G_VTX) {
+                vertices = (Vtx *)end[i].words.w1;
+                offset = (u8 *)vertices - (u8 *)end;
+                bcopy(vertices, (u8 *)output + offset, (end[i].dma.len >> 10) * sizeof(Vtx));
+            }
         }
-        to = (Vtx *)((u8 *)end + offset);
-        for (; count != 0; count--, from++, to++, dst++) {
-            for (axis = 0; axis < 3; axis++) {
-                dst->v.ob[axis] = sceneBlendComponent(from->v.ob[axis], to->v.ob[axis], weight);
-                dst->v.cn[axis] = sceneBlendComponent(from->v.cn[axis], to->v.cn[axis], weight);
+    } else {
+        for (i = 0; start[i].words.w0 != 0xB8000000; i++) {
+            if (*(u8 *)&start[i] == G_VTX) {
+                vertices = (Vtx *)start[i].words.w1;
+                offset = (u8 *)vertices - (u8 *)start;
+                colorPointLerpArray(weight, start[i].dma.len >> 10, (FrameVertex *)vertices, (FrameVertex *)((u8 *)end + offset),
+                                    (FrameVertex *)((u8 *)output + offset));
             }
         }
     }
@@ -469,10 +472,10 @@ void effectKind05Update(QueryObject *arg0, s32 *arg1) {
         temp_s3 = *(&D_auto_803B8258 + temp_v0) - D_803B823C;
         temp_v0_2 = gameModeGet();
         if (temp_v0_2 > 0) {
-            temp_f22 = D_80071EA8;
-            temp_f20 = D_auto_80071EB0;
-            temp_f26 = D_auto_80071EB8;
-            temp_f24 = D_auto_80071EBC;
+            temp_f22 = 1000000.0;
+            temp_f20 = 1.0;
+            temp_f26 = 1.0f;
+            temp_f24 = 1.5f;
             do {
                 temp_a0 = playerGetRecord(var_s0 & 0xFFFF)->selectedUnit;
                 if (temp_a0 != 0xFF) {
@@ -848,7 +851,7 @@ void sequenceContactHandleEvent(EffectKind09 *effect, EffectContact *sender, voi
     case 0:
         if (effect->ramsLeft) {
             unit = sender->unit;
-            unit->pitchVelocity -= D_80072008;
+            unit->pitchVelocity -= 6.0;
             if (effect->ramsLeft & 1) {
                 unit->rollVelocity -= D_auto_80072010;
             } else {

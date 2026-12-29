@@ -211,30 +211,30 @@ void effectKind18Draw(QueryObject *arg0) {
         sp30[2] = sp50[2] + (*(f32 *)((u8 *)(arg0) + 0x14));
         temp_v1_2 = (*(s32 *)((u8 *)(arg0) + 0x24));
         if (temp_v1_2 >= 7) {
-            var_f20 = (f32) (temp_v1_2 - 6) / D_80074E4C;
+            var_f20 = (f32) (temp_v1_2 - 6) / 10.0f;
             var_s1 = &D_auto_80139604;
             var_a1 = &D_auto_80139604;
             var_s0 = &D_auto_80139608;
             var_a2_2 = &D_auto_80139608;
             var_a3_2 = var_f20;
-            var_f22 = (D_auto_80074E50 - var_f20) * D_auto_80074E54;
+            var_f22 = (1.0f - var_f20) * 48.0f;
         } else {
-            var_f20 = (f32) temp_v1_2 / D_auto_80074E58;
+            var_f20 = (f32) temp_v1_2 / 6.0f;
             var_s1 = &D_auto_80139600;
             var_a1 = &D_auto_80139600;
             var_s0 = &D_auto_80139604;
             var_a2_2 = &D_auto_80139604;
             var_a3_2 = var_f20;
-            var_f22 = var_f20 * D_auto_80074E5C;
+            var_f22 = var_f20 * 48.0f;
         }
         colorLerpRgba(sp40[0], var_a1, var_a2_2, var_a3_2);
         colorLerpRgba(sp48[0], var_s1, var_s0, var_f20);
         vec3CopyToUnk30(&sp60, &sp30[0]);
-        temp_f2 = (f32) (*(s32 *)((u8 *)(arg0) + 0x24)) * D_auto_80074E60;
-        if (!(D_auto_80074E64 <= temp_f2)) {
+        temp_f2 = (f32) (*(s32 *)((u8 *)(arg0) + 0x24)) * 1820.4445f;
+        if (!(2147483600.0f <= temp_f2)) {
             var_a2_3 = (s32) temp_f2;
         } else {
-            var_a2_3 = (s32) (temp_f2 - D_auto_80074E64) | 0x80000000;
+            var_a2_3 = (s32) (temp_f2 - 2147483600.0f) | 0x80000000;
         }
         matrixRotateZByAngle(&sp60, &spA8, var_a2_3 & 0xFFFF);
         matrixRotateYByAngle((f32 (*)[4]) &spA8, (f32 (*)[4]) &sp60, (*(u16 *)((u8 *)(arg0) + 0x18)));

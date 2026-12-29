@@ -337,46 +337,46 @@ s32 lineSegmentIntersectPoint(void *arg0, void *arg1, void *arg2, void *arg3, vo
     } else {
         sp24 = temp_f2_8;
     }
-    if (spC < (sp8 + D_80074480)) {
-        sp8 -= D_auto_80074484;
-        spC += D_auto_80074484;
+    if (spC < (sp8 + 0.02f)) {
+        sp8 -= 0.01f;
+        spC += 0.01f;
     }
-    if (sp14 < (sp10 + D_80074480)) {
-        sp10 -= D_auto_80074488;
-        sp14 += D_auto_80074488;
+    if (sp14 < (sp10 + 0.02f)) {
+        sp10 -= 0.01f;
+        sp14 += 0.01f;
     }
-    if (sp1C < (sp18 + D_80074480)) {
-        sp18 -= D_auto_8007448C;
-        sp1C += D_auto_8007448C;
+    if (sp1C < (sp18 + 0.02f)) {
+        sp18 -= 0.01f;
+        sp1C += 0.01f;
     }
-    if (sp24 < (sp20 + D_80074480)) {
-        sp20 -= D_auto_80074490;
-        sp24 += D_auto_80074490;
+    if (sp24 < (sp20 + 0.02f)) {
+        sp20 -= 0.01f;
+        sp24 += 0.01f;
     }
     temp_f4 = (*(f32 *)((u8 *)(arg1) + 4)) - (*(f32 *)((u8 *)(arg0) + 4));
     if (temp_f4 > 0.0f) {
-        if (temp_f4 < D_auto_80074494) {
+        if (temp_f4 < 0.01f) {
             goto block_43;
         }
         goto block_44;
     }
-    if (-temp_f4 < D_auto_80074498) {
+    if (-temp_f4 < 0.01f) {
 block_43:
-        var_f10 = D_auto_8007449C;
+        var_f10 = 1600000.0f;
     } else {
 block_44:
         var_f10 = ((*(f32 *)((u8 *)(arg1) + 0)) - (*(f32 *)((u8 *)(arg0) + 0))) / temp_f4;
     }
     temp_f4_2 = (*(f32 *)((u8 *)(arg3) + 4)) - (*(f32 *)((u8 *)(arg2) + 4));
     if (!(temp_f4_2 > 0.0f)) {
-        if (-temp_f4_2 < D_auto_800744A4) {
+        if (-temp_f4_2 < 0.01f) {
             goto block_51;
         }
         goto block_52;
     }
-    if (temp_f4_2 < D_auto_800744A0) {
+    if (temp_f4_2 < 0.01f) {
 block_51:
-        var_f6 = D_auto_800744A8;
+        var_f6 = 1600000.0f;
     } else {
 block_52:
         var_f6 = ((*(f32 *)((u8 *)(arg3) + 0)) - (*(f32 *)((u8 *)(arg2) + 0))) / temp_f4_2;
@@ -386,8 +386,8 @@ block_52:
     if (var_f10 == var_f6) {
         var_v0_2 = 1;
         if (temp_f8 == ((*(f32 *)((u8 *)(arg2) + 0)) - ((*(f32 *)((u8 *)(arg2) + 4)) * var_f6))) {
-            sp4 = (f32) ((temp_f12 + (*(f32 *)((u8 *)(arg1) + 4))) / D_auto_800744AC);
-            var_f0 = ((*(f32 *)((u8 *)(arg0) + 0)) + (*(f32 *)((u8 *)(arg1) + 0))) / D_auto_800744AC;
+            sp4 = (f32) ((temp_f12 + (*(f32 *)((u8 *)(arg1) + 4))) / 2.0f);
+            var_f0 = ((*(f32 *)((u8 *)(arg0) + 0)) + (*(f32 *)((u8 *)(arg1) + 0))) / 2.0f;
             goto block_62;
         }
         var_v0_2 = 0;

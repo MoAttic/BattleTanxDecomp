@@ -242,7 +242,7 @@ s32 effectKind0CSpawn(void *spawnArgs, u16 arg1, u8 arg2, s16 arg3, s32 arg4, s3
     (*(s16 *)((u8 *)(temp_v0) + 0x18)) = (s16) (arg1 + 0x8000);
     (*(u8 *)((u8 *)(temp_v0) + 0x28)) = arg2;
     (*(s32 *)((u8 *)(temp_v0) + 0x24)) = -1;
-    temp_f20 = D_80074DBC;
+    temp_f20 = 4000.0f;
     sp20[1] = (*(f32 *)((u8 *)(spawnArgs) + 0));
     temp_s0 = arg1 & 0xFFFF;
     sp20[0] = (*(f32 *)((u8 *)(spawnArgs) + 8));
@@ -289,7 +289,7 @@ s32 effectKind0CSpawn(void *spawnArgs, u16 arg1, u8 arg2, s16 arg3, s32 arg4, s3
                     temp_f2_2 = temp_f6 - sp28[0];
                     var_s5 = 0;
                     sp20[0] = temp_f6;
-                    if (((temp_f4 * temp_f4) + (temp_f2_2 * temp_f2_2)) < D_auto_80074DC0) {
+                    if (((temp_f4 * temp_f4) + (temp_f2_2 * temp_f2_2)) < 100.0f) {
                         var_s3 = 1;
                     }
                     break;
@@ -501,7 +501,7 @@ void effectKind23Spawn(f32 *origin, f32 *position, s32 arg2, s32 arg3, u8 byte0,
                 (*(f32 *)((u8 *)(temp_v0) + 0x28)) = 0.0f;
                 (*(f32 *)((u8 *)(temp_v0) + 0x24)) = (f32) -temp_f0_3;
                 (*(f32 *)((u8 *)(temp_v0) + 0x2C)) = sp24;
-                (*(f32 *)((u8 *)(temp_v0) + 0x34)) = sqrtf(D_80074DDC - (sp14 * sp14));
+                (*(f32 *)((u8 *)(temp_v0) + 0x34)) = sqrtf(1.0f - (sp14 * sp14));
                 (*(f32 *)((u8 *)(temp_v0) + 0x30)) = (f32) (-sp10 * sp14);
                 (*(f32 *)((u8 *)(temp_v0) + 0x38)) = (f32) (-sp18 * sp14);
             }

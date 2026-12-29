@@ -62,7 +62,7 @@ s16 aiResolveUnitTracking(AiUnitContext *context, f32 *weights, s32 *tracking) {
         unit->tracking = 0;
     }
     group = &context->team->allies;
-    best = weights[0] - D_80074630;
+    best = weights[0] - 1e-10f;
     for (i = 0; i < group->unitCount; i++) {
         id = group->unitIds[i];
         candidate = unitGetRecord(id);
@@ -73,7 +73,7 @@ s16 aiResolveUnitTracking(AiUnitContext *context, f32 *weights, s32 *tracking) {
         score += weights[2] * aiScoreLinkCountA(candidate);
         if (candidate->mode == 1) score += weights[4];
         if (candidate->flags & 4) score += weights[3];
-        score += weights[5] * pair->value * D_auto_80074634;
+        score += weights[5] * pair->value * 0.00004f;
         if ((candidate->flags & 4) && !context->player->isAi) score = 0.0f;
         if (score > best) {
             selected = id;
@@ -180,9 +180,9 @@ void unitInitAiState(s16 arg0, s32 arg1, s8 arg2) {
         var_v0 = var_v1 & 0xFFFF;
     } while ((u32) (var_v1 & 0xFFFF) < 0xAU);
     temp_f24 = temp_s3->aggressiveness;
-    temp_f20 = D_8007463C;
+    temp_f20 = 0.6f;
     temp_s0_2 = temp_s1 + 0x98;
-    temp_f22 = D_auto_80074640;
+    temp_f22 = 0.4f;
     (*(f32 *)((u8 *)(temp_s1) + 0x70)) = (f32) ((temp_f24 * temp_f20) + (randomFloatAveraged() * temp_f22));
     temp_f24_2 = temp_s3->intelligence;
     (*(f32 *)((u8 *)(temp_s1) + 0x74)) = (f32) ((temp_f24_2 * temp_f20) + (randomFloatAveraged() * temp_f22));
@@ -309,7 +309,7 @@ block_4:
         }
     }
 }
-void unitAwardKillPair(CombatUnit *first, CombatUnit *second)
+inline void unitAwardKillPair(CombatUnit *first, CombatUnit *second)
 {
     PlayerRecord *record;
     u8 entityId;
@@ -336,8 +336,6 @@ void unitAwardKillPair(CombatUnit *first, CombatUnit *second)
         record->killCount++;
     }
 }
-#ifdef NON_MATCHING
-
 /**
  * Handle a contact between a unit and an effect.
  *
@@ -345,51 +343,58 @@ void unitAwardKillPair(CombatUnit *first, CombatUnit *second)
  * team, set the contact latch of the one that was targeted. Otherwise apply the damage, status and score changes of
  * the effect to the unit.
  */
+/**
+ * Whether a unit is in a mode.
+ * @param unit the combat unit
+ * @param mode the mode
+ * @return 1 when it is
+ */
+static inline s32 unitInMode(CombatUnit *unit, s32 mode) {
+    return unit->mode == mode;
+}
+
+/**
+ * Answer a contact of a computer driven unit: a box blows up, two attackers of different teams kill each other, a
+ * waiting unit pauses.
+ * @param unit the combat unit
+ * @param effect the effect it touches
+ * @param unused not read
+ * @param point the place to turn to
+ */
 void unitHandleContactWithEffect(CombatUnit *unit, void *effect, s32 unused, f32 *point) {
     QueryResult *contact = effect;
     CombatUnit *other;
-    CombatUnit *victim;
-    PlayerRecord *player;
+    u8 team, otherTeam;
     s32 delta;
-    s32 kind;
 
-    if (unit->mode == 1 || !effect) {
+    if (unitInMode(unit, 1) || contact == NULL) {
         return;
     }
-    kind = contact->kind;
-    if (kind == 0x1B) {
+    switch (contact->kind) {
+    case 0x1B:
         effectKind1BExplode(effect);
-    } else if (kind == 0) {
+        break;
+    case 0:
         other = contact->object;
-        if (unit->mode == 2) {
-            if (other->mode != 2) {
+        team = playerGetRecord(unit->player)->team;
+        otherTeam = playerGetRecord(other->player)->team;
+        if (unitInMode(unit, 2)) {
+            if (unitInMode(other, 2)) {
+                if (team == otherTeam) {
+                    unitAwardKillPair(unit, other);
+                }
+            } else {
                 unit->contactPause[0] = 60;
-            } else if (playerGetRecord(unit->player)->team == playerGetRecord(other->player)->team) {
-                if (unit->selection.mode == 8 && unit->selection.link == (u32)other) {
-                    ((FollowSelection *)&unit->selection)->status = 1;
-                } else if (other->selection.mode == 8 && other->selection.link == (u32)unit) {
-                    ((FollowSelection *)&other->selection)->status = 1;
-                }
-                victim = unit->carriedBoxes ? other : (other->carriedBoxes ? unit : NULL);
-                if (victim) {
-                    unitTakeDamage(victim, 10000, victim->player, 0);
-                    player = playerGetRecord(victim->player);
-                    if (player->killCount < 10000) {
-                        player->killCount++;
-                    }
-                }
             }
-        } else if (other->mode == 2) {
+        } else if (unitInMode(other, 2)) {
             other->contactPause[0] = 60;
         }
-    } else {
+        break;
+    default:
         return;
     }
     unitComputeHeadingErrors(unit, point, NULL, &delta, 0);
 }
-#else
-INCLUDE_ASM("span_1000", unitHandleContactWithEffect);
-#endif
 #include "shared/bt_span_1000_code_800e3bc0.h"
 
 /* unitHandlerEmptyA -- does nothing.

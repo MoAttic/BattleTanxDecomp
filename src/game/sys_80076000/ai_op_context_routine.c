@@ -88,12 +88,12 @@ s32 aiScoreRuleAgainstPairing(void *arg0) {
     s32 found, onRail;
     u16 i;
 
-    if (id != 0xFF && unitFindPairing(context->unitId, id)->value < D_800746C8) {
+    if (id != 0xFF && unitFindPairing(context->unitId, id)->value < 600.0f) {
         context->player->linkedId = id;
         return -1;
     }
     best = current = 0xFF;
-    distance = D_auto_800746CC;
+    distance = 16000.0f;
     target = NULL;
     if (context->unit->secondary.mode == 1) {
         target = context->unit->secondary.unit;

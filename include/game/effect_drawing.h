@@ -4,29 +4,13 @@
 #include <ultra64.h>
 
 extern f32 D_800710B8;
-extern f32 D_auto_800710BC;
 extern f32 D_80071B00;
 extern s32 D_auto_80071AF0;
-extern f32 D_auto_80071B04;
-extern f32 D_auto_80071B08;
-extern f32 D_auto_80071B0C;
 extern s32 D_auto_80125CD0;
 extern s32 D_80071C80;
 extern f32 D_80071CC0;
-extern f32 D_auto_80071CC4;
-extern f32 D_auto_80071CC8;
-extern f32 D_auto_80071CCC;
-extern f32 D_auto_80071CD0;
-extern f32 D_auto_80071CD4;
-extern f32 D_auto_80071CD8;
 extern f32 D_80074E08;
 extern f32 D_80074E4C;
-extern f32 D_auto_80074E50;
-extern f32 D_auto_80074E54;
-extern f32 D_auto_80074E58;
-extern f32 D_auto_80074E5C;
-extern f32 D_auto_80074E60;
-extern f32 D_auto_80074E64;
 extern s32 D_auto_80139600;
 extern s32 D_auto_80139604;
 extern s32 D_auto_80139608;

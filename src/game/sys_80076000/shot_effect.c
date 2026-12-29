@@ -61,6 +61,35 @@ inline s32 shotEffectSoundForKind(ShotEffect *object)
     return 0;
 }
 
+/**
+ * Let a shell burst into the debris of its kind and give its effect back.
+ * @param object the shell
+ */
+static inline void shotBurst(ShotEffect *object) {
+    s32 value;
+
+    switch (object->kind) {
+    case 0:
+        value = D_802D5A5A;
+        break;
+    case 2:
+        value = D_802D5A8E;
+        break;
+    case 1:
+        if (object->alternate) {
+            value = D_802D5AC0;
+        } else {
+            value = D_802D5A76;
+        }
+        break;
+    default:
+        value = 0;
+        break;
+    }
+    effectSpawnModelDebrisAt(value, object->position, 0, object->heading, 0, object->soundClass, 0);
+    effectMoveToFreeList(object);
+}
+
 #ifdef NON_MATCHING
 void effectKind1ADraw(void *arg0) {
     f32 sp20;
@@ -102,14 +131,19 @@ void effectKind1ADraw(void *arg0) {
         var_s2 = D_802D5A76;
     }
     targetSetRotationBasis(&sp28[0], (*(s32 *)((u8 *)(arg0) + 0x10)), (*(f32 *)((u8 *)(arg0) + 0x14)), (*(f32 *)((u8 *)(arg0) + 0x18)), (s32) (*(u16 *)((u8 *)(arg0) + 0x1C)));
-    sceneDrawModelIfSphereVisible(sceneGet(), (s32) var_s2, &sp28[0], NULL, 3, (s32) (*(u8 *)((u8 *)(arg0) + 0x26)), &sp20, D_80072B24);
+    sceneDrawModelIfSphereVisible(sceneGet(), (s32) var_s2, &sp28[0], NULL, 3, (s32) (*(u8 *)((u8 *)(arg0) + 0x26)), &sp20, 90.0f);
 }
+#else
+INCLUDE_ASM("span_1000", effectKind1ADraw);
+#endif
 
-static void shotRelease(ShotEffect *shot) {
-    effectSpawnModelDebrisAt((s16)shotEffectSoundForKind(shot), shot->position, 0, shot->heading, 0, shot->soundClass, 0);
-    effectMoveToFreeList(shot);
-}
-
+/**
+ * Decide what a fired shell does when another effect touches it: it bursts, or a rail unit takes it along.
+ * @param shot the shell
+ * @param source the effect that touches it
+ * @param unused not read
+ * @param report gets what the other effect does next
+ */
 void effectDetonateByKind(ShotEffect *shot, s32 source, s32 unused, PositionReport *report) {
     EffectContact *sender = (EffectContact *)source;
     s32 *result = (s32 *)report;
@@ -123,33 +157,32 @@ void effectDetonateByKind(ShotEffect *shot, s32 source, s32 unused, PositionRepo
         if (shot->alternate) {
             *result = 1;
         } else {
-            shotRelease(shot);
+            shotBurst(shot);
             *result = 0;
         }
-        return;
+        break;
     case 0:
         if (shot->alternate) {
             *result = 4;
-            return;
+            break;
         }
         if (!unitIsState1(sender->unit) || sender->unit->kind != 1) {
-            shotRelease(shot);
+            shotBurst(shot);
             *result = 5;
         }
         if (shot->kind == 1 && sender->unit->kind == 2) {
             shot->alternate = 1;
             modeFlagsClear(shot->record, 0x14);
             *result = 5;
-            return;
+        } else {
+            *result = 0;
         }
         break;
+    default:
+        *result = 0;
+        break;
     }
-    *result = 0;
 }
-#else
-INCLUDE_ASM("span_1000", effectKind1ADraw);
-INCLUDE_ASM("span_1000", effectDetonateByKind);
-#endif
 
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
@@ -195,32 +228,16 @@ void effectDetonateSpawnDebris(ShotEffect *arg0, s32 arg1, s32 arg2, s32 arg3) {
         effectSpawnModelDebris(shotEffectSoundForKind(arg0), arg0->position, 0, arg0->heading, 0, heading, arg0->soundClass);
     }
 }
+
+/**
+ * Let a shell burst.
+ * @param object the shell
+ */
+void effectDetonateObject(ShotEffect *object) {
+    shotBurst(object);
+}
 #include "span_1000/code_8008f4ec.h"
 
-void effectDetonateObject(ShotEffect *object) {
-    s32 value;
-
-    switch (object->kind) {
-    case 0:
-        value = D_802D5A5A;
-        break;
-    case 2:
-        value = D_802D5A8E;
-        break;
-    case 1:
-        if (object->alternate) {
-            value = D_802D5AC0;
-        } else {
-            value = D_802D5A76;
-        }
-        break;
-    default:
-        value = 0;
-        break;
-    }
-    effectSpawnModelDebrisAt(value, object->position, 0, object->heading, 0, object->soundClass, 0);
-    effectMoveToFreeList(object);
-}
 #include "game/sys_80076000.h"
 #include "span_1000/code_8008f4ec.h"
 void effectShotReport(ShotEffect *effect, s32 arg1, u32 message, s32 arg3, PositionReport *report)

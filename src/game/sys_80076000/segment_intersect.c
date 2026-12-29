@@ -380,7 +380,7 @@ void rectGetSortedCorners(QueryBox *rect, PointZX *out) {
  * Turn a ground point by a heading given as sine and cosine.
  * @param in the point
  * @param sine the sine
- * @param cosine the cosine |
+ * @param cosine the cosine
  * @param out where the result goes
  */
 static inline void rotatePoint(PointZX *in, f32 sine, f32 cosine, PointZX *out) {

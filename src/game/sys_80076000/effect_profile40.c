@@ -78,7 +78,7 @@ void effectDrawProfile40(OffsetEffect *effect) {
     matrix.m[3][0] = effect->position.x;
     matrix.m[3][1] = effect->position.y;
     matrix.m[3][2] = effect->position.z;
-    scale = effect->size / D_auto_80074BC0;
+    scale = effect->size / 1024.0f;
     matrixScaleRows(matrix.m, scale, 1.0f, scale);
     tableInsertDefaultLimit(sceneGet(), D_auto_802D5ABE, (s32)&matrix, 0, 3, 0, (s32)commands, 2);
 }

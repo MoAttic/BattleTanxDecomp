@@ -97,46 +97,48 @@ f32 aiPathHistoryTrimByDistance(CombatUnit *unit, FollowSelection *selection, f3
     s32 slot;
     f32 result = 0.0f;
 
-    if (unit->selection.mode == 0) {
-        return result;
-    }
-    interrupted = 0;
-    if (selection->mode == 8) {
-        interrupted = selection->status != 0;
-    }
-    moving = 0;
-    if ((u16)unit->route.stallTicks != 0 || (u8)unit->route.goalSet != 0) {
-        moving = 1;
-    }
-    closing = route->closing < 0.0f;
-    if (moving && !interrupted) {
-        if (closing) {
-            route->approaching = 1;
-            selection->target = (f32 *)route;
+    if (unit->selection.mode != 0) {
+        interrupted = 0;
+        if (selection->mode == 8) {
+            interrupted = selection->status != 0;
+        }
+        moving = 0;
+        if ((u16)unit->route.stallTicks != 0 || (u8)unit->route.goalSet != 0) {
+            moving = 1;
+        }
+        closing = route->closing < 0.0f;
+        if (moving && !interrupted) {
+            if (!closing) {
+                if (route->steering == 0 || route->distance > 40.0f) {
+                    selection->target = (f32 *)route;
+                    goto done;
+                }
+            } else {
+                route->approaching = 1;
+                selection->target = (f32 *)route;
+                goto done;
+            }
+        }
+        if (interrupted) {
+            selection->status = 0;
+        }
+        selection->target = NULL;
+        route->goalSet = 0;
+        route->approaching = 0;
+        route->stallTicks = 0;
+        if (moving && !historyQueueDropOldest(history, 1)) {
             return result;
         }
-        if (route->steering == 0 || route->distance > D_800744E0) {
-            selection->target = (f32 *)route;
-            return result;
-        }
-    }
-    if (interrupted) {
-        selection->status = 0;
-    }
-    selection->target = NULL;
-    route->goalSet = 0;
-    route->approaching = 0;
-    route->stallTicks = 0;
-    if (!moving || historyQueueDropOldest(history, 1)) {
         slot = historyAt(history, 0);
-        if ((slot & 0xFFFF) != 0) {
-            meshEdgeMidpointPoint(slot & 0xFFFF, (struct PolygonPoint *)route);
+        if (slot != 0) {
+            meshEdgeMidpointPoint((u16)slot, (struct PolygonPoint *)route);
             selection->target = (f32 *)route;
             route->distance = pointDistanceApprox(arg2, (f32 *)route);
             route->stallTicks = slot;
-            route->slot = (u32)(slot & 0xFFFF) / 3;
+            route->slot = (u16)slot / 3;
         }
     }
+done:
     return result;
 }
 #else
@@ -231,7 +233,7 @@ void unitSetGoalPoint(CombatUnit *unit, f32 *point)
     goal->approaching = 1;
     goal->goalSet = 1;
 }
-s32 unitLineOfFireBlocked(CombatUnit *unit, f32 *target) {
+inline s32 unitLineOfFireBlocked(CombatUnit *unit, f32 *target) {
     struct {
         f32 start[2];
         QueryResult *hit;
@@ -263,177 +265,139 @@ f32 gameGetTickSeconds(void) {
 #ifdef NON_MATCHING
 #include "game/navigation_data.h"
 
-void aiProbeObstacleRays(CombatUnit *unit, DriveCommand *out, void *target) {
-    struct {
-        f32 start[2];
-        u32 object;
-        f32 contact[5];
-    } query;
-    CombatUnit *temp_a0;
-    PlayerRecord *temp_s0;
-    f32 temp_f20;
-    f32 temp_f20_2;
-    f32 temp_f20_3;
-    f32 temp_f24;
-    f32 temp_f4;
-    f32 var_f20;
-    f32 var_f22;
-    f32 var_f2;
-    s16 temp_v0;
-    s32 temp_s2;
-    s32 temp_v0_2;
-    s32 var_s0;
-    s32 var_s5;
-    s32 var_v0;
-    s32 var_v0_2;
-    s32 var_v0_3;
-    s32 var_v0_4;
-    s32 primary;
-    s32 secondary;
+/**
+ * Try the luck.
+ * @param chance the chance from 0 to 1
+ * @return 1 when it happens
+ */
+static inline s32 byChance(f32 chance) {
+    return randomFloatScaled(1.0f) < chance;
+}
 
-    secondary = 0;
-    temp_s0 = playerGetRecord((u16) unit->player);
-    temp_f4 = aiScoreElapsedSince(unit->obstacleTick);
+/**
+ * Decide which fire buttons a computer driven unit presses: it fires when the way to its target is free, and by
+ * chance with its special weapon.
+ * @param unit the combat unit
+ * @param out gets the buttons
+ * @param target the place it aims at
+ */
+void aiProbeObstacleRays(CombatUnit *unit, DriveCommand *out, void *target) {
+    s32 primary = 0;
+    PlayerRecord *player = playerGetRecord(unit->player);
+    s32 secondary = 0;
+    f32 elapsed = aiScoreElapsedSince(unit->obstacleTick);
+    f32 rate, chance, ramp, share;
+    s32 waiting, weapon, reward;
+    CombatUnit *other;
+    u8 onRail, otherOnRail, idle;
+
     if (unit->kind == 2) {
         if (unit->flags & 4) {
-            var_f2 = temp_s0->railFireRate;
+            rate = player->railFireRate;
         } else {
-            var_f2 = temp_s0->offRailFireRate;
+            rate = player->offRailFireRate;
         }
     } else {
-        var_f2 = temp_s0->aiFireRate;
+        rate = player->aiFireRate;
     }
-    var_s5 = 1;
-    if (!(temp_f4 < ((var_f2 * D_80074504) / D_auto_80074508))) {
-        var_s5 = 0;
-    }
-    if (((var_s5 == 0) || (unit->kind == 1)) && (target != 0)) {
-        if (unit != 0) {
-            query.start[0] = unit->position[2];
-            query.start[1] = unit->position[0];
-            if (!spatialRayCast(&query.start[0], target, 4, &query.object, unit->effect)
-                || query.object < 4U || *(s32 *)(query.object + 8) != 0
-                || unitGetTeam(*(CombatUnit **)(query.object + 12)) != unitGetTeam(unit)) {
-                var_v0 = 1;
+    rate = rate * 0.003333f / 16.0f;
+    waiting = elapsed < rate;
+    if ((!waiting || unit->kind == 1) && target != NULL && unitLineOfFireBlocked(unit, target)) {
+        if (!gameStateModeIs3To6()) {
+            reward = unit->rewardKind;
+            chance = -1.0f;
+            weapon = 0;
+            switch (reward) {
+            case 2:
+                chance = 0.125f;
+                weapon = 4;
+                break;
+            case 3:
+                chance = 0.07f;
+                weapon = 5;
+                break;
+            case 7:
+                chance = 0.125f;
+                weapon = 11;
+                break;
+            case 15:
+                chance = 0.125f;
+                weapon = 7;
+                break;
+            case 19:
+                chance = 0.09f;
+                weapon = 13;
+                break;
+            case 9:
+                chance = 0.1f;
+                weapon = 12;
+                break;
+            case 1:
+                weapon = 6;
+                chance = 0.001f;
+                break;
+            }
+            if (unit->flags & 4) {
+                chance /= 3.0f;
+            }
+            if (byChance(chance)) {
+                if (unit->ammo[weapon] == 0) {
+                    if (reward != 1) {
+                        unit->ammo[weapon]++;
+                    }
+                }
+                unit->specialWeapon = weapon;
+                secondary = 1;
             } else {
-                var_v0 = 0;
+                primary = 1;
             }
         } else {
-            var_v0 = 0;
-        }
-        if (var_v0 != 0) {
-            primary = 0;
-            if (gameStateModeIs3To6() == 0) {
-                temp_s2 = unit->rewardKind;
-                var_f20 = D_auto_8007450C;
-                var_s0 = 0;
-                switch (temp_s2) {
-                case 2:
-                    var_f20 = D_auto_8007455C;
-                    var_s0 = 4;
-                    break;
-                case 3:
-                    var_f20 = D_auto_80074560;
-                    var_s0 = 5;
-                    break;
-                case 7:
-                    var_f20 = D_auto_80074564;
-                    var_s0 = 0xB;
-                    break;
-                case 15:
-                    var_f20 = D_auto_80074568;
-                    var_s0 = 7;
-                    break;
-                case 19:
-                    var_f20 = D_auto_8007456C;
-                    var_s0 = 0xD;
-                    break;
-                case 9:
-                    var_f20 = D_auto_80074570;
-                    var_s0 = 0xC;
-                    break;
-                case 1:
-                    var_s0 = 6;
-                    var_f20 = D_auto_80074574;
-                    break;
-                }
-                if (unit->flags & 4) {
-                    var_f20 /= D_auto_80074578;
-                }
-                var_v0_2 = 1;
-                if (!(randomFloatScaled(D_auto_8007457C) < var_f20)) {
-                    var_v0_2 = 0;
-                }
-                if (var_v0_2 != 0) {
-                    temp_v0 = unit->ammo[var_s0];
-                    if ((temp_v0 == 0) && (temp_s2 != 1)) {
-                        unit->ammo[var_s0] = temp_v0 + 1;
-                    }
-                    unit->specialWeapon = var_s0;
-                    secondary = 1;
-                } else {
-                    goto block_50;
-                }
-            } else {
-                temp_f20 = (*(f32 *)((u8 *)(gameGetCurrentState()) + 0x21C)) * D_auto_80074580 * D_auto_80074584;
-                var_f22 = (f32) gameGetTick() / temp_f20;
-                temp_f24 = D_auto_80074588;
-                if (temp_f24 < var_f22) {
-                    var_f22 = temp_f24;
-                }
-                if (unit->secondary.mode == 1) {
-                    temp_a0 = unit->secondary.unit;
-                    temp_s2 = (*(u8 *)((u8 *)(unit) + 0x15)) & 4;
-                    var_s0 = (*(u8 *)((u8 *)(temp_a0) + 0x15)) & 4;
-                    temp_v0_2 = unitIsState1(temp_a0) & 0xFF;
-                    if (var_s0 != 0) {
-                        if (temp_v0_2 == 0) {
-                            temp_f20_2 = (var_f22 * D_auto_8007458C) + D_auto_80074590;
-                            var_v0_3 = 1;
-                            if (!(randomFloatScaled(temp_f24) < temp_f20_2)) {
-                                var_v0_3 = 0;
-                            }
-                            if (var_v0_3 != 0) {
-                                secondary = 1;
-                                unit->specialWeapon = 5;
-                                unit->ammo[5] = (u16) unit->ammo[5] + 1;
-                            } else {
-                                goto block_50;
-                            }
-                        } else {
-                            goto block_50;
-                        }
-                    } else if (temp_s2 != 0) {
-                        temp_f20_3 = (var_f22 * D_auto_80074594) + D_auto_80074598;
-                        var_v0_4 = 1;
-                        if (!(randomFloatScaled(temp_f24) < temp_f20_3)) {
-                            var_v0_4 = 0;
-                        }
-                        if (var_v0_4 != 0) {
-                            unit->specialWeapon = 0;
+            ramp = gameGetCurrentState()->obstacleRampTime * 30.0f * 60.0f;
+            share = gameGetTick() / ramp;
+            if (share > 1.0f) {
+                share = 1.0f;
+            }
+            if (unit->secondary.mode == 1) {
+                other = unit->secondary.unit;
+                onRail = unit->flags & 4;
+                otherOnRail = other->flags & 4;
+                idle = unitIsState1(other);
+                if (otherOnRail) {
+                    if (!idle) {
+                        if (byChance(share * 0.5f + 0.25f)) {
                             secondary = 1;
+                            unit->specialWeapon = 5;
+                            unit->ammo[5]++;
                         } else {
-                            goto block_50;
+                            primary = 1;
                         }
                     } else {
-                        goto block_50;
+                        primary = 1;
+                    }
+                } else if (onRail) {
+                    if (byChance(share * 0.65f + 0.1f)) {
+                        unit->specialWeapon = 0;
+                        secondary = 1;
+                    } else {
+                        primary = 1;
                     }
                 } else {
-block_50:
                     primary = 1;
                 }
-            }
-            if (secondary & var_s5) {
+            } else {
                 primary = 1;
-                secondary = 0;
             }
-            out->buttons[0] = primary;
-            out->buttons[1] = primary;
-            out->buttons[2] = secondary;
-            out->buttons[3] = secondary;
-            if ((var_s5 == 0) && ((secondary | primary) != 0)) {
-                unit->obstacleTick = gameGetTick();
-            }
+        }
+        if (secondary & waiting) {
+            primary = 1;
+            secondary = 0;
+        }
+        out->buttons[0] = primary;
+        out->buttons[1] = primary;
+        out->buttons[2] = secondary;
+        out->buttons[3] = secondary;
+        if (!waiting && (secondary | primary)) {
+            unit->obstacleTick = gameGetTick();
         }
     }
 }
