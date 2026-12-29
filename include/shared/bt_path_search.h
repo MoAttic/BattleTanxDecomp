@@ -18,5 +18,8 @@ typedef struct PathWork {
     u16 startCell;
     u16 goal;
     u16 root;
+    struct CombatUnit *unit;
+    s32 closedEnds; /* bit 0: the goal is a closed cell, bit 1: the start is one */
+    u32 costLimit; /* cells above this cost class are not entered */
 } PathWork;
 #endif

@@ -3,8 +3,6 @@
 #pragma once
 
 #include "shared/bt_gfx.h"
-extern DrawItem D_801B6C20[2048];
-extern DrawGroup D_auto_801BEC20[300];
 
 extern s32 D_80125850;
 

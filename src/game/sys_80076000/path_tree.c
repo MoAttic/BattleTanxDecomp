@@ -17,23 +17,31 @@
 #include "shared/bt_unit.h"
 #include "game/navigation_data.h"
 #include "span_1000/code_800dda08.h"
+#include "shared/bt_path_search.h"
 
 void historyInit(void) {
 }
 
-float historyDistanceLimit(void) {
-    f32 distance;
-    f32 limit;
+/**
+ * How far apart two units may stand to see each other: 2000, or 95 percent of the view distance once that is above 1800.
+ * @return the distance
+ */
+f32 historyDistanceLimit(void) {
+    f32 distance = viewDistance;
+    f32 limit = 2000.0f;
 
-    distance = (f32)viewDistance;
-    limit = historyDefaultDistance;
-    if (historyDistanceThreshold < distance) {
-        limit = distance * historyDistanceScale;
+    if (distance > 1800.0f) {
+        limit = distance * 0.95f;
     }
     return limit;
 }
 
-InlineBuffer *historyInitBuffer(InlineBuffer *buffer) {
+/**
+ * Set up an empty path of 248 edges in one block of memory.
+ * @param buffer the block
+ * @return the path
+ */
+inline InlineBuffer *historyInitBuffer(InlineBuffer *buffer) {
     buffer->entries = buffer->data;
     buffer->readIndex = 0;
     buffer->oldestIndex = 0;
@@ -133,21 +141,27 @@ inline void historyTruncate(U16HistoryQueue *queue, u16 length) {
 }
 
 
+/**
+ * Add an edge to the end of a path.
+ * @param queue the path
+ * @param value the edge
+ * @return 1, or 0 when the path is full
+ */
 inline s32 historyQueuePush(U16HistoryQueue *queue, u16 value) {
     u16 index;
-    if (queue->count < queue->capacity) {
-        if (queue->count + queue->historyCount == queue->capacity) {
-            index = queue->oldestIndex;
-            queue->oldestIndex = (index + 1) % queue->capacity;
-            queue->historyCount--;
-        } else {
-            index = (queue->readIndex + queue->count) % queue->capacity;
-        }
-        queue->data[index] = value;
-        queue->count++;
-        return 1;
+    if (queue->count >= queue->capacity) {
+        return 0;
     }
-    return 0;
+    if (queue->count + queue->historyCount == queue->capacity) {
+        index = queue->oldestIndex;
+        queue->oldestIndex = (index + 1) % queue->capacity;
+        queue->historyCount--;
+    } else {
+        index = (queue->readIndex + queue->count) % queue->capacity;
+    }
+    queue->data[index] = value;
+    queue->count++;
+    return 1;
 }
 
 u16 historyQueuePop(U16HistoryQueue *queue) {
@@ -388,7 +402,14 @@ void bufferClearBB8(void) {
     } while (var_v1 >= 0);
 }
 
-void counterSlotUpdate(u8 *workspace, u16 index, s32 arg2, u16 increment)
+/**
+ * Raise the weight of a cell, or clear it.
+ * @param workspace the weight of each cell
+ * @param index the cell
+ * @param arg2 not read
+ * @param increment 0 to clear the weight |
+ */
+inline void counterSlotUpdate(u8 *workspace, u16 index, s32 arg2, u16 increment)
 {
     if (increment == 0) {
         workspace[index] = 0;
@@ -397,7 +418,13 @@ void counterSlotUpdate(u8 *workspace, u16 index, s32 arg2, u16 increment)
     }
 }
 
-void aiClearVisibleSlots(u8 *slots, CombatUnit *skip, AiGroup *group) {
+/**
+ * Clear the weight of the cells the other units of a group stand on.
+ * @param slots the weight of each cell
+ * @param skip the unit to leave out
+ * @param group the group, or NULL |
+ */
+inline void aiClearVisibleSlots(u8 *slots, CombatUnit *skip, AiGroup *group) {
     s32 i;
     CombatUnit *unit;
 
@@ -418,140 +445,81 @@ void aiClearVisibleSlots(u8 *slots, CombatUnit *skip, AiGroup *group) {
     }
 }
 
-#ifdef NON_MATCHING
-void meshPathScoreUnitsNearCell(s32 arg0, s32 arg1, void *arg2) {
-    CombatUnit *temp_v0;
-    f32 temp_f0;
-    f32 temp_f20;
-    f32 temp_f2;
-    s32 var_s1;
-    s32 var_v1;
-    u16 temp_v1;
-    u8 *temp_v1_2;
-    void *var_s2;
+/**
+ * Raise the weight of the cells where other units of the group stand near a unit, so that paths go around them.
+ * @param weights the weight of each cell
+ * @param unit the unit
+ * @param group its group |
+ */
+inline void meshPathScoreUnitsNearCell(u8 *weights, CombatUnit *unit, AiGroup *group) {
+    CombatUnit *other;
+    f32 distance;
+    u16 nearness;
+    s32 i;
 
-    var_s1 = 0;
-    if ((s32) (*(u16 *)((u8 *)(arg2) + 0x26)) > 0) {
-        temp_f20 = D_8007439C;
-        var_s2 = arg2;
-        do {
-            temp_v0 = unitGetRecord((*(s16 *)((u8 *)(var_s2) + 8)));
-            if ((temp_v0->visible != 0) && (temp_v0 != arg1) && !(temp_v0->flags & 4) && (unitIsState1(temp_v0) == 0)) {
-                temp_f0 = positionDistanceApprox(arg1 + 0x24, temp_v0->position);
-                if (!(D_auto_800743A0 < temp_f0)) {
-                    temp_f2 = temp_f0 / D_auto_800743A4;
-                    if (temp_f20 <= temp_f2) {
-                        var_v1 = (s32) (temp_f2 - temp_f20) | 0x80000000;
-                    } else {
-                        var_v1 = (s32) temp_f2;
-                    }
-                    temp_v1 = temp_v0->route.slot;
-                    if ((4 - var_v1) & 0xFFFF) {
-                        temp_v1_2 = temp_v1 + arg0;
-                        *temp_v1_2 += 1;
-                    } else {
-                        *(u8 *)(temp_v1 + arg0) = 0;
-                    }
-                }
+    for (i = 0; i < group->unitCount; i++) {
+        other = unitGetRecord(group->unitIds[i]);
+        if (other->visible) {
+            if (other != unit && !(other->flags & 4) && !unitIsState1(other)) {
+            distance = positionDistanceApprox(unit->position, other->position);
+            if (!(distance > 3000.0f)) {
+                nearness = 4 - (u32)(distance / 1000.0f);
+                counterSlotUpdate(weights, other->route.slot, 0, nearness);
             }
-            var_s1 += 1;
-            var_s2 += 2;
-        } while (var_s1 < (s32) (*(u16 *)((u8 *)(arg2) + 0x26)));
-    }
-}
-
-
-void meshPathSearchExpand(void *arg0, s32 unused1, void *arg2, s32 unused3, void *arg4, s32 arg5) {
-    U16HistoryQueue queue;
-    u16 entries[248];
-    AiTeam *temp_v0;
-    CombatUnit *temp_v0_2;
-    f32 temp_f0;
-    f32 temp_f20;
-    f32 temp_f2;
-    u8 *temp_s4;
-    s32 var_a0;
-    s32 var_s2;
-    s32 var_v1;
-    s8 *temp_v1;
-    u16 temp_v1_2;
-    u8 *temp_v1_3;
-    u8 *temp_v1_4;
-
-    var_a0 = 0;
-    queue.data = entries;
-    queue.readIndex = queue.oldestIndex = 0;
-    queue.count = queue.historyCount = 0;
-    queue.capacity = 248;
-    queue.blocked = 0;
-    do {
-        temp_v1 = ((var_a0 & 0xFFFF) * 0x18) + arg0;
-        var_a0 += 1;
-        *temp_v1 = 0;
-    } while ((u32) (var_a0 & 0xFFFF) < 0xBB8U);
-    (*(f32 *)((u8 *)(arg0) + 0x11944)) = (f32) (*(f32 *)((u8 *)(arg4) + 0x24));
-    (*(void **)((u8 *)(arg0) + 0x11948)) = (void *) (arg4 + 0x134);
-    (*(f32 *)((u8 *)(arg0) + 0x11940)) = (f32) (*(f32 *)((u8 *)(arg4) + 0x2C));
-    (*(s16 *)((u8 *)(arg0) + 0x11954)) = meshPathHistoryRebuild(&queue, arg2);
-    if ((*(u8 *)((u8 *)(arg4) + 0x35A)) != 0) {
-        (*(s16 *)((u8 *)(arg4) + 0x346)) = meshPathHistoryRebuild(&queue, arg0 + 0x11940);
-    }
-    (*(s16 *)((u8 *)(arg0) + 0x11958)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 0x1194C)) = arg5;
-    (*(u16 *)((u8 *)(arg0) + 0x11956)) = (u16) (*(s16 *)((u8 *)(arg4) + 0x346));
-    if (arg4 == NULL) {
-        (*(AiTeam **)((u8 *)(arg0) + 0x11950)) = NULL;
-    } else {
-        var_s2 = 0;
-        temp_v0 = &D_8033A980[playerGetRecord((u16) (*(u8 *)((u8 *)(arg4) + 4)))->team];
-        (*(AiTeam **)((u8 *)(arg0) + 0x11950)) = temp_v0;
-        temp_s4 = (*(u8 **)((u8 *)(arg0) + 0x1194C));
-        if ((s32) temp_v0->own.unitCount > 0) {
-            temp_f20 = D_800743A8;
-            do {
-                temp_v0_2 = unitGetRecord(temp_v0->own.unitIds[var_s2]);
-                if ((temp_v0_2->visible != 0) && (temp_v0_2 != arg4) && !(temp_v0_2->flags & 4) && (unitIsState1(temp_v0_2) == 0)) {
-                    temp_f0 = positionDistanceApprox(arg4 + 0x24, temp_v0_2->position);
-                    if (!(D_auto_800743AC < temp_f0)) {
-                        temp_f2 = temp_f0 / D_auto_800743B0;
-                        if (temp_f20 <= temp_f2) {
-                            var_v1 = (s32) (temp_f2 - temp_f20) | 0x80000000;
-                        } else {
-                            var_v1 = (s32) temp_f2;
-                        }
-                        temp_v1_2 = temp_v0_2->route.slot;
-                        if ((4 - var_v1) & 0xFFFF) {
-                            temp_v1_3 = temp_v1_2 + temp_s4;
-                            *temp_v1_3 += 1;
-                        } else {
-                            *(temp_v1_2 + temp_s4) = 0;
-                        }
-                    }
-                }
-                var_s2 += 1;
-            } while (var_s2 < (s32) temp_v0->own.unitCount);
+            }
         }
     }
-    temp_v1_4 = arg5 + (*(u16 *)((u8 *)(arg0) + 0x11956));
-    if (*temp_v1_4 != 0) {
-        *temp_v1_4 = 0;
-    }
-    (*(s32 *)((u8 *)(arg0) + 0x11960)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 0x11964)) = 2;
-    if (meshCellEnabled((u16) (*(s16 *)((u8 *)(arg4) + 0x346))) & 0xFF) {
-        (*(s32 *)((u8 *)(arg0) + 0x11964)) = 3;
-        (*(s32 *)((u8 *)(arg0) + 0x11960)) = (s32) ((*(s32 *)((u8 *)(arg0) + 0x11960)) | 1);
-    }
-    if (meshCellEnabled((u16) (*(s16 *)((u8 *)(arg0) + 0x11954))) & 0xFF) {
-        (*(s32 *)((u8 *)(arg0) + 0x11964)) = 3;
-        (*(s32 *)((u8 *)(arg0) + 0x11960)) = (s32) ((*(s32 *)((u8 *)(arg0) + 0x11960)) | 2);
-    }
-    (*(void **)((u8 *)(arg0) + 0x1195C)) = arg4;
 }
-#else
-INCLUDE_ASM("span_1000", meshPathScoreUnitsNearCell);
-INCLUDE_ASM("span_1000", meshPathSearchExpand);
-#endif
+
+/**
+ * Start a path search from the target back to the unit.
+ * @param work the search
+ * @param unused1 not read
+ * @param from the point to reach
+ * @param unused3 not read
+ * @param unit the unit
+ * @param weights the weight of each cell |
+ */
+void meshPathSearchExpand(PathWork *work, s32 unused1, struct PolygonPoint *from, s32 unused3, CombatUnit *unit, u8 *weights) {
+    u32 storage[128];
+    PathSearchNode *nodes = work->nodes;
+    u16 i;
+
+    historyInitBuffer((InlineBuffer *)storage);
+    for (i = 0; i < 3000; i++) {
+        nodes[i].active = 0;
+    }
+    work->target[1] = unit->position[0];
+    work->target[0] = unit->position[2];
+    work->queue = (U16HistoryQueue *)unit->path;
+    work->startCell = meshPathHistoryRebuild((U16HistoryQueue *)storage, from);
+    if (unit->startsFromGoal) {
+        unit->route.slot = meshPathHistoryRebuild((U16HistoryQueue *)storage, (struct PolygonPoint *)work->target);
+    }
+    work->goal = unit->route.slot;
+    work->root = 0;
+    work->weights = weights;
+    if (unit == NULL) {
+        work->team = NULL;
+    } else {
+        work->team = &D_8033A980[playerGetRecord(unit->player)->team];
+        meshPathScoreUnitsNearCell(work->weights, unit, &work->team->own);
+    }
+    if (weights[work->goal] != 0) {
+        weights[work->goal] = 0;
+    }
+    work->closedEnds = 0;
+    work->costLimit = 2;
+    if (meshCellEnabled(unit->route.slot)) {
+        work->costLimit = 3;
+        work->closedEnds |= 1;
+    }
+    if (meshCellEnabled(work->startCell)) {
+        work->costLimit = 3;
+        work->closedEnds |= 2;
+    }
+    work->unit = unit;
+}
 
 s32 meshCellCostClass(u16 id) {
     s32 kind = D_80135834->kinds[id];
@@ -581,25 +549,33 @@ s32 meshCellCostClass(u16 id) {
     return 4;
 }
 
-INCLUDE_RODATA("span_1000", D_800743F4);
-INCLUDE_RODATA("span_1000", D_800743FC);
-INCLUDE_RODATA("span_1000", D_80074404);
-INCLUDE_RODATA("span_1000", D_80074414);
-INCLUDE_RODATA("span_1000", D_8007441C);
 #include "shared/bt_path_search.h"
 #include "shared/bt_span_1000_code_800e0b00.h"
 #include "shared/bt_span_1000_code_800d1ad0.h"
 
 
-f32 pathStepCost(PathWork *work, PathSearchNode *next, u16 id) {
+/**
+ * The cost of a cell when it is reached through another one.
+ * @param work the search
+ * @param next the cell to reach
+ * @param id the cell before it
+ * @return the cost
+ */
+inline f32 pathStepCost(PathWork *work, PathSearchNode *next, u16 id) {
     PathSearchNode *node = &work->nodes[id];
     s32 kind = meshCellCostClass(id);
-    f32 penalty = work->weights[id] * D_800743F4 + D_auto_800743F8 + D_80135840[kind];
+    f32 penalty = work->weights[id] * 1000.0f + 200.0f + D_80135840[kind];
 
     return node->cost + pointDistanceApprox(node->position, next->position) + penalty;
 }
 
-void pathNodeInit(PathWork *work, u16 id, u16 parent) {
+/**
+ * Add a cell to the search.
+ * @param work the search
+ * @param id the cell
+ * @param parent the cell before it, or 0 for the start |
+ */
+inline void pathNodeInit(PathWork *work, u16 id, u16 parent) {
     PathSearchNode *node = &work->nodes[id];
     PathSearchNode *prev;
     f32 remaining;
@@ -618,35 +594,34 @@ void pathNodeInit(PathWork *work, u16 id, u16 parent) {
     } else {
         prev = &work->nodes[parent];
         kind = meshCellCostClass(parent);
-        penalty = work->weights[parent] * D_800743FC + D_auto_80074400 + D_80135840[kind];
+        penalty = work->weights[parent] * 1000.0f + 200.0f + D_80135840[kind];
         node->cost = prev->cost + pointDistanceApprox(prev->position, node->position) + penalty;
     }
     node->total = node->cost + remaining;
 }
 
-void pathTreeInsert(void *tree, u16 item) {
+/**
+ * Put a cell into the tree of open cells, ordered by total cost.
+ * @param tree the search
+ * @param item the cell |
+ */
+inline void pathTreeInsert(PathWork *tree, u16 item) {
+    u16 *link = &tree->root;
+    PathSearchNode *node = &tree->nodes[item];
+    PathSearchNode *parent;
     f32 key;
-    u16 *link;
-    u16 index;
-    void *node;
-    void *parent;
 
-    link = tree + 0x11958;
-    node = tree + ((item & 0xFFFF) * 0x18);
-    (*(s8 *)((u8 *)(node) + 1)) = 0;
-    (*(s16 *)((u8 *)(node) + 4)) = 0;
-    (*(s16 *)((u8 *)(node) + 6)) = 0;
-    index = *link;
-    key = (*(f32 *)((u8 *)(node) + 0xC));
-    if (index != 0) {
-        do {
-            parent = tree + (index * 24);
-            link = parent + 4;
-            if (!(key <= (*(f32 *)((u8 *)(parent) + 0xC)))) {
-                link = parent + 6;
-            }
-            index = *link;
-        } while (index != 0);
+    node->closed = 0;
+    node->left = 0;
+    node->right = 0;
+    key = node->total;
+    while (*link != 0) {
+        parent = &tree->nodes[*link];
+        if (key <= parent->total) {
+            link = &parent->left;
+        } else {
+            link = &parent->right;
+        }
     }
     *link = item;
 }
@@ -785,21 +760,24 @@ u16 pathTreePopMin(PathWork *tree) {
     }
     return index;
 }
-#ifdef NON_MATCHING
+/**
+ * Turn the result of a search into the path of the unit, one crossed edge for each step.
+ * @param work the search |
+ */
 void meshPathBuildFromParents(PathWork *work) {
     U16HistoryQueue *queue = work->queue;
     u16 id = work->goal;
     u16 parent;
-    MeshCorner *cell;
+    MeshCell *cell;
     u16 edge;
     u16 i;
 
     historyTruncate(queue, 0);
     while ((parent = work->nodes[id].parent) != 0) {
-        cell = (MeshCorner *)meshTrianglesForCell(id);
+        cell = (MeshCell *)meshTrianglesForCell(id);
         edge = 0;
         for (i = 0; i < 3; i++) {
-            if (cell[i].neighbor / 3 == parent) {
+            if (parent == cell->corners[i].neighbor / 3) {
                 edge = id * 3 + i;
                 break;
             }
@@ -810,216 +788,75 @@ void meshPathBuildFromParents(PathWork *work) {
         id = parent;
     }
 }
-#else
-INCLUDE_ASM("span_1000", meshPathBuildFromParents);
-#endif
 
 #include "game/world_data.h"
 
-#ifdef NON_MATCHING
-u16 meshPathSearchRun(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
-    s32 sp1C;
-    s32 sp24;
-    CombatUnit *temp_v0_9;
-    PathSearchNode *temp_s0;
-    PathSearchNode *temp_s0_4;
-    PathSearchNode *temp_s0_5;
-    PathSearchNode *temp_s1_2;
-    PathSearchNode *temp_v0;
-    PathSearchNode *temp_v0_5;
-    PathSearchNode *temp_v0_7;
-    PathWork *temp_s0_3;
-    PathWork *temp_s2;
-    f32 temp_f0;
-    f32 temp_f20;
-    f32 temp_f20_2;
-    f32 temp_f22;
-    f32 temp_f2;
-    f32 temp_f2_2;
-    s32 temp_s0_2;
-    s32 temp_s4;
-    s32 temp_s5_2;
-    s32 var_s1;
-    s32 var_s6;
-    s32 var_v0;
-    s32 var_v0_2;
-    s32 var_v0_3;
-    u16 *var_a0;
-    u16 *var_a0_2;
-    u16 *var_a0_3;
-    u16 temp_a0;
-    u16 temp_a2;
-    u16 temp_s2_2;
-    u16 temp_s5;
-    u16 temp_v0_3;
-    u16 var_v1;
-    u16 var_v1_2;
-    u16 var_v1_3;
-    u8 *temp_s1;
-    u8 *temp_s2_3;
-    void *temp_s3;
-    void *temp_v0_2;
-    void *temp_v0_4;
-    void *temp_v0_6;
-    void *temp_v0_8;
-    void *var_s2;
+/**
+ * Look at the next cell from a cell of the search: add it, or lead to it by the shorter way.
+ * @param work the search
+ * @param id the cell the search stands on
+ * @param next the cell next to it
+ */
+static inline void pathSearchVisit(PathWork *work, u16 id, u16 next) {
+    PathSearchNode *node = &work->nodes[next];
+    f32 cost;
 
-    meshPathSearchExpand(D_80135830, 0, arg2, 0, arg3, &D_auto_80328458);
-    temp_s2 = D_80135830;
-    temp_a0 = (*(u16 *)((u8 *)(temp_s2) + 0x11954));
-    temp_s0 = &temp_s2->nodes[temp_a0];
-    temp_s1 = &temp_s0->position[0];
-    meshCellCentroid(meshTrianglesForCell((s32) temp_a0), (struct PolygonPoint *) temp_s1);
-    temp_s0->active = 1;
-    temp_s0->closed = 1;
-    (*(s16 *)((u8 *)(temp_s0) + 2)) = 0;
-    temp_s0->left = 0;
-    temp_s0->right = 0;
-    temp_f0 = pointDistanceApprox((f32 *) temp_s1, temp_s2->target);
-    (*(f32 *)((u8 *)(temp_s0) + 8)) = 0.0f;
-    (*(f32 *)((u8 *)(temp_s0) + 0xC)) = (f32) (temp_f0 + (*(f32 *)((u8 *)(temp_s0) + 8)));
-    temp_a2 = (*(u16 *)((u8 *)(D_80135830) + 0x11954));
-    var_a0 = &D_80135830->root;
-    temp_v0 = &D_80135830->nodes[temp_a2];
-    temp_v0->closed = 0;
-    temp_v0->left = 0;
-    temp_v0->right = 0;
-    var_v1 = D_80135830->root;
-    if (var_v1 != 0) {
-        var_v0 = var_v1 * 2;
-        do {
-            temp_v0_2 = (void *)D_80135830 + ((var_v0 + var_v1) * 8);
-            var_a0 = temp_v0_2 + 4;
-            if (!((*(f32 *)((u8 *)(temp_v0) + 0xC)) <= (*(f32 *)((u8 *)(temp_v0_2) + 0xC)))) {
-                var_a0 = temp_v0_2 + 6;
+    if (node->active) {
+        cost = pathStepCost(work, node, id);
+        if (!(node->cost <= cost)) {
+            if (!node->closed) {
+                pathTreeRemove(D_80135830, next);
             }
-            var_v1 = *var_a0;
-            var_v0 = var_v1 * 2;
-        } while (var_v1 != 0);
-    }
-    *var_a0 = temp_a2;
-    sp1C = 0;
-loop_6:
-    temp_v0_3 = pathTreePopMin(D_80135830);
-    temp_s0_2 = temp_v0_3 & 0xFFFF;
-    if (temp_s0_2 != 0) {
-        if (temp_s0_2 != (*(u16 *)((u8 *)(D_80135830) + 0x11956))) {
-            sp24 = meshTrianglesForCell(temp_s0_2);
-            var_s6 = 0;
-            do {
-                temp_v0_4 = sp24 + ((var_s6 & 0xFFFF) * 4);
-                if ((*(u16 *)((u8 *)(temp_v0_4) + 2)) != 0) {
-                    temp_s5 = (*(u16 *)((u8 *)(temp_v0_4) + 2)) / 3;
-                    temp_s2_2 = temp_s5 & 0xFFFF;
-                    temp_s0_3 = D_80135830;
-                    if ((u32) (*(u32 *)((u8 *)(temp_s0_3) + 0x11964)) >= meshCellCostClass(temp_s2_2)) {
-                        temp_s1_2 = &temp_s0_3->nodes[temp_s2_2];
-                        if (temp_s1_2->active != 0) {
-                            temp_s0_4 = &temp_s0_3->nodes[temp_s0_2];
-                            temp_f20 = ((f32) *(u8 *)((*(s32 *)((u8 *)(temp_s0_3) + 0x1194C)) + temp_s0_2) * D_80074404) + D_auto_80074408 + D_80135840[meshCellCostClass((u16) temp_s0_2)];
-                            temp_f2 = (*(f32 *)((u8 *)(temp_s0_4) + 8)) + pointDistanceApprox(&temp_s0_4->position[0], &temp_s1_2->position[0]) + temp_f20;
-                            if (!((*(f32 *)((u8 *)(temp_s1_2) + 8)) <= temp_f2)) {
-                                if (temp_s1_2->closed == 0) {
-                                    pathTreeRemove((PathWork *) D_80135830, temp_s2_2);
-                                }
-                                (*(u16 *)((u8 *)(temp_s1_2) + 2)) = temp_v0_3;
-                                temp_f2_2 = temp_f2 + ((*(f32 *)((u8 *)(temp_s1_2) + 0xC)) - (*(f32 *)((u8 *)(temp_s1_2) + 8)));
-                                (*(f32 *)((u8 *)(temp_s1_2) + 8)) = temp_f2;
-                                var_a0_2 = &D_80135830->root;
-                                temp_v0_5 = &D_80135830->nodes[temp_s2_2];
-                                (*(f32 *)((u8 *)(temp_s1_2) + 0xC)) = temp_f2_2;
-                                temp_v0_5->closed = 0;
-                                temp_v0_5->left = 0;
-                                temp_v0_5->right = 0;
-                                var_v1_2 = D_80135830->root;
-                                if (var_v1_2 != 0) {
-                                    var_v0_2 = var_v1_2 * 2;
-                                    do {
-                                        temp_v0_6 = (void *)D_80135830 + ((var_v0_2 + var_v1_2) * 8);
-                                        var_a0_3 = temp_v0_6 + 4;
-                                        if (!((*(f32 *)((u8 *)(temp_v0_5) + 0xC)) <= (*(f32 *)((u8 *)(temp_v0_6) + 0xC)))) {
-                                            var_a0_3 = temp_v0_6 + 6;
-                                        }
-                                        var_v1_2 = *var_a0_3;
-                                        var_v0_2 = var_v1_2 * 2;
-                                    } while (var_v1_2 != 0);
-                                    *var_a0_3 = temp_s5;
-                                } else {
-                                    goto block_29;
-                                }
-                            }
-                        } else {
-                            temp_s2_3 = &temp_s1_2->position[0];
-                            meshCellCentroid(meshTrianglesForCell((s32) temp_s2_2), (struct PolygonPoint *) temp_s2_3);
-                            temp_s1_2->active = 1;
-                            temp_s1_2->closed = 1;
-                            (*(u16 *)((u8 *)(temp_s1_2) + 2)) = temp_v0_3;
-                            temp_s1_2->left = 0;
-                            temp_s1_2->right = 0;
-                            temp_f22 = pointDistanceApprox((f32 *) temp_s2_3, temp_s0_3->target);
-                            if (temp_s0_2 == 0) {
-                                (*(f32 *)((u8 *)(temp_s1_2) + 8)) = 0.0f;
-                            } else {
-                                temp_s0_5 = &temp_s0_3->nodes[temp_s0_2];
-                                temp_f20_2 = ((f32) *(u8 *)((*(s32 *)((u8 *)(temp_s0_3) + 0x1194C)) + temp_s0_2) * D_auto_8007440C) + D_auto_80074410 + D_80135840[meshCellCostClass((u16) temp_s0_2)];
-                                (*(f32 *)((u8 *)(temp_s1_2) + 8)) = (f32) ((*(f32 *)((u8 *)(temp_s0_5) + 8)) + pointDistanceApprox(&temp_s0_5->position[0], (f32 *) temp_s2_3) + temp_f20_2);
-                            }
-                            var_a0_2 = &D_80135830->root;
-                            temp_v0_7 = &D_80135830->nodes[temp_s5 & 0xFFFF];
-                            (*(f32 *)((u8 *)(temp_s1_2) + 0xC)) = (f32) ((*(f32 *)((u8 *)(temp_s1_2) + 8)) + temp_f22);
-                            temp_v0_7->closed = 0;
-                            temp_v0_7->left = 0;
-                            temp_v0_7->right = 0;
-                            var_v1_3 = D_80135830->root;
-                            if (var_v1_3 != 0) {
-                                var_v0_3 = var_v1_3 * 2;
-                                do {
-                                    temp_v0_8 = (void *)D_80135830 + ((var_v0_3 + var_v1_3) * 8);
-                                    var_a0_2 = temp_v0_8 + 4;
-                                    if (!((*(f32 *)((u8 *)(temp_v0_7) + 0xC)) <= (*(f32 *)((u8 *)(temp_v0_8) + 0xC)))) {
-                                        var_a0_2 = temp_v0_8 + 6;
-                                    }
-                                    var_v1_3 = *var_a0_2;
-                                    var_v0_3 = var_v1_3 * 2;
-                                } while (var_v1_3 != 0);
-                            }
-block_29:
-                            *var_a0_2 = temp_s5;
-                        }
-                    }
-                }
-                var_s6 += 1;
-            } while ((u32) (var_s6 & 0xFFFF) < 3U);
-            goto loop_6;
+            node->parent = id;
+            node->total = cost + (node->total - node->cost);
+            node->cost = cost;
+            pathTreeInsert(D_80135830, next);
         }
-        sp1C = 1;
+    } else {
+        pathNodeInit(work, next, id);
+        pathTreeInsert(D_80135830, next);
     }
-    temp_s3 = (*(void **)((u8 *)(D_80135830) + 0x11950));
-    temp_s5_2 = (*(s32 *)((u8 *)(D_80135830) + 0x1194C));
-    temp_s4 = (*(s32 *)((u8 *)(D_80135830) + 0x1195C));
-    if (temp_s3 != NULL) {
-        var_s1 = 0;
-        if ((s32) (*(u16 *)((u8 *)(temp_s3) + 0x26)) > 0) {
-            var_s2 = temp_s3;
-            do {
-                temp_v0_9 = unitGetRecord((*(s16 *)((u8 *)(var_s2) + 8)));
-                if ((temp_v0_9->visible != 0) && (temp_v0_9 != temp_s4) && !(temp_v0_9->flags & 4) && (unitIsState1(temp_v0_9) == 0)) {
-                    *(u8 *)(temp_s5_2 + temp_v0_9->route.slot) = 0;
-                }
-                var_s1 += 1;
-                var_s2 += 2;
-            } while (var_s1 < (s32) (*(u16 *)((u8 *)(temp_s3) + 0x26)));
-        }
-    }
-    if (sp1C == 0) {
-        return 0U;
-    }
-    meshPathBuildFromParents((PathWork *) D_80135830);
-    return (*(u16 *)((u8 *)(D_80135830) + 0x11954));
 }
-#else
-INCLUDE_ASM("span_1000", meshPathSearchRun);
-#endif
+
+/**
+ * Find the cheapest path for a unit and write it into its route.
+ * @param path not read
+ * @param from not read
+ * @param to the point to reach
+ * @param unit the unit
+ * @return the cell of the target, or 0 when there is no path
+ */
+u16 meshPathSearchRun(u8 *path, f32 *from, f32 *to, CombatUnit *unit) {
+    s32 found;
+    s32 cell;
+    u16 id, i, next;
+
+    meshPathSearchExpand(D_80135830, 0, (struct PolygonPoint *)to, 0, unit, &D_auto_80328458);
+    pathNodeInit(D_80135830, D_80135830->startCell, 0);
+    pathTreeInsert(D_80135830, D_80135830->startCell);
+    found = 0;
+    while ((id = pathTreePopMin(D_80135830)) != 0) {
+        if (id == D_80135830->goal) {
+            found = 1;
+            break;
+        }
+        cell = meshTrianglesForCell(id);
+        for (i = 0; i < 3; i++) {
+            if (((MeshCell *)cell)->corners[i].neighbor != 0) {
+                next = ((MeshCell *)cell)->corners[i].neighbor / 3;
+                if (meshCellCostClass(next) <= D_80135830->costLimit) {
+                    pathSearchVisit(D_80135830, id, next);
+                }
+            }
+        }
+    }
+    aiClearVisibleSlots(D_80135830->weights, D_80135830->unit, &D_80135830->team->own);
+    if (found) {
+        meshPathBuildFromParents(D_80135830);
+        return D_80135830->startCell;
+    }
+    return 0;
+}
 
 typedef struct PathEdge {
     u16 id, neighbor;
@@ -1029,14 +866,23 @@ typedef struct PathEdge {
     s32 spare; /* nothing reads or writes it */
 } PathEdge;
 
-#ifdef NON_MATCHING
+/**
+ * Pick the edges a straight line enters and leaves a cell by, or the next best open ones.
+ * @param id the cell
+ * @param point the point the line leads to
+ * @param checkFirst nonzero when the first edge has to be open
+ * @param checkSecond nonzero when the second edge has to be open
+ * @param first where the first edge goes
+ * @param second where the second edge goes
+ * @return 1 when both edges were found, else 0
+ */
 s32 meshPathFindCrossingEdge(u16 id, f32 *point, s32 checkFirst, s32 checkSecond, u16 *first, u16 *second) {
     PathEdge edges[3];
     s32 cell = meshTrianglesForCell(id);
     s32 firstFound = 0;
+    s32 secondFound = 0;
     f32 a = 16000.0f;
     f32 b = 0.01f;
-    s32 secondFound = 0;
     u16 left = 0, right = 0;
     u16 i, other;
 
@@ -1049,7 +895,7 @@ s32 meshPathFindCrossingEdge(u16 id, f32 *point, s32 checkFirst, s32 checkSecond
         PathEdge *edge = &edges[i];
         u16 id3 = id * 3 + i;
         s32 open = 0;
-        u16 neighbor = ((MeshCorner *)cell)[i].neighbor;
+        u16 neighbor = ((MeshCell *)cell)->corners[i].neighbor;
 
         edge->id = id3;
         edge->neighbor = neighbor;
@@ -1088,9 +934,6 @@ s32 meshPathFindCrossingEdge(u16 id, f32 *point, s32 checkFirst, s32 checkSecond
     }
     return firstFound & secondFound;
 }
-#else
-INCLUDE_ASM("span_1000", meshPathFindCrossingEdge);
-#endif
 
 /**
  * Fill a path with the edges a straight line to the target crosses, for the next three cells.
@@ -1126,22 +969,27 @@ void meshSelectCell(u16 arg0) {
     meshCellCentroid((const struct MeshCorner *)temp_v0, &D_80328450);
 }
 
-#ifdef NON_MATCHING
-s32 meshFindNearestCell(f32 *point) {
+/**
+ * Find the open cell whose center is nearest to a point.
+ * @param point the ground point
+ * @return the cell
+ */
+u16 meshFindNearestCell(f32 *point) {
     u16 best = 16000;
-    u16 result = 0;
+    f32 result = 0.0f;
     u16 id, i;
     f32 center[2];
     f32 distance;
-    MeshCorner *cell;
+    s32 cell;
     struct PolygonPoint *vertex;
 
     for (id = 1; id < D_80135834->cellCount; id++) {
         if (!meshCellEnabled(id)) {
-            cell = (MeshCorner *)meshTrianglesForCell(id);
-            center[0] = center[1] = 0.0f;
+            cell = meshTrianglesForCell(id);
+            center[1] = 0.0f;
+            center[0] = 0.0f;
             for (i = 0; i < 3; i++) {
-                vertex = &D_80135834->vertices[cell[i].vertex];
+                vertex = &D_80135834->vertices[((MeshCell *)cell)->corners[i].vertex];
                 center[1] += vertex->x;
                 center[0] += vertex->y;
             }
@@ -1149,7 +997,7 @@ s32 meshFindNearestCell(f32 *point) {
             center[0] /= 3.0f;
             distance = pointDistanceApprox(point, center);
             if (distance < best) {
-                best = (u16)distance;
+                best = distance;
                 result = id;
             }
         }
@@ -1159,50 +1007,28 @@ s32 meshFindNearestCell(f32 *point) {
 
 #include "game/mapped_calls.h"
 
-s32 meshCellFirstBlockedEdge(s32 arg0) {
-    MeshCorner *triangles = (MeshCorner *)meshTrianglesForCell(arg0 & 0xFFFF);
-    s32 edge = 0;
-    s32 i;
+#ifdef NON_MATCHING
+inline u16 meshCellFirstBlockedEdge(u16 cell) {
+    s32 corners = meshTrianglesForCell(cell);
+    u16 edge = 0;
+    u16 i;
 
-    for (i = 0; (u16)i < 3; i++) {
-        u16 value = triangles[(u16)i].neighbor;
-
-        if (value) {
-            if (!(meshCellEnabled((value / 3) & 0xFFFF) & 0xFF)) {
-                edge = i + (arg0 & 0xFFFF) * 3;
-                break;
-            }
+    for (i = 0; i < 3; i++) {
+        if (((MeshCell *)corners)->corners[i].neighbor != 0 && !meshCellEnabled(((MeshCell *)corners)->corners[i].neighbor / 3)) {
+            edge = cell * 3 + i;
+            break;
         }
     }
-    if ((edge & 0xFFFF) == 0) {
-        edge = (arg0 & 0xFFFF) * 3;
+    if (edge == 0) {
+        edge = cell * 3;
     }
-    return edge & 0xFFFF;
+    return edge;
 }
 
-s32 meshCountOpenTrianglesNearPoint(void *point) {
-    s32 cell = meshFindNearestCell(point);
-    MeshCorner *triangles = (MeshCorner *)meshTrianglesForCell(cell & 0xFFFF);
-    s32 edge = 0;
-    s32 i;
-
-    for (i = 0; (u16)i < 3; i++) {
-        u16 value = triangles[(u16)i].neighbor;
-
-        if (value) {
-            if (!(meshCellEnabled((value / 3) & 0xFFFF) & 0xFF)) {
-                edge = i + (cell & 0xFFFF) * 3;
-                break;
-            }
-        }
-    }
-    if ((edge & 0xFFFF) == 0) {
-        edge = (cell & 0xFFFF) * 3;
-    }
-    return edge & 0xFFFF;
+u16 meshCountOpenTrianglesNearPoint(f32 *point) {
+    return meshCellFirstBlockedEdge(meshFindNearestCell(point));
 }
 #else
-INCLUDE_ASM("span_1000", meshFindNearestCell);
 INCLUDE_ASM("span_1000", meshCellFirstBlockedEdge);
 INCLUDE_ASM("span_1000", meshCountOpenTrianglesNearPoint);
 #endif

@@ -366,7 +366,7 @@ void aiUnitRunPathStep(CombatUnit *unit)
 }
 
 #ifdef NON_MATCHING
-s8 meshPathSearchRun(u8 *, f32 *, f32 *, CombatUnit *);
+u16 meshPathSearchRun(u8 *path, f32 *from, f32 *to, struct CombatUnit *unit);
 f32 floatGetConstant4E4();
 #include "game/navigation_data.h"
 

@@ -1410,7 +1410,6 @@ void audioCheckFrameLength(AudioFrameInfo *frame);
 
 extern s32 pakCheckIdPageB(OSPfs *pfs);
 
-extern DrawGroup *D_801C0840[][32];
 extern void frameLoadProjectionMain(void *view, u16 perspNorm);
 extern void gfxAppendMatrixAddressList0(u32 address, s32 params);
 extern void frameCopyCommands(u32 count, const Gfx *commands);

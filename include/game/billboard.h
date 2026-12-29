@@ -2,6 +2,7 @@
 #define GAME_BILLBOARD_H
 
 #include <ultra64.h>
+#include "shared/bt_gfx.h"
 
 typedef struct BillboardItem {
     s32 commands;
@@ -18,8 +19,17 @@ typedef struct BillboardGroup {
     struct BillboardGroup *next;
 } BillboardGroup;
 
-extern BillboardItem D_auto_801C0BC0[256];
-extern BillboardGroup D_auto_801C2BC0[32];
-extern BillboardGroup *D_auto_801C2EC0[][32];
+/* What a frame draws. Models are grouped by display list and billboards by picture; the heads hold the first group of each hash value for
+ * each layer. */
+typedef struct DrawQueues {
+    DrawItem items[2048];
+    DrawGroup groups[300];
+    DrawGroup *heads[7][32];
+    BillboardItem billboardItems[256];
+    BillboardGroup billboardGroups[32];
+    BillboardGroup *billboardHeads[1][32];
+} DrawQueues;
+
+extern DrawQueues D_801B6C20;
 
 #endif

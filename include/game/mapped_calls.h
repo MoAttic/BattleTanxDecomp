@@ -63,7 +63,7 @@ void cartWaitCommandDone(void);
 void controllerInitBindings();
 s32 historyQueueDropOldest(U16HistoryQueue *queue, u16 amount);
 void historyTruncate(U16HistoryQueue *data, u16 length);
-s32 meshFindNearestCell();
+u16 meshFindNearestCell(f32 *point);
 void *unitFindNearestShotKind1A(struct CombatUnit *unit);
 void unitClearTurnStateFull();
 void followSelectionUpdate(void *data);
@@ -96,8 +96,7 @@ Gfx *frameBuildFillCommands(void *slot, Gfx *commands);
 void *frameFinishAndSendTask(s32 *arg0, void *arg1);
 void colorSet801257F0(u8 arg0, u8 arg1, u8 arg2, u8 arg3, u8 arg4);
 void colorTableSetRgba(u8 arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4);
-s32 drawGroupAddItem(Gfx *key, Gfx *list, void *view, void *fixed, Gfx *commands,
-                  s32 player, s32 layer);
+s32 drawGroupAddItem(Gfx *key, Gfx *list, struct ViewMatrix *matrix, void *fixed, Gfx *commands, s32 player, s32 layer);
 s32 billboardGroupAddItem(u32 key, s32 commands, void *position, f32 scaleX, f32 scaleY,
                   u16 angle, s32 player, s32 layer);
 s32 frameBuildViewMatrices();

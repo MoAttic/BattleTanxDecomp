@@ -18,10 +18,13 @@ void forwardCallEC644(void);
 
 /* code_800ddc60 */
 void bufferClearBB8(void);
-void meshPathSearchExpand(void *arg0, s32 unused1, void *arg2, s32 unused3, void *arg4, s32 arg5);
+struct PathWork;
+struct PolygonPoint;
+struct CombatUnit;
+void meshPathSearchExpand(struct PathWork *work, s32 unused1, struct PolygonPoint *from, s32 unused3, struct CombatUnit *unit, u8 *weights);
 
 /* code_800df214 */
-u16 meshPathSearchRun(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
+u16 meshPathSearchRun(u8 *path, f32 *from, f32 *to, struct CombatUnit *unit);
 void meshSelectCell(u16 arg0);
 void meshSetField20(s32 arg0);
 

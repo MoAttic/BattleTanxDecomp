@@ -1,3 +1,4 @@
+#include "game/billboard.h"
 #include "game/unit_actions.h"
 #include "game/scene_records.h"
 #include "game/model_calls.h"
@@ -1235,7 +1236,7 @@ void colorTableSetRgba(u8 arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4) {
 }
 
 unsigned char *bufferD801B6C20Get(void) {
-    return (unsigned char *)D_801B6C20;
+    return (unsigned char *)&D_801B6C20;
 }
 
 /*
@@ -1259,8 +1260,8 @@ void frameResetScratchBuffers(void) {
     D_801B6C14 = 0;
     D_801B6C18 = 0;
     D_801B6C1C = 0;
-    bzero(D_801C0840, 0x380);
-    bzero(D_801C0840[0x4D], 0x80);
+    bzero(D_801B6C20.heads, sizeof(D_801B6C20.heads));
+    bzero(D_801B6C20.billboardHeads, sizeof(D_801B6C20.billboardHeads));
     D_80125800 = 0;
     D_80125802 = (D_80125802 + 1) % 3;
 }
@@ -1283,48 +1284,59 @@ Gfx *gfxCopyListWithBranch(Gfx *src, s32 count, Gfx *next) {
     }
 }
 
-#ifdef NON_MATCHING
-s32 drawGroupAddItem(Gfx *key, Gfx *list, void *view, void *fixed, Gfx *commands,
-                  s32 player, s32 layer) {
+/**
+ * Queue one draw of a display list, grouped with the other draws of that list.
+ * @param key the display list that sets the picture up
+ * @param list the display list to draw
+ * @param matrix the matrix, packed on its first use, or NULL
+ * @param fixed the packed matrix when matrix is NULL
+ * @param commands commands to run first, or NULL
+ * @param player which view
+ * @param layer the draw layer
+ * @return 0, or -1 when a table is full
+ */
+s32 drawGroupAddItem(Gfx *key, Gfx *list, ViewMatrix *matrix, void *fixed, Gfx *commands,
+                     s32 player, s32 layer) {
     FrameSlot *slot = frameCurrentSlot();
     FrameState *state = frameListsOffsetD8Get();
-    ViewMatrix *matrix = view;
-    DrawGroup **head;
     DrawGroup *group;
     DrawItem *item;
     u32 bucket;
 
-    if (matrix) {
-        if (!matrix->fixed) {
+    if (matrix != NULL) {
+        if (matrix->fixed == NULL) {
             if ((u32)state->matrices >= slot->heap.matrices + 0xC000) {
                 return -1;
             }
             matrixPackFixed(matrix, state->matrices);
-            matrix->fixed = state->matrices++;
+            matrix->fixed = state->matrices;
+            state->matrices++;
         }
         fixed = matrix->fixed;
     }
     bucket = (((u32)key >> 2) * 17) & 31;
-    head = &D_801C0840[layer][bucket];
-    group = *head;
-    while (group && group->displayList != key) {
-        group = group->next;
+    for (group = D_801B6C20.heads[layer][bucket]; group != NULL; group = group->next) {
+        if (group->displayList == key) {
+            break;
+        }
     }
-    if (!group) {
+    if (group == NULL) {
         if (D_801B6C14 == 300) {
             return -1;
         }
-        group = &D_auto_801BEC20[D_801B6C14++];
-        group->next = *head;
-        *head = group;
+        group = &D_801B6C20.groups[D_801B6C14++];
+        group->next = D_801B6C20.heads[layer][bucket];
+        D_801B6C20.heads[layer][bucket] = group;
         group->displayList = key;
-        group->perPlayer[0] = group->perPlayer[1] = 0;
-        group->perPlayer[2] = group->perPlayer[3] = 0;
+        group->perPlayer[0] = NULL;
+        group->perPlayer[1] = NULL;
+        group->perPlayer[2] = NULL;
+        group->perPlayer[3] = NULL;
     }
     if (D_801B6C10 == 2048) {
         return -1;
     }
-    item = &D_801B6C20[D_801B6C10++];
+    item = &D_801B6C20.items[D_801B6C10++];
     item->next = group->perPlayer[player];
     group->perPlayer[player] = item;
     item->displayList = list;
@@ -1333,48 +1345,52 @@ s32 drawGroupAddItem(Gfx *key, Gfx *list, void *view, void *fixed, Gfx *commands
     return 0;
 }
 
-#include "game/billboard.h"
-
+/**
+ * Queue one billboard, grouped with the others of its picture.
+ * @param key the display list that sets the picture up
+ * @param commands the display list to draw
+ * @param position where it stands
+ * @param scaleX the width scale
+ * @param scaleY the height scale
+ * @param angle the angle around the line of sight
+ * @param player which view
+ * @param layer the draw layer
+ * @return 0, or -1 when a table is full
+ */
 s32 billboardGroupAddItem(u32 key, s32 commands, void *position, f32 scaleX, f32 scaleY,
-                  u16 angle, s32 player, s32 layer) {
+                          u16 angle, s32 player, s32 layer) {
     u32 bucket = ((key >> 2) * 17) & 31;
-    BillboardGroup **head = &D_auto_801C2EC0[layer][bucket];
-    BillboardGroup *group = *head;
+    BillboardGroup *group;
     BillboardItem *item;
-    f32 *coords = position;
 
-    while (group && group->key != key) {
-        group = group->next;
+    for (group = D_801B6C20.billboardHeads[layer][bucket]; group != NULL; group = group->next) {
+        if (group->key == key) {
+            break;
+        }
     }
-    if (!group) {
+    if (group == NULL) {
         if (D_801B6C1C == 32) {
             return -1;
         }
-        group = &D_auto_801C2BC0[D_801B6C1C++];
-        group->next = *head;
-        *head = group;
+        group = &D_801B6C20.billboardGroups[D_801B6C1C++];
+        group->next = D_801B6C20.billboardHeads[layer][bucket];
+        D_801B6C20.billboardHeads[layer][bucket] = group;
         group->key = key;
         bzero(group->perPlayer, sizeof(group->perPlayer));
     }
     if (D_801B6C18 == 256) {
         return -1;
     }
-    item = &D_auto_801C0BC0[D_801B6C18++];
+    item = &D_801B6C20.billboardItems[D_801B6C18++];
     item->next = group->perPlayer[player];
     group->perPlayer[player] = item;
-    item->position[0] = coords[0];
-    item->position[1] = coords[1];
-    item->position[2] = coords[2];
+    *(Vec3f *)item->position = *(Vec3f *)position;
     item->scaleX = scaleX;
     item->scaleY = scaleY;
     item->angle = angle;
     item->commands = commands;
     return 0;
 }
-#else
-INCLUDE_ASM("span_1000", drawGroupAddItem);
-INCLUDE_ASM("span_1000", billboardGroupAddItem);
-#endif
 
 #include "game/sys_80076000.h"
 #include "span_1000/code_8007eba0.h"
@@ -1394,7 +1410,7 @@ inline void drawLayerRenderGroups(s32 layer, ViewMatrix *views, u16 *perspNorms)
     lastMatrix = 0;
     playerCount = gameModeGet();
     for (bucketIndex = 0; bucketIndex < 32; bucketIndex++) {
-        for (group = D_801C0840[layer][bucketIndex]; group != 0; group = group->next) {
+        for (group = D_801B6C20.heads[layer][bucketIndex]; group != 0; group = group->next) {
             lastCommands = 0;
             frameCallList0(group->displayList);
             for (player = 0; player < playerCount; player++) {
@@ -1435,7 +1451,7 @@ void billboardGroupsRender(s32 bucket, void *matrices, u16 *indices) {
     s32 i, player;
 
     for (i = 0; i < 32; i++) {
-        for (group = D_auto_801C2EC0[bucket][i]; group; group = group->next) {
+        for (group = D_801B6C20.billboardHeads[bucket][i]; group; group = group->next) {
             frameCallList0((Gfx *)group->key);
             for (player = 0; player < count; player++) {
                 for (item = group->perPlayer[player]; item; item = item->next) {
@@ -1596,7 +1612,7 @@ s32 frameBuildViewMatrices(void) {
     sp1C = 0;
     sp24 = gameModeGet();
     sp2C = 0;
-    sp134 = D_801C0840;
+    sp134 = D_801B6C20.heads;
     do {
         var_s2_2 = sp134[0][0];
         var_v1 = &sp134[0][1];

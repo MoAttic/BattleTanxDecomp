@@ -541,98 +541,91 @@ void tableInsertDefaultLimit(void *table, s32 model, s32 view, s32 fixed, s32 la
     sceneQueueModelPartsForViews(table, model, view, fixed, layer, frame, source, count, 0xF);
 }
 
-#ifdef NON_MATCHING
-void sceneQueueSphereForVisibleViews(void *arg0, s32 arg1, void *arg2, s32 arg3, f32 arg4, f32 arg5, u16 arg6, Gfx *arg7, s32 arg8, f32 arg9) {
-    u16 sp2E;
-    Gfx *temp_s4;
-    SceneCamera *temp_a3;
-    f32 temp_f0;
-    f32 temp_f12;
-    f32 temp_f14;
-    f32 temp_f2;
-    s32 temp_a0;
-    s32 temp_v0;
-    s32 var_s0;
-    s32 var_s0_2;
-    s32 var_s0_3;
-    s32 var_s1;
-    s32 var_s1_2;
-    s32 var_s1_3;
-    s32 var_s2;
-    s32 var_v0;
-    s32 var_v0_2;
-    s32 var_v0_3;
-    void *temp_a2;
-    void *temp_s2;
+/**
+ * Queue the parts of a model that always face the camera, for some views.
+ * @param level the scene
+ * @param model which model, or -1 for none
+ * @param point where it stands
+ * @param layer the draw layer
+ * @param scaleX the width scale
+ * @param scaleY the height scale
+ * @param angle the angle around the line of sight
+ * @param commands the commands to run before the part, copied in front of it
+ * @param count how many commands
+ * @param mask one bit for each view
+ */
+static inline void sceneQueueBillboardParts(Scene *level, s32 model, f32 *point, s32 layer, f32 scaleX, f32 scaleY, u16 angle,
+                                            Gfx *commands, s32 count, u8 mask) {
+    s32 view, i;
+    SceneModelRef *ref;
+    SceneModelRange *group;
+    PointZX center;
+    Gfx *list;
+    SceneModelPart *part;
 
-    var_s2 = 0;
-    sp2E = arg6;
-    temp_v0 = gameModeGet();
-    var_s0 = 0;
-    if (temp_v0 > 0) {
-        var_s1 = 0x584;
-        do {
-            temp_f12 = (*(f32 *)((u8 *)(arg2) + 0));
-            temp_a3 = arg0 + var_s1;
-            temp_f0 = temp_a3->x - temp_f12;
-            temp_f14 = (*(f32 *)((u8 *)(arg2) + 8));
-            temp_f2 = temp_a3->z - temp_f14;
-            var_v0 = 0;
-            if (((temp_f0 * temp_f0) + (temp_f2 * temp_f2)) < (f32) D_801C9174) {
-                var_v0 = 1;
-            }
-            if ((var_v0 != 0) && (sceneViewSphereIsCulled(temp_f12, temp_f14, arg9, temp_a3) == 0)) {
-                var_s2 |= 1 << var_s0;
-            }
-            var_s0 += 1;
-            var_s1 += 0x2C;
-        } while (var_s0 < temp_v0);
+    if (model == -1) {
+        return;
     }
-    temp_a0 = var_s2 & 0xFF;
-    if ((temp_a0 != 0) && (arg1 != -1)) {
-        temp_s2 = (*(s32 *)((u8 *)(arg0) + 0x574)) + ((*(u16 *)((u8 *)(((*(s32 *)((u8 *)(arg0) + 0x570)) + (arg1 * 0xC))) + 2)) * 4);
-        if (arg8 > 0) {
-            var_s1_2 = 0;
-            if ((s32) (*(u8 *)((u8 *)(temp_s2) + 0)) > 0) {
-loop_13:
-                var_s0_2 = 0;
-                temp_s4 = gfxCopyListWithBranch(arg7, arg8, (*(s32 *)((u8 *)(arg0) + 0x580)) + ((*(s32 *)((u8 *)(((*(s32 *)((u8 *)(arg0) + 0x578)) + (((*(u16 *)((u8 *)(temp_s2) + 2)) + var_s1_2) * 0xC))) + 4)) * 8));
-                var_v0_2 = temp_a0 >> 0;
-                do {
-                    if (var_v0_2 & 1) {
-                        billboardGroupAddItem((*(s32 *)((u8 *)(arg0) + 0x57C)) + (*(s32 *)((*(s32 *)((u8 *)(arg0) + 0x578)) + (((*(u16 *)((u8 *)(temp_s2) + 2)) + var_s1_2) * 0xC)) * 8), temp_s4, arg2, arg4, arg5, (s32) sp2E, var_s0_2, arg3);
-                    }
-                    var_s0_2 += 1;
-                    var_v0_2 = temp_a0 >> var_s0_2;
-                } while (var_s0_2 < 4);
-                var_s1_2 += 1;
-                if (var_s1_2 < (s32) (*(u8 *)((u8 *)(temp_s2) + 0))) {
-                    goto loop_13;
+    ref = &level->modelRefs[model];
+    center.x = point[0];
+    center.z = point[2];
+    group = &level->modelGroups[ref->first];
+    if (count > 0) {
+        for (i = 0; i < group->count; i++) {
+            part = &level->modelParts[group->first + i];
+            list = gfxCopyListWithBranch(commands, count, &((Gfx *)level->parts)[part->part]);
+            for (view = 0; view < 4; view++) {
+                if ((mask >> view) & 1) {
+                    part = &level->modelParts[group->first + i];
+                    billboardGroupAddItem((u32)&((Gfx *)level->frames)[part->frame], (s32)list, point, scaleX, scaleY, angle, view, layer);
                 }
             }
-        } else {
-            var_s0_3 = 0;
-            var_v0_3 = temp_a0 >> 0;
-            do {
-                if (var_v0_3 & 1) {
-                    var_s1_3 = 0;
-                    if ((s32) (*(u8 *)((u8 *)(temp_s2) + 0)) > 0) {
-                        do {
-                            temp_a2 = (*(s32 *)((u8 *)(arg0) + 0x578)) + (((*(u16 *)((u8 *)(temp_s2) + 2)) + var_s1_3) * 0xC);
-                            billboardGroupAddItem((*(s32 *)((u8 *)(arg0) + 0x57C)) + ((*(s32 *)((u8 *)(temp_a2) + 0)) * 8), (*(s32 *)((u8 *)(arg0) + 0x580)) + ((*(s32 *)((u8 *)(temp_a2) + 4)) * 8), arg2, arg4, arg5, (s32) sp2E, var_s0_3, arg3);
-                            var_s1_3 += 1;
-                        } while (var_s1_3 < (s32) (*(u8 *)((u8 *)(temp_s2) + 0)));
-                    }
+        }
+    } else {
+        for (view = 0; view < 4; view++) {
+            if ((mask >> view) & 1) {
+                for (i = 0; i < group->count; i++) {
+                    part = &level->modelParts[group->first + i];
+                    billboardGroupAddItem((u32)&((Gfx *)level->frames)[part->frame], (s32)&((Gfx *)level->parts)[part->part], point, scaleX,
+                                          scaleY, angle, view, layer);
                 }
-                var_s0_3 += 1;
-                var_v0_3 = temp_a0 >> var_s0_3;
-            } while (var_s0_3 < 4);
+            }
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", sceneQueueSphereForVisibleViews);
-#endif
+
+/**
+ * Queue a model that always faces the camera for each view that sees its sphere.
+ * @param scene the scene
+ * @param model which model, or -1 for none
+ * @param point where it stands
+ * @param layer the draw layer
+ * @param scaleX the width scale
+ * @param scaleY the height scale
+ * @param angle the angle around the line of sight
+ * @param commands commands to copy in front of each part
+ * @param count how many commands
+ * @param radius the radius of the sphere |
+ */
+void sceneQueueSphereForVisibleViews(void *scene, s32 model, void *point, s32 layer, f32 scaleX, f32 scaleY, u16 angle, Gfx *commands, s32 count, f32 radius) {
+    u8 mask = 0;
+    s32 views = gameModeGet();
+    s32 i;
+    SceneCamera *view;
+    f32 x, z;
+
+    for (i = 0; i < views; i++) {
+        x = ((f32 *)point)[0];
+        z = ((f32 *)point)[2];
+        view = &((Scene *)scene)->views[i];
+        if (levelPointInRadius(x, z, view) && sceneViewSphereIsCulled(x, z, radius, view) == 0) {
+            mask |= 1 << i;
+        }
+    }
+    if ((u8)mask) {
+        sceneQueueBillboardParts(scene, model, point, layer, scaleX, scaleY, angle, commands, count, mask);
+    }
+}
 #include "shared/bt_gfx.h"
 #include "game/sys_80076000.h"
 void gfxRelocateVertexCommands(Gfx *list, s32 count, s32 offset) {

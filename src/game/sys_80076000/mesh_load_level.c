@@ -60,7 +60,7 @@ void meshSetField20(s32);
 void noopStub800E5198(void);
 void unitHandlerEmptyB(void);
 void meshSelectCell(u16);
-s32 meshFindNearestCell(f32 *);
+u16 meshFindNearestCell(f32 *point);
 void bufferClearBB8(void);
 
 /**
