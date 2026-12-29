@@ -111,7 +111,8 @@ void sequenceDamageHandleEvent(void *, struct EffectContact *, void *, s32 *);
 s32 quadContainsPoint(f32 *arg0, f32 *arg1);
 s32 unitSpawnDeathEffectSlot(s32 arg0, void *arg1);
 s32 unitHandleKilled();
-void unitSpawnDeathEffect(s16 arg0, u16 arg1, void *arg2, s32 arg3, u8 arg4, u8 arg5, u8 arg6);
+struct PlacementSpot;
+void unitSpawnDeathEffect(s16 id, u16 player, struct PlacementSpot *spot, s32 kind, u8 role, u8 held, u8 silent);
 s32 unitRouteSelectNextA(s16 *arg0);
 s32 unitRouteSelectNextB();
 void playerRecordAddScore();
@@ -159,7 +160,6 @@ void effectSpawnKind18(struct EffectHeader *owner, struct Vec3f *position, u16 a
 void effectSpawnKind19(u8 red, u8 green, u8 blue, s32 frameLimit, s32 player);
 s32 hudDrawAll();
 void textSetScale(f32 arg0, f32 arg1);
-s32 spatialCollectInRadius();
 s32 spatialRayCast();
 struct QueryBox;
 s32 spatialRayCastBoxSweep(f32 *, f32 *, struct QueryBox *, f32 *, f32 *);

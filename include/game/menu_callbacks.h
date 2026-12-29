@@ -6,8 +6,10 @@
 #include "game/cart_boot.h"
 #include "span_1000/code_800aa098.h"
 
+#include "game/screen_data.h"
+
 typedef void (*MenuCallback)();
-extern MenuCallback D_auto_80327620[21], D_auto_80327678[21];
+extern MenuCallback D_auto_80327678[21];
 extern u8 *D_auto_801B4AA4, *D_auto_80327618, *D_auto_8032761C;
 extern s32 D_auto_80327610, D_auto_80327674, D_auto_803276CC;
 extern u8 D_auto_B02E2CD0;

@@ -28,7 +28,6 @@ extern f64 D_800728B0;
 extern f64 D_80072908;
 extern f32 D_80072DD0;
 extern s32 D_auto_801B4AD4;
-extern f32 D_800755B0;
 extern f32 D_80125F94[];
 extern f32 D_802D8150;
 extern f32 D_802D8154;

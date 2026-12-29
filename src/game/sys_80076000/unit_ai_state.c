@@ -167,82 +167,62 @@ void unitClearPairingsFor(s16 unitId) {
     }
 }
 #ifdef NON_MATCHING
-void unitInitAiState(s16 arg0, s32 arg1, s8 arg2) {
-    f32 sp18[20];
-    s32 sp68;
-    CombatUnit *temp_v0;
-    PlayerRecord *temp_s0_3;
-    PlayerRecord *temp_s3;
-    f32 temp_f20;
-    f32 temp_f22;
-    f32 temp_f24;
-    f32 temp_f24_2;
-    s32 temp_v0_2;
-    s32 var_v0;
-    s32 var_v1;
-    void *temp_s0;
-    void *temp_s0_2;
-    void *temp_s1;
+void unitInitAiState(s16 id, s32 engaged, s8 role) {
+    PointZX point;
+    ViewMatrix matrix;
+    s32 delta;
+    CombatUnit *unit = unitGetRecord(id);
+    UnitAi *ai = (UnitAi *)&unit->selection;
+    PlayerRecord *player = playerGetRecord(unit->player);
+    s32 tick;
+    u16 i;
 
-    temp_v0 = unitGetRecord(arg0);
-    temp_s1 = temp_v0 + 0x9C;
-    temp_s3 = playerGetRecord((u16) temp_v0->player);
-    temp_v0->mode = 3;
-    temp_v0->collisionMask = 0x10;
-    temp_s0 = temp_s1 + 0x30;
-    temp_v0->selection.mode = 0;
-    (*(s32 *)((u8 *)(temp_s1) + 4)) = 0;
-    (*(s32 *)((u8 *)(temp_s1) + 0x18)) = 0;
-    (*(s32 *)((u8 *)(temp_s1) + 0x1C)) = 0;
-    slotClear(temp_s0);
-    if (temp_v0->flags & 0x8000) {
-        callbackStackPush(temp_s0, 0x1C);
+    unit->mode = 3;
+    unit->collisionMask = 0x10;
+    ai->selection.mode = 0;
+    ai->selection.target = NULL;
+    ai->secondary.mode = 0;
+    ai->secondary.target = NULL;
+    slotClear((s32 *)&ai->routines);
+    if (unit->flags & 0x8000) {
+        callbackStackPush(&ai->routines, 0x1C);
     }
-    var_v1 = 0;
-    var_v0 = 0 & 0xFFFF;
-    do {
-        (*(s32 *)((u8 *)(((var_v0 * 4) + temp_s1)) + 0x70)) = 0;
-        var_v1 += 1;
-        var_v0 = var_v1 & 0xFFFF;
-    } while ((u32) (var_v1 & 0xFFFF) < 0xAU);
-    temp_f24 = temp_s3->aggressiveness;
-    temp_f20 = 0.6f;
-    temp_s0_2 = temp_s1 + 0x98;
-    temp_f22 = 0.4f;
-    (*(f32 *)((u8 *)(temp_s1) + 0x70)) = (f32) ((temp_f24 * temp_f20) + (randomFloatAveraged() * temp_f22));
-    temp_f24_2 = temp_s3->intelligence;
-    (*(f32 *)((u8 *)(temp_s1) + 0x74)) = (f32) ((temp_f24_2 * temp_f20) + (randomFloatAveraged() * temp_f22));
-    historyInitBuffer(temp_s0_2);
-    searchResultReset(temp_s1 + 0x298);
-    sp18[1] = temp_v0->position[0];
-    sp18[0] = temp_v0->position[0];
-    (*(s16 *)((u8 *)(temp_s1) + 0x2AA)) = meshPathHistoryRebuild(temp_s0_2, &sp18[0]);
-    historyTruncate(temp_s0_2, 0U);
-    (*(s32 *)((u8 *)(temp_s1) + 0x2B0)) = 0;
-    (*(s8 *)((u8 *)(temp_s1) + 0x2B5)) = 0;
-    (*(s8 *)((u8 *)(temp_s1) + 0x2B8)) = (s8) arg0;
-    (*(s8 *)((u8 *)(temp_s1) + 0x2B9)) = 0;
-    (*(s8 *)((u8 *)(temp_s1) + 0x2BA)) = 1;
-    if (!(temp_v0->flags & 4)) {
-        (*(s8 *)((u8 *)(temp_s1) + 0x2BB)) = arg2;
+    for (i = 0; i < 10; i++) {
+        ai->aiParams[i] = 0.0f;
+    }
+    ai->aiParams[0] = player->aggressiveness * 0.6f + randomFloatAveraged() * 0.4f;
+    ai->aiParams[1] = player->intelligence * 0.6f + randomFloatAveraged() * 0.4f;
+    historyInitBuffer((struct InlineBuffer *)ai->path);
+    searchResultReset(&ai->route);
+    point.x = unit->position[0];
+    point.z = unit->position[0];
+    ai->route.slot = meshPathHistoryRebuild((U16HistoryQueue *)ai->path, (struct PolygonPoint *)&point);
+    historyTruncate((U16HistoryQueue *)ai->path, 0);
+    ai->tracked = NULL;
+    ai->contactPause[0] = 0;
+    ai->rosterIndex = id;
+    ai->alwaysZero = 0;
+    ai->selectionActive = 1;
+    if (unit->flags & 4) {
+        ai->role = 0;
+        player = playerGetRecord(unit->player);
+        unitComputeHeadingErrors(unit, &unit->railX, NULL, &delta, 0);
+        player->facesRailEnd = delta <= 0x7FFF;
     } else {
-        (*(s8 *)((u8 *)(temp_s1) + 0x2BB)) = 0;
-        temp_s0_3 = playerGetRecord((u16) temp_v0->player);
-        unitComputeHeadingErrors(temp_v0, temp_v0 + 0x4D0, NULL, &sp68, 0);
-        temp_s0_3->facesRailEnd = sp68 <= 0x7FFF;
+        ai->role = role;
     }
-    (*(s8 *)((u8 *)(temp_s1) + 0x2BD)) = 0xFF;
-    (*(s8 *)((u8 *)(temp_s1) + 0x2BE)) = 1;
-    (*(s8 *)((u8 *)(temp_s1) + 0x2BC)) = 0;
-    (*(s8 *)((u8 *)(temp_s1) + 0x2BF)) = 0;
-    (*(s16 *)((u8 *)(temp_s1) + 0x2C0)) = 0;
-    (*(s16 *)((u8 *)(temp_s1) + 0x2C2)) = 0x546;
-    temp_v0_2 = gameGetTick();
-    (*(s32 *)((u8 *)(temp_s1) + 0x2C4)) = 0;
-    (*(s32 *)((u8 *)(temp_s1) + 0x2C8)) = temp_v0_2;
-    (*(s32 *)((u8 *)(temp_s1) + 0x2CC)) = temp_v0_2;
-    (*(s32 *)((u8 *)(temp_s1) + 0x2D0)) = 0;
-    unitSetModeFromVisibility(temp_v0, arg1);
+    ai->nearestMember = 0xFF;
+    ai->startsFromGoal = 1;
+    ai->tracking = 0;
+    ai->pathFound = 0;
+    ai->threshold = 0;
+    ai->status = 1350;
+    tick = gameGetTick();
+    ai->deadline = 0;
+    ai->startTick = tick;
+    ai->obstacleTick = tick;
+    ai->strandedUntil = 0;
+    unitSetModeFromVisibility(unit, engaged);
     aiFlagAllPlayers();
 }
 #else

@@ -139,16 +139,16 @@ s32 aiOpSetMode2(struct AiUnitContext *arg0) {
 
 
 s32 aiOpSetSelectionFlag(struct AiUnitContext *context) {
-    u8 *state = context->selection;
+    UnitAi *ai = (UnitAi *)context->selection;
 
-    state[0x2BA] = 1;
+    ai->selectionActive = 1;
     return -1;
 }
 
 s32 aiOpClearSelectionFlag(struct AiUnitContext *context) {
-    u8 *state = context->selection;
+    UnitAi *ai = (UnitAi *)context->selection;
 
-    state[0x2BA] = 0;
+    ai->selectionActive = 0;
     return -1;
 }
 s32 aiOpClearUnitChildValue18(struct AiUnitContext *arg0) {

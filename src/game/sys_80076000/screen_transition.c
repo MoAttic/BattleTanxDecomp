@@ -48,189 +48,82 @@ void screenTransitionSetup(s32 previous, s32 next) {
     }
 }
 
-#ifdef NON_MATCHING
 #include "game/screen_data.h"
 
-void screenTransitionRunFrame(s32 previous, s32 next) {
-    s32 sp14;
-    void *sp1C;
-    ScreenCallback *sp24;
-    Gfx *temp_a0;
-    Gfx *temp_v1;
-    s32 temp_s0;
-    s32 temp_v0;
-    s32 temp_v1_2;
-    s32 var_a1;
-    s32 var_a2;
-    s32 var_s0;
-    s32 var_s1;
-    s32 var_v0;
-    s32 var_v0_2;
-    s32 var_v0_3;
-    u32 temp_s3;
-    u32 temp_s4;
-    u8 *var_v0_4;
-    u8 *var_v0_5;
-    u8 *var_v1;
-    u8 *var_v1_2;
+/**
+ * Make one of the five screen buffers the one that is drawn from.
+ * @param index which buffer |
+ */
+static inline void screenSelectBuffer(u32 index) {
+    switch (index) {
+    case 0:
+        D_803275F0.mode = 0;
+        D_803275F0.cur = D_803275F0.tbl[0];
+        break;
+    case 1:
+        D_803275F0.mode = 1;
+        D_803275F0.cur = D_803275F0.tbl[1];
+        break;
+    case 2:
+        D_803275F0.mode = 2;
+        D_803275F0.cur = D_803275F0.tbl[2];
+        break;
+    case 3:
+        D_803275F0.mode = 3;
+        D_803275F0.cur = D_803275F0.tbl[3];
+        break;
+    case 4:
+        D_803275F0.mode = 4;
+        D_803275F0.cur = D_803275F0.tbl[4];
+        break;
+    }
+}
 
-    temp_s4 = D_auto_80327610 + 1;
-    temp_v0 = temp_s4 & 1;
-    temp_s3 = temp_v0 + 1;
-    D_auto_80327610 = temp_v0;
-    if (temp_s4 < 5U) {
-        switch (D_auto_80327610) {
-        case -1:
-            D_803275F0.mode = 0;
-            D_803275F4 = D_auto_803275FC;
-            var_v0 = previous * 4;
-            break;
-        case 0:
-            var_v1 = D_80327600;
-            var_v0_2 = 1;
-block_7:
-            D_803275F0.mode = var_v0_2;
-            D_803275F4 = var_v1;
-            goto block_8;
-        case 1:
-            var_v1 = D_auto_80327604;
-            var_v0_2 = 2;
-            goto block_7;
-        case 2:
-            var_v1 = D_auto_80327608;
-            var_v0_2 = 3;
-            goto block_7;
-        case 3:
-            var_v1 = D_auto_8032760C;
-            var_v0_2 = 4;
-            goto block_7;
-        }
-    } else {
-block_8:
-        var_v0 = previous * 4;
-    }
+/**
+ * Slide from one screen to the next in steps of 8 pixels, and draw both.
+ * @param previous the screen that leaves
+ * @param next the screen that comes |
+ */
+void screenTransitionRunFrame(s32 previous, s32 next) {
+    s32 from, to, shift, left, right, forward;
+
+    from = D_auto_80327610 + 1;
+    D_auto_80327610 = from & 1;
+    to = D_auto_80327610 + 1;
+    screenSelectBuffer(from);
     D_auto_80327678[previous]();
-    if (temp_s3 < 5U) {
-        switch (temp_v0) {
-        case -1:
-            D_803275F0.mode = 0;
-            D_803275F4 = D_auto_803275FC;
-            var_a2 = previous < next;
-            break;
-        case 0:
-            var_v1_2 = D_80327600;
-            var_v0_3 = 1;
-block_16:
-            D_803275F0.mode = var_v0_3;
-            D_803275F4 = var_v1_2;
-            goto block_17;
-        case 1:
-            var_v1_2 = D_auto_80327604;
-            var_v0_3 = 2;
-            goto block_16;
-        case 2:
-            var_v1_2 = D_auto_80327608;
-            var_v0_3 = 3;
-            goto block_16;
-        case 3:
-            var_v1_2 = D_auto_8032760C;
-            var_v0_3 = 4;
-            goto block_16;
-        }
-    } else {
-block_17:
-        var_a2 = previous < next;
-    }
-    var_s1 = 0;
-    temp_s0 = next * 4;
-    sp14 = var_a2;
+    screenSelectBuffer(to);
+    forward = previous < next;
     D_auto_80327678[next]();
-    sp1C = (temp_s4 * 4) + &D_80073180;
-    sp24 = &D_auto_80327620[previous];
-    do {
+    for (shift = 0; shift < 320; shift += 8) {
         frameInitTarget();
-        temp_a0 = D_803276D0 + (D_803276D8 * 0x11000);
-        D_803276D4 = temp_a0;
-        var_a1 = var_s1;
-        if (sp14 != 0) {
-            var_a1 = -var_s1;
-            var_s0 = var_a1 + 0x140;
+        D_803276D4 = D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx));
+        left = shift;
+        if (forward) {
+            left = -shift;
+            right = left + 320;
         } else {
-            var_s0 = var_s1 - 0x140;
+            right = shift - 320;
         }
-        D_auto_803275F8 = var_a1;
-        if (temp_s4 < 5U) {
-            switch (D_auto_80327610) {
-            case -1:
-                var_v0_4 = D_auto_803275FC;
-                D_803275F0.mode = 0;
-                break;
-            case 0:
-                var_v0_4 = D_80327600;
-                D_803275F0.mode = 1;
-                break;
-            case 1:
-                var_v0_4 = D_auto_80327604;
-                D_803275F0.mode = 2;
-                break;
-            case 2:
-                var_v0_4 = D_auto_80327608;
-                D_803275F0.mode = 3;
-                break;
-            case 3:
-                var_v0_4 = D_auto_8032760C;
-                D_803275F0.mode = 4;
-                break;
-            }
-            D_803275F4 = var_v0_4;
-        }
+        D_803275F0.offsetX = left;
+        screenSelectBuffer(from);
         D_auto_80327674 = 1;
-        (*sp24)(1.0f);
-        D_auto_803275F8 = var_s0;
-        if (temp_s3 < 5U) {
-            switch (temp_v0) {
-            case -1:
-                var_v0_5 = D_auto_803275FC;
-                D_803275F0.mode = 0;
-                break;
-            case 0:
-                var_v0_5 = D_80327600;
-                D_803275F0.mode = 1;
-                break;
-            case 1:
-                var_v0_5 = D_auto_80327604;
-                D_803275F0.mode = 2;
-                break;
-            case 2:
-                var_v0_5 = D_auto_80327608;
-                D_803275F0.mode = 3;
-                break;
-            case 3:
-                var_v0_5 = D_auto_8032760C;
-                D_803275F0.mode = 4;
-                break;
-            }
-            D_803275F4 = var_v0_5;
-        }
+        D_auto_80327620[previous](1.0f);
+        D_803275F0.offsetX = right;
+        screenSelectBuffer(to);
         D_auto_80327674 = 0;
-        var_s1 += 8;
-        D_auto_80327620[next](0);
-        temp_v1 = D_803276D4;
-        D_803276D4 = temp_v1 + 1;
-        temp_v1->words.w0 = 0xB8000000;
-        temp_v1->words.w1 = 0;
-        frameCallList0(D_803276D0 + (D_803276D8 * 0x11000));
-        temp_v1_2 = D_803276D8 + 1;
-        D_803276D8 = temp_v1_2 & -(temp_v1_2 < 3);
+        D_auto_80327620[next](0.0f);
+        gSPEndDisplayList(D_803276D4++);
+        frameCallList0(D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx)));
+        D_803276D8 = D_803276D8 + 1 < 3 ? D_803276D8 + 1 : 0;
         audioSlotsEnableAll();
         frameSubmitFramebuffer();
-    } while (var_s1 < 0x140);
-    D_auto_803275F8 = 0;
+    }
+    D_803275F0.offsetX = 0;
     D_auto_80327674 = 1;
 }
-#else
-INCLUDE_ASM("span_1000", screenTransitionRunFrame);
-#endif
+INCLUDE_DATA("span_1000", D_800731AC);
+
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_800a9fc4.h"
 

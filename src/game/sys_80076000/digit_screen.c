@@ -1089,12 +1089,22 @@ s32 menuRunSelectionScreen(void) {
     return 8;
 }
 
-#ifdef NON_MATCHING
+static inline s32 menuWrap(s32 value, s32 count) {
+    if (value < 0) {
+        value = count - 1;
+    }
+    return value < count ? value : 0;
+}
+
+/**
+ * Read the pads on the tank choice screen: pick a tank for each player and computer player and mark it ready.
+ * @return TODO
+ */
 u8 menuSelectionHandleInput(void) {
     s32 buttons = menuRepeatUpdate(0, 0);
     s32 player;
     s32 target;
-    s32 delta;
+    s32 step;
     s32 choice;
 
     D_80327614 ^= buttons & 0x80;
@@ -1102,12 +1112,12 @@ u8 menuSelectionHandleInput(void) {
         return 0;
     }
     for (player = 0; player < D_80134E58; player++) {
-        if (player != 0) {
+        if (player) {
             buttons = menuRepeatUpdate(player, 0);
         }
+        step = 0;
         if (!D_80327F20[player]) {
-            target = player;
-            if (player == 0) {
+            if (!player) {
                 do {
                     if (buttons & 0x100) {
                         D_80327F3C--;
@@ -1125,9 +1135,10 @@ u8 menuSelectionHandleInput(void) {
                         D_80327F3C = -2;
                     }
                 } while (D_80327F3C != -2 && D_80328400[D_80327F3C] == 4);
-                if (D_80327F3C != -2) {
-                    target = D_80327F3C;
-                }
+            }
+            target = player;
+            if (D_80327F3C != -2 && !player) {
+                target = D_80327F3C;
             }
             if (buttons & 1) {
                 D_80327F10[target] = -D_80327F10[target];
@@ -1135,24 +1146,19 @@ u8 menuSelectionHandleInput(void) {
             if (buttons & 8) {
                 D_80327F10[target] = -D_80327F10[target];
             }
-            delta = ((buttons & 4) != 0) - ((buttons & 2) != 0);
-            choice = D_80134010[target] + delta;
-            if (!D_80135773 && choice == 1) {
-                choice += delta;
+            step -= (buttons & 2) > 0;
+            step += (buttons & 4) > 0;
+            D_80134010[target] += step;
+            if (!D_80135773 && D_80134010[target] == 1) {
+                D_80134010[target] = step + 1;
             }
-            if (choice < 0) {
-                choice = 9;
-            }
-            if (choice >= 10) {
-                choice = 0;
-            }
-            D_80134010[target] = choice;
-            loadMenuAssetOnce(choice);
+            D_80134010[target] = menuWrap(D_80134010[target], 10);
+            loadMenuAssetOnce(D_80134010[target]);
         }
         if (buttons & 0x10) {
             D_80327F20[player] ^= 1;
         }
-        if (player == 0 && (buttons & 0x20)) {
+        if (!player && (buttons & 0x20)) {
             return 2;
         }
     }
@@ -1163,9 +1169,6 @@ u8 menuSelectionHandleInput(void) {
     }
     return 1;
 }
-#else
-INCLUDE_ASM("span_1000", menuSelectionHandleInput);
-#endif
 
 
 void loadMenuAssetOnce(s32 index) {

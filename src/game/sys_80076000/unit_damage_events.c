@@ -748,47 +748,32 @@ void effectBroadcastRadius(void *sender, PointZX *center, f32 radius, f32 damage
     }
 }
 #ifdef NON_MATCHING
-void unitSpawnDeathEffect(s16 arg0, u16 arg1, void *arg2, s32 arg3, u8 arg4, u8 arg5, u8 arg6) {
-    struct {
-        s8 sp10;
-        u16 sp12;
-        f32 sp14;
-        s32 sp18;
-        f32 sp1C;
-        u16 sp20;
-        s8 sp22;
-        s16 sp24;
-        s8 sp26;
-        s32 sp28;
-        u16 sp2C;
-        u8 sp2E;
-    } local;
-    u16 temp_s0;
-    u16 var_v0;
+static inline void spawnRequestSet(SpawnRequest *request, u16 player, PlacementSpot *spot, s32 kind) {
+    request->selected = 0;
+    request->player = player;
+    request->x = spot->x;
+    request->y = 0.0f;
+    request->z = spot->z;
+    request->heading = spot->heading;
+    request->fromPointTable = 0;
+    request->pointIndex = 0;
+    request->chosen = 0;
+    request->unitKind = kind;
+}
 
-    unitGetRecord(arg0);
-    local.sp10 = 0;
-    local.sp12 = arg1;
-    local.sp18 = 0;
-    local.sp14 = (*(f32 *)((u8 *)(arg2) + 0));
-    local.sp1C = (*(f32 *)((u8 *)(arg2) + 4));
-    local.sp22 = 0;
-    local.sp24 = 0;
-    local.sp26 = 0;
-    local.sp28 = arg3;
-    local.sp20 = (*(u16 *)((u8 *)(arg2) + 8));
-    temp_s0 = (arg5 != 0) << 8;
-    if ((gameGetCurrentState()->mode == 9U) || (arg6 != 0)) {
-        var_v0 = temp_s0 | 0x1000;
-    } else {
-        var_v0 = temp_s0;
+void unitSpawnDeathEffect(s16 id, u16 player, PlacementSpot *spot, s32 kind, u8 role, u8 held, u8 silent) {
+    SpawnOrder order;
+    s32 flags;
+
+    unitGetRecord(id);
+    spawnRequestSet(&order.request, player, spot, kind);
+    flags = (held != 0) << 8;
+    order.flags = gameGetCurrentState()->mode == 9 || silent ? flags | 0x1000 : flags;
+    if (gameStateModeIs3To6() && order.request.player == 0 && held == 0) {
+        order.flags |= 0x8000;
     }
-    local.sp2C = var_v0;
-    if ((gameStateModeIs3To6() != 0) && ((local.sp12 == 0) & (arg5 == 0))) {
-        local.sp2C |= 0x8000;
-    }
-    local.sp2E = arg4;
-    unitSpawnDeathEffectSlot(arg0, &local.sp10);
+    order.role = role;
+    unitSpawnDeathEffectSlot(id, &order);
 }
 #else
 INCLUDE_ASM("span_1000", unitSpawnDeathEffect);

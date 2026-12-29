@@ -479,6 +479,25 @@ typedef struct PlayerStation {
     PointZX corners[2];
 } PlayerStation;
 
+/* Kind 0x1C: a place that brings new units of a player into the level, until the building it belongs to collapses. */
+typedef struct SpawnPointEffect {
+    EffectHeader header;
+    u8 active;
+    u8 player;
+    s32 unitKind;
+    s16 delay;
+    s32 lastTick;
+    struct {
+        f32 x;
+        f32 z;
+        u16 heading;
+    } spot;
+    EffectKind05 *building;
+    u32 buildingSerial;
+    u8 role;
+    u8 variant;
+} SpawnPointEffect;
+
 /* Kind 0x03: a pickup on the ground. respawnTick is set while a taken pickup of the level waits to return, and
  * viewMask holds the views its place is visible in, or 0xFF before the first test. */
 typedef struct EffectKind03 {

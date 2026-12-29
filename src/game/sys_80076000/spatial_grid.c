@@ -74,173 +74,117 @@ s32 returnZero6D10(void) {
     return 0;
 }
 
-#ifdef NON_MATCHING
-s32 spatialRecordInsert(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, u16 arg7, u16 arg8) {
-    SpatialRecord *temp_s0;
-    SpatialRecord *var_a3;
-    s16 (*var_t0)[0x14][0x14];
-    s16 temp_v1;
-    s32 *var_a1;
-    s32 *var_a2;
-    s32 temp_a0;
-    s32 temp_a3;
-    s32 temp_s1;
-    s32 temp_s2;
-    s32 temp_s3;
-    s32 temp_v0;
-    s32 temp_v1_2;
-    s32 var_v0;
-    u16 *temp_v1_3;
-    u16 temp_v0_2;
-    u16 temp_v0_3;
-    u32 var_t1;
-
-    if (D_803B8234 != -1) {
-        var_v0 = -1;
-        if (arg1 >= -D_803B8238) {
-            var_v0 = -1;
-            if (D_803B8238 >= arg1) {
-                var_v0 = -1;
-                if (arg2 >= -D_803B823C) {
-                    if (D_803B823C < arg2) {
-                        goto block_5;
-                    }
-                    temp_s2 = arg1 + D_803B8238;
-                    temp_s1 = D_803B8234;
-                    temp_a3 = temp_s1 * 0x28;
-                    temp_v1 = *(&D_803B824A + temp_a3);
-                    D_803B8234 = (s32) temp_v1;
-                    D_auto_803C4D68 += 1;
-                    *(&D_auto_803B824C + (temp_v1 * 0x28)) = -1;
-                    temp_s3 = arg2 + D_803B823C;
-                    if (D_803B8240 != -1) {
-                        *(&D_auto_803B824C + (D_803B8240 * 0x28)) = (s16) temp_s1;
-                    }
-                    temp_v0 = D_803B8240;
-                    *(&D_auto_803B824C + temp_a3) = -1;
-                    D_803B8240 = temp_s1;
-                    *(&D_803B824A + temp_a3) = (s16) temp_v0;
-                    temp_s0 = &D_803B8248[temp_s1];
-                    areaBoxInit(&temp_s0->body, arg1, arg2, arg3, arg4, arg5, arg6, (u16) (s32) arg8);
-                    temp_s0->mode = arg7;
-                    temp_s0->owner = arg0;
-                    if ((arg3 + arg4) < 0x400) {
-                        var_t1 = 0;
-                        if ((arg5 + arg6) < 0x400) {
-                            var_t0 = D_803B75B0;
-                            var_a3 = temp_s0;
-                            var_a2 = D_80142B60;
-                            var_a1 = D_80142B50;
-                            do {
-                                temp_a0 = *var_a1;
-                                temp_v1_2 = *var_a2;
-                                var_a2 += 1;
-                                var_a1 += 1;
-                                temp_v1_3 = (((s32) (temp_s3 + temp_v1_2) >> 0xB) * 2) + ((((s32) (temp_s2 + temp_a0) >> 0xB) * 0x28) + var_t0);
-                                temp_v0_2 = *temp_v1_3;
-                                var_t1 += 1;
-                                var_t0 += 0x320;
-                                var_a3->cellLinks[0] = (s16) temp_v0_2;
-                                var_a3 += 2;
-                                *temp_v1_3 = (u16) temp_s1;
-                            } while (var_t1 < 4U);
-                            return temp_s1;
-                        }
-                    }
-                    temp_v0_3 = (u16) D_803B8230;
-                    D_803B8230 = (s16) temp_s1;
-                    temp_s0->cellLinks[0] = (s16) temp_v0_3;
-                    var_v0 = temp_s1;
-
-                    return var_v0;
-                }
-            }
-        }
-        return var_v0;
+/**
+ * Take the first free record of the grid and put it at the front of the used ones.
+ * @param index the number of that record
+ */
+static inline void spatialRecordTake(s32 index) {
+    D_803B8234 = D_803B8248[index].next;
+    D_803B8248[D_803B8234].prev = -1;
+    if (D_803B8240 != -1) {
+        D_803B8248[D_803B8240].prev = index;
     }
-block_5:
-    return -1;
+    D_803B8248[index].prev = -1;
+    D_803B8248[index].next = D_803B8240;
+    D_803B8240 = index;
 }
 
-s32 spatialCellIndexForPoint(s32 arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4) {
-    SpatialRecord *var_t0;
-    s16 (*var_t5)[0x14][0x14];
-    s16 temp_v1;
-    s32 *var_t1;
-    s32 *var_t2;
-    s32 temp_a0;
-    s32 temp_t3;
-    s32 temp_t4;
-    s32 temp_v0;
-    s32 temp_v1_2;
-    s32 var_v0;
-    u16 *temp_v1_3;
-    u16 temp_v0_2;
-    u32 var_t6;
+/**
+ * Put a body with a turned box on the grid.
+ * @param owner what the body belongs to
+ * @param x the place along x
+ * @param z the place along z
+ * @param minX the lower x of the box
+ * @param maxX the upper x
+ * @param minZ the lower z
+ * @param maxZ the upper z
+ * @param mode what the body counts as
+ * @param heading the heading
+ * @return the number of its record, or -1 when it is off the grid or no record is free
+ */
+s32 spatialRecordInsert(s32 owner, s32 x, s32 z, s32 minX, s32 maxX, s32 minZ, s32 maxZ, u16 mode, u16 heading) {
+    SpatialRecord *record;
+    s32 centerX, centerZ;
+    s32 index;
+    s32 row, col;
+    u32 i;
 
-    if (D_803B8234 != -1) {
-        var_v0 = -1;
-        if (arg1 >= -D_803B8238) {
-            var_v0 = -1;
-            if (D_803B8238 >= arg1) {
-                var_v0 = -1;
-                if (arg2 >= -D_803B823C) {
-                    if (D_803B823C < arg2) {
-                        goto block_5;
-                    }
-                    temp_t3 = D_803B8234;
-                    temp_t4 = temp_t3 * 0x28;
-                    temp_v1 = *(&D_803B824A + temp_t4);
-                    D_803B8234 = (s32) temp_v1;
-                    D_auto_803C4D68 += 1;
-                    *(&D_auto_803B824C + (temp_v1 * 0x28)) = -1;
-                    if (D_803B8240 != -1) {
-                        *(&D_auto_803B824C + (D_803B8240 * 0x28)) = (s16) temp_t3;
-                    }
-                    var_t6 = 0;
-                    var_t5 = D_803B75B0;
-                    var_t0 = &D_803B8248[temp_t3];
-                    temp_v0 = D_803B8240;
-                    var_t2 = D_80142B60;
-                    var_t1 = D_80142B50;
-                    *(&D_auto_803B824C + temp_t4) = -1;
-                    D_803B8240 = temp_t3;
-                    *(&D_803B824A + temp_t4) = (s16) temp_v0;
-                    var_t0->body.x = arg1;
-                    var_t0->body.z = arg2;
-                    var_t0->body.heading = 0;
-                    var_t0->body.flags = 0x10;
-                    var_t0->body.radius = arg3;
-                    var_t0->mode = arg4;
-                    var_t0->owner = arg0;
-                    do {
-                        temp_a0 = *var_t1;
-                        temp_v1_2 = *var_t2;
-                        var_t2 += 1;
-                        var_t1 += 1;
-                        temp_v1_3 = (((s32) (arg2 + D_803B823C + temp_v1_2) >> 0xB) * 2) + ((((s32) (arg1 + D_803B8238 + temp_a0) >> 0xB) * 0x28) + var_t5);
-                        temp_v0_2 = *temp_v1_3;
-                        var_t6 += 1;
-                        var_t5 += 0x320;
-                        var_t0->cellLinks[0] = (s16) temp_v0_2;
-                        var_t0 += 2;
-                        *temp_v1_3 = (u16) temp_t3;
-                    } while (var_t6 < 4U);
-                    var_v0 = temp_t3;
-
-                    return var_v0;
-                }
-            }
-        }
-        return var_v0;
+    if (D_803B8234 == -1) {
+        return -1;
     }
-block_5:
-    return -1;
+    if (x < -D_803B8238 || x > D_803B8238 || z < -D_803B823C || z > D_803B823C) {
+        return -1;
+    }
+    D_auto_803C4D68++;
+    centerX = x;
+    centerZ = z;
+    x += D_803B8238;
+    z += D_803B823C;
+    index = D_803B8234;
+    spatialRecordTake(index);
+    record = &D_803B8248[index];
+    areaBoxInit(&record->body, centerX, centerZ, minX, maxX, minZ, maxZ, heading);
+    record->mode = mode;
+    record->owner = owner;
+    if (minX + maxX < 0x400 && minZ + maxZ < 0x400) {
+        for (i = 0; i < 4; i++) {
+            row = (x + D_80142B50[i]) >> 11;
+            col = (z + D_80142B60[i]) >> 11;
+            record->cellLinks[i] = D_803B75B0[i][row][col];
+            D_803B75B0[i][row][col] = index;
+        }
+    } else {
+        record->cellLinks[0] = D_803B8230;
+        D_803B8230 = index;
+    }
+    return index;
 }
-#else
-INCLUDE_ASM("span_1000", spatialRecordInsert);
-INCLUDE_ASM("span_1000", spatialCellIndexForPoint);
-#endif
+
+/**
+ * Put a round body on the grid.
+ * @param owner what the body belongs to
+ * @param x the place along x
+ * @param z the place along z
+ * @param radius the radius
+ * @param mode what the body counts as
+ * @return the number of its record, or -1 when it is off the grid or no record is free
+ */
+s32 spatialCellIndexForPoint(s32 owner, s32 x, s32 z, s32 radius, u16 mode) {
+    SpatialRecord *record;
+    s32 centerX, centerZ;
+    s32 index;
+    s32 row, col;
+    u32 i;
+
+    if (D_803B8234 == -1) {
+        return -1;
+    }
+    if (x < -D_803B8238 || x > D_803B8238 || z < -D_803B823C || z > D_803B823C) {
+        return -1;
+    }
+    D_auto_803C4D68++;
+    centerX = x;
+    centerZ = z;
+    x += D_803B8238;
+    z += D_803B823C;
+    index = D_803B8234;
+    spatialRecordTake(index);
+    record = &D_803B8248[index];
+    record->body.x = centerX;
+    record->body.z = centerZ;
+    record->body.heading = 0;
+    record->body.flags = 0x10;
+    record->body.radius = radius;
+    record->mode = mode;
+    record->owner = owner;
+    for (i = 0; i < 4; i++) {
+        row = (x + D_80142B50[i]) >> 11;
+        col = (z + D_80142B60[i]) >> 11;
+        record->cellLinks[i] = D_803B75B0[i][row][col];
+        D_803B75B0[i][row][col] = index;
+    }
+    return index;
+}
 #include "shared/bt_span_1000_code_80107168.h"
 
               /* size 0x0 */
@@ -249,157 +193,142 @@ s32 returnMinusOne7168(void) {
     return -1;
 }
 
-#ifdef NON_MATCHING
-void spatialRecordRemove(s32 index) {
-    s16 id = index;
-    SpatialRecord *record;
-    s16 *link;
-    s32 x, z;
+/**
+ * Take a body off the grid and free its record.
+ * @param id the number of its record |
+ */
+void spatialRecordRemove(s32 id) {
+    s32 baseX, baseZ;
+    s32 row, col;
+    s16 current, next;
+    s16 previous, last;
     u32 i;
-    s32 removed = 0;
+    s32 removed;
 
     if (id == -1) {
         return;
     }
-    record = &D_803B8248[id];
-    if (record->prev != -1) {
-        D_803B8248[record->prev].next = record->next;
+    removed = 0;
+    if (D_803B8248[id].prev != -1) {
+        D_803B8248[D_803B8248[id].prev].next = D_803B8248[id].next;
+        if (D_803B8248[id].next != -1) {
+            D_803B8248[D_803B8248[id].next].prev = D_803B8248[id].prev;
+        }
     } else {
-        D_803B8240 = record->next;
+        D_803B8240 = D_803B8248[id].next;
+        if (D_803B8240 != -1) {
+            D_803B8248[D_803B8240].prev = -1;
+        }
     }
-    if (record->next != -1) {
-        D_803B8248[record->next].prev = record->prev;
-    }
-    record->prev = -1;
-    record->next = D_803B8234;
+    D_803B8248[id].prev = -1;
+    D_803B8248[id].next = D_803B8234;
     if (D_803B8234 != -1) {
         D_803B8248[D_803B8234].prev = id;
     }
     D_803B8234 = id;
+    baseX = D_803B8248[id].body.x + D_803B8238;
+    baseZ = D_803B8248[id].body.z + D_803B823C;
     for (i = 0; i < 4; i++) {
-        x = record->body.x + D_803B8238 + D_80142B50[i];
-        z = record->body.z + D_803B823C + D_80142B60[i];
-        link = &D_803B75B0[i][(u32)x >> 11][(u32)z >> 11];
-        while (*link != -1 && *link != id) {
-            link = &D_803B8248[*link].cellLinks[i];
-        }
-        if (*link == id) {
-            *link = record->cellLinks[i];
+        row = (baseX + D_80142B50[i]) >> 11;
+        col = (baseZ + D_80142B60[i]) >> 11;
+        current = D_803B75B0[i][row][col];
+        if (current == id) {
+            D_803B75B0[i][row][col] = D_803B8248[id].cellLinks[i];
             removed = 1;
-        }
-        if (removed) {
-            record->cellLinks[i] = -1;
-        }
-    }
-    link = &D_803B8230;
-    while (*link != -1 && *link != id) {
-        link = &D_803B8248[*link].cellLinks[0];
-    }
-    if (*link == id) {
-        *link = record->cellLinks[0];
-        record->cellLinks[0] = -1;
-    }
-}
-
-void spatialSampleMotionAt(s32 motion, s32 x, s32 z, u16 value) {
-    u16 sp16;
-    s32 sp1C;
-    s32 sp34;
-    SpatialRecord *temp_a3;
-    SpatialRecord *var_t5;
-    s16 (*var_t6)[0x14][0x14];
-    s16 *var_t0;
-    s16 temp_v0_2;
-    s16 temp_v0_3;
-    s32 *var_t8;
-    s32 *var_t9;
-    s32 temp_a0;
-    s32 temp_a0_2;
-    s32 temp_t0;
-    s32 temp_t1;
-    s32 temp_t2;
-    s32 temp_v0;
-    s32 temp_v1;
-    s32 var_a2;
-    s32 var_t4;
-    u16 *temp_v1_2;
-    u16 *var_v0;
-    u16 var_v1;
-    u32 var_a1;
-
-    sp16 = value;
-    if ((motion != -1) && (x >= -D_803B8238) && (D_803B8238 >= x) && (z >= -D_803B823C)) {
-        var_a2 = 0;
-        if (D_803B823C >= z) {
-            sp1C = x;
-            var_a1 = 0;
-            temp_v0 = motion * 0x28;
-            var_t6 = D_803B75B0;
-            temp_a3 = &D_803B8248[motion];
-            var_t5 = temp_a3;
-            var_t4 = 0;
-            var_t9 = D_80142B60;
-            var_t8 = D_80142B50;
-            sp34 = temp_a3->body.z + D_803B823C;
-loop_6:
-            temp_v1 = *var_t8;
-            temp_a0 = *var_t9;
-            temp_t0 = (s32) (temp_a3->body.x + D_803B8238 + temp_v1) >> 0xB;
-            temp_t1 = (s32) (sp34 + temp_a0) >> 0xB;
-            temp_t2 = (s32) (x + D_803B8238 + temp_v1) >> 0xB;
-            temp_a0_2 = (s32) (z + D_803B823C + temp_a0) >> 0xB;
-            if (!((temp_t0 == temp_t2) & (temp_t1 == temp_a0_2))) {
-                var_t0 = (temp_t1 * 2) + ((temp_t0 * 0x28) + var_t6);
-                temp_v0_2 = *var_t0;
-                var_v1 = (u16) *var_t0;
-                if (temp_v0_2 == motion) {
-                    var_v0 = var_t4 + (temp_v0 + D_803B8248->cellLinks);
-                    goto block_10;
+        } else {
+            while (current != -1) {
+                next = D_803B8248[current].cellLinks[i];
+                if (next == id) {
+                    D_803B8248[current].cellLinks[i] = D_803B8248[id].cellLinks[i];
+                    removed = 1;
+                    break;
                 }
-                if (temp_v0_2 != -1) {
-loop_13:
-                    var_t0 = var_t4 + (((s16) var_v1 * 0x28) + D_803B8248->cellLinks);
-                    temp_v0_3 = *var_t0;
-                    var_v1 = (u16) temp_v0_3;
-                    if (temp_v0_3 != motion) {
-                        if (temp_v0_3 != -1) {
-                            goto loop_13;
-                        }
-                    } else {
-                        var_v0 = var_t4 + (temp_v0 + D_803B8248->cellLinks);
-block_10:
-                        var_a2 = 1;
-                        *var_t0 = *var_v0;
-                    }
-                }
-                var_t5->cellLinks[0] = -1;
-                if (var_a2 != 0) {
-                    temp_v1_2 = (temp_a0_2 * 2) + ((temp_t2 * 0x28) + var_t6);
-                    var_t5->cellLinks[0] = (s16) *temp_v1_2;
-                    *temp_v1_2 = (u16) motion;
-                    goto block_17;
-                }
-            } else {
-block_17:
-                var_t6 += 0x320;
-                var_t5 += 2;
-                var_t4 += 2;
-                var_t9 += 1;
-                var_a1 += 1;
-                var_t8 += 1;
-                if (var_a1 >= 4U) {
-                    recordSetThree(&temp_a3->body, sp1C, z, sp16);
-                } else {
-                    goto loop_6;
-                }
+                current = next;
             }
         }
+        if (removed) {
+            D_803B8248[id].cellLinks[i] = -1;
+        }
+    }
+    previous = -1;
+    for (last = D_803B8230; last != -1; last = D_803B8248[last].cellLinks[0]) {
+        if (id == last) {
+            if (last == D_803B8230) {
+                D_803B8230 = D_803B8248[last].cellLinks[0];
+                D_803B8248[last].cellLinks[0] = -1;
+                return;
+            }
+            if (previous != -1) {
+                D_803B8248[previous].cellLinks[0] = D_803B8248[id].cellLinks[0];
+            }
+            D_803B8248[id].cellLinks[0] = -1;
+            return;
+        }
+        previous = last;
     }
 }
-#else
-INCLUDE_ASM("span_1000", spatialRecordRemove);
-INCLUDE_ASM("span_1000", spatialSampleMotionAt);
-#endif
+
+/**
+ * Move a body to a new place and list it in the cells that it now is in.
+ * @param id the number of its record
+ * @param x the place along x
+ * @param z the place along z
+ * @param heading the heading |
+ */
+void spatialSampleMotionAt(s32 id, s32 x, s32 z, u16 heading) {
+    SpatialRecord *record;
+    s32 centerX, centerZ, oldX, oldZ;
+    s32 row, col, oldRow, oldCol;
+    s16 current, next;
+    u32 i;
+    s32 removed;
+
+    if (id == -1) {
+        return;
+    }
+    if (x < -D_803B8238 || x > D_803B8238 || z < -D_803B823C || z > D_803B823C) {
+        return;
+    }
+    removed = 0;
+    centerX = x;
+    centerZ = z;
+    x += D_803B8238;
+    z += D_803B823C;
+    record = &D_803B8248[id];
+    oldX = record->body.x + D_803B8238;
+    oldZ = record->body.z + D_803B823C;
+    for (i = 0; i < 4; i++) {
+        oldRow = (oldX + D_80142B50[i]) >> 11;
+        oldCol = (oldZ + D_80142B60[i]) >> 11;
+        row = (x + D_80142B50[i]) >> 11;
+        col = (z + D_80142B60[i]) >> 11;
+        if ((oldRow == row) & (oldCol == col)) {
+            continue;
+        }
+        current = D_803B75B0[i][oldRow][oldCol];
+        if (current == id) {
+            D_803B75B0[i][oldRow][oldCol] = D_803B8248[id].cellLinks[i];
+            removed = 1;
+        } else {
+            while (current != -1) {
+                next = D_803B8248[current].cellLinks[i];
+                if (next == id) {
+                    D_803B8248[current].cellLinks[i] = D_803B8248[id].cellLinks[i];
+                    removed = 1;
+                    break;
+                }
+                current = next;
+            }
+        }
+        record->cellLinks[i] = -1;
+        if (!removed) {
+            return;
+        }
+        record->cellLinks[i] = D_803B75B0[i][row][col];
+        D_803B75B0[i][row][col] = id;
+    }
+    recordSetThree(&record->body, centerX, centerZ, heading);
+}
 #include "shared/bt_span_1000_code_80107168.h"
 
               /* size 0x0 */
@@ -480,69 +409,117 @@ u8 spatialQueryBox(QueryBox *box, s32 mask, struct QueryResult **results, s32 *c
     *count = found;
     return found;
 }
-#ifdef NON_MATCHING
-
+/**
+ * List the bodies that a body touches, at most 16.
+ * @param id the number of its record
+ * @param results where the hits go
+ * @param count where their number goes
+ * @return 1 when it touches one, else 0
+ */
 u8 spatialBodyCollidesAny(s32 id, SegmentHit *results, s32 *count) {
-    SpatialRecord *self, *other;
-    s32 layer, slot, x, z, i, found = 0;
+    SpatialCells cells;
+    f32 normal[2];
+    s32 baseX;
+    s32 baseZ;
+    SpatialRecord *self;
+    SpatialRecord *other;
+    s32 cellCount;
+    s32 found;
+    s32 i;
+    s32 j;
+    s32 row;
+    s32 col;
+    s32 layer;
     s16 index;
-    f32 dx, dz, normal[2];
-    u8 overlap = 0;
+    f32 dx;
+    f32 dz;
+    f32 dist;
+    u8 hit;
+    u8 known;
+    u8 overlap;
+    SegmentHit *seen;
+    SegmentHit *first;
 
     if (id == -1) {
         return 0;
     }
+    found = 0;
+    overlap = 0;
+    baseX = D_803B8248[id].body.x;
+    baseZ = D_803B8248[id].body.z;
     self = &D_803B8248[id];
-    for (layer = 0; layer <= 4; layer++) {
-        slot = layer & 3;
-        if (layer == 4) {
-            index = D_803B8230;
-        } else {
-            x = (self->body.x + D_803B8238 + D_80142B50[layer]) >> 11;
-            z = (self->body.z + D_803B823C + D_80142B60[layer]) >> 11;
-            if ((u32)x >= 20 || (u32)z >= 20) {
-                continue;
+    cellCount = 0;
+    baseX += D_803B8238;
+    baseZ += D_803B823C;
+    first = results;
+    for (i = 0; i < 4; i++) {
+        row = (baseX + D_80142B50[i]) >> 11;
+        col = (baseZ + D_80142B60[i]) >> 11;
+        if (((row >= 20) | (col >= 20)) == 0 && ((row < 0) | (col < 0)) == 0) {
+            for (j = 0; j < i; j++) {
+                if (row == cells.rows[j] && col == cells.columns[j]) {
+                    break;
+                }
             }
-            index = D_803B75B0[layer][x][z];
+            cells.layers[cellCount] = i;
+            cells.rows[cellCount] = row;
+            cells.columns[cellCount] = col;
+            cellCount++;
         }
-        for (; index != -1; index = other->cellLinks[slot]) {
+    }
+    for (i = 0; i < cellCount + 1; i++) {
+        if (i < cellCount) {
+            layer = cells.layers[i];
+            row = cells.rows[i];
+            col = cells.columns[i];
+            index = D_803B75B0[layer][row][col];
+        } else {
+            index = D_803B8230;
+            layer = 0;
+        }
+        while (index != -1) {
             other = &D_803B8248[index];
-            if ((other->mode & 0x20) || index == id) {
-                continue;
-            }
-            dx = self->body.x - other->body.x;
-            dz = self->body.z - other->body.z;
-            if (sqrtf(dx * dx + dz * dz) >= self->body.radius + other->body.radius) {
-                continue;
-            }
-            if (other->body.flags & 16) {
-                if (!(u8)spatialBoxToLocal(other->body.x, other->body.z, &self->body)) {
-                    continue;
+            if (!(other->mode & 0x20) && index != id) {
+                dx = self->body.x - other->body.x;
+                dz = self->body.z - other->body.z;
+                dist = sqrtf(dx * dx + dz * dz);
+                if (dist < (f32)(self->body.radius + other->body.radius)) {
+                    if ((u16)other->body.flags & 0x10) {
+                        hit = spatialBoxToLocal(other->body.x, other->body.z, &self->body);
+                    } else {
+                        hit = spatialBoxesCollide(&self->body, &other->body, normal);
+                    }
+                    if (hit) {
+                        overlap = 1;
+                        known = 0;
+                        seen = first;
+                        if (other->owner) {
+                            for (j = 0; j < found; j++, seen++) {
+                                if ((s32)seen->object == other->owner) {
+                                    known = 1;
+                                    break;
+                                }
+                            }
+                        }
+                        if (!known) {
+                            results->object = (struct QueryObject *)other->owner;
+                            results->x = 0.0f;
+                            results->z = 0.0f;
+                            results++;
+                            found++;
+                        }
+                        if (found >= 16) {
+                            break;
+                        }
+                    }
                 }
-            } else if (!(u8)spatialBoxesCollide(&self->body, &other->body, normal)) {
-                continue;
             }
-            overlap = 1;
-            if (other->owner) {
-                for (i = 0; i < found && results[i].object != other->owner; i++) {
-                }
-                if (i < found) {
-                    continue;
-                }
-            }
-            results[found].object = other->owner;
-            results[found].x = results[found].z = 0;
-            if (++found == 16) {
-                break;
-            }
+            index = other->cellLinks[layer & 3];
         }
     }
     *count = found;
     return overlap;
 }
-#else
-INCLUDE_ASM("span_1000", spatialBodyCollidesAny);
-#endif
 s32 spatialQueryBodyHit(s32 self, QueryBox *body, u16 mask, s32 *scratch, s32 *owner)
 {
     SpatialCells cells;
@@ -619,49 +596,74 @@ s32 spatialQueryBodyHit(s32 self, QueryBox *body, u16 mask, s32 *scratch, s32 *o
     }
     return 0;
 }
-#ifdef NON_MATCHING
-s32 spatialCollectInRadius(s32 x, s32 z, s32 radius, s32 mask, u32 *results, s32 *count) {
-    SpatialRecord *other;
-    s32 layer, row, col, i, n = 0;
+/**
+ * List the owners of the bodies that reach into a circle, at most 32.
+ * @param x the middle along x
+ * @param z the middle along z
+ * @param radius the radius
+ * @param mask the kinds of body that count
+ * @param results where the owners go
+ * @param count where their number goes
+ * @return 1 when there is one, else 0
+ */
+s32 spatialCollectInRadius(s32 x, s32 z, s32 radius, u16 mask, NearbyBody *results, s32 *count) {
+    s32 baseX, baseZ;
+    NearbyBody *first, *seen;
+    s32 layer, row, col, j;
+    s32 found = 0;
+    u8 any = 0;
     s16 id;
     f32 dx, dz;
+    u8 known;
 
+    first = results;
+    baseX = x + D_803B8238;
+    baseZ = z + D_803B823C;
     for (layer = 0; layer < 5; layer++) {
-        if (layer == 4) {
-            id = D_803B8230;
-        } else {
-            row = ((u32)x + D_803B8238 + D_80142B50[layer]) >> 11;
-            col = ((u32)z + D_803B823C + D_80142B60[layer]) >> 11;
-            if ((u32)row >= 20 || (u32)col >= 20) {
+        if (layer < 4) {
+            row = (baseX + D_80142B50[layer]) >> 11;
+            col = (baseZ + D_80142B60[layer]) >> 11;
+            if ((row >= 20) | (col >= 20)) {
+                continue;
+            }
+            if ((row < 0) | (col < 0)) {
                 continue;
             }
             id = D_803B75B0[layer][row][col];
+        } else {
+            id = D_803B8230;
         }
-        for (; id != -1; id = other->cellLinks[layer & 3]) {
-            other = &D_803B8248[id];
-            dx = x - other->body.x;
-            dz = z - other->body.z;
-            if ((other->mode & mask) && sqrtf(dx * dx + dz * dz) < radius + other->body.radius) {
-                if (other->owner) {
-                    for (i = 0; i < n; i++) {
-                        if (results[2 * i] == (u32)other->owner) {
-                            break;
+        while (id != -1) {
+            dx = x - D_803B8248[id].body.x;
+            dz = z - D_803B8248[id].body.z;
+            if (mask & D_803B8248[id].mode) {
+                if (sqrtf(dx * dx + dz * dz) < (f32)(radius + D_803B8248[id].body.radius)) {
+                    any = 1;
+                    known = 0;
+                    seen = first;
+                    if (D_803B8248[id].owner) {
+                        for (j = 0; j < found; j++, seen++) {
+                            if (seen->owner == D_803B8248[id].owner) {
+                                known = 1;
+                                break;
+                            }
                         }
                     }
-                    if (i < n) {
-                        continue;
+                    if (!known) {
+                        results->owner = D_803B8248[id].owner;
+                        results++;
+                        found++;
+                    }
+                    if (found >= 32) {
+                        break;
                     }
                 }
-                results[2 * n++] = other->owner;
-                if (n == 32) {
-                    *count = n;
-                    return 1;
-                }
             }
+            id = D_803B8248[id].cellLinks[layer & 3];
         }
     }
-    *count = n;
-    return n != 0;
+    *count = found;
+    return any;
 }
 
 typedef struct SpatialHit {
@@ -670,104 +672,148 @@ typedef struct SpatialHit {
     f32 normal[2];
 } SpatialHit;
 
+/**
+ * A number times itself.
+ * @param value the number
+ * @return its square
+ */
+static inline s32 squareInt(s32 value) {
+    return value * value;
+}
 
+/**
+ * Find the body nearest to the start of a line that the line meets, among all bodies.
+ * @param start where the line starts
+ * @param end where it ends
+ * @param mask the kinds of body that count
+ * @param hit where the hit goes
+ * @param ignore the owner to leave out
+ * @return 1 when it meets one, else 0
+ */
 s32 spatialRayCastInt(f32 *start, f32 *end, s32 mask, SpatialHit *hit, s32 ignore) {
-    s32 dx = end[1] - start[1];
-    s32 dz = end[0] - start[0];
     f32 point[2], normal[2];
     f32 best, distance;
     s16 id;
-    SpatialRecord *record;
-    s32 found = 0;
+    s32 found;
+    s32 wanted = mask;
 
-    if (!integerSqrt(dx * dx + dz * dz)) {
+    if (!integerSqrt(squareInt(end[1] - start[1]) + squareInt(end[0] - start[0]))) {
         return 0;
     }
     best = 3.4e+38f;
-    for (id = D_803B8240; id != -1; id = record->next) {
-        record = &D_803B8248[id];
-        if ((record->mode & mask) && record->owner != ignore &&
-            (u8)spatialRayCastBoxSweep(start, end, &record->body, point, normal)) {
-            dx = start[1] - point[1];
-            dz = start[0] - point[0];
-            distance = dx * dx + dz * dz;
-            found = 1;
-            if (distance < best) {
-                hit->owner = record->owner;
-                hit->x = point[1];
-                hit->z = point[0];
-                hit->normal[1] = normal[1];
-                hit->normal[0] = normal[0];
-                best = distance;
+    found = 0;
+    for (id = D_803B8240; id != -1; id = D_803B8248[id].next) {
+        if ((D_803B8248[id].mode & wanted) && D_803B8248[id].owner != ignore) {
+            if ((u8)spatialRayCastBoxSweep(start, end, &D_803B8248[id].body, point, normal)) {
+                distance = squareInt(start[1] - point[1]) + squareInt(start[0] - point[0]);
+                found = 1;
+                if (distance < best) {
+                    best = distance;
+                    hit->owner = D_803B8248[id].owner;
+                    hit->x = point[1];
+                    hit->z = point[0];
+                    hit->normal[1] = normal[1];
+                    hit->normal[0] = normal[0];
+                }
             }
         }
     }
     return found;
 }
 
+/**
+ * How many half cells a distance goes across.
+ * @param distance the distance, of either sign
+ * @return the number, not rounded
+ */
+static inline f32 cellsAcross(f32 distance) {
+    return distance < 0 ? -distance / 1024.0f : distance / 1024.0f;
+}
+
+#ifdef NON_MATCHING
 s32 spatialRayCast(f32 *start, f32 *end, s32 mask, SpatialHit *hit, s32 ignore) {
-    f32 best = D_80075494;
-    f32 dx = end[1] - start[1];
-    f32 dz = end[0] - start[0];
-    f32 across = dx < 0 ? -dx / D_auto_80075498 : dx / D_auto_8007549C;
-    f32 down = dz < 0 ? -dz / D_auto_800754A0 : dz / D_auto_800754A4;
-    f32 steps, point[2], normal[2], sx, sz, distance;
-    s32 x, z, row, col, i, layer, found = 0;
+    f32 point[2], normal[2];
+    f32 best = 3.4e+38f;
+    f32 dz, dx;
+    f32 startX, startZ;
+    f32 across, down, stepX, stepZ, sx, sz, distance;
+    s32 x, z, row, col, i, layer, steps;
+    s32 found = 0;
+    s32 wanted = mask;
     s16 id;
     SpatialRecord *other;
 
-    if (across < D_auto_800754A8) {
-        across = D_auto_800754A8;
+    dx = end[1] - start[1];
+    dz = end[0] - start[0];
+    startX = start[1];
+    startZ = start[0];
+    across = dx < 0 ? -dx / 1024.0f : dx / 1024.0f;
+    down = dz < 0 ? -dz / 1024.0f : dz / 1024.0f;
+    across = across < 1.0f ? 1.0f : across;
+    down = down < 1.0f ? 1.0f : down;
+    stepX = 0.0f;
+    stepZ = 0.0f;
+    if (across >= down) {
+        steps = across;
+        if (across != 0.0f) {
+            stepX = dx / across;
+            stepZ = dz / across;
+            dx = stepX;
+            dz = stepZ;
+        }
+    } else {
+        steps = down;
+        if (down != 0.0f) {
+            stepX = dx / down;
+            stepZ = dz / down;
+            dx = stepX;
+            dz = stepZ;
+        }
     }
-    if (down < D_auto_800754A8) {
-        down = D_auto_800754A8;
-    }
-    steps = across >= down ? across : down;
-    if (steps != 0.0f) {
-        dx /= steps;
-        dz /= steps;
-    }
-    x = (s32)(start[1] + dx / D_auto_800754AC) + D_803B8238;
-    z = (s32)(start[0] + dz / D_auto_800754AC) + D_803B823C;
-    for (i = 0; i <= (s32)steps; i++) {
+    x = (s32)(start[1] + dx / 2.0f) + D_803B8238;
+    z = (s32)(start[0] + dz / 2.0f) + D_803B823C;
+    for (i = 0; i <= steps; i++) {
         for (layer = 0; layer < 5; layer++) {
-            if (layer == 4) {
-                id = D_803B8230;
-            } else {
-                row = ((u32)x + D_80142B50[layer]) >> 11;
-                col = ((u32)z + D_80142B60[layer]) >> 11;
-                if ((u32)row >= 20 || (u32)col >= 20) {
+            if (layer < 4) {
+                row = (x + D_80142B50[layer]) >> 11;
+                col = (z + D_80142B60[layer]) >> 11;
+                if ((row >= 20) | (col >= 20)) {
+                    continue;
+                }
+                if ((row < 0) | (col < 0)) {
                     continue;
                 }
                 id = D_803B75B0[layer][row][col];
+            } else {
+                id = D_803B8230;
             }
-            for (; id != -1; id = other->cellLinks[layer & 3]) {
+            while (id != -1) {
                 other = &D_803B8248[id];
-                if ((other->mode & mask) && other->owner != ignore &&
-                    (u8)spatialRayCastBoxSweep(start, end, &other->body, point, normal)) {
-                    sx = start[1] - point[1];
-                    sz = start[0] - point[0];
-                    distance = sx * sx + sz * sz;
-                    found = 1;
-                    if (distance < best) {
-                        hit->owner = other->owner;
-                        hit->x = point[1];
-                        hit->z = point[0];
-                        hit->normal[1] = normal[1];
-                        hit->normal[0] = normal[0];
-                        best = distance;
+                if ((other->mode & wanted) && other->owner != ignore) {
+                    if ((u8)spatialRayCastBoxSweep(start, end, &other->body, point, normal)) {
+                        sx = startX - point[1];
+                        sz = startZ - point[0];
+                        distance = sx * sx + sz * sz;
+                        found = 1;
+                        if (distance < best) {
+                            best = distance;
+                            hit->owner = other->owner;
+                            hit->x = point[1];
+                            hit->z = point[0];
+                            hit->normal[1] = normal[1];
+                            hit->normal[0] = normal[0];
+                        }
                     }
                 }
+                id = other->cellLinks[layer & 3];
             }
         }
-        x = (s32)(x + dx);
-        z = (s32)(z + dz);
+        x = (s32)(x + stepX);
+        z = (s32)(z + stepZ);
     }
     return found;
 }
 #else
-INCLUDE_ASM("span_1000", spatialCollectInRadius);
-INCLUDE_ASM("span_1000", spatialRayCastInt);
 INCLUDE_ASM("span_1000", spatialRayCast);
 #endif
 #include "shared/bt_span_1000_code_80091a60.h"
@@ -1019,10 +1065,21 @@ static inline void spatialRotateToBox(QueryBox *box, f32 dx, f32 dz, f32 *localZ
 }
 
 s32 spatialBoxToLocal(s32 x, s32 z, QueryBox *box) {
-    f32 localZ, localX;
+    f32 local[2];
+    f32 dx, dz, sine, cosine, minus, turnedX, turnedZ;
 
-    spatialRotateToBox(box, x - box->x, z - box->z, &localZ, &localX);
-    if (localX < box->minX || box->maxX < localX || localZ < box->minZ || box->maxZ < localZ) {
+    dx = x - box->x;
+    dz = z - box->z;
+    if (box->flags & 1) {
+        local[1] = dx;
+        local[0] = dz;
+    } else {
+        sine = angleSin((u16)box->heading);
+        cosine = angleCos((u16)box->heading);
+        local[1] = cosine * dx - sine * dz;
+        local[0] = sine * dx + cosine * dz;
+    }
+    if (local[1] < box->minX || box->maxX < local[1] || local[0] < box->minZ || box->maxZ < local[0]) {
         return 0;
     }
     return 1;
@@ -1030,391 +1087,126 @@ s32 spatialBoxToLocal(s32 x, s32 z, QueryBox *box) {
 
 #include "game/navigation_data.h"
 
-s32 spatialRayCastBoxSweep(f32 *arg0, f32 *arg1, struct QueryBox *arg2, f32 *arg3, f32 *arg4) {
-    f32 sp10;
-    f32 sp14;
-    f32 sp18;
-    f32 sp1C;
-    f32 sp20;
-    f32 sp24;
-    f32 sp28;
-    f32 sp2C;
-    f32 temp_f0;
-    f32 temp_f10;
-    f32 temp_f10_2;
-    f32 temp_f10_3;
-    f32 temp_f12;
-    f32 temp_f14;
-    f32 temp_f14_2;
-    f32 temp_f16;
-    f32 temp_f20;
-    f32 temp_f20_2;
-    f32 temp_f2;
-    f32 temp_f2_10;
-    f32 temp_f2_11;
-    f32 temp_f2_12;
-    f32 temp_f2_13;
-    f32 temp_f2_14;
-    f32 temp_f2_15;
-    f32 temp_f2_16;
-    f32 temp_f2_17;
-    f32 temp_f2_18;
-    f32 temp_f2_19;
-    f32 temp_f2_20;
-    f32 temp_f2_21;
-    f32 temp_f2_22;
-    f32 temp_f2_2;
-    f32 temp_f2_3;
-    f32 temp_f2_4;
-    f32 temp_f2_5;
-    f32 temp_f2_6;
-    f32 temp_f2_7;
-    f32 temp_f2_8;
-    f32 temp_f2_9;
-    f32 temp_f4;
-    f32 temp_f4_10;
-    f32 temp_f4_11;
-    f32 temp_f4_12;
-    f32 temp_f4_13;
-    f32 temp_f4_14;
-    f32 temp_f4_15;
-    f32 temp_f4_16;
-    f32 temp_f4_2;
-    f32 temp_f4_3;
-    f32 temp_f4_4;
-    f32 temp_f4_5;
-    f32 temp_f4_6;
-    f32 temp_f4_7;
-    f32 temp_f4_8;
-    f32 temp_f4_9;
-    f32 temp_f6;
-    f32 temp_f8;
-    f32 temp_f8_2;
-    f32 temp_f8_3;
-    f32 var_f0;
-    f32 var_f0_2;
-    f32 var_f4;
-    s16 temp_v0;
-    s32 var_v0;
+/* Test the line of the box sweep against one side of the box, and leave the sweep with 1 when they meet. `across` is the
+ * place of the axis the side is on (0 is z and 1 is x), `along` that of the other axis, on which the side goes from low to high. */
+#define CROSS_SIDE(across, along, edge, low, high, normalX, normalZ) \
+    part = (box->edge - from[across]) / step[across]; \
+    place = from[along] + part * step[along]; \
+    if (place >= box->low && place <= box->high) { \
+        point[1] = start[1] + part * delta[1]; \
+        point[0] = start[0] + part * delta[0]; \
+        normal[1] = normalX((u16)box->heading); \
+        normal[0] = normalZ((u16)box->heading); \
+        return 1; \
+    }
+#define CROSS_MIN_X CROSS_SIDE(1, 0, minX, minZ, maxZ, -angleCos, angleSin)
+#define CROSS_MAX_X CROSS_SIDE(1, 0, maxX, minZ, maxZ, angleCos, -angleSin)
+#define CROSS_MIN_Z CROSS_SIDE(0, 1, minZ, minX, maxX, -angleSin, -angleCos)
+#define CROSS_MAX_Z CROSS_SIDE(0, 1, maxZ, minX, maxX, angleSin, angleCos)
 
-    temp_f2 = (*(f32 *)((u8 *)(arg1) + 4)) - (*(f32 *)((u8 *)(arg0) + 4));
-    sp2C = temp_f2;
-    temp_f4 = (*(f32 *)((u8 *)(arg1) + 0)) - (*(f32 *)((u8 *)(arg0) + 0));
-    sp28 = temp_f4;
-    if ((temp_f2 != 0.0f) || (var_v0 = 0, (temp_f4 != 0.0f))) {
-        if ((*(u16 *)((u8 *)(arg2) + 0)) & 1) {
-            sp14 = (*(f32 *)((u8 *)(arg0) + 4)) - (f32) (*(s16 *)((u8 *)(arg2) + 2));
-            sp24 = sp2C;
-            sp20 = sp28;
-            sp10 = (*(f32 *)((u8 *)(arg0) + 0)) - (f32) (*(s16 *)((u8 *)(arg2) + 4));
-            sp1C = (*(f32 *)((u8 *)(arg1) + 4)) - (f32) (*(s16 *)((u8 *)(arg2) + 2));
-            var_f0 = (*(f32 *)((u8 *)(arg1) + 0)) - (f32) (*(s16 *)((u8 *)(arg2) + 4));
-        } else {
-            temp_f20 = angleSin((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-            temp_f0 = angleCos((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-            temp_f14 = -temp_f20;
-            temp_f8 = (temp_f0 * ((*(f32 *)((u8 *)(arg0) + 4)) - (f32) (*(s16 *)((u8 *)(arg2) + 2)))) + (temp_f14 * ((*(f32 *)((u8 *)(arg0) + 0)) - (f32) (*(s16 *)((u8 *)(arg2) + 4))));
-            sp14 = temp_f8;
-            temp_f2_2 = (temp_f0 * sp2C) + (temp_f14 * sp28);
-            temp_f6 = (temp_f20 * ((*(f32 *)((u8 *)(arg0) + 4)) - (f32) (*(s16 *)((u8 *)(arg2) + 2)))) + (temp_f0 * ((*(f32 *)((u8 *)(arg0) + 0)) - (f32) (*(s16 *)((u8 *)(arg2) + 4))));
-            temp_f20_2 = (temp_f20 * sp2C) + (temp_f0 * sp28);
-            sp24 = temp_f2_2;
-            var_f0 = temp_f6 + temp_f20_2;
-            sp20 = temp_f20_2;
-            sp1C = temp_f8 + temp_f2_2;
-            sp10 = temp_f6;
-        }
-        sp18 = var_f0;
-        temp_f16 = (f32) (*(s16 *)((u8 *)(arg2) + 6));
-        if (sp14 < temp_f16) {
-            var_v0 = 0;
-            if (temp_f16 <= sp1C) {
-                temp_f10 = (f32) (*(s16 *)((u8 *)(arg2) + 0xA));
-                if (sp10 < temp_f10) {
-                    if (temp_f10 <= sp18) {
-                        temp_f4_2 = (temp_f10 - sp10) / sp20;
-                        temp_f2_3 = sp14 + (temp_f4_2 * sp24);
-                        if ((temp_f16 <= temp_f2_3) && (temp_f2_3 <= (f32) (*(s16 *)((u8 *)(arg2) + 8)))) {
-                            (*(f32 *)((u8 *)(arg3) + 4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 4)) + (temp_f4_2 * sp2C));
-                            (*(f32 *)((u8 *)(arg3) + 0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0)) + (temp_f4_2 * sp28));
-                            (*(f32 *)((u8 *)(arg4) + 4)) = (f32) -angleSin((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                            var_f0_2 = -angleCos((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                            goto block_98;
-                        }
-                    }
-                    temp_f4_3 = ((f32) (*(s16 *)((u8 *)(arg2) + 6)) - sp14) / sp24;
-                    temp_f2_4 = sp10 + (temp_f4_3 * sp20);
-                    var_v0 = 0;
-                    if ((f32) (*(s16 *)((u8 *)(arg2) + 0xA)) <= temp_f2_4) {
-                        var_v0 = 0;
-                        if (temp_f2_4 <= (f32) (*(s16 *)((u8 *)(arg2) + 0xC))) {
-                            (*(f32 *)((u8 *)(arg3) + 4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 4)) + (temp_f4_3 * sp2C));
-                            (*(f32 *)((u8 *)(arg3) + 0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0)) + (temp_f4_3 * sp28));
-                            (*(f32 *)((u8 *)(arg4) + 4)) = (f32) -angleCos((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                            var_f0_2 = angleSin((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                            goto block_99;
-                        }
-                    }
+s32 spatialRayCastBoxSweep(f32 *start, f32 *end, struct QueryBox *box, f32 *point, f32 *normal) {
+    f32 from[2];
+    f32 to[2];
+    f32 step[2];
+    f32 delta[2];
+    f32 sine, cosine, part, place;
 
-                    return var_v0;
-                }
-                temp_f8_2 = (f32) (*(s16 *)((u8 *)(arg2) + 0xC));
-                if (!(temp_f8_2 < sp10)) {
-                    temp_f4_4 = (temp_f16 - sp14) / sp24;
-                    temp_f2_5 = sp10 + (temp_f4_4 * sp20);
-                    var_v0 = 0;
-                    if ((temp_f10 <= temp_f2_5) && (temp_f2_5 <= temp_f8_2)) {
-                        (*(f32 *)((u8 *)(arg3) + 4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 4)) + (temp_f4_4 * sp2C));
-                        (*(f32 *)((u8 *)(arg3) + 0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0)) + (temp_f4_4 * sp28));
-                        (*(f32 *)((u8 *)(arg4) + 4)) = (f32) -angleCos((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                        var_f0_2 = angleSin((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                        goto block_99;
-                    }
-
-                    return var_v0;
-                }
-                if (!(sp18 <= temp_f8_2) || (var_f4 = (temp_f8_2 - sp10) / sp20, temp_f2_6 = sp14 + (var_f4 * sp24), !(temp_f16 <= temp_f2_6)) || !(temp_f2_6 <= (f32) (*(s16 *)((u8 *)(arg2) + 8)))) {
-                    temp_f4_5 = ((f32) (*(s16 *)((u8 *)(arg2) + 6)) - sp14) / sp24;
-                    temp_f2_7 = sp10 + (temp_f4_5 * sp20);
-                    var_v0 = 0;
-                    if ((f32) (*(s16 *)((u8 *)(arg2) + 0xA)) <= temp_f2_7) {
-                        var_v0 = 0;
-                        if (temp_f2_7 <= (f32) (*(s16 *)((u8 *)(arg2) + 0xC))) {
-                            (*(f32 *)((u8 *)(arg3) + 4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 4)) + (temp_f4_5 * sp2C));
-                            (*(f32 *)((u8 *)(arg3) + 0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0)) + (temp_f4_5 * sp28));
-                            (*(f32 *)((u8 *)(arg4) + 4)) = (f32) -angleCos((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                            var_f0_2 = angleSin((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                            goto block_99;
-                        }
-                    }
-
-                    return var_v0;
-                }
-                goto block_97;
-            }
-
-            return var_v0;
-        }
-        temp_f14_2 = (f32) (*(s16 *)((u8 *)(arg2) + 8));
-        if (temp_f14_2 < sp14) {
-            var_v0 = 0;
-            if (sp1C <= temp_f14_2) {
-                temp_f10_2 = (f32) (*(s16 *)((u8 *)(arg2) + 0xA));
-                if (sp10 < temp_f10_2) {
-                    if (temp_f10_2 <= sp18) {
-                        temp_f4_6 = (temp_f10_2 - sp10) / sp20;
-                        temp_f2_8 = sp14 + (temp_f4_6 * sp24);
-                        if ((temp_f16 <= temp_f2_8) && (temp_f2_8 <= temp_f14_2)) {
-                            (*(f32 *)((u8 *)(arg3) + 4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 4)) + (temp_f4_6 * sp2C));
-                            (*(f32 *)((u8 *)(arg3) + 0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0)) + (temp_f4_6 * sp28));
-                            (*(f32 *)((u8 *)(arg4) + 4)) = (f32) -angleSin((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                            var_f0_2 = -angleCos((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                            goto block_98;
-                        }
-                    }
-                    temp_f4_7 = ((f32) (*(s16 *)((u8 *)(arg2) + 8)) - sp14) / sp24;
-                    temp_f2_9 = sp10 + (temp_f4_7 * sp20);
-                    var_v0 = 0;
-                    if ((f32) (*(s16 *)((u8 *)(arg2) + 0xA)) <= temp_f2_9) {
-                        var_v0 = 0;
-                        if (temp_f2_9 <= (f32) (*(s16 *)((u8 *)(arg2) + 0xC))) {
-                            (*(f32 *)((u8 *)(arg3) + 4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 4)) + (temp_f4_7 * sp2C));
-                            (*(f32 *)((u8 *)(arg3) + 0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0)) + (temp_f4_7 * sp28));
-                            (*(f32 *)((u8 *)(arg4) + 4)) = angleCos((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                            var_f0_2 = -angleSin((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                            goto block_98;
-                        }
-                    }
-
-                    return var_v0;
-                }
-                temp_f8_3 = (f32) (*(s16 *)((u8 *)(arg2) + 0xC));
-                if (!(temp_f8_3 < sp10)) {
-                    temp_f4_8 = (temp_f14_2 - sp14) / sp24;
-                    temp_f2_10 = sp10 + (temp_f4_8 * sp20);
-                    var_v0 = 0;
-                    if ((temp_f10_2 <= temp_f2_10) && (temp_f2_10 <= temp_f8_3)) {
-                        (*(f32 *)((u8 *)(arg3) + 4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 4)) + (temp_f4_8 * sp2C));
-                        (*(f32 *)((u8 *)(arg3) + 0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0)) + (temp_f4_8 * sp28));
-                        (*(f32 *)((u8 *)(arg4) + 4)) = angleCos((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                        var_f0_2 = -angleSin((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                        goto block_98;
-                    }
-
-                    return var_v0;
-                }
-                if (!(sp18 <= temp_f8_3) || (var_f4 = (temp_f8_3 - sp10) / sp20, temp_f2_11 = sp14 + (var_f4 * sp24), !(temp_f16 <= temp_f2_11)) || !(temp_f2_11 <= temp_f14_2)) {
-                    temp_f4_9 = ((f32) (*(s16 *)((u8 *)(arg2) + 8)) - sp14) / sp24;
-                    temp_f2_12 = sp10 + (temp_f4_9 * sp20);
-                    var_v0 = 0;
-                    if ((f32) (*(s16 *)((u8 *)(arg2) + 0xA)) <= temp_f2_12) {
-                        var_v0 = 0;
-                        if (temp_f2_12 <= (f32) (*(s16 *)((u8 *)(arg2) + 0xC))) {
-                            (*(f32 *)((u8 *)(arg3) + 4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 4)) + (temp_f4_9 * sp2C));
-                            (*(f32 *)((u8 *)(arg3) + 0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0)) + (temp_f4_9 * sp28));
-                            (*(f32 *)((u8 *)(arg4) + 4)) = angleCos((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                            var_f0_2 = -angleSin((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                            goto block_98;
-                        }
-                    }
-
-                    return var_v0;
-                }
-                goto block_97;
-            }
-
-            return var_v0;
-        }
-        temp_f10_3 = (f32) (*(s16 *)((u8 *)(arg2) + 0xA));
-        if (sp10 < temp_f10_3) {
-            if (!(temp_f10_3 <= sp18)) {
-                return 0;
-            }
-            if (sp14 < temp_f16) {
-                temp_f4_10 = (temp_f16 - sp14) / sp24;
-                temp_f2_13 = sp10 + (temp_f4_10 * sp20);
-                if (temp_f10_3 <= temp_f2_13) {
-                    if (temp_f2_13 <= (f32) (*(s16 *)((u8 *)(arg2) + 0xC))) {
-                        (*(f32 *)((u8 *)(arg3) + 4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 4)) + (temp_f4_10 * sp2C));
-                        (*(f32 *)((u8 *)(arg3) + 0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0)) + (temp_f4_10 * sp28));
-                        (*(f32 *)((u8 *)(arg4) + 4)) = (f32) -angleCos((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                        var_f0_2 = angleSin((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                        goto block_99;
-                    }
-                    goto block_58;
-                }
-block_58:
-                temp_f4_11 = ((f32) (*(s16 *)((u8 *)(arg2) + 0xA)) - sp10) / sp20;
-                temp_f2_14 = sp14 + (temp_f4_11 * sp24);
-                var_v0 = 0;
-                if ((f32) (*(s16 *)((u8 *)(arg2) + 6)) <= temp_f2_14) {
-                    var_v0 = 0;
-                    if (temp_f2_14 <= (f32) (*(s16 *)((u8 *)(arg2) + 8))) {
-                        (*(f32 *)((u8 *)(arg3) + 4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 4)) + (temp_f4_11 * sp2C));
-                        (*(f32 *)((u8 *)(arg3) + 0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0)) + (temp_f4_11 * sp28));
-                        (*(f32 *)((u8 *)(arg4) + 4)) = (f32) -angleSin((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                        var_f0_2 = -angleCos((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                        goto block_98;
-                    }
-                }
-
-                return var_v0;
-            }
-            if (!(temp_f14_2 < sp14)) {
-                temp_f4_12 = (temp_f10_3 - sp10) / sp20;
-                temp_f2_15 = sp14 + (temp_f4_12 * sp24);
-                var_v0 = 0;
-                if ((temp_f16 <= temp_f2_15) && (temp_f2_15 <= temp_f14_2)) {
-                    (*(f32 *)((u8 *)(arg3) + 4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 4)) + (temp_f4_12 * sp2C));
-                    (*(f32 *)((u8 *)(arg3) + 0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0)) + (temp_f4_12 * sp28));
-                    (*(f32 *)((u8 *)(arg4) + 4)) = (f32) -angleSin((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                    var_f0_2 = -angleCos((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                    goto block_98;
-                }
-
-                return var_v0;
-            }
-            temp_f4_13 = (temp_f14_2 - sp14) / sp24;
-            temp_f2_16 = sp10 + (temp_f4_13 * sp20);
-            if ((temp_f10_3 <= temp_f2_16) && (temp_f2_16 <= (f32) (*(s16 *)((u8 *)(arg2) + 0xC)))) {
-                (*(f32 *)((u8 *)(arg3) + 4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 4)) + (temp_f4_13 * sp2C));
-                (*(f32 *)((u8 *)(arg3) + 0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0)) + (temp_f4_13 * sp28));
-                (*(f32 *)((u8 *)(arg4) + 4)) = angleCos((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                var_f0_2 = -angleSin((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                goto block_98;
-            }
-            temp_f4_14 = ((f32) (*(s16 *)((u8 *)(arg2) + 0xA)) - sp10) / sp20;
-            temp_f2_17 = sp14 + (temp_f4_14 * sp24);
-            var_v0 = 0;
-            if ((f32) (*(s16 *)((u8 *)(arg2) + 6)) <= temp_f2_17) {
-                var_v0 = 0;
-                if (temp_f2_17 <= (f32) (*(s16 *)((u8 *)(arg2) + 8))) {
-                    (*(f32 *)((u8 *)(arg3) + 4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 4)) + (temp_f4_14 * sp2C));
-                    (*(f32 *)((u8 *)(arg3) + 0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0)) + (temp_f4_14 * sp28));
-                    (*(f32 *)((u8 *)(arg4) + 4)) = (f32) -angleSin((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                    var_f0_2 = -angleCos((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                    goto block_98;
-                }
-            }
-
-            return var_v0;
-        }
-        temp_v0 = (*(s16 *)((u8 *)(arg2) + 0xC));
-        temp_f12 = (f32) temp_v0;
-        if (!(temp_f12 < sp10)) {
-            var_v0 = 1;
-            (*(f32 *)((u8 *)(arg3) + 4)) = (f32) (*(f32 *)((u8 *)(arg0) + 4));
-            (*(f32 *)((u8 *)(arg3) + 0)) = (f32) (*(f32 *)((u8 *)(arg0) + 0));
-            (*(f32 *)((u8 *)(arg4) + 4)) = 0.0f;
-            (*(f32 *)((u8 *)(arg4) + 0)) = (f32) D_800754B0;
-
-            return var_v0;
-        }
-        if (!(sp18 <= temp_f12)) {
+    delta[1] = end[1] - start[1];
+    delta[0] = end[0] - start[0];
+    if (delta[1] == 0.0f && delta[0] == 0.0f) {
+        return 0;
+    }
+    if (box->flags & 1) {
+        from[1] = start[1] - box->x;
+        from[0] = start[0] - box->z;
+        step[1] = delta[1];
+        step[0] = delta[0];
+        to[1] = end[1] - box->x;
+        to[0] = end[0] - box->z;
+    } else {
+        sine = angleSin((u16)box->heading);
+        cosine = angleCos((u16)box->heading);
+        from[1] = cosine * (start[1] - box->x) + -sine * (start[0] - box->z);
+        from[0] = sine * (start[1] - box->x) + cosine * (start[0] - box->z);
+        step[1] = cosine * delta[1] + -sine * delta[0];
+        step[0] = sine * delta[1] + cosine * delta[0];
+        to[1] = from[1] + step[1];
+        to[0] = from[0] + step[0];
+    }
+    if (from[1] < box->minX) {
+        if (!(to[1] >= box->minX)) {
             return 0;
         }
-        if (sp14 < temp_f16) {
-            temp_f4_15 = (temp_f16 - sp14) / sp24;
-            temp_f2_18 = sp10 + (temp_f4_15 * sp20);
-            if ((temp_f10_3 <= temp_f2_18) && (temp_f2_18 <= temp_f12)) {
-                (*(f32 *)((u8 *)(arg3) + 4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 4)) + (temp_f4_15 * sp2C));
-                (*(f32 *)((u8 *)(arg3) + 0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0)) + (temp_f4_15 * sp28));
-                (*(f32 *)((u8 *)(arg4) + 4)) = (f32) -angleCos((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                var_f0_2 = angleSin((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-                goto block_99;
+        if (from[0] < box->minZ) {
+            if (to[0] >= box->minZ) {
+                CROSS_MIN_Z
             }
-            var_f4 = ((f32) temp_v0 - sp10) / sp20;
-            temp_f2_19 = sp14 + (var_f4 * sp24);
-            var_v0 = 0;
-            if ((f32) (*(s16 *)((u8 *)(arg2) + 6)) <= temp_f2_19) {
-                if (!(temp_f2_19 <= (f32) (*(s16 *)((u8 *)(arg2) + 8)))) {
-                    return 0;
-                }
-                goto block_97;
+            CROSS_MIN_X
+        } else if (from[0] > box->maxZ) {
+            if (to[0] <= box->maxZ) {
+                CROSS_MAX_Z
             }
-
-            return var_v0;
+            CROSS_MIN_X
+            return 0;
+        } else {
+            CROSS_MIN_X
         }
-        if (!(temp_f14_2 < sp14)) {
-            var_f4 = (temp_f12 - sp10) / sp20;
-            temp_f2_20 = sp14 + (var_f4 * sp24);
-            var_v0 = 0;
-            if ((temp_f16 <= temp_f2_20) && (temp_f2_20 <= temp_f14_2)) {
-                goto block_97;
+        return 0;
+    } else if (from[1] > box->maxX) {
+        if (!(to[1] <= box->maxX)) {
+            return 0;
+        }
+        if (from[0] < box->minZ) {
+            if (to[0] >= box->minZ) {
+                CROSS_MIN_Z
             }
-
-            return var_v0;
-        }
-        temp_f4_16 = (temp_f14_2 - sp14) / sp24;
-        temp_f2_21 = sp10 + (temp_f4_16 * sp20);
-        if ((temp_f10_3 <= temp_f2_21) && (temp_f2_21 <= temp_f12)) {
-            (*(f32 *)((u8 *)(arg3) + 4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 4)) + (temp_f4_16 * sp2C));
-            (*(f32 *)((u8 *)(arg3) + 0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0)) + (temp_f4_16 * sp28));
-            (*(f32 *)((u8 *)(arg4) + 4)) = angleCos((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-            var_f0_2 = -angleSin((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-            goto block_98;
-        }
-        var_f4 = ((f32) (*(s16 *)((u8 *)(arg2) + 0xC)) - sp10) / sp20;
-        temp_f2_22 = sp14 + (var_f4 * sp24);
-        var_v0 = 0;
-        if ((f32) (*(s16 *)((u8 *)(arg2) + 6)) <= temp_f2_22) {
-            if (!(temp_f2_22 <= (f32) (*(s16 *)((u8 *)(arg2) + 8)))) {
-                return 0;
+            CROSS_MAX_X
+        } else if (from[0] > box->maxZ) {
+            if (to[0] <= box->maxZ) {
+                CROSS_MAX_Z
             }
-block_97:
-            (*(f32 *)((u8 *)(arg3) + 4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 4)) + (var_f4 * sp2C));
-            (*(f32 *)((u8 *)(arg3) + 0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0)) + (var_f4 * sp28));
-            (*(f32 *)((u8 *)(arg4) + 4)) = angleSin((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-            var_f0_2 = angleCos((u32) (*(u16 *)((u8 *)(arg2) + 0x10)));
-block_98:
-block_99:
-            (*(f32 *)((u8 *)(arg4) + 0)) = var_f0_2;
-            return 1;
+            CROSS_MAX_X
+            return 0;
+        } else {
+            CROSS_MAX_X
         }
-
-        return var_v0;
+        return 0;
+    } else if (from[0] < box->minZ) {
+        if (!(to[0] >= box->minZ)) {
+            return 0;
+        }
+        if (from[1] < box->minX) {
+            CROSS_MIN_X
+            CROSS_MIN_Z
+        } else if (from[1] > box->maxX) {
+            CROSS_MAX_X
+            CROSS_MIN_Z
+            return 0;
+        } else {
+            CROSS_MIN_Z
+        }
+        return 0;
+    } else if (from[0] > box->maxZ) {
+        if (!(to[0] <= box->maxZ)) {
+            return 0;
+        }
+        if (from[1] < box->minX) {
+            CROSS_MIN_X
+            CROSS_MAX_Z
+        } else if (from[1] > box->maxX) {
+            CROSS_MAX_X
+            CROSS_MAX_Z
+            return 0;
+        } else {
+            CROSS_MAX_Z
+        }
+        return 0;
     }
-    return var_v0;
+    point[1] = start[1];
+    point[0] = start[0];
+    normal[1] = 0.0f;
+    normal[0] = 1.0f;
+    return 1;
 }
 #else
 INCLUDE_ASM("span_1000", spatialBoxToLocal);

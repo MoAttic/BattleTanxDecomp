@@ -85,6 +85,13 @@ typedef struct SpawnRequest {
     s32 unitKind;
 } SpawnRequest;
 
+/** @behavior A spawn request with the flags the unit starts with and its role. */
+typedef struct SpawnOrder {
+    SpawnRequest request;
+    u16 flags;
+    u8 role;
+} SpawnOrder;
+
 /** @behavior One place unitUpdateDriveControl tries to move a unit to. It tries 5 of them in order. */
 typedef struct PlacementSpot {
     f32 x;

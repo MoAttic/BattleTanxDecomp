@@ -13,7 +13,7 @@ extern s32 sceneLoadGroupSetRefCounted(ResourceBank *bank, s32 set, s32 hold);
 extern s32 modelLoadFromCart(ResourceBank *src, Scene *dst, s32 index);
 extern void vec3CopyToUnk30(void *target, void *vector);
 extern ViewMatrix D_80071C04;
-extern void objectBuildTransformSinCos(ViewMatrix *out, void *a, void *b, u16 c, s32 d, s32 e);
+extern void objectBuildTransformSinCos(ViewMatrix *out, struct Vec3f *pivot, struct Vec3f *position, u16 yaw, u16 pitch, u16 roll);
 extern void sceneQueuePointForVisibleViews(s32 session, s32 model, ViewMatrix *xf, void *b, s32 e);
 extern f32 D_80071E9C;
 extern void playerShowTimedMessage(void *owner, s32 key, f32 value);
@@ -51,7 +51,6 @@ extern void effectKind2DDrawLineTextured(EffectKind2D *line, f32 *pos);
 extern f32 D_800755A0;
 extern s32 sceneLoadGroupRefCounted(ResourceBank *bank, s32 group, s32 hold);
 extern s32 modelCacheAddModel(ResourceBank *bank, s32 index, s32 hold);
-extern f32 D_800749F0;
 extern s32 unitUpdateSpatialBox(CombatUnit *unit, f32 x, f32 z, u16 heading);
 extern s32 D_80138FBC;
 

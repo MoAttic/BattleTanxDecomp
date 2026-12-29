@@ -332,7 +332,13 @@ void sceneDispatchViewZones(Scene *level)
     }
 }
 
-#ifdef NON_MATCHING
+static inline s32 levelPointInRadius(f32 y, f32 x, SceneCamera *view) {
+    f32 dy = view->x - y;
+    f32 dx = view->z - x;
+    if (dy * dy + dx * dx < (f32)D_801C9174) return 1;
+    return 0;
+}
+
 /**
  * Whether a ground point is inside the view distance of a camera.
  * @param px the ground z of the point
@@ -352,31 +358,49 @@ static inline s32 viewReachesPoint(f32 px, f32 py, f32 x, f32 y) {
     return inside;
 }
 
-void sceneQueueQuadForVisibleViews(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5, s32 arg6) {
-    Scene *scene = (Scene *)arg0;
-    f32 (*corners)[2] = arg5;
-    s32 i = 0;
-    s32 count = gameModeGet();
-    SceneCamera *view;
-    s32 j;
+/**
+ * Whether one of the corners of a quad is near enough to a view.
+ * @param corners the ground corners, z first
+ * @param view the view
+ * @return 1 when one is
+ */
+static inline s32 quadInRadius(f32 (*corners)[2], SceneCamera *view) {
+    s32 i;
 
-    while (i < count) {
-        j = 0;
-        view = &scene->views[i];
-        for (; j < 4; j++) {
-            if (viewReachesPoint(corners[j][0], corners[j][1], view->z, view->x)) {
-                if (sceneViewQuadIsCulled(corners, arg6, view) == 0) {
-                    sceneAddModelPartDrawItem(scene, arg1, arg2, 0, arg3, arg4, i);
+    for (i = 0; i < 4; i++) {
+        if (levelPointInRadius(corners[i][1], corners[i][0], view)) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
+/**
+ * Queue a model for each view that is near a ground quad and sees it.
+ * @param arg0 the scene
+ * @param arg1 which model
+ * @param arg2 the matrix
+ * @param arg3 the draw layer
+ * @param arg4 the animation frame
+ * @param arg5 the corners of the quad
+ * @param arg6 the height of the quad |
+ */
+void sceneQueueQuadForVisibleViews(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5, s32 arg6) {
+    s32 count = gameModeGet();
+    s32 i, j;
+    SceneCamera *view;
+
+    for (i = 0; i < count; i++) {
+        for (j = 0, view = &((Scene *)arg0)->views[i]; j < 4; j++) {
+            if (levelPointInRadius(((PointZX *)arg5)[j].x, ((PointZX *)arg5)[j].z, view)) {
+                if (sceneViewQuadIsCulled(arg5, arg6, view) == 0) {
+                    sceneAddModelPartDrawItem((Scene *)arg0, arg1, (void *)arg2, 0, arg3, arg4, i);
                 }
                 break;
             }
         }
-        i++;
     }
 }
-#else
-INCLUDE_ASM("span_1000", sceneQueueQuadForVisibleViews);
-#endif
 
 #include "game/sys_80076000.h"
 static inline s32 withinRadius(f32 px, f32 py, f32 x, f32 y) {
@@ -449,13 +473,6 @@ void sceneSpawnForMaskedPlayers(Scene *level, s32 arg1, void *arg2, s32 arg3, s3
             sceneAddModelPartDrawItem(level, arg1, arg2, 0, arg3, arg4, i);
         }
     }
-}
-
-static inline s32 levelPointInRadius(f32 y, f32 x, SceneCamera *view) {
-    f32 dy = view->x - y;
-    f32 dx = view->z - x;
-    if (dy * dy + dx * dx < (f32)D_801C9174) return 1;
-    return 0;
 }
 
 void sceneDrawModelIfVisible(s32 scene, s32 model, s32 matrix, s32 layer, s32 phase, void *point) {

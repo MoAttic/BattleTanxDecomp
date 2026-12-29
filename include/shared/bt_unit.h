@@ -64,6 +64,33 @@ typedef struct CallbackStack {
     struct CallbackQueueSlot slots[7];
 } CallbackStack;
 
+/* The AI part of a unit: what it picked, what it runs, its way and its timers. CombatUnit holds these fields in this order from 0x9C on. */
+typedef struct UnitAi {
+    TargetSelection selection;
+    TargetSelection secondary;
+    CallbackStack routines;
+    f32 aiParams[10];
+    u8 path[0x200];
+    RouteProgress route;
+    void *tracked;
+    u8 mode;
+    u8 contactPause[3];
+    u8 rosterIndex;
+    u8 alwaysZero; /* cleared at the start, then nobody touches it */
+    u8 selectionActive;
+    u8 role;
+    u8 tracking;
+    u8 nearestMember;
+    u8 startsFromGoal;
+    u8 pathFound;
+    u16 threshold;
+    u16 status;
+    s32 deadline;
+    s32 startTick;
+    s32 obstacleTick;
+    s32 strandedUntil;
+} UnitAi;
+
 /* Shared record in the twenty-entry unit pool. */
 typedef struct CombatUnit {
     u8 active;
@@ -99,7 +126,8 @@ typedef struct CombatUnit {
     u8 mode;
     u8 contactPause[3];
     u8 rosterIndex;
-    u8 reserved355[2];
+    u8 alwaysZero; /* cleared at the start, then nobody touches it */
+    u8 selectionActive;
     u8 role;
     u8 tracking;
     u8 nearestMember;

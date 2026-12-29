@@ -22,7 +22,7 @@ s32 screenCallbackTablesInit(void) {
     D_803275F0.mode = 1;
     D_auto_80327610 = 0;
     D_803276D8 = 0;
-    D_803275F0.drawn = 0;
+    D_803275F0.offsetX = 0;
     D_80327614 = 0;
     D_auto_8032761C = base;
     D_auto_80327618 = base + 0xF8240;
@@ -36,24 +36,24 @@ s32 screenCallbackTablesInit(void) {
 
     for (i = 0; i < 21; i++) {
         D_auto_80327678[i] = noopStub800ABFA0;
-        D_auto_80327620[i] = noopStub800ABFA0;
+        D_auto_80327620[i] = (ScreenDrawCallback)noopStub800ABFA0;
     }
     D_auto_80327678[2] = screenLoadImage2;
-    D_auto_80327620[2] = optionsScreenDraw;
+    D_auto_80327620[2] = (ScreenDrawCallback)optionsScreenDraw;
     D_auto_80327678[5] = screenLoadImage3;
-    D_auto_80327620[5] = (MenuCallback)settingsScreenDraw;
+    D_auto_80327620[5] = (ScreenDrawCallback)settingsScreenDraw;
     D_auto_80327678[3] = screenLoadImage7;
-    D_auto_80327620[3] = (MenuCallback)digitScreenDraw;
+    D_auto_80327620[3] = (ScreenDrawCallback)digitScreenDraw;
     D_auto_80327678[3] = screenLoad03Assets;
-    D_auto_80327620[3] = (MenuCallback)screenDraw03Menu;
+    D_auto_80327620[3] = (ScreenDrawCallback)screenDraw03Menu;
     D_auto_80327678[9] = screenLoadImage6;
-    D_auto_80327620[9] = screenDraw09Menu;
+    D_auto_80327620[9] = (ScreenDrawCallback)screenDraw09Menu;
     D_auto_80327678[10] = screenLoadImage8;
-    D_auto_80327620[10] = saveScreenDraw;
+    D_auto_80327620[10] = (ScreenDrawCallback)saveScreenDraw;
     D_auto_80327678[6] = screenLoadImage5;
-    D_auto_80327620[6] = (MenuCallback)controllerSetupScreenDraw;
+    D_auto_80327620[6] = (ScreenDrawCallback)controllerSetupScreenDraw;
     D_auto_80327678[8] = screenLoadImage9;
-    D_auto_80327620[8] = (MenuCallback)indexScreenDraw;
+    D_auto_80327620[8] = (ScreenDrawCallback)indexScreenDraw;
     D_auto_80327674 = 1;
     tableSelectMode(0);
     length = (u32)&D_auto_B02E2CD0 - (u32)D_B02D2790;

@@ -143,6 +143,13 @@ typedef struct SpatialCells {
     s32 layers[4];
 } SpatialCells;
 
+/* What a search around a point found: the owner of a body. The search leaves the second word as it was. */
+typedef struct NearbyBody {
+    s32 owner;
+    s32 unwritten;
+} NearbyBody;
+s32 spatialCollectInRadius(s32 x, s32 z, s32 radius, u16 mask, NearbyBody *results, s32 *count);
+
 extern PathWork *D_80135830;
 
 #endif

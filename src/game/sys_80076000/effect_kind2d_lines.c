@@ -378,104 +378,89 @@ s32 effectSpawnKind1C(void *owner, s32 packed, f32 x, f32 z, u16 angle, u8 value
     return 0;
 }
 
-#ifdef NON_MATCHING
 #include "game/vehicle_data.h"
 s32 spatialQueryBox(AreaBox *, s32, u32 *, s32 *);
 
-void effectKind1CUpdate(void *arg0, s32 *arg1) {
-    u32 hits[16];
-    AreaBox sp60;
-    s32 sp78;
-    PlayerRecord *temp_s4;
-    s16 *unitId;
-    s32 temp_v0;
-    s32 temp_v1;
-    s32 var_s1;
-    u32 *var_s0;
-    u32 temp_v1_2;
-    u32 var_s3;
-    void *temp_a0;
+/**
+ * Send a unit out of a spawn point when its delay is over and nothing stands on it.
+ * @param effect the spawn point
+ * @param state where the new state of the effect goes |
+ */
+void effectKind1CUpdate(SpawnPointEffect *effect, s32 *state) {
+    QueryResult *hits[16];
+    AreaBox box;
+    s32 count;
+    PlayerRecord *player = playerGetRecord(effect->player);
+    s32 kind;
+    s32 i;
 
-    temp_a0 = (*(void **)((u8 *)(arg0) + 0x28));
-    temp_s4 = playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0xD)));
-    if (temp_a0 != NULL) {
-        if ((*(s32 *)((u8 *)(temp_a0) + 4)) == (*(s32 *)((u8 *)(arg0) + 0x2C))) {
-            if ((*(u8 *)((u8 *)(temp_a0) + 0xE)) != 0) {
-                playerShowTimedMessage(playerGetRecord(0U), 0x22, 3.0f);
-                goto block_4;
-            }
-            goto block_5;
+    if (effect->building != NULL) {
+        if (effect->building->header.serial != effect->buildingSerial) {
+            *state = 2;
+            return;
         }
-block_4:
-        *arg1 = 2;
+        if (effect->building->step) {
+            playerShowTimedMessage(playerGetRecord(0), 0x22, 3.0f);
+            *state = 2;
+            return;
+        }
+    }
+    if ((effect->role == 0x45 || effect->variant == 1) && !(player->progressFlags & 1)) {
         return;
     }
-block_5:
-    if (((((*(u8 *)((u8 *)(arg0) + 0x30)) != 0x45) && ((*(u8 *)((u8 *)(arg0) + 0x31)) != 1)) || (temp_s4->progressFlags & 1)) && (((*(s32 *)((u8 *)(arg0) + 0x18)) + (*(s16 *)((u8 *)(arg0) + 0x14))) < D_801B4AA8) && (var_s3 = 0, ((randomNext() & 0xF) == 0)) && (countdownIsActive(temp_s4) & 0xFF)) {
-        temp_v1 = (*(s32 *)((u8 *)(arg0) + 0x10));
-        switch (temp_v1) {
-        case 0:
-            break;
-        case 1:
-            var_s3 = 1;
-            break;
-        case 3:
-            randomNext();
-
-        case 2:
-            var_s3 = 2;
-            break;
-        }
-        areaBoxInitForShape((*(f32 *)((u8 *)(arg0) + 0x1C)), (*(f32 *)((u8 *)(arg0) + 0x20)), ((*(u16 *)((u8 *)(arg0) + 0x24)) + 0x200) & 0xFFFF, var_s3, &sp60, 1.0f);
-        var_s1 = 0;
-        if ((spatialQueryBox(&sp60, 0x10, hits, &sp78) & 0xFF) && (var_s0 = hits, (sp78 > 0))) {
-loop_24:
-            temp_v1_2 = *var_s0;
-            if (temp_v1_2 >= 4U) {
-                temp_v0 = (*(s32 *)((u8 *)(temp_v1_2) + 8));
-                switch (temp_v0) {
-                case 26:
-                    if (D_auto_802C393C != NULL) {
-                        D_auto_802C393C(*var_s0, (s32) arg0, 4, 0, 0);
-                    }
-                    goto block_30;
-                case 5:
-                    if (temp_v1_2 == (*(void **)((u8 *)(arg0) + 0x28))) {
-                        goto block_30;
-                    }
+    if (effect->lastTick + effect->delay < D_801B4AA8 && (randomNext() & 0xF) == 0) {
+        kind = 0;
+        if ((u8)countdownIsActive(player)) {
+            switch ((u32)effect->unitKind) {
+            case 0:
+                kind = 0;
+                break;
+            case 1:
+                kind = 1;
+                break;
+            case 3:
+                switch (randomNext() & 1) {
+                case 1:
+                    kind = 2;
+                    break;
+                case 0:
                     break;
                 }
-            } else {
-block_30:
-                var_s1 += 1;
-                var_s0++;
-                if (var_s1 >= sp78) {
-                    var_s1 = 0;
-                    goto block_32;
-                }
-                goto loop_24;
+            case 2:
+                kind = 2;
+                break;
             }
-        } else {
-block_32:
-            unitId = temp_s4->unitIds;
-loop_33:
-            var_s1 += 1;
-            if ((*(u8 *)((u8 *)(unitGetRecord(*unitId)) + 1)) != 0) {
-                unitId++;
-                if (var_s1 >= 5) {
-
-                } else {
-                    goto loop_33;
+            areaBoxInitForShape(effect->spot.x, effect->spot.z, effect->spot.heading + 0x200, kind, &box, 1.0f);
+            if ((u8)spatialQueryBox((struct QueryBox *)&box, 16, hits, &count)) {
+                for (i = 0; i < count; i++) {
+                    if ((u32)hits[i] >= 4) {
+                        switch (hits[i]->kind) {
+                        case 26:
+                            if (D_802C3804[hits[i]->kind].callback) {
+                                D_802C3804[hits[i]->kind].callback(hits[i], (QueryObject *)effect, 4, NULL, NULL);
+                            }
+                            break;
+                        case 5:
+                            if (hits[i] != (QueryResult *)effect->building) {
+                                return;
+                            }
+                            break;
+                        default:
+                            return;
+                        }
+                    }
                 }
-            } else {
-                unitSpawnDeathEffect(*unitId, (u16) (*(u8 *)((u8 *)(arg0) + 0xD)), arg0 + 0x1C, (s32) var_s3, (u8) (s32) (*(u8 *)((u8 *)(arg0) + 0x30)), 0U, 1U);
-                (*(s32 *)((u8 *)(arg0) + 0x18)) = (s32) D_801B4AA8;
-                countdownTick(temp_s4);
+            }
+            for (i = 0; i < 5; i++) {
+                if (!((CombatUnit *)unitGetRecord(player->unitIds[i]))->visible) {
+                    unitSpawnDeathEffect(player->unitIds[i], effect->player, &effect->spot, kind, effect->role, 0, 1);
+                    effect->lastTick = D_801B4AA8;
+                    countdownTick(player);
+                    return;
+                }
             }
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", effectKind1CUpdate);
-#endif
+INCLUDE_DATA("span_1000", D_800755B4);
 INCLUDE_DATA("span_1000", D_8010D844);

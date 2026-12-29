@@ -1,3 +1,4 @@
+#include "game/saved_settings.h"
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
@@ -504,42 +505,78 @@ void menuAssignSlotValueSwap(s32 player, s32 n, u32 value) {
     }
 }
 
-#ifdef NON_MATCHING
 #include "span_1000/code_800abfd0.h"
 #include "shared/bt_span_1000_code_80094704.h"
 
-static void controllerApplyPreset(s32 player, s32 step) {
-    u32 *preset;
-    s32 i;
-
+/**
+ * Give a player the next of the four saved control presets.
+ * @param player which player
+ * @param step how many presets to go on
+ */
+static inline void controllerApplyPreset(s32 player, s32 step) {
     if (player == 0) {
         D_8012579D = 1;
     }
     D_803282A0[player] = (D_803282A0[player] + step) % 4;
     D_803283B8[player] = D_803282A0[player];
-    preset = controllerGetPreset(D_803283B8[player]);
-    for (i = 0; i < 17; i++) {
-        D_803282A8[player][i] = preset[i];
+    {
+        SavedPreset *preset = (SavedPreset *)D_803282A8 + player;
+
+        *preset = *(SavedPreset *)controllerGetPreset(D_803283B8[player]);
     }
 }
 
+/**
+ * Give a player the control preset it had picked back.
+ * @param player which player
+ */
+static inline void controllerRestorePreset(s32 player) {
+    if (player == 0) {
+        D_8012579D = 1;
+    }
+    D_803283B8[player] = D_803282A0[player];
+    {
+        SavedPreset *preset = (SavedPreset *)D_803282A8 + player;
+
+        *preset = *(SavedPreset *)controllerGetPreset(D_803283B8[player]);
+    }
+}
+
+/**
+ * The number of the lowest bit that is set, counted from 1.
+ * @param bits the bits, not 0
+ * @return the number
+ */
+static inline u8 lowestBit(u32 bits) {
+    u8 number = 1;
+
+    while (!(bits & 1)) {
+        bits >>= 1;
+        number++;
+    }
+    return number;
+}
+
+/**
+ * Read the pads on the controller setup screen: set buttons, pick or restore a preset and move the cursor.
+ * @return TODO
+ */
 s32 controllerSetupHandleInput(void) {
     s32 player, buttons, move;
-    s32 *cursor;
-    u32 pressed;
-    u8 combined = 0;
-    u8 ready = 1;
+    u8 combined;
+    u8 ready;
 
     if (D_80327614) {
         D_80327614 ^= menuRepeatUpdate(0, 0) & 0x80;
         return 0;
     }
+    combined = 0;
+    ready = 1;
     for (player = 0; player < D_80126714; player++) {
-        cursor = &D_auto_80328290[player];
-        if (*cursor < D_80135034[D_803283B8[player]]) {
-            pressed = controllerReadRaw(player)->pressed & 0xE03F;
-            if (pressed) {
-                menuAssignSlotValueSwap(player, *cursor, pressed & (0U - pressed));
+        if (D_auto_80328290[player] < D_80135034[D_803283B8[player]]) {
+            buttons = controllerReadRaw(player)->pressed & 0xE03F;
+            if (buttons) {
+                menuAssignSlotValueSwap(player, D_auto_80328290[player], 1 << (lowestBit(buttons) - 1));
                 if (player == 0) {
                     D_8012579D = 1;
                 }
@@ -547,48 +584,41 @@ s32 controllerSetupHandleInput(void) {
         }
         buttons = menuRepeatUpdate(player, 1);
         combined |= buttons;
-        if (*cursor >= 8) {
+        if (D_auto_80328290[player] >= 8) {
             D_80327614 ^= buttons & 0x80;
         }
-        if (*cursor == 9) {
-            if (buttons & 4) {
-                controllerApplyPreset(player, 1);
-            }
-            if (buttons & 2) {
-                controllerApplyPreset(player, 3);
-            }
-            if (buttons & 0x10) {
-                controllerApplyPreset(player, 0);
-            }
+        if ((buttons & 4) && D_auto_80328290[player] == 9) {
+            controllerApplyPreset(player, 1);
+        }
+        if ((buttons & 2) && D_auto_80328290[player] == 9) {
+            controllerApplyPreset(player, 3);
+        }
+        if ((buttons & 0x10) && D_auto_80328290[player] == 9) {
+            controllerRestorePreset(player);
         }
         move = 0;
         if (buttons & 1) {
-            move--;
             soundSlot26Volume4AAA();
+            move = -1;
         }
         if (buttons & 8) {
-            move++;
             soundSlot26Volume4AAA();
+            move++;
         }
-        *cursor += move;
-        if (*cursor < 0) {
-            *cursor = 0;
+        D_auto_80328290[player] += move;
+        if (D_auto_80328290[player] < 0) {
+            D_auto_80328290[player] = 0;
         }
-        if (*cursor > 10) {
-            *cursor = 10;
+        if (D_auto_80328290[player] > 10) {
+            D_auto_80328290[player] = 10;
         }
-        if (*cursor != 10) {
-            ready = 0;
-        }
-        if (*cursor != 9) {
+        ready = D_auto_80328290[player] == 10 ? ready : 0;
+        if (D_auto_80328290[player] != 9) {
             D_803282A0[player] = D_803283B8[player];
         }
     }
     return ready && (combined & 0x30);
 }
-#else
-INCLUDE_ASM("span_1000", controllerSetupHandleInput);
-#endif
 
 INCLUDE_ASM("span_1000", func_800D68C8);
 #include "game/sys_80076000.h"

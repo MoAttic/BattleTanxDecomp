@@ -4,9 +4,9 @@
 #include <ultra64.h>
 
 typedef void (*ScreenCallback)();
-extern ScreenCallback D_auto_80327620[];
+typedef void (*ScreenDrawCallback)(f32);
+extern ScreenDrawCallback D_auto_80327620[21];
 extern ScreenCallback D_auto_80327678[];
-extern s32 D_80073180;
 extern s32 D_auto_80327610;
 extern u8 *D_80327600;
 extern u8 *D_auto_803275FC;

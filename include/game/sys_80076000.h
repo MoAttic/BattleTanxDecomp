@@ -694,7 +694,6 @@ extern f32 cosf(f32);
 extern f32 D_80126700;
 void matrixFromEulerRadians(f32 m[4][4], f32 *angles);
 
-extern f32 D_800730BC;
 extern f32 D_80126704;
 void matrixSetAxisAngle(f32 m[4][4], f32 x, f32 y, f32 z, f32 degrees);
 
@@ -1018,7 +1017,6 @@ void menuDrawValueWhite46(s32 value);
 void effectKind04ReleaseByOwner(void *);
 void sequenceEffectAdvanceStepFlagged(EffectKind05 *effect);
 
-extern f32 D_800730B0;
 void matrixIdentity(f32 matrix[4][4]);
 
 extern u8 D_80327E31;
@@ -1026,7 +1024,6 @@ extern u8 D_80327E31;
 
 void frameSetTextureShift(s32 arg0, s32 arg1);
 
-extern f32 D_800730CC;
 void matrixRotateYByAngle(f32 src[4][4], f32 dst[4][4], u16 angle);
 
 extern s32 D_801C9178;
@@ -1037,7 +1034,6 @@ extern void depthSamplesClipRectWrite(s32, s32, s32, s32, s32, s32, s32, s32, s3
 extern s32 depthSamplesClipRectTestFlipped(s32, s32, s32, s32, s32, s32, s32, s32);
 extern void sceneAddBillboardPartDrawItem(Scene *, s32, void *, void *, s32, s32, s32, s32);
 
-extern f32 D_800730D0;
 
 s32 sceneViewQuadIsCulled(f32 (*points)[2], s32 count, SceneCamera *view);
 
@@ -1091,7 +1087,6 @@ void menuAssignSlotValueSwap(s32 player, s32 n, u32 value);
 
 s32 rowSectionForIndex(s32 row, s32 count1, s32 count2, s32 count3, s32 count4, s32 *isFirst, s32 *offset);
 
-extern f32 D_800730C4;
 void matrixViewFromModel(f32 src[4][4], f32 view[4][4], f32 eye[3], f32 at[3]);
 
 extern s32 D_80141050;

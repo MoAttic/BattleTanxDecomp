@@ -298,7 +298,7 @@ void objectDrawTransformed(EffectKind11 *obj) {
 
     if (obj->part != 0) {
         session = sceneGet();
-        objectBuildTransformSinCos(&xf, &obj->pivot.x, &obj->position.x, obj->rotation[2], obj->rotation[1], obj->rotation[0]);
+        objectBuildTransformSinCos(&xf, &obj->pivot, &obj->position, obj->rotation[2], obj->rotation[1], obj->rotation[0]);
         sceneQueuePointForVisibleViews(session, (s32)obj->part, &xf, &obj->position.x, obj->frame);
     }
 }
