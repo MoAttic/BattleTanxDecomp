@@ -52,73 +52,117 @@ typedef struct AiCandidate {
 void aiQueueRunUntil(AiUnitContext *, u32);
 void callbackStackPush(CallbackStack *, s32);
 
+/**
+ * What a unit is doing.
+ * @param unit the unit
+ * @return the routine it runs, 0 when it runs none
+ */
+static inline s32 routineRunning(CombatUnit *unit) {
+    return unit->routines.count ? unit->routines.slots[0].kind : 0;
+}
+
+/**
+ * Set up the AI context of a unit.
+ * @param context the context to fill
+ * @param id the unit number
+ */
+static inline void memberContextInit(AiUnitContext *context, u16 id) {
+    context->mode = 2;
+    context->unitId = (u8)id;
+    context->unit = unitGetRecord((s16)id);
+    context->playerId = context->unit->player;
+    context->player = playerGetRecord(context->unit->player);
+    context->teamId = context->player->team;
+    context->team = &D_8033A980[context->teamId];
+    context->selection = &context->unit->selection;
+    context->queue = &context->unit->routines.count;
+    context->paramCount = 0;
+    context->intParamCount = 0;
+}
+
+/**
+ * Give each play of the player's plan to the free unit that suits it best.
+ * @param context the AI context of the player |
+ */
 void aiScorePlayerOptions(struct AiUnitContext *context) {
-    PlayerRecord *player = context->player;
-    AiCandidate candidates[5], *best;
     AiScoreContext score;
+    AiCandidate candidates[5];
     AiUnitContext member;
+    AiCandidate *best, *candidate;
     CombatUnit *unit;
     AiPlay *play;
     f32 highest, value;
-    s32 i, remaining = 0;
+    u16 i, n, remaining;
+    s16 id;
 
-    if (!player->active) return;
+    score.player = context->player;
+    if (!score.player->active) {
+        return;
+    }
+    remaining = 0;
     score.playerId = context->playerId;
-    score.player = player;
-    score.target = &D_8033A980[player->team];
-    for (i = 0; i < 5; i++) {
-        unit = unitGetRecord(player->unitIds[i]);
-        candidates[i].unit = NULL;
+    score.target = &D_8033A980[score.player->team];
+    for (n = 0; n < 5; n++) {
+        id = score.player->unitIds[n];
+        unit = unitGetRecord(id);
         if (unit->visible && unit->role != 0x42 && unit->selection.mode != 8) {
-            candidates[i].id = player->unitIds[i];
-            candidates[i].unit = unit;
-            candidates[i].action = unit->routines.count ? unit->routines.slots[0].kind : 0;
+            candidates[n].id = id;
+            candidates[n].unit = unit;
+            if (unit->routines.count == 0) {
+                candidates[n].action = 0;
+            } else {
+                candidates[n].action = unit->routines.slots[0].kind;
+            }
             remaining++;
+        } else {
+            candidates[n].id = 0xFF;
+            candidates[n].unit = NULL;
+            candidates[n].action = 0;
         }
     }
-    play = D_auto_80135CF8[player->playIndex];
+    play = D_auto_80135CF8[score.player->playIndex];
+    score.slotPlay = play->action;
     while (remaining) {
-        score.slotPlay = play->action;
-        best = NULL;
         highest = 0.0f;
+        best = NULL;
         for (i = 0; i < 5; i++) {
-            unit = candidates[i].unit;
-            if (!unit) continue;
-            score.unitId = candidates[i].id;
-            score.unit = unit;
-            score.memberPlay = unit->routines.count ? unit->routines.slots[0].kind : 0;
-            if (!play->evaluate) {
-                best = &candidates[i];
+            candidate = &candidates[i];
+            if (candidate->unit == NULL) {
+                continue;
+            }
+            score.unitId = candidate->id;
+            score.unit = candidate->unit;
+            score.memberPlay = routineRunning(score.unit);
+            if (play->evaluate == NULL) {
+                best = candidate;
                 break;
             }
-            if (unit->role == 0x42) continue;
+            if (score.unit->role == 0x42) {
+                continue;
+            }
             value = play->evaluate(&score);
-            if (value > highest) {
+            if (highest < value) {
                 highest = value;
-                best = &candidates[i];
-                if (highest >= 1.0f) break;
+                best = candidate;
+                if (highest >= 1.0f) {
+                    break;
+                }
             }
         }
         if (best) {
             if (best->action != play->action) {
-                unit = unitGetRecord((s16)best->id);
-                member.mode = 2;
-                member.unitId = (u8)best->id;
-                member.unit = unit;
-                member.playerId = unit->player;
-                member.player = playerGetRecord(unit->player);
-                member.teamId = member.player->team;
-                member.team = &D_8033A980[member.teamId];
-                member.selection = &unit->selection.mode;
-                member.queue = &unit->routines.count;
-                member.paramCount = member.intParamCount = 0;
+                memberContextInit(&member, best->id);
                 aiQueueRunUntil(&member, 0);
                 callbackStackPush((CallbackStack *)member.queue, play->action);
             }
-            best->unit = NULL;
             remaining--;
+            best->id = 0xFF;
+            best->unit = NULL;
         }
-        if (play[1].action) play++;
+        if (play[1].action) {
+            play++;
+            score.slotPlay = play->action;
+        }
     }
 }
 #else
@@ -138,7 +182,12 @@ void slotClear(int *slot) {
 
 #include "game/ai_commands.h"
 
-void callbackStackPush(CallbackStack *stack, s32 play) {
+/**
+ * Put a routine on a stack.
+ * @param stack the stack
+ * @param play the routine |
+ */
+inline void callbackStackPush(CallbackStack *stack, s32 play) {
     u32 count = stack->count;
     struct CallbackDescriptor *descriptor = D_80137888[play];
 
@@ -152,7 +201,11 @@ void callbackStackPush(CallbackStack *stack, s32 play) {
 #include <ultra64.h>
 #include "game/ai_commands.h"
 
-void counterDecrement(s32 *arg0) {
+/**
+ * Take one off a counter.
+ * @param arg0 the counter |
+ */
+inline void counterDecrement(s32 *arg0) {
     *arg0 -= 1;
 }
 
@@ -224,6 +277,10 @@ s32 aiChooseAction(AiUnitContext *context) {
     }
 }
 
+/**
+ * Choose what to do next, put it on the queue and enter it.
+ * @param context the AI context |
+ */
 inline void aiPushAction(AiUnitContext *context) {
     struct ActionQueue {
         u32 count;
@@ -251,69 +308,146 @@ inline void aiPushAction(AiUnitContext *context) {
     }
 }
 #ifdef NON_MATCHING
-void aiRunQueuedActions(void *data) {
-    AiUnitContext *context = data;
-    struct CallbackQueueSlot *slots = (struct CallbackQueueSlot *)context->queue;
-    struct CallbackQueueSlot *slot;
-    struct CallbackDescriptor *table, *state;
-    u32 count = (u16)*context->queue;
-    u32 i, next;
+/**
+ * The routine on top of a stack.
+ * @param stack the stack
+ * @return the routine, 0 when the stack is empty
+ */
+static inline u32 queueTop(CallbackStack *stack) {
+    u16 count = stack->count;
+
+    if (count == 0) {
+        return 0;
+    }
+    return stack->slots[count - 1].kind;
+}
+
+/**
+ * Leave the newest routines of a queue until some are left.
+ * @param context the AI context
+ * @param left how many stay
+ */
+static inline void aiQueueUnwind(AiUnitContext *context, u32 left) {
+    s32 (*leave)(void *);
+
+    while (((CallbackStack *)context->queue)->count > left) {
+        leave = D_80137888[((struct CallbackQueueSlot *)context->queue)[*context->queue].kind]->callback;
+        if (leave) {
+            leave(context);
+        }
+        counterDecrement((s32 *)context->queue);
+    }
+}
+
+/**
+ * Put a routine on a queue and enter it.
+ * @param context the AI context
+ * @param kind the routine
+ */
+static inline void aiPushStep(AiUnitContext *context, u32 kind) {
+    CallbackStack *queue = (CallbackStack *)context->queue;
+    struct CallbackDescriptor *step = D_80137888[kind];
+    u32 count = queue->count;
+    s32 (*enter)(void *);
     s32 result;
 
-    if (!count || !slots[count].kind) {
+    queue->slots[count].kind = kind;
+    queue->slots[count].payload = step->payload;
+    queue->count = count + 1;
+    enter = step->enter;
+    if (enter) {
+        result = enter(context);
+        if (result != -1) {
+            queue = (CallbackStack *)context->queue;
+            queue->slots[queue->count].payload = result;
+        }
+    }
+}
+
+/**
+ * Run the routines on a unit's or player's queue, and step to what follows them.
+ * @param data the AI context |
+ */
+void aiRunQueuedActions(void *data) {
+    AiUnitContext *context = data;
+    struct CallbackQueueSlot *slot;
+    struct CallbackDescriptor *table;
+    u32 payload;
+    u16 i, last;
+
+    if (queueTop((CallbackStack *)context->queue) == 0) {
         aiPushAction(context);
     }
-    count = (u16)(*context->queue - 1);
-    for (i = 0; i < count; i++) {
-        slots = (struct CallbackQueueSlot *)context->queue;
-        slot = &slots[i + 1];
-        state = &D_80137888[slot->kind][slot->payload];
-        if (!state->callback) continue;
-        result = state->callback(context);
-        if (result == -1 || result == slot->payload) continue;
-        while (*context->queue > i + 1) {
-            slots = (struct CallbackQueueSlot *)context->queue;
-            table = D_80137888[slots[*context->queue].kind];
-            if (table->callback) table->callback(context);
-            (*context->queue)--;
-        }
-        slot->payload = result;
-        break;
-    }
-    slots = (struct CallbackQueueSlot *)context->queue;
-    slot = &slots[i + 1];
-    table = D_80137888[slot->kind];
-    if (slot->payload == (u32)-2) {
-        if (table->callback) table->callback(context);
-        (*context->queue)--;
-        slots = (struct CallbackQueueSlot *)context->queue;
-        slot = &slots[i];
-        next = D_80137888[slot->kind][slot->payload].payload;
-        if (next != (u32)-1) slot->payload = next;
-        return;
-    }
-    state = &table[slot->payload];
-    result = state->enter ? state->enter(context) : -1;
-    if (result != -1 && result != slot->payload) {
-        slot->payload = result;
-        return;
-    }
-    if (state->nextKind) {
-        slots = (struct CallbackQueueSlot *)context->queue;
-        slot = &slots[++*context->queue];
-        slot->kind = state->nextKind;
-        table = D_80137888[slot->kind];
-        slot->payload = table->payload;
-        if (table->enter) {
-            result = table->enter(context);
-            if (result != -1) {
-                slots = (struct CallbackQueueSlot *)context->queue;
-                slots[*context->queue + 1].payload = result;
+    do {
+        last = ((CallbackStack *)context->queue)->count - 1;
+        for (i = 0; i < last; i++) {
+            s32 (*handler)(void *);
+
+            slot = &((CallbackStack *)context->queue)->slots[i];
+            payload = slot->payload;
+            table = D_80137888[slot->kind];
+            handler = table[payload].callback;
+            if (handler == NULL) {
+                continue;
             }
+            table = (struct CallbackDescriptor *)handler(context);
+            if (((s32)table == -1) | ((u32)table == payload)) {
+                continue;
+            }
+            aiQueueUnwind(context, i + 1);
+            slot->payload = (u32)table;
+            break;
         }
-    } else if (result == -1 && state->payload != (u32)-1) {
-        slot->payload = state->payload;
-    }
+        slot = &((CallbackStack *)context->queue)->slots[i];
+        payload = slot->payload;
+        table = D_80137888[slot->kind];
+        if (payload == (u32)-2) {
+            s32 (*handler)(void *) = table->callback;
+
+            if (handler) {
+                handler(context);
+            }
+            counterDecrement((s32 *)context->queue);
+            i--;
+            slot = &((CallbackStack *)context->queue)->slots[i];
+            table = D_80137888[slot->kind];
+            payload = table[slot->payload].payload;
+            if (payload != (u32)-1) {
+                slot->payload = payload;
+            }
+        } else {
+            struct CallbackDescriptor *state = &table[payload];
+            s32 (*enter)(void *) = state->enter;
+            u32 next, kind;
+            s32 result;
+
+            if (enter == NULL) {
+                next = state->payload;
+                if (next == (u32)-1) {
+                    next = payload;
+                }
+            } else {
+                result = enter(context);
+                if (result == -1) {
+                    next = state->payload;
+                    if (next == (u32)-1) {
+                        next = payload;
+                    }
+                } else if (result == payload) {
+                    next = payload;
+                } else {
+                    slot->payload = result;
+                    break;
+                }
+            }
+            kind = table[payload].nextKind;
+            if (kind == 0) {
+                slot->payload = next;
+                break;
+            }
+            aiPushStep(context, kind);
+        }
+    } while (0);
 }
 #else
 INCLUDE_ASM("span_1000", aiRunQueuedActions);
@@ -356,49 +490,99 @@ void aiRunOpForPlayer(u16 arg0) {
         aiRunQueuedActions(&context);
     }
 }
-#ifdef NON_MATCHING
 #include "game/data_records.h"
 
+/**
+ * Pick the action of the rule that scores highest among those whose thresholds are met.
+ * @param context the AI context
+ * @param rules up to five rules
+ * @return the action, or -1 when no rule fits
+ */
 s32 aiSelectRuleAction(void *context, struct Rule *rules) {
     s32 eligible[5];
-    s32 i, j, last = 0, count = 0, best = -1;
     RuleTerm *terms;
-    f32 score, highest = 0.0f;
+    RuleTerm *weights;
+    u16 i, j;
+    u16 last = 0;
+    u16 count = 0;
+    u16 best;
+    s32 found;
+    RuleTerm *term;
+    struct Rule *rule;
+    s32 key;
+    f32 value, score, highest;
 
-    for (i = 0; i < 5 && rules[i].action; i++) {
-        terms = rules[i].thresholds;
-        eligible[i] = 0;
+    for (i = 0; i < 5; i++) {
+        rule = rules + i;
+        if (rule->action == 0) {
+            break;
+        }
+        terms = rule->thresholds;
+        if (terms == NULL) {
+            eligible[i] = 1;
+            count++;
+            last = i;
+            continue;
+        }
         for (j = 0; j < 88; j++) {
-            if (!terms || !terms[j].key) {
+            term = terms + j;
+key = term->key;
+            value = term->value;
+            if (key == 0) {
                 eligible[i] = 1;
                 count++;
                 last = i;
                 break;
             }
-            if (aiEvaluateScore(context, terms[j].key) < terms[j].value) {
+            if (aiEvaluateScore(context, key) < value) {
+                eligible[i] = 0;
                 break;
             }
         }
     }
-    if (!count) return -1;
-    if (count == 1) return rules[last].action;
+    if (count == 0) {
+        return -1;
+    }
+    if (count == 1) {
+        return rules[last].action;
+    }
+    best = 0;
+    highest = 0.0f;
+    found = 0;
     for (i = 0; i < last; i++) {
-        if (!eligible[i]) continue;
-        terms = rules[i].weights;
-        score = 0.0f;
-        for (j = 0; j < 88; j++) {
-            if (!terms || !terms[j].key) {
-                if (best < 0 || highest < score) {
+        if (eligible[i]) {
+            rule = rules + i;
+            if (rule->action == 0) {
+                break;
+            }
+            weights = rule->weights;
+            score = 0.0f;
+            if (weights == NULL) {
+                if (!found | (highest < score)) {
                     best = i;
                     highest = score;
+                    found = 1;
                 }
-                break;
+                continue;
             }
-            score += aiEvaluateScore(context, terms[j].key) * terms[j].value;
+            for (j = 0; j < 88; j++) {
+                term = weights + j;
+key = term->key;
+                value = term->value;
+                if (key == 0) {
+                    if (!found | (highest < score)) {
+                        best = i;
+                        highest = score;
+                        found = 1;
+                    }
+                    break;
+                }
+                score += aiEvaluateScore(context, key) * value;
+            }
         }
     }
-    return best < 0 ? -1 : rules[best].action;
+    if (found) {
+        return rules[best].action;
+    }
+    return -1;
 }
-#else
-INCLUDE_ASM("span_1000", aiSelectRuleAction);
-#endif

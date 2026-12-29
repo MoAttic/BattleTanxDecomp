@@ -18,9 +18,7 @@ extern s32 D_auto_01000180;
 extern s32 D_auto_01000198;
 extern s32 D_auto_010001B0;
 extern s32 D_auto_010001C8;
-extern s32 D_auto_80126290;
-extern s32 D_auto_80126291;
-extern s32 D_auto_80126292;
+extern u8 D_auto_80126290[][4]; /* red, green and blue by color index */
 extern s32 D_auto_801262D0;
 extern s32 D_auto_801262D4;
 extern s32 D_auto_802DF348;

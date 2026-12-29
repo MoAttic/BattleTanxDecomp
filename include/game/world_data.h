@@ -18,6 +18,5 @@ extern f64 D_80075430, D_auto_80075440;
 extern f32 D_auto_80075450, D_auto_80075458;
 extern f64 D_80075460, D_auto_80075470;
 extern f32 D_auto_80075480, D_auto_80075488;
-extern const f32 D_800744B4;
 
 #endif

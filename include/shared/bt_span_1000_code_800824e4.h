@@ -33,10 +33,10 @@ typedef struct SceneModelRange {
 typedef struct SceneModelRef {
     u8 count;
     u16 first;
-    u16 minX;
-    u16 maxX;
-    u16 minZ;
-    u16 maxZ;
+    s16 minX;
+    s16 minZ;
+    s16 maxX;
+    s16 maxZ;
 } SceneModelRef;
 
 /* The objects a level places, by group. The second group of a pair takes over where alternateGroup is set. */

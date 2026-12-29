@@ -14,7 +14,6 @@ extern s32 modelLoadFromCart(ResourceBank *src, Scene *dst, s32 index);
 extern void vec3CopyToUnk30(void *target, void *vector);
 extern ViewMatrix D_80071C04;
 extern void objectBuildTransformSinCos(ViewMatrix *out, struct Vec3f *pivot, struct Vec3f *position, u16 yaw, u16 pitch, u16 roll);
-extern void sceneQueuePointForVisibleViews(s32 session, s32 model, ViewMatrix *xf, void *b, s32 e);
 extern f32 D_80071E9C;
 extern void playerShowTimedMessage(void *owner, s32 key, f32 value);
 extern void unitQueueDrawParts(void *member);
@@ -38,8 +37,7 @@ extern void aiQueueRunUntil(AiUnitContext *context, u32 depth);
 extern void callbackStackPush(CallbackStack *stack, s32 play);
 extern void recordClearSixFields(void *record);
 extern f32 D_800749A8;
-extern s32 effectKind0CSpawn(void *spawnArgs, u16 arg1, u8 arg2, s16 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
-extern f64 D_80074DF8;
+extern s32 effectKind0CSpawn(struct Vec3f *origin, u16 heading, u8 player, s16 impact, s32 damage, s32 bounces, s32 ignored, u8 direct);
 #include "game/video_fade.h"
 extern CreditLine D_80142904[48];
 extern char D_80075424[];

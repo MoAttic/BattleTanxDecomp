@@ -3,7 +3,7 @@
 #include <ultra64.h>
 
 
-extern s32 value802DF34AGet(s32 arg0, s32 arg1, s32 arg2, s32 * arg3);
+extern s32 value802DF34AGet(void);
 
 
 extern void noopStub800A66C0(void);

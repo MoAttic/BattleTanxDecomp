@@ -1,3 +1,4 @@
+#include "game/scene_visibility.h"
 #include "game/scene_records.h"
 #include "ultra64.h"
 #include "game/sys_80076000.h"
@@ -385,7 +386,6 @@ void objectQueryRunCallbacks(QueryObject *object) {
 }
 
 #ifdef NON_MATCHING
-s32 objectComputeBoundingCorners(Scene *, void *, s32);
 s32 effectSpawnKind10(s16, s32, s32, s16, s32, s32, s32, s32, s32);
 s32 meshDisableKind(u8);
 #include "game/contact_data.h"

@@ -1,3 +1,4 @@
+#include "game/scene_visibility.h"
 #include "game/scene_records.h"
 #include "ultra64.h"
 #include "game/sys_80076000.h"
@@ -75,8 +76,6 @@ void effectGateHandleEvent(EffectKind21 *effect, void *sender, void *input, void
     }
 }
 
-INCLUDE_RODATA("span_1000", D_80074D20);
-INCLUDE_DATA("span_1000", D_80074D28);
 void effectReportObjectPosition(void *arg0, s32 unused1, s32 unused2, void *arg3) {
     void *temp_v0;
 
@@ -162,7 +161,7 @@ void effectKind21Report(EffectKind21 *effect, void *sender, u32 message, void *i
 #include "game/sys_80076000.h"
 void effectTickSoundTimer(EffectKind0C *effect, s32 *state)
 {
-    f32 remaining = effect->remaining - D_80074D20;
+    f32 remaining = effect->remaining - 275.0;
     s32 sound;
 
     effect->remaining = remaining;
@@ -175,187 +174,181 @@ void effectTickSoundTimer(EffectKind0C *effect, s32 *state)
     }
 }
 
-#ifdef NON_MATCHING
-typedef struct BeamSegment {
-    EffectHeader header;
-    Vec3f position;
-    u16 angle;
-    f32 length;
-} BeamSegment;
 
-void sceneQueueQuadForVisibleViews(s32, s32, s32, s32, s32, void *, s32);
+/* The matrices that change nothing. */
+static const EffectMatrix16 identityMatrix = {
+    {{1.0f, 0.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 1.0f, 0.0f}, {0.0f, 0.0f, 0.0f, 1.0f}}
+};
 
-void effectKind0CDraw(BeamSegment *effect) {
-    EffectMatrix16 matrix = D_80074D28;
-    EffectMatrix16 rotated = D_auto_80074D68;
-    f32 corners[4][2];
+static const ViewMatrix identityView = {
+    {{1.0f, 0.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 1.0f, 0.0f}, {0.0f, 0.0f, 0.0f, 1.0f}}, NULL
+};
+
+/**
+ * Draw the line of an instant shot for each view that sees it.
+ * @param effect the shot |
+ */
+void effectKind0CDraw(EffectKind0C *effect) {
+    PointZX point;
+    EffectMatrix16 matrix = identityMatrix;
+    ViewMatrix rotated = identityView;
+    PointZX corners[4];
     Scene *scene;
 
-    matrix.m[2][2] = effect->length;
-    matrixRotateYByAngle(matrix.m, rotated.m, effect->angle);
-    rotated.m[3][0] = effect->position.x;
-    rotated.m[3][1] = effect->position.y;
-    rotated.m[3][2] = effect->position.z;
+    matrix.m[2][2] = effect->remaining;
+    matrixRotateYByAngle(matrix.m, rotated.matrix, effect->angle);
+    vec3CopyToUnk30(&rotated, &effect->position);
     scene = sceneGet();
-    corners[0][0] = corners[3][0] = effect->position.z;
-    corners[0][1] = corners[1][1] = effect->position.x;
-    corners[2][1] = corners[3][1] = effect->position.x + angleSin(effect->angle) * effect->length;
-    corners[1][0] = corners[2][0] = effect->position.z + angleCos(effect->angle) * effect->length;
+    point.x = effect->position.x;
+    point.z = effect->position.z;
+    corners[0].x = effect->position.x;
+    corners[0].z = effect->position.z;
+    corners[2].x = effect->position.x + angleSin(effect->angle) * effect->remaining;
+    corners[2].z = effect->position.z + angleCos(effect->angle) * effect->remaining;
+    corners[1].x = corners[0].x;
+    corners[1].z = corners[2].z;
+    corners[3].x = corners[2].x;
+    corners[3].z = corners[0].z;
     sceneQueueQuadForVisibleViews((s32)scene, D_auto_802D5A44, (s32)&rotated, 3, 0, corners, 4);
 }
 
 void effectKind04Spawn(void *, f32, f32, s32, s32);
 #include "game/contact_data.h"
+#include "shared/bt_span_1000_code_8008f248.h"
 
-s32 effectKind0CSpawn(void *spawnArgs, u16 arg1, u8 arg2, s16 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
-    s32 reply[4];
-    HitReport report;
-    f32 sp20[2];
-    f32 sp28[8];
-    f32 sp78[5];
-    s32 *sp8C;
-    struct { u32 object; f32 x, y, z, normalX, normalZ; } hit;
-    QueryObject *temp_v0;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f20;
-    f32 temp_f2;
-    f32 temp_f2_2;
-    f32 temp_f2_3;
-    f32 temp_f4;
-    f32 temp_f6;
-    s32 temp_s2;
-    s32 temp_v1;
-    s32 var_s3;
-    s32 var_s5;
-    s32 var_s7;
-    s8 temp_s4;
-    u32 temp_a0;
-    u32 temp_s0;
-    u32 temp_s0_2;
-    u32 temp_s0_3;
+/* The answer of a thing that does not answer. */
+static const EffectReply noReply = {1, 0, 0, 0};
 
-    var_s3 = 0;
-    if ((arg5 <= 0) || (temp_v0 = effectAllocate(1U, 0xC, 0x2C), (temp_v0 == NULL))) {
+/**
+ * Fire a shot that hits at once, and draw its line.
+ * @param origin where it starts
+ * @param heading the heading
+ * @param player who fires it
+ * @param impact which hit effect it leaves
+ * @param damage the damage
+ * @param bounces how often it may be thrown back or split
+ * @param ignored the owner to leave out
+ * @param direct nonzero when a player's own unit fires it
+ * @return 0, or -1 when no effect is free
+ */
+s32 effectKind0CSpawn(Vec3f *origin, u16 heading, u8 player, s16 impact, s32 damage, s32 bounces, s32 ignored, u8 direct) {
+    f32 from[2];
+    f32 to[2];
+    SegmentHit hit;
+    EffectKind0C *effect;
+    s32 met;
+    s32 done = 0;
+
+    if (bounces <= 0) {
         return -1;
     }
-    (*(s16 *)((u8 *)(temp_v0) + 0x18)) = (s16) (arg1 + 0x8000);
-    (*(u8 *)((u8 *)(temp_v0) + 0x28)) = arg2;
-    (*(s32 *)((u8 *)(temp_v0) + 0x24)) = -1;
-    temp_f20 = 4000.0f;
-    sp20[1] = (*(f32 *)((u8 *)(spawnArgs) + 0));
-    temp_s0 = arg1 & 0xFFFF;
-    sp20[0] = (*(f32 *)((u8 *)(spawnArgs) + 8));
-    sp28[1] = sp20[1] + (angleSin(temp_s0) * temp_f20);
-    temp_f2 = sp20[0] + (angleCos(temp_s0) * temp_f20);
-    sp8C = reply;
-    sp28[0] = temp_f2;
+    effect = effectAllocate(1, 0xC, sizeof(EffectKind0C));
+    if (effect == NULL) {
+        return -1;
+    }
+    effect->angle = heading + 0x8000;
+    effect->player = player;
+    effect->sound = -1;
+    from[1] = origin->x;
+    from[0] = origin->z;
+    to[1] = from[1] + angleSin(heading) * 4000.0f;
+    to[0] = from[0] + angleCos(heading) * 4000.0f;
     do {
-        var_s5 = spatialRayCast(&sp20[0], &sp28[0], 4, &hit.object, arg6);
-        if (var_s5 != 0) {
-            if (hit.object < 4U) {
-                var_s3 = 1;
-                hit.y = (*(f32 *)((u8 *)(spawnArgs) + 4));
-                if (hit.object != 1) {
-                    effectKind04Spawn(&hit.x, hit.normalZ, hit.normalX, hit.object, sceneTableEntryResolve());
-                }
-                if (hit.object == 2) {
-                    playerShowTimedMessage(playerGetRecord((u16) (*(u8 *)((u8 *)(temp_v0) + 0x28))), 0x25, 3.0f);
-                }
-            } else {
-                reply[0] = (*(s32 *)((u8 *)(&D_auto_80074DAC) + 0));
-                reply[1] = (*(s32 *)((u8 *)(&D_auto_80074DAC) + 4));
-                reply[2] = (*(s32 *)((u8 *)(&D_auto_80074DAC) + 8));
-                reply[3] = (*(s32 *)((u8 *)(&D_auto_80074DAC) + 0xC));
+        met = spatialRayCast(from, to, 4, &hit, ignored);
+        if (met) {
+            if ((u32)hit.object >= 4) {
+                HitReport report;
+                EffectReply reply;
+                Vec3f start;
+
+                reply = noReply;
                 report.position.x = hit.x;
-                report.heading = arg1;
-                report.player = arg2 & 0xFF;
-                report.damage = arg4;
-                report.direct = (u8) arg7;
+                report.position.y = origin->y;
                 report.position.z = hit.z;
-                report.position.y = (*(f32 *)((u8 *)(spawnArgs) + 4));
-                temp_v1 = (*(s32 *)((u8 *)(hit.object) + 8));
-                if (D_802C3804[temp_v1].callback != NULL) {
-                    D_802C3804[temp_v1].callback((QueryResult *) hit.object, temp_v0, 0, &report, sp8C);
+                report.heading = heading;
+                report.player = player;
+                report.damage = damage;
+                report.direct = direct;
+                if (D_802C3804[((QueryResult *)hit.object)->kind].callback) {
+                    D_802C3804[((QueryResult *)hit.object)->kind].callback((QueryResult *)hit.object, (QueryObject *)effect, 0, &report, &reply);
                 }
-                switch (reply[0]) {
+                switch ((u32)reply.code) {
                 case 0:
-                    var_s3 = 1;
+                    done = 1;
                     break;
                 case 1:
-                    sp20[1] = hit.x + angleSin(temp_s0);
-                    temp_f4 = sp20[1] - sp28[1];
-                    temp_f6 = hit.z + angleCos(temp_s0);
-                    temp_f2_2 = temp_f6 - sp28[0];
-                    var_s5 = 0;
-                    sp20[0] = temp_f6;
-                    if (((temp_f4 * temp_f4) + (temp_f2_2 * temp_f2_2)) < 100.0f) {
-                        var_s3 = 1;
+                    from[1] = hit.x + angleSin(heading);
+                    from[0] = hit.z + angleCos(heading);
+                    met = 0;
+                    if ((from[1] - to[1]) * (from[1] - to[1]) + (from[0] - to[0]) * (from[0] - to[0]) < 100.0f) {
+                        done = 1;
                     }
                     break;
                 case 2:
-                    hit.y = (*(f32 *)((u8 *)(spawnArgs) + 4));
-                    var_s3 = 1;
-                    effectKind04Spawn(&hit.x, hit.normalZ, hit.normalX, hit.object, sceneTableEntryResolve());
+                    hit.y = origin->y;
+                    done = 1;
+                    effectKind04Spawn(&hit.x, hit.normalX, hit.normalZ, (s32)hit.object, sceneTableEntryResolve());
                     break;
                 case 7:
-                    sp78[1] = (*(f32 *)((u8 *)(spawnArgs) + 4));
-                    sp78[0] = hit.x + angleSin((u32) (u16) reply[3]);
-                    sp78[2] = hit.z + angleCos((u32) (u16) reply[3]);
-                    effectKind0CSpawn(&sp78[0], (u16) reply[3], 0xFFU, arg3, arg4, arg5 - 1, -1, (s32) (u8) arg7);
-                    var_s5 = 0;
-                    var_s3 = 1;
-                    sp28[1] = hit.x;
-                    sp28[0] = hit.z;
+                    start.y = origin->y;
+                    start.x = hit.x + angleSin(reply.heading);
+                    start.z = hit.z + angleCos(reply.heading);
+                    effectKind0CSpawn(&start, reply.heading, 0xFF, impact, damage, bounces - 1, -1, direct);
+                    met = 0;
+                    done = 1;
+                    to[1] = hit.x;
+                    to[0] = hit.z;
                     break;
+                }
+            } else {
+                done = 1;
+                hit.y = origin->y;
+                if ((s32)hit.object != 1) {
+                    effectKind04Spawn(&hit.x, hit.normalX, hit.normalZ, (s32)hit.object, sceneTableEntryResolve());
+                }
+                if ((s32)hit.object == 2) {
+                    playerShowTimedMessage(playerGetRecord(effect->player), 0x25, 3.0f);
                 }
             }
         } else {
-            var_s3 = 1;
+            done = 1;
         }
-    } while (var_s3 == 0);
-    if (var_s5 != 0) {
-        hit.y = (*(f32 *)((u8 *)(spawnArgs) + 4));
-        effectSpawnKind26((Vec3f *) &hit.x, (s32) arg3);
-        if (arg3 == 8) {
-            (*(s32 *)((u8 *)(temp_v0) + 0x24)) = 0xB;
+    } while (!done);
+    if (met) {
+        hit.y = origin->y;
+        effectSpawnKind26((Vec3f *)&hit.x, impact);
+        if (impact == 8) {
+            effect->sound = 11;
         }
-        sp28[1] = hit.x;
-        sp28[0] = hit.z;
-        if (arg5 >= 0x11) {
-            if (hit.normalZ < 0.0f) {
-                var_s7 = -angleFromRadiansLookup(hit.normalX);
+        to[1] = hit.x;
+        to[0] = hit.z;
+        if (bounces > 16) {
+            Vec3f spark;
+            s32 facing;
+            u16 angle;
+
+            if (hit.normalX < 0.0f) {
+                facing = -angleFromRadiansLookup(hit.normalZ);
             } else {
-                var_s7 = angleFromRadiansLookup(hit.normalX);
+                facing = angleFromRadiansLookup(hit.normalZ);
             }
-            temp_s4 = arg2 & 0xFF;
-            temp_s0_2 = ((var_s7 + (randomNext() & 0x1FFF)) - 0x1000) & 0xFFFF;
-            temp_a0 = temp_s0_2;
-            report.position.y = (*(f32 *)((u8 *)(spawnArgs) + 4));
-            report.position.x = hit.x + angleSin(temp_a0);
-            report.position.z = hit.z + angleCos(temp_s0_2);
-            temp_s2 = arg5 - 1;
-            effectSpawnKind0D(&report, (s16) temp_s0_2, temp_s4, arg3, arg4, temp_s2, arg6, randomNext() % 3);
-            temp_s0_3 = ((var_s7 + (randomNext() & 0xFFF)) - 0x800) & 0xFFFF;
-            report.position.x = hit.x + angleSin(temp_s0_3);
-            report.position.z = hit.z + angleCos(temp_s0_3);
-            effectSpawnKind0D(&report, (s16) temp_s0_3, temp_s4, arg3, arg4, temp_s2, arg6, randomNext() % 3);
+            angle = facing + (randomNext() & 0x1FFF) - 0x1000;
+            spark.y = origin->y;
+            spark.x = hit.x + angleSin(angle);
+            spark.z = hit.z + angleCos(angle);
+            effectSpawnKind0D(&spark, angle, player, impact, damage, bounces - 1, ignored, randomNext() % 3);
+            angle = facing + (randomNext() & 0xFFF) - 0x800;
+            spark.x = hit.x + angleSin(angle);
+            spark.z = hit.z + angleCos(angle);
+            effectSpawnKind0D(&spark, angle, player, impact, damage, bounces - 1, ignored, randomNext() % 3);
         }
     }
-    temp_f2_3 = sp28[1] - (*(f32 *)((u8 *)(spawnArgs) + 0));
-    temp_f0 = sp28[0] - (*(f32 *)((u8 *)(spawnArgs) + 8));
-    temp_f0_2 = sqrtf((temp_f2_3 * temp_f2_3) + (temp_f0 * temp_f0));
-    (*(f32 *)((u8 *)(temp_v0) + 0x20)) = temp_f0_2;
-    (*(f32 *)((u8 *)(temp_v0) + 0x1C)) = temp_f0_2;
-    (*(f32 *)((u8 *)(temp_v0) + 0xC)) = sp28[1];
-    (*(f32 *)((u8 *)(temp_v0) + 0x10)) = (f32) (*(f32 *)((u8 *)(spawnArgs) + 4));
-    (*(f32 *)((u8 *)(temp_v0) + 0x14)) = sp28[0];
+    effect->remaining = effect->distance = sqrtf((to[1] - origin->x) * (to[1] - origin->x) + (to[0] - origin->z) * (to[0] - origin->z));
+    effect->position.x = to[1];
+    effect->position.y = origin->y;
+    effect->position.z = to[0];
     return 0;
 }
-#else
-INCLUDE_ASM("span_1000", effectKind0CDraw);
-INCLUDE_ASM("span_1000", effectKind0CSpawn);
-#endif
 #include "shared/bt_span_1000_code_8008b1f0.h"
 #include "game/sys_80076000.h"
 #include "span_1000/code_8008f4ec.h"
@@ -364,7 +357,7 @@ INCLUDE_ASM("span_1000", effectKind0CSpawn);
 
 
 
-s32 effectSpawnKind0D(f32 *pos, s16 heading, s8 player, s16 impactVariant, s32 damage, s32 bounces,
+s32 effectSpawnKind0D(Vec3f *pos, u16 heading, u8 player, s16 impactVariant, s32 damage, s32 bounces,
                          s32 ignored, s32 delay)
 {
     EffectKind0D *effect;
@@ -373,9 +366,9 @@ s32 effectSpawnKind0D(f32 *pos, s16 heading, s8 player, s16 impactVariant, s32 d
     if (effect == 0) {
         return -1;
     }
-    effect->position.x = pos[0];
-    effect->position.y = pos[1];
-    effect->position.z = pos[2];
+    effect->position.x = pos->x;
+    effect->position.y = pos->y;
+    effect->position.z = pos->z;
     effect->heading = heading;
     effect->player = player;
     effect->impactVariant = impactVariant;
@@ -392,7 +385,7 @@ s32 effectSpawnKind0D(f32 *pos, s16 heading, s8 player, s16 impactVariant, s32 d
 void effectTickSpawnDelay(EffectKind0D *spawn, s32 *state)
 {
     if (spawn->delay == 0) {
-        effectKind0CSpawn(&spawn->position.x, spawn->heading, spawn->player, spawn->impactVariant, spawn->damage,
+        effectKind0CSpawn(&spawn->position, spawn->heading, spawn->player, spawn->impactVariant, spawn->damage,
                       spawn->bounces, spawn->ignored, 1);
         *state = 2;
         return;
@@ -408,114 +401,113 @@ void effectKind23Update(EffectKind23 *effect, s32 *state)
     }
 }
 
-#ifdef NON_MATCHING
-
-void effectKind23Draw(EffectKind23 *effect) {
-    EffectMatrix16 matrix = D_auto_80074D68;
-    f32 width = D_80074DC4;
-    f32 length = width;
-    s32 half, i;
-    Scene *scene;
+/**
+ * Draw a streak that fades with its age.
+ * @param header the streak |
+ */
+void effectKind23Draw(EffectHeader *header) {
+    f32 width = 1.0f;
+    f32 length = 1.0f;
+    PointZX point;
+    ViewMatrix matrix = identityView;
     u32 color[2];
-    u8 region;
+    EffectKind23 *effect = (EffectKind23 *)header;
+    Scene *scene;
+    u8 age, life;
 
-    if (effect->mode == 0) {
-        half = (u32)effect->life >> 1;
-        if (effect->age < half) {
+    switch (effect->mode) {
+    case 0:
+        age = effect->age;
+        life = effect->life;
+        width = (f32)age / (f32)life * 0.9 + 0.1;
+        if (age < life / 2) {
             return;
         }
-        width = (f32)effect->age / effect->life * D_auto_80074DC8 + D_auto_80074DD0;
-        length = (f32)(effect->life - effect->age) / half;
-    } else if (effect->mode == 1) {
-        length = D_auto_80074DD8;
+        length = ((f32)life - (f32)age) / (f32)(life / 2);
+        break;
+    case 1:
+        length = 1.0f;
         width = (f32)effect->age / effect->life;
+        break;
     }
-    for (i = 0; i < 3; i++) {
-        matrix.m[0][i] = effect->axisA[i] * width;
-        matrix.m[1][i] = effect->axisB[i] * width;
-    }
-    matrix.m[2][0] = length * (effect->end.x - effect->position.x);
-    matrix.m[2][1] = length * (effect->end.y - effect->position.y);
-    matrix.m[2][2] = length * (effect->end.z - effect->position.z);
-    matrix.m[3][0] = effect->position.x;
-    matrix.m[3][1] = effect->position.y;
-    matrix.m[3][2] = effect->position.z;
+    matrix.matrix[3][0] = effect->position.x;
+    matrix.matrix[3][1] = effect->position.y;
+    matrix.matrix[3][2] = effect->position.z;
+    matrix.matrix[2][0] = length * (effect->end.x - effect->position.x);
+    matrix.matrix[2][1] = length * (effect->end.y - effect->position.y);
+    matrix.matrix[2][2] = length * (effect->end.z - effect->position.z);
+    matrix.matrix[1][0] = effect->axisB[0] * width;
+    matrix.matrix[1][1] = effect->axisB[1] * width;
+    matrix.matrix[1][2] = effect->axisB[2] * width;
+    matrix.matrix[0][0] = effect->axisA[0] * width;
+    matrix.matrix[0][1] = effect->axisA[1] * width;
+    matrix.matrix[0][2] = effect->axisA[2] * width;
     scene = sceneGet();
+    point.x = effect->position.x;
+    point.z = effect->position.z;
     color[0] = 0xFA000000;
-    color[1] = ((u32)effect->red << 24) | ((u32)effect->green << 16) |
-               ((u32)effect->blue << 8) | 255;
-    region = sceneSphereVisibleMask((Scene *)scene, effect->position.x, effect->position.z, 1.0f);
-    sceneQueueModelPartsMasked(scene, D_auto_802D5A44, &matrix, 3, 0, region, color, 1, &D_80125808);
+    color[1] = (effect->red << 24) | (effect->green << 16) | (effect->blue << 8) | 255;
+    sceneQueueModelPartsMasked(scene, D_auto_802D5A44, &matrix, 3, 0, sceneSphereVisibleMask(scene, point.x, point.z, 1.0f), color, 1,
+                               &D_80125808);
 }
 
-void effectKind23Spawn(f32 *origin, f32 *position, s32 arg2, s32 arg3, u8 byte0, u8 byte1, u8 byte2) {
-    f32 sp10;
-    f32 sp14;
-    f32 sp18;
-    f32 sp20;
-    f32 sp24;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f0_3;
-    f32 temp_f2;
-    f32 temp_f4;
-    f32 temp_f4_2;
-    f32 temp_f6;
-    f32 temp_f6_2;
-    void *temp_v0;
+/**
+ * Draw a streak between two points for a while.
+ * @param start one end
+ * @param end the other end
+ * @param life how long it stays
+ * @param mode 0 to run along the line and 1 to fade in place
+ * @param red the red part of the color
+ * @param green the green part
+ * @param blue the blue part |
+ */
+void effectKind23Spawn(Vec3f *start, Vec3f *end, s32 life, s32 mode, u8 red, u8 green, u8 blue) {
+    Vec3f along;
+    PointZX flat;
+    f32 length, reach, y, up;
+    EffectKind23 *effect = effectAllocate(1, 0x23, sizeof(EffectKind23));
 
-    temp_v0 = effectAllocate(1, 0x23, 0x44);
-    if (temp_v0 != NULL) {
-        (*(f32 *)((u8 *)(temp_v0) + 0xC)) = (f32) (*(f32 *)((u8 *)(origin) + 0));
-        (*(f32 *)((u8 *)(temp_v0) + 0x10)) = (f32) (*(f32 *)((u8 *)(origin) + 4));
-        (*(f32 *)((u8 *)(temp_v0) + 0x14)) = (f32) (*(f32 *)((u8 *)(origin) + 8));
-        (*(f32 *)((u8 *)(temp_v0) + 0x18)) = (f32) (*(f32 *)((u8 *)(position) + 0));
-        (*(f32 *)((u8 *)(temp_v0) + 0x1C)) = (f32) (*(f32 *)((u8 *)(position) + 4));
-        (*(f32 *)((u8 *)(temp_v0) + 0x20)) = (f32) (*(f32 *)((u8 *)(position) + 8));
-        (*(s8 *)((u8 *)(temp_v0) + 0x3D)) = (s8) arg2;
-        (*(s8 *)((u8 *)(temp_v0) + 0x3C)) = (s8) arg2;
-        (*(s8 *)((u8 *)(temp_v0) + 0x3E)) = (s8) arg3;
-        temp_f4 = (*(f32 *)((u8 *)(temp_v0) + 0x18)) - (*(f32 *)((u8 *)(temp_v0) + 0xC));
-        (*(u8 *)((u8 *)(temp_v0) + 0x3F)) = byte0;
-        (*(u8 *)((u8 *)(temp_v0) + 0x40)) = byte1;
-        (*(u8 *)((u8 *)(temp_v0) + 0x41)) = byte2;
-        sp10 = temp_f4;
-        temp_f0 = (*(f32 *)((u8 *)(temp_v0) + 0x1C)) - (*(f32 *)((u8 *)(temp_v0) + 0x10));
-        sp14 = temp_f0;
-        temp_f2 = (*(f32 *)((u8 *)(temp_v0) + 0x20)) - (*(f32 *)((u8 *)(temp_v0) + 0x14));
-        temp_f6 = sqrtf((temp_f4 * temp_f4) + (temp_f0 * temp_f0) + (temp_f2 * temp_f2));
-        sp18 = temp_f2;
-        if (temp_f6 != 0.0f) {
-            sp10 /= temp_f6;
-            sp14 /= temp_f6;
-            sp18 /= temp_f6;
-            temp_f0_2 = (*(f32 *)((u8 *)(temp_v0) + 0x18)) - (*(f32 *)((u8 *)(temp_v0) + 0xC));
-            sp24 = temp_f0_2;
-            temp_f4_2 = (*(f32 *)((u8 *)(temp_v0) + 0x20)) - (*(f32 *)((u8 *)(temp_v0) + 0x14));
-            temp_f6_2 = sqrtf((temp_f0_2 * temp_f0_2) + (temp_f4_2 * temp_f4_2));
-            sp20 = temp_f4_2;
-            if (temp_f6_2 != 0.0f) {
-                temp_f0_3 = sp20 / temp_f6_2;
-                sp20 = temp_f0_3;
-                sp24 /= temp_f6_2;
-                (*(f32 *)((u8 *)(temp_v0) + 0x28)) = 0.0f;
-                (*(f32 *)((u8 *)(temp_v0) + 0x24)) = (f32) -temp_f0_3;
-                (*(f32 *)((u8 *)(temp_v0) + 0x2C)) = sp24;
-                (*(f32 *)((u8 *)(temp_v0) + 0x34)) = sqrtf(1.0f - (sp14 * sp14));
-                (*(f32 *)((u8 *)(temp_v0) + 0x30)) = (f32) (-sp10 * sp14);
-                (*(f32 *)((u8 *)(temp_v0) + 0x38)) = (f32) (-sp18 * sp14);
-            }
-        }
+    if (effect == NULL) {
+        return;
     }
+    effect->position = *start;
+    effect->end = *end;
+    effect->age = effect->life = life;
+    effect->mode = mode;
+    effect->red = red;
+    effect->green = green;
+    effect->blue = blue;
+    along.x = effect->end.x - effect->position.x;
+    along.y = effect->end.y - effect->position.y;
+    along.z = effect->end.z - effect->position.z;
+    length = sqrtf(along.x * along.x + along.y * along.y + along.z * along.z);
+    if (length == 0.0f) {
+        return;
+    }
+    along.x /= length;
+    along.y /= length;
+    along.z /= length;
+    flat.x = effect->end.x - effect->position.x;
+    flat.z = effect->end.z - effect->position.z;
+    reach = sqrtf(flat.x * flat.x + flat.z * flat.z);
+    if (reach == 0.0f) {
+        return;
+    }
+    flat.x /= reach;
+    flat.z /= reach;
+    effect->axisB[0] = -flat.z;
+    effect->axisB[1] = 0.0f;
+    effect->axisB[2] = flat.x;
+    y = along.y;
+    up = sqrtf(1.0f - y * y);
+    effect->axisA[0] = -along.x * y;
+    effect->axisA[1] = up;
+    effect->axisA[2] = -along.z * y;
 }
-#else
-INCLUDE_ASM("span_1000", effectKind23Draw);
-INCLUDE_ASM("span_1000", effectKind23Spawn);
-#endif
 #include "game/sys_80076000.h"
 void effectSpawnSparkBurst(f32 *origin, u8 byte0, u8 byte1, u8 byte2) {
-    f32 range = D_80074DE0;
-    f32 offset = D_80074DE4;
+    f32 range = 100.0f;
+    f32 offset = 50.0f;
     f32 position[3];
     s32 i;
     for (i = 0; i < 15; i++) {
@@ -530,13 +522,13 @@ void effectUpdateSparkDrift(void *arg0, s32 *result) {
     EffectKind24 *effect = arg0;
     Vec3f position;
     f32 offset;
-    f32 range = D_auto_80074DEC;
+    f32 range = 24.0f;
 
-    effect->velocity.y -= D_80074DE8;
-    position.x = effect->position.x + effect->velocity.x + randomFloatScaled(range) - (offset = D_auto_80074DF0);
+    effect->velocity.y -= 0.45f;
+    position.x = effect->position.x + effect->velocity.x + randomFloatScaled(range) - (offset = 12.0f);
     position.y = effect->position.y + effect->velocity.y + randomFloatScaled(range) - offset;
     position.z = effect->position.z + effect->velocity.z + randomFloatScaled(range) - offset;
-    effectKind23Spawn(&effect->position.x, &position.x, sizeof(position), 1,
+    effectKind23Spawn(&effect->position, &position, sizeof(position), 1,
                   effect->red, effect->green, effect->blue);
     effect->position = position;
     if (effect->position.y < 0.0f) {
@@ -571,7 +563,7 @@ void effectSpawnColorSparks(Vec3f *origin) {
     s8 blue;
     s32 i;
 
-    scale = D_80074DF8;
+    scale = 10.0;
     for (i = 1; i < 7; i++) {
         yaw = randomNext() % 65535;
         pitch = randomNext() & 0x1FFF;

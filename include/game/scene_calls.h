@@ -4,8 +4,6 @@
 #include <ultra64.h>
 
 /* code_80083394 */
-void sceneQueueQuadForVisibleViews(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5, s32 arg6);
-void objectComputeBoundingCorners(void *arg0, void *arg1, s32 arg2);
 s32 pointInsideBounds(f32 arg0, f32 arg1);
 
 /* code_80088590 */

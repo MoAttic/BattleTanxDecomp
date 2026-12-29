@@ -3,9 +3,7 @@
 
 #include <ultra64.h>
 
-extern f32 D_80071B00;
-extern s32 D_auto_80071AF0;
-extern s32 D_auto_80125CD0;
+extern s32 D_auto_80125CD0[4];
 extern s32 D_auto_80139600;
 extern s32 D_auto_80139604;
 extern s32 D_auto_80139608;

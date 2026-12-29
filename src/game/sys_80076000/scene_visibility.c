@@ -203,7 +203,6 @@ unsorted:
     }
 }
 
-INCLUDE_DATA("span_1000", D_800714E8);
 #include "shared/bt_span_1000_code_800824e4.h"
 #include <ultra64.h>
 #include "game/sys_80076000.h"
@@ -383,7 +382,7 @@ static inline s32 quadInRadius(f32 (*corners)[2], SceneCamera *view) {
  * @param arg3 the draw layer
  * @param arg4 the animation frame
  * @param arg5 the corners of the quad
- * @param arg6 the height of the quad |
+ * @param arg6 the height of the quad
  */
 void sceneQueueQuadForVisibleViews(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5, s32 arg6) {
     s32 count = gameModeGet();
@@ -787,151 +786,114 @@ void noopStub80085460(void) {
 void noopStub80085468(void) {
 }
 
-#ifdef NON_MATCHING
 s32 angleFromRadiansLookup(f32);
 s32 noopStub80106D08(s32, s32, s32, s32, s32, s32 *);
-s32 matrixUnpackFixed(f32 (*)[4], void *, s32 *, f32 *);
+void matrixUnpackFixed(f32 *values, u32 *packed);
 #include "game/scene_resources.h"
 
-void objectComputeBoundingCorners(void *arg0, void *arg1, s32 arg2) {
-    f32 corners[12];
-    f32 matrix[4][4];
-    Vec3f sp48[4];
-    s32 sp78[8];
-    s32 *var_a2;
-    s32 *var_s1;
-    Vec3f *var_s0;
-    f32 *var_a3;
-    f32 *var_s2;
-    f32 temp_f0;
-    f32 temp_f20;
-    f32 temp_f22;
-    f32 var_f0;
-    f32 var_f0_2;
-    f32 var_f2;
-    f32 var_f2_2;
-    s32 var_s3;
-    s32 var_v0;
-    void *temp_v1;
+/* The length of a place over the ground, and the longer of two lengths. */
+#define GROUND_LENGTH(place) sqrtf((place).x * (place).x + (place).z * (place).z)
+#define LONGER(a, b) ((a) > (b) ? (a) : (b))
 
-    var_a3 = &corners[0];
-    var_a2 = &D_800714E8;
-    do {
-        (*(f32 *)((u8 *)(var_a3) + 0)) = (*(f32 *)((u8 *)(var_a2) + 0));
-        (*(s32 *)((u8 *)(var_a3) + 4)) = (s32) (*(s32 *)((u8 *)(var_a2) + 4));
-        (*(s32 *)((u8 *)(var_a3) + 8)) = (s32) (*(s32 *)((u8 *)(var_a2) + 8));
-        (*(s32 *)((u8 *)(var_a3) + 0xC)) = (s32) (*(s32 *)((u8 *)(var_a2) + 0xC));
-        var_a2 += 4;
-        var_a3 += 4;
-    } while (var_a2 != (&D_800714E8 + 12));
-    temp_v1 = (*(s32 *)((u8 *)(arg0) + 0x570)) + ((*(u16 *)((u8 *)(arg1) + 0x54)) * 0xC);
-    corners[0] = (f32) (*(s16 *)((u8 *)(temp_v1) + 4));
-    corners[2] = (f32) (*(s16 *)((u8 *)(temp_v1) + 6));
-    corners[3] = (f32) (*(s16 *)((u8 *)(temp_v1) + 8));
-    corners[5] = (f32) (*(s16 *)((u8 *)(temp_v1) + 6));
-    corners[6] = (f32) (*(s16 *)((u8 *)(temp_v1) + 8));
-    var_s3 = 0;
-    corners[8] = (f32) (*(s16 *)((u8 *)(temp_v1) + 0xA));
-    var_s1 = sp78;
-    var_s0 = sp48;
-    corners[9] = (f32) (*(s16 *)((u8 *)(temp_v1) + 4));
-    var_s2 = &corners[0];
-    corners[11] = (f32) (*(s16 *)((u8 *)(temp_v1) + 0xA));
-    matrixUnpackFixed((f32 (*)[4]) matrix, arg1 + 8, var_a2, var_a3);
-    do {
-        matrixTransformPoint((f32 (*)[4]) matrix, (Vec3f *) var_s2, var_s0);
-        var_s2 += 3;
-        var_s3 += 1;
-        (*(f32 *)((u8 *)(var_s1) + 4)) = (f32) var_s0->x;
-        temp_f0 = var_s0->z;
-        var_s0++;
-        (*(f32 *)((u8 *)(var_s1) + 0)) = temp_f0;
-        var_s1 += 2;
-    } while (var_s3 < 4);
-    if (sqrtf((corners[3] * corners[3]) + (corners[5] * corners[5])) < sqrtf((corners[0] * corners[0]) + (corners[2] * corners[2]))) {
-        var_f0 = corners[2];
-        var_f2 = corners[0] * corners[0];
-    } else {
-        var_f2 = corners[3] * corners[3];
-        var_f0 = corners[5];
+/**
+ * Put the box of an object's model on the grid, at the place and heading of the object.
+ * @param scene the scene
+ * @param object the object
+ * @param record its record on the grid |
+ */
+void objectComputeBoundingCorners(Scene *scene, SceneObject *object, s32 record) {
+    Vec3f corners[4] = {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}};
+    Vec3f turned[4];
+    PointZX flat[4];
+    f32 matrix[4][4];
+    SceneModelRef *model = &scene->modelRefs[object->model];
+    f32 radius;
+    s32 i, x, z;
+
+    corners[0].x = model->minX;
+    corners[0].z = model->minZ;
+    corners[1].x = model->maxX;
+    corners[1].z = model->minZ;
+    corners[2].x = model->maxX;
+    corners[2].z = model->maxZ;
+    corners[3].x = model->minX;
+    corners[3].z = model->maxZ;
+    matrixUnpackFixed(matrix[0], (u32 *)object->transform);
+    for (i = 0; i < 4; i++) {
+        matrixTransformPoint(matrix, &corners[i], &turned[i]);
+        flat[i].x = turned[i].x;
+        flat[i].z = turned[i].z;
     }
-    temp_f22 = sqrtf(var_f2 + (var_f0 * var_f0));
-    if (sqrtf((corners[9] * corners[9]) + (corners[11] * corners[11])) < sqrtf((corners[6] * corners[6]) + (corners[8] * corners[8]))) {
-        if (sqrtf((corners[6] * corners[6]) + (corners[8] * corners[8])) < temp_f22) {
-            goto block_11;
-        }
-        goto block_14;
-    }
-    if (sqrtf((corners[9] * corners[9]) + (corners[11] * corners[11])) < temp_f22) {
-block_11:
-        if (sqrtf((corners[3] * corners[3]) + (corners[5] * corners[5])) < sqrtf((corners[0] * corners[0]) + (corners[2] * corners[2]))) {
-            var_f0_2 = corners[2];
-            var_f2_2 = corners[0] * corners[0];
-        } else {
-            var_f0_2 = corners[5];
-            var_f2_2 = corners[3] * corners[3];
-        }
-    } else {
-block_14:
-        if (sqrtf((corners[9] * corners[9]) + (corners[11] * corners[11])) < sqrtf((corners[6] * corners[6]) + (corners[8] * corners[8]))) {
-            var_f0_2 = corners[8];
-            var_f2_2 = corners[6] * corners[6];
-        } else {
-            var_f2_2 = corners[9] * corners[9];
-            var_f0_2 = corners[11];
-        }
-    }
-    temp_f20 = sqrtf(var_f2_2 + (var_f0_2 * var_f0_2));
-    if (matrix[2][0] < 0.0f) {
-        var_v0 = -angleFromRadiansLookup(matrix[2][2]);
-    } else {
-        var_v0 = angleFromRadiansLookup(matrix[2][2]);
-    }
-    noopStub80106D08(arg2, (s32) matrix[3][0], (s32) matrix[3][2], (s32) temp_f20, var_v0 & 0xFFFF, sp78);
+    radius = LONGER(LONGER(GROUND_LENGTH(corners[0]), GROUND_LENGTH(corners[1])), LONGER(GROUND_LENGTH(corners[2]), GROUND_LENGTH(corners[3])));
+    x = matrix[3][0];
+    z = matrix[3][2];
+    noopStub80106D08(record, x, z, (s32)radius,
+                     (u16)(matrix[2][0] < 0.0f ? -angleFromRadiansLookup(matrix[2][2]) : angleFromRadiansLookup(matrix[2][2])), flat);
 }
 
 /**
- * Queue a model at a point for every view that sees it.
- *
- * @behavior For each active view, skip it when the point is out of its range or culled by its view cone. Otherwise
- * pick the animation command list for the frame and add the draw item for that view.
+ * Whether a ground point is inside the view distance of a view.
+ * @param x the point along x
+ * @param z the point along z
+ * @param view the view
+ * @return 1 when it is inside, else 0
  */
-void sceneQueuePointForVisibleViews(s32 session, s32 model, ViewMatrix *xf, void *position, s32 frame)
-{
-    s32 count = gameModeGet();
-    s32 view;
-    f32 *point = position;
-    SceneCamera *camera = ((Scene *)session)->views;
-    s32 *offsets = (s32 *)model;
-    Gfx **lists = (Gfx **)(session + 0x57C);
+static inline s32 viewReaches(f32 x, f32 z, SceneCamera *view) {
+    f32 dx = view->x - x;
+    f32 dz = view->z - z;
+    s32 inside = 0;
 
-    for (view = 0; view < count; view++, camera++) {
-        f32 dx = camera->x - point[0];
-        f32 dz = camera->z - point[2];
-        Gfx *commands = NULL;
-        u16 animation;
-
-        if (!(dx * dx + dz * dz < (f32)D_801C9174) ||
-            viewConeIsCulled(point[0], point[2], camera)) {
-            continue;
-        }
-        animation = *(u16 *)(model + 8);
-        if (animation) {
-            u32 index = frame;
-            if (frame < 0) {
-                u32 tick = frame == -1 ? D_801B4AA0 : D_801B4AA0 >> 1;
-                index = tick % (animation >> 11);
-            }
-            commands = lists[0] + offsets[0] + (animation & 0x7FF) + index;
-        }
-        drawGroupAddItem(lists[0] + offsets[0], lists[1] + offsets[1], xf, NULL, commands, view, 3);
+    if (dx * dx + dz * dz < (f32)D_801C9174) {
+        inside = 1;
     }
+    return inside;
 }
 
-#else
-INCLUDE_ASM("span_1000", objectComputeBoundingCorners);
-INCLUDE_ASM("span_1000", sceneQueuePointForVisibleViews);
-#endif
+/**
+ * The display list of a part of a model at one of its frames.
+ * @param part the part
+ * @param frame the frame, or -1 to run through them and -2 to do so at half the speed
+ * @return the number of the display list
+ */
+static inline s32 partFrame(SceneModelPart *part, s32 frame) {
+    u32 animation = part->animation;
+
+    if (frame >= 0) {
+        return (animation & 0x7FF) + frame;
+    }
+    if (frame == -1) {
+        return (animation & 0x7FF) + D_801B4AA0 % (animation >> 11);
+    }
+    return (animation & 0x7FF) + (D_801B4AA0 >> 1) % (animation >> 11);
+}
+
+/**
+ * Queue a part of a model at a point for every view that is near and sees it.
+ * @param scene the scene
+ * @param part the part
+ * @param matrix the matrix
+ * @param point the point
+ * @param frame the frame, or -1 to run through them and -2 to do so at half the speed |
+ */
+void sceneQueuePointForVisibleViews(Scene *scene, SceneModelPart *part, ViewMatrix *matrix, Vec3f *point, s32 frame) {
+    s32 count = gameModeGet();
+    s32 view;
+    SceneCamera *camera;
+    f32 x;
+
+    for (view = 0; view < count; view++) {
+        x = point->x;
+        camera = &scene->views[view];
+        if (viewReaches(x, point->z, camera) && !viewConeIsCulled(x, point->z, camera)) {
+            if (part->animation == 0) {
+                drawGroupAddItem((Gfx *)scene->frames + part->frame, (Gfx *)scene->parts + part->part, matrix, NULL, NULL, view, 3);
+            } else {
+                drawGroupAddItem((Gfx *)scene->frames + part->frame, (Gfx *)scene->parts + part->part, matrix, NULL,
+                                 &((Gfx *)scene->frames)[part->frame + partFrame(part, frame)], view, 3);
+            }
+        }
+    }
+}
 
 s32 soundSetVolumeByNearestPlayer(s32 soundId, f32 x, f32 z) {
     s32 count = gameModeGet();
@@ -942,16 +904,16 @@ s32 soundSetVolumeByNearestPlayer(s32 soundId, f32 x, f32 z) {
     for (i = 0; i < count; i++) {
         f32 dx = x - scene->views[i].x;
         f32 dz = z - scene->views[i].z;
-        f32 gain = D_80071520 / ((dx * dx + dz * dz) * D_80071518 + D_80071520);
+        f32 gain = 1.0 / ((dx * dx + dz * dz) * 0.0000002 + 1.0);
 
         if (volume < gain) {
             volume = gain;
         }
     }
-    if (D_auto_80071528 < volume) {
+    if (0.2 < volume) {
         s32 slot = soundPlayEffectSlot(soundId, 0);
 
-        soundSetVolume(slot, (s16)(s32)(volume * D_auto_80071530));
+        soundSetVolume(slot, (s16)(s32)(volume * 28672.0f));
         return slot;
     }
     return -1;
@@ -966,23 +928,17 @@ void soundPlayEffectByNearestPlayerDistance(s32 soundId, f32 x, f32 z, f32 scale
     for (i = 0; i < count; i++) {
         f32 dx = x - scene->views[i].x;
         f32 dz = z - scene->views[i].z;
-        f32 gain = D_auto_80071540 / ((dx * dx + dz * dz) * D_80071538 + D_auto_80071540);
+        f32 gain = 1.0 / ((dx * dx + dz * dz) * 0.0000002 + 1.0);
 
         if (volume < gain) {
             volume = gain;
         }
     }
-    if (D_auto_80071548 < volume) {
-        soundSetVolume(soundPlayEffectSlot(soundId, 0), (s16)(s32)(scale * volume * D_auto_80071550));
+    if (0.2 < volume) {
+        soundSetVolume(soundPlayEffectSlot(soundId, 0), (s16)(s32)(scale * volume * 28672.0f));
     }
 }
 
-typedef struct GroundBounds {
-    f32 minX;
-    f32 minZ;
-    f32 maxX;
-    f32 maxZ;
-} GroundBounds;
 
 s32 pointInsideBounds(f32 arg0, f32 arg1) {
     s32 var_v0;
@@ -994,7 +950,11 @@ s32 pointInsideBounds(f32 arg0, f32 arg1) {
     return var_v0;
 }
 
-void sceneMarkModelRef(s32 arg0) {
+/**
+ * Mark a model as used.
+ * @param arg0 which model, or -1 for none |
+ */
+inline void sceneMarkModelRef(s32 arg0) {
     u8 *ref;
 
     if (arg0 != -1) {
@@ -1002,20 +962,36 @@ void sceneMarkModelRef(s32 arg0) {
         *ref = 1;
     }
 }
-#ifdef NON_MATCHING
+/**
+ * Mark the models that players bring along as used, so that they stay loaded.
+ */
 void sceneMarkPlayerModelRefs(void) {
-    s32 i;
-
-    for (i = 0; i < 36; i++) {
-        if (i < 4 || (i >= 6 && i < 10) || i == 14 ||
-            (i >= 16 && i < 24) || i >= 28) {
-            sceneMarkModelRef(D_auto_802D5A46[i]);
-        }
-    }
+    sceneMarkModelRef(D_auto_802D5A46[0]);
+    sceneMarkModelRef(D_auto_802D5A46[1]);
+    sceneMarkModelRef(D_auto_802D5A46[2]);
+    sceneMarkModelRef(D_auto_802D5A46[3]);
+    sceneMarkModelRef(D_auto_802D5A46[6]);
+    sceneMarkModelRef(D_auto_802D5A46[7]);
+    sceneMarkModelRef(D_auto_802D5A46[8]);
+    sceneMarkModelRef(D_auto_802D5A46[9]);
+    sceneMarkModelRef(D_auto_802D5A46[14]);
+    sceneMarkModelRef(D_auto_802D5A46[16]);
+    sceneMarkModelRef(D_auto_802D5A46[17]);
+    sceneMarkModelRef(D_auto_802D5A46[18]);
+    sceneMarkModelRef(D_auto_802D5A46[19]);
+    sceneMarkModelRef(D_auto_802D5A46[20]);
+    sceneMarkModelRef(D_auto_802D5A46[21]);
+    sceneMarkModelRef(D_auto_802D5A46[22]);
+    sceneMarkModelRef(D_auto_802D5A46[23]);
+    sceneMarkModelRef(D_auto_802D5A46[28]);
+    sceneMarkModelRef(D_auto_802D5A46[29]);
+    sceneMarkModelRef(D_auto_802D5A46[30]);
+    sceneMarkModelRef(D_auto_802D5A46[31]);
+    sceneMarkModelRef(D_auto_802D5A46[32]);
+    sceneMarkModelRef(D_auto_802D5A46[33]);
+    sceneMarkModelRef(D_auto_802D5A46[34]);
+    sceneMarkModelRef(D_auto_802D5A46[35]);
 }
-#else
-INCLUDE_ASM("span_1000", sceneMarkPlayerModelRefs);
-#endif
 #include "game/sys_80076000.h"
 void viewDistanceStepDown(void)
 {

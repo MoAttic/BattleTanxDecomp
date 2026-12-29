@@ -1,3 +1,4 @@
+#include "game/scene_visibility.h"
 #include "include_asm.h"
 
 #include "game/sys_80076000.h"
@@ -299,7 +300,7 @@ void objectDrawTransformed(EffectKind11 *obj) {
     if (obj->part != 0) {
         session = sceneGet();
         objectBuildTransformSinCos(&xf, &obj->pivot, &obj->position, obj->rotation[2], obj->rotation[1], obj->rotation[0]);
-        sceneQueuePointForVisibleViews(session, (s32)obj->part, &xf, &obj->position.x, obj->frame);
+        sceneQueuePointForVisibleViews((Scene *)session, (SceneModelPart *)obj->part, &xf, &obj->position, obj->frame);
     }
 }
 #include "shared/bt_span_1000_code_80107168.h"

@@ -432,48 +432,49 @@ void value802C13F0Set(s32 arg0) {
     D_802C13F0 = arg0;
 }
 
-#ifdef NON_MATCHING
 #include "shared/bt_span_1000_code_800f29f0.h"
 
 
-static void effectCollectList(s16 id) {
+/**
+ * Add the effects of a list that tell their place to the sorted entries.
+ * @param id the number of the first effect
+ */
+static inline void effectCollectList(s32 id) {
+    f32 *x = &D_auto_802C13E8.x;
     EffectSlot *slot;
-    EffectSortEntry *entry;
-    QueryCallback callback;
     PositionReport report;
     s32 dx, dz;
 
     while (id != -1) {
         slot = &D_802C3A30[id];
         report.valid = 0;
-        callback = D_802C3804[slot->header.kind].callback;
-        if (callback) {
-            callback((struct QueryResult *)slot, NULL, 2, NULL, &report);
+        if (D_802C3804[slot->header.kind].callback) {
+            D_802C3804[slot->header.kind].callback((struct QueryResult *)slot, NULL, 2, NULL, &report);
         }
         if (report.valid && D_auto_802C37FC != 768) {
-            entry = &D_auto_802C13F8[D_auto_802C37FC++];
-            entry->slot = slot;
-            entry->serial = slot->header.serial;
+            D_auto_802C13F8[D_auto_802C37FC].slot = slot;
+            D_auto_802C13F8[D_auto_802C37FC].serial = slot->header.serial;
             if (report.valid == 2) {
-                entry->key = -1;
+                D_auto_802C13F8[D_auto_802C37FC].key = -1;
             } else {
-                dx = D_auto_802C13EC - report.x;
-                dz = D_auto_802C13E8 - report.z;
-                entry->key = dx * dx + dz * dz;
+                dx = *x - report.x;
+                dz = x[-1] - report.z;
+                D_auto_802C13F8[D_auto_802C37FC].key = dx * dx + dz * dz;
             }
+            D_auto_802C37FC++;
         }
         id = slot->header.next;
     }
 }
 
-void effectProfile40BuildEntries(void *position, s32 radius) {
-    Vec3f *origin = position;
-    u8 *color;
+#ifdef NON_MATCHING
+void effectProfile40BuildEntries(Vec3f *position, s32 radius) {
+    s32 stage;
 
-    D_auto_802C13EC = origin->x;
+    D_auto_802C13E8.x = position->x;
     D_auto_802C37FC = 0;
     D_auto_802C37F8 = 0;
-    D_auto_802C13E8 = origin->z;
+    D_auto_802C13E8.z = position->z;
     effectCollectList(D_802C13F4);
     effectCollectList(D_802C3A28);
     effectSortEntries(D_auto_802C13F8, D_auto_802C37FC);
@@ -482,47 +483,50 @@ void effectProfile40BuildEntries(void *position, s32 radius) {
         D_auto_802C13E4++;
     }
     if (radius > 2000) {
-        effectSpawnKind19(-1, -1, -1, 12, -1);
+        effectSpawnKind19(0xFF, 0xFF, 0xFF, 12, -1);
         if (!value80137900Get()) {
-            color = D_auto_801259DC[gameGetCurrentState()->id];
-            effectSpawnKind20(-30, -38, 0, color[0], color[1], color[2], 240, 0);
+            stage = gameGetCurrentState()->id;
+            effectSpawnKind20(0xE2, 0xDA, 0, D_auto_801259DC[stage][0], D_auto_801259DC[stage][1], D_auto_801259DC[stage][2], 240, 0);
         }
-    }
-}
-
-static void effectNotifyRadius(EffectSortEntry *entry, BlastReport *area) {
-    EffectSlot *slot = entry->slot;
-    QueryCallback callback;
-
-    if (slot->header.serial == entry->serial) {
-        callback = D_802C3804[slot->header.kind].callback;
-        if (callback) {
-            callback((struct QueryResult *)slot, NULL, 3, area, NULL);
-        }
-    }
-}
-
-void effectProfile40NotifyEntries(s32 radius) {
-    BlastReport area;
-    s32 i;
-    s32 squared = radius * radius;
-
-    area.center.x = D_auto_802C13EC;
-    area.center.z = D_auto_802C13E8;
-    area.damage = squared;
-    area.owner = D_802C13F0;
-    for (i = 0; i < D_auto_802C37FC && D_auto_802C13F8[i].key == -1; i++) {
-        effectNotifyRadius(&D_auto_802C13F8[i], &area);
-    }
-    while (D_auto_802C13E4 < D_auto_802C37FC && D_auto_802C13F8[D_auto_802C13E4].key <= squared) {
-        effectNotifyRadius(&D_auto_802C13F8[D_auto_802C13E4], &area);
-        D_auto_802C13E4++;
     }
 }
 #else
 INCLUDE_ASM("span_1000", effectProfile40BuildEntries);
-INCLUDE_ASM("span_1000", effectProfile40NotifyEntries);
 #endif
+
+/**
+ * Tell each effect that a growing blast has newly reached of it.
+ * @param radius how far the blast has come |
+ */
+void effectProfile40NotifyEntries(s32 radius) {
+    BlastArea area;
+    s32 i;
+
+    radius *= radius;
+    area.center.x = D_auto_802C13E8.x;
+    area.center.z = D_auto_802C13E8.z;
+    area.radiusSquared = radius;
+    area.owner = D_802C13F0;
+    for (i = 0; i < D_auto_802C37FC && D_auto_802C13F8[i].key == -1; i++) {
+        EffectSlot *slot = D_auto_802C13F8[i].slot;
+
+        if (slot->header.serial == D_auto_802C13F8[i].serial) {
+            if (D_802C3804[slot->header.kind].callback) {
+                D_802C3804[slot->header.kind].callback((struct QueryResult *)slot, NULL, 3, &area, NULL);
+            }
+        }
+    }
+    while (D_auto_802C13E4 < D_auto_802C37FC && D_auto_802C13F8[D_auto_802C13E4].key <= radius) {
+        EffectSlot *slot = D_auto_802C13F8[D_auto_802C13E4].slot;
+
+        if (slot->header.serial == D_auto_802C13F8[D_auto_802C13E4].serial) {
+            if (D_802C3804[slot->header.kind].callback) {
+                D_802C3804[slot->header.kind].callback((struct QueryResult *)slot, NULL, 3, &area, NULL);
+            }
+        }
+        D_auto_802C13E4++;
+    }
+}
 
 #include "shared/bt_span_1000_code_800f29f0.h"
 #include "shared/bt_span_1000_code_8010527c.h"
@@ -603,12 +607,17 @@ void effectKind01Update(void *arg0, s32 *arg1) {
     }
 }
 
+/* The matrix that changes nothing. */
+static const ViewMatrix identityView = {
+    {{1.0f, 0.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 1.0f, 0.0f}, {0.0f, 0.0f, 0.0f, 1.0f}}, NULL
+};
+
 void effectPlaceRotatedModel(void *arg0) {
     f32 point[2];
     ViewMatrix matrix;
     s32 scene;
 
-    matrix = D_80071AA0;
+    matrix = identityView;
     matrixSetYRotationScaled(matrix.matrix, (*(f32 *)((u8 *)(arg0) + 0xC)), (*(f32 *)((u8 *)(arg0) + 0x10)), (*(u16 *)((u8 *)(arg0) + 0x14)));
     scene = (s32)sceneGet();
     point[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
@@ -643,753 +652,4 @@ void effectEventContactCancel(EffectKind01 *effect, EffectHeader *contact, s32 e
     }
 }
 INCLUDE_ASM("span_1000", func_8008CECC);
-#include "game/sys_80076000.h"
-#include "shared/bt_span_1000_code_8008011c.h"
-s32 sceneTableEntryResolve(void)
-{
-    u8 *context;
-    u8 *table;
-    u8 *group;
-    u8 *entry;
-    context = sceneGet();
-    table = *(u8 **)(context + 0x570) + D_802D5A36 * 0xC;
-    group = *(u8 **)(context + 0x574) + *(u16 *)(table + 2) * 4;
-    entry = *(u8 **)(context + 0x578) + *(u16 *)(group + 2) * 0xC;
-    return *(s32 *)(context + 0x580) + *(s32 *)(entry + 4) * 8;
-}
-
-#ifdef NON_MATCHING
-#include "game/effect_drawing.h"
-s32 pointInsideBounds(f32, f32);
-void effectKind04Spawn(void *, f32, f32, s32, s32);
-
-void effectKind02Update(QueryObject *arg0, s32 *arg1) {
-    s32 reply[4];
-    HitReport report;
-    SegmentHit hit;
-    f32 sp30[3];
-    f32 sp40[2];
-    f32 sp48[2];
-    Scene *temp_v0_2;
-    Scene *temp_v0_3;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f12;
-    f32 temp_f2_2;
-    f32 temp_f2_3;
-    f32 temp_f6;
-    f32 temp_f6_2;
-    f32 var_f20;
-    s16 temp_a1;
-    s16 temp_v1_2;
-    s32 temp_f0_3;
-    s32 temp_f0_4;
-    s32 temp_f2;
-    s32 temp_v1;
-    s32 var_a0;
-    s32 var_s1;
-    s32 var_s2;
-    u16 temp_v0;
-
-    var_s1 = 0;
-    temp_v0 = (*(u16 *)((u8 *)(arg0) + 0x2A)) - 1;
-    (*(u16 *)((u8 *)(arg0) + 0x2A)) = temp_v0;
-    var_s2 = 1;
-    if ((temp_v0 << 0x10) > 0) {
-        sp48[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
-        sp48[0] = (*(f32 *)((u8 *)(arg0) + 0x14));
-        sp40[1] = (*(f32 *)((u8 *)(arg0) + 0xC)) + ((*(f32 *)((u8 *)(arg0) + 0x1C)) * D_801257B0);
-        sp40[0] = (*(f32 *)((u8 *)(arg0) + 0x14)) + (arg0->index * D_801257B0);
-        (*(f32 *)((u8 *)(arg0) + 0x1C)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x1C)) + ((*(f32 *)((u8 *)(arg0) + 0x24)) * D_801257B0));
-        arg0->index += (*(f32 *)((u8 *)(arg0) + 0x20)) * D_801257B0;
-        if ((*(s16 *)((u8 *)(arg0) + 0x2E)) != 1) {
-            sp30[0] = sp40[1];
-            sp30[2] = sp40[0];
-            sp30[1] = (*(f32 *)((u8 *)(arg0) + 0x10));
-            temp_a1 = (*(s16 *)((u8 *)(arg0) + 0x30));
-            if (temp_a1 != 0) {
-                effectSpawnKind26((Vec3f *) &sp30[0], (s32) temp_a1);
-            }
-        }
-        if (spatialRayCast(&sp48[0], &sp40[0], 4, &hit.object, (*(u32 *)((u8 *)(arg0) + 0x34))) != 0) {
-            hit.y = ((*(f32 *)((u8 *)(arg0) + 0x10)) - 5.0f) + randomFloatScaled(10.0f);
-            if (hit.object >= 4U) {
-                if (hit.object != (*(u32 *)((u8 *)(arg0) + 0x34))) {
-                    reply[0] = (*(u32 *)((u8 *)(&D_auto_80071AF0) + 0));
-                    reply[1] = (*(s32 *)((u8 *)(&D_auto_80071AF0) + 4));
-                    reply[2] = (*(s32 *)((u8 *)(&D_auto_80071AF0) + 8));
-                    reply[3] = (*(s32 *)((u8 *)(&D_auto_80071AF0) + 0xC));
-                    report.position.x = hit.x;
-                    report.position.y = hit.y;
-                    report.position.z = hit.z;
-                    report.heading = (*(u16 *)((u8 *)(arg0) + 0x28));
-                    report.damage = (s32) (*(u8 *)((u8 *)(arg0) + 0x2C));
-                    report.player = (s32) (*(u8 *)((u8 *)(arg0) + 0x2D));
-                    report.direct = (*(u8 *)((u8 *)(arg0) + 0x32));
-                    temp_v1 = (*(s32 *)((u8 *)(hit.object) + 8));
-                    if (D_802C3804[temp_v1].callback != NULL) {
-                        D_802C3804[temp_v1].callback((QueryResult *) hit.object, arg0, 0, &report, reply);
-                    }
-                    switch (reply[0]) {
-                    case 0:
-                        var_s1 = 1;
-                        break;
-                    case 6:
-                        var_s1 = 1;
-                        var_s2 = 0;
-                        break;
-                    case 2:
-                        var_s1 = 1;
-                        if ((*(s16 *)((u8 *)(arg0) + 0x2E)) != 1) {
-                            temp_v0_2 = sceneGet();
-                            effectKind04Spawn(&hit.x, hit.normalX, hit.normalZ, hit.object, temp_v0_2->parts + ((*(s32 *)((u8 *)((temp_v0_2->modelParts + ((*(u16 *)((u8 *)(((void *)temp_v0_2->modelGroups + ((*(u16 *)((u8 *)(((void *)temp_v0_2->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
-                        }
-                        break;
-                    case 7:
-                        temp_f0 = (*(f32 *)((u8 *)(arg0) + 0x1C));
-                        temp_f2 = arg0->index;
-                        temp_f12 = (temp_f0 * temp_f0) + ((*(f32 *)&temp_f2) * (*(f32 *)&temp_f2));
-                        var_f20 = sqrtf(temp_f12);
-                        (*(u16 *)((u8 *)(arg0) + 0x28)) = (u16) reply[3];
-                        if (var_f20 != var_f20) {
-                            var_f20 = sqrtf(temp_f12);
-                        }
-                        (*(f32 *)((u8 *)(arg0) + 0x1C)) = (f32) (var_f20 * angleSin((u32) (*(u16 *)((u8 *)(arg0) + 0x28))));
-                        temp_f0_2 = var_f20 * angleCos((u32) (*(u16 *)((u8 *)(arg0) + 0x28)));
-                        (*(f32 *)((u8 *)(arg0) + 0x24)) = 0.0f;
-                        (*(f32 *)((u8 *)(arg0) + 0x20)) = 0.0f;
-                        (*(u8 *)((u8 *)(arg0) + 0x2D)) = 0xFFU;
-                        arg0->index = (*(s32 *)&temp_f0_2);
-                        sp40[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
-                        sp40[0] = (*(f32 *)((u8 *)(arg0) + 0x14));
-                        (*(u32 *)((u8 *)(arg0) + 0x34)) = hit.object;
-                        break;
-                    }
-                }
-            } else {
-                var_s1 = 1;
-                if (((*(s16 *)((u8 *)(arg0) + 0x2E)) != 1) && (hit.object != 1)) {
-                    temp_v0_3 = sceneGet();
-                    effectKind04Spawn(&hit.x, hit.normalX, hit.normalZ, 0U, temp_v0_3->parts + ((*(s32 *)((u8 *)((temp_v0_3->modelParts + ((*(u16 *)((u8 *)(((void *)temp_v0_3->modelGroups + ((*(u16 *)((u8 *)(((void *)temp_v0_3->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
-                }
-                if (hit.object == 2) {
-                    playerShowTimedMessage(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x2D))), 0x25, 3.0f);
-                }
-            }
-        }
-        if (var_s1 != 0) {
-            *arg1 = 2;
-            if (var_s2 != 0) {
-                if ((*(s16 *)((u8 *)(arg0) + 0x2E)) == 1) {
-                    var_a0 = *(&D_auto_80125CD0 + (randomNext() & 3));
-                } else if ((hit.object >= 4U) && (var_a0 = 0xE, ((*(s32 *)((u8 *)(hit.object) + 8)) == 0))) {
-
-                } else {
-                    var_a0 = 3;
-                }
-                soundSetVolumeByNearestPlayer(var_a0, hit.x, hit.z);
-                temp_v1_2 = (*(s16 *)((u8 *)(arg0) + 0x2E));
-                switch (temp_v1_2) {
-                case 0:
-                    temp_f2_2 = (*(f32 *)((u8 *)(arg0) + 0x1C));
-                    temp_f0_3 = arg0->index;
-                    temp_f6 = sqrtf((temp_f2_2 * temp_f2_2) + ((*(f32 *)&temp_f0_3) * (*(f32 *)&temp_f0_3)));
-                    hit.x -= ((*(f32 *)((u8 *)(arg0) + 0x1C)) * 35.0f) / temp_f6;
-                    hit.z -= ((*(f32 *)&arg0->index) * 35.0f) / temp_f6;
-                    effectSpawnKind26((Vec3f *) &hit.x, 0xB);
-                    return;
-                case 2:
-                    effectSpawnKind26((Vec3f *) &hit.x, 9);
-                    return;
-                case 1:
-                    if ((hit.object < 3U) || ((*(s32 *)((u8 *)(hit.object) + 8)) != 0)) {
-                        temp_f2_3 = (*(f32 *)((u8 *)(arg0) + 0x1C));
-                        temp_f0_4 = arg0->index;
-                        temp_f6_2 = sqrtf((temp_f2_3 * temp_f2_3) + ((*(f32 *)&temp_f0_4) * (*(f32 *)&temp_f0_4)));
-                        hit.x -= ((*(f32 *)((u8 *)(arg0) + 0x1C)) * 35.0f) / temp_f6_2;
-                        hit.z -= ((*(f32 *)&arg0->index) * 35.0f) / temp_f6_2;
-                    }
-                    effectSpawnKind26((Vec3f *) &hit.x, 0x17);
-                    return;
-                }
-            }
-        } else {
-            (*(f32 *)((u8 *)(arg0) + 0xC)) = sp40[1];
-            (*(f32 *)((u8 *)(arg0) + 0x14)) = sp40[0];
-            if (pointInsideBounds(sp40[1], sp40[0]) == 0) {
-                goto block_55;
-            }
-        }
-    } else {
-block_55:
-        *arg1 = 2;
-    }
-}
-#else
-INCLUDE_ASM("span_1000", effectKind02Update);
-#endif
-void effectPlaceModelKindA(void *arg0) {
-    f32 point[2];
-    ViewMatrix matrix;
-    s32 scene;
-
-    matrix = D_80071B10;
-    if ((*(s16 *)((u8 *)(arg0) + 0x2E)) == 1) {
-        targetSetRotationBasis(matrix.matrix, (*(f32 *)((u8 *)(arg0) + 0xC)), (*(f32 *)((u8 *)(arg0) + 0x10)), (*(f32 *)((u8 *)(arg0) + 0x14)), (s32) (*(u16 *)((u8 *)(arg0) + 0x28)));
-        scene = (s32)sceneGet();
-        point[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
-        point[0] = (*(f32 *)((u8 *)(arg0) + 0x14));
-        sceneDrawModelIfVisible(scene, D_auto_802D5A78, (s32)&matrix, 3, 0, point);
-    }
-}
-#include "span_1000/code_8008f4ec.h"
-#include "shared/bt_records.h"
-#include "shared/bt_externs.h"
-
-s32 effectSpawnKind02(f32 *pos, f32 *velocity, f32 *acceleration, s16 heading, u8 player,
-                                u8 damage, u16 mode, u16 trailVariant, s32 ignored, u8 direct)
-{
-    EffectKind02 *effect;
-
-    effect = effectAllocate(1, 2, sizeof(EffectKind02));
-    if (effect == 0) {
-        return -1;
-    }
-    effect->direct = direct;
-    effect->mode = mode;
-    effect->trailVariant = trailVariant;
-    effect->position.x = pos[0];
-    effect->position.y = pos[1];
-    effect->position.z = pos[2];
-    effect->velocity.x = velocity[1];
-    effect->velocity.z = velocity[0];
-    effect->acceleration.x = acceleration[1];
-    effect->acceleration.z = acceleration[0];
-    effect->damage = damage;
-    effect->heading = heading;
-    effect->ticksLeft = 0x70;
-    effect->player = player;
-    effect->ignored = ignored;
-    return 0;
-}
-#ifdef NON_MATCHING
-void *controllerReadMirrored(u8);
-s32 cameraAttachEffectOnce(PlayerRecord *);
-
-void effectKind16Update(QueryObject *arg0, s32 *arg1) {
-    s32 reply[4];
-    HitReport report;
-    SegmentHit hit;
-    f32 sp38[3];
-    f32 sp48[2];
-    f32 sp50[2];
-    PlayerRecord *temp_v0;
-    Scene *temp_v0_2;
-    Scene *temp_v0_3;
-    f32 temp_f0;
-    f32 temp_f20;
-    f32 temp_f2;
-    f32 temp_f2_2;
-    s16 temp_a1;
-    s32 temp_v1_2;
-    s32 var_a0;
-    s32 var_s2;
-    s32 var_s5;
-    s32 var_v1;
-    u16 temp_v1;
-    void *var_s3;
-
-    temp_v0 = playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x26)));
-    var_s2 = 0;
-    var_s5 = 1;
-    temp_v1 = (*(u16 *)((u8 *)(arg0) + 0x22)) - 1;
-    (*(u16 *)((u8 *)(arg0) + 0x22)) = temp_v1;
-    if ((temp_v1 << 0x10) > 0) {
-        if ((*(u8 *)((u8 *)(arg0) + 0x24)) != 0) {
-            var_s3 = NULL;
-            if ((*(u8 *)((u8 *)(arg0) + 0x27)) != 0) {
-                var_s3 = controllerReadMirrored((*(u8 *)((u8 *)(arg0) + 0x26)));
-                if ((*(s32 *)((u8 *)(var_s3) + 0xC)) & temp_v0->controlFlags[1]) {
-                    (*(u8 *)((u8 *)(arg0) + 0x27)) = 0U;
-                    if ((temp_v0->isAi == 0) && (temp_v0->camera.anchor == arg0)) {
-                        cameraAttachEffectOnce(temp_v0);
-                    }
-                } else {
-                    temp_f2 = (f32) ((*(s8 *)((u8 *)(var_s3) + 0)) * 0xA) * D_801257B0;
-                    if (2147483600.0f <= temp_f2) {
-                        var_v1 = (s32) (temp_f2 - 2147483600.0f) | 0x80000000;
-                    } else {
-                        var_v1 = (s32) temp_f2;
-                    }
-                    (*(u16 *)((u8 *)(arg0) + 0x1C)) = (u16) ((*(u16 *)((u8 *)(arg0) + 0x1C)) - var_v1);
-                    temp_f2_2 = (f32) ((*(s8 *)((u8 *)(var_s3) + 0)) * -0xA) * D_801257B0;
-                    if (2147483600.0f <= temp_f2_2) {
-                        (*(s16 *)((u8 *)(arg0) + 0x1E)) = (s16) ((s32) (temp_f2_2 - 2147483600.0f) | 0x80000000);
-                    } else {
-                        (*(s16 *)((u8 *)(arg0) + 0x1E)) = (s16) (s32) temp_f2_2;
-                    }
-                }
-            }
-            sp50[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
-            sp50[0] = (*(f32 *)((u8 *)(arg0) + 0x14));
-            sp48[1] = (*(f32 *)((u8 *)(arg0) + 0xC)) + (arg0->index * angleSin((u32) (*(u16 *)((u8 *)(arg0) + 0x1C))) * D_801257B0);
-            temp_f0 = (*(f32 *)((u8 *)(arg0) + 0x14)) + (arg0->index * angleCos((u32) (*(u16 *)((u8 *)(arg0) + 0x1C))) * D_801257B0);
-            sp38[0] = sp48[1];
-            sp48[0] = temp_f0;
-            sp38[2] = temp_f0;
-            sp38[1] = (*(f32 *)((u8 *)(arg0) + 0x10));
-            if ((*(u8 *)((u8 *)(arg0) + 0x46)) != 0) {
-                temp_f20 = -45.0f;
-                sp38[0] += angleSin((u32) (*(u16 *)((u8 *)(arg0) + 0x1C))) * temp_f20;
-                sp38[2] += angleCos((u32) (*(u16 *)((u8 *)(arg0) + 0x1C))) * temp_f20;
-            }
-            temp_a1 = (*(s16 *)((u8 *)(arg0) + 0x20));
-            if (temp_a1 != 0) {
-                effectSpawnKind26((Vec3f *) &sp38[0], (s32) temp_a1);
-            }
-            if (spatialRayCast(&sp50[0], &sp48[0], 4, &hit.object, (*(s32 *)((u8 *)(arg0) + 0x40))) != 0) {
-                hit.y = ((*(f32 *)((u8 *)(arg0) + 0x10)) - 5.0f) + randomFloatScaled(10.0f);
-                if (hit.object >= 4U) {
-                    reply[0] = (*(u32 *)((u8 *)(&D_auto_80071AF0) + 0));
-                    reply[1] = (*(s32 *)((u8 *)(&D_auto_80071AF0) + 4));
-                    reply[2] = (*(s32 *)((u8 *)(&D_auto_80071AF0) + 8));
-                    reply[3] = (*(s32 *)((u8 *)(&D_auto_80071AF0) + 0xC));
-                    report.position.x = hit.x;
-                    report.position.y = hit.y;
-                    report.position.z = hit.z;
-                    report.heading = (*(u16 *)((u8 *)(arg0) + 0x1C));
-                    report.damage = (s32) (*(u8 *)((u8 *)(arg0) + 0x25));
-                    report.direct = 1;
-                    report.player = (s32) (*(u8 *)((u8 *)(arg0) + 0x26));
-                    temp_v1_2 = (*(s32 *)((u8 *)(hit.object) + 8));
-                    if (D_802C3804[temp_v1_2].callback != NULL) {
-                        D_802C3804[temp_v1_2].callback((QueryResult *) hit.object, arg0, 0, &report, reply);
-                    }
-                    switch (reply[0]) {
-                    case 0:
-                        var_s2 = 1;
-                        break;
-                    case 7:
-                        var_s2 = 1;
-                        break;
-                    case 6:
-                        var_s2 = 1;
-                        var_s5 = 0;
-                        break;
-                    case 2:
-                        var_s2 = 1;
-                        temp_v0_2 = sceneGet();
-                        effectKind04Spawn(&hit.x, hit.normalX, hit.normalZ, hit.object, temp_v0_2->parts + ((*(s32 *)((u8 *)((temp_v0_2->modelParts + ((*(u16 *)((u8 *)(((void *)temp_v0_2->modelGroups + ((*(u16 *)((u8 *)(((void *)temp_v0_2->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
-                        break;
-                    }
-                } else {
-                    var_s2 = 1;
-                    if (hit.object != 1) {
-                        temp_v0_3 = sceneGet();
-                        effectKind04Spawn(&hit.x, hit.normalX, hit.normalZ, 0U, temp_v0_3->parts + ((*(s32 *)((u8 *)((temp_v0_3->modelParts + ((*(u16 *)((u8 *)(((void *)temp_v0_3->modelGroups + ((*(u16 *)((u8 *)(((void *)temp_v0_3->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
-                    }
-                    if (hit.object == 2) {
-                        playerShowTimedMessage(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x26))), 0x25, 3.0f);
-                    }
-                }
-            }
-            if (var_s2 != 0) {
-                (*(u16 *)((u8 *)(arg0) + 0x22)) = 0xFU;
-                (*(u8 *)((u8 *)(arg0) + 0x24)) = 0U;
-                if (var_s5 != 0) {
-                    if ((hit.object >= 4U) && (var_a0 = 0xE, ((*(s32 *)((u8 *)(hit.object) + 8)) == 0))) {
-
-                    } else {
-                        var_a0 = 3;
-                    }
-                    soundSetVolumeByNearestPlayer(var_a0, hit.x, hit.z);
-                    effectSpawnKind26((Vec3f *) &hit.x, 0xB);
-                }
-            } else if (pointInsideBounds(sp48[1], sp48[0]) == 0) {
-                effectSpawnKind26((Vec3f *) &arg0->prefix[0xC], 0xB);
-                *arg1 = 2;
-            } else {
-                (*(f32 *)((u8 *)(arg0) + 0xC)) = sp48[1];
-                (*(f32 *)((u8 *)(arg0) + 0x14)) = sp48[0];
-            }
-            if (((*(u8 *)((u8 *)(arg0) + 0x27)) != 0) && ((*(s16 *)((u8 *)(arg0) + 0x44)) > 0) && ((*(s32 *)((u8 *)(var_s3) + 8)) & temp_v0->controlFlags[0])) {
-                if (effectKind0CSpawn(&arg0->prefix[0xC], (*(u16 *)((u8 *)(arg0) + 0x1C)), (*(u8 *)((u8 *)(arg0) + 0x26)), 0x12, (s32) (*(u8 *)((u8 *)(arg0) + 0x25)), 5, (s32) arg0, 1) >= 0) {
-                    soundSetVolumeByNearestPlayer(9, (*(f32 *)((u8 *)(arg0) + 0xC)), (*(f32 *)((u8 *)(arg0) + 0x14)));
-                    (*(s16 *)((u8 *)(arg0) + 0x44)) = (s16) ((u16) (*(s16 *)((u8 *)(arg0) + 0x44)) - 1);
-                }
-            }
-        }
-    } else {
-        *arg1 = 2;
-    }
-    if ((*arg1 == 2) && (temp_v0->isAi == 0) && (temp_v0->camera.anchor == arg0)) {
-        cameraAttachEffectOnce(temp_v0);
-    }
-}
-#else
-INCLUDE_ASM("span_1000", effectKind16Update);
-#endif
-void effectDrawKind16Model(void *object) {
-    f32 point[2];
-    ViewMatrix matrix = D_80071B10;
-    EffectMatrix16 rotated;
-    u8 *arg0 = object;
-    s32 scene;
-
-    if ((*(u8 *)((u8 *)(arg0) + 0x24)) != 0) {
-        vec3CopyToUnk30(matrix.matrix, arg0 + 0xC);
-        matrixRotateZByAngle(matrix.matrix, rotated.m, ~((*(u16 *)((u8 *)(arg0) + 0x1E)) * 6) & 0xFFFF);
-        matrixRotateYByAngle((f32 (*)[4]) rotated.m, matrix.matrix, (*(u16 *)((u8 *)(arg0) + 0x1C)));
-        if (((*(u8 *)((u8 *)(arg0) + 0x46)) != 0) && ((*(s16 *)((u8 *)(arg0) + 0x44)) >= 0)) {
-            matrixScaleRows(matrix.matrix, D_80071B68, D_80071B68, D_80071B68);
-        }
-        scene = (s32)sceneGet();
-        point[1] = *(f32 *)(arg0 + 0xC);
-        point[0] = *(f32 *)(arg0 + 0x14);
-        sceneDrawModelIfVisible(scene, D_auto_802D5AB2, (s32)&matrix, 3, (D_801B4AA8 / 8) % 2, point);
-    }
-}
-#include "shared/bt_span_1000_code_8008b1f0.h"
-#include "game/sys_80076000.h"
-#include "game/view_transform.h"
-#include "span_1000/code_8008f4ec.h"
-
-
-
-
-
-
-
-
-
-EffectKind16 *effectSpawnKind16(Vec3f *pos, f32 speed, u16 angle, s8 arg3, u8 arg4, u16 arg5, u8 useLocalPoints,
-                                   Vec3f *start, Vec3f *end, s32 arg9, s16 arg10)
-{
-    EffectMatrix16 rotation;
-    EffectMatrix16 inverse;
-    Vec3f startOffset;
-    Vec3f endOffset;
-    EffectKind16 *e;
-
-    e = effectAllocate(1, 0x16, 0x48);
-    if (e == 0) {
-        return 0;
-    }
-    e->trailVariant = arg5;
-    e->pos.x = pos->x;
-    e->pos.y = pos->y;
-    e->pos.z = pos->z;
-    if (arg10 != 0) {
-        f32 divisor = D_80071BAC;
-
-        if (arg10 < 0) {
-            divisor = D_80071BB0;
-        }
-        e->speed = speed / divisor;
-    } else {
-        e->speed = speed;
-    }
-    e->damage = arg4;
-    e->angle = angle;
-    e->ticksLeft = arg10 ? 8000 : 400;
-    e->player = arg3;
-    e->steered = 1;
-    e->flying = 1;
-    e->roll = 0;
-    e->ignored = arg9;
-    e->shotsLeft = arg10;
-    e->armed = arg10 != 0;
-    if (useLocalPoints) {
-        rotation = D_80071B6C;
-        inverse = D_80071B6C;
-        matrixRotateZByAngle(&rotation, &inverse, ~(e->roll * 3));
-        matrixRotateYByAngle(&inverse, &rotation, e->angle);
-        matrixTranspose3x3(rotation.m, inverse.m);
-        startOffset.x = start->x - e->pos.x;
-        startOffset.y = start->y - e->pos.y;
-        startOffset.z = start->z - e->pos.z;
-        endOffset.x = end->x - e->pos.x;
-        endOffset.y = end->y - e->pos.y;
-        endOffset.z = end->z - e->pos.z;
-        matrixRotateVector(&inverse, &startOffset, &e->localStart);
-        matrixRotateVector(&inverse, &endOffset, &e->localEnd);
-    }
-    return e;
-}
-
-void recordBuildRotationMatrix(EffectKind16 *record, s32 unused1, s32 unused2, void *target)
-{
-    EffectMatrix16 matrix;
-
-    vec3CopyToUnk30(target, &record->pos.x);
-    matrixRotateZByAngle(target, &matrix, ~(record->roll * 3) & 0xFFFF);
-    matrixRotateYByAngle(&matrix, target, record->angle);
-}
-void recordBuildRotationMatrixIfEnabled(EffectKind16 *record, s32 unused, s32 enabled,
-                                       s32 unused3, void *target)
-{
-    EffectMatrix16 matrix;
-
-    if (enabled == 1) {
-        vec3CopyToUnk30(target, &record->pos.x);
-        matrixRotateZByAngle(target, &matrix, ~(record->roll * 3) & 0xFFFF);
-        matrixRotateYByAngle(&matrix, target, record->angle);
-    }
-}
-#ifdef NON_MATCHING
-
-
-s32 effectSpawnRay(f32 *origin, f32 *velocity, f32 speed, s16 angle, u8 player,
-                  u8 damage, u16 mode, u16 trailVariant, s32 owner, u8 enabled) {
-    RayEffect *effect = effectAllocate(1, 0x22, sizeof(RayEffect));
-    f32 start[2], end[2], hit[6];
-    f32 dx, dz;
-
-    if (effect == NULL) {
-        return -1;
-    }
-    effect->enabled = enabled != 0;
-    effect->mode = mode;
-    effect->trailVariant = trailVariant;
-    effect->position[0] = origin[0];
-    effect->position[1] = origin[1];
-    effect->position[2] = origin[2];
-    effect->velocity[1] = velocity[1];
-    effect->velocity[2] = speed;
-    effect->damage = damage;
-    effect->angle = angle;
-    effect->ticksLeft = 0x70;
-    effect->player = player;
-    effect->ignored = owner;
-    effect->travelled = 0;
-    effect->range = 10000000.0f;
-    effect->velocity[0] = velocity[0];
-    start[1] = origin[0];
-    start[0] = origin[2];
-    end[1] = origin[0] + angleSin(angle) * 10000.0;
-    end[0] = origin[2] + angleCos(angle) * 10000.0;
-    if (spatialRayCast(start, end, 4, hit, effect->ignored)) {
-        dx = hit[1] - start[1];
-        dz = hit[3] - start[0];
-        effect->range = sqrtf(dx * dx + dz * dz);
-    }
-    return 0;
-}
-
-#include "game/contact_data.h"
-
-void effectKind22Update(QueryObject *arg0, s32 *arg1) {
-    s32 reply[4];
-    HitReport report;
-    f32 sp30[3];
-    f32 sp40[2];
-    f32 sp48[2];
-    f32 sp80;
-    f32 sp84;
-    f32 sp88;
-    f32 sp90;
-    f32 sp94;
-    f32 sp98[2];
-    f32 spA0[2];
-    struct { u32 object; f32 x, y, z, normalX, normalZ; } hit, otherHit;
-    s32 var_a2;
-    Scene *temp_v0_2;
-    Scene *temp_v0_4;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f12;
-    f32 temp_f20;
-    f32 temp_f2;
-    f64 temp_f20_2;
-    s32 temp_v1;
-    s32 var_a0;
-    s32 var_s1;
-    s32 var_s2;
-    u16 temp_v0;
-    u32 temp_s0_2;
-    u8 temp_a1;
-    u8 temp_s0;
-    u8 temp_s2;
-    u8 temp_s3;
-    u8 temp_v1_2;
-    void *temp_v0_3;
-
-    var_s1 = 0;
-    temp_v0 = (*(u16 *)((u8 *)(arg0) + 0x32)) - 1;
-    (*(u16 *)((u8 *)(arg0) + 0x32)) = temp_v0;
-    var_s2 = 1;
-    if ((temp_v0 << 0x10) > 0) {
-        sp48[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
-        sp48[0] = (*(f32 *)((u8 *)(arg0) + 0x14));
-        sp40[1] = (*(f32 *)((u8 *)(arg0) + 0xC)) + ((*(f32 *)((u8 *)(arg0) + 0x1C)) * D_801257B0);
-        sp40[0] = (*(f32 *)((u8 *)(arg0) + 0x14)) + (arg0->index * D_801257B0);
-        (*(f32 *)((u8 *)(arg0) + 0x24)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x24)) + ((*(f32 *)((u8 *)(arg0) + 0x20)) * D_801257B0));
-        if ((*(u8 *)((u8 *)(arg0) + 0x34)) != 1) {
-            sp30[0] = sp40[1];
-            sp30[2] = sp40[0];
-            sp30[1] = (*(f32 *)((u8 *)(arg0) + 0x10));
-            temp_a1 = (*(u8 *)((u8 *)(arg0) + 0x35));
-            if (temp_a1 != 0) {
-                effectSpawnKind26((Vec3f *) &sp30[0], (s32) temp_a1);
-            }
-        }
-        var_a2 = 0x400;
-        if ((*(f32 *)((u8 *)(arg0) + 0x28)) < (*(f32 *)((u8 *)(arg0) + 0x24))) {
-            var_a2 = 4;
-        }
-        if (spatialRayCast(&sp48[0], &sp40[0], var_a2, &hit.object, (*(u32 *)((u8 *)(arg0) + 0x2C))) != 0) {
-            hit.y = ((*(f32 *)((u8 *)(arg0) + 0x10)) - 5.0f) + randomFloatScaled(10.0f);
-            if (hit.object >= 4U) {
-                reply[0] = (*(u32 *)((u8 *)(&D_auto_80071AF0) + 0));
-                reply[1] = (*(s32 *)((u8 *)(&D_auto_80071AF0) + 4));
-                reply[2] = (*(s32 *)((u8 *)(&D_auto_80071AF0) + 8));
-                reply[3] = (*(s32 *)((u8 *)(&D_auto_80071AF0) + 0xC));
-                report.position.x = hit.x;
-                report.position.y = hit.y;
-                report.position.z = hit.z;
-                report.heading = (*(u16 *)((u8 *)(arg0) + 0x30));
-                report.damage = (s32) (*(u8 *)((u8 *)(arg0) + 0x37));
-                report.player = (s32) (*(u8 *)((u8 *)(arg0) + 0x38));
-                report.direct = (*(u8 *)((u8 *)(arg0) + 0x36)) & 1;
-                temp_v1 = (*(s32 *)((u8 *)(hit.object) + 8));
-                if (D_802C3804[temp_v1].callback != NULL) {
-                    D_802C3804[temp_v1].callback((QueryResult *) hit.object, arg0, 0, &report, reply);
-                }
-                switch (reply[0]) {
-                case 0:
-                    var_s1 = 1;
-                    goto block_35;
-                case 6:
-                    var_s1 = 1;
-                    var_s2 = 0;
-                    goto block_35;
-                case 2:
-                    var_s1 = 1;
-                    if ((*(u8 *)((u8 *)(arg0) + 0x34)) != 1) {
-                        temp_v0_2 = sceneGet();
-                        effectKind04Spawn(&hit.x, hit.normalZ, hit.normalX, hit.object, temp_v0_2->parts + ((*(s32 *)((u8 *)((temp_v0_2->modelParts + ((*(u16 *)((u8 *)(((void *)temp_v0_2->modelGroups + ((*(u16 *)((u8 *)(((void *)temp_v0_2->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
-                    }
-                    goto block_35;
-                case 7:
-                    sp80 = hit.x;
-                    sp88 = hit.z;
-                    sp84 = (*(f32 *)((u8 *)(arg0) + 0x10));
-                    sp94 = (*(f32 *)((u8 *)(arg0) + 0x20)) * angleSin((u32) (u16) reply[3]);
-                    sp90 = (*(f32 *)((u8 *)(arg0) + 0x20)) * angleCos((u32) (u16) reply[3]);
-                    temp_s2 = (*(u8 *)((u8 *)(arg0) + 0x34));
-                    temp_s3 = (*(u8 *)((u8 *)(arg0) + 0x35));
-                    temp_f20 = (*(f32 *)((u8 *)(arg0) + 0x20));
-                    temp_s0 = (*(u8 *)((u8 *)(arg0) + 0x37));
-                    temp_v0_3 = effectAllocate(1U, 0x22, 0x3C);
-                    if (temp_v0_3 != NULL) {
-                        (*(s8 *)((u8 *)(temp_v0_3) + 0x36)) = 0;
-                        (*(u8 *)((u8 *)(temp_v0_3) + 0x34)) = temp_s2;
-                        (*(u8 *)((u8 *)(temp_v0_3) + 0x35)) = temp_s3;
-                        (*(f32 *)((u8 *)(temp_v0_3) + 0xC)) = sp80;
-                        (*(f32 *)((u8 *)(temp_v0_3) + 0x10)) = sp84;
-                        (*(f32 *)((u8 *)(temp_v0_3) + 0x14)) = sp88;
-                        (*(f32 *)((u8 *)(temp_v0_3) + 0x1C)) = sp94;
-                        (*(f32 *)((u8 *)(temp_v0_3) + 0x20)) = temp_f20;
-                        temp_f20_2 = 10000.0;
-                        (*(u8 *)((u8 *)(temp_v0_3) + 0x37)) = temp_s0;
-                        (*(u16 *)((u8 *)(temp_v0_3) + 0x30)) = (u16) reply[3];
-                        (*(s16 *)((u8 *)(temp_v0_3) + 0x32)) = 0x70;
-                        (*(s8 *)((u8 *)(temp_v0_3) + 0x38)) = 0xFF;
-                        (*(u32 *)((u8 *)(temp_v0_3) + 0x2C)) = hit.object;
-                        (*(s32 *)((u8 *)(temp_v0_3) + 0x24)) = 0;
-                        (*(f32 *)((u8 *)(temp_v0_3) + 0x28)) = (f32) 10000000.0f;
-                        (*(f32 *)((u8 *)(temp_v0_3) + 0x18)) = sp90;
-                        temp_s0_2 = (u16) reply[3] & 0xFFFF;
-                        sp98[1] = sp80;
-                        sp98[0] = sp88;
-                        spA0[1] = (f32) ((f64) sp80 + ((f64) angleSin(temp_s0_2) * temp_f20_2));
-                        spA0[0] = (f32) ((f64) sp88 + ((f64) angleCos(temp_s0_2) * temp_f20_2));
-                        if (spatialRayCast(&sp98[0], &spA0[0], 4, &otherHit.object, (*(u32 *)((u8 *)(temp_v0_3) + 0x2C))) != 0) {
-                            temp_f2 = otherHit.x - sp98[1];
-                            temp_f0 = otherHit.z - sp98[0];
-                            temp_f12 = (temp_f2 * temp_f2) + (temp_f0 * temp_f0);
-                            temp_f0_2 = sqrtf(temp_f12);
-                            if (temp_f0_2 == temp_f0_2) {
-                                (*(f32 *)((u8 *)(temp_v0_3) + 0x28)) = temp_f0_2;
-                            } else {
-                                (*(f32 *)((u8 *)(temp_v0_3) + 0x28)) = sqrtf(temp_f12);
-                            }
-                        }
-                    }
-                    goto block_58;
-                }
-            } else {
-                var_s1 = 1;
-                if (((*(u8 *)((u8 *)(arg0) + 0x34)) != 1) && (hit.object != 1)) {
-                    temp_v0_4 = sceneGet();
-                    effectKind04Spawn(&hit.x, hit.normalZ, hit.normalX, 0U, temp_v0_4->parts + ((*(s32 *)((u8 *)((temp_v0_4->modelParts + ((*(u16 *)((u8 *)(((void *)temp_v0_4->modelGroups + ((*(u16 *)((u8 *)(((void *)temp_v0_4->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
-                }
-                if (hit.object == 2) {
-                    playerShowTimedMessage(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x38))), 0x25, 3.0f);
-                }
-                goto block_35;
-            }
-        } else {
-block_35:
-            if (var_s1 != 0) {
-                *arg1 = 2;
-                if (var_s2 != 0) {
-                    if ((*(u8 *)((u8 *)(arg0) + 0x34)) == 1) {
-                        var_a0 = *(&D_auto_80125CD0 + ((randomNext() & 3) * 4));
-                    } else if ((hit.object >= 4U) && (var_a0 = 0xE, ((*(s32 *)((u8 *)(hit.object) + 8)) == 0))) {
-
-                    } else {
-                        var_a0 = 3;
-                    }
-                    soundSetVolumeByNearestPlayer(var_a0, hit.x, hit.z);
-                    temp_v1_2 = (*(u8 *)((u8 *)(arg0) + 0x34));
-                    switch (temp_v1_2) {
-                    case 0:
-                        hit.x -= ((*(f32 *)((u8 *)(arg0) + 0x1C)) * 35.0f) / (*(f32 *)((u8 *)(arg0) + 0x20));
-                        hit.z -= ((*(f32 *)&arg0->index) * 35.0f) / (*(f32 *)((u8 *)(arg0) + 0x20));
-                        effectSpawnKind26((Vec3f *) &hit.x, 0xB);
-                        return;
-                    case 2:
-                        effectSpawnKind26((Vec3f *) &hit.x, 9);
-                        return;
-                    case 1:
-                        if ((hit.object < 3U) || ((*(s32 *)((u8 *)(hit.object) + 8)) != 0)) {
-                            hit.x -= ((*(f32 *)((u8 *)(arg0) + 0x1C)) * 35.0f) / (*(f32 *)((u8 *)(arg0) + 0x20));
-                            hit.z -= ((*(f32 *)&arg0->index) * 35.0f) / (*(f32 *)((u8 *)(arg0) + 0x20));
-                        }
-                        effectSpawnKind26((Vec3f *) &hit.x, 0x17);
-                        return;
-                    }
-                }
-            } else {
-                (*(f32 *)((u8 *)(arg0) + 0xC)) = sp40[1];
-                (*(f32 *)((u8 *)(arg0) + 0x14)) = sp40[0];
-                if (pointInsideBounds(sp40[1], sp40[0]) == 0) {
-                    goto block_58;
-                }
-            }
-        }
-    } else {
-block_58:
-        *arg1 = 2;
-    }
-}
-#else
-INCLUDE_ASM("span_1000", effectSpawnRay);
-INCLUDE_ASM("span_1000", effectKind22Update);
-#endif
-void effectPlaceModelKindB(void *arg0) {
-    f32 point[2];
-    ViewMatrix matrix;
-    s32 scene;
-
-    matrix = D_80071B10;
-    if ((*(u8 *)((u8 *)(arg0) + 0x34)) == 1) {
-        targetSetRotationBasis(matrix.matrix, (*(f32 *)((u8 *)(arg0) + 0xC)), (*(f32 *)((u8 *)(arg0) + 0x10)), (*(f32 *)((u8 *)(arg0) + 0x14)), (s32) (*(u16 *)((u8 *)(arg0) + 0x30)));
-        scene = (s32)sceneGet();
-        point[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
-        point[0] = (*(f32 *)((u8 *)(arg0) + 0x14));
-        sceneDrawModelIfVisible(scene, D_auto_802D5A78, (s32)&matrix, 3, 0, point);
-    }
-}
-INCLUDE_DATA("span_1000", D_8008EC78);
+INCLUDE_DATA("span_1000", D_80071AE4);

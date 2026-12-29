@@ -4,7 +4,6 @@
 #pragma once
 
 void sceneUpdateViewCones();
-void sceneSweepVisibleBounds(Scene *scene);
 void sceneDispatchViewZones(Scene *scene);
 #include "shared/bt_player.h"
 

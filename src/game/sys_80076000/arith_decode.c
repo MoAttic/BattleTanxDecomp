@@ -775,7 +775,7 @@ block_15:
                 (*(s32 *)((u8 *)(temp_v0_4) + 0x40)) = 0xE7000000;
                 (*(s32 *)((u8 *)(temp_v0_4) + 0x44)) = 0;
                 (*(s32 *)((u8 *)(temp_v0_4) + 0x48)) = 0xF5400800;
-                (*(void **)((u8 *)(temp_v0_4) + 0x24)) = (void *) (D_8037ADCC + (&D_8037ADCC - 0x34));
+                (*(void **)((u8 *)(temp_v0_4) + 0x24)) = (void *) ((u32)D_8037ADCC - 0x34 + D_8037ADCC[0]);
                 D_8037A174 = temp_v0_4 + 11;
                 (*(s32 *)((u8 *)(temp_v0_4) + 0x50)) = 0xF2000000;
                 (*(s32 *)((u8 *)(temp_v0_4) + 0x54)) = 0xFC0FC;
@@ -801,7 +801,7 @@ block_15:
                 (*(s32 *)((u8 *)(temp_v0_4) + 0x94)) = 0;
                 (*(s32 *)((u8 *)(temp_v0_4) + 0x98)) = 0xB3000000;
                 (*(s32 *)((u8 *)(temp_v0_4) + 0x9C)) = 0x04000400;
-                (*(void **)((u8 *)(temp_v0_4) + 0x5C)) = (void *) (D_8037ADCC + (&D_8037ADCC - 0x54));
+                (*(void **)((u8 *)(temp_v0_4) + 0x5C)) = (void *) ((u32)D_8037ADCC - 0x54 + D_8037ADCC[0]);
                 tableSelectIndex(0);
                 gfxSetTextRenderState((Gfx **) &D_8037A174);
                 textSetColor(0xAA, 0xAA, 0xAA, 0xFF);
@@ -1430,7 +1430,7 @@ void hudDrawForPlayers2(s32 unused) {
                 (*(s32 *)((u8 *)(temp_t5) + 0x3C)) = 0;
                 (*(s32 *)((u8 *)(temp_t5) + 0x40)) = 0xF5400800;
                 (*(s32 *)((u8 *)(temp_t5) + 0x4C)) = 0xFC0FC;
-                (*(void **)((u8 *)(temp_t5) + 0x1C)) = (void *) (D_8037ADCC + (&D_8037ADCC - 0x34));
+                (*(void **)((u8 *)(temp_t5) + 0x1C)) = (void *) ((u32)D_8037ADCC - 0x34 + D_8037ADCC[0]);
                 (*(s32 *)((u8 *)(temp_t5) + 0x50)) = 0xFD100000;
                 (*(s32 *)((u8 *)(temp_t5) + 0x78)) = 0xE7000000;
                 D_8037A174 = temp_t5 + 12;
@@ -1448,7 +1448,7 @@ void hudDrawForPlayers2(s32 unused) {
                 (*(s32 *)((u8 *)(temp_t5) + 0x7C)) = 0;
                 D_8037A174 = temp_t5 + 17;
                 (*(s32 *)((u8 *)(temp_t5) + 0x80)) = 0xFA000101;
-                (*(void **)((u8 *)(temp_t5) + 0x54)) = (void *) (D_8037ADCC + (&D_8037ADCC - 0x54));
+                (*(void **)((u8 *)(temp_t5) + 0x54)) = (void *) ((u32)D_8037ADCC - 0x54 + D_8037ADCC[0]);
                 (*(s32 *)((u8 *)(temp_t5) + 0x84)) = (s32) ((D_auto_8037A130->red << 0x18) | (D_auto_8037A130->green << 0x10) | (D_auto_8037A130->blue << 8) | D_auto_8037A170);
                 if ((*(s32 *)((u8 *)(&D_auto_8037A150) + 0)) != 0) {
                     D_8037A174 = temp_t5 + 19;

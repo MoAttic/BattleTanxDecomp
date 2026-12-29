@@ -3,7 +3,6 @@
 
 #include <ultra64.h>
 
-extern f32 D_80074480;
 extern f32 D_80074504;
 extern f32 D_800754B0;
 

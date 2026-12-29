@@ -37,71 +37,117 @@ void audioPlayerCallForwardA8EF8(int a, int b) {
 #include "game/view_input.h"
 
 #ifdef NON_MATCHING
+/**
+ * The size of a number without its sign.
+ * @param value the number
+ * @return the size
+ */
+static inline s32 absInt(s32 value) {
+    return value < 0 ? -value : value;
+}
+
+/**
+ * Take a stick value that is too small for a real move back to 0.
+ * @param stick the value
+ */
+static inline void stickRest(s8 *stick) {
+    s32 size = *stick < 0 ? -*stick : *stick;
+
+    if (size < 40) {
+        *stick = 0;
+    }
+}
+
 s32 menuRepeatUpdate(s32 player, s32 ignoreCButtons) {
     s32 index = D_802E17A8[player];
     PadSample *current = &D_802E17D8[index];
     PadSample *previous = &D_802E17B8[index];
-    MenuRepeat *repeat = &D_auto_80125E60[player];
-    u16 held = current->buttons;
-    u16 pressed = held & ~previous->buttons;
-    s8 x = current->stickX;
-    s8 y = current->stickY;
+    s32 held = current->buttons;
+    s32 pressed;
     s32 result = 0;
-    u32 tick;
 
-    D_802D8144 = held;
-    D_802D8148 = pressed;
-    D_802D814C = previous->buttons & ~held;
+    D_802D8140.buttons = held;
+    pressed = current->buttons & ~previous->buttons;
+    D_802D8140.pressed = pressed;
+    D_802D8140.released = previous->buttons & ~current->buttons;
+    D_802D8140.stickX = current->stickX;
+    D_802D8140.stickY = current->stickY;
     if (ignoreCButtons) {
         pressed &= ~15;
         held &= ~15;
     }
-
-    if (x > -40 && x < 40) x = 0;
-    if (y > -40 && y < 40) y = 0;
-    D_802D8140.stickX = x;
-    D_802D8140.stickY = y;
-    if (x < 0) {
-        if (repeat->x >= 0) pressed |= 0x202;
-        else held |= 0x202;
-    } else if (x > 0) {
-        if (repeat->x <= 0) pressed |= 0x101;
-        else held |= 0x101;
+    stickRest(&D_802D8140.stickX);
+    stickRest(&D_802D8140.stickY);
+    if ((s8)D_802D8140.stickX < 0) {
+        if (D_auto_80125E60[player].x < 0) {
+            held |= 0x202;
+        } else {
+            pressed |= 0x202;
+        }
     }
-    if (y < 0) {
-        if (repeat->y >= 0) pressed |= 0x404;
-        else held |= 0x404;
-    } else if (y > 0) {
-        if (repeat->y <= 0) pressed |= 0x808;
-        else held |= 0x808;
+    if ((s8)D_802D8140.stickX > 0) {
+        if (D_auto_80125E60[player].x > 0) {
+            held |= 0x101;
+        } else {
+            pressed |= 0x101;
+        }
     }
-    repeat->x = x;
-    repeat->y = y;
-    if ((held & 0x808) && (held & 0x404)) held &= ~0xC0C;
-    if ((held & 0x202) && (held & 0x101)) held &= ~0x303;
-
-    tick = ++D_80125EB0;
-    if (pressed & 0x20) result |= 0x100;
-    if (pressed & 0x10) result |= 0x200;
-    if (pressed & 0x2000) result |= 0x80;
-    if (pressed & 0x1000) result |= 0x40;
-    if (pressed & 0x8000) result |= 0x10;
-    if (pressed & 0x4000) result |= 0x20;
-    if ((pressed & 0x808) || (repeat->up + 20 < tick && (held & 0x808))) {
-        repeat->up = tick;
+    if ((s8)D_802D8140.stickY < 0) {
+        if (D_auto_80125E60[player].y < 0) {
+            held |= 0x404;
+        } else {
+            pressed |= 0x404;
+        }
+    }
+    if ((s8)D_802D8140.stickY > 0) {
+        if (D_auto_80125E60[player].y > 0) {
+            held |= 0x808;
+        } else {
+            pressed |= 0x808;
+        }
+    }
+    D_auto_80125E60[player].x = D_802D8140.stickX;
+    D_auto_80125E60[player].y = D_802D8140.stickY;
+    if ((held & 0x808) && (held & 0x404)) {
+        held &= ~0xC0C;
+    }
+    if ((held & 0x202) && (held & 0x101)) {
+        held &= ~0x303;
+    }
+    D_80125EB0++;
+    if (pressed & 0x20) {
+        result |= 0x100;
+    }
+    if (pressed & 0x10) {
+        result |= 0x200;
+    }
+    if (pressed & 0x2000) {
+        result |= 0x80;
+    }
+    if (pressed & 0x1000) {
+        result |= 0x40;
+    }
+    if (pressed & 0x8000) {
+        result |= 0x10;
+    }
+    if (pressed & 0x4000) {
+        result |= 0x20;
+    }
+    if ((pressed & 0x808) || (D_auto_80125E60[player].up + 20 < D_80125EB0 && (held & 0x808))) {
         result |= 1;
+        D_auto_80125E60[player].up = D_80125EB0;
     }
-    if ((pressed & 0x404) || (repeat->down + 20 < tick && (held & 0x404))) {
-        repeat->down = tick;
+    if ((pressed & 0x404) || (D_auto_80125E60[player].down + 20 < D_80125EB0 && (held & 0x404))) {
         result |= 8;
+        D_auto_80125E60[player].down = D_80125EB0;
     }
-    if ((pressed & 0x101) || (repeat->right + 20 < tick && (held & 0x101))) {
-        repeat->right = tick;
+    if ((pressed & 0x101) || (D_auto_80125E60[player].right + 20 < D_80125EB0 && (held & 0x101))) {
         result |= 4;
+        D_auto_80125E60[player].right = D_80125EB0;
     }
-    if ((pressed & 0x202) || (repeat->left + 20 < tick && (held & 0x202))) {
-        repeat->left = tick;
+    if ((pressed & 0x202) || (D_auto_80125E60[player].left + 20 < D_80125EB0 && (held & 0x202))) {
         result |= 2;
+        D_auto_80125E60[player].left = D_80125EB0;
     }
     return result;
 }

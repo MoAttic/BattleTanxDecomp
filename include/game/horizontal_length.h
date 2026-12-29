@@ -3,8 +3,12 @@
 
 #include <ultra64.h>
 
-static inline f32 approxHorizontalLength(f32 *v, const f32 *aScale, const f32 *aDivisor,
-                                         const f32 *bScale, const f32 *bDivisor) {
+/**
+ * About how long a distance over the ground is: the longer side and three eighths of the shorter one.
+ * @param v the distance, z first
+ * @return the length
+ */
+static inline f32 approxHorizontalLength(f32 *v) {
     f32 a = v[1];
     f32 b;
     if (!(a > 0.0f)) {
@@ -15,9 +19,9 @@ static inline f32 approxHorizontalLength(f32 *v, const f32 *aScale, const f32 *a
         b = -b;
     }
     if (b < a) {
-        return a + (b * *aScale) / *aDivisor;
+        return a + (b * 3.0f) / 8.0f;
     }
-    return b + (a * *bScale) / *bDivisor;
+    return b + (a * 3.0f) / 8.0f;
 }
 
 #endif

@@ -15,7 +15,7 @@ typedef struct ModelEffect {
     s32 record;
     s32 object;
     s16 model, brokenModel;
-    u16 contactId;
+    s16 length;
     s16 health;
     u8 turn;
     u8 flags;
@@ -76,7 +76,7 @@ typedef struct Kind06Effect {
     s32 record;
     s32 object;
     s16 model, brokenModel;
-    u16 contactId;
+    s16 length;
     s16 health;
     u8 turn; /* 1 or 2: the way it swings when it meets an obstacle, 0 until then */
     u8 flags;
@@ -84,171 +84,115 @@ typedef struct Kind06Effect {
 
 #ifdef NON_MATCHING
 u16 angleFromRadiansShifted(f32);
-s32 spatialQueryBox(AreaBox *, s32, s32 *, s32 *);
 #include "game/contact_data.h"
+#include "shared/bt_span_1000_code_8008f248.h"
 
-void effectKind06Update(QueryObject *arg0, s32 *arg1) {
-    HitReport edgeReport;
-    s32 edgeReply[4];
-    s32 reply[4];
-    f32 sp38[2];
-    s32 sp58;
-    s32 sp6C;
-    f32 spA0[2];
-    s32 spA8;
-    s32 spAC;
-    s32 spB0;
-    s32 spB8;
-    f32 spC0[4][4];
-    struct { u32 object; f32 z, y, x, angle, facing; } hit;
-    AreaBox sp40;
-    Scene *temp_v0_3;
-    f32 temp_f0;
-    f32 temp_f20;
-    f32 temp_f2;
-    s16 temp_a0_2;
-    s16 var_v0_4;
-    s32 temp_v0_2;
-    s32 temp_v1;
-    s32 temp_v1_2;
-    s32 temp_v1_3;
-    s32 var_a0;
-    s32 var_a0_2;
-    s32 var_s0;
-    s32 var_s1;
-    s32 var_s1_2;
-    s32 var_v0;
-    u16 temp_a0;
-    u16 temp_v0;
-    u16 temp_v0_4;
-    u16 var_v0_3;
-    u32 *var_s0_2;
-    u32 temp_v1_4;
-    u8 *temp_v0_5;
-    u8 var_v0_2;
-    void *temp_s0;
+/* The answer of a thing that does not answer. */
+static const EffectReply noReply = {1, 0, 0, 0};
 
-    temp_v0 = (*(u16 *)((u8 *)(arg0) + 0x18)) + 0x800;
-    (*(u16 *)((u8 *)(arg0) + 0x18)) = temp_v0;
-    temp_f20 = angleSin(temp_v0 & 0xFFFF) * (f32) (*(s16 *)((u8 *)(arg0) + 0x28));
-    sp38[1] = (*(f32 *)((u8 *)(arg0) + 0x10)) + (temp_f20 * angleSin((u32) (*(u16 *)((u8 *)(arg0) + 0x16))));
-    var_s0 = 0;
-    var_s1 = 0;
-    sp38[0] = (*(f32 *)((u8 *)(arg0) + 0xC)) + (temp_f20 * angleCos((u32) (*(u16 *)((u8 *)(arg0) + 0x16))));
-    if (spatialRayCast(arg0 + 0xC, &sp38[0], 8, &hit.object, -1) != 0) {
-        if (hit.object >= 4U) {
-            reply[0] = (*(s32 *)((u8 *)(&D_auto_80074C10) + 0));
-            reply[1] = (*(s32 *)((u8 *)(&D_auto_80074C10) + 4));
-            reply[2] = (*(s32 *)((u8 *)(&D_auto_80074C10) + 8));
-            sp6C = (*(s32 *)((u8 *)(&D_auto_80074C10) + 0xC));
-            temp_v1 = (*(s32 *)((u8 *)(hit.object) + 8));
-            if (D_802C3804[temp_v1].callback != NULL) {
-                D_802C3804[temp_v1].callback((QueryResult *) hit.object, arg0, 0, &sp40, reply);
-            }
-            if (reply[0] == 0) {
-                goto block_5;
-            }
-        } else {
-block_5:
-            var_s0 = 1;
-        }
-        if (var_s0 != 0) {
-            if ((*(u8 *)((u8 *)(arg0) + 0x2C)) == 0) {
-                if (hit.facing < 0.0f) {
-                    var_a0 = -angleFromRadiansLookup(hit.angle);
-                } else {
-                    var_a0 = angleFromRadiansLookup(hit.angle);
+void effectKind06Update(EffectHeader *header, s32 *state) {
+    Kind06Effect *effect = (Kind06Effect *)header;
+    SegmentHit hit;
+    f32 to[2];
+    f32 reach;
+    s32 blocked, wedged;
+    f32 dx, dz;
+    s32 angle;
+    u16 heading;
+
+    effect->tilt += 0x800;
+    reach = angleSin(effect->tilt) * effect->length;
+    to[1] = effect->x + reach * angleSin(effect->heading);
+    to[0] = effect->z + reach * angleCos(effect->heading);
+    blocked = 0;
+    wedged = 0;
+    {
+        if (spatialRayCast(&effect->z, to, 8, &hit, -1)) {
+            HitReport report;
+            EffectReply reply;
+            if ((u32)hit.object >= 4) {
+                reply = noReply;
+                if (D_802C3804[((QueryResult *)hit.object)->kind].callback) {
+                    D_802C3804[((QueryResult *)hit.object)->kind].callback((QueryResult *)hit.object, (QueryObject *)effect, 0, &report, &reply);
                 }
-                temp_v1_2 = (*(u16 *)((u8 *)(arg0) + 0x16)) - (var_a0 | 0xFFFF0000);
-                var_v0 = temp_v1_2;
-                if (temp_v1_2 < 0) {
-                    var_v0 = temp_v1_2 + 0xFFFF;
+                if (reply.code == 0) {
+                    blocked = 1;
                 }
-                var_v0_2 = 1;
-                if ((u32) ((temp_v1_2 - ((var_v0 >> 0x10) << 0x10)) & 0xFFFF) <= 0x8000U) {
-                    var_v0_2 = 2;
-                }
-                (*(u8 *)((u8 *)(arg0) + 0x2C)) = var_v0_2;
+            } else {
+                blocked = 1;
             }
-            temp_a0 = (*(u16 *)((u8 *)(arg0) + 0x16));
-            var_v0_3 = temp_a0 - 0x400;
-            if ((*(u8 *)((u8 *)(arg0) + 0x2C)) == 1) {
-                var_v0_3 = temp_a0 + 0x400;
-            }
-            (*(u16 *)((u8 *)(arg0) + 0x16)) = var_v0_3;
-            sp38[1] = (*(f32 *)((u8 *)(arg0) + 0x10)) + (temp_f20 * angleSin(var_v0_3 & 0xFFFF));
-            sp38[0] = (*(f32 *)((u8 *)(arg0) + 0xC)) + (temp_f20 * angleCos((u32) (*(u16 *)((u8 *)(arg0) + 0x16))));
-            if (spatialRayCast(&arg0->prefix[0xC], &sp38[0], 8, &hit.object, -1) != 0) {
-                if (hit.object >= 4U) {
-                    edgeReply[0] = (*(s32 *)((u8 *)(&D_auto_80074C10) + 0));
-                    edgeReply[1] = (*(s32 *)((u8 *)(&D_auto_80074C10) + 4));
-                    edgeReply[2] = (*(s32 *)((u8 *)(&D_auto_80074C10) + 8));
-                    edgeReply[3] = (*(s32 *)((u8 *)(&D_auto_80074C10) + 0xC));
-                    temp_v1_3 = (*(s32 *)((u8 *)(hit.object) + 8));
-                    if (D_802C3804[temp_v1_3].callback != NULL) {
-                        D_802C3804[temp_v1_3].callback((QueryResult *) hit.object, arg0, 0, &edgeReport, edgeReply);
+            if (blocked) {
+                if (effect->turn == 0) {
+                    if (hit.normalX < 0.0f) {
+                        angle = -angleFromRadiansLookup(hit.normalZ);
+                    } else {
+                        angle = angleFromRadiansLookup(hit.normalZ);
                     }
-                    if (edgeReply[0] == 0) {
-                        goto block_23;
-                    }
-                } else {
-block_23:
-                    var_s1 = 1;
+                    effect->turn = (u16)((effect->heading - (s32)(angle | 0xFFFF0000)) % 0x10000) <= 0x8000 ? 2 : 1;
                 }
-                if (var_s1 != 0) {
-                    temp_f2 = hit.z - (*(f32 *)((u8 *)(arg0) + 0x10));
-                    temp_f0 = hit.x - (*(f32 *)((u8 *)(arg0) + 0xC));
-                    (*(u16 *)((u8 *)(arg0) + 0x18)) = angleFromRadiansShifted(sqrtf((temp_f2 * temp_f2) + (temp_f0 * temp_f0)) / (f32) (*(s16 *)((u8 *)(arg0) + 0x28)));
+                heading = effect->heading;
+                effect->heading = effect->turn == 1 ? heading + 0x400 : heading - 0x400;
+                to[1] = effect->x + reach * angleSin(effect->heading);
+                to[0] = effect->z + reach * angleCos(effect->heading);
+                if (spatialRayCast(&effect->z, to, 8, &hit, -1)) {
+                    HitReport edgeReport;
+                    EffectReply edgeReply;
+                    if ((u32)hit.object >= 4) {
+                        edgeReply = noReply;
+                        if (D_802C3804[((QueryResult *)hit.object)->kind].callback) {
+                            D_802C3804[((QueryResult *)hit.object)->kind].callback((QueryResult *)hit.object, (QueryObject *)effect, 0, &edgeReport, &edgeReply);
+                        }
+                        if (edgeReply.code == 0) {
+                            wedged = 1;
+                        }
+                    } else {
+                        wedged = 1;
+                    }
+                    if (wedged) {
+                        dx = hit.x - effect->x;
+                        dz = hit.z - effect->z;
+                        effect->tilt = angleFromRadiansShifted(sqrtf(dx * dx + dz * dz) / effect->length);
+                    }
                 }
             }
         }
     }
-    if ((u16) (*(u16 *)((u8 *)(arg0) + 0x18)) >= 0x4000U) {
-        areaBoxInit(&sp40, (s32) (*(f32 *)((u8 *)(arg0) + 0x10)), (s32) (*(f32 *)((u8 *)(arg0) + 0xC)), -0x14, 0x14, 0, (s32) (*(s16 *)((u8 *)(arg0) + 0x28)), (u16) (s32) (*(u16 *)((u8 *)(arg0) + 0x16)));
-        spatialQueryBox(&sp40, 0x200, &sp58, &spB8);
-        spA8 = 1;
-        spAC = -1;
-        spA0[1] = (*(f32 *)((u8 *)(arg0) + 0x10));
-        spA0[0] = (*(f32 *)((u8 *)(arg0) + 0xC));
-        var_s1_2 = 0;
-        spB0 = (s32) (*(s16 *)((u8 *)(arg0) + 0x28));
-        if (spB8 > 0) {
-            var_s0_2 = &hit.object;
-            do {
-                temp_v1_4 = (*(u32 *)((u8 *)(var_s0_2) + 0x38));
-                if (temp_v1_4 >= 4U) {
-                    temp_v0_2 = (*(s32 *)((u8 *)(temp_v1_4) + 8));
-                    if (D_802C3804[temp_v0_2].callback != NULL) {
-                        D_802C3804[temp_v0_2].callback((QueryResult *) (*(u32 *)((u8 *)(var_s0_2) + 0x38)), arg0, 7, &spA0[0], NULL);
-                    }
-                }
-                var_s1_2 += 1;
-                var_s0_2 += 4;
-            } while (var_s1_2 < spB8);
-        }
-        var_a0_2 = 8;
-        if ((*(u8 *)((u8 *)(arg0) + 0x2D)) & 1) {
-            var_a0_2 = 0x25;
-        }
-        soundSetVolumeByNearestPlayer(var_a0_2, (*(f32 *)((u8 *)(arg0) + 0x10)), (*(f32 *)((u8 *)(arg0) + 0xC)));
-        temp_v0_3 = sceneGet();
-        temp_s0 = temp_v0_3->objects + ((*(s32 *)((u8 *)(arg0) + 0x20)) * 0x58);
-        temp_a0_2 = (*(s16 *)((u8 *)(temp_s0) + 0x52));
-        if (temp_a0_2 != -1) {
-            temp_v0_4 = (*(u16 *)((u8 *)(((void *)temp_v0_3->objectModels + (temp_a0_2 * 4))) + 2));
-            if (!((*(u8 *)((u8 *)(arg0) + 0x2D)) & 1)) {
-                var_v0_4 = temp_v0_4 + 1;
-            } else {
-                var_v0_4 = temp_v0_4 + 3;
+    if (effect->tilt >= 0x4000) {
+        AreaBox box;
+        QueryResult *hits[16];
+        BlastReport blast;
+        s32 count;
+        s32 i;
+        Scene *scene;
+        SceneObject *object;
+
+        areaBoxInit(&box, (s32)effect->x, (s32)effect->z, -20, 20, 0, effect->length, effect->heading);
+        spatialQueryBox(&box, 0x200, hits, &count);
+        blast.damage = 1;
+        blast.owner = -1;
+        blast.center.x = effect->x;
+        blast.center.z = effect->z;
+        blast.radius = effect->length;
+        for (i = 0; i < count; i++) {
+            if ((u32)hits[i] >= 4 && D_802C3804[hits[i]->kind].callback) {
+                D_802C3804[hits[i]->kind].callback(hits[i], (QueryObject *)effect, 7, &blast, NULL);
             }
-            (*(s16 *)((u8 *)(temp_s0) + 0x54)) = var_v0_4;
-            matrixIdentity((f32 (*)[4]) spC0);
-            matrixSetYRotationScaled(spC0, (*(f32 *)((u8 *)(arg0) + 0x10)), (*(f32 *)((u8 *)(arg0) + 0xC)), (s32) (*(u16 *)((u8 *)(arg0) + 0x16)));
-            matrixPackFixed(spC0, temp_s0 + 8);
         }
-        *arg1 = 2;
-        temp_v0_5 = ((*(s32 *)((u8 *)(arg0) + 0x20)) * 0x58) + sceneGet()->objects;
-        *temp_v0_5 |= 0xF0;
+        soundSetVolumeByNearestPlayer(effect->flags & 1 ? 0x25 : 8, effect->x, effect->z);
+        scene = sceneGet();
+        object = &scene->objects[effect->object];
+        if (object->alternateModel != -1) {
+            f32 matrix[4][4];
+            SceneModelRange *range = &scene->objectModels[object->alternateModel];
+            u16 first = range->first;
+
+            object->model = effect->flags & 1 ? first + 3 : first + 1;
+            matrixIdentity(matrix);
+            matrixSetYRotationScaled(matrix, effect->x, effect->z, effect->heading);
+            matrixPackFixed(matrix, (s32 *)object->transform);
+        }
+        *state = 2;
+        ((Scene *)sceneGet())->objects[effect->object].flags |= 0xF0;
     }
 }
 #else
@@ -284,7 +228,7 @@ s32 effectSpawnKind06(f32 x, f32 z, s32 object, s16 angle, u16 range, s32 flags)
     effect->tilt = 0;
     effect->heading = 0;
     effect->angle = angle;
-    effect->contactId = range;
+    effect->length = range;
     effect->health = 10;
     effect->flags = kind;
     effect->record = spatialRecordInsert((s32)effect, (s32)x, (s32)z, 10, -10, 10, -10, 0x52, 0);

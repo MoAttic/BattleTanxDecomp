@@ -207,7 +207,13 @@ s32 sceneLoadGroupSetRefCounted(ResourceBank *bank, s32 set, s32 hold)
     }
     return 0;
 }
-s32 sceneLoadGroup(ResourceBank *bank, s32 group) {
+/**
+ * Count the use of a set of models, and of each group in it.
+ * @param bank the resource tables
+ * @param group which set
+ * @return 0, or -1 when there is no such set or a group is missing
+ */
+inline s32 sceneLoadGroup(ResourceBank *bank, s32 group) {
     ResourceLayout *state = bank->layout;
     s32 i;
 
@@ -226,173 +232,86 @@ s32 sceneLoadGroup(ResourceBank *bank, s32 group) {
     return 0;
 }
 #ifdef NON_MATCHING
-s32 sceneLoadResourceLayout(ResourceBank *arg0, s32 arg1) {
-    ResourceLayout *layout;
-    s32 i, size;
-    s32 sp14;
-    s32 sp1C;
-    s32 sp54;
-    s32 sp5C;
-    s32 sp60;
-    ResourceLayout *temp_s3;
-    s16 *var_s1;
-    s16 temp_a0;
-    s16 temp_a1;
-    s32 temp_s2;
-    s32 temp_t0;
-    s32 temp_v1;
-    s32 temp_v1_3;
-    s32 temp_v1_4;
-    s32 var_a3;
-    s32 var_s0;
-    s32 var_s0_2;
-    s32 var_s4;
-    s32 var_v0;
-    s32 var_v0_2;
-    void *temp_fp;
-    void *temp_s6;
-    void *temp_v1_2;
-    void *var_s7;
-    void *var_v0_3;
+s32 sceneLoadResourceLayout(ResourceBank *bank, s32 number) {
+    SceneLevel *level = &bank->levels[number];
+    ResourceLayout *layout = bank->layout;
+    s32 total = 0;
+    ObjectGroup *group;
+    ObjectPlacement *placement;
+    s32 set;
+    s32 i, j, k, size;
 
-    sp1C = 0;
-    temp_fp = (*(s32 *)((u8 *)(arg0) + 0)) + (arg1 * 0x2E0);
-    sp14 = 0;
-    temp_s3 = arg0->layout;
-    var_s0 = 0;
-    if ((*(s32 *)((u8 *)(temp_fp) + 0x27C)) > 0) {
-        var_a3 = -1;
-        sp54 = 0;
-        sp5C = 0x14;
-loop_2:
-        temp_v1 = (*(s32 *)((u8 *)(arg0) + 4));
-        if ((*(s32 *)((u8 *)(temp_fp) + 0x280)) != var_a3) {
-            var_s7 = temp_v1 + sp5C;
-        } else {
-            var_s7 = temp_v1 + sp54;
-        }
-        var_s4 = 0;
-        if ((s32) (*(u16 *)((u8 *)(var_s7) + 0)) > 0) {
-loop_6:
-            temp_s6 = (*(s32 *)((u8 *)(arg0) + 8)) + (((*(u16 *)((u8 *)(var_s7) + 2)) + var_s4) * 0x1C);
-            temp_a0 = (*(s16 *)((u8 *)(temp_s6) + 0x16));
-            sp14 += 1;
-            if (temp_a0 != var_a3) {
-                if (temp_a0 >= 0x40) {
-                    goto block_8;
-                }
-                temp_v1_2 = (u8 *)arg0->layout + (temp_a0 * 8);
-                var_v0_2 = 0;
-                if ((*(s32 *)((u8 *)(temp_v1_2) + 0xE20)) == 0) {
-                    (*(s32 *)((u8 *)(temp_v1_2) + 0xE20)) = 1;
-                    temp_v1_3 = (*(s32 *)((u8 *)(arg0) + 0x10));
-                    temp_s2 = temp_a0 * 4;
-                    var_s0_2 = 0;
-                    if ((s32) *(s32 *)(temp_s2 + temp_v1_3) > 0) {
-                        var_v0_3 = temp_s2 + temp_v1_3;
-loop_12:
-                        sp60 = var_a3;
-                        var_s0_2 += 1;
-                        if (sceneLoadGroupSetRefCounted(arg0, (*(u16 *)((u8 *)(var_v0_3) + 2)) + var_s0_2, 0) >= 0) {
-                            temp_v1_4 = (*(s32 *)((u8 *)(arg0) + 0x10));
-                            var_v0_3 = temp_s2 + temp_v1_4;
-                            if (var_s0_2 >= (s32) *(s32 *)(temp_s2 + temp_v1_4)) {
-                                goto block_14;
-                            }
-                            goto loop_12;
-                        }
-block_8:
-                        var_v0_2 = -1;
-                    } else {
-block_14:
-                        var_v0_2 = 0;
-                    }
-                }
-                var_v0 = -1;
-                if (var_v0_2 >= 0) {
-                    goto block_16;
-                }
-            } else {
-block_16:
-                temp_a1 = (*(s16 *)((u8 *)(temp_s6) + 0x18));
-                if ((temp_a1 == var_a3) || (sp60 = var_a3, var_v0 = -1, (sceneLoadGroupSetRefCounted(arg0, (s32) temp_a1, (*(u8 *)((u8 *)(temp_s6) + 0)) & 1) >= 0))) {
-                    var_s4 += 1;
-                    if (var_s4 >= (s32) (*(u16 *)((u8 *)(var_s7) + 0))) {
-                        goto block_19;
-                    }
-                    goto loop_6;
+    for (k = 0; k < level->objectGroupCount; k++) {
+        group = &bank->objectGroups[level->alternateGroup != -1 ? k + 1 : k];
+        for (j = 0; j < group->count; j++) {
+            placement = &bank->placements[group->first + j];
+            total++;
+            set = placement->modelSet;
+            if (set != -1) {
+                if (sceneLoadGroup(bank, set) < 0) {
+                    return -1;
                 }
             }
-        } else {
-block_19:
-            sp54 += 0x14;
-            sp5C += 0x14;
-            temp_t0 = sp1C + 1;
-            sp1C = temp_t0;
-            if (temp_t0 >= (*(s32 *)((u8 *)(temp_fp) + 0x27C))) {
-                var_s0 = 0;
-                goto block_21;
-            }
-            goto loop_2;
-        }
-    } else {
-block_21:
-        var_s1 = D_auto_802D5A30;
-        do {
-            if (*var_s1 != -1) {
-                sceneLoadGroupSetRefCounted(arg0, var_s0 + (*(s32 *)((u8 *)(temp_fp) + 0x2DC)), 0);
-            }
-            var_s0 += 1;
-            var_s1++;
-        } while (var_s0 < 0xB6);
-        layout = (struct ResourceLayout *)temp_s3;
-        for (i = 0; i < 450; i++) {
-            if (layout->models[i].uses) {
-                layout->models[i].index = layout->modelCount++;
-                layout->modelUses += layout->models[i].uses;
+            if (placement->model != -1) {
+                if (sceneLoadGroupSetRefCounted(bank, placement->model, placement->flags & 1) < 0) {
+                    return -1;
+                }
             }
         }
-        for (i = 0; i < 64; i++) {
-            if (layout->sets[i].uses) layout->sets[i].index = layout->setCount++;
-        }
-        for (i = 0; i < 600; i++) {
-            if (layout->groups[i].uses) {
-                layout->groups[i].index = layout->groupCount++;
-                layout->groupUses += layout->groups[i].uses;
-            }
-        }
-        for (i = 0; i < 3600; i++) {
-            if (layout->parts[i].uses) {
-                layout->parts[i].index = layout->partCount++;
-                layout->partUses += layout->parts[i].uses;
-            }
-        }
-
-        size = 0;
-        for (i = 0; i < layout->sharedCount; i++) {
-            layout->shared[i].offset = size;
-            size = (size + layout->shared[i].size + 7) & ~7;
-        }
-        layout->sharedSize = size;
-        size = 0;
-        for (i = 0; i < layout->instanceCount; i++) {
-            layout->instances[i].offset = size;
-            size = (size + layout->instances[i].size + 7) & ~7;
-        }
-        layout->instanceSize = size;
-        for (i = 0; i < layout->instanceCount; i++) {
-            if (layout->instances[i].copies >= 2) {
-                size += ((layout->instances[i].size + 7) & ~7) * (layout->instances[i].copies - 1);
-            }
-        }
-        layout->totalSize = size;
-        layout->savedModels = layout->modelCount;
-        layout->savedGroups = layout->groupCount;
-        layout->savedParts = layout->partCount;
-        layout->savedSize = layout->instanceSize;
-        var_v0 = sp14;
     }
-    return var_v0;
+    for (i = 0; i < 182; i++) {
+        if (D_auto_802D5A30[i] != -1) {
+            sceneLoadGroupSetRefCounted(bank, i + level->firstModel, 0);
+        }
+    }
+    for (i = 0; i < 450; i++) {
+        if (layout->models[i].uses) {
+            layout->models[i].index = layout->modelCount++;
+            layout->modelUses += layout->models[i].uses;
+        }
+    }
+    for (i = 0; i < 64; i++) {
+        if (layout->sets[i].uses) {
+            layout->sets[i].index = layout->setCount++;
+        }
+    }
+    for (i = 0; i < 600; i++) {
+        if (layout->groups[i].uses) {
+            layout->groups[i].index = layout->groupCount++;
+            layout->groupUses += layout->groups[i].uses;
+        }
+    }
+    for (i = 0; i < 3600; i++) {
+        if (layout->parts[i].uses) {
+            layout->parts[i].index = layout->partCount++;
+            layout->partUses += layout->parts[i].uses;
+        }
+    }
+    size = 0;
+    for (i = 0; i < layout->sharedCount; i++) {
+        layout->shared[i].offset = size;
+        size += layout->shared[i].size;
+        size = (size + 7) & ~7;
+    }
+    layout->sharedSize = size;
+    size = 0;
+    for (i = 0; i < layout->instanceCount; i++) {
+        layout->instances[i].offset = size;
+        size += layout->instances[i].size;
+        size = (size + 7) & ~7;
+    }
+    layout->instanceSize = size;
+    for (i = 0; i < layout->instanceCount; i++) {
+        if (layout->instances[i].copies >= 2) {
+            size += ((layout->instances[i].size + 7) & ~7) * (layout->instances[i].copies - 1);
+        }
+    }
+    layout->totalSize = size;
+    layout->savedModels = layout->modelCount;
+    layout->savedGroups = layout->groupCount;
+    layout->savedParts = layout->partCount;
+    layout->savedSize = layout->instanceSize;
+    return total;
 }
 #else
 INCLUDE_ASM("span_1000", sceneLoadResourceLayout);
@@ -577,8 +496,8 @@ s32 sceneCopyGroupSet(ResourceBank *src, Scene *dst, s32 index)
     out = &dst->modelRefs[slot];
     in = &src->models[index];
     out->minX = in->minX;
-    out->maxX = in->maxX;
     out->minZ = in->minZ;
+    out->maxX = in->maxX;
     out->maxZ = in->maxZ;
     out->count = in->count;
     out->first = copyGroup(src, dst, in->first);

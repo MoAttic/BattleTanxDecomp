@@ -143,6 +143,14 @@ typedef struct SpatialCells {
     s32 layers[4];
 } SpatialCells;
 
+/* A rectangle on the ground. */
+typedef struct GroundBounds {
+    f32 minX;
+    f32 minZ;
+    f32 maxX;
+    f32 maxZ;
+} GroundBounds;
+
 /* What a search around a point found: the owner of a body. The search leaves the second word as it was. */
 typedef struct NearbyBody {
     s32 owner;

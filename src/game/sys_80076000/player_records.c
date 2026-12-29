@@ -1,269 +1,216 @@
 #include "game/object_calls.h"
 #include "include_asm.h"
 
-#ifdef NON_MATCHING
 #include "ultra64.h"
+#include "game/data_records.h"
+#include "game/scene_records.h"
+#include "game/navigation_calls.h"
+#include "game/effect_calls.h"
+#include "game/render_calls.h"
+#include "game/display_state.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "span_1000/code_8007a470.h"
-void *sceneGet();
-s32 playerInitCameraView(PlayerRecord *, PlayerSetup *);
-s32 aiResetTeamTables();
-s32 gameModeIsActive();
-s32 scoreSplitGet(s32);
-s32 playerDecayVelocityScale();
 #include "game/display_state.h"
 
-void gameInitPlayersFromState(void *arg0) {
+/* A picture the screen data of segment 1 holds, where it stands in memory. */
+#define SEGMENT_VIEW(symbol) (void *)(((u32)(symbol) & 0xFFFFFF) + (u32)&D_auto_803C8880)
+
+/**
+ * Set up the players of a game from the settings of its stage: their view, team, color, units and reserves.
+ * @param state the settings of the stage |
+ */
+void gameInitPlayersFromState(StageRecord *state) {
     PlayerSetup setup;
-    void *sp4C;
-    void *sp54;
-    void *sp5C;
-    void *sp64;
-    void *sp6C;
-    s16 var_s0_2;
-    s16 var_s1;
-    s32 *var_v1;
-    s32 temp_v0_2;
-    s32 temp_v1_2;
-    s32 temp_v1_3;
-    s32 var_s0;
-    s32 var_s2;
-    s32 var_s6;
-    s32 var_v0_2;
-    u32 temp_v1_4;
-    u8 temp_v0;
-    u8 temp_v1;
-    void *var_a2;
-    void *var_s4;
-    void *var_v0;
+    Scene *scene;
+    s32 lives = 0;
 
     D_auto_801262D0 = 0;
-    sp4C = sceneGet();
-    D_auto_802DF348 = (*(s32 *)((u8 *)(arg0) + 0x1D0));
-    var_s2 = 0;
-    if (value80137900Get() != 0) {
-        var_s1 = 0;
-        if ((*(s32 *)((u8 *)(arg0) + 0x1D0)) > 0) {
-            var_s0 = 0 & 0xFFFF;
-            do {
-                setup.maxUnits = scoreSplitGet(var_s0);
-                setup.type = var_s1;
-                setup.presetIndex = (s8) var_s1;
-                setup.firstUnit = var_s0 * 5;
-                setup.starts = NULL;
-                setup.team = (s8) var_s1;
-                setup.id = tableEntryOrNull8033B610(var_s0);
-                if (var_s0 == 0) {
-                    var_v1 = &D_auto_01000138;
-                    if (gameModeIsActive() != 0) {
-                        var_v1 = &D_auto_010001E0;
-                    }
-                    setup.viewDisplayList = var_v1;
-                    var_v0 = ((s32) &D_auto_01000070 & 0xFFFFFF) + &D_auto_803C8880;
-                    if (gameModeIsActive() == 0) {
-                        var_v0 = ((s32) &D_auto_01000000 & 0xFFFFFF) + &D_auto_803C8880;
-                    }
-                    setup.viewport = var_v0;
+    scene = sceneGet();
+    D_auto_802DF348 = state->count;
+    if (value80137900Get()) {
+        u16 i;
+
+        for (i = 0; i < state->count; i++) {
+            setup.maxUnits = scoreSplitGet(i);
+            setup.type = i;
+            setup.presetIndex = i;
+            setup.firstUnit = i * 5;
+            setup.starts = NULL;
+            setup.team = i;
+            setup.id = (s32)tableEntryOrNull8033B610(i);
+            if (i == 0) {
+                setup.viewDisplayList = gameModeIsActive() ? &D_auto_010001E0 : D_auto_01000138;
+                setup.viewport = gameModeIsActive() ? SEGMENT_VIEW(&D_auto_01000070) : SEGMENT_VIEW(&D_auto_01000000);
+            } else {
+                setup.viewDisplayList = NULL;
+                setup.viewport = NULL;
+            }
+            setup.isAi = 0;
+            setup.soundClass = ((SelectionEntry *)tableEntry72Get(setup.id))->colorIndex;
+            setup.red = D_auto_80126290[setup.soundClass][0];
+            setup.green = D_auto_80126290[setup.soundClass][1];
+            setup.blue = D_auto_80126290[setup.soundClass][2];
+            playerInitCameraView(playerGetRecord(i), &setup);
+        }
+    } else {
+        s32 i;
+
+        for (i = 0; i < state->count; i++) {
+            setup.type = i;
+            setup.team = state->colors[i];
+            setup.presetIndex = i;
+            setup.firstUnit = i * 5;
+            setup.starts = &scene->starts[D_801260A0[i]];
+            setup.score = state->startScores[i];
+            setup.skill = D_801262C0[i];
+            switch (state->players) {
+            case 1:
+                if (i == 0) {
+                    setup.viewDisplayList = D_auto_01000138;
+                    setup.isAi = 0;
+                    setup.viewport = SEGMENT_VIEW(&D_auto_01000000);
                 } else {
                     setup.viewDisplayList = NULL;
                     setup.viewport = NULL;
+                    setup.isAi = 1;
                 }
-                setup.isAi = 0;
-                temp_v1 = (*(u8 *)((u8 *)(tableEntry72Get((s32) setup.id)) + 0x3C));
-                setup.soundClass = temp_v1;
-                temp_v1_2 = temp_v1 * 4;
-                setup.red = *(&D_auto_80126290 + temp_v1_2);
-                setup.green = *(&D_auto_80126291 + temp_v1_2);
-                setup.blue = *(&D_auto_80126292 + temp_v1_2);
-                playerInitCameraView(playerGetRecord(var_s1 & 0xFFFF), &setup);
-                var_s1 += 1;
-                var_s0 = var_s1 & 0xFFFF;
-            } while ((var_s1 & 0xFFFF) < (*(s32 *)((u8 *)(arg0) + 0x1D0)));
-        }
-    } else {
-        var_s0_2 = 0;
-        if ((*(s32 *)((u8 *)(arg0) + 0x1D0)) > 0) {
-            sp54 = ((s32) &D_auto_01000000 & 0xFFFFFF) + &D_auto_803C8880;
-            sp5C = ((s32) &D_auto_01000010 & 0xFFFFFF) + &D_auto_803C8880;
-            sp64 = ((s32) &D_auto_01000050 & 0xFFFFFF) + &D_auto_803C8880;
-            var_s4 = arg0;
-            var_s6 = 0;
-            sp6C = ((s32) &D_auto_01000060 & 0xFFFFFF) + &D_auto_803C8880;
-            do {
-                setup.type = var_s0_2;
-                setup.presetIndex = (s8) var_s0_2;
-                setup.firstUnit = var_s6 + var_s0_2;
-                setup.team = (s8) (*(s32 *)((u8 *)(var_s4) + 0x1D4));
-                var_a2 = sp4C;
-                setup.starts = var_a2 + ((D_801260A0[var_s0_2] * 0x3C) + 0x280);
-                setup.score = (*(s32 *)((u8 *)(var_s4) + 0x1E4));
-                setup.skill = *(D_801262C0 + var_s6);
-                temp_v1_3 = (*(s32 *)((u8 *)(arg0) + 0x1CC));
-                switch (temp_v1_3) {
-                default:
-                    var_a2 = (void *)3;
-                    switch (temp_v1_3) {
-                    case 3:
-                        if (var_s0_2 != 1) {
-                            if (var_s0_2 < 2) {
-                                if (var_s0_2 != 0) {
-                                    setup.viewDisplayList = NULL;
-                                    goto block_41;
-                                }
-                                var_a2 = sp5C;
-                                setup.viewDisplayList = &D_auto_01000150;
-                                goto block_54;
-                            }
-                            if (var_s0_2 != 2) {
-                                setup.viewDisplayList = NULL;
-block_41:
-                                setup.isAi = 1;
-                                setup.viewport = NULL;
-                            } else {
-block_53:
-                                var_a2 = sp6C;
-                                setup.viewDisplayList = &D_auto_010001C8;
-                                goto block_54;
-                            }
-                        } else {
-                            var_a2 = sp64;
-                            setup.viewDisplayList = &D_auto_010001B0;
-block_54:
-                            setup.isAi = 0;
-                            setup.viewport = var_a2;
-                        }
-                        break;
-                    case 4:
-                        if (var_s0_2 != 1) {
-                            if (var_s0_2 < 2) {
-                                if (var_s0_2 != 0) {
-                                    setup.viewport = NULL;
-                                    goto block_55;
-                                }
-                                setup.viewDisplayList = &D_auto_01000180;
-                                var_v0_2 = 0xFFFFFF & (s32) &D_auto_01000030;
-block_50:
-                                setup.viewport = var_v0_2 + &D_auto_803C8880;
-                                setup.isAi = 0;
-                            } else {
-                                var_a2 = (void *)3;
-                                if (var_s0_2 != 2) {
-                                    if (var_s0_2 != 3) {
-                                        setup.viewport = NULL;
-block_55:
-                                        setup.viewDisplayList = NULL;
-block_56:
-                                        setup.isAi = 1;
-                                    } else {
-                                        goto block_53;
-                                    }
-                                } else {
-                                    var_a2 = sp64;
-                                    setup.viewDisplayList = &D_auto_010001B0;
-                                    goto block_54;
-                                }
-                            }
-                        } else {
-                            setup.viewport = (0xFFFFFF & (s32) &D_auto_01000040) + &D_auto_803C8880;
-                            setup.viewDisplayList = &D_auto_01000198;
-                            setup.isAi = 0;
-                        }
-                        break;
-                    }
+                break;
+            case 2:
+                switch (i) {
+                case 0:
+                    setup.viewDisplayList = &D_auto_01000150;
+                    setup.isAi = 0;
+                    setup.viewport = SEGMENT_VIEW(&D_auto_01000010);
                     break;
                 case 1:
-                    if (var_s0_2 != 0) {
-                        setup.viewDisplayList = NULL;
-                        setup.viewport = NULL;
-                        goto block_56;
-                    }
-                    var_a2 = sp54;
-                    setup.viewDisplayList = &D_auto_01000138;
-                    goto block_54;
-                case 2:
-                    if (var_s0_2 != 0) {
-                        if (var_s0_2 != 1) {
-                            setup.viewDisplayList = NULL;
-                            goto block_41;
-                        }
-                        setup.viewDisplayList = &D_auto_01000168;
-                        var_v0_2 = 0xFFFFFF & (s32) &D_auto_01000020;
-                        goto block_50;
-                    }
-                    var_a2 = sp5C;
-                    setup.viewDisplayList = &D_auto_01000150;
-                    goto block_54;
+                    setup.viewDisplayList = &D_auto_01000168;
+                    setup.viewport = SEGMENT_VIEW(&D_auto_01000020);
+                    setup.isAi = 0;
+                    break;
+                default:
+                    setup.viewDisplayList = NULL;
+                    setup.isAi = 1;
+                    setup.viewport = NULL;
+                    break;
                 }
-                setup.maxUnits = 5;
-                setup.id = (*(void **)((u8 *)(var_s4) + 0xC));
-                temp_v0 = settingsGetSelectionValue(arg0, (u16) setup.type);
-                setup.soundClass = temp_v0;
-                temp_v0_2 = (temp_v0 & 0xFF) * 4;
-                setup.red = *(&D_auto_80126290 + temp_v0_2);
-                setup.green = *(&D_auto_80126291 + temp_v0_2);
-                setup.blue = *(&D_auto_80126292 + temp_v0_2);
-                setup.endlessReserves = 0;
-                setup.reserves = 0;
-                setup.roleReserves[0] = 0;
-                setup.roleReserves[1] = 0;
-                setup.roleReserves[2] = 0;
-                setup.unitsToSpawn = (*(s32 *)((u8 *)(var_s4) + 0x1F4));
-                temp_v1_4 = (*(u32 *)((u8 *)(arg0) + 0));
-                switch (temp_v1_4) {
-                case 7:
-                    switch (var_s0_2) {
-                    case 1:
-                        var_s2 = ((*(s32 *)((u8 *)(arg0) + 0x208)) / 3) + (((*(s32 *)((u8 *)(arg0) + 0x208)) % 3) > 0);
-                        break;
-                    case 2:
-                        var_s2 = ((*(s32 *)((u8 *)(arg0) + 0x208)) / 3) + (((*(s32 *)((u8 *)(arg0) + 0x208)) % 3) >= 2);
-                        break;
-                    case 3:
-                        var_s2 = (*(s32 *)((u8 *)(arg0) + 0x208)) / 3;
-                        break;
-                    }
-                    if (var_s0_2 != 0) {
-                        if (var_s2 < 4) {
-                            setup.maxUnits = var_s2;
-                            setup.unitsToSpawn = 0;
-                        } else {
-                            setup.maxUnits = 3;
-                            setup.unitsToSpawn = var_s2 - 3;
-                        }
-                    }
-                    break;
+                break;
+            case 3:
+                switch (i) {
                 case 0:
-                    setup.maxUnits = 2;
-                    setup.endlessReserves = 1;
+                    setup.viewDisplayList = &D_auto_01000150;
+                    setup.isAi = 0;
+                    setup.viewport = SEGMENT_VIEW(&D_auto_01000010);
                     break;
-                case 9:
-                    setup.maxUnits = 1;
-                    setup.endlessReserves = 1;
+                case 1:
+                    setup.viewDisplayList = &D_auto_010001B0;
+                    setup.isAi = 0;
+                    setup.viewport = SEGMENT_VIEW(&D_auto_01000050);
+                    break;
+                case 2:
+                    setup.viewDisplayList = &D_auto_010001C8;
+                    setup.isAi = 0;
+                    setup.viewport = SEGMENT_VIEW(&D_auto_01000060);
+                    break;
+                default:
+                    setup.viewDisplayList = NULL;
+                    setup.isAi = 1;
+                    setup.viewport = NULL;
+                    break;
+                }
+                break;
+            case 4:
+                switch (i) {
+                case 0:
+                    setup.viewDisplayList = &D_auto_01000180;
+                    setup.viewport = SEGMENT_VIEW(&D_auto_01000030);
+                    setup.isAi = 0;
+                    break;
+                case 1:
+                    setup.viewport = SEGMENT_VIEW(&D_auto_01000040);
+                    setup.viewDisplayList = &D_auto_01000198;
+                    setup.isAi = 0;
+                    break;
+                case 2:
+                    setup.viewDisplayList = &D_auto_010001B0;
+                    setup.isAi = 0;
+                    setup.viewport = SEGMENT_VIEW(&D_auto_01000050);
                     break;
                 case 3:
-                case 4:
-                case 5:
-                case 6:
-                    if (var_s0_2 == 0) {
-                        setup.maxUnits = 1;
-                        setup.endlessReserves = 0;
-                        setup.reserves = (*(u16 *)((u8 *)(arg0) + 0x20C));
-                        setup.roleReserves[0] = (*(u16 *)((u8 *)(arg0) + 0x20E));
-                        setup.roleReserves[1] = (*(u16 *)((u8 *)(arg0) + 0x210));
-                        setup.roleReserves[2] = (*(u16 *)((u8 *)(arg0) + 0x212));
-                    } else {
-                        setup.maxUnits = 5;
-                        setup.endlessReserves = 0;
-                    }
+                    setup.viewDisplayList = &D_auto_010001C8;
+                    setup.isAi = 0;
+                    setup.viewport = SEGMENT_VIEW(&D_auto_01000060);
+                    break;
+                default:
+                    setup.viewport = NULL;
+                    setup.viewDisplayList = NULL;
+                    setup.isAi = 1;
                     break;
                 }
-                playerInitCameraView(playerGetRecord(var_s0_2 & 0xFFFF), &setup);
-                var_s4 += 4;
-                var_s0_2 += 1;
-                var_s6 += 4;
-            } while (var_s0_2 < (*(s32 *)((u8 *)(arg0) + 0x1D0)));
+                break;
+            }
+            setup.id = state->selections[i];
+            setup.maxUnits = 5;
+            setup.soundClass = settingsGetSelectionValue(state, setup.type);
+            setup.red = D_auto_80126290[setup.soundClass][0];
+            setup.green = D_auto_80126290[setup.soundClass][1];
+            setup.blue = D_auto_80126290[setup.soundClass][2];
+            setup.unitsToSpawn = state->unitsToSpawn[i];
+            setup.endlessReserves = 0;
+            setup.reserves = 0;
+            setup.roleReserves[0] = 0;
+            setup.roleReserves[1] = 0;
+            setup.roleReserves[2] = 0;
+            switch (state->mode) {
+            case 7:
+                switch (i) {
+                case 1:
+                    lives = state->level / 3 + (state->level % 3 > 0);
+                    break;
+                case 2:
+                    lives = state->level / 3 + (state->level % 3 > 1);
+                    break;
+                case 3:
+                    lives = state->level / 3;
+                    break;
+                }
+                if (i != 0) {
+                    if (lives < 4) {
+                        setup.maxUnits = lives;
+                        setup.unitsToSpawn = 0;
+                    } else {
+                        setup.maxUnits = 3;
+                        setup.unitsToSpawn = lives - 3;
+                    }
+                }
+                break;
+            case 0:
+                setup.maxUnits = 2;
+                setup.endlessReserves = 1;
+                break;
+            case 9:
+                setup.maxUnits = 1;
+                setup.endlessReserves = 1;
+                break;
+            case 3:
+            case 4:
+            case 5:
+            case 6:
+                if (i == 0) {
+                    setup.maxUnits = 1;
+                    setup.endlessReserves = 0;
+                    setup.reserves = state->reserves;
+                    setup.roleReserves[0] = state->roleReserves[0];
+                    setup.roleReserves[1] = state->roleReserves[1];
+                    setup.roleReserves[2] = state->roleReserves[2];
+                } else {
+                    setup.maxUnits = 5;
+                    setup.endlessReserves = 0;
+                }
+                break;
+            }
+            playerInitCameraView(playerGetRecord(i), &setup);
         }
         playerDecayVelocityScale();
         if (D_80135834 != 0) {
@@ -274,9 +221,6 @@ block_56:
         D_auto_801262D4 = 1;
     }
 }
-#else
-INCLUDE_ASM("span_1000", gameInitPlayersFromState);
-#endif
 #include "game/ai_commands.h"
 
 PlayerRecord *playerGetRecord(u16 index) {
@@ -291,7 +235,7 @@ PlayerRecord *playerGetRecord(u16 index) {
               /* size 0x0 */
 
 
-s32 value802DF34AGet(s32 arg0, s32 arg1, s32 arg2, s32 *arg3) {
+s32 value802DF34AGet(void) {
     return (s32) D_802DF34A;
 }
 

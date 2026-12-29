@@ -22,7 +22,6 @@ extern float vectorLengthApprox(f32 * arg0);
 
 
 
-extern const float D_80074428;
 
 
 

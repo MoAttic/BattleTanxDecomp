@@ -1,3 +1,4 @@
+#include "game/scene_visibility.h"
 #include "game/unit_actions.h"
 #include "game/scene_records.h"
 #include "game/object_calls.h"
@@ -15,57 +16,34 @@
 #include "include_asm.h"
 
 #ifdef NON_MATCHING
-void unitIntegrateMotion(void *arg0, f32 arg1) {
-    Kinematics *arg0Record = arg0;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f2;
-    f32 temp_f6;
-    f32 var_f0;
-    f32 var_f0_2;
-    f32 var_f0_3;
-    f32 var_f0_4;
-    f32 var_f4;
+/**
+ * The size of a number without its sign.
+ * @param value the number
+ * @return the size
+ */
+static inline f32 absFloat(f32 value) {
+    return value < 0 ? -value : value;
+}
 
-    arg0Record->velX = (f32) (arg0Record->velX + (arg0Record->inverseMass * arg0Record->forceX * arg1));
-    temp_f6 = arg0Record->velX;
-    var_f0 = temp_f6;
-    arg0Record->velZ = (f32) (arg0Record->velZ + (arg0Record->inverseMass * arg0Record->forceZ * arg1));
-    if (temp_f6 < 0.0f) {
-        var_f0 = -temp_f6;
+/**
+ * Move a body on by its forces for a while, and stop it when it hardly moves.
+ * @param motion the motion
+ * @param time how long |
+ */
+void unitIntegrateMotion(Kinematics *motion, f32 time) {
+    motion->velX += motion->inverseMass * motion->forceX * time;
+    motion->velZ += motion->inverseMass * motion->forceZ * time;
+    motion->velX = absFloat(motion->velX) < 0.001 ? 0.0f : motion->velX;
+    motion->velZ = absFloat(motion->velZ) < 0.001 ? 0.0f : motion->velZ;
+    motion->spin += motion->inverseInertia * motion->torque * time;
+    motion->posX += motion->velX * time;
+    motion->posZ += motion->velZ * time;
+    motion->heading += motion->spin * time;
+    while (motion->heading > 360.0f) {
+        motion->heading -= 360.0f;
     }
-    var_f0_2 = temp_f6;
-    if ((f64) var_f0 < D_800721D0) {
-        var_f0_2 = 0.0f;
-    }
-    temp_f2 = arg0Record->velZ;
-    arg0Record->velX = var_f0_2;
-    var_f0_3 = temp_f2;
-    if (temp_f2 < 0.0f) {
-        var_f0_3 = -temp_f2;
-    }
-    var_f4 = temp_f2;
-    if ((f64) var_f0_3 < D_800721D0) {
-        var_f4 = 0.0f;
-    }
-    arg0Record->velZ = var_f4;
-    arg0Record->spin = (f32) (arg0Record->spin + (arg0Record->inverseInertia * arg0Record->torque * arg1));
-    temp_f0 = arg0Record->heading + (arg0Record->spin * arg1);
-    arg0Record->posX = (f32) (arg0Record->posX + (arg0Record->velX * arg1));
-    arg0Record->posZ = (f32) (arg0Record->posZ + (arg0Record->velZ * arg1));
-    arg0Record->heading = temp_f0;
-    if (3.6e+02f < temp_f0) {
-        do {
-            temp_f0_2 = arg0Record->heading - 3.6e+02f;
-            arg0Record->heading = temp_f0_2;
-        } while (3.6e+02f < temp_f0_2);
-    }
-    var_f0_4 = arg0Record->heading;
-    if (var_f0_4 < 0.0f) {
-        do {
-            var_f0_4 += 3.6e+02f;
-            arg0Record->heading = var_f0_4;
-        } while (var_f0_4 < 0.0f);
+    while (motion->heading < 0.0f) {
+        motion->heading += 360.0f;
     }
 }
 

@@ -39,9 +39,8 @@ void audioThreadMain(void *arg);
 void gameFrameRunSteps(s32 mode);
 void frameSystemInit(void);
 s32 frameFlipLists(void);
-void sceneMarkPlayerModelRefs();
 void levelAssetRangesInit();
-void effectProfile40BuildEntries(void *position, s32 radius);
+void effectProfile40BuildEntries(struct Vec3f *position, s32 radius);
 void effectProfile40NotifyEntries(s32 radius);
 #include "game/effect_allocate.h"
 s32 effectSpawnKind08(void *, void *, s16, u16, u16, f32, s32, u8, f32, s32);

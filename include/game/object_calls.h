@@ -31,7 +31,8 @@ s32 playerCameraCycleTarget(s16 *units);
 s32 playerCameraFindTarget(s16 *arg0);
 
 /* code_800a5ff0 */
-void gameInitPlayersFromState(void *arg0);
+struct StageRecord;
+void gameInitPlayersFromState(struct StageRecord *state);
 
 /* code_800a6798 */
 s32 teamFindWinner(void);

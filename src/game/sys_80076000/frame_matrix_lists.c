@@ -1,3 +1,4 @@
+#include "game/scene_visibility.h"
 #include "game/billboard.h"
 #include "game/unit_actions.h"
 #include "game/scene_records.h"

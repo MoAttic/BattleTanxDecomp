@@ -25,6 +25,7 @@ typedef struct PointZX {
     f32 z;
     f32 x;
 } PointZX;
+extern PointZX D_auto_802C13E8; /* the middle of the running blast */
 
 /* Kind 0x00: follows a combat unit. blastTaken is set by a radius blast and cleared by the next position query. */
 typedef struct EffectKind00 {
@@ -53,8 +54,8 @@ typedef struct EffectKind02 {
     s16 ticksLeft;
     u8 damage;
     u8 player;
-    u16 mode;
-    u16 trailVariant;
+    s16 mode;
+    s16 trailVariant;
     u8 direct;
     s32 ignored;
 } EffectKind02;
@@ -125,7 +126,7 @@ typedef struct EffectReply {
     s32 code;
     s32 value;
     s32 owner;
-    s32 heading;
+    u16 heading;
 } EffectReply;
 
 /* What a radius blast sends to each effect it reaches. */
@@ -135,6 +136,13 @@ typedef struct BlastReport {
     s32 owner;
     s32 radius;
 } BlastReport;
+
+/* What a growing blast sends to each effect it has reached. */
+typedef struct BlastArea {
+    PointZX center;
+    s32 radiusSquared;
+    s32 owner;
+} BlastArea;
 
 typedef struct EffectContact {
     EffectHeader header;
@@ -171,11 +179,11 @@ typedef struct EffectKind16 {
     f32 speed;
     u16 angle;
     u16 roll;
-    u16 trailVariant;
+    s16 trailVariant;
     s16 ticksLeft;
     u8 flying;
     u8 damage;
-    s8 player;
+    u8 player;
     u8 steered;
     Vec3f localStart;
     Vec3f localEnd;
@@ -316,7 +324,7 @@ typedef struct ShotEffect {
     u8 state, alternate, soundClass;
 } ShotEffect;
 typedef struct PositionReport {
-    s8 valid;
+    u8 valid;
     f32 z, x;
 } PositionReport;
 typedef struct EffectKind19 {
@@ -343,8 +351,10 @@ typedef struct EffectKind17 {
 /* Kind 0x22: a shot that flies along a ray. */
 typedef struct RayEffect {
     EffectHeader header;
-    f32 position[3], velocity[3];
-    s32 travelled;
+    Vec3f position;
+    PointZX velocity;
+    f32 speed;
+    f32 travelled;
     f32 range;
     s32 ignored;
     s16 angle, ticksLeft;

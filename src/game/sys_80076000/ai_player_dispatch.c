@@ -161,71 +161,86 @@ void aiListsAppendPlayerUnits(AiTeam *lists, s16 id)
         lists->own.unitCount++;
     }
 }
-#ifdef NON_MATCHING
 #include "shared/bt_span_1000_code_8008b1f0.h"
 
-s32 value802DF34AGet(s32, s32, s32, s32 *);
+s32 value802DF34AGet(void);
 
+/**
+ * Add a player and its five units to a group.
+ * @param group the group
+ * @param id the player number
+ */
+static inline void groupAddPlayer(AiGroup *group, u16 id) {
+    PlayerRecord *player = playerGetRecord(id);
+    u16 i;
+    s16 unit;
+
+    group->entityIds[group->entityCount] = id;
+    group->entityCount++;
+    for (i = 0; i < 5; i++) {
+        unit = player->unitIds[i];
+        unitGetRecord(unit);
+        group->unitIds[group->unitCount] = unit;
+        group->unitCount++;
+    }
+}
+
+/**
+ * Take all players and units out of a team.
+ * @param team the team
+ */
+static inline void teamClear(AiTeam *team) {
+    team->allies.entityCount = 0;
+    team->allies.unitCount = 0;
+    team->own.entityCount = 0;
+    team->own.unitCount = 0;
+    team->active = 0;
+}
+
+/**
+ * Rebuild the lists of the players and units of each team and of its opponents.
+ */
 void aiResetTeamTables(void) {
     s32 active[4];
     AiTeam *team, *other;
-    PlayerRecord *player;
-    u16 i, j, k, n, count, id;
-    s16 unit;
+    u16 i, j, k, count, id, cleared, shown, known;
 
-    D_auto_80135894 = 4;
-    for (i = 0; i < 4; i++) {
-        D_8033AAC8[i] = 0;
-        active[i] = 0;
-        team = &D_8033A980[i];
-        team->own.entityCount = team->own.unitCount = 0;
-        team->allies.entityCount = team->allies.unitCount = 0;
-        team->active = 0;
+    for (shown = 0; shown < 4; shown++) {
+        D_8033AAC8[shown] = 0;
     }
-    count = value802DF34AGet(4, 4, (s32)active, (s32 *)D_8033A980);
-    for (i = 0; i < count; i++) {
-        id = playerGetRecord(i)->team;
-        active[id] = 1;
-        team = &D_8033A980[id];
-        team->active = 1;
-        player = playerGetRecord(i);
-        team->own.entityIds[team->own.entityCount++] = i;
-        for (j = 0; j < 5; j++) {
-            unit = player->unitIds[j];
-            unitGetRecord(unit);
-            team->own.unitIds[team->own.unitCount++] = unit;
-        }
+    D_auto_80135894 = 4;
+    for (cleared = 0; cleared < 4; cleared++) {
+        active[cleared] = 0;
+        teamClear(&D_8033A980[cleared]);
+    }
+    count = value802DF34AGet();
+    for (id = 0; id < count; id++) {
+        u8 number = playerGetRecord(id)->team;
+
+        active[number] = 1;
+        D_8033A980[number].active = 1;
+        groupAddPlayer(&D_8033A980[number].own, id);
     }
     for (i = 0; i < D_auto_80135894; i++) {
         team = &D_8033A980[i];
-        if (!team->active) {
-            continue;
-        }
-        for (j = 0; j < D_auto_80135894; j++) {
-            other = &D_8033A980[j];
-            if (i == j || !other->active) {
-                continue;
-            }
-            for (k = 0; k < other->own.entityCount; k++) {
-                id = other->own.entityIds[k];
-                player = playerGetRecord(id);
-                team->allies.entityIds[team->allies.entityCount++] = id;
-                for (n = 0; n < 5; n++) {
-                    unit = player->unitIds[n];
-                    unitGetRecord(unit);
-                    team->allies.unitIds[team->allies.unitCount++] = unit;
+        if (team->active) {
+            for (j = 0; j < D_auto_80135894; j++) {
+                if (i != j) {
+                    other = &D_8033A980[j];
+                    if (other->active) {
+                        for (k = 0; k < other->own.entityCount; k++) {
+                            groupAddPlayer(&team->allies, other->own.entityIds[k]);
+                        }
+                    }
                 }
             }
         }
     }
-    for (i = 0; i < playerGetCount(); i++) {
-        D_8033AAC8[i] = 1;
+    for (known = 0; known < playerGetCount(); known++) {
+        D_8033AAC8[known] = 1;
     }
     D_80135890 = aiSpawnEffectKind0B(D_auto_80135894, D_8033A980);
 }
-#else
-INCLUDE_ASM("span_1000", aiResetTeamTables);
-#endif
 #include "shared/bt_span_1000_code_800e3bc0.h"
 #include "shared/bt_rom_assets.h"
 /* noopStub800E5198 -- does nothing: the return and its empty delay slot. */

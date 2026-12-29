@@ -11,11 +11,11 @@ void effectUpdateFallingDebris(void *object, s32 *status) {
     EffectKind08 *effect = object;
     f32 height;
 
-    effect->velocity.y = (f32) (effect->velocity.y - (effect->scale * D_80071BE0));
+    effect->velocity.y = (f32) (effect->velocity.y - (effect->scale * 0.35f));
     effect->position.x = (f32) (effect->position.x + effect->velocity.x);
     effect->position.z = (f32) (effect->position.z + effect->velocity.z);
     effect->position.y = (f32) (effect->position.y + effect->velocity.y);
-    if ((effect->flags & 1) && ((f64) effect->velocity.y < D_80071BE8)) {
+    if ((effect->flags & 1) && ((f64) effect->velocity.y < 2.0)) {
         effectSpawnKind26((Vec3f *)&effect->position.x, 5);
         goto finish;
     }

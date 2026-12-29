@@ -21,8 +21,8 @@ typedef struct PadSamples {
 } PadSamples;
 /* The resolved sample at D_802D8140: the stick, the held mask and what only one of the two samples holds. */
 typedef struct ButtonState {
-    u8 stickX;
-    u8 stickY;
+    s8 stickX;
+    s8 stickY;
     s32 buttons;
     u32 pressed, released;
 } ButtonState;

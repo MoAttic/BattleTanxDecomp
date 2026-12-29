@@ -149,82 +149,35 @@ void menuDrawTimeLineB(s32 ticks) {
     textDrawDigitAware(&D_8037A174, text);
 }
 
-#ifdef NON_MATCHING
 #include "game/mapped_data.h"
 
-void hudSetupResultsRenderState(s32 arg0) {
-    s32 temp_a0;
-    s32 temp_a0_2;
-    s32 temp_a1;
-    s32 temp_v1;
-    s32 var_t0;
-    Gfx *temp_a2;
-    Gfx *temp_v0;
+/* The marks of the results screen: their picture, with its 16 colors in the 0x20 bytes in front of it. */
+#define HUD_PICTURE ((u32)D_8037ADCC - 0x34 + D_8037ADCC[0])
 
-    if (arg0 != 0) {
-        temp_v0 = D_8037A174;
-        temp_v0[1].words.w0 = 0xBA000E02;
-        temp_v0[1].words.w1 = 0x8000;
-        temp_v0[3].words.w1 = -1;
-        temp_v0[2].words.w1 = 0x504240;
-        temp_v0[0].words.w0 = 0xFC119623;
-        temp_v0[0].words.w1 = 0xFF2FFFFF;
-        temp_v0[2].words.w0 = 0xB900031D;
-        temp_v0[3].words.w0 = 0xFA000101;
-        temp_v0[4].words.w0 = 0xFD500000;
-        D_8037A174 = temp_v0 + 6;
-        temp_v0[5].words.w0 = 0xF5500000;
-        D_8037A174 = temp_v0 + 8;
-        temp_v0[7].words.w0 = 0xF3000000;
-        D_8037A174 = temp_v0 + 10;
-        temp_v0[9].words.w1 = 0x200;
-        temp_v0[5].words.w1 = 0x07000200;
-        temp_v0[6].words.w0 = 0xE6000000;
-        temp_v0[6].words.w1 = 0;
-        temp_v0[7].words.w1 = 0x071FF200;
-        temp_v0[8].words.w0 = 0xE7000000;
-        temp_v0[8].words.w1 = 0;
-        temp_v0[9].words.w0 = 0xF5400800;
-        D_8037A174 = temp_v0 + 11;
-        temp_v0[4].words.w1 = (u32) (D_8037ADCC + ((u8 *)&D_8037ADCC - 0x34));
-        temp_v0[10].words.w0 = 0xF2000000;
-        temp_v0[10].words.w1 = 0xFC07C;
-        temp_v0[11].words.w0 = 0xFD100000;
-        var_t0 = 0;
-        D_8037A174 = temp_v0 + 13;
-        temp_v0[12].words.w0 = 0xE8000000;
-        D_8037A174 = temp_v0 + 14;
-        temp_v0[13].words.w1 = 0x07000000;
-        D_8037A174 = temp_v0 + 16;
-        temp_v0[15].words.w0 = 0xF0000000;
-        temp_v0[12].words.w1 = 0;
-        temp_v0[13].words.w0 = 0xF5000100;
-        temp_v0[14].words.w0 = 0xE6000000;
-        temp_v0[14].words.w1 = 0;
-        temp_v0[15].words.w1 = 0x0703C000;
-        D_8037A174 = temp_v0 + 17;
-        temp_v0[16].words.w0 = 0xE7000000;
-        temp_v0[16].words.w1 = 0;
-        temp_v0[11].words.w1 = (u32) (D_8037ADCC + ((u8 *)&D_8037ADCC - 0x54));
-        if (arg0 > 0) {
-            do {
-                temp_a2 = D_8037A174;
-                D_8037A174 = temp_a2 + 3;
-                temp_a2[1].words.w0 = 0xB4000000;
-                temp_a2[1].words.w1 = 0;
-                temp_a2[2].words.w0 = 0xB3000000;
-                temp_a2[2].words.w1 = 0x04000400;
-                temp_v1 = var_t0 / 3;
-                temp_a0 = var_t0 % 3;
-                var_t0 += 1;
-                temp_a1 = temp_v1 * 2;
-                temp_a0_2 = (temp_a0 * 0x4B) + ((temp_v1 * 3) + 0x2E);
-                temp_a2[0].words.w0 = (s32) (((((temp_a0_2 + 0x32) * 4) & 0xFFFU) << 0xC) | ((((temp_a1 + 0x89) * 4) & 0xFFF) | 0xE4000000));
-                temp_a2[0].words.w1 = (s32) ((((temp_a0_2 * 4) & 0xFFFU) << 0xC) | (((temp_a1 + 0x78) * 4) & 0xFFF));
-            } while (var_t0 < arg0);
+/**
+ * Draw a row of marks on the results screen, three in a line.
+ * @param count how many |
+ */
+void hudSetupResultsRenderState(s32 count) {
+    s32 i;
+
+    if (count != 0) {
+        gDPSetCombineMode(D_8037A174++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM);
+        gDPSetTextureLUT(D_8037A174++, G_TT_RGBA16);
+        gDPSetRenderMode(D_8037A174++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
+        gDPSetPrimColor(D_8037A174++, 1, 1, 255, 255, 255, 255);
+        gDPLoadTextureBlock_4b(D_8037A174++, HUD_PICTURE, G_IM_FMT_CI, 64, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_WRAP,
+                               G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+        gDPLoadTLUT_pal16(D_8037A174++, 0, HUD_PICTURE - 0x20);
+        for (i = 0; i < count; i++) {
+            s32 column = i % 3;
+            s32 row = i / 3;
+            s32 along = column * 75;
+            s32 left = row * 3 + 46;
+            s32 y = row * 2 + 120;
+            s32 x = along + left;
+
+            gSPTextureRectangle(D_8037A174++, x << 2, y << 2, (x + 50) << 2, (y + 17) << 2, 0, 0, 0, 0x400, 0x400);
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", hudSetupResultsRenderState);
-#endif

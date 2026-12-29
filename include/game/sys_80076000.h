@@ -727,9 +727,7 @@ extern void *D_801322D0[];
 extern u16 D_801322F0;
 extern void *D_801322F4[];
 
-extern void effectKind23Spawn(f32 *origin, f32 *position, s32 arg2, s32 arg3, u8 byte0, u8 byte1, u8 byte2);
-extern f32 D_80074DE0;
-extern f32 D_80074DE4;
+extern void effectKind23Spawn(Vec3f *start, Vec3f *end, s32 life, s32 mode, u8 red, u8 green, u8 blue);
 void effectSpawnSparkBurst(f32 *origin, u8 byte0, u8 byte1, u8 byte2);
 
 extern u8 D_80134E68;
@@ -797,8 +795,6 @@ void menuDrawLabel800D3CD4(void);
 
 u8 *scratchPoolAlloc(s32 size);
 
-extern f32 D_80074478;
-extern f32 D_8007447C;
 void rangeSeparate(f32 *source, f32 *target);
 
 extern s32 D_80150398;
@@ -988,10 +984,6 @@ extern f32 D_80072144;
 extern f32 D_80072148;
 void areaBoxInitForShape(f32 x, f32 y, u16 flags, u32 shape, AreaBox *box, f32 scale);
 
-extern f32 D_8007443C;
-extern f32 D_80074440;
-extern f32 D_80074444;
-extern f32 D_80074448;
 f32 pointDistanceApprox(f32 *a, f32 *b);
 
 void matrixRotateVector(EffectMatrix16 *matrix, Vec3f *v, Vec3f *out);
@@ -1004,7 +996,6 @@ void matrixScaleRows(f32 matrix[4][4], f32 x, f32 y, f32 z);
 
 void meshDisableKinds9To14(void);
 
-extern f64 D_80074D20;
 void effectTickSoundTimer(EffectKind0C *effect, s32 *state);
 
 void frameOverlaySetPrimColor(u8 color[4]);
@@ -1066,10 +1057,6 @@ extern void textDrawGlyphDigit(void **displayList, u8 ch);
 extern s32 D_8032843C;
 void textEntryReset(void);
 
-extern f32 D_8007442C;
-extern f32 D_80074430;
-extern f32 D_80074434;
-extern f32 D_80074438;
 
 extern void sceneDrawRectEdgesForView(s32 x0, s32 z0, s32 x1, s32 z1, s32 arg4, s32 arg5, s32 key);
 extern s32 depthSamplesClipRectTest(s32 x0, s32 z0, s32 x1, s32 z1, s32 mode, s32 view);
@@ -1221,9 +1208,6 @@ void effectUpdateGrenade(GrenadeEffect *e, s32 *status);
 
 s32 aiRuleSetModes832(struct AiUnitContext *arg0);
 
-extern EffectMatrix16 D_80071B6C;
-extern f32 D_80071BAC;
-extern f32 D_80071BB0;
 extern void matrixRotateZByAngle(EffectMatrix16 *target, EffectMatrix16 *matrix, u16 angle);
 EffectKind16 *effectSpawnKind16(Vec3f *pos, f32 speed, u16 angle, s8 arg3, u8 arg4, u16 arg5, u8 useLocalPoints,
                                    Vec3f *start, Vec3f *end, s32 arg9, s16 arg10);
@@ -1236,7 +1220,7 @@ EffectKind2B *effectSpawnKind2B(EffectKind2BParams *params);
 extern u32 D_80142CD0;
 s32 effectSpawnKind2D(EffectKind2DParams *params);
 
-s32 effectSpawnKind0D(f32 *pos, s16 heading, s8 player, s16 impactVariant, s32 damage, s32 bounces,
+s32 effectSpawnKind0D(Vec3f *pos, u16 heading, u8 player, s16 impactVariant, s32 damage, s32 bounces,
                          s32 ignored, s32 delay);
 
 extern f32 D_8007438C;
@@ -1524,7 +1508,6 @@ s32 playerProjectPointToScreen(f32 *point, f32 *screen, s32 index);
 void viewportFillColor(u8 red, u8 green, u8 blue, u8 alpha, s32 viewport);
 
 extern EffectMatrix16 D_80074B70;
-extern EffectMatrix16 D_80074D28, D_auto_80074D68;
 #endif
 
 extern Gfx *D_803276D0;
