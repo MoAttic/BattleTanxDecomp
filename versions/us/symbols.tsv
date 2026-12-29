@@ -693,7 +693,7 @@ menuHandleOptionsInput	0x800cc1a8	712	func	game/sys_80076000/options_screen.c
 screenLoadImage3	0x800cc470	116	func	game/sys_80076000/settings_screen.c
 settingsScreenDraw	0x800cc4e4	6936	func	game/sys_80076000/settings_screen.c
 settingsScreenRun	0x800cdffc	536	func	game/sys_80076000/settings_screen.c
-menuHandleSettingsInput	0x800ce214	668	func	game/sys_80076000/save_screen.c
+menuHandleSettingsInput	0x800ce214	668	func	game/sys_80076000/settings_screen.c
 screenLoadImage8	0x800ce4b0	164	func	game/sys_80076000/save_screen.c
 saveScreenDraw	0x800ce554	2264	func	game/sys_80076000/save_screen.c
 saveScreenRun	0x800cee2c	1352	func	game/sys_80076000/save_screen.c

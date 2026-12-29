@@ -14,90 +14,26 @@ INCLUDE_DATA("span_1000", D_800D0D28);
 #include "shared/bt_menu_render.h"
 #include "shared/bt_span_1000_code_8007963c.h"
 #include "span_1000/code_800abfd0.h"
-s32 menuHandleSettingsInput(void)
-{
-    s32 buttons;
-    s32 result;
-    s32 delta;
-    s32 value;
-    buttons = menuRepeatUpdate(0, 0);
-    D_80327614 ^= buttons & 0x80;
-    if (D_80327614 != 0) {
-        return 0;
-    }
-    result = 0;
-    delta = 0;
-    if (buttons & 1) {
-        delta = -1;
-        soundSlot26Volume4AAA();
-    }
-    if (buttons & 8) {
-        delta++;
-        soundSlot26Volume4AAA();
-    }
-    D_80134E60 += delta;
-    if (D_80134E60 < 0) {
-        D_80134E60 = 7;
-    }
-    if (D_80134E60 >= 8) {
-        D_80134E60 = 0;
-    }
-    delta = 0;
-    if (buttons & 2) {
-        delta = -1;
-        soundSlot26Volume6200();
-    }
-    if (buttons & 4) {
-        delta++;
-        soundSlot26Volume6200();
-    }
-    switch (D_80134E60) {
-    case 0:
-        D_80125790 += delta;
-        D_80125790 = (D_80125790 < 0) ? 0 : D_80125790;
-        D_80125790 = (D_80125790 >= 8) ? 7 : D_80125790;
-        soundSetMasterVolume((D_80125790 << 12) & 0xF000);
-        break;
-    case 1:
-        D_80125794 += delta;
-        D_80125794 = (D_80125794 < 0) ? 0 : D_80125794;
-        D_80125794 = (D_80125794 >= 8) ? 7 : D_80125794;
-        musicSetVolume((D_80125794 << 28) >> 16);
-        break;
-    case 2:
-        D_80134E64 += delta;
-        if (D_80134E64 == 0xFF) {
-            D_80134E64 = 2;
+/** Look for a Controller Pak and read its notes and its free space. D_80328160 tells how it went, 0 for well. */
+static inline void probePak(void) {
+    D_8032815C = controllerFirstConnectedIndex();
+    if (D_8032815C) {
+        D_80328160 = controllerPakProbe(D_8032815C);
+        if (D_80328160 == 2 || D_80328160 == 0) {
+            D_80328160 = pakGetFileStateLocked(D_8032815C, D_80327F50, &D_80328168);
+            if (D_80328160) {
+                return;
+            }
+            D_80328160 = controllerPakFreeBytes(D_8032815C, &D_80328164);
         }
-        if (D_80134E64 >= 3) {
-            D_80134E64 = 0;
-        }
-        break;
-    case 3:
-        D_80134E65 = (D_80134E65 + delta) & 1;
-        break;
-    case 4:
-        D_80134E66 = (D_80134E66 + delta) & 1;
-        break;
-    case 5:
-        D_80134E67 = (D_80134E67 + delta) & 1;
-        break;
-    case 6:
-        D_80134E69 = (D_80134E69 + delta) & 1;
-        break;
-    case 7:
-        if (buttons & 0x54) {
-            result = 2;
-        }
-        break;
+    } else {
+        D_80328160 = 0;
     }
-    if (buttons & 0x20) {
-        result = 1;
+    if (!D_80328160) {
+        D_80328160 = D_80126710;
     }
-    return result;
 }
 
-INCLUDE_DATA("span_1000", D_800738E8);
 inline void screenLoadImage8(void) {
     u32 temp_s0;
 
@@ -112,24 +48,12 @@ inline void screenLoadImage8(void) {
     D_auto_80328154 = 0;
     D_auto_80328170 = 0;
 }
-#ifdef NON_MATCHING
 void saveScreenDrawEntries(u8);
 
-static void pakDrawPanel(s32 index, s32 x, s32 y, s32 width, s32 height, f32 scale) {
-    u8 *palette = D_803275F4 + ((u32 *)D_803275F4)[index];
-
-    gDPLoadTLUT_pal256(D_803276D4++, palette);
-    gfxDrawTextureTileScaled(&D_803276D4, palette + 512, 2, 1, width, height, 32, 32,
-                  x, y, width, height, 0, 0, scale, scale);
-}
-
 void saveScreenDraw(void) {
-    s32 left = D_auto_803275F8;
-    s32 right = left + 320;
+    s32 left;
     s32 mode;
-    u8 name[32];
-    char *prompt;
-    s32 y = 130;
+    u8 name[16];
 
     gDPPipeSync(D_803276D4++);
     gDPSetCycleType(D_803276D4++, G_CYC_1CYCLE);
@@ -140,85 +64,98 @@ void saveScreenDraw(void) {
     gDPSetTextureFilter(D_803276D4++, G_TF_POINT);
     gDPSetTextureConvert(D_803276D4++, G_TC_FILT);
     gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
-    gfxAppendFilledRect(&D_803276D4, left < 0 ? 0 : left, 70, right, 170, 0, 0, 0, 255);
+    left = D_auto_803275F8;
+    gfxAppendFilledRect(&D_803276D4, left < 0 ? 0 : left, 70, left + 320, 170, 0, 0, 0, 255);
     gDPSetCombine(D_803276D4++, 0xFFFFFF, 0xFFFCF279);
     gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
     mode = tableSelectMode(0);
     if (D_auto_80327674) {
-        pakDrawPanel(14, 0, 0, 320, 70, D_80073B7C);
+        SCREEN_DRAW_PICTURE(14, 0, 0, 320, 70)
     }
     gDPSetRenderMode(D_803276D4++, 0x504240, 0);
     tableSelectMode(mode);
-    pakDrawPanel(3, left + 53, 22, 213, 29, D_auto_80073B80);
+    SCREEN_DRAW_PICTURE(3, D_auto_803275F8 + 53, 22, 213, 29)
     gfxSetTextRenderState((Gfx **)&D_803276D4);
     textSetColor(255, 80, 0, 255);
     tableSelectIndex(3);
-    textSetScale(D_auto_80073B80, D_auto_80073B80);
+    textSetScale(1.0f, 1.0f);
     textSetPosition(0, 85);
     switch (D_auto_80328170) {
     case 8:
-        textDrawStringCentered(&D_803276D4, D_800738F0, left, right);
-        prompt = D_auto_80073910;
+        textDrawStringCentered(&D_803276D4, "Controller Pak Connection Error", D_auto_803275F8, D_auto_803275F8 + 320);
+        textSetPosition(100, 130);
+        textDrawStringCentered(&D_803276D4, "B: Cancel     A: Check connection", 0, 320);
         break;
     case 9:
-        textDrawStringCentered(&D_803276D4, D_80073934, left, right);
+        textDrawStringCentered(&D_803276D4, "Corrupt Controller Pak detected", D_auto_803275F8, D_auto_803275F8 + 320);
         textSetPosition(0, 125);
-        textDrawStringCentered(&D_803276D4, D_auto_80073954, left, right);
-        y = 140;
-        prompt = D_8007397C;
+        textDrawStringCentered(&D_803276D4, "A: Attempt Repair (data may be lost)", D_auto_803275F8, D_auto_803275F8 + 320);
+        textSetPosition(100, 140);
+        textDrawStringCentered(&D_803276D4, "B: Continue without saving", 0, 320);
         break;
     case 10:
-        textDrawStringCentered(&D_803276D4, D_80073998, left, right);
+        textDrawStringCentered(&D_803276D4, "Controller Pak has been swapped", D_auto_803275F8, D_auto_803275F8 + 320);
         textSetPosition(0, 105);
-        textDrawStringCentered(&D_803276D4, D_auto_800739B8, left, right);
-        prompt = D_800739D4;
+        textDrawStringCentered(&D_803276D4, "Use this Controller Pak?", D_auto_803275F8, D_auto_803275F8 + 320);
+        textSetPosition(100, 130);
+        textDrawStringCentered(&D_803276D4, "B: Cancel     A: OK", 0, 320);
+        saveScreenDrawEntries(0);
         break;
     case 11:
-        textDrawStringCentered(&D_803276D4, D_auto_800739E8, left, right);
-        prompt = D_auto_800739F8;
+        textDrawStringCentered(&D_803276D4, "Save Game Error", D_auto_803275F8, D_auto_803275F8 + 320);
+        textSetPosition(100, 130);
+        textDrawStringCentered(&D_803276D4, "B: Cancel     A: Retry", 0, 320);
         break;
     case 7:
-        textDrawStringCentered(&D_803276D4, D_80073A10, left, right);
-        prompt = D_80073A1C;
+        textDrawStringCentered(&D_803276D4, "Save Game", D_auto_803275F8, D_auto_803275F8 + 320);
+        textSetPosition(100, 130);
+        textDrawStringCentered(&D_803276D4, "B: Cancel     A: Save", 0, 320);
+        saveScreenDrawEntries(0);
         break;
     case 6:
-        textDrawStringCentered(&D_803276D4, D_80073A34, left, right);
-        prompt = D_80073A4C;
+        textDrawStringCentered(&D_803276D4, "Create BattleTanx Note", D_auto_803275F8, D_auto_803275F8 + 320);
+        textSetPosition(100, 130);
+        textDrawStringCentered(&D_803276D4, "B: Cancel     A: Create", 0, 320);
+        saveScreenDrawEntries(0);
         break;
     case 2:
-    case 3:
-        textDrawStringCentered(&D_803276D4, D_auto_80073A64, left, right);
+        textDrawStringCentered(&D_803276D4, "No Controller Pak found", D_auto_803275F8, D_auto_803275F8 + 320);
         textSetPosition(0, 100);
-        textDrawStringCentered(&D_803276D4, D_auto_80328170 == 2 ? D_auto_80073A7C : D_80073AC4, left, right);
-        prompt = D_80073A98;
+        textDrawStringCentered(&D_803276D4, "Insert Controller Pak now", D_auto_803275F8, D_auto_803275F8 + 320);
+        textSetPosition(100, 130);
+        textDrawStringCentered(&D_803276D4, "B: Cancel     A: Check for Controller Pak", 0, 320);
         break;
-    case 0:
-    case 1:
+    case 3:
+        textDrawStringCentered(&D_803276D4, "No Controller Pak found", D_auto_803275F8, D_auto_803275F8 + 320);
+        textSetPosition(0, 100);
+        textDrawStringCentered(&D_803276D4, "You will not be able to save", D_auto_803275F8, D_auto_803275F8 + 320);
+        textSetPosition(100, 130);
+        textDrawStringCentered(&D_803276D4, "B: Cancel     A: Check for Controller Pak", 0, 320);
+        break;
     case 4:
     case 5:
-        left += 24;
-        right -= 24;
-        if (D_auto_80328170 >= 4) {
-            textDrawStringCentered(&D_803276D4, D_80073AE4, left, right);
-            textSetPosition(left, 100);
-            entryNameDecode(name, D_80327F5E + 32 * D_80328150);
-            textDrawStringCentered(&D_803276D4, (char *)name, left, right);
-            prompt = D_auto_80073B04;
-        } else {
-            textDrawStringCentered(&D_803276D4, D_auto_80328170 ? D_80073B58 : D_auto_80073B1C, left, right);
-            prompt = D_80073B40;
-        }
-        textSetPosition(left, D_auto_80328170 == 1 ? 100 : 120);
-        textDrawStringCentered(&D_803276D4, prompt, left, right);
+        textDrawStringCentered(&D_803276D4, "Are you sure you want to delete", D_auto_803275F8 + 24, D_auto_803275F8 + 296);
+        textSetPosition(D_auto_803275F8 + 24, 100);
+        entryNameDecode(name, D_80327F5E + D_80328150 * 32);
+        textDrawStringCentered(&D_803276D4, (char *)name, D_auto_803275F8 + 24, D_auto_803275F8 + 296);
+        textSetPosition(D_auto_803275F8 + 24, 120);
+        textDrawStringCentered(&D_803276D4, "B: Cancel     A: Delete", D_auto_803275F8 + 24, D_auto_803275F8 + 296);
         saveScreenDrawEntries(1);
-        return;
-    default:
-        return;
-    }
-    textSetPosition(100, y);
-    textDrawStringCentered(&D_803276D4, prompt, 0, 320);
-    if (D_auto_80328170 == 6 || D_auto_80328170 == 7 || D_auto_80328170 == 10) {
-        saveScreenDrawEntries(0);
+        break;
+    case 0:
+        textDrawStringCentered(&D_803276D4, "Select which Game Note to delete", D_auto_803275F8 + 24, D_auto_803275F8 + 296);
+        textSetPosition(D_auto_803275F8 + 24, 120);
+        textDrawStringCentered(&D_803276D4, "B: Exit     A: Delete", D_auto_803275F8 + 24, D_auto_803275F8 + 296);
+        saveScreenDrawEntries(1);
+        break;
+    case 1:
+        textDrawStringCentered(&D_803276D4, "No space for BattleTanx Game Note", D_auto_803275F8 + 24, D_auto_803275F8 + 296);
+        textSetPosition(D_auto_803275F8 + 24, 100);
+        textDrawStringCentered(&D_803276D4, "Select which Game Note to delete", D_auto_803275F8 + 24, D_auto_803275F8 + 296);
+        textSetPosition(D_auto_803275F8 + 24, 120);
+        textDrawStringCentered(&D_803276D4, "B: Exit     A: Delete", D_auto_803275F8 + 24, D_auto_803275F8 + 296);
+        saveScreenDrawEntries(1);
+        break;
     }
 }
 
@@ -227,136 +164,188 @@ s32 savePakProbe(void);
 s32 saveFindSlotByName(void);
 s32 saveScreenHandleInput(void);
 
-s32 saveScreenRun(void) {
-    s32 mode, back = 10, next = 10;
-    u8 action;
+u16 saveScreenRun(void) {
+    u8 action = 0;
+    u16 next = 10;
+    u16 back = 10;
 
     screenLoadImage8();
-    mode = D_80134E75;
-    switch (mode) {
+    switch (D_80134E75) {
     case 0:
         back = 0;
         savePakProbe();
         if (!D_8032815C) {
             return 0;
         }
+        if (D_80328160) {
+        switch (D_80328160) {
+        case 4:
+            D_auto_80328170 = 8;
+            break;
+        case 10:
+            D_auto_80328170 = 9;
+            break;
+        case 11:
+            D_auto_80328170 = 8;
+            break;
+        case 1:
+            D_auto_80328170 = 2;
+            break;
+        case 2:
+            D_auto_80328170 = 0;
+            next = 0;
+            break;
+        }
+        } else {
+            D_auto_80328170 = 0;
+            next = 0;
+        }
         break;
     case 1:
         back = 2;
         savePakProbe();
+        if (!D_8032815C) {
+            D_auto_80328170 = 3;
+            break;
+        }
+        if (D_80328160) {
+        switch (D_80328160) {
+        case 2:
+            D_auto_80328170 = 10;
+            break;
+        case 4:
+            D_auto_80328170 = 8;
+            break;
+        case 10:
+            D_auto_80328170 = 9;
+            break;
+        case 11:
+            D_auto_80328170 = 8;
+            break;
+        case 1:
+            D_auto_80328170 = 2;
+            break;
+        }
+        } else {
+            D_8032816C = saveFindSlotByName();
+            if (D_8032816C != -1) {
+                return 2;
+            }
+            if (D_80328164 > 256 && D_80328168 < 16) {
+                saveSettingsInitDefaults();
+                D_auto_80328170 = 6;
+            } else {
+                D_auto_80328170 = 1;
+            }
+        }
         break;
     case 2:
         back = 2;
+        if (!D_8032815C) {
+            D_auto_80328170 = 2;
+            break;
+        }
+        if (D_80328160) {
+        switch (D_80328160) {
+        case -69:
+            D_auto_80328170 = 11;
+            break;
+        case 2:
+            D_auto_80328170 = 10;
+            break;
+        case 4:
+            D_auto_80328170 = 8;
+            break;
+        case 10:
+            D_auto_80328170 = 9;
+            break;
+        case 11:
+            D_auto_80328170 = 8;
+            break;
+        case 1:
+            D_auto_80328170 = 2;
+            break;
+        }
+        } else {
+            D_8032816C = saveFindSlotByName();
+            if (D_8032816C != -1) {
+                return saveSettingsApplyLoaded() == 0 ? 11 : 10;
+            }
+            if (D_80328164 > 256 && D_80328168 < 16) {
+                saveSettingsInitDefaults();
+                D_auto_80328170 = 6;
+            } else {
+                D_auto_80328170 = 1;
+            }
+        }
         break;
     case 3:
         back = 3;
-        break;
-    }
-    if ((u32)mode <= 3) {
         if (!D_8032815C) {
-            D_auto_80328170 = mode == 1 ? 3 : 2;
+            D_auto_80328170 = 2;
+            break;
+        }
+        if (D_80328160) {
+        switch (D_80328160) {
+        case -69:
+            D_auto_80328170 = 11;
+            break;
+        case 2:
+            D_auto_80328170 = 10;
+            break;
+        case 4:
+            D_auto_80328170 = 8;
+            break;
+        case 10:
+            D_auto_80328170 = 9;
+            break;
+        case 11:
+            D_auto_80328170 = 8;
+            break;
+        case 1:
+            D_auto_80328170 = 2;
+            break;
+        }
         } else {
-            switch (D_80328160) {
-            case 0:
-                if (mode == 0) {
-                    next = 0;
-                    break;
-                }
-                D_8032816C = saveFindSlotByName();
-                if (D_8032816C != -1) {
-                    if (mode == 1) {
-                        return 2;
-                    }
-                    if (mode == 2) {
-                        return saveSettingsApplyLoaded() ? 10 : 11;
-                    }
-                    D_auto_80328170 = 7;
-                } else if (D_80328164 >= 257 && D_80328168 < 16) {
-                    if (mode != 3) {
-                        saveSettingsInitDefaults();
-                    }
-                    D_auto_80328170 = 6;
-                } else {
-                    D_auto_80328170 = 1;
-                }
-                break;
-            case 1:
-                D_auto_80328170 = 2;
-                break;
-            case 2:
-                if (mode == 0) {
-                    next = 0;
-                } else {
-                    D_auto_80328170 = 10;
-                }
-                break;
-            case 4:
-            case 11:
-                D_auto_80328170 = 8;
-                break;
-            case 10:
-                D_auto_80328170 = 9;
-                break;
-            case -69:
-                if (mode >= 2) {
-                    D_auto_80328170 = 11;
-                }
-                break;
+            D_8032816C = saveFindSlotByName();
+            if (D_8032816C != -1) {
+                D_auto_80328170 = 7;
+            } else if (D_80328164 > 256 && D_80328168 < 16) {
+                D_auto_80328170 = 6;
+            } else {
+                D_auto_80328170 = 1;
             }
         }
+        break;
     }
-    do {
+    while (!action) {
         flag802E17D0Set();
         flag802E17D0WaitClear();
         action = saveScreenHandleInput();
         frameInitTarget();
-        D_803276D4 = D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx));
+        D_803276D4 = D_803276D0 + D_803276D8 * 0x2200;
         saveScreenDraw();
         gSPEndDisplayList(D_803276D4++);
-        frameCallList0(D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx)));
+        frameCallList0(D_803276D0 + D_803276D8 * 0x2200);
         D_803276D8 = D_803276D8 + 1 < 3 ? D_803276D8 + 1 : 0;
         audioSlotsEnableAll();
         frameSubmitFramebuffer();
-    } while (!action);
+    }
     switch (action) {
-    case 3: return 11;
-    case 4: return back;
-    case 5: return 10;
-    default: return next;
+    case 5:
+        return 10;
+    case 3:
+        return 11;
+    case 4:
+        return back;
+    case 2:
+    default:
+        return next;
     }
 }
-#else
-INCLUDE_ASM("span_1000", saveScreenDraw);
-INCLUDE_ASM("span_1000", saveScreenRun);
-#endif
 #include "game/sys_80076000.h"
 inline s32 savePakProbe(void) {
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
-
-    temp_v0 = controllerFirstConnectedIndex();
-    D_8032815C = temp_v0;
-    if (temp_v0 != 0) {
-        temp_v0_2 = controllerPakProbe(temp_v0);
-        D_80328160 = temp_v0_2;
-        if (((temp_v0_2 == 2) | (temp_v0_2 == 0)) != 0) {
-            temp_v0_3 = pakGetFileStateLocked(D_8032815C, &D_80327F50, &D_80328168);
-            D_80328160 = temp_v0_3;
-            if (temp_v0_3 == 0) {
-                D_80328160 = controllerPakFreeBytes(D_8032815C, &D_80328164);
-                goto block_5;
-            }
-        } else {
-            goto block_5;
-        }
-    } else {
-        D_80328160 = 0;
-block_5:
-        if (D_80328160 == 0) {
-            D_80328160 = D_80126710;
-        }
-    }
+    probePak();
     return D_80328160;
 }
 
@@ -383,506 +372,217 @@ s32 saveFindSlotByName(void) {
     }
     return -1;
 }
-#ifdef NON_MATCHING
 s32 controllerPakFindFile(s32, s32 *);
 s32 controllerStatusLocked(s32);
 
 s32 saveScreenHandleInput(void) {
-    s32 temp_v0;
-    s32 temp_v0_10;
-    s32 temp_v0_11;
-    s32 temp_v0_12;
-    s32 temp_v0_13;
-    s32 temp_v0_14;
-    s32 temp_v0_15;
-    s32 temp_v0_16;
-    s32 temp_v0_17;
-    s32 temp_v0_18;
-    s32 temp_v0_19;
-    s32 temp_v0_20;
-    s32 temp_v0_21;
-    s32 temp_v0_22;
-    s32 temp_v0_23;
-    s32 temp_v0_24;
-    s32 temp_v0_25;
-    s32 temp_v0_26;
-    s32 temp_v0_27;
-    s32 temp_v0_28;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
-    s32 temp_v0_4;
-    s32 temp_v0_5;
-    s32 temp_v0_6;
-    s32 temp_v0_7;
-    s32 temp_v0_8;
-    s32 temp_v0_9;
-    s32 temp_v1;
-    s32 temp_v1_2;
-    s32 var_s1;
-    s32 var_v0;
-    s32 var_v0_2;
-    s32 var_v0_3;
+    s32 result = 0;
+    s32 buttons = menuRepeatUpdate(0, 0);
 
-    var_s1 = 0;
-    temp_v0 = menuRepeatUpdate(0, 0);
-    if (temp_v0 & 0xFF) {
+    if (buttons & 0xFF) {
         D_auto_80134E70 = 1;
     }
     switch (D_auto_80328170) {
     case 8:
-        if (temp_v0 & 0x20) {
-            var_s1 = 4;
-            goto block_120;
+        if (buttons & 0x20) {
+            result = 4;
+        } else if (buttons & 0x10) {
+            probePak();
+            result = 5;
         }
-        var_v0 = 0;
-        if (temp_v0 & 0x10) {
-            temp_v0_2 = controllerFirstConnectedIndex();
-            D_8032815C = temp_v0_2;
-            if (temp_v0_2 != 0) {
-                temp_v0_3 = controllerPakProbe(temp_v0_2);
-                D_80328160 = temp_v0_3;
-                if (((temp_v0_3 == 2) | (temp_v0_3 == 0)) != 0) {
-                    temp_v0_4 = pakGetFileStateLocked(D_8032815C, &D_80327F50, &D_80328168);
-                    D_80328160 = temp_v0_4;
-                    var_s1 = 5;
-                    if (temp_v0_4 == 0) {
-                        D_80328160 = controllerPakFreeBytes(D_8032815C, &D_80328164);
-                        goto block_13;
-                    }
-                    goto block_120;
-                }
-                goto block_13;
-            }
-            D_80328160 = 0;
-block_13:
-            var_s1 = 5;
-            if (D_80328160 == 0) {
-                D_80328160 = D_80126710;
-                return 5;
-            }
-        default:
-block_120:
-            var_v0 = var_s1;
-
-            return var_v0;
-        }
-        return var_v0;
+        break;
     case 9:
-        if (!(temp_v0 & 0x20)) {
-            var_v0 = 0;
-            if (temp_v0 & 0x10) {
-                controllerStatusLocked(D_8032815C);
-                temp_v0_5 = controllerFirstConnectedIndex();
-                D_8032815C = temp_v0_5;
-                if (temp_v0_5 != 0) {
-                    temp_v0_6 = controllerPakProbe(temp_v0_5);
-                    D_80328160 = temp_v0_6;
-                    if (((temp_v0_6 == 2) | (temp_v0_6 == 0)) != 0) {
-                        temp_v0_7 = pakGetFileStateLocked(D_8032815C, &D_80327F50, &D_80328168);
-                        D_80328160 = temp_v0_7;
-                        var_s1 = 5;
-                        if (temp_v0_7 == 0) {
-                            D_80328160 = controllerPakFreeBytes(D_8032815C, &D_80328164);
-                            goto block_22;
-                        }
-                        goto block_120;
-                    }
-                    goto block_22;
-                }
-                D_80328160 = 0;
-block_22:
-                var_s1 = 5;
-                if (D_80328160 == 0) {
-                    D_80328160 = D_80126710;
-                    return 5;
-                }
-                goto block_120;
-            }
-
-            return var_v0;
-        }
-block_99:
-        D_80134E74 = 0;
-        var_s1 = 4;
-        goto block_120;
-    case 10:
-        menuMoveCursorClamped(temp_v0 & 0xFF);
-        if (!(temp_v0 & 0x20)) {
-            var_v0 = 0;
-            if (temp_v0 & 0x10) {
-                temp_v0_8 = controllerFirstConnectedIndex();
-                D_8032815C = temp_v0_8;
-                if (temp_v0_8 != 0) {
-                    temp_v0_9 = controllerPakProbe(temp_v0_8);
-                    D_80328160 = temp_v0_9;
-                    if (((temp_v0_9 == 2) | (temp_v0_9 == 0)) != 0) {
-                        temp_v0_10 = pakGetFileStateLocked(D_8032815C, &D_80327F50, &D_80328168);
-                        D_80328160 = temp_v0_10;
-                        if (temp_v0_10 == 0) {
-                            D_80328160 = controllerPakFreeBytes(D_8032815C, &D_80328164);
-                            goto block_31;
-                        }
-                    } else {
-                        goto block_31;
-                    }
-                } else {
-                    D_80328160 = 0;
-block_31:
-                    if (D_80328160 == 0) {
-                        D_80328160 = D_80126710;
-                    }
-                }
-                D_80126710 = 0;
-                var_s1 = 5;
-                goto block_120;
-            }
-        } else {
-block_119:
-            var_s1 = 4;
+        if (buttons & 0x20) {
             D_80134E74 = 0;
-            goto block_120;
+            result = 4;
+        } else if (buttons & 0x10) {
+            controllerStatusLocked(D_8032815C);
+            probePak();
+            result = 5;
         }
-
-        return var_v0;
+        break;
+    case 10:
+        menuMoveCursorClamped(buttons & 0xFF);
+        if (buttons & 0x20) {
+            result = 4;
+            D_80134E74 = 0;
+        } else if (buttons & 0x10) {
+            probePak();
+            D_80126710 = 0;
+            result = 5;
+        }
+        break;
     case 11:
-        if (temp_v0 & 0x20) {
-            var_s1 = 4;
-            goto block_120;
+        if (buttons & 0x20) {
+            result = 4;
+        } else if (buttons & 0x10) {
+            probePak();
+            result = 5;
         }
-        var_v0 = 0;
-        if (temp_v0 & 0x10) {
-            temp_v0_11 = controllerFirstConnectedIndex();
-            D_8032815C = temp_v0_11;
-            if (temp_v0_11 != 0) {
-                temp_v0_12 = controllerPakProbe(temp_v0_11);
-                D_80328160 = temp_v0_12;
-                if (((temp_v0_12 == 2) | (temp_v0_12 == 0)) != 0) {
-                    temp_v0_13 = pakGetFileStateLocked(D_8032815C, &D_80327F50, &D_80328168);
-                    D_80328160 = temp_v0_13;
-                    var_s1 = 5;
-                    if (temp_v0_13 == 0) {
-                        D_80328160 = controllerPakFreeBytes(D_8032815C, &D_80328164);
-                        goto block_43;
-                    }
-                    goto block_120;
-                }
-                goto block_43;
-            }
-            D_80328160 = 0;
-block_43:
-            var_s1 = 5;
-            if (D_80328160 == 0) {
-                D_80328160 = D_80126710;
-                return 5;
-            }
-            goto block_120;
-        }
-
-        return var_v0;
+        break;
     case 0:
-        menuMoveCursorClamped(temp_v0 & 0xFF);
-        if (temp_v0 & 0x20) {
-            var_s1 = 4;
-            goto block_120;
-        }
-        var_v0 = 0;
-        if (temp_v0 & 0x10) {
-            temp_v1 = D_80328150 << 5;
-            var_v0 = 0;
-            if (*(s32 *)((u8 *)&D_80327F50 + temp_v1) != 0) {
-                if (*(D_80327F5E + temp_v1) != 0) {
-                    D_auto_80328170 = 4;
-                    return 0;
-                }
-                goto block_120;
+        menuMoveCursorClamped(buttons & 0xFF);
+        if (buttons & 0x20) {
+            result = 4;
+        } else if (buttons & 0x10) {
+            if (D_80327F50[D_80328150].size && D_80327F50[D_80328150].name[0]) {
+                D_auto_80328170 = 4;
             }
         }
-
-        return var_v0;
+        break;
     case 4:
-        if (temp_v0 & 0x20) {
+        if (buttons & 0x20) {
             D_auto_80328170 = 0;
-            return 0;
-        }
-        var_v0 = 0;
-        if (temp_v0 & 0x10) {
-            temp_v0_14 = controllerPakFileOpA(D_8032815C, (D_80328150 << 5) + (u8 *)&D_80327F50);
-            D_80328160 = temp_v0_14;
-            if (temp_v0_14 != 0) {
-                var_s1 = 5;
-                goto block_120;
-            }
-            D_auto_80328170 = 0;
-            temp_v0_15 = controllerFirstConnectedIndex();
-            D_8032815C = temp_v0_15;
-            if (temp_v0_15 != 0) {
-                temp_v0_16 = controllerPakProbe(temp_v0_15);
-                D_80328160 = temp_v0_16;
-                if (((temp_v0_16 == 2) | (temp_v0_16 == 0)) != 0) {
-                    temp_v0_17 = pakGetFileStateLocked(D_8032815C, &D_80327F50, &D_80328168);
-                    D_80328160 = temp_v0_17;
-                    var_v0 = 0;
-                    if (temp_v0_17 == 0) {
-                        D_80328160 = controllerPakFreeBytes(D_8032815C, &D_80328164);
-                        goto block_63;
-                    }
-
-                    return var_v0;
-                }
-                goto block_63;
-            }
-            D_80328160 = 0;
-block_63:
-            var_v0 = 0;
-            if (D_80328160 == 0) {
-                D_80328160 = D_80126710;
-                return 0;
-            }
-
-            return var_v0;
-        }
-
-        return var_v0;
-    case 1:
-        menuMoveCursorClamped(temp_v0 & 0xFF);
-        if (!(temp_v0 & 0x20)) {
-            var_v0 = 0;
-            if (temp_v0 & 0x10) {
-                temp_v1_2 = D_80328150 << 5;
-                var_v0 = 0;
-                if (*(s32 *)((u8 *)&D_80327F50 + temp_v1_2) != 0) {
-                    if (*(D_80327F5E + temp_v1_2) != 0) {
-                        D_auto_80328170 = 5;
-                        return 0;
-                    }
-                    goto block_120;
-                }
-            }
-
-            return var_v0;
-        }
-        goto block_99;
-    case 5:
-        if (temp_v0 & 0x20) {
-            D_auto_80328170 = 1;
-            return 0;
-        }
-        var_v0 = 0;
-        if (temp_v0 & 0x10) {
-            temp_v0_18 = controllerPakFileOpA(D_8032815C, (D_80328150 << 5) + (u8 *)&D_80327F50);
-            D_80328160 = temp_v0_18;
-            if (temp_v0_18 != 0) {
-                var_s1 = 5;
-                goto block_120;
-            }
-            temp_v0_19 = controllerFirstConnectedIndex();
-            D_8032815C = temp_v0_19;
-            if (temp_v0_19 != 0) {
-                temp_v0_20 = controllerPakProbe(temp_v0_19);
-                D_80328160 = temp_v0_20;
-                if (((temp_v0_20 == 2) | (temp_v0_20 == 0)) != 0) {
-                    temp_v0_21 = pakGetFileStateLocked(D_8032815C, &D_80327F50, &D_80328168);
-                    D_80328160 = temp_v0_21;
-                    var_s1 = 5;
-                    if (temp_v0_21 == 0) {
-                        D_80328160 = controllerPakFreeBytes(D_8032815C, &D_80328164);
-                        goto block_81;
-                    }
-                    goto block_120;
-                }
-                goto block_81;
-            }
-            D_80328160 = 0;
-block_81:
-            var_s1 = 5;
-            if (D_80328160 == 0) {
-                D_80328160 = D_80126710;
-                return 5;
-            }
-            goto block_120;
-        }
-
-        return var_v0;
-    case 6:
-        menuMoveCursorClamped(temp_v0 & 0xFF);
-        if (!(temp_v0 & 0x20)) {
-            var_v0 = 0;
-            if (temp_v0 & 0x10) {
-                temp_v0_22 = controllerPakFindFile(D_8032815C, &D_8032816C);
-                D_80328160 = temp_v0_22;
-                if ((temp_v0_22 == 0) && (temp_v0_23 = controllerPakWritePageVerified(D_8032815C, D_8032816C, &D_auto_80328180), D_80328160 = temp_v0_23, (temp_v0_23 == 0))) {
-                    temp_v0_24 = controllerFirstConnectedIndex();
-                    D_8032815C = temp_v0_24;
-                    if (temp_v0_24 != 0) {
-                        temp_v0_25 = controllerPakProbe(temp_v0_24);
-                        D_80328160 = temp_v0_25;
-                        if (((temp_v0_25 == 2) | (temp_v0_25 == 0)) != 0) {
-                            temp_v0_26 = pakGetFileStateLocked(D_8032815C, &D_80327F50, &D_80328168);
-                            D_80328160 = temp_v0_26;
-                            if (temp_v0_26 == 0) {
-                                D_80328160 = controllerPakFreeBytes(D_8032815C, &D_80328164);
-                                goto block_92;
-                            }
-                            goto block_94;
-                        }
-                        goto block_92;
-                    }
-                    D_80328160 = 0;
-block_92:
-                    if ((D_80328160 != 0) || (D_80328160 = D_80126710, var_v0 = 2, (D_80126710 != 0))) {
-                        goto block_94;
-                    }
-                } else {
-block_94:
-                    D_80134E74 = 0;
-                    var_s1 = 5;
-                    goto block_120;
-                }
-            }
-        } else {
-            goto block_99;
-        }
-
-        return var_v0;
-    case 3:
-        if (temp_v0 & 0x10) {
-            controllerSystemRescan();
-            var_v0_2 = controllerFirstConnectedIndex();
-            D_8032815C = var_v0_2;
-            if (var_v0_2 != 0) {
-block_110:
-                temp_v0_27 = controllerPakProbe(var_v0_2);
-                D_80328160 = temp_v0_27;
-                if (((temp_v0_27 == 2) | (temp_v0_27 == 0)) != 0) {
-                    temp_v0_28 = pakGetFileStateLocked(D_8032815C, &D_80327F50, &D_80328168);
-                    D_80328160 = temp_v0_28;
-                    if (temp_v0_28 == 0) {
-                        D_80328160 = controllerPakFreeBytes(D_8032815C, &D_80328164);
-                        goto block_114;
-                    }
-                } else {
-                    goto block_114;
-                }
+        } else if (buttons & 0x10) {
+            D_80328160 = controllerPakFileOpA(D_8032815C, &D_80327F50[D_80328150]);
+            if (D_80328160) {
+                result = 5;
             } else {
-block_113:
-                D_80328160 = 0;
-block_114:
-                if (D_80328160 == 0) {
-                    D_80328160 = D_80126710;
-                }
+                D_auto_80328170 = 0;
+                probePak();
             }
-block_116:
-            if (D_8032815C != 0) {
-                D_80134E74 = 1;
-                var_s1 = 5;
+        }
+        break;
+    case 1:
+        menuMoveCursorClamped(buttons & 0xFF);
+        if (buttons & 0x20) {
+            D_80134E74 = 0;
+            result = 4;
+        } else if (buttons & 0x10) {
+            if (D_80327F50[D_80328150].size && D_80327F50[D_80328150].name[0]) {
+                D_auto_80328170 = 5;
             }
-            goto block_120;
         }
-        var_v0 = 0;
-        if (temp_v0 & 0x20) {
-            goto block_99;
-        }
-
-        return var_v0;
-    case 7:
-        var_v0_3 = temp_v0 & 0x20;
-        if (temp_v0 & 0x10) {
-            var_s1 = 5;
-            controllerPakFindSaveEntry();
-            if (D_80328160 == 0) {
-                var_s1 = 3;
+        break;
+    case 5:
+        if (buttons & 0x20) {
+            D_auto_80328170 = 1;
+        } else if (buttons & 0x10) {
+            D_80328160 = controllerPakFileOpA(D_8032815C, &D_80327F50[D_80328150]);
+            if (D_80328160) {
+                result = 5;
+            } else {
+                probePak();
+                result = 5;
             }
-            var_v0_3 = temp_v0 & 0x20;
         }
-        if (var_v0_3 != 0) {
-            var_s1 = 3;
-            goto block_120;
+        break;
+    case 6:
+        menuMoveCursorClamped(buttons & 0xFF);
+        if (buttons & 0x20) {
+            D_80134E74 = 0;
+            result = 4;
+        } else if (buttons & 0x10) {
+            D_80328160 = controllerPakFindFile(D_8032815C, &D_8032816C);
+            if (!D_80328160) {
+                D_80328160 = controllerPakWritePageVerified(D_8032815C, D_8032816C, &D_auto_80328180);
+            }
+            if (!D_80328160) {
+                result = 2;
+                probePak();
+            }
+            if (D_80328160) {
+                D_80134E74 = 0;
+                result = 5;
+            }
         }
-        return var_s1;
-    case 2:
-        if (temp_v0 & 0x10) {
+        break;
+    case 3:
+        if (buttons & 0x10) {
             controllerSystemRescan();
-            var_v0_2 = controllerFirstConnectedIndex();
-            D_8032815C = var_v0_2;
-            if (var_v0_2 != 0) {
-                goto block_110;
+            probePak();
+            if (D_8032815C) {
+                D_80134E74 = 1;
+                result = 5;
             }
-            goto block_113;
-            goto block_116;
+        } else if (buttons & 0x20) {
+            D_80134E74 = 0;
+            result = 4;
         }
-        var_v0 = 0;
-        if (temp_v0 & 0x20) {
-            goto block_119;
+        break;
+    case 7:
+        if (buttons & 0x10) {
+            result = 5;
+            controllerPakFindSaveEntry();
+            if (!D_80328160) {
+                result = 3;
+            }
         }
-
-        return var_v0;
+        if (buttons & 0x20) {
+            result = 3;
+        }
+        break;
+    case 2:
+        if (buttons & 0x10) {
+            controllerSystemRescan();
+            probePak();
+            if (D_8032815C) {
+                D_80134E74 = 1;
+                result = 5;
+            }
+        } else if (buttons & 0x20) {
+            result = 4;
+            D_80134E74 = 0;
+        }
+        break;
     }
+    return result;
 }
 
 void saveScreenDrawEntries(u8 highlight) {
-    s32 i, index, y;
-    s32 x = D_auto_803275F8;
-    u8 name[32];
-    u8 *entry;
-    u32 bytes;
+    s32 i;
+    u8 name[16];
 
-    if (!D_8032815C || D_80328160 >= 3) {
+    if (!D_8032815C || (D_80328160 != 0 && D_80328160 >= 3)) {
         return;
     }
     if (!(D_auto_80134E70++ & 63)) {
-        savePakProbe();
+        probePak();
     }
+    /* The list does not move on here, so the next command replaces the sync. */
+    gDPPipeSync(D_803276D4);
     gDPSetCombine(D_803276D4++, 0xFFFFFF, 0xFFFCF279);
     gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
     gDPSetRenderMode(D_803276D4++, 0x504240, 0);
-    pakDrawPanel(4, x + 26, 151, 267, 71, D_80073C64);
+    SCREEN_DRAW_PICTURE(4, D_auto_803275F8 + 26, 151, 267, 71)
     if (D_80328158) {
-        pakDrawPanel(2, x + 26, 153, 13, 13, D_80073C64);
+        SCREEN_DRAW_PICTURE(2, D_auto_803275F8 + 26, 153, 13, 13)
         D_80328158--;
     }
     if (D_80328159) {
-        pakDrawPanel(1, x + 26, 193, 14, 12, D_80073C64);
+        SCREEN_DRAW_PICTURE(1, D_auto_803275F8 + 26, 193, 14, 12)
         D_80328159--;
     }
     gfxSetTextRenderState((Gfx **)&D_803276D4);
     tableSelectIndex(1);
-    textSetPosition(x + 259, 141);
-    textDrawString((s32 *)&D_803276D4, D_80073C48);
-    textSetPosition(x + 240, 210);
-    textDrawString((s32 *)&D_803276D4, D_80073C50);
-    textSetPosition(x + 281, 210);
+    textSetPosition(D_auto_803275F8 + 259, 141);
+    textDrawString((s32 *)&D_803276D4, "Used:");
+    textSetPosition(D_auto_803275F8 + 240, 210);
+    textDrawString((s32 *)&D_803276D4, "Free:");
+    textSetPosition(D_auto_803275F8 + 281, 210);
     textDrawNumberReversed(&D_803276D4, D_80328164 / 256);
     for (i = 0; i < 5; i++) {
-        index = i + D_80328150;
-        if (index >= 16) {
-            continue;
+        if (i + D_80328150 < 16) {
+            textSetPosition(D_auto_803275F8 + 43, i * 10 + 155);
+            if (highlight && i == 0) {
+                textSetColor(200, 200, 200, 255);
+            } else {
+                textSetColor(255, 80, 0, 255);
+            }
+            if (!D_80327F50[i + D_80328150].name[0]) {
+                textDrawString((s32 *)&D_803276D4, "Empty");
+            } else {
+                entryNameDecode(name, D_80327F50[i + D_80328150].name);
+                textDrawString((s32 *)&D_803276D4, name);
+                textDrawString((s32 *)&D_803276D4, ".");
+                entryNameDecode(name, D_80327F50[i + D_80328150].extension);
+                textDrawString((s32 *)&D_803276D4, name);
+            }
+            textSetPosition(D_auto_803275F8 + 276, i * 10 + 155);
+            textDrawNumberReversed(&D_803276D4, D_80327F50[i + D_80328150].size >> 8);
         }
-        y = 155 + i * 10;
-        textSetPosition(x + 43, y);
-        if (highlight && i == 0) {
-            textSetColor(200, 200, 200, 255);
-        } else {
-            textSetColor(255, 80, 0, 255);
-        }
-        entry = D_80327F5E + index * 32;
-        if (*entry) {
-            entryNameDecode(name, entry);
-            textDrawString((s32 *)&D_803276D4, name);
-            textDrawString((s32 *)&D_803276D4, D_80073C60);
-            entryNameDecode(name, entry - 4);
-            textDrawString((s32 *)&D_803276D4, name);
-        } else {
-            textDrawString((s32 *)&D_803276D4, D_80073C58);
-        }
-        textSetPosition(x + 276, y);
-        bytes = *(u32 *)((u8 *)&D_80327F50 + index * 32);
-        textDrawNumberReversed(&D_803276D4, bytes >> 8);
     }
 }
-#else
-INCLUDE_ASM("span_1000", saveScreenHandleInput);
-INCLUDE_ASM("span_1000", saveScreenDrawEntries);
-#endif
 
 void saveSettingsInitDefaults(void) {
     SavedSettings *settings = D_80134E78;
@@ -989,7 +689,7 @@ void cartWaitCommandDone(void) {
     D_80134E75 = 3;
     do {
 
-    } while ((saveScreenRun() & 0xFFFF) == 0xA);
+    } while (saveScreenRun() == 10);
     cartWaitReady();
 }
 
@@ -1074,32 +774,7 @@ s32 saveSettingsApplyLoaded(void) {
 
 #include "game/sys_80076000.h"
 s32 savePakProbeHasController(void) {
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
-
-    temp_v0 = controllerFirstConnectedIndex();
-    D_8032815C = temp_v0;
-    if (temp_v0 != 0) {
-        temp_v0_2 = controllerPakProbe(temp_v0);
-        D_80328160 = temp_v0_2;
-        if (((temp_v0_2 == 2) | (temp_v0_2 == 0)) != 0) {
-            temp_v0_3 = pakGetFileStateLocked(D_8032815C, &D_80327F50, &D_80328168);
-            D_80328160 = temp_v0_3;
-            if (temp_v0_3 == 0) {
-                D_80328160 = controllerPakFreeBytes(D_8032815C, &D_80328164);
-                goto block_5;
-            }
-        } else {
-            goto block_5;
-        }
-    } else {
-        D_80328160 = 0;
-block_5:
-        if (D_80328160 == 0) {
-            D_80328160 = D_80126710;
-        }
-    }
+    probePak();
     return D_8032815C > 0;
 }
 

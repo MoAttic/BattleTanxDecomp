@@ -147,7 +147,7 @@ extern s32 soundPlayEffectSlot(s32, s32);
 
 extern void cartWaitReady(void);
 extern u8 D_80134E75;
-extern s32 saveScreenRun(void);
+extern u16 saveScreenRun(void);
 
 extern s32 D_8033AAC8[];
 
@@ -163,7 +163,15 @@ extern s32 aiOpFlagPlayer(struct AiUnitContext *);
 extern s32 D_80137900;
 
 extern s32 controllerPakFreeBytes(s32, s32 *);
-extern s32 D_80327F50;
+/* A game note of a Controller Pak, as the library fills it in. */
+typedef struct PakNote {
+    u32 size; /* in bytes, 0 for none */
+    u32 gameCode;
+    u16 companyCode;
+    u8 extension[4];
+    u8 name[16];
+} PakNote;
+extern PakNote D_80327F50[16];
 extern u8 D_80327F5E[];
 extern s32 D_80328164;
 extern s32 D_80328168;

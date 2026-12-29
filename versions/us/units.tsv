@@ -116,8 +116,8 @@ game/sys_80076000/image_screen_one.c	main	0x800c54f0	0x800c5b90	code
 game/sys_80076000/digit_screen.c	main	0x800c5b90	0x800c8210	code
 game/sys_80076000/team_menu_screen.c	main	0x800c8210	0x800ca980	code
 game/sys_80076000/options_screen.c	main	0x800ca980	0x800cc470	code
-game/sys_80076000/settings_screen.c	main	0x800cc470	0x800ce214	code
-game/sys_80076000/save_screen.c	main	0x800ce214	0x800d0d28	code
+game/sys_80076000/settings_screen.c	main	0x800cc470	0x800ce4b0	code
+game/sys_80076000/save_screen.c	main	0x800ce4b0	0x800d0d28	code
 game/sys_80076000/image_screen_four.c	main	0x800d0d30	0x800d1404	code
 game/sys_80076000/menu_labels.c	main	0x800d153c	0x800d1ebc	code
 game/sys_80076000/hud_level_results.c	main	0x800d1ebc	0x800d3d10	code
