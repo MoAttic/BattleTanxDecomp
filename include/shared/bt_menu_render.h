@@ -11,6 +11,20 @@
  * numbers, as the cartridge makes it. A picture is a palette of 0x200 bytes and its pixels. */
 #define SCREEN_PICTURE(index) (((u32 *)D_803275F4)[index] + (u32)D_803275F4)
 
+/* Draw a picture of the screen file in its own colors. */
+#define SCREEN_DRAW_PICTURE(index, x, y, width, height) \
+    gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(index)); \
+    gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(index) + 0x200), 2, 1, width, height, 32, 32, x, y, width, height, 0, 0, \
+                             1.0f, 1.0f);
+
+/* The color of the text of a menu row: the chosen one stands out. */
+#define MENU_ROW_COLOR(chosen) \
+    if (chosen) { \
+        textSetColor(255, 80, 0, 255); \
+    } else { \
+        textSetColor(150, 10, 0, 255); \
+    }
+
 s32 soundStopSlot(s32);
 void screenTransitionSetup(s32 previous, s32 next);
 s32 titleScreenRun(void);

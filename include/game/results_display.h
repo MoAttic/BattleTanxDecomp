@@ -3,32 +3,13 @@
 
 #include <ultra64.h>
 
-extern f32 D_80074188;
-extern f32 D_800742D0;
-extern s32 D_80074148;
-extern s32 D_80074150;
-extern s32 D_8007417C;
-extern s32 D_80074268;
-extern s32 D_80074270;
-extern s32 D_80074278;
-extern s32 D_80074280;
-extern s32 D_80074294;
-extern s32 D_800742AC;
-extern s32 D_800742C4;
-extern s32 D_801354EC;
-extern s32 D_auto_80074164;
-extern s32 D_auto_80074174;
-extern s32 D_auto_800742BC;
-extern s32 D_auto_801352CC;
-extern s32 D_auto_801352CD;
-extern s32 D_auto_8013555C;
-extern s32 D_auto_80135570;
-extern s32 D_auto_801355E4;
-extern s32 D_auto_801355E5;
-extern s32 D_auto_801355F4;
-extern s32 D_auto_80135724;
-extern s8 D_80074130;
-extern s8 D_80074138;
-extern s8 D_80074140;
+
+/* The levels on the map screen, by level. */
+extern s32 D_801354EC[];        /* the name */
+extern u8 D_auto_801352CC[][2]; /* x and y of the dot on the big map */
+extern u8 D_auto_801355E4[][2]; /* x and y of the dot on the small map */
+extern s32 D_auto_80135570[];   /* the small map it is on, -1 for none */
+extern s32 D_auto_8013555C[];   /* by small map: its picture */
+extern s32 D_auto_801355F4[];   /* the kind of the level: 0, 1 or 2 */
 
 #endif

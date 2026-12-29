@@ -2906,6 +2906,7 @@ segments:
       - [0xC5680, rodata, span_1000/D_80135680]
       - [0xC568C, data, span_1000/D_8013568C]
       - [0xC5698, data, span_1000/D_80135698]
+      - [0xC5724, data, span_1000/D_80135724]
       - [0xC5760, data, span_1000/D_80135760]
       - [0xC5764, data, span_1000/D_80135764]
       - [0xC5768, data, span_1000/D_80135768]

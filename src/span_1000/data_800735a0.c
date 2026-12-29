@@ -1,5 +1,0 @@
-#include "include_asm.h"
-
-INCLUDE_RODATA("span_1000", D_800735E0);
-INCLUDE_RODATA("span_1000", D_800735F0);
-INCLUDE_DATA("span_1000", D_800735F4);

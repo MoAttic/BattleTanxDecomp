@@ -3,7 +3,7 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "game/cart_boot.h"
+#include "game/rom_span.h"
 #include "include_asm.h"
 #include <ultra64.h>
 #include "game/score_display.h"
@@ -1040,20 +1040,6 @@ loop_15:
 #else
 INCLUDE_ASM("span_1000", controllerSetupScreenDraw);
 #endif
-
-/**
- * Read a part of the cartridge into memory.
- * @param start where it begins
- * @param end where it ends
- * @param dst where it goes
- * @return its size
- */
-static inline s32 loadRomSpan(u8 *start, u8 *end, u8 *dst) {
-    s32 size = end - start;
-
-    cartDmaRead(start, dst, size);
-    return size;
-}
 
 /**
  * Run the controller setup until it is left, then draw three more frames.
