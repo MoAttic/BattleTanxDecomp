@@ -437,6 +437,7 @@ objectReportPosition	0x800a0908	40	func	game/sys_80076000/shot_effect.c
 effectDetonateSpawnDebris	0x800a0930	420	func	game/sys_80076000/shot_effect.c
 effectDetonateObject	0x800a0ad4	184	func	game/sys_80076000/shot_effect.c
 effectShotReport	0x800a0b8c	328	func	game/sys_80076000/shot_effect.c
+effectKind1BDraw	0x800a0ce0	1168	func	game/sys_80076000/effect_kind1b_target.c
 effectKind1BFindIdleTarget	0x800a1170	372	func	game/sys_80076000/effect_kind1b_target.c
 areaIsClearAt	0x800a12e4	152	func	game/sys_80076000/effect_kind1b_target.c
 areaIsClearAtSized	0x800a137c	140	func	game/sys_80076000/effect_kind1b_target.c

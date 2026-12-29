@@ -87,20 +87,19 @@ void effectListsRecycle(void) {
     }
 }
 
-#ifdef NON_MATCHING
 /**
  * Move the effect a link holds to the front of another list.
  * @param link the link that holds the effect
  * @param list the head of the other list
  */
 static inline void effectLinkMove(s16 *link, s16 *list) {
-    s16 id = *link;
+    s32 id = (u16)*link;
     s16 head;
 
-    *link = D_802C3A30[*link].header.next;
+    *link = D_802C3A30[(s16)id].header.next;
     head = *list;
     *list = id;
-    D_802C3A30[id].header.next = head;
+    D_802C3A30[(s16)id].header.next = head;
 }
 
 void effectUpdateAllLists(s32 mode) {
@@ -133,9 +132,6 @@ void effectUpdateAllLists(s32 mode) {
     }
     effectListsRecycle();
 }
-#else
-INCLUDE_ASM("span_1000", effectUpdateAllLists);
-#endif
 
 #include "shared/bt_span_1000_code_8008b1f0.h"
 #include "game/sys_80076000.h"
@@ -302,7 +298,7 @@ void effectTablesInit(void) {
     D_802C3800[26].draw = (EffectDraw)effectKind1ADraw;
     D_802C3800[26].event = (EffectEvent)effectShotReport;
     D_802C3800[27].update = (EffectUpdate)effectKind1BUpdate;
-    D_802C3800[27].draw = (EffectDraw)D_auto_800A0CE0;
+    D_802C3800[27].draw = (EffectDraw)effectKind1BDraw;
     D_802C3800[27].event = (EffectEvent)effectKind1BReport;
     D_802C3800[3].update = (EffectUpdate)effectKind03Update;
     if (gameGetCurrentState()->mode != 8) {

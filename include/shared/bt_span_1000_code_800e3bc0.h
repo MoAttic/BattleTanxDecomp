@@ -8,7 +8,7 @@ extern void noopStub800E51B8(void);
 extern void noopStub800E5198(void);
 
 
-extern void unitHandlerEmptyA(void);
+extern void unitHandlerEmptyA(struct CombatUnit *unit, s32 event);
 
 
 extern void unitHandlerEmptyB(void);

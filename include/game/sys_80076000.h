@@ -1008,7 +1008,6 @@ void listNodeUnlink(ListNode *node);
 s32 aiOpSetObjective1(struct AiUnitContext *context);
 
 extern f32 D_80126038[];
-extern f32 D_80072C80;
 s32 areaIsClearAt(f32 x, f32 y, s32 sizeIndex);
 
 void gfxRelocateVertexCommands(Gfx *list, s32 count, s32 offset);
@@ -1440,8 +1439,8 @@ extern ViewMatrix D_auto_801C8F40[];
 extern ViewMatrix D_801C9058[];
 extern u16 D_801C9050[];
 
-extern s32 effectSpawnKind1B(s32 arg0, s32 arg1, s32 arg2, u16 arg3, PointZX *from, PointZX *to, s32 arg6,
-                          s32 arg7, s32 arg8);
+extern s32 effectSpawnKind1B(u8 team, s32 player, s32 sizeIndex, u16 heading, PointZX *from, PointZX *unused, void *builder,
+                             u8 returns, u8 variant);
 extern s32 effectSpawnKind1DMarker(PointZX *pos, s32 tag);
 
 extern f32 positionDistanceApprox(void *from, void *to);

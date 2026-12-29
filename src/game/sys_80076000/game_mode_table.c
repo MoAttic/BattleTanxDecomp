@@ -128,7 +128,7 @@ f32 *tableEntryOrNull8033B61C(s32 index) {
     return result;
 }
 
-u8 demoEventValueForKind(s32 kind)
+s32 demoEventValueForKind(s32 kind)
 {
     DemoEvent *event;
 

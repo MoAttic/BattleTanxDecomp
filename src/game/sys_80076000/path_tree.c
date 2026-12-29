@@ -934,7 +934,6 @@ u16 meshFindNearestCell(f32 *point) {
 
 #include "game/mapped_calls.h"
 
-#ifdef NON_MATCHING
 inline u16 meshCellFirstBlockedEdge(u16 cell) {
     s32 corners = meshTrianglesForCell(cell);
     u16 edge = 0;
@@ -955,10 +954,6 @@ inline u16 meshCellFirstBlockedEdge(u16 cell) {
 u16 meshCountOpenTrianglesNearPoint(f32 *point) {
     return meshCellFirstBlockedEdge(meshFindNearestCell(point));
 }
-#else
-INCLUDE_ASM("span_1000", meshCellFirstBlockedEdge);
-INCLUDE_ASM("span_1000", meshCountOpenTrianglesNearPoint);
-#endif
 
 #include "game/ai_commands.h"
 

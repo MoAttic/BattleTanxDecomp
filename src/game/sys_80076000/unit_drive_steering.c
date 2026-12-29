@@ -391,7 +391,6 @@ void targetSelectUnitWithPoint(TargetSelection *arg0, s16 arg1, s16 arg2) {
     arg0->target = 0;
 }
 
-#ifdef NON_MATCHING
 /* Aim a selection at the shot nearest to a unit, or clear it when there is none. */
 #define SELECTION_AIM_AT_SHOT(selection, seeker)                       \
     do {                                                               \
@@ -418,9 +417,6 @@ void targetSelectUnitWithPoint(TargetSelection *arg0, s16 arg1, s16 arg2) {
 void selectionSetNearestShot(TargetSelection *selection, s32 id) {
     SELECTION_AIM_AT_SHOT(selection, unitGetRecord((s16)id));
 }
-#else
-INCLUDE_ASM("span_1000", selectionSetNearestShot);
-#endif
 
 void targetSelectionReset(TargetSelection *selection) {
     selection->link = -1;

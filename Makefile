@@ -45,7 +45,7 @@ CPPFLAGS_ido_5_3 := -D__STDARG_IDO -D_LANGUAGE_C -DF3DEX_GBI
 CFLAGS_ido_5_3 := -c -G0 -non_shared -mips2 -O2
 CPPFLAGS_ido_7_1 := -D__STDARG_IDO -D_LANGUAGE_C -DF3DEX_GBI
 CFLAGS_ido_7_1 := -c -G0 -non_shared -mips2 -O2
-STAMPS := tools/abumas/.stamp $(TOOLCHAIN_gcc_2_7_2_kmc) $(TOOLCHAIN_gcc_2_8_1_sn64) $(TOOLCHAIN_ido_5_3) $(TOOLCHAIN_ido_7_1)
+STAMPS := tools/abumas/.stamp-v0.5.1 $(TOOLCHAIN_gcc_2_7_2_kmc) $(TOOLCHAIN_gcc_2_8_1_sn64) $(TOOLCHAIN_ido_5_3) $(TOOLCHAIN_ido_7_1)
 # Each toolchain's compile: the compiler writes assembly or an object from the preprocessed .i.
 COMPILE_gcc_2_7_2_kmc = $(CC_gcc_2_7_2_kmc) -quiet $(CFLAGS) $(@:.o=.i) -o $(@:.o=.s) && test -s $(@:.o=.s) && $(ABUMAS) asn64 --as $(AS_gcc_2_7_2_kmc) $(ASFLAGS) $(ASINC) $(@:.o=.s) -o $@
 # A jump table entry `.word .L12` holds its label's address less 0x80000000.
@@ -600,8 +600,8 @@ OMIT.src/sdk/libultra/code_801121e0.c := -O2
 FILE.src/sdk/libultra/code_8011eb90.c := ido_7_1
 FILE.src/sdk/libultra/code_8011ebb8.c := ido_7_1
 FILE.src/sdk/libultra/code_8011eca4.c := ido_7_1
-tools/abumas/.stamp:
-	$(Q)mkdir -p tools/abumas && curl -fsSL https://github.com/MoAttic/AbuMasN64/releases/download/v0.5.0/abumas-v0.5.0-linux-x86_64.tar.gz -o tools/abumas.tar.gz && echo 'ae0b8f048edcb904f58f820522c71d68782d10f5744fcb5f4021d6c8cac95954  tools/abumas.tar.gz' | sha256sum -c - >/dev/null && tar -xzf tools/abumas.tar.gz -C tools/abumas --strip-components=1 abumas-v0.5.0-linux-x86_64/abumas && rm -f tools/abumas.tar.gz && cd tools/abumas && printf '%s\n' '3753bff597e135907429ad7629594ba6729d8d38fedc092857d64aab6d6111ea  abumas' | sha256sum -c - >/dev/null && touch .stamp
+tools/abumas/.stamp-v0.5.1:
+	$(Q)mkdir -p tools/abumas && curl -fsSL https://github.com/MoAttic/AbuMasN64/releases/download/v0.5.1/abumas-v0.5.1-linux-x86_64.tar.gz -o tools/abumas.tar.gz && echo '037f01c94fc0cb505b4d160e47b15365f321db7adc3d7eab5adedf2ecadd8dd8  tools/abumas.tar.gz' | sha256sum -c - >/dev/null && tar -xzf tools/abumas.tar.gz -C tools/abumas --strip-components=1 abumas-v0.5.1-linux-x86_64/abumas && rm -f tools/abumas.tar.gz && cd tools/abumas && printf '%s\n' 'ad8d107fba3a6eb2311e6a4d06e86702b4008634a0221e851b053ba35b035c76  abumas' | sha256sum -c - >/dev/null && rm -f .stamp* && touch .stamp-v0.5.1
 
 tools/gcc-2.7.2-kmc/.stamp:
 	$(Q)mkdir -p tools/gcc-2.7.2-kmc && curl -fsSL https://github.com/decompals/mips-gcc-2.7.2/releases/download/main/gcc-2.7.2-linux.tar.gz -o tools/gcc-2.7.2-kmc.tar.gz && echo 'ff3e299c1d952c0a5cb39f7790a208d0c547cf93986eb5607f820c935cedc288  tools/gcc-2.7.2-kmc.tar.gz' | sha256sum -c - >/dev/null && tar -xzf tools/gcc-2.7.2-kmc.tar.gz -C tools/gcc-2.7.2-kmc cc1 && rm -f tools/gcc-2.7.2-kmc.tar.gz && cd tools/gcc-2.7.2-kmc && printf '%s\n' 'c4976e94ebf81d0ab1336f631fb752fbe6e0e0810e90a24da11e6ed1d5223b8a  cc1' | sha256sum -c - >/dev/null && touch .stamp

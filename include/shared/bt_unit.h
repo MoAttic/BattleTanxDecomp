@@ -184,7 +184,9 @@ typedef struct CombatUnit {
     s32 usedTick;
     s32 firedTick;
     s32 damagedTick;
-    u8 reserved4BC[0x14];
+    u8 reserved4BC[0x4];
+    f32 lastSpeed;
+    u8 reserved4C4[0xC];
     f32 railZ;
     f32 railX;
     f32 railDirZ;

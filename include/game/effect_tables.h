@@ -2,22 +2,22 @@
 #define GAME_EFFECT_TABLES_H
 
 #include <ultra64.h>
+#include "shared/bt_span_1000_code_8008b1f0.h"
 
-extern f32 D_80072C94;
-extern s32 D_80125FD8;
-extern s32 D_80126080;
+/* The four kinds of turrets, by their size. */
+extern s16 D_auto_80125FC0[4]; /* how far a ray goes */
+extern s16 D_auto_80125FC8[4]; /* how fast the turret turns */
+extern Vec3f D_auto_80125FD0[4]; /* the left barrel */
+extern s32 D_auto_80126000[4]; /* the model of the left barrel, before the right one, or 0 */
+extern f32 D_auto_80126018[4]; /* how far a shot pushes the barrel back */
+extern s32 D_auto_80126028[4]; /* the weapon */
+extern u32 D_auto_80126048[4]; /* one in how many shots ends the search for who hit it */
+extern s32 D_auto_80126058[4]; /* 1 when the time between two shots changes */
+
+extern f32 D_auto_80126068[5]; /* the time to the next shot, by shotIndex */
+extern f32 D_80126080[]; /* what stretches the time of a turret, by the boxes of its team */
 extern s32 D_801B4AA8;
-extern s32 D_auto_80072C24;
-extern s32 D_auto_80125FC0;
-extern s32 D_auto_80125FC8;
-extern s32 D_auto_80125FD0;
-extern s32 D_auto_80125FD4;
-extern s32 D_auto_80126028;
-extern s32 D_auto_80126048;
-extern s32 D_auto_80126058;
-extern s32 D_auto_80126068;
 
-s32 effectSpawnRay(AreaBox *, s16 *, f32, u16, void *, s32);
 s32 refCountGet(u8);
 s32 objectSetLinkIfEmpty(void *, void *);
 

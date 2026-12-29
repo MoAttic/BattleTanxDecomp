@@ -960,7 +960,6 @@ done:
     return -1;
 }
 
-#ifdef NON_MATCHING
 s32 gameStageRequestInit(s8 arg0, s32 arg1, s32 arg2, s16 arg3, u8 arg4, SavedPreset *arg5) {
     ((SavedSettings *)D_80134E78)->level = arg0;
     ((SavedSettings *)D_80134E78)->score = arg1;
@@ -974,15 +973,12 @@ s32 gameStageRequestInit(s8 arg0, s32 arg1, s32 arg2, s16 arg3, u8 arg4, SavedPr
     ((SavedSettings *)D_80134E78)->baseDefense = D_80134E67;
     ((SavedSettings *)D_80134E78)->unlimitedAmmo = D_80134E69;
     ((SavedSettings *)D_80134E78)->controllerPreset = arg4;
-    ((SavedSettings *)D_80134E78)->preset = *arg5;
+    ((SavedSettings *)D_80134E78)->preset = *arg5++;
     if (controllerPakFindSaveEntry()) {
         cartWaitCommandDone();
     }
     return 0;
 }
-#else
-INCLUDE_ASM("span_1000", gameStageRequestInit);
-#endif
 
 #include "game/sys_80076000.h"
 

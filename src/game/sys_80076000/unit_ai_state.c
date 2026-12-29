@@ -404,7 +404,7 @@ void unitHandleContactWithEffect(CombatUnit *unit, void *effect, s32 unused, f32
  * something calls it; what it was meant to do, if anything, is not in the image.
  */
 
-void unitHandlerEmptyA(void) {
+void unitHandlerEmptyA(CombatUnit *unit, s32 event) {
 }
 
               /* size 0x0 */

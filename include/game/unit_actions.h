@@ -16,7 +16,8 @@ struct PlayerRecord;
 
 void blockClear(struct Kinematics *motion);
 void unitDropRewardByKind(struct CombatUnit *unit, u32 kind);
-void unitUpdateDriveDemo(struct CombatUnit *arg0, void *arg1);
+struct DemoPose;
+void unitUpdateDriveDemo(struct CombatUnit *unit, struct DemoPose *pose);
 void effectKind1BExplode(struct EffectKind1B *effect);
 void valueSetter800A42BC(struct PlayerRecord *self, int value);
 struct CombatUnit *squadFindActiveUnit(struct PlayerRecord *squad);

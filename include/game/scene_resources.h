@@ -76,8 +76,8 @@ extern s16 D_auto_802D5AEC;
 extern s16 D_auto_802D5AEE;
 extern s16 D_auto_802D5AF2;
 extern s16 D_auto_802D5AF4;
-extern s32 D_auto_802D5B1E;
-extern s32 D_auto_802D5B32;
+extern s16 D_auto_802D5B1E[10];
+extern s16 D_auto_802D5B32[10];
 extern s16 D_auto_802D5B96;
 extern s16 D_auto_802D5B98;
 extern s16 D_auto_802D5B9A;
@@ -93,10 +93,10 @@ extern f64 D_auto_80072898;
 extern f32 D_auto_800728A0;
 extern f32 D_auto_800728A4;
 extern f32 D_auto_800728A8;
-extern s32 D_auto_802D5AF6;
-extern s32 D_auto_802D5B0A;
-extern s32 D_auto_802D5B46;
-extern s32 D_auto_802D5B5A;
-extern s32 D_auto_802D5B82;
+extern s16 D_auto_802D5AF6[10];
+extern s16 D_auto_802D5B0A[10];
+extern s16 D_auto_802D5B46[10];
+extern s16 D_auto_802D5B5A[10];
+extern s16 D_auto_802D5B82[10];
 
 #endif

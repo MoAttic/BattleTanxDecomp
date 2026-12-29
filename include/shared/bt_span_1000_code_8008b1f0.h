@@ -473,15 +473,20 @@ typedef struct EffectKind1B {
     u8 state;
     u8 team;
     u8 shotIndex;
-    u16 idHigh;
-    u16 player;
-    s32 sizeIndex;
+    s32 player;
+    u32 sizeIndex; /* which of the four kinds */
     u16 heading;
     PointZX point;
     s32 record;
-    s32 respawnTick;
+    s32 respawnTick; /* also the tick of the last shot */
     s16 remaining;
     s16 targetUnit;
+    u8 fadeIn; /* counts down from 255 while the turret appears */
+    u8 aimDelay; /* ticks to the next look for a clear shot */
+    u8 clearShot;
+    u8 variant;
+    s32 hitTick; /* when a hit from an unseen player came, or -1 */
+    u16 hitHeading; /* where that hit came from */
 } EffectKind1B;
 /* A bunker: the kind 0x14 effect of a player, the boxes it holds, the walls it lost and two corners of its place. */
 typedef struct PlayerStation {

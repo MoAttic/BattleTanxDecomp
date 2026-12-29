@@ -15,7 +15,6 @@ typedef void (*EffectUpdate)(void *, s32 *);
 typedef void (*EffectEvent)(void *, void *, s32, void *, void *);
 typedef void (*EffectDraw)(void *);
 
-extern u8 D_auto_800A0CE0[];
 extern u8 D_auto_800DD8B8[];
 extern u8 D_auto_800ECC10[];
 extern void queryObjectUpdateByKind();
@@ -50,7 +49,8 @@ extern void effectKind00Event();
 void objectReleaseChild(ShotEffect *arg0, s32 *arg1);
 void effectKind1ADraw(void *arg0);
 void effectShotReport(ShotEffect *effect, s32 arg1, u32 message, s32 arg3, PositionReport *report);
-extern void effectKind1BUpdate();
+void effectKind1BUpdate(EffectKind1B *effect, s32 *result);
+void effectKind1BDraw(EffectKind1B *effect);
 void effectKind1BReport(EffectKind1B *arg0, s32 arg1, u32 arg2, s32 arg3, PositionReport *arg4);
 int effectKind15Expire(EffectKind15 *, s32 *);
 void effectKind15Draw(EffectKind15 *node);

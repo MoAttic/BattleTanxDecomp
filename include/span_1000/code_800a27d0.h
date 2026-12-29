@@ -3,7 +3,9 @@
 #pragma once
 #include "shared/bt_camera.h"
 
-void effectKind1BReportByKind();
+#include "shared/bt_span_1000_code_8008b1f0.h"
+
+void effectKind1BReportByKind(EffectKind1B *effect, EffectContact *sender, HitReport *hit, s32 *result);
 void effectKind1BApplyPointDamage();
 void effectKind1BApplyImpact();
 

@@ -22,8 +22,8 @@ extern f32 D_802D8154;
 
 struct DriveCommand;
 struct CombatUnit;
-s32 unitUpdateDriveControl(struct CombatUnit *unit, struct DriveCommand *input, u8 locked);
-s32 unitUpdateDriveAuto(struct CombatUnit *unit, struct DriveCommand *input);
+void unitUpdateDriveControl(struct CombatUnit *unit, struct DriveCommand *input, s32 mode);
+void unitUpdateDriveAuto(struct CombatUnit *unit, struct DriveCommand *input);
 u16 unitHeadingFromMotionVector(struct CombatUnit *unit, Kinematics *motion);
 void unitHandleContactWithEffect(struct CombatUnit *unit, void *object, s32 kind, f32 *point);
 
