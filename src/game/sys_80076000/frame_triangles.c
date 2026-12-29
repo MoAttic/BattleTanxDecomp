@@ -79,7 +79,10 @@ void frameEmitTriangleOverlay(s32 arg0, s32 arg1, s32 arg2) {
 
 #include "game/mapped_data.h"
 
-/** Append one of the seven fixed display lists that set up the overlay for a menu background. */
+/**
+ * Append one of the seven fixed display lists that set up the overlay for a menu background.
+ * @param index which of the seven lists
+ */
 void menuAppendBackgroundList(u16 index) {
     FrameState *frame = frameGetState();
 

@@ -69,72 +69,46 @@ s32 controllerSystemInit(void) {
     return D_80126714;
 }
 
-#ifdef NON_MATCHING
 s32 pakReadReplyStatusB(OSPfs *);
 
+/**
+ * The thread that reads the controllers. It copies the last samples, reads new ones and counts down the pauses
+ * between rumble pulses.
+ * @param arg not read
+ */
 void controllerPollReadData(void *arg) {
-    OSPfs *var_s1;
-    s32 *var_s0;
-    s32 *var_s3;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
-    s32 temp_v0_4;
-    s32 temp_v0_5;
-    s32 var_s4;
+    s32 i;
 
-loop_1:
-    osRecvMesg((OSMesgQueue *) D_802DF5D0, &D_802E17A0, 1);
-    osRecvMesg((OSMesgQueue *) D_802DF5B0, &D_802E17A0, 1);
-    var_s4 = 0;
-    if (D_802E17D0 != 0) {
-        osContStartReadData((OSMesgQueue *) D_802DF360);
-        osRecvMesg((OSMesgQueue *) D_802DF360, NULL, 1);
-        bcopy(D_802E17D8, D_802E17B8, 24);
-        osContGetReadData((OSContPad *) D_802E17D8);
-        D_802E17D0 = 0;
-        var_s4 = 0;
-    }
-    var_s1 = D_802DF3A0;
-    var_s0 = D_802DF5A0;
-    var_s3 = D_802DF570;
-    do {
-        temp_v0 = *var_s3;
-        if (temp_v0 != 0) {
-            temp_v0_2 = temp_v0 - 1;
-            *var_s3 = temp_v0_2;
-            if (temp_v0_2 != 0) {
-                temp_v0_3 = *var_s0;
-                if (temp_v0_3 <= 0) {
-                    temp_v0_4 = temp_v0_3 + 1;
-                    *var_s0 = temp_v0_4;
-                    if (temp_v0_4 == 0) {
-                        pakReadReplyStatusB(var_s1);
-                        *var_s0 = D_802DF580[var_s4];
+    while (1) {
+        osRecvMesg((OSMesgQueue *)D_802DF5D0, &D_802E17A0, 1);
+        osRecvMesg((OSMesgQueue *)D_802DF5B0, &D_802E17A0, 1);
+        if (D_802E17D0 != 0) {
+            osContStartReadData((OSMesgQueue *)D_802DF360);
+            osRecvMesg((OSMesgQueue *)D_802DF360, NULL, 1);
+            *(PadSamples *)D_802E17B8 = *(PadSamples *)D_802E17D8;
+            osContGetReadData((OSContPad *)D_802E17D8);
+            D_802E17D0 = 0;
+        }
+        for (i = 0; i < 4; i++) {
+            if (D_802DF570[i] != 0) {
+                if (--D_802DF570[i] != 0) {
+                    if (D_802DF5A0[i] > 0) {
+                        if (--D_802DF5A0[i] == 0) {
+                            pakReadReplyStatusA(&D_802DF3A0[i]);
+                            D_802DF5A0[i] = D_802DF590[i];
+                        }
+                    } else if (++D_802DF5A0[i] == 0) {
+                        pakReadReplyStatusB(&D_802DF3A0[i]);
+                        D_802DF5A0[i] = D_802DF580[i];
                     }
                 } else {
-                    temp_v0_5 = temp_v0_3 - 1;
-                    *var_s0 = temp_v0_5;
-                    if (temp_v0_5 == 0) {
-                        pakReadReplyStatusA(var_s1);
-                        *var_s0 = D_802DF590[var_s4];
-                    }
+                    pakReadReplyStatusA(&D_802DF3A0[i]);
                 }
-            } else {
-                pakReadReplyStatusA(var_s1);
             }
         }
-        var_s1++;
-        var_s0++;
-        var_s4 += 1;
-        var_s3++;
-    } while (var_s4 < 4);
-    osSendMesg((OSMesgQueue *) D_802DF5B0, &D_802E17A0, 0);
-    goto loop_1;
+        osSendMesg((OSMesgQueue *)D_802DF5B0, &D_802E17A0, 0);
+    }
 }
-#else
-INCLUDE_ASM("span_1000", controllerPollReadData);
-#endif
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 void controllerSendWakeMessage(void)

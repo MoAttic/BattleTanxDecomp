@@ -164,6 +164,7 @@ FILE.src/sdk/libultra/code_80114520_801145d0.c := ido_7_1
 CFLAGS.src/sdk/libultra/code_80114520_801145d0.c := -O1
 OMIT.src/sdk/libultra/code_80114520_801145d0.c := -O2
 FILE.src/sdk/libultra/code_80114520_801147a0.c := ido_7_1
+FILE.src/sdk/libultra/code_80114520_80114858.c := ido_7_1
 FILE.src/sdk/libultra/code_801153b0.c := ido_7_1
 CFLAGS.src/sdk/libultra/code_801153b0.c := -O1
 OMIT.src/sdk/libultra/code_801153b0.c := -O2

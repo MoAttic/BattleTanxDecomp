@@ -531,8 +531,7 @@ void followSelectionInit(void *data, s16 index, s16 sourceId) {
     aiUnitRunPathStep(unit);
 }
 
-void *aiFindNearestPlayerUnit(s32 arg0, void *arg1, s32 arg2) {
-    PointZX *out = arg1;
+void *aiFindNearestPlayerUnit(s32 arg0, PointZX *out, s32 arg2) {
     PointZX from, center, delta;
     AiTeam *team;
     PlayerRecord *player = NULL;
@@ -557,8 +556,7 @@ void *aiFindNearestPlayerUnit(s32 arg0, void *arg1, s32 arg2) {
     }
     if (station == NULL) {
         if (out != NULL) {
-            out->z = 0.0f;
-            out->x = 0.0f;
+            out->x = out->z = 0.0f;
         }
         return station;
     }

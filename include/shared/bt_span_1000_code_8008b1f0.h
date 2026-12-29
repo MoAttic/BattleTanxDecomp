@@ -118,6 +118,14 @@ typedef struct EffectKind13 {
     s32 point;
 } EffectKind13;
 
+/* What an effect answers to a hit: what became of it, points it is worth, its owner and the heading it turns a shot to. */
+typedef struct EffectReply {
+    s32 code;
+    s32 value;
+    s32 owner;
+    s32 heading;
+} EffectReply;
+
 /* What a radius blast sends to each effect it reaches. */
 typedef struct BlastReport {
     PointZX center;

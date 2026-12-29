@@ -549,6 +549,8 @@ void playerAddKill(PlayerRecord *entity, s32 threshold) {
 /**
  * Rebuild the projection of every player that has a view, for a new far plane. The aspect follows the split of the
  * screen.
+ * @param arg0 the distance of the far plane
+ * @return nothing is returned, the type is only declared
  */
 s32 playerBuildPerspectiveMatrices(s32 arg0) {
     StageRecord *stage = gameGetCurrentState();

@@ -157,10 +157,12 @@ s32 effectSpawnKind14Station(u8 player, PointZX *point, void *unused, u8 *source
     return (s32)station;
 }
 
-#ifdef NON_MATCHING
 #include "shared/bt_span_1000_code_8008011c.h"
 
-
+/**
+ * Draw a box that stands on the ground in the color of its team. A box on a unit that went out of sight is released.
+ * @param arg0 the box
+ */
 void effectKind15Draw(void *arg0) {
     EffectKind15 *node = arg0;
     Vec3f position;
@@ -173,8 +175,8 @@ void effectKind15Draw(void *arg0) {
     case 0:
     case 2:
         position.x = node->point.x;
-        position.y = 0.0f;
         position.z = node->point.z;
+        position.y = 0.0f;
         scene = sceneGet();
         sprite = 95 - playerGetRecord(node->homePlayer)->team;
         if (gameGetCurrentState()->id == 16 && node->homePlayer != 0) {
@@ -197,9 +199,6 @@ void effectKind15Draw(void *arg0) {
         break;
     }
 }
-#else
-INCLUDE_ASM("span_1000", effectKind15Draw);
-#endif
 
 #include "shared/bt_span_1000_code_800a6864.h"
 #include "shared/bt_span_1000_code_8008b1f0.h"
@@ -275,85 +274,99 @@ int effectKind15Update(EffectKind15 *arg0) {
     effectNodeRelease(arg0, arg0->player);
 }
 
-#ifdef NON_MATCHING
-void effectNodeAwardAndRelease(void *arg0, void *arg1) {
-    PlayerRecord *temp_s1;
-    PlayerRecord *temp_s2;
-    PlayerRecord *temp_v0_2;
-    s32 temp_a0_2;
-    s32 temp_v1;
-    s32 temp_v1_2;
-    s32 var_a0;
-    u8 temp_a0;
-    void *temp_v0;
-    void *var_v0;
-    void *var_v1;
+/**
+ * Take a box out of the list of its bunker. The result is 0 when the list does not hold it.
+ * @param station the bunker
+ * @param box the box
+ * @return 1 when the box was in the list
+ */
+static inline s32 stationRemoveBox(PlayerStation *station, EffectKind15 *box) {
+    EffectKind15 *previous, *current;
 
-    if (!((*(u16 *)((u8 *)(arg0) + 0x14)) & 4) && ((playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 4)))->isAi != 0) || (unitIsState2(arg0) == 0))) {
-        temp_v1 = (*(s32 *)((u8 *)(arg1) + 0x10));
-        if (temp_v1 != 1) {
-            if (temp_v1 == 0) {
-                temp_s1 = playerGetRecord((u16) (*(u8 *)((u8 *)(arg1) + 0x14)));
-                temp_a0 = temp_s1->team;
-                if (playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 4)))->team != temp_a0) {
-                    refCountDecrement(temp_a0);
-                    temp_v1_2 = temp_s1->pointId;
-                    temp_v0 = (*(void **)((u8 *)(temp_v1_2) + 0x10));
-                    if (temp_v0 != arg1) {
-                        var_v1 = temp_v0;
-                        var_v0 = (*(void **)((u8 *)(var_v1) + 0x2C));
-                        if (var_v0 != NULL) {
-loop_11:
-                            if (var_v0 != arg1) {
-                                var_v1 = var_v0;
-                                var_v0 = (*(void **)((u8 *)(var_v1) + 0x2C));
-                                if (var_v0 != NULL) {
-                                    goto loop_11;
-                                }
-                            }
-                            if (var_v0 != NULL) {
-                                (*(void **)((u8 *)(var_v1) + 0x2C)) = (void *) (*(void **)((u8 *)(arg1) + 0x2C));
-                                goto block_15;
-                            }
-                        }
-                    } else {
-                        (*(void **)((u8 *)(temp_v1_2) + 0x10)) = (void *) (*(void **)((u8 *)(arg1) + 0x2C));
-                        goto block_15;
-                    }
+    if (station->head == box) {
+        station->head = box->next;
+        return 1;
+    }
+    previous = station->head;
+    current = previous->next;
+    while (current != NULL && current != box) {
+        previous = current;
+        current = previous->next;
+    }
+    if (current == NULL) {
+        return 0;
+    }
+    previous->next = box->next;
+    return 1;
+}
+
+/**
+ * A unit drives over a box: take the box from the bunker of another team and hand it to the unit, or bring it home.
+ * @param arg0 the unit that touches the box
+ * @param arg1 the box
+ */
+void effectNodeAwardAndRelease(void *arg0, void *arg1) {
+    CombatUnit *unit = arg0;
+    EffectKind15 *box = arg1;
+    PlayerRecord *owner, *player, *home;
+    PlayerStation *station;
+    EffectKind15 *previous, *current;
+
+    if ((unit->flags & 4) || (!playerGetRecord(unit->player)->isAi && unitIsState2(unit))) {
+        return;
+    }
+    if (box->state == 1) {
+        return;
+    }
+    if (box->state == 0) {
+        owner = playerGetRecord(box->holder);
+        if (playerGetRecord(unit->player)->team == owner->team) {
+            return;
+        }
+        refCountDecrement(owner->team);
+        station = (PlayerStation *)owner->pointId;
+        if (station->head == box) {
+            station->head = box->next;
+        } else {
+            previous = station->head;
+            current = previous->next;
+            while (current != NULL) {
+                if (current == box) {
+                    break;
                 }
-            } else {
-block_15:
-                temp_a0_2 = (*(s32 *)((u8 *)(arg1) + 0x18));
-                if (temp_a0_2 != -1) {
-                    spatialRecordRemove(temp_a0_2);
-                    (*(s32 *)((u8 *)(arg1) + 0x18)) = -1;
-                }
-                (*(s32 *)((u8 *)(arg1) + 0x10)) = 1;
-                (*(void **)((u8 *)(arg1) + 0x2C)) = (void *) (*(void **)((u8 *)(arg0) + 0x98));
-                (*(void **)((u8 *)(arg0) + 0x98)) = arg1;
-                temp_s2 = playerGetRecord((u16) (*(u8 *)((u8 *)(arg1) + 0xC)));
-                temp_v0_2 = playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 4)));
-                if (temp_s2->team != temp_v0_2->team) {
-                    playerShowTimedMessage(temp_s2, 4, 3.0f);
-                    playerRecordAddScore(temp_v0_2, 0x3E8);
-                }
-                var_a0 = 0x2F;
-                if ((gameStateModeIs3To6() != 0) && (temp_s2->type == 0) && (temp_v0_2->type != 0)) {
-                    var_a0 = 0x2E;
-                }
-                soundPlayEffectSlot(var_a0, 0);
-                playerShowTimedMessage(temp_v0_2, 0x23, 3.0f);
-                if (!((*(u16 *)((u8 *)(arg0) + 0x14)) & 0x100)) {
-                    temp_s2->progressFlags |= 1;
-                }
-                (*(s32 *)((u8 *)(arg1) + 0x28)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x504));
+                previous = current;
+                current = previous->next;
             }
+            if (current == NULL) {
+                return;
+            }
+            previous->next = box->next;
         }
     }
+    if (box->record != -1) {
+        spatialRecordRemove(box->record);
+        box->record = -1;
+    }
+    box->state = 1;
+    box->next = unit->carriedBoxes;
+    unit->carriedBoxes = box;
+    home = playerGetRecord(box->player);
+    player = playerGetRecord(unit->player);
+    if (home->team != player->team) {
+        playerShowTimedMessage(home, 4, 3.0f);
+        playerRecordAddScore(player, 1000);
+    }
+    if (gameStateModeIs3To6() && home->type == 0 && player->type != 0) {
+        soundPlayEffectSlot(0x2E, 0);
+    } else {
+        soundPlayEffectSlot(0x2F, 0);
+    }
+    playerShowTimedMessage(player, 0x23, 3.0f);
+    if (!(unit->flags & 0x100)) {
+        home->progressFlags |= 1;
+    }
+    box->carrier = (s32)unit->effect;
 }
-#else
-INCLUDE_ASM("span_1000", effectNodeAwardAndRelease);
-#endif
 #include "shared/bt_span_1000_code_800a6864.h"
 #include "shared/bt_span_1000_code_80091a60.h"
 #include "shared/bt_span_1000_code_8008b1f0.h"

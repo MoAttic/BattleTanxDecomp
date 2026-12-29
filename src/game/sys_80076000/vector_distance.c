@@ -169,7 +169,7 @@ s32 polygonCrossIsNegative(struct PolygonPoint *a, struct PolygonPoint *origin, 
 #ifdef NON_MATCHING
 s32 lineSegmentSideTest(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
     PointZX *a = arg0, *b = arg1, *c = arg2, *d = arg3, *out = arg4;
-    f32 run, first, second, offset, x;
+    f32 run, secondRun, first, second, offset, secondOffset, x, difference;
 
     run = b->x - a->x;
     if (run > 0.0f ? run < D_8007445C : -run < D_auto_80074460) {
@@ -177,25 +177,26 @@ s32 lineSegmentSideTest(void *arg0, void *arg1, void *arg2, void *arg3, void *ar
     } else {
         first = (b->z - a->z) / run;
     }
-    run = d->x - c->x;
-    if (run > 0.0f ? run < D_auto_80074468 : -run < D_auto_8007446C) {
+    secondRun = d->x - c->x;
+    if (secondRun > 0.0f ? secondRun < D_auto_80074468 : -secondRun < D_auto_8007446C) {
         second = D_auto_80074470;
     } else {
-        second = (d->z - c->z) / run;
+        second = (d->z - c->z) / secondRun;
     }
     offset = a->z - a->x * first;
+    secondOffset = c->z - c->x * second;
     if (first == second) {
-        if (offset == c->z - c->x * second) {
+        if (offset == secondOffset) {
             out->x = (a->x + b->x) / D_auto_80074474;
             out->z = (a->z + b->z) / D_auto_80074474;
             return 1;
         }
         return 0;
     }
-    run = first - second;
+    difference = first - second;
     x = 0.0f;
-    if (run != 0.0f) {
-        x = (first * x - offset) / run;
+    if (difference != 0.0f) {
+        x = (first * x - offset) / difference;
     }
     out->x = x;
     out->z = first * x + offset;

@@ -187,7 +187,11 @@ void aiOpBoostParameter1002(void *arg0, s32 arg1) {
 }
 
 #ifdef NON_MATCHING
-/** The effect as a turret, or NULL when it is none or of another kind. */
+/**
+ * The effect as a turret, or NULL when it is none or of another kind.
+ * @param effect the effect, or NULL
+ * @return the turret, or NULL
+ */
 static inline EffectKind1B *effectAsTurret(EffectHeader *effect) {
     if (effect == NULL) {
         return NULL;
@@ -301,19 +305,35 @@ void aiResetUnitPairings(s32 arg0, s32 arg1) {
 }
 
 #ifdef NON_MATCHING
-void aiFindClosestPairedUnit(s32 id) {
-    CombatUnit *unit = unitGetRecord((s16)id);
+/**
+ * The record of a pair of units.
+ * @param first the unit number that owns the pair
+ * @param second the other unit number
+ * @return the record, or NULL for a unit with itself
+ */
+static inline UnitPairing *pairingOf(s32 first, s32 second) {
+    if (first < second) {
+        return &D_8033AAE8[D_auto_8033B450[first][second]];
+    }
+    if (second < first) {
+        return &D_8033AAE8[D_auto_8033B450[second][first]];
+    }
+    return NULL;
+}
+
+void aiFindClosestPairedUnit(s16 id) {
+    CombatUnit *unit = unitGetRecord(id);
     AiGroup *group = &D_8033A980[playerGetRecord(unit->player)->team].own;
     f32 best = D_80074658;
-    u8 nearest = 0xFF;
+    s32 nearest = 0xFF;
     UnitPairing *pair;
     s32 i;
-    s16 other;
+    s32 other;
 
-    for (i = 0; i < group->unitCount; i++) {
-        other = group->unitIds[i];
-        if (other != (s16)id) {
-            pair = unitFindPairing(id, other);
+    for (i = 0; (u16)i < group->unitCount; i++) {
+        other = group->unitIds[(u16)i];
+        if (id != other) {
+            pair = pairingOf(id, other);
             if (pair->flags[0] && pair->value < best) {
                 best = pair->value;
                 nearest = other;

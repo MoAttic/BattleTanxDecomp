@@ -371,130 +371,95 @@ void *cameraEffectCreate(f32 x, f32 z, u16 angle, s8 mode, u8 index) {
 
 #ifdef NON_MATCHING
 #include "game/effect_drawing.h"
-void *controllerReadMirrored(u8);
 s32 pointInsideBounds(f32, f32);
 void *squadSetModesFromVisibility(PlayerRecord *, s32);
 f32 angleSin(u32);
 f32 angleCos(u32);
 
-void queryObjectUpdateByKind(QueryObject *arg0, s32 *arg1) {
-    s32 reply[4];
-    HitReport report;
-    f32 sp18[2];
-    SegmentHit hit;
-    PlayerRecord *temp_v0;
-    f32 temp_f0;
-    f32 temp_f14;
-    f32 temp_f20;
-    f32 temp_f2;
-    f32 var_f0;
-    f32 var_f0_2;
-    s32 temp_v1_2;
-    s32 var_s0_2;
-    s32 var_v1;
-    u16 temp_a0;
-    u8 temp_v1;
-    void *temp_s0;
-    void *temp_v0_2;
-    void *var_s0;
+#include "shared/bt_span_1000_code_80094704.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
+/** The unit a watching player takes over: the first active one in mode 2, or by the visibility rules. */
+#include "shared/bt_span_1000_code_80094704.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
+/**
+ * The unit a watching player takes over: the first active one in mode 2, or by the visibility rules.
+ * @param camera the camera
+ * @param mode 2 for the first active unit, 0 for the rules
+ * @return the unit, or NULL
+ */
+static inline CombatUnit *cameraPickUnit(CameraEffect *camera, s32 mode) {
+    if (gameGetCurrentState()->mode == 2) {
+        return squadFindActiveUnit(playerGetRecord(camera->index));
+    }
+    return squadSetModesFromVisibility((s16 *)playerGetRecord(camera->index), mode);
+}
 
-    temp_v1 = arg0->prefix[0xC];
-    switch (temp_v1) {
+void queryObjectUpdateByKind(QueryObject *arg0, s32 *arg1) {
+    CameraEffect *camera = (CameraEffect *)arg0;
+    PointZX end;
+    SegmentHit hit;
+    HitReport report;
+    EffectReply reply;
+    ButtonState *pad;
+    PlayerRecord *player;
+    CombatUnit *unit;
+    f32 speed, step;
+    s32 blocked;
+
+    switch ((u8)camera->mode) {
     case 0:
         if (D_8012578C != 7) {
-            (*(u16 *)((u8 *)(arg0) + 0xE)) = (u16) ((*(u16 *)((u8 *)(arg0) + 0xE)) + 0x200);
-            return;
+            camera->angle += 0x200;
         }
-        return;
+        break;
     case 3:
-        temp_s0 = controllerReadMirrored((*(u8 *)((u8 *)(arg0) + 0x18)));
-        temp_v0 = playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x18)));
-        if ((*(s32 *)((u8 *)(temp_s0) + 8)) & temp_v0->controlFlags[4]) {
-            if (gameGetCurrentState()->mode == 2U) {
-                var_s0 = squadFindActiveUnit(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x18))));
-            } else {
-                var_s0 = squadSetModesFromVisibility(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x18))), 2);
+        pad = controllerReadMirrored(camera->index);
+        player = playerGetRecord(camera->index);
+        if (((pad->pressed & player->controlFlags[4]) && (unit = cameraPickUnit(camera, 2)) != NULL)
+            || (camera->startTick + 30 < (s32)D_801B4AA8 && (unit = cameraPickUnit(camera, 0)) != NULL)) {
+            if (player->locked == 0 && !(unit->flags & 4)) {
+                unit->turretHeading = unit->hullHeading;
             }
-            if (var_s0 == NULL) {
-                goto block_15;
-            }
-            goto block_20;
-        }
-block_15:
-        if (((*(s32 *)((u8 *)(arg0) + 0x1C)) + 0x1E) < D_801B4AA8) {
-            if (gameGetCurrentState()->mode == 2U) {
-                var_s0 = squadFindActiveUnit(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x18))));
-            } else {
-                var_s0 = squadSetModesFromVisibility(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x18))), 0);
-            }
-            if (var_s0 != NULL) {
-block_20:
-                if ((temp_v0->locked == 0) && !((*(u16 *)((u8 *)(var_s0) + 0x14)) & 4)) {
-                    (*(f32 *)((u8 *)(var_s0) + 0x3FC)) = (f32) (*(f32 *)((u8 *)(var_s0) + 0x400));
-                }
-                cameraAttachEffect(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x18))), (*(s32 *)((u8 *)(var_s0) + 0x504)));
-                *arg1 = 2;
-                return;
-            }
+            cameraAttachEffect(playerGetRecord(camera->index), unit->effect);
+            *arg1 = 2;
         }
         break;
     case 2:
-        var_s0_2 = 0;
-        temp_v0_2 = controllerReadMirrored((*(u8 *)((u8 *)(arg0) + 0x18)));
-        temp_f2 = (f32) ((*(s8 *)((u8 *)(temp_v0_2) + 0)) * 0xA) * D_801257B0;
-        if (D_800710B8 <= temp_f2) {
-            var_v1 = (s32) (temp_f2 - D_800710B8) | 0x80000000;
-        } else {
-            var_v1 = (s32) temp_f2;
-        }
-        temp_a0 = (*(u16 *)((u8 *)(arg0) + 0xE)) - var_v1;
-        (*(u16 *)((u8 *)(arg0) + 0xE)) = temp_a0;
-        temp_f20 = (f32) (*(s8 *)((u8 *)(temp_v0_2) + 1)) * D_auto_800710BC * D_801257B0;
-        sp18[1] = (*(f32 *)((u8 *)(arg0) + 0x14)) + (temp_f20 * angleSin(temp_a0 & 0xFFFF));
-        temp_f14 = (*(f32 *)((u8 *)(arg0) + 0x10)) + (temp_f20 * angleCos((*(u16 *)((u8 *)(arg0) + 0xE))));
-        sp18[0] = temp_f14;
-        if (pointInsideBounds(sp18[1], temp_f14) != 0) {
-            if (spatialRayCast(arg0 + 0x10, &sp18[0], 1, &hit.object, -1) != 0) {
-                if (hit.object >= 4U) {
-                    reply[0] = (*(s32 *)((u8 *)(&D_80071074) + 0));
-                    reply[1] = (*(s32 *)((u8 *)(&D_80071074) + 4));
-                    reply[2] = (*(s32 *)((u8 *)(&D_80071074) + 8));
-                    reply[3] = (*(s32 *)((u8 *)(&D_80071074) + 0xC));
+        blocked = 0;
+        pad = controllerReadMirrored(camera->index);
+        camera->angle -= (u32)((s8)pad->stickX * 10 * D_801257B0);
+        speed = (s8)pad->stickY * D_auto_800710BC * D_801257B0;
+        end.x = camera->x + speed * angleSin(camera->angle);
+        end.z = camera->z + speed * angleCos(camera->angle);
+        if (pointInsideBounds(end.x, end.z)) {
+            if (spatialRayCast(&camera->z, &end.z, 1, &hit.object, -1)) {
+                if ((u32)hit.object < 4) {
+                    blocked = 1;
+                } else {
+                    reply = *(EffectReply *)D_80071074;
                     report.position.y = 0;
                     report.position.x = hit.x;
                     report.position.z = hit.z;
                     report.damage = 0;
-                    report.heading = (*(u16 *)((u8 *)(arg0) + 0xE));
-                    report.player = (s32) (*(u8 *)((u8 *)(arg0) + 0x18));
-                    temp_v1_2 = (*(s32 *)((u8 *)(hit.object) + 8));
-                    if (D_802C3804[temp_v1_2].callback != NULL) {
-                        D_802C3804[temp_v1_2].callback((QueryResult *) hit.object, arg0, 0, &report, reply);
+                    report.heading = camera->angle;
+                    report.player = camera->index;
+                    if (D_802C3804[((EffectHeader *)hit.object)->kind].callback != NULL) {
+                        D_802C3804[((EffectHeader *)hit.object)->kind].callback((QueryResult *)hit.object, (QueryObject *)camera, 0, &report, &reply);
                     }
-                    if (reply[0] == 0) {
-                        goto block_35;
+                    if (reply.code == 0) {
+                        blocked = 1;
                     }
-                } else {
-block_35:
-                    var_s0_2 = 1;
                 }
             }
-            if (var_s0_2 != 0) {
-                var_f0 = angleSin((*(u16 *)((u8 *)(arg0) + 0xE)));
-                if (temp_f20 > 0.0f) {
-                    var_f0 = -var_f0;
-                }
-                (*(f32 *)((u8 *)(arg0) + 0x14)) = (f32) (hit.x + var_f0);
-                temp_f0 = angleCos((*(u16 *)((u8 *)(arg0) + 0xE)));
-                if (!(temp_f20 > 0.0f)) {
-                    var_f0_2 = hit.z + temp_f0;
-                } else {
-                    var_f0_2 = hit.z + -temp_f0;
-                }
+            if (blocked) {
+                step = angleSin(camera->angle);
+                camera->x = hit.x + (speed > 0.0f ? -step : step);
+                step = angleCos(camera->angle);
+                camera->z = hit.z + (speed > 0.0f ? -step : step);
             } else {
-                (*(f32 *)((u8 *)(arg0) + 0x14)) = sp18[1];
-                var_f0_2 = sp18[0];
+                camera->x = end.x;
+                camera->z = end.z;
             }
-            (*(f32 *)((u8 *)(arg0) + 0x10)) = var_f0_2;
         }
         break;
     }

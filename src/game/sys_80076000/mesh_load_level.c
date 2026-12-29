@@ -63,7 +63,10 @@ void meshSelectCell(u16);
 s32 meshFindNearestCell(f32 *);
 void bufferClearBB8(void);
 
-/** Turn the offsets of a loaded navigation mesh into pointers and set where its memory ends. */
+/**
+ * Turn the offsets of a loaded navigation mesh into pointers and set where its memory ends.
+ * @param size the size of the memory the mesh stands in
+ */
 static inline void meshRelocate(u32 size) {
     NavigationMesh *mesh = D_80135834;
 
@@ -77,7 +80,12 @@ static inline void meshRelocate(u32 size) {
     mesh->enabled += (u32)mesh;
 }
 
-/** Load and unpack the navigation mesh of a level into the given memory. A level without one clears the mesh. */
+/**
+ * Load and unpack the navigation mesh of a level into the given memory. A level without one clears the mesh.
+ * @param size the size of the memory in bytes
+ * @param mesh the memory the mesh is loaded to
+ * @param index the level
+ */
 void meshLoadForLevel(u32 size, NavigationMesh *mesh, s32 index) {
     f32 origin[2];
     u32 length;

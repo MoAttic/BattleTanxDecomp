@@ -162,7 +162,12 @@ void objectReportPosition(ShotEffect *object, s32 arg1, s32 arg2, PositionReport
         report->z = object->position[2];
     }
 }
-/** The heading that points along a ground offset, or 0 for no offset. */
+/**
+ * The heading that points along a ground offset, or 0 for no offset.
+ * @param dx the offset along x
+ * @param dz the offset along z
+ * @return the heading in 1/65536 turns
+ */
 static inline s32 headingFromDelta(f32 dx, f32 dz) {
     if (dx != 0.0f || dz != 0.0f) {
         if (-dx < 0.0f) {
@@ -173,7 +178,13 @@ static inline s32 headingFromDelta(f32 dx, f32 dz) {
     return 0;
 }
 
-/** Detonate a mine once: free it and throw its debris away from the point that hit it. */
+/**
+ * Detonate a mine once: free it and throw its debris away from the point that hit it.
+ * @param arg0 the mine
+ * @param arg1 not read
+ * @param arg2 the point that hit it
+ * @param arg3 not read
+ */
 void effectDetonateSpawnDebris(ShotEffect *arg0, s32 arg1, s32 arg2, s32 arg3) {
     PointZX *point = (PointZX *)arg2;
     s32 heading;

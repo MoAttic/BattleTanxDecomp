@@ -6,7 +6,11 @@
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 
-/** Turn a fixed point matrix, whole parts first and fractions after them, into floats. */
+/**
+ * Turn a fixed point matrix, whole parts first and fractions after them, into floats.
+ * @param values the 4 by 4 float matrix to fill
+ * @param packed the fixed point matrix
+ */
 void matrixUnpackFixed(f32 *values, u32 *packed) {
     s32 i, j;
     u32 first, second;

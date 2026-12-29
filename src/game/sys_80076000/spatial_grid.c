@@ -994,7 +994,14 @@ void spatialRecordSetBounds(QueryRecord *record, s32 minZ, s32 maxZ, s32 minX, s
 }
 
 #ifdef NON_MATCHING
-/** Turn an offset by the heading of a box, unless the box is not turned. */
+/**
+ * Turn an offset by the heading of a box, unless the box is not turned.
+ * @param box the box
+ * @param dx the offset along x
+ * @param dz the offset along z
+ * @param localZ where the turned z goes
+ * @param localX where the turned x goes
+ */
 static inline void spatialRotateToBox(QueryBox *box, f32 dx, f32 dz, f32 *localZ, f32 *localX) {
     f32 sine, cosine, rotatedX, rotatedZ;
 

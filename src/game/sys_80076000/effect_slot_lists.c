@@ -142,39 +142,47 @@ void effectListsRecycle(void) {
 }
 
 #ifdef NON_MATCHING
+/**
+ * Move the effect a link holds to the front of another list.
+ * @param link the link that holds the effect
+ * @param list the head of the other list
+ */
+static inline void effectLinkMove(s16 *link, s16 *list) {
+    s16 id = *link;
+    s16 head;
+
+    *link = D_802C3A30[*link].header.next;
+    head = *list;
+    *list = id;
+    D_802C3A30[id].header.next = head;
+}
+
 void effectUpdateAllLists(s32 mode) {
     s16 *link;
-    s16 id;
     EffectSlot *slot;
-    s32 action;
+    u32 action;
 
     effectListsRecycle();
     link = &D_802C13F4;
     while (*link != -1) {
-        slot = &D_802C3A30[*link];
         action = 0;
-        if (!D_80125C44[mode][slot->header.kind]) {
-            link = &slot->header.next;
-            continue;
-        }
-        D_802C3800[slot->header.kind].update(slot, &action);
-        id = *link;
-        slot = &D_802C3A30[id];
-        switch (action) {
-        case 2:
-            slot->header.serial = 0;
-            *link = slot->header.next;
-            slot->header.next = D_802C13E0;
-            D_802C13E0 = id;
-            break;
-        case 1:
-            *link = slot->header.next;
-            slot->header.next = D_802C3A28;
-            D_802C3A28 = id;
-            break;
-        case 0:
-            link = &slot->header.next;
-            break;
+        if (D_80125C44[mode][D_802C3A30[*link].header.kind]) {
+            slot = &D_802C3A30[*link];
+            D_802C3800[slot->header.kind].update(slot, (s32 *)&action);
+            switch (action) {
+            case 2:
+                D_802C3A30[*link].header.serial = 0;
+                effectLinkMove(link, &D_802C13E0);
+                break;
+            case 1:
+                effectLinkMove(link, &D_802C3A28);
+                break;
+            case 0:
+                link = &D_802C3A30[*link].header.next;
+                break;
+            }
+        } else {
+            link = &D_802C3A30[*link].header.next;
         }
     }
     effectListsRecycle();

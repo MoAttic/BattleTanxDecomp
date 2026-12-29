@@ -62,6 +62,8 @@ s32 aiOpSetTimerRange(struct AiUnitContext *context) {
 }
 /**
  * Give a computer unit a special weapon or a shield by chance. The chance is a parameter or comes from the stage.
+ * @param context the AI context of the unit
+ * @param action the special weapon to give, 8 for a shield
  */
 void aiOpSpawnModeEffect(struct AiUnitContext *context, s32 action) {
     f32 chance;

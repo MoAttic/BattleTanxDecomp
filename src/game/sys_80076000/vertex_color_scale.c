@@ -43,9 +43,9 @@ void colorScaleClamped(u8 *arg0, f32 arg1) {
 INCLUDE_RODATA("span_1000", D_800716F8);
 INCLUDE_DATA("span_1000", D_800716FC);
 INCLUDE_RODATA("span_1000", D_80071700);
-#ifdef NON_MATCHING
 #include "game/mapped_data.h"
 
+#ifdef NON_MATCHING
 #include "shared/bt_span_1000_code_800f29f0.h"
 #include "game/view_transform.h"
 
@@ -583,10 +583,16 @@ s32 tableFindIndexByKeyA378(ResourceBank *handle, s32 key) {
     }
     return 0;
 }
-#ifdef NON_MATCHING
 #include "game/cart_boot.h"
 
-/** The place of a shared vertex block in the resource layout by its key, or 0. */
+void displayListScaleVertexColors(s32 *arg0, f32 arg1);
+
+/**
+ * The place of a shared vertex block in the resource layout by its key, or 0.
+ * @param src the resource bank
+ * @param key the key of the vertex block
+ * @return its index, or 0
+ */
 static inline s32 resourceFindShared(ResourceBank *src, s32 key) {
     ResourceLayout *layout = src->layout;
     s32 i;
@@ -599,6 +605,13 @@ static inline s32 resourceFindShared(ResourceBank *src, s32 key) {
     return 0;
 }
 
+/**
+ * Load the display list of a model part from the cartridge, point it at its shared vertices and scale its colors.
+ * @param src the resource bank
+ * @param dst the scene that takes the part
+ * @param index the part in the bank
+ * @return the slot of the part in the scene
+ */
 s32 modelLoadFromCart(ResourceBank *src, Scene *dst, s32 index) {
     ResourceLayout *cache = src->layout;
     s32 slot = cache->savedParts++;
@@ -620,9 +633,6 @@ s32 modelLoadFromCart(ResourceBank *src, Scene *dst, s32 index) {
     displayListScaleVertexColors((s32 *)&((Gfx *)dst->parts)[part->part], D_auto_80125C30);
     return slot;
 }
-#else
-INCLUDE_ASM("span_1000", modelLoadFromCart);
-#endif
 s32 sceneCopyEntryChain(ResourceBank *src, Scene *dst, s32 index)
 {
     s32 slot;

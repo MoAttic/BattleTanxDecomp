@@ -284,66 +284,77 @@ s32 effectSpawnKind0E(f32 *origin, u16 heading, u8 player, s32 owner) {
     return 0;
 }
 
-#ifdef NON_MATCHING
 #include "shared/bt_span_1000_code_8008b1f0.h"
 
 s32 soundStopSlot(s32);
 #include "game/world_data.h"
 
+/**
+ * Slow a rolling grenade by a part of its ground speed.
+ * @param effect the effect
+ * @param drag the part of the speed to lose
+ */
+static inline void grenadeSlow(EffectKind0E *effect, f32 drag) {
+    effect->velocity[0] -= effect->velocity[0] * drag;
+    effect->velocity[2] -= effect->velocity[2] * drag;
+}
+
+/**
+ * Move a rolling grenade one step: count down to the blast, fall, bounce off the ground and off walls, and lose
+ * speed.
+ * @param effect the grenade
+ * @param state gets 2 when it blows up
+ */
 void effectKind0EUpdate(EffectKind0E *effect, s32 *state) {
-    struct {
-        s32 owner;
-        f32 position[3], normal[2];
-    } hit;
-    f32 start[2], end[2], dot, drag;
-    f32 *pos = effect->pos;
-    f32 *v = effect->velocity;
+    Vec3f next;
+    PointZX start, end;
+    SegmentHit hit;
+    f32 dot;
 
     if (--effect->timer == 50) {
         effect->sound = soundPlayEffectSlot(20, 0);
     }
-    if (!effect->timer) {
+    if (effect->timer == 0) {
         value802C13F0Set(effect->player);
         soundStopSlot(effect->sound);
-        effectSpawnKind26((Vec3f *)pos, 8);
+        effectSpawnKind26((Vec3f *)effect->pos, 8);
         soundPlayEffectSlot(11, 0);
         *state = 2;
     }
     effect->angle += 0x800;
-    v[1] -= D_80074E78;
-    end[1] = pos[0] + v[0];
-    end[0] = pos[2] + v[2];
-    pos[1] += v[1];
-    if (pos[1] <= D_auto_80074E7C) {
-        v[1] = -v[1];
-        pos[1] = D_auto_80074E7C;
-        drag = D_auto_80074E80;
-        if (D_auto_80074E84 < v[1]) {
-            soundSetVolumeByNearestPlayer(26, pos[0], pos[2]);
+    effect->velocity[1] -= D_80074E78;
+    next.x = effect->pos[0] + effect->velocity[0];
+    next.z = effect->pos[2] + effect->velocity[2];
+    effect->pos[1] += effect->velocity[1];
+    if (effect->pos[1] <= D_auto_80074E7C) {
+        effect->velocity[1] = -effect->velocity[1];
+        effect->velocity[0] -= effect->velocity[0] * D_auto_80074E80;
+        effect->velocity[2] -= effect->velocity[2] * D_auto_80074E80;
+        effect->pos[1] = D_auto_80074E7C;
+        if (effect->velocity[1] > D_auto_80074E84) {
+            soundSetVolumeByNearestPlayer(26, effect->pos[0], effect->pos[2]);
         }
     } else {
-        drag = D_auto_80074E88;
+        effect->velocity[0] -= effect->velocity[0] * D_auto_80074E88;
+        effect->velocity[2] -= effect->velocity[2] * D_auto_80074E88;
     }
-    v[0] -= v[0] * drag;
-    v[2] -= v[2] * drag;
-    start[0] = pos[2];
-    start[1] = pos[0];
-    if (spatialRayCast(start, end, 16, &hit, effect->ignore)) {
-        dot = hit.normal[1] * -v[0] + hit.normal[0] * -v[2];
-        v[0] = 2.0f * (dot * hit.normal[1] + v[0]) - v[0];
-        v[2] = 2.0f * (dot * hit.normal[0] + v[2]) - v[2];
+    start.x = effect->pos[0];
+    start.z = effect->pos[2];
+    end.x = next.x;
+    end.z = next.z;
+    if (spatialRayCast(&start.z, &end.z, 16, &hit.object, effect->ignore)) {
+        dot = hit.normalX * -effect->velocity[0] + hit.normalZ * -effect->velocity[2];
+        effect->velocity[0] = (dot * hit.normalX + effect->velocity[0]) * 2.0f - effect->velocity[0];
+        effect->velocity[2] = (dot * hit.normalZ + effect->velocity[2]) * 2.0f - effect->velocity[2];
         effect->angle = -effect->angle;
         effect->ignore = -1;
-        v[0] -= v[0] * D_auto_80074E8C;
-        v[2] -= v[2] * D_auto_80074E8C;
+        effect->velocity[0] -= effect->velocity[0] * D_auto_80074E8C;
+        effect->velocity[2] -= effect->velocity[2] * D_auto_80074E8C;
     } else {
-        pos[0] = end[1];
-        pos[2] = end[0];
+        effect->pos[0] = next.x;
+        effect->pos[2] = next.z;
     }
 }
-#else
-INCLUDE_ASM("span_1000", effectKind0EUpdate);
-#endif
 void effectDrawRotatedModel(void *arg0) {
     f32 point[2];
     ViewMatrix matrix;

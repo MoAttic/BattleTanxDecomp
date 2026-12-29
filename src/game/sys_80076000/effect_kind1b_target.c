@@ -13,7 +13,10 @@ extern Vec3f D_80072CCC;
 #include "shared/bt_span_1000_code_80091a60.h"
 #include "shared/bt_unit.h"
 
-/** Pick the idle enemy unit nearest to a turret. A unit past 0.92 of the squared view distance does not count. */
+/**
+ * Pick the idle enemy unit nearest to a turret. A unit past 0.92 of the squared view distance does not count.
+ * @param arg0 the turret
+ */
 void effectKind1BFindIdleTarget(void *arg0) {
     EffectKind1B *effect = arg0;
     f32 dx, dz, distance;

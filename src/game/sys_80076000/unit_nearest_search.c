@@ -90,16 +90,15 @@ INCLUDE_ASM("span_1000", func_800E1D34);
 #include "shared/bt_span_1000_code_80091a60.h"
 #include "shared/bt_unit.h"
 
-f32 aiPathHistoryTrimByDistance(void *arg0, void *arg1, f32 *arg2) {
-    CombatUnit *unit = arg0;
-    FollowSelection *selection = arg1;
+f32 aiPathHistoryTrimByDistance(CombatUnit *unit, FollowSelection *selection, f32 *arg2) {
     U16HistoryQueue *history = (U16HistoryQueue *)unit->path;
     RouteProgress *route = &unit->route;
     s32 interrupted, moving, closing;
     s32 slot;
+    f32 result = 0.0f;
 
     if (unit->selection.mode == 0) {
-        return 0.0f;
+        return result;
     }
     interrupted = 0;
     if (selection->mode == 8) {
@@ -110,15 +109,15 @@ f32 aiPathHistoryTrimByDistance(void *arg0, void *arg1, f32 *arg2) {
         moving = 1;
     }
     closing = route->closing < 0.0f;
-    if (moving & (interrupted == 0)) {
+    if (moving && !interrupted) {
         if (closing) {
             route->approaching = 1;
             selection->target = (f32 *)route;
-            return 0.0f;
+            return result;
         }
         if (route->steering == 0 || route->distance > D_800744E0) {
             selection->target = (f32 *)route;
-            return 0.0f;
+            return result;
         }
     }
     if (interrupted) {
@@ -138,7 +137,7 @@ f32 aiPathHistoryTrimByDistance(void *arg0, void *arg1, f32 *arg2) {
             route->slot = (u32)(slot & 0xFFFF) / 3;
         }
     }
-    return 0.0f;
+    return result;
 }
 #else
 INCLUDE_ASM("span_1000", aiPathHistoryTrimByDistance);

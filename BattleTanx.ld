@@ -451,20 +451,6 @@ SECTIONS
         src/span_1000/data_80072908.c.o(.rodata.D_80072908 .rdata.D_80072908);
         . = MAX(., 0x1980);
         src/game/sys_80076000/unit_damage_events.c.o(.rodata .rdata);
-        . = MAX(., 0x1988);
-        src/span_1000/data_80072908.c.o(.rodata.D_80072988 .rdata.D_80072988);
-        . = MAX(., 0x1A40);
-        src/span_1000/data_80072908.c.o(.rodata.D_80072A40 .rdata.D_80072A40);
-        . = MAX(., 0x1A44);
-        src/span_1000/data_80072908.c.o(.data.D_80072A44);
-        . = MAX(., 0x1A48);
-        src/span_1000/data_80072a48.c.o(.rodata.D_80072A48 .rdata.D_80072A48);
-        . = MAX(., 0x1A68);
-        src/span_1000/data_80072a48.c.o(.rodata.D_80072A68 .rdata.D_80072A68);
-        . = MAX(., 0x1A7C);
-        src/span_1000/data_80072a48.c.o(.data.D_80072A7C);
-        . = MAX(., 0x1A80);
-        src/span_1000/data_80072a80.c.o(.rodata.D_80072A80 .rdata.D_80072A80);
         . = MAX(., 0x1A88);
         src/span_1000/data_80072a80.c.o(.rodata.D_80072A88 .rdata.D_80072A88);
         . = MAX(., 0x1A8C);
@@ -566,7 +552,7 @@ SECTIONS
         . = MAX(., 0x20D4);
         src/span_1000/data_800730b0.c.o(.data.D_800730D4);
         . = MAX(., 0x20E0);
-        src/span_1000/data_800730e0.c.o(.rodata.D_800730E0 .rdata.D_800730E0);
+        src/game/sys_80076000/frame_triangles.c.o(.rodata .rdata);
         . = MAX(., 0x20FC);
         src/game/sys_80076000/frame_alpha_dither.c.o(.rodata .rdata);
         . = MAX(., 0x210C);
@@ -1009,9 +995,7 @@ SECTIONS
         . = MAX(., 0x32D0);
         src/span_1000/data_80074268.c.o(.rodata.D_800742D0 .rdata.D_800742D0);
         . = MAX(., 0x32E0);
-        src/span_1000/data_80074268.c.o(.data.D_800742E0);
-        . = MAX(., 0x32E4);
-        src/span_1000/data_800742e4.c.o(.rodata.D_800742E4 .rdata.D_800742E4);
+        src/game/sys_80076000/index_screen.c.o(.rodata .rdata);
         . = MAX(., 0x3314);
         src/span_1000/data_800742e4.c.o(.rodata.D_80074314 .rdata.D_80074314);
         . = MAX(., 0x3320);
@@ -2012,7 +1996,6 @@ SECTIONS
         src/game/sys_80076000/frame_vertex_array.c.o(.rodata .rdata);
         . = MAX(., 0x39280);
         src/game/sys_80076000/frame_triangles.c.o(.text);
-        src/game/sys_80076000/frame_triangles.c.o(.rodata .rdata);
         . = MAX(., 0x39518);
         src/game/sys_80076000/frame_texture_load.c.o(.text);
         src/game/sys_80076000/frame_texture_load.c.o(.rodata .rdata);
@@ -2086,7 +2069,6 @@ SECTIONS
         src/game/sys_80076000/controller_setup_screen.c.o(.data.D_800D9074);
         . = MAX(., 0x68080);
         src/game/sys_80076000/index_screen.c.o(.text);
-        src/game/sys_80076000/index_screen.c.o(.rodata .rdata);
         . = MAX(., 0x6C798);
         src/game/sys_80076000/index_screen.c.o(.data.D_800DD798);
         . = MAX(., 0x6C970);

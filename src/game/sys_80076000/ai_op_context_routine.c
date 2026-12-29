@@ -59,7 +59,12 @@ INCLUDE_RODATA("span_1000", D_800746E0);
 INCLUDE_RODATA("span_1000", D_800746E8);
 INCLUDE_DATA("span_1000", D_800746EC);
 #ifdef NON_MATCHING
-/** Whether a unit stands about on the rail segment another unit follows. */
+/**
+ * Whether a unit stands about on the rail segment another unit follows.
+ * @param rail the unit that follows the rail
+ * @param unit the unit to test
+ * @return 1 when it stands on the segment
+ */
 static inline s32 unitStandsOnRail(CombatUnit *rail, CombatUnit *unit) {
     f32 start[2];
     f32 end[2];

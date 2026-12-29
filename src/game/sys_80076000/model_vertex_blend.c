@@ -812,6 +812,11 @@ void effectSequenceReport(void *arg0, EffectContact *sender, u32 event, void *ar
 #include "shared/bt_unit.h"
 
 
+/**
+ * Whether a collapsing object shows its last model. The first flag keeps one model back.
+ * @param effect the effect
+ * @return 1 at the last model
+ */
 static inline s32 sequenceAtLastStep(EffectKind09 *effect) {
     return (u8)effect->step == effect->stepCount - ((effect->flags & 1) ? 2 : 1);
 }

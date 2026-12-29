@@ -2659,7 +2659,13 @@ block_43:
 INCLUDE_ASM("span_1000", settingsScreenDraw);
 #endif
 
-/** Read the bytes between two cartridge addresses and return how many they are. */
+/**
+ * Read the bytes between two cartridge addresses and return how many they are.
+ * @param start the first cartridge byte
+ * @param end the byte after the last one
+ * @param dst where they go
+ * @return the number of bytes read
+ */
 static inline s32 loadRomSpan(u8 *start, u8 *end, u8 *dst) {
     s32 size = end - start;
 
@@ -2667,7 +2673,10 @@ static inline s32 loadRomSpan(u8 *start, u8 *end, u8 *dst) {
     return size;
 }
 
-/** Run the settings screen until it is left, then draw three more frames. The result is the next screen. */
+/**
+ * Run the settings screen until it is left, then draw three more frames. The result is the next screen.
+ * @return the number of the screen to show next
+ */
 s32 settingsScreenRun(void) {
     s32 size;
     s32 result;

@@ -376,45 +376,58 @@ void rectGetSortedCorners(QueryBox *rect, PointZX *out) {
         out[i].z = corners[(i + first) & 3].z;
     }
 }
-#ifdef NON_MATCHING
+/**
+ * Turn a ground point by a heading given as sine and cosine.
+ * @param in the point
+ * @param sine the sine
+ * @param cosine the cosine |
+ * @param out where the result goes
+ */
+static inline void rotatePoint(PointZX *in, f32 sine, f32 cosine, PointZX *out) {
+    out->x = cosine * in->x + sine * in->z;
+    out->z = -sine * in->x + cosine * in->z;
+}
 
+/**
+ * Sweep a turned box along an offset against another turned box, in the frame of the other one.
+ * @param body the moving box
+ * @param delta the offset, cut at the contact
+ * @param other the standing box
+ * @param arg3 where the contact goes
+ * @param arg4 where the normal goes
+ * @return 1 when they touch
+ */
 u8 spatialRayCastRectSweep(QueryBox *body, f32 *delta, QueryBox *other, s32 arg3, s32 arg4) {
     QueryBox rect;
-    PointZX corners[4];
     f64 bounds[4];
-    f32 local[2], normal[2];
-    f32 *out = (f32 *)arg4;
-    f32 x, z, c, s;
+    PointZX local, normal;
+    PointZX corners[4];
+    PointZX *out = (PointZX *)arg4;
+    f32 x, z, cosine, sine, turnCosine, turnSine;
 
     bounds[0] = other->minX;
     bounds[1] = other->maxX;
-    bounds[2] = other->maxZ;
     bounds[3] = other->minZ;
+    bounds[2] = other->maxZ;
     x = body->x - other->x;
     z = body->z - other->z;
-    c = angleCos((u16)other->heading);
-    s = angleSin((u16)other->heading);
-    rect.x = c * x - s * z;
-    rect.z = s * x + c * z;
+    turnCosine = angleCos((u16)other->heading);
+    turnSine = angleSin((u16)other->heading);
+    rect.x = turnCosine * x - turnSine * z;
+    rect.z = turnSine * x + turnCosine * z;
     rect.heading = body->heading - other->heading;
     rect.minX = body->minX;
     rect.maxX = body->maxX;
     rect.minZ = body->minZ;
     rect.maxZ = body->maxZ;
-    s = angleSin((u16)other->heading);
-    c = angleCos((u16)other->heading);
-    local[1] = c * delta[1] - s * delta[0];
-    local[0] = s * delta[1] + c * delta[0];
+    sine = angleSin((u16)other->heading);
+    cosine = angleCos((u16)other->heading);
+    rotatePoint((PointZX *)delta, -sine, cosine, &local);
     rectGetSortedCorners(&rect, corners);
-    if (!spatialSegmentRectIntersect(bounds, corners, local, (void *)arg3, normal)) {
-        return 0;
+    if (spatialSegmentRectIntersect(bounds, corners, (f32 *)&local, (void *)arg3, (f32 *)&normal)) {
+        rotatePoint(&local, sine, cosine, (PointZX *)delta);
+        rotatePoint(&normal, sine, cosine, out);
+        return 1;
     }
-    delta[1] = c * local[1] + s * local[0];
-    delta[0] = c * local[0] - s * local[1];
-    out[1] = c * normal[1] + s * normal[0];
-    out[0] = c * normal[0] - s * normal[1];
-    return 1;
+    return 0;
 }
-#else
-INCLUDE_ASM("span_1000", spatialRayCastRectSweep);
-#endif

@@ -333,7 +333,14 @@ void sceneDispatchViewZones(Scene *level)
 }
 
 #ifdef NON_MATCHING
-/** Whether a ground point is inside the view distance of a camera. */
+/**
+ * Whether a ground point is inside the view distance of a camera.
+ * @param px the ground z of the point
+ * @param py the ground x of the point
+ * @param x the ground z of the camera
+ * @param y the ground x of the camera
+ * @return 1 when it is inside
+ */
 static inline s32 viewReachesPoint(f32 px, f32 py, f32 x, f32 y) {
     f32 dy = y - py;
     f32 dx = x - px;

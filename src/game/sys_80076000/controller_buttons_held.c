@@ -109,7 +109,13 @@ s32 menuRepeatUpdate(s32 player, s32 ignoreCButtons) {
 INCLUDE_ASM("span_1000", menuRepeatUpdate);
 #endif
 
-/** Read one axis of a control preset: a stick axis past its dead zone, or the difference of two buttons. */
+/**
+ * Read one axis of a control preset: a stick axis past its dead zone, or the difference of two buttons.
+ * @param arg0 the resolved controller sample
+ * @param arg1 the button masks of the preset
+ * @param arg2 the entry of the preset
+ * @return the value of the axis
+ */
 f32 valueTableEntryDecode(void *arg0, s32 arg1, s32 arg2) {
     ButtonState *state = arg0;
     u32 mask = ((u32 *)arg1)[(u8)arg2];

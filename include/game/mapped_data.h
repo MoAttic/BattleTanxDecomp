@@ -38,7 +38,7 @@ extern Gfx D_auto_80126770[], D_auto_801267D8[], D_auto_80126838[];
 extern Gfx D_auto_801268A0[], D_auto_80126900[], D_auto_80126968[], D_auto_801269E0[];
 extern const char D_80074314[], D_80074320[];
 extern f32 D_800744B0;
-extern f32 D_80074658;
+extern const f32 D_80074658;
 
 extern s32 D_auto_010001E0;
 extern s32 D_auto_80000300;

@@ -424,11 +424,16 @@ void unitSpawnDebrisByType(void *data) {
     unit->health = -1;
 }
 
-#ifdef NON_MATCHING
 #include "game/contact_data.h"
 
-void effectKind00EventDamage(void *arg0, QueryObject *arg1, Vec3f *arg2, u32 *arg3) {
-    HitReport *hit = (HitReport *)arg2;
+/**
+ * Take the hit another effect gives a unit. A shield gets the hit in place of the unit.
+ * @param arg0 the contact of the unit
+ * @param arg1 the effect that hits
+ * @param hit the report of the hit
+ * @param arg3 gets what the hitting effect does next
+ */
+void effectKind00EventDamage(void *arg0, QueryObject *arg1, HitReport *hit, u32 *arg3) {
     u32 kind = ((EffectHeader *)arg1)->kind;
     CombatUnit *unit = ((EffectContact *)arg0)->unit;
     s32 player = hit->player;
@@ -484,8 +489,8 @@ void effectKind00EventDamage(void *arg0, QueryObject *arg1, Vec3f *arg2, u32 *ar
         break;
     case 15:
         unitTakeDamage(unit, hit->damage, ((EffectKind0C *)arg1)->player, hit->direct);
-        unit->pitchShock += D_auto_80072A3C;
-        unit->rollShock += D_auto_80072A3C;
+        unit->pitchShock += 5.0f;
+        unit->rollShock += 5.0f;
         *arg3 = 1;
         break;
     default:
@@ -495,9 +500,6 @@ void effectKind00EventDamage(void *arg0, QueryObject *arg1, Vec3f *arg2, u32 *ar
         break;
     }
 }
-#else
-INCLUDE_ASM("span_1000", effectKind00EventDamage);
-#endif
 
 void unitApplyDamageEvent(EffectKind00 *context, void *unused, BlastReport *event) {
     CombatUnit *unit = context->unit;
@@ -506,24 +508,31 @@ void unitApplyDamageEvent(EffectKind00 *context, void *unused, BlastReport *even
     unit->pitchShock += event->damage / 4;
     unit->rollShock += event->damage / 4;
 }
-/** Turn the view heading of a unit after its turret, by the shorter way around. */
+/**
+ * Turn the view heading of a unit after its turret, by the shorter way around.
+ * @param unit the combat unit
+ */
 static inline void unitTurnTurret(CombatUnit *unit) {
     f32 delta = unit->turretHeading - unit->viewHeading;
 
-    while (delta > D_80072A48) {
-        delta -= D_auto_80072A50;
+    while (delta > 180.0) {
+        delta -= 360.0;
     }
-    while (delta < D_auto_80072A58) {
-        delta += D_auto_80072A60;
+    while (delta < -180.0) {
+        delta += 360.0;
     }
     if (delta > 0.0f) {
         unit->viewHeading = unit->turretHeading - 0.0f;
-    } else if (delta < D_80072A40) {
+    } else if (delta < -0.0f) {
         unit->viewHeading = unit->turretHeading + 0.0f;
     }
 }
 
-/** The pitch and roll a unit shakes by, with no heading. */
+/**
+ * The pitch and roll a unit shakes by, with no heading.
+ * @param unit the combat unit
+ * @return the pitch, 0 and the roll
+ */
 static inline Vec3f unitTilt(CombatUnit *unit) {
     Vec3f tilt;
 
@@ -535,6 +544,10 @@ static inline Vec3f unitTilt(CombatUnit *unit) {
 
 /**
  * Build the matrix something attached to a unit follows: its body, its saved matrix, or its shaken turret view.
+ * @param arg0 the effect of the unit
+ * @param unused1 not read
+ * @param arg2 what to follow, 0 for the body, 1 for the saved matrix, 2 for the turret
+ * @param arg3 the matrix to fill
  */
 void unitBuildAttachMatrix(void *arg0, s32 unused1, s32 *arg2, f32 (*arg3)[4]) {
     CombatUnit *unit = ((EffectContact *)arg0)->unit;
@@ -564,8 +577,11 @@ void unitCheckValue1CPositive(EffectKind00 *object, s32 arg1, s32 arg2, s8 *resu
         object->blastTaken = 0;
     }
 }
-#ifdef NON_MATCHING
-/** The debris model of a unit by its kind. */
+/**
+ * The debris model of a unit by its kind.
+ * @param unit the combat unit
+ * @return the model number
+ */
 static inline s32 unitDebrisModel(CombatUnit *unit) {
     switch (unit->kind) {
     case 1:
@@ -577,6 +593,13 @@ static inline s32 unitDebrisModel(CombatUnit *unit) {
     }
 }
 
+/**
+ * Take a blast once: the damage falls from 100 at the center to 50 at 4000 units, and a killed unit bursts into
+ * debris.
+ * @param arg0 the contact of the unit
+ * @param unused1 not read
+ * @param arg2 the report of the blast
+ */
 void effectKind00EventBlast(void *arg0, s32 unused1, void *arg2) {
     EffectKind00 *effect = arg0;
     BlastReport *blast = arg2;
@@ -594,24 +617,21 @@ void effectKind00EventBlast(void *arg0, s32 unused1, void *arg2) {
             effect->blastTaken = 1;
             range = sqrtf(distance);
             damage = 50;
-            if (!(range > D_80072A68)) {
-                damage = (s32)((D_auto_80072A6C - range / D_80072A68) * D_auto_80072A70) + 50;
+            if (!(range > 4000.0f)) {
+                damage = (s32)((1.0f - range / 4000.0f) * 50.0f) + 50;
             }
             unitTakeDamage(unit, damage, blast->owner, 0);
             if (unit->health == 0) {
                 model = unitDebrisModel(unit);
-                effectSpawnModelDebrisAt(model, unit->position, 0, (u16)(u32)(unit->heading * D_auto_80072A74), 0,
+                effectSpawnModelDebrisAt(model, unit->position, 0, (u16)(u32)(unit->heading * (65536.0f / 360.0f)), 0,
                                          playerGetRecord(unit->player)->soundClass, 0);
                 unit->health = -1;
                 unitHandleKilled(unit, -1, 0);
             }
-            unit->pitchVelocity -= D_80072A80;
+            unit->pitchVelocity -= 6.0;
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", effectKind00EventBlast);
-#endif
 #include "shared/bt_menu_render.h"
 #include "shared/bt_unit.h"
 
