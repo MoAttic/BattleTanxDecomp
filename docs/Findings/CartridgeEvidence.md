@@ -74,23 +74,35 @@ Offsets are hexadecimal ROM offsets. For the main span, add `0x80070000` to get 
 
 ## Unmatched program data
 
-The report has two data segments, 158,384 bytes together. `ci/data_match.py` and the linked C files place 123,870 of them.
-The other 34,514 bytes are not counted and are not restated as raw bytes.
+The report has two data segments, 158,384 bytes together. `ci/data_match.py` and the linked C files place 155,676 of them.
+The other 2,708 bytes are not counted and are not restated as raw bytes.
 
-- `boot_data` is `0x80071040..0x80076000`, 20,416 bytes. 17,394 are placed and 3,022 are not.
+- `boot_data` is `0x80071040..0x80076000`, 20,416 bytes. 18,968 are placed and 1,448 are not.
   The `entry` code segment before it, `0x80071000..0x80071040`, is the boot stub the header entry point names.
   It is still included raw, so it counts as unmatched code.
-- `data` is `0x80125550..0x80147040`, 137,968 bytes. 106,476 are placed and 31,492 are not:
-
-- 30,252 bytes at `0x80139A24..0x80141050` render as RGBA16 sky pictures.
-  The register tracking scan in `ci/data_refs.py` finds no code reference into the range.
-  No word of the dump names it as a RAM or uncached address. The sine table before it ends where it starts.
-  Some words equal a ROM offset or physical address of the range by value. None is read as a pointer by known code.
-  The bytes are taken to be leftovers of the build, which is an inference from the absence of a reader.
-- The other 1,240 bytes are zero words, leftover text and small tables with no reader found.
+- `data` is `0x80125550..0x80147040`, 137,968 bytes. 136,708 are placed and 1,260 are not.
+- Two unused sky pictures are placed at `0x80139A48` and `0x8013D550`. Each is 128 by 59 RGBA16 texels, 15,104 bytes.
+  An end of display list command sits right before each. They render as a dark and a bright dusk sky.
+  No code reference, RAM address or uncached address of them is known, and their rows say so.
+  `ci/data_match.py` refuses such a row when the reference scan finds an instruction that reaches it.
+- Most open bytes are alignment holes. Many of them hold pieces of the document index described below.
+- The rest are small values and one table of six named AI actions at `0x801359F0` with no reader found.
 - An earlier scan kept a `lui` high half in a register after the register was overwritten.
   It gave 59 rows (367 bytes) inside the picture readers that do not exist. Those rows are removed,
   and `ci/data_match.py` now refuses a row whose cited instruction does not reach it.
+
+## Leftovers of a development PC
+
+The cartridge image was mastered over older data, which shows wherever the build wrote nothing.
+`ci/blobs.py` decodes and encodes 7,507,520 of the 7,507,904 blob bytes exactly. The last 384 are alignment holes.
+
+- `D7360..FEFFC` is a document search index of a PC. No game code reads it. `ci/blob_index.py` describes the format.
+- It holds sorted words and numbers with the files that contain them, property values, file records and a page directory.
+- The encoder works out the page headers, the runs over a page end and the fill. The result equals the dump.
+- The product that wrote the index is not identified.
+- `FEFFC..100000` is a copy of texture bytes that also sit at `6631CC`.
+- `7E76D0..7E7C50` is a level map between two maps of the second image table. No row of the table names it.
+- `2C19B0..2C3E50` is a set of four RGBA16 textures. No reader is known.
 
 <!-- cakeunbake:related:begin -->
 ---

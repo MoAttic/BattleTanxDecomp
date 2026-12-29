@@ -59,6 +59,9 @@ class Definitions(unittest.TestCase):
         text, size = made.definition(Layout(BASE + 4, "i4:4x2", 1, "x"))
         self.assertEqual(size, 4)
         self.assertIn("[2][2] = { { 0x0, 0x1 }, { 0x2, 0x3 } }", text)
+        text, size = made.definition(Layout(BASE + 4, "rgba16:2x2", 1, "x"))
+        self.assertEqual(size, 8)
+        self.assertIn("u16 data_80070104[2][2] = { { 0x1, 0x203 }, { 0x405, 0x607 } }", text)
         with self.assertRaises(ValueError):
             renderer(b"\x01\0").definition(Layout(BASE, "str", 1, "x"))
         self.assertEqual(renderer(b"a\r\n\0").definition(Layout(BASE, "str", 1, "x")),
@@ -119,6 +122,21 @@ class References(unittest.TestCase):
                     Layout(0x8013FFC0, "p", 1, "code at 0000100C takes its address")):
             with self.assertRaises(ValueError):
                 check([bad], {f"data_{bad.vram:08X}": 4}, found, b"")
+
+
+    def test_a_pointer_row_needs_a_word_that_holds_its_address(self):
+        rom = bytes(0x100) + struct.pack(">II", 0x80074000, 0x80074004)
+        row = Layout(0x80074000, "str", 1, f"the pointer at {BASE:08X} names it, printable and terminated")
+        check([row], {"data_80074000": 4}, {}, rom)
+        with self.assertRaises(ValueError):
+            check([Layout(0x80074004, "str", 1, row.evidence)], {"data_80074004": 4}, {}, rom)
+
+    def test_a_row_without_a_reader_is_refused_when_one_reaches_it(self):
+        found = code(*OVERWRITTEN)
+        evidence = "no reader is known, a whole picture"
+        check([Layout(0x8013FFC4, "u32", 1, evidence)], {"data_8013FFC4": 4}, found, b"")
+        with self.assertRaises(ValueError):
+            check([Layout(0x8013FFBC, "u32", 2, evidence)], {"data_8013FFBC": 8}, found, b"")
 
 
 # addiu a2,a2,0x1AA0; addiu t0,a2,32; loop: lw v0..a1,0..12(a2); addiu a2,a2,16; bne a2,t0; nop; lw v0,0(a2); jr ra

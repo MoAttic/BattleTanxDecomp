@@ -32,6 +32,8 @@ CALLER_SAVED = (*range(1, 16), 24, 25, 31)
 ACCESS_EVIDENCE = re.compile(r"every access \((\w+) at ([0-9A-F]{8})\) has this width$")
 ADDRESS_EVIDENCE = re.compile(r"code at ([0-9A-F]{8}) takes its address")
 COPY_EVIDENCE = re.compile(r"code at ([0-9A-F]{8}) takes its address and copies these (\d+) bytes$")
+POINTER_EVIDENCE = re.compile(r"the pointer at ([0-9A-F]{8}) names it")
+UNREAD_EVIDENCE = re.compile(r"no reader is known, ")
 ADDIU, LW, BNE = 0x09, 0x23, 0x05
 
 
@@ -159,6 +161,13 @@ def check(layouts, sizes, references, rom):
             pc = int(match[1], 16)
             if not any(address == layout.vram for address, _ in at.get(pc, [])):
                 raise ValueError(f"{layout.vram:08X}: {pc:08X} does not reach its address")
+        match = POINTER_EVIDENCE.match(layout.evidence)
+        if match and struct.unpack_from(">I", rom, int(match[1], 16) - VRAM_BASE)[0] != layout.vram:
+            raise ValueError(f"{layout.vram:08X}: the word at {match[1]} does not name it")
+        if UNREAD_EVIDENCE.match(layout.evidence):
+            reader = next((references[address][0][0] for address in inside if references.get(address)), None)
+            if reader is not None:
+                raise ValueError(f"{layout.vram:08X}: the row says it has no reader, {reader:08X} reaches it")
         match = COPY_EVIDENCE.match(layout.evidence)
         if match:
             offset = int(match[1], 16) - VRAM_BASE

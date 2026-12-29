@@ -33,7 +33,7 @@ SCALARS = {
     "u8": ("B", 1), "s8": ("b", 1), "u16": ("H", 2), "s16": ("h", 2), "u32": ("I", 4), "s32": ("i", 4),
     "f32": ("f", 4), "f64": ("d", 8), "u64": ("Q", 8),
 }
-IMAGE = re.compile(r"i4:(\d+)x(\d+)$")
+IMAGE = re.compile(r"(i4|rgba16):(\d+)x(\d+)$")
 STRING_BYTES = re.compile(rb"[ -~\n\r\t]*$")
 
 
@@ -189,10 +189,10 @@ class Renderer:
             size = 8 * layout.count
             return f"Gfx {name}[] = {{\n{display_list(self.rom[offset:offset + size])}}};\n", size
         if image:
-            width, height = int(image[1]), int(image[2])
-            row = width // 2
-            texels, size = self.array("u8", offset, [layout.count * height, row])
-            return f"u8 {name}[{layout.count * height}][{row}] = {texels};\n", size
+            width, height = int(image[2]), int(image[3])
+            texel, row = ("u8", width // 2) if image[1] == "i4" else ("u16", width)
+            texels, size = self.array(texel, offset, [layout.count * height, row])
+            return f"{texel} {name}[{layout.count * height}][{row}] = {texels};\n", size
         values, size = self.array(kind, offset, [layout.count])
         ctype = "void *" if kind == "p" else kind if kind in SCALARS else self.structs[kind][0]
         return f"{ctype} {name}[{layout.count}] = {values};\n", size

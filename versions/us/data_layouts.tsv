@@ -1,5 +1,6 @@
 vram	type	count	evidence
 80071070	f32	1	every access (lwc1 at 80077B1C) has this width
+80071074	u32	1	code at 80077CF8 takes its address
 80071078	u32	1	every access (lw at 80077D00) has this width
 8007107C	u32	1	every access (lw at 80077D04) has this width
 80071080	u32	1	every access (lw at 80077D14) has this width
@@ -111,6 +112,7 @@ vram	type	count	evidence
 80071A90	f32	1	every access (lwc1 at 8008CB98) has this width
 80071A98	f64	1	every access (ldc1 at 8008CBA8) has this width
 80071AA0	u32	17	code at 8008CDC4 takes its address and copies these 68 bytes
+80071AF0	u32	1	code at 8008D084 takes its address
 80071AF4	u32	1	every access (lw at 8008D08C) has this width
 80071AF8	u32	1	every access (lw at 8008D090) has this width
 80071AFC	u32	1	every access (lw at 8008D0A0) has this width
@@ -143,8 +145,10 @@ vram	type	count	evidence
 80071C58	f32	1	every access (lwc1 at 8008F2E0) has this width
 80071C5C	f32	1	every access (lwc1 at 8008F3E4) has this width
 80071C60	f32	1	every access (lwc1 at 8008F3F4) has this width
+80071C64	f32	1	code at 8008F5F4 takes its address
 80071C68	u32	1	every access (lw at 8008F5FC) has this width
 80071C6C	u32	1	every access (lw at 8008F600) has this width
+80071C70	f32	1	code at 8008F614 takes its address
 80071C74	u32	1	every access (lw at 8008F61C) has this width
 80071C78	u32	1	every access (lw at 8008F620) has this width
 80071C7C	f32	1	every access (lwc1 at 8008F6A0) has this width
@@ -164,6 +168,7 @@ vram	type	count	evidence
 80071CF0	f32	1	every access (lwc1 at 80090720) has this width
 80071D88	p	35	code at 80090C58 takes its address, each word is a code address
 80071E20	u32	17	code at 80090FA4 takes its address and copies these 68 bytes
+80071E64	f32	1	code at 80091114 takes its address
 80071E68	u32	1	every access (lw at 8009111C) has this width
 80071E6C	u32	1	every access (lw at 80091120) has this width
 80071E70	u32	1	every access (lw at 80091130) has this width
@@ -306,6 +311,7 @@ vram	type	count	evidence
 800723C0	p	20	code at 80099E14 takes its address, each word is a code address
 80072410	f32	1	every access (lwc1 at 80099E58) has this width
 80072414	f32	1	every access (lwc1 at 8009A00C) has this width
+80072498	u32	1	code at 8009ADD8 takes its address
 8007249C	u32	1	every access (lw at 8009ADE0) has this width
 800724A0	u32	1	every access (lw at 8009ADE4) has this width
 800724A4	u32	1	every access (lw at 8009ADF4) has this width
@@ -465,9 +471,7 @@ vram	type	count	evidence
 800727F0	f64	1	every access (ldc1 at 8009D400) has this width
 800727F8	f32	1	every access (lwc1 at 8009D438) has this width
 800727FC	f32	1	every access (lwc1 at 8009D448) has this width
-80072804	u32	1	every access (lw at 8009D6E4) has this width
-80072808	u32	1	every access (lw at 8009D6E8) has this width
-8007280C	u32	1	every access (lw at 8009D6EC) has this width
+80072800	f32	16	code at 8009D6DC takes its address, the copy loop runs to 80072840 (addiu at 8009D708)
 80072844	u32	16	code at 8009DA3C takes its address and copies these 64 bytes
 80072884	f32	1	every access (lwc1 at 8009D568) has this width
 80072888	f32	1	every access (lwc1 at 8009D658) has this width
@@ -599,6 +603,47 @@ vram	type	count	evidence
 80072E28	f32	1	every access (lwc1 at 800A5F40) has this width
 80072E2C	f32	1	every access (lwc1 at 800A5F70) has this width
 80072E30	f32	1	every access (lwc1 at 800A5F80) has this width
+80072E34	str	1	the pointer at 801261EC names it, printable and terminated
+80072E44	str	1	the pointer at 801261E8 names it, printable and terminated
+80072E58	str	1	the pointer at 801261E0 names it, printable and terminated
+80072E68	str	1	the pointer at 801261DC names it, printable and terminated
+80072E74	str	1	the pointer at 801261D8 names it, printable and terminated
+80072E7C	str	1	the pointer at 801261B8 names it, printable and terminated
+80072E8C	str	1	the pointer at 80126180 names it, printable and terminated
+80072E98	str	1	the pointer at 8012617C names it, printable and terminated
+80072EA8	str	1	the pointer at 80126178 names it, printable and terminated
+80072EB8	str	1	the pointer at 80126174 names it, printable and terminated
+80072EC0	str	1	the pointer at 80126170 names it, printable and terminated
+80072EC8	str	1	the pointer at 8012616C names it, printable and terminated
+80072ED4	str	1	the pointer at 80126168 names it, printable and terminated
+80072EE8	str	1	the pointer at 80126160 names it, printable and terminated
+80072EF4	str	1	the pointer at 8012615C names it, printable and terminated
+80072F04	str	1	the pointer at 80126158 names it, printable and terminated
+80072F14	str	1	the pointer at 8012627C names it, printable and terminated
+80072F20	str	1	the pointer at 80126278 names it, printable and terminated
+80072F30	str	1	the pointer at 80126274 names it, printable and terminated
+80072F40	str	1	the pointer at 80126270 names it, printable and terminated
+80072F48	str	1	the pointer at 80126258 names it, printable and terminated
+80072F54	str	1	the pointer at 80126254 names it, printable and terminated
+80072F60	str	1	the pointer at 80126250 names it, printable and terminated
+80072F64	str	1	the pointer at 8012624C names it, printable and terminated
+80072F70	str	1	the pointer at 80126248 names it, printable and terminated
+80072F7C	str	1	the pointer at 80126244 names it, printable and terminated
+80072F84	str	1	the pointer at 80126240 names it, printable and terminated
+80072F90	str	1	the pointer at 8012623C names it, printable and terminated
+80072F98	str	1	the pointer at 80126238 names it, printable and terminated
+80072FA0	str	1	the pointer at 80126234 names it, printable and terminated
+80072FB0	str	1	the pointer at 80126230 names it, printable and terminated
+80072FB8	str	1	the pointer at 8012622C names it, printable and terminated
+80072FC0	str	1	the pointer at 80126228 names it, printable and terminated
+80072FC8	str	1	the pointer at 80126224 names it, printable and terminated
+80072FD0	str	1	the pointer at 80126220 names it, printable and terminated
+80072FDC	str	1	the pointer at 8012621C names it, printable and terminated
+80072FE4	str	1	the pointer at 80126218 names it, printable and terminated
+80072FF0	str	1	the pointer at 801261FC names it, printable and terminated
+80072FFC	str	1	the pointer at 801261F8 names it, printable and terminated
+80073004	str	1	the pointer at 801261F4 names it, printable and terminated
+80073014	str	1	the pointer at 801261F0 names it, printable and terminated
 80073020	p	10	code at 800A64AC takes its address, each word is a code address
 80073050	f32	1	every access (lwc1 at 800A69C4) has this width
 80073054	u32	17	code at 800A6C80 takes its address and copies these 68 bytes
@@ -714,6 +759,16 @@ vram	type	count	evidence
 800735E8	f32	1	every access (lwc1 at 800C667C) has this width
 800735EC	f32	1	every access (lwc1 at 800C70FC) has this width
 800735F0	f32	1	every access (lwc1 at 800C7E6C) has this width
+80073600	str	1	the pointer at 80134AD0 names it, printable and terminated
+80073610	str	1	the pointer at 80134ACC names it, printable and terminated
+80073620	str	1	the pointer at 80134AC8 names it, printable and terminated
+80073630	str	1	the pointer at 80134AC4 names it, printable and terminated
+80073640	str	1	the pointer at 80134AC0 names it, printable and terminated
+80073650	str	1	the pointer at 80134ABC names it, printable and terminated
+8007365C	str	1	the pointer at 80134AB8 names it, printable and terminated
+8007366C	str	1	the pointer at 80134AB4 names it, printable and terminated
+8007367C	str	1	the pointer at 80134AB0 names it, printable and terminated
+8007368C	str	1	the pointer at 80134AAC names it, printable and terminated
 80073698	str	1	code at 800C95F4 takes its address, printable and terminated
 800736A0	str	1	code at 800C97FC takes its address, printable and terminated
 800736A8	str	1	code at 800CA16C takes its address, printable and terminated
@@ -856,6 +911,16 @@ vram	type	count	evidence
 80074044	f32	1	every access (lwc1 at 800D4780) has this width
 80074048	f32	1	every access (lwc1 at 800D48C0) has this width
 8007404C	f32	1	every access (lwc1 at 800D598C) has this width
+80074050	str	1	the pointer at 80135220 names it, printable and terminated
+80074054	str	1	the pointer at 8013521C names it, printable and terminated
+80074058	str	1	the pointer at 80135218 names it, printable and terminated
+80074064	str	1	the pointer at 80135214 names it, printable and terminated
+8007406C	str	1	the pointer at 80135210 names it, printable and terminated
+80074074	str	1	the pointer at 80135234 names it, printable and terminated
+8007407C	str	1	the pointer at 80135230 names it, printable and terminated
+80074088	str	1	the pointer at 8013522C names it, printable and terminated
+80074094	str	1	the pointer at 80135228 names it, printable and terminated
+800740A0	str	1	the pointer at 80135224 names it, printable and terminated
 800740AC	str	1	code at 800D7ACC takes its address, printable and terminated
 800740B4	str	1	code at 800D7B04 takes its address, printable and terminated
 800740C0	str	1	code at 800D7E58 takes its address, printable and terminated
@@ -882,6 +947,21 @@ vram	type	count	evidence
 80074194	f32	1	every access (lwc1 at 800DA264) has this width
 80074198	f32	1	every access (lwc1 at 800DA834) has this width
 8007419C	f32	1	every access (lwc1 at 800DAAA0) has this width
+800741A0	str	1	the pointer at 8013575C names it, printable and terminated
+800741B4	str	1	the pointer at 80135758 names it, printable and terminated
+800741BC	str	1	the pointer at 80135754 names it, printable and terminated
+800741C4	str	1	the pointer at 80135750 names it, printable and terminated
+800741D4	str	1	the pointer at 8013574C names it, printable and terminated
+800741E4	str	1	the pointer at 80135748 names it, printable and terminated
+800741EC	str	1	the pointer at 80135744 names it, printable and terminated
+800741F8	str	1	the pointer at 80135740 names it, printable and terminated
+80074208	str	1	the pointer at 8013573C names it, printable and terminated
+80074214	str	1	the pointer at 80135738 names it, printable and terminated
+80074220	str	1	the pointer at 80135734 names it, printable and terminated
+8007422C	str	1	the pointer at 80135730 names it, printable and terminated
+8007423C	str	1	the pointer at 8013572C names it, printable and terminated
+80074248	str	1	the pointer at 80135728 names it, printable and terminated
+80074258	str	1	the pointer at 80135724 names it, printable and terminated
 80074268	str	1	code at 800DBDF8 takes its address, printable and terminated
 80074270	str	1	code at 800DBE6C takes its address, printable and terminated
 80074278	str	1	code at 800DBF04 takes its address, printable and terminated
@@ -1199,6 +1279,7 @@ vram	type	count	evidence
 80074BF8	f32	1	every access (lwc1 at 800EF1E8) has this width
 80074BFC	f32	1	every access (lwc1 at 800EF1F8) has this width
 80074C00	f32	1	every access (lwc1 at 800EF230) has this width
+80074C10	u32	1	code at 800EF500 takes its address
 80074C14	u32	1	every access (lw at 800EF508) has this width
 80074C18	u32	1	every access (lw at 800EF50C) has this width
 80074C1C	u32	1	every access (lw at 800EF51C) has this width
@@ -1210,6 +1291,7 @@ vram	type	count	evidence
 80074D20	f64	1	every access (ldc1 at 800F0DF4) has this width
 80074D28	u32	16	code at 800F0E60 takes its address and copies these 64 bytes
 80074D68	u32	17	code at 800F0EA8 takes its address and copies these 68 bytes
+80074DAC	u32	1	code at 800F10F4 takes its address
 80074DB0	u32	1	every access (lw at 800F10FC) has this width
 80074DB4	u32	1	every access (lw at 800F1100) has this width
 80074DB8	u32	1	every access (lw at 800F1110) has this width
@@ -1327,6 +1409,53 @@ vram	type	count	evidence
 80075170	f32	1	every access (lwc1 at 80103F00) has this width
 80075174	f32	1	every access (lwc1 at 801045FC) has this width
 80075178	f32	1	every access (lwc1 at 80104E08) has this width
+8007517C	str	1	the pointer at 80142B40 names it, printable and terminated
+80075188	str	1	the pointer at 80142B34 names it, printable and terminated
+80075194	str	1	the pointer at 80142B28 names it, printable and terminated
+800751A4	str	1	the pointer at 80142B1C names it, printable and terminated
+800751B0	str	1	the pointer at 80142B10 names it, printable and terminated
+800751C0	str	1	the pointer at 80142B04 names it, printable and terminated
+800751D0	str	1	the pointer at 80142AF8 names it, printable and terminated
+800751D8	str	1	the pointer at 80142AEC names it, printable and terminated
+800751E4	str	1	the pointer at 80142AE0 names it, printable and terminated
+800751EC	str	1	the pointer at 80142AD4 names it, printable and terminated
+800751F8	str	1	the pointer at 80142AC8 names it, printable and terminated
+80075200	str	1	the pointer at 80142ABC names it, printable and terminated
+8007520C	str	1	the pointer at 80142AB0 names it, printable and terminated
+80075218	str	1	the pointer at 80142AA4 names it, printable and terminated
+80075228	str	1	the pointer at 80142A98 names it, printable and terminated
+80075234	str	1	the pointer at 80142A8C names it, printable and terminated
+80075244	str	1	the pointer at 80142A74 names it, printable and terminated
+80075254	str	1	the pointer at 80142A68 names it, printable and terminated
+80075264	str	1	the pointer at 80142A5C names it, printable and terminated
+80075274	str	1	the pointer at 80142A50 names it, printable and terminated
+80075284	str	1	the pointer at 80142A44 names it, printable and terminated
+80075294	str	1	the pointer at 80142A38 names it, printable and terminated
+800752A4	str	1	the pointer at 80142A2C names it, printable and terminated
+800752B4	str	1	the pointer at 80142A20 names it, printable and terminated
+800752C0	str	1	the pointer at 80142A14 names it, printable and terminated
+800752CC	str	1	the pointer at 80142A08 names it, printable and terminated
+800752D8	str	1	the pointer at 801429FC names it, printable and terminated
+800752E4	str	1	the pointer at 801429F0 names it, printable and terminated
+800752F4	str	1	the pointer at 801429E4 names it, printable and terminated
+80075304	str	1	the pointer at 801429D8 names it, printable and terminated
+8007530C	str	1	the pointer at 801429CC names it, printable and terminated
+80075320	str	1	the pointer at 801429C0 names it, printable and terminated
+8007532C	str	1	the pointer at 801429B4 names it, printable and terminated
+80075338	str	1	the pointer at 801429A8 names it, printable and terminated
+80075348	str	1	the pointer at 8014299C names it, printable and terminated
+8007535C	str	1	the pointer at 80142990 names it, printable and terminated
+8007536C	str	1	the pointer at 80142984 names it, printable and terminated
+8007537C	str	1	the pointer at 80142978 names it, printable and terminated
+80075388	str	1	the pointer at 8014296C names it, printable and terminated
+80075394	str	1	the pointer at 80142960 names it, printable and terminated
+800753A0	str	1	the pointer at 80142954 names it, printable and terminated
+800753AC	str	1	the pointer at 80142948 names it, printable and terminated
+800753BC	str	1	the pointer at 8014293C names it, printable and terminated
+800753CC	str	1	the pointer at 80142930 names it, printable and terminated
+800753E0	str	1	the pointer at 80142924 names it, printable and terminated
+800753F4	str	1	the pointer at 80142918 names it, printable and terminated
+80075404	str	1	the pointer at 8014290C names it, printable and terminated
 80075420	f32	1	every access (lwc1 at 801053B8) has this width
 80075424	str	1	code at 801059B4 takes its address, printable and terminated
 80075428	str	1	code at 801059D0 takes its address, printable and terminated
@@ -1440,17 +1569,19 @@ vram	type	count	evidence
 80075DD8	f64	1	every access (ldc1 at 8011EF24) has this width
 80075DE0	p	17	code at 8011F344 takes its address, each word is a code address
 80075E58	f64	1	every access (ldc1 at 80120640) has this width
+80075E60	f32	1	resamplerPull loads it with lwc1 at 8012065C
 80075E70	p	8	code at 80120E74 takes its address, each word is a code address
 80075E90	f64	1	every access (ldc1 at 80121030) has this width
 80075EA0	str	1	code at 80123050 takes its address, printable and terminated
 80075EA4	str	1	code at 80122E14 takes its address, printable and terminated
-80075EAC	u32	1	every access (lw at 80122EC8) has this width
+80075EAC	u32	6	formatRun indexes it by the place in the 5 flag characters and their end (lw at 80122EC8)
 80075EC4	p	52	code at 801227A0 takes its address, each word is a code address
-80075FA0	f64	1	every access (ldc1 at 80123BB0) has this width
+80075FA0	f64	9	formatFloatConversion multiplies by entry i for bit i of the exponent (ldc1 at 80123BB0), 9 powers of ten
 80075FE8	str	1	code at 80123AD0 takes its address, printable and terminated
 80075FEC	str	1	code at 80123AD8 takes its address, printable and terminated
+80075FF0	str	1	code at 80123444 takes its address, printable and terminated
 80075FF8	f64	1	every access (ldc1 at 80123CB4) has this width
-80125550	s32	16	the loop at 800766C8 walks 8 byte end and type pairs, the last end is FFFFFFFF
+80125550	s32	18	the loop at 800766C8 walks 8 byte end and type pairs, the last end is FFFFFFFF
 801255A0	f32	72	D_80126128 and D_80126140 point at these 12 records of 24 bytes, cameraRebuildViewMatrix reads 6 words of each
 801256C0	f32	6	cameraSetEyeOffset takes its address, cameraRebuildViewMatrix reads 6 words
 801256D8	f32	6	cameraSetTargetOffset takes its address, cameraRebuildViewMatrix reads 6 words
@@ -2228,6 +2359,10 @@ vram	type	count	evidence
 80139600	u8	4	effectDrawWall blends it with colorLerpRgba, 4 color bytes
 80139604	u8	4	effectDrawWall blends it with colorLerpRgba, 4 color bytes
 80139608	u8	4	effectDrawWall blends it with colorLerpRgba, 4 color bytes
+80139A40	gfx	1	no reader is known, an end command right before a picture
+80139A48	rgba16:128x59	1	no reader is known, an unused dark sky picture that fills the space between two end commands
+8013D548	gfx	1	no reader is known, an end command right before a picture
+8013D550	rgba16:128x59	1	no reader is known, an unused bright sky picture up to the next used symbol
 80141124	u8	4	colorLerpRgba reads 4 color bytes
 80141128	u8	4	colorLerpRgba reads 4 color bytes
 8014112C	u8	4	colorLerpRgba reads 4 color bytes
