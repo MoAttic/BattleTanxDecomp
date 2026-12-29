@@ -26,11 +26,4 @@ void audioPostEventType0D(u8 *arg0, s32 arg1);
 /* code_8011d6e0 */
 void audioVoiceRelease(void *arg0, void *arg1);
 
-/* code_8011e3f0 */
-void callbackSetupMixSources(int *arg0, int arg1, int arg2);
-void callbackSetupAuxPull(int *arg0, int arg1, int arg2);
-
-/* code_8011e3f0_8011e60c */
-void callbackSetupSource4(void *arg0, s32 arg1);
-
 #endif

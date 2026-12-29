@@ -352,12 +352,7 @@ sdk/libultra/code_8011db80.c	main	0x8011db80	0x8011dc00	code
 sdk/libultra/synth_driver.c	main	0x8011dc00	0x8011e2e0	code
 sdk/libultra/aux_source.c	main	0x8011e2e0	0x8011e310	code
 sdk/libultra/aux_pull.c	main	0x8011e310	0x8011e3f0	code
-sdk/libultra/code_8011e3f0.c	main	0x8011e3f0	0x8011e4dc	code
-sdk/libultra/code_8011e3f0_8011e4dc.c	main	0x8011e4dc	0x8011e564	code
-sdk/libultra/code_8011e3f0_8011e564.c	main	0x8011e564	0x8011e60c	code
-sdk/libultra/code_8011e3f0_8011e60c.c	main	0x8011e60c	0x8011e6b0	code
-sdk/libultra/filter_coefficients.c	main	0x8011e6b0	0x8011e750	code
-sdk/libultra/filter_taps.c	main	0x8011e750	0x8011eb90	code
+sdk/libultra/filter_setup.c	main	0x8011e3f0	0x8011eb90	code
 sdk/libultra/envelope_filter.c	main	0x8011eb90	0x8011f7f0	code
 sdk/libultra/code_8011f7f0.c	main	0x8011f7f0	0x8011f80c	code
 sdk/libultra/adpcm_decoder.c	main	0x8011f810	0x80120360	code
@@ -365,11 +360,7 @@ sdk/libultra/code_80120360.c	main	0x80120360	0x80120390	code
 sdk/libultra/mix_sources.c	main	0x80120390	0x801204b0	code
 sdk/libultra/resampler_parameter.c	main	0x801204b0	0x8012059c	code
 sdk/libultra/resample_pull.c	main	0x8012059c	0x801207b0	code
-sdk/libultra/code_801207b0.c	main	0x801207b0	0x80120858	code
-sdk/libultra/delay_filter.c	main	0x80120858	0x80120910	code
-sdk/libultra/delay_line.c	main	0x80120910	0x801210a4	code
-sdk/libultra/filter_input.c	main	0x801210a4	0x801210bc	code
-sdk/libultra/delay_mix.c	main	0x801210bc	0x80121400	code
+sdk/libultra/delay_line.c	main	0x801207b0	0x80121400	code
 sdk/libultra/code_80121400.c	main	0x80121400	0x80121434	code
 sdk/libultra/audio_save_stereo.c	main	0x80121434	0x801214c0	code
 sdk/libultra/audio_bus.c	main	0x801214c0	0x80121560	code
@@ -393,8 +384,8 @@ sdk/libultra/code_801222f0.c	main	0x801222f0	0x80122340	code
 sdk/libultra/vi_swap_context.c	main	0x80122340	0x801226a0	code
 sdk/libultra/osWritebackDCache.s	main	0x801226a0	0x80122720	code
 sdk/libgultra/osWritebackDCacheAll.s	main	0x80122720	0x80122750	code
-sdk/libultra/code_80122750.c	main	0x80122750	0x80123410	code
-sdk/libultra/code_80123410.c	main	0x80123410	0x80123ed0	code
+sdk/libultra/print_format.c	main	0x80122750	0x80123410	code
+sdk/libultra/print_float.c	main	0x80123410	0x80123ed0	code
 sdk/libultra/code_80123ed0.c	main	0x80123ed0	0x80124060	code
 sdk/libultra/code_80124060.c	main	0x80124060	0x80124300	code
 sdk/libultra/code_80124300.c	main	0x80124300	0x80124350	code

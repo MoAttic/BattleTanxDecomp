@@ -18,23 +18,23 @@ void formatIntegerDigits(FormatState *state, char code) {
     alphabet = (code == 'X') ? (const char *)D_80147024 : (const char *)D_80147010;
     base = (code == 'o') ? 8 : ((code != 'x' && code != 'X') ? 10 : 16);
     i = 24;
-    value = state->value;
-    if ((code == 'd' || code == 'i') && (s64)state->value < 0) {
+    value = state->value.whole;
+    if ((code == 'd' || code == 'i') && state->value.whole < 0) {
         value = -value;
     }
     if (value != 0 || state->precision != 0) {
         digits[--i] = alphabet[value % base];
     }
-    state->value = value / base;
-    while ((s64)state->value > 0 && i > 0) {
+    state->value.whole = value / base;
+    while (state->value.whole > 0 && i > 0) {
         Division64 division;
 
-        division = divideWithRemainder64(state->value, base);
-        state->value = division.quotient;
+        division = divideWithRemainder64(state->value.whole, base);
+        state->value.whole = division.quotient;
         digits[--i] = alphabet[division.remainder];
     }
     state->length = 24 - i;
-    byteCopyForward(state->buffer, (u8 *)digits + i, state->length);
+    byteCopyForward((u8 *)state->buffer, (u8 *)digits + i, state->length);
     if (state->length < state->precision) {
         state->leadingZeros = state->precision - state->length;
     }

@@ -131,11 +131,9 @@ typedef struct AudioHeap {
 
 Acmd *envelopePull(void *filter, s16 *output, s32 count, s32 time, Acmd *commands);
 int envelopeSetParameter(EnvelopeFilter *self, int cmd, void *arg);
-void filterDelayLineInit(FilterState *filter, void *config, void *heap);
 s32 audioBufferListAppend(AudioBufferList *list, s32 parameter, void *buffer);
 s32 filterSetInput(FilterState *filter, s32 parameter, void *value);
 
-extern f64 D_auto_80075E90;
 
 typedef struct {
     s16 type;

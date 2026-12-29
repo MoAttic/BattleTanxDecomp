@@ -102,11 +102,10 @@ omit = ["-O2"]
 [file."src/sdk/libultra/code_8011d1a0_8011d3dc.c"]
 toolchain = "ido-7.1"
 
-[file."src/sdk/libultra/code_8011e3f0.c"]
-toolchain = "ido-7.1"
-
-[file."src/sdk/libultra/code_8011e3f0_8011e564.c"]
-toolchain = "ido-7.1"
+[file."src/sdk/libultra/filter_setup.c"]
+toolchain = "ido-5.3"
+cflags = ["-O3"]
+omit = ["-O2"]
 
 [file."src/sdk/libultra/code_80121f10.c"]
 toolchain = "ido-7.1"
@@ -326,9 +325,9 @@ omit = ["-O2"]
 [file."src/sdk/libultra/code_8011d950.c"]
 toolchain = "ido-7.1"
 
-[file."src/sdk/libultra/filter_input.c"]
-toolchain = "ido-7.1"
-cflags = ["-O1"]
+[file."src/sdk/libultra/delay_line.c"]
+toolchain = "ido-5.3"
+cflags = ["-O3"]
 omit = ["-O2"]
 
 [file."src/sdk/libultra/code_80119240.c"]
@@ -485,14 +484,6 @@ toolchain = "ido-7.1"
 [file."src/sdk/libultra/code_8011d450.c"]
 toolchain = "ido-7.1"
 
-[file."src/sdk/libultra/code_8011e3f0_8011e60c.c"]
-toolchain = "ido-7.1"
-cflags = ["-O3"]
-omit = ["-O2"]
-
-[file."src/sdk/libultra/code_801207b0.c"]
-toolchain = "ido-7.1"
-
 [file."src/sdk/libultra/event_flush.c"]
 toolchain = "ido-7.1"
 
@@ -541,11 +532,6 @@ toolchain = "ido-7.1"
 
 [file."src/sdk/libultra/code_8011db80.c"]
 toolchain = "ido-7.1"
-
-[file."src/sdk/libultra/code_8011e3f0_8011e4dc.c"]
-toolchain = "ido-7.1"
-cflags = ["-O3"]
-omit = ["-O2"]
 
 [file."src/sdk/libultra/audio_copy.c"]
 toolchain = "ido-7.1"
@@ -819,11 +805,6 @@ toolchain = "ido-5.3"
 cflags = ["-O3"]
 omit = ["-O2"]
 
-[file."src/sdk/libultra/delay_filter.c"]
-toolchain = "ido-5.3"
-cflags = ["-O3"]
-omit = ["-O2"]
-
 [file."src/sdk/libultra/pak_count_references.c"]
 toolchain = "ido-5.3"
 cflags = ["-O1"]
@@ -860,6 +841,16 @@ cflags = ["-msplit-addresses", "-mfp32"]
 omit = ["-mfp64"]
 
 [file."src/sdk/libultra/adpcm_decoder.c"]
+toolchain = "ido-5.3"
+cflags = ["-O3"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/print_format.c"]
+toolchain = "ido-5.3"
+cflags = ["-O3"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/print_float.c"]
 toolchain = "ido-5.3"
 cflags = ["-O3"]
 omit = ["-O2"]

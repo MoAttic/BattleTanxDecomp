@@ -55,8 +55,8 @@ void synthDriverInitClient(AlSynth *synth, AlSynConfig *config) {
     AudioVoice *voice;
     AudioVoice *voices;
     AlHeap *heap = config->heap;
-    void *auxSources;
-    void *mainSources;
+    void **auxSources;
+    void **mainSources;
     SaveFilter *save;
     VoiceStart *updates;
     VoiceStart *update;
@@ -77,11 +77,11 @@ void synthDriverInitClient(AlSynth *synth, AlSynConfig *config) {
     synth->auxBus = audioHeapAllocate(0, 0, heap, 1, sizeof(AudioBus));
     synth->maxAuxBusses = 1;
     auxSources = audioHeapAllocate(0, 0, heap, config->maxPVoices, sizeof(void *));
-    callbackSetupAuxPull((int *)synth->auxBus, (int)auxSources, config->maxPVoices);
+    callbackSetupAuxPull((AudioBufferList *)synth->auxBus, auxSources, config->maxPVoices);
 
     synth->mainBus = audioHeapAllocate(0, 0, heap, 1, sizeof(AudioBufferList));
     mainSources = audioHeapAllocate(0, 0, heap, config->maxPVoices, sizeof(void *));
-    callbackSetupMixSources((int *)synth->mainBus, (int)mainSources, config->maxPVoices);
+    callbackSetupMixSources((AudioBufferList *)synth->mainBus, mainSources, config->maxPVoices);
 
     if (config->fxType != AL_FX_NONE) {
         audioBusInitFilter((AudioBusOwner *)synth, 0, config, heap);
@@ -101,11 +101,11 @@ void synthDriverInitClient(AlSynth *synth, AlSynConfig *config) {
         voice = &voices[i];
         audioLinkNode((struct ListNode *)voice, (struct ListNode *)&synth->pFreeList);
         voice->owner = 0;
-        callbackSetupSource0(&voice->decoder, (s32 (*)(void *))synth->dma, (s32)heap);
+        callbackSetupSource0(&voice->decoder, synth->dma, heap);
         adpcmDecoderSetParameter(&voice->decoder, AL_FILTER_SET_SOURCE, 0);
-        callbackSetupResampler((struct AudioFilter *)&voice->resampler, (s32)heap);
+        callbackSetupResampler(&voice->resampler, heap);
         resamplerSetParameter(&voice->resampler, AL_FILTER_SET_SOURCE, &voice->decoder);
-        callbackSetupSource4(&voice->envelope, (s32)heap);
+        callbackSetupSource4(&voice->envelope, heap);
         envelopeSetParameter(&voice->envelope, AL_FILTER_SET_SOURCE, &voice->resampler);
         audioAuxAddSource((AudioBufferList *)synth->auxBus, AL_FILTER_ADD_SOURCE, &voice->envelope);
         chain = (AudioSource *)&voice->envelope;

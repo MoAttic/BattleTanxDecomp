@@ -3,9 +3,22 @@
 
 #include <ultra64.h>
 
+/* What the characters between the percent sign and the width ask for. */
+enum {
+    FORMAT_SPACE = 1,
+    FORMAT_PLUS = 2,
+    FORMAT_LEFT = 4,
+    FORMAT_ALTERNATE = 8,
+    FORMAT_ZERO = 16
+};
+
+/* One field: its value, the size of each of its pieces in the order they are printed, and what the format asks for. */
 typedef struct {
-    u64 value;
-    u8 *buffer;
+    union {
+        s64 whole;
+        f64 real;
+    } value;
+    char *buffer;
     s32 prefix;
     s32 leadingZeros;
     s32 length;
@@ -19,13 +32,9 @@ typedef struct {
     u8 modifier;
 } FormatState;
 
-extern u8 D_80075FF0;
-extern s32 D_80075FA0;
-extern s32 D_80075FE8;
-extern f64 D_80075FF8;
-extern s32 D_auto_80075FEC;
-extern u8 D_80147010[], D_80147024[];
+/* Takes its own state, some characters and their count, and gives its next state, or null to stop. */
+typedef char *(*FormatOutput)(char *state, const char *text, u32 size);
 
-extern void noopStub80123978(void);
+extern u8 D_80147010[], D_80147024[];
 
 #endif

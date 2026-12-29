@@ -3,17 +3,13 @@
 
 #include <ultra64.h>
 
+#include "sdk/arguments.h"
 #include "sdk/format_data.h"
 
-/* code_80122750 */
-s32 formatRun(u8 *(*append)(u8 *, const u8 *, u32), u8 *out, const char *format, void *args);
-
-/* code_80123410 */
-void formatFloatConversion(void *arg0, u8 arg1);
-
-/* code_80124060 */
+s32 formatRun(FormatOutput append, char *out, const char *format, ArgumentList args);
+void formatFloatConversion(FormatState *state, char code);
 void formatIntegerDigits(FormatState *state, char code);
-
-extern int audioStringLength(unsigned char *s);
+int audioStringLength(unsigned char *s);
+const u8 *stringFindChar(const u8 *string, s32 value);
 
 #endif

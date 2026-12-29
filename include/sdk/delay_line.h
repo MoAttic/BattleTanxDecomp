@@ -3,45 +3,45 @@
 
 #include "sdk/filter_coefficients.h"
 
-f32 audioLfoStep(void *tap, s32 count);
+#include "sdk/resampler.h"
 
-typedef struct DelayResampler {
-    AudioFilter filter;
-    void *state;
-    f32 ratio;
-    s32 unity;
-    f32 fraction;
-    s32 flags;
-} DelayResampler;
+/* The settings of one tap of the delay line, eight for each tap. */
+enum {
+    DELAY_INPUT,
+    DELAY_OUTPUT,
+    DELAY_FEEDBACK,
+    DELAY_FEED_FORWARD,
+    DELAY_GAIN,
+    DELAY_RATE,
+    DELAY_DEPTH,
+    DELAY_CUTOFF
+};
 
+/* One tap: how far back it reads and writes, how it mixes, and the wave that bends its pitch. */
 typedef struct DelayTap {
-    s32 input, output;
+    u32 input, output;
     s16 feedForward, feedback, gain;
     f32 rate, phase;
     s32 offset;
     f32 depth;
     DelayFilter *filter;
-    DelayResampler *resampler;
+    Resampler *resampler;
 } DelayTap;
 
 typedef struct DelayLine {
     AudioSource *input;
-    void *(*pull)(struct DelayLine *, s32, s32, s32, Acmd *);
+    Acmd *(*pull)(void *, s16 *, s32, s32, Acmd *);
     s32 (*setFilterParameter)();
     s16 inputOffset, outputOffset;
     s32 type;
-    u32 start, cursor;
-    s32 length;
+    s16 *start, *cursor;
+    u32 length;
     DelayTap *taps;
     u8 count;
-    s32 (*setParameter)(struct DelayLine *, s32, s32 *);
+    s32 (*setParameter)(void *, s32, void *);
 } DelayLine;
 
-void *audioLowPassBuildCommands(void *filter, s32 destination, s32 count, void *commands);
-void *delayLineSaveRing(void *line, u32 address, s32 source, s32 count, void *commands);
-void *delayLineLoadRing(void *line, u32 address, s32 destination, s32 count, void *commands);
-void *delayLineReadTap(void *line, DelayTap *tap, s32 destination, s32 count, void *commands);
-s32 delayLineSetParameter(DelayLine *line, s32 parameter, s32 *value);
-void *delayLinePull(DelayLine *line, s32 buffer, s32 count, s32 offset, Acmd *commands);
+s32 delayLineSetParameter(void *filter, s32 parameter, void *value);
+Acmd *delayLinePull(void *filter, s16 *output, s32 count, s32 time, Acmd *commands);
 
 #endif

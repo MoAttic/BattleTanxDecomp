@@ -13,11 +13,6 @@ Division64 divideWithRemainder64(s64 numerator, s64 denominator) {
     }
     return result;
 }
-typedef struct {
-    s32 quotient;
-    s32 remainder;
-} Division32;
-
 Division32 divideWithRemainder32(s32 numerator, s32 denominator) {
     Division32 result;
 
