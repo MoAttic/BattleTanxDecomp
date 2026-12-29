@@ -25,7 +25,7 @@ struct FrameVertex;
  * @param duration length of the span, not zero
  * @return weight in 1/256 steps
  */
-s32 fadeParabolaWeight(s32 elapsed, s32 duration) {
+inline s32 fadeParabolaWeight(s32 elapsed, s32 duration) {
     s32 remaining = duration - elapsed;
 
     return ((duration * duration - remaining * remaining) << 8) / (duration * duration);
@@ -41,7 +41,7 @@ s32 fadeParabolaWeight(s32 elapsed, s32 duration) {
 
 
 
-void recordCopyUnk8UnkA(FrameVertex *src, FrameVertex *dst) {
+inline void recordCopyUnk8UnkA(FrameVertex *src, FrameVertex *dst) {
     unsigned short value;
 
     value = src->tc[0];
@@ -58,7 +58,7 @@ struct E;
 /* pairArrayCopy -- copies the pair of halfwords at 0x8 and 0xA from each of n 16-byte records to another array. */
 
 
-void pairArrayCopy(int n, FrameVertex *src, FrameVertex *dst) {
+inline void pairArrayCopy(int n, FrameVertex *src, FrameVertex *dst) {
     int i;
     for (i = 0; i < n; i++) {
         dst[i].tc[0] = src[i].tc[0];
@@ -66,30 +66,27 @@ void pairArrayCopy(int n, FrameVertex *src, FrameVertex *dst) {
     }
 }
 
-#ifdef NON_MATCHING
 #include "game/mapped_data.h"
 
-void displayListCopyVertexTexCoords(s32 *arg0, s32 arg1) {
-    VertexCommand *command;
-    FrameVertex *from;
-    FrameVertex *to;
-    s32 count, i;
+inline void displayListCopyVertexTexCoords(Gfx *from, Gfx *to) {
+    FrameVertex *vertices;
+    FrameVertex *copy;
+    s32 count;
+    s32 offset;
+    s32 i, k;
 
-    for (command = (VertexCommand *)arg0; *(u32 *)command != 0xB8000000; command++) {
-        if (command->op == 4) {
-            from = command->vertices;
-            count = command->count >> 10;
-            to = (FrameVertex *)(arg1 + ((s32)from - (s32)arg0));
-            for (i = 0; i < count; i++) {
-                to[i].tc[0] = from[i].tc[0];
-                to[i].tc[1] = from[i].tc[1];
+    for (i = 0; from[i].words.w0 != 0xB8000000; i++) {
+        if (*(u8 *)&from[i] == 4) {
+            vertices = (FrameVertex *)from[i].words.w1;
+            offset = (u8 *)vertices - (u8 *)from;
+            count = from[i].dma.len >> 10;
+            copy = (FrameVertex *)((u8 *)to + offset);
+            for (k = 0; k < count; k++) {
+                recordCopyUnk8UnkA(&vertices[k], &copy[k]);
             }
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", displayListCopyVertexTexCoords);
-#endif
 
 #include "game/sys_80076000.h"
 #include "shared/bt_records.h"
@@ -160,7 +157,7 @@ void modelBlendVertices(s32 weight, Gfx *start, Gfx *end, Gfx *output) {
 #else
 INCLUDE_ASM("span_1000", modelBlendVertices);
 #endif
-EffectKind13 *effectKind13Create(s32 model, s32 transform, s32 point)
+inline EffectKind13 *effectKind13Create(s32 model, s32 transform, s32 point)
 {
     EffectKind13 *effect;
 
@@ -186,7 +183,7 @@ int effectFinishReturn2(void *unused, int *out) {
 }
 
 void sceneStartEffectFromRecord(EffectKind13 *arg0) {
-    sceneDrawModelIfSphereVisible(sceneGet(), arg0->model, 0, arg0->transform, 6, 0, arg0->point, D_80071E90);
+    sceneDrawModelIfSphereVisible(sceneGet(), arg0->model, 0, arg0->transform, 6, 0, arg0->point, 150.0f);
 }
 
 EffectKind09 *effectSpawnKind09(s32 index, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, u16 heading, u8 flags)
@@ -253,7 +250,6 @@ EffectKind05 *effectSpawnKind05Sprite(s32 group, s32 arg1, s32 arg2, s32 arg3, s
     effect->explosive = arg9;
     return effect;
 }
-#ifdef NON_MATCHING
 static inline SceneModelRange *modelGroup(Scene *scene, s32 model) {
     SceneModelRef *ref = &scene->modelRefs[model];
 
@@ -267,7 +263,10 @@ void effectKind09Update(EffectKind09 *effect, s32 *result) {
     SceneModelRange *current;
     SceneModelRange *start;
     SceneModelRange *end;
-    s32 model;
+    SceneModelRef *refs;
+    SceneModelRef *shownRef;
+    SceneModelRef *next;
+    SceneModelRef *last;
     s32 i;
     s32 left;
     SceneModelPart *from;
@@ -307,10 +306,13 @@ void effectKind09Update(EffectKind09 *effect, s32 *result) {
     scene = sceneGet();
     object = &scene->objects[effect->object];
     models = &scene->objectModels[object->alternateModel];
-    model = models->first + (u8)effect->step;
-    current = modelGroup(scene, object->model);
-    start = modelGroup(scene, model);
-    end = &scene->modelGroups[scene->modelRefs[model + 1].first];
+    refs = scene->modelRefs;
+    shownRef = &refs[object->model];
+    next = &refs[models->first + (u8)effect->step];
+    last = &refs[models->first + (u8)effect->step + 1];
+    current = &scene->modelGroups[shownRef->first];
+    start = &scene->modelGroups[next->first];
+    end = &scene->modelGroups[last->first];
     if (current->count != start->count || current->count != end->count) {
         return;
     }
@@ -348,9 +350,6 @@ void effectKind09Update(EffectKind09 *effect, s32 *result) {
         object->kind = 0x1C;
     }
 }
-#else
-INCLUDE_ASM("span_1000", effectKind09Update);
-#endif
 
 #include <ultra64.h>
 #include "shared/bt_player.h"
@@ -371,7 +370,7 @@ void effectScaleExtents(QueryBox *effect)
 {
     f32 scale;
 
-    scale = D_80071E9C;
+    scale = 1.2f;
     effect->minX = (s32)(effect->minX * scale);
     effect->maxX = (s32)(effect->maxX * scale);
     effect->minZ = (s32)(effect->minZ * scale);
@@ -390,11 +389,11 @@ void objectQueryRunCallbacks(QueryObject *object) {
     int i;
     float scaledBox3, scaledBox4, scaledBox5, scaledBox6, scaledBox7;
     work.box = D_803B8254[object->index].box;
-    scaledBox3 = work.box.minX * D_80071EA0;
-    scaledBox4 = work.box.maxX * D_80071EA0;
-    scaledBox5 = work.box.minZ * D_80071EA0;
-    scaledBox6 = work.box.maxZ * D_80071EA0;
-    scaledBox7 = work.box.radius * D_80071EA0;
+    scaledBox3 = work.box.minX * 1.2f;
+    scaledBox4 = work.box.maxX * 1.2f;
+    scaledBox5 = work.box.minZ * 1.2f;
+    scaledBox6 = work.box.maxZ * 1.2f;
+    scaledBox7 = work.box.radius * 1.2f;
     work.box.minX = (int)scaledBox3;
     work.box.maxX = (int)scaledBox4;
     work.box.minZ = (int)scaledBox5;
@@ -408,315 +407,246 @@ void objectQueryRunCallbacks(QueryObject *object) {
     }
 }
 
-#ifdef NON_MATCHING
-s32 effectSpawnKind10(s16, s32, s32, s16, s32, s32, s32, s32, s32);
-s32 meshDisableKind(u8);
 #include "game/contact_data.h"
-
-void effectKind05Update(QueryObject *arg0, s32 *arg1) {
-    EffectKind2BParams params;
-    s32 *sp5C;
-    void *sp64;
-    u16 sp6E;
-    Scene *temp_v0_12;
-    Scene *temp_v0_13;
-    Scene *temp_v0_14;
-    Scene *temp_v0_5;
-    SceneModelPart *temp_a1_3;
-    SceneModelPart *temp_a2_2;
-    SceneModelPart *temp_a3;
-    SceneModelPart *temp_a3_2;
-    SceneModelPart *temp_t0;
-    SceneModelPart *temp_t0_3;
-    SpatialRecord *temp_v0_8;
-    EffectKind2B *temp_a0_3;
-    EffectKind2B *temp_v0_10;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f24;
-    f32 temp_f26;
-    f32 temp_f2;
-    f32 temp_f2_2;
-    f32 temp_f2_3;
-    f64 temp_f20;
-    f64 temp_f22;
-    s16 temp_a0;
-    s16 temp_a0_2;
-    s32 *temp_t0_2;
-    s32 *var_a3;
-    s32 temp_s0;
-    s32 temp_s3;
-    s32 temp_s4;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v0_4;
-    s32 temp_v0_6;
-    s32 var_a2;
-    s32 var_s0;
-    s32 var_s0_2;
-    s32 var_s0_3;
-    s32 var_v0_2;
-    s8 temp_v0_11;
-    u16 temp_v0_7;
-    u32 temp_a1_4;
-    u32 temp_v1;
-    u32 temp_v1_3;
-    u8 *temp_fp;
-    u8 temp_a0_5;
-    u8 temp_a2;
-    u8 temp_s6;
-    u8 temp_v1_4;
-    u8 temp_v1_5;
-    u8 var_a0;
-    void *temp_a0_4;
-    void *temp_a0_6;
-    void *temp_a1;
-    void *temp_a1_2;
-    void *temp_s0_2;
-    void *temp_s0_3;
-    void *temp_s2;
-    void *temp_s2_2;
-    void *temp_s2_3;
-    void *temp_s2_4;
-    void *temp_s4_2;
-    void *temp_s7;
-    void *temp_v0_3;
-    void *temp_v0_9;
-    void *temp_v1_2;
-    void *var_a0_2;
-    void *var_a1;
-    void *var_v0;
-
-    sp5C = arg1;
-    if (arg0->prefix[0xC] & 1) {
-        temp_v0 = arg0->index * 0x28;
-        var_s0 = 0;
-        temp_s4 = *(&D_803B8254->box.x + temp_v0) - D_803B8238;
-        temp_s3 = *(&D_auto_803B8258 + temp_v0) - D_803B823C;
-        temp_v0_2 = gameModeGet();
-        if (temp_v0_2 > 0) {
-            temp_f22 = 1000000.0;
-            temp_f20 = 1.0;
-            temp_f26 = 1.0f;
-            temp_f24 = 1.5f;
-            do {
-                temp_a0 = playerGetRecord(var_s0 & 0xFFFF)->selectedUnit;
-                if (temp_a0 != 0xFF) {
-                    temp_v0_3 = unitGetRecord(temp_a0);
-                    temp_f2 = (f32) temp_s4 - (*(f32 *)((u8 *)(temp_v0_3) + 0x24));
-                    temp_f0 = (f32) temp_s3 - (*(f32 *)((u8 *)(temp_v0_3) + 0x2C));
-                    temp_f2_2 = (f32) ((f64) ((temp_f2 * temp_f2) + (temp_f0 * temp_f0)) / temp_f22);
-                    if ((f64) temp_f2_2 < temp_f20) {
-                        temp_f2_3 = (temp_f26 - temp_f2_2) * temp_f24;
-                        unitClampValues3E0And3E4(temp_v0_3, temp_f2_3, temp_f2_3);
-                    }
-                }
-                var_s0 += 1;
-            } while ((var_s0 & 0xFFFF) < temp_v0_2);
-        }
-        temp_a0_2 = (*(u16 *)((u8 *)(arg0) + 0x10)) + 1;
-        temp_v0_4 = 0x3C - temp_a0_2;
-        (*(u16 *)((u8 *)(arg0) + 0x10)) = (u16) temp_a0_2;
-        sp6E = (u16) ((s32) ((0xE10 - (temp_v0_4 * temp_v0_4)) << 8) / 3600);
-        temp_v0_5 = sceneGet();
-        temp_a1 = (void *)temp_v0_5->modelRefs;
-        temp_a2 = arg0->prefix[0xE];
-        temp_s2 = temp_v0_5->objects + ((*(s16 *)((u8 *)(arg0) + 0x14)) * 0x58);
-        temp_s4_2 = (void *)temp_v0_5->objectModels + ((*(s16 *)((u8 *)(temp_s2) + 0x52)) * 4);
-        temp_v0_6 = ((*(u16 *)((u8 *)(temp_s4_2) + 2)) + temp_a2) * 0xC;
-        temp_a1_2 = (void *)temp_v0_5->modelGroups;
-        temp_fp = temp_a1_2 + ((*(u16 *)((u8 *)((temp_a1 + ((*(u16 *)((u8 *)(temp_s2) + 0x54)) * 0xC))) + 2)) * 4);
-        temp_s7 = temp_a1_2 + ((*(u16 *)((u8 *)((temp_v0_6 + temp_a1)) + 0xE)) * 4);
-        sp64 = temp_a1_2 + ((*(u16 *)((u8 *)((temp_a1 + temp_v0_6)) + 2)) * 4);
-        temp_s6 = (*(u8 *)((u8 *)(temp_fp) + 0));
-        if ((s16) (*(u16 *)((u8 *)(arg0) + 0x10)) == 1) {
-            if (temp_a2 == 0) {
-                objectQueryRunCallbacks(arg0);
-            }
-            temp_v1 = (*(u32 *)((u8 *)(temp_s2) + 4));
-            switch (temp_v1) {
-            case 11:
-                var_a0 = *D_801260A4;
-block_21:
-                temp_v1_2 = playerGetRecord((u16) var_a0)->pointId;
-                if (temp_v1_2 != NULL) {
-                    (*(s32 *)((u8 *)(temp_v1_2) + 0x18)) = (s32) ((*(s32 *)((u8 *)(temp_v1_2) + 0x18)) + 1);
-                }
-                break;
-            case 12:
-                var_a0 = D_auto_801260A5;
-                goto block_21;
-            case 13:
-                var_a0 = D_auto_801260A6;
-                goto block_21;
-            case 14:
-                var_a0 = D_auto_801260A7;
-                goto block_21;
-            }
-            (*(s8 *)((u8 *)(temp_s2) + 1)) = 1;
-            temp_a0_3 = (*(EffectKind2B **)((u8 *)(arg0) + 0x1C));
-            if (temp_a0_3 != NULL) {
-                if ((*(s32 *)((u8 *)(temp_a0_3) + 4)) == (*(s32 *)((u8 *)(arg0) + 0x20))) {
-                    unitCancelValue1C(temp_a0_3, 0);
-                }
-                (*(EffectKind2B **)((u8 *)(arg0) + 0x1C)) = NULL;
-            }
-            if (((u8) arg0->prefix[0xE] == ((u8) arg0->prefix[0xD] - 2)) && ((s32) (*(u8 *)((u8 *)(arg0) + 0xC)) & 0x0C000000)) {
-                temp_s0 = ((*(u16 *)((u8 *)(temp_s4_2) + 2)) + (*(u8 *)((u8 *)(temp_s4_2) + 0))) - 1;
-                var_v0 = effectAllocate(0U, 0x13, 0x18);
-                if (var_v0 == NULL) {
-                    var_v0 = NULL;
-                } else {
-                    (*(s32 *)((u8 *)(var_v0) + 0xC)) = temp_s0;
-                    (*(void **)((u8 *)(var_v0) + 0x10)) = (void *) (temp_s2 + 8);
-                    (*(void **)((u8 *)(var_v0) + 0x14)) = (void *) (temp_s2 + 0x48);
-                }
-                (*(void **)((u8 *)(arg0) + 0x24)) = var_v0;
-            }
-            var_s0_2 = 0;
-            if (temp_s6 != 0) {
-                do {
-                    temp_a1_3 = temp_v0_5->modelParts;
-                    temp_a3 = &temp_a1_3[(*(u16 *)((u8 *)(temp_s7) + 2)) + var_s0_2];
-                    temp_t0 = &temp_a1_3[(*(u16 *)((u8 *)(temp_fp) + 2)) + var_s0_2];
-                    temp_t0->frame = temp_a3->frame;
-                    temp_t0->animation = temp_a3->animation;
-                    temp_a0_4 = temp_v0_5->parts;
-                    temp_t0_2 = (temp_a3->part * 8) + temp_a0_4;
-                    if (*temp_t0_2 != 0xB8000000) {
-                        var_a3 = temp_t0_2;
-                        do {
-                            if ((*(u8 *)((u8 *)(var_a3) + 0)) == 4) {
-                                var_a0_2 = (*(void **)((u8 *)(var_a3) + 4));
-                                var_a2 = 0;
-                                temp_v1_3 = (u16) (*(u16 *)((u8 *)(var_a3) + 2)) >> 0xA;
-                                if (temp_v1_3 != 0) {
-                                    var_a1 = (temp_t0->part * 8) + temp_a0_4 + ((u8 *)var_a0_2 - (u8 *)temp_t0_2);
-                                    do {
-                                        (*(u16 *)((u8 *)(var_a1) + 8)) = (u16) (*(u16 *)((u8 *)(var_a0_2) + 8));
-                                        temp_v0_7 = (*(u16 *)((u8 *)(var_a0_2) + 0xA));
-                                        var_a2 += 1;
-                                        var_a0_2 += 0x10;
-                                        (*(u16 *)((u8 *)(var_a1) + 0xA)) = temp_v0_7;
-                                        var_a1 += 0x10;
-                                    } while (var_a2 < (s32) temp_v1_3);
-                                }
-                            }
-                            var_a3 += 8;
-                        } while (*var_a3 != 0xB8000000);
-                    }
-                    var_s0_2 += 1;
-                } while (var_s0_2 < (s32) temp_s6);
-            }
-            if (!((u8) arg0->prefix[0xC] & 0x10)) {
-                temp_v0_8 = &D_803B8248[arg0->index];
-                pointInitLoop(*temp_v0_8);
-                soundSetVolumeByNearestPlayer(0, (*(f32 *)((u8 *)(temp_s2) + 0x4C)), (*(f32 *)((u8 *)(temp_s2) + 0x48)));
-            }
-        }
-        var_s0_3 = 0;
-        if (temp_s6 != 0) {
-            do {
-                temp_a2_2 = temp_v0_5->modelParts;
-                temp_t0_3 = &temp_a2_2[(*(u16 *)((u8 *)(temp_fp) + 2)) + var_s0_3];
-                temp_a3_2 = &temp_a2_2[(*(u16 *)((u8 *)(temp_s7) + 2)) + var_s0_3];
-                temp_a1_4 = temp_a2_2[(*(u16 *)((u8 *)(sp64) + 2)) + var_s0_3].part;
-                var_s0_3 += 1;
-                temp_v0_9 = temp_v0_5->parts;
-                modelBlendVertices((s16) sp6E, temp_v0_9 + (temp_a1_4 * 8), temp_v0_9 + (temp_a3_2->part * 8), temp_v0_9 + (temp_t0_3->part * 8));
-            } while (var_s0_3 < (s32) temp_s6);
-        }
-        if ((s16) (*(u16 *)((u8 *)(arg0) + 0x10)) == 0xF) {
-            temp_a0_5 = (*(u8 *)((u8 *)(temp_s7) + 0));
-            if (((s32) temp_s6 < (s32) temp_a0_5) && ((u8) arg0->prefix[0xC] & 0x40) && ((*(s16 *)((u8 *)(arg0) + 0x12)) > 0)) {
-                params.shape = 1;
-                params.position.z = (*(f32 *)((u8 *)(temp_s2) + 0x48));
-                params.position.y = 0;
-                params.position.x = (*(f32 *)((u8 *)(temp_s2) + 0x4C));
-                params.position.z = (*(f32 *)((u8 *)(temp_s2) + 0x48));
-                temp_s0_2 = temp_v0_5->parts + ((*(s32 *)((u8 *)(&temp_v0_5->modelParts[(*(u16 *)((u8 *)(temp_s7) + 2)) + temp_a0_5]) + -8)) * 8);
-                params.facingX = angleSin((u32) (*(u16 *)((u8 *)(temp_s2) + 0x50)));
-                temp_f0_2 = angleCos((u32) (*(u16 *)((u8 *)(temp_s2) + 0x50)));
-                params.lifetime = -1;
-                params.halfHeight = 0x64;
-                params.halfWidth = 0x64;
-                params.growTicks = 0x1E;
-                params.holdTicks = 0x3E80;
-                params.facingZ = temp_f0_2;
-                params.displayList = temp_s0_2;
-                params.fadeTicks = 0x3C;
-                temp_v0_10 = effectSpawnKind2B(&params);
-                (*(EffectKind2B **)((u8 *)(arg0) + 0x1C)) = temp_v0_10;
-                if (temp_v0_10 != NULL) {
-                    (*(s32 *)((u8 *)(arg0) + 0x20)) = (s32) (*(s32 *)((u8 *)(temp_v0_10) + 4));
-                }
-            }
-        }
-        if ((s16) (*(u16 *)((u8 *)(arg0) + 0x10)) == 0x3C) {
-            (*(u16 *)((u8 *)(arg0) + 0x10)) = 0U;
-            temp_v0_11 = (u8) arg0->prefix[0xE] + 1;
-            arg0->prefix[0xE] = temp_v0_11;
-            if ((temp_v0_11 & 0xFF) == ((u8) arg0->prefix[0xD] - 1)) {
-                meshDisableKind((u8) arg0->prefix[0xF]);
-                temp_a0_6 = (*(void **)((u8 *)(arg0) + 0x24));
-                if (temp_a0_6 != NULL) {
-                    effectMoveToFreeList(temp_a0_6);
-                    (*(void **)((u8 *)(arg0) + 0x24)) = NULL;
-                }
-                temp_v1_4 = (u8) arg0->prefix[0xC];
-                if (!(temp_v1_4 & 8)) {
-                    if (temp_v1_4 & 4) {
-                        temp_v0_12 = sceneGet();
-                        temp_s2_2 = temp_v0_12->objects + ((*(s16 *)((u8 *)(arg0) + 0x14)) * 0x58);
-                        (*(s32 *)((u8 *)(temp_s2_2) + 4)) = 0x1C;
-                        (*(s16 *)((u8 *)(temp_s2_2) + 0x54)) = (s16) ((*(u16 *)((u8 *)(((void *)temp_v0_12->objectModels + ((*(s16 *)((u8 *)(temp_s2_2) + 0x52)) * 4))) + 2)) + (u8) arg0->prefix[0xE] + 1);
-                    }
-                    spatialRecordRemove(arg0->index);
-                    *sp5C = 2;
-                    goto block_66;
-                }
-                temp_v0_13 = sceneGet();
-                temp_s2_3 = temp_v0_13->objects + ((*(s16 *)((u8 *)(arg0) + 0x14)) * 0x58);
-                (*(u16 *)((u8 *)(temp_s2_3) + 0x54)) = (u16) ((*(u16 *)((u8 *)(((void *)temp_v0_13->objectModels + ((*(s16 *)((u8 *)(temp_s2_3) + 0x52)) * 4))) + 2)) + (u8) arg0->prefix[0xE] + 1);
-                (*(s32 *)((u8 *)(temp_s2_3) + 4)) = 0x1D;
-                temp_s0_3 = (void *)temp_v0_13->modelRefs + ((*(u16 *)((u8 *)(temp_s2_3) + 0x54)) * 0xC);
-                spatialRecordRemove(arg0->index);
-                effectSpawnKind10((*(s16 *)((u8 *)(arg0) + 0x14)), (s32) (*(f32 *)((u8 *)(temp_s2_3) + 0x4C)), (s32) (*(f32 *)((u8 *)(temp_s2_3) + 0x48)), (*(s16 *)((u8 *)(temp_s0_3) + 4)), (s32) (*(s16 *)((u8 *)(temp_s0_3) + 8)), (s32) (*(s16 *)((u8 *)(temp_s0_3) + 6)), (s32) (*(s16 *)((u8 *)(temp_s0_3) + 0xA)), (s32) (*(u16 *)((u8 *)(temp_s2_3) + 0x50)), (s32) (u8) arg0->prefix[0x16]);
-                var_v0_2 = 2;
-                goto block_72;
-            }
-block_66:
-            if ((*(s16 *)((u8 *)(arg0) + 0x12)) > 0) {
-                arg0->prefix[0xC] = (u8) arg0->prefix[0xC] & 0x6F;
-                goto block_71;
-            }
-        }
-    } else {
-        temp_v1_5 = (u8) arg0->prefix[0xE];
-        if ((s32) temp_v1_5 < ((u8) arg0->prefix[0xD] - 1)) {
-            arg0->prefix[0xE] = temp_v1_5 + 1;
-            temp_v0_14 = sceneGet();
-            temp_s2_4 = temp_v0_14->objects + ((*(s16 *)((u8 *)(arg0) + 0x14)) * 0x58);
-            (*(s16 *)((u8 *)(temp_s2_4) + 0x54)) = (s16) ((*(u16 *)((u8 *)(((void *)temp_v0_14->objectModels + ((*(s16 *)((u8 *)(temp_s2_4) + 0x52)) * 4))) + 2)) + (u8) arg0->prefix[0xE]);
-            if ((u8) arg0->prefix[0xC] & 2) {
-                objectComputeBoundingCorners(temp_v0_14, temp_s2_4, arg0->index);
-            }
-        }
-block_71:
-        var_v0_2 = 1;
-block_72:
-        *sp5C = var_v0_2;
-    }
-}
-
+#include "game/navigation_calls.h"
 #include "shared/bt_externs.h"
 #include "shared/bt_span_1000_code_800824e4.h"
 
-void sequenceDamageHandleEvent(void *target, EffectContact *sender, void *data, s32 *result) {
+/**
+ * Shakes the unit each player drives, the more the nearer it is to a place. 1000 units away nothing is felt.
+ * @param x the place
+ * @param z the place on the other axis
+ */
+static inline void sceneShakeUnits(s32 x, s32 z) {
+    s32 players = gameModeGet();
+    CombatUnit *unit;
+    f32 dx, dz, distance;
+    s16 id;
+    u16 i;
+
+    for (i = 0; i < players; i++) {
+        id = playerGetRecord(i)->selectedUnit;
+        if (id != 0xFF) {
+            unit = unitGetRecord(id);
+            dx = x - unit->position[0];
+            dz = z - unit->position[2];
+            distance = dx * dx + dz * dz;
+            distance = distance / 1000000.0;
+            if (distance < 1.0) {
+                distance = 1.0f - distance;
+                distance = distance * 1.5f;
+                unitClampValues3E0And3E4(unit, distance, distance);
+            }
+        }
+    }
+}
+
+/**
+ * Counts one more broken wall of a player's bunker.
+ * @param player the player
+ */
+static inline void playerCountWall(u8 player) {
+    PlayerStation *station = (PlayerStation *)playerGetRecord(player)->pointId;
+
+    if (station != NULL) {
+        station->wallsBroken++;
+    }
+}
+
+/**
+ * Collapses a scene object: blends its model into the next one of the series, and ends with a prop or nothing.
+ * @param target the effect of the object
+ * @param result gets 1 to go on and 2 at the end
+ */
+void effectKind05Update(void *target, s32 *result) {
     EffectKind05 *effect = target;
-    HitReport *hit = data;
+    Scene *scene;
     SceneObject *object;
-    PlayerRecord *owner, *attacker;
+    SceneModelRange *models;
+    SceneModelRange *current;
+    SceneModelRange *start;
+    SceneModelRange *end;
+    SceneModelPart *from;
+    SceneModelPart *to;
+    SceneModelPart *before;
+    SceneModelRef *model;
+    SceneModelRef *next;
+    SceneModelRef *last;
+    s16 weight;
+    s32 count;
+    SceneModelRef *refs;
+    s32 i;
+
+    if (effect->flags & 1) {
+        sceneShakeUnits(D_803B8248[effect->record].body.x - D_803B8238, D_803B8248[effect->record].body.z - D_803B823C);
+        effect->tick++;
+        weight = fadeParabolaWeight(effect->tick, 60);
+        scene = sceneGet();
+        object = &scene->objects[effect->object];
+        models = &scene->objectModels[object->alternateModel];
+        refs = scene->modelRefs;
+        model = &refs[object->model];
+        next = &refs[models->first + effect->step];
+        last = &refs[models->first + effect->step + 1];
+        current = &scene->modelGroups[model->first];
+        start = &scene->modelGroups[next->first];
+        end = &scene->modelGroups[last->first];
+        count = current->count;
+        if (effect->tick == 1) {
+            if (effect->step == 0) {
+                objectQueryRunCallbacks((QueryObject *)effect);
+            }
+            switch (object->kind) {
+            case 11:
+                playerCountWall(D_801260A4[0]);
+                break;
+            case 12:
+                playerCountWall(D_801260A4[1]);
+                break;
+            case 13:
+                playerCountWall(D_801260A4[2]);
+                break;
+            case 14:
+                playerCountWall(D_801260A4[3]);
+                break;
+            }
+            object->mode = 1;
+            if (effect->smoke != NULL) {
+                if (effect->smoke->header.serial == effect->smokeSerial) {
+                    unitCancelValue1C(effect->smoke, 0);
+                }
+                effect->smoke = NULL;
+            }
+            if (effect->step == effect->stepCount - 2 && ((effect->flags & 8) || (effect->flags & 4))) {
+                effect->drawing = effectKind13Create(models->first + models->count - 1, (s32)object->transform, (s32)&object->z);
+            }
+            for (i = 0; i < count; i++) {
+                s32 shown = end->first + i;
+                s32 hidden = current->first + i;
+
+                from = &scene->modelParts[shown];
+                to = &scene->modelParts[hidden];
+                to->frame = from->frame;
+                to->animation = from->animation;
+                displayListCopyVertexTexCoords(&((Gfx *)scene->parts)[from->part], &((Gfx *)scene->parts)[to->part]);
+            }
+            if (!(effect->flags & 0x10)) {
+                pointInitLoop(D_803B8248[effect->record]);
+                soundSetVolumeByNearestPlayer(0, object->x, object->z);
+            }
+        }
+        for (i = 0; i < count; i++) {
+            to = &scene->modelParts[current->first + i];
+            before = &scene->modelParts[start->first + i];
+            from = &scene->modelParts[end->first + i];
+            modelBlendVertices(weight, &((Gfx *)scene->parts)[before->part], &((Gfx *)scene->parts)[from->part], &((Gfx *)scene->parts)[to->part]);
+        }
+        if (effect->tick == 15 && count < end->count && (effect->flags & 0x40) && effect->remaining > 0) {
+            EffectKind2BParams smoke;
+            SceneModelPart *part = &scene->modelParts[end->first + end->count - 1];
+            Gfx *picture = &((Gfx *)scene->parts)[part->part];
+
+            smoke.shape = 1;
+            smoke.position.z = object->z;
+            smoke.position.x = object->x;
+            smoke.position.y = 0.0f;
+            smoke.position.z = object->z;
+            smoke.facingX = angleSin(object->heading);
+            smoke.facingZ = angleCos(object->heading);
+            smoke.displayList = (s32)picture;
+            smoke.lifetime = -1;
+            smoke.halfWidth = smoke.halfHeight = 100;
+            smoke.growTicks = 30;
+            smoke.holdTicks = 16000;
+            smoke.fadeTicks = 60;
+            effect->smoke = effectSpawnKind2B(&smoke);
+            if (effect->smoke != NULL) {
+                effect->smokeSerial = effect->smoke->header.serial;
+            }
+        }
+        if (effect->tick == 60) {
+            effect->tick = 0;
+            effect->step++;
+            if (effect->step == effect->stepCount - 1) {
+                meshDisableKind(effect->meshKind);
+                if (effect->drawing != NULL) {
+                    effectMoveToFreeList(effect->drawing);
+                    effect->drawing = NULL;
+                }
+                if (effect->flags & 8) {
+                    scene = sceneGet();
+                    object = &scene->objects[effect->object];
+                    models = &scene->objectModels[object->alternateModel];
+                    object->model = models->first + effect->step + 1;
+                    object->kind = 0x1D;
+                    model = &scene->modelRefs[object->model];
+                    spatialRecordRemove(effect->record);
+                    effectSpawnKind10(effect->object, object->x, object->z, model->minX, model->maxX, model->minZ, model->maxZ, object->heading,
+                                      effect->explosive);
+                    *result = 2;
+                    return;
+                }
+                if (effect->flags & 4) {
+                    scene = sceneGet();
+                    object = &scene->objects[effect->object];
+                    models = &scene->objectModels[object->alternateModel];
+                    object->model = models->first + effect->step + 1;
+                    object->kind = 0x1C;
+                }
+                spatialRecordRemove(effect->record);
+                *result = 2;
+            }
+            if (effect->remaining > 0) {
+                effect->flags &= 0x6F;
+                *result = 1;
+            }
+        }
+    } else {
+        if (effect->step < effect->stepCount - 1) {
+            effect->step++;
+            scene = sceneGet();
+            object = &scene->objects[effect->object];
+            models = &scene->objectModels[object->alternateModel];
+            object->model = models->first + effect->step;
+            if (effect->flags & 2) {
+                objectComputeBoundingCorners(scene, object, effect->record);
+            }
+        }
+        *result = 1;
+    }
+}
+
+/**
+ * Tells a player that a wall of the bunker is hit.
+ * @param player the player
+ */
+static inline void playerWarnWallHit(u8 player) {
+    playerShowTimedMessage(playerGetRecord(player), 1, 3.0f);
+}
+
+/**
+ * Gives a player of another team 1000 points for a wall of a bunker.
+ * @param player the player that owns the bunker
+ * @param hit the report of the hit
+ */
+static inline void playerRewardWall(u8 player, HitReport *hit) {
+    PlayerRecord *owner = playerGetRecord(player);
+    PlayerRecord *winner = playerGetRecord(hit->player);
+
+    if (owner->team != winner->team) {
+        playerRecordAddScore(winner, 1000);
+    }
+}
+
+/**
+ * Takes a hit on a collapsing object. When it holds no more, the next step of the collapse starts.
+ * @param effect the effect of the object
+ * @param sender the effect that hits
+ * @param hit the report of the hit
+ * @param result gets what the hitting effect does next
+ */
+void sequenceDamageHandleEvent(EffectKind05 *effect, EffectContact *sender, HitReport *hit, s32 *result) {
+    SceneObject *object;
 
     switch (sender->header.kind) {
     case 2:
@@ -727,45 +657,65 @@ void sequenceDamageHandleEvent(void *target, EffectContact *sender, void *data, 
         if (object->kind == 20 && !hit->direct) {
             hit->damage = 0;
         }
+        if (effect->flags & 0x80) {
+            *result = 0;
+            effect->remaining -= hit->damage;
+            if (effect->remaining < 0) {
+                effect->remaining = 0;
+            }
+            return;
+        }
         effect->remaining -= hit->damage;
         if (effect->remaining < 0) {
             effect->remaining = 0;
         }
-        if (effect->flags & 0x80) {
+        switch (object->kind) {
+        case 11:
+            playerWarnWallHit(D_801260A4[0]);
+            break;
+        case 12:
+            playerWarnWallHit(D_801260A4[1]);
+            break;
+        case 13:
+            playerWarnWallHit(D_801260A4[2]);
+            break;
+        case 14:
+            playerWarnWallHit(D_801260A4[3]);
+            break;
+        }
+        if (effect->remaining == 0) {
+            effectMoveToFreeList(effect);
+            effect->flags |= 0x80;
             *result = 0;
-            return;
-        }
-        if (object->kind >= 11 && object->kind <= 14) {
-            playerShowTimedMessage(playerGetRecord(D_801260A4[object->kind - 11]), 1, 3.0f);
-        }
-        if (effect->remaining) {
-            *result = 2;
-            return;
-        }
-        effectMoveToFreeList(effect);
-        effect->flags |= 0x80;
-        *result = 0;
-        effectKind04ReleaseByOwner(effect);
-        effect->remaining = (effect->flags & 0x20) ? 1 : 17;
-        if (effect->step == effect->stepCount - 2 &&
-            object->kind >= 11 && object->kind <= 14) {
-            owner = playerGetRecord(D_801260A4[object->kind - 11]);
-            attacker = playerGetRecord((u16)hit->player);
-            if (owner->team != attacker->team) {
-                playerRecordAddScore(attacker, 1000);
+            effectKind04ReleaseByOwner(effect);
+            effect->remaining = (-((effect->flags & 0x20) == 0) & 0x11) | 1;
+            if (effect->step == effect->stepCount - 2) {
+                switch (object->kind) {
+                case 11:
+                    playerRewardWall(D_801260A4[0], hit);
+                    break;
+                case 12:
+                    playerRewardWall(D_801260A4[1], hit);
+                    break;
+                case 13:
+                    playerRewardWall(D_801260A4[2], hit);
+                    break;
+                case 14:
+                    playerRewardWall(D_801260A4[3], hit);
+                    break;
+                }
             }
+        } else {
+            *result = 2;
         }
-        return;
+        break;
     case 0:
         unitPlayHitSound(sender->unit, 0x11);
+    default:
+        *result = 0;
         break;
     }
-    *result = 0;
 }
-#else
-INCLUDE_ASM("span_1000", effectKind05Update);
-INCLUDE_ASM("span_1000", sequenceDamageHandleEvent);
-#endif
 void effectReportNodePosition(void *arg0, s32 unused1, s32 unused2, void *arg3) {
     void *temp_v0;
 
@@ -834,7 +784,6 @@ void effectSequenceReport(void *arg0, EffectContact *sender, u32 event, void *ar
         break;
     }
 }
-#ifdef NON_MATCHING
 #include "shared/bt_unit.h"
 
 
@@ -876,9 +825,9 @@ void sequenceContactHandleEvent(EffectKind09 *effect, EffectContact *sender, voi
             unit = sender->unit;
             unit->pitchVelocity -= 6.0;
             if (effect->ramsLeft & 1) {
-                unit->rollVelocity -= D_auto_80072010;
+                unit->rollVelocity -= 2.0f;
             } else {
-                unit->rollVelocity += D_auto_80072014;
+                unit->rollVelocity += 2.0f;
             }
             if (--effect->ramsLeft == 0) {
                 modeFlagsClear(effect->record, 0x10);
@@ -909,9 +858,6 @@ void sequenceContactHandleEvent(EffectKind09 *effect, EffectContact *sender, voi
         break;
     }
 }
-#else
-INCLUDE_ASM("span_1000", sequenceContactHandleEvent);
-#endif
 
 inline void effectReportNodePositionUnlessFlag(void *arg0, s32 unused1, s32 unused2, void *arg3) {
     void *temp_v0;

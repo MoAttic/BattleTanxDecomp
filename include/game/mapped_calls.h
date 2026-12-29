@@ -106,7 +106,8 @@ void effectKind10SpawnDebris(struct PointZX *corners, s32 count, u16 heading, f3
 void vertexBoundsExtend();
 void effectSpawnModelDebris(s32 model, f32 *position, u16 roll, u16 heading, u16 pitch, u16 direction, s32 frame);
 struct EffectContact;
-void sequenceDamageHandleEvent(void *, struct EffectContact *, void *, s32 *);
+void sequenceDamageHandleEvent(struct EffectKind05 *effect, struct EffectContact *sender, struct HitReport *hit, s32 *result);
+void effectSpawnKind10(s32 object, s32 x, s32 z, s32 minX, s32 maxX, s32 minZ, s32 maxZ, s32 heading, u8 explosive);
 s32 quadContainsPoint(f32 *arg0, f32 *arg1);
 void unitHandleKilled();
 struct PlacementSpot;

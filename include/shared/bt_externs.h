@@ -13,7 +13,6 @@ extern s32 modelLoadFromCart(ResourceBank *src, Scene *dst, s32 index);
 extern void vec3CopyToUnk30(void *target, void *vector);
 extern ViewMatrix D_80071C04;
 extern void objectBuildTransformSinCos(ViewMatrix *out, struct Vec3f *pivot, struct Vec3f *position, u16 yaw, u16 pitch, u16 roll);
-extern f32 D_80071E9C;
 extern void playerShowTimedMessage(void *owner, s32 key, f32 value);
 extern void unitQueueDrawParts(void *member);
 extern f32 D_80072C84;

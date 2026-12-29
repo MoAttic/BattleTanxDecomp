@@ -419,7 +419,6 @@ extern u8 D_80125C44[][46];
 extern u8 D_auto_801259DC[][3];
 extern s32 D_auto_802C13E4, D_auto_802C37F8, D_auto_802C37FC;
 extern f64 D_80072008;
-extern f32 D_auto_80072010, D_auto_80072014;
 extern u8 D_80135762, D_80135763;
 extern f32 D_8007222C, D_auto_80072230;
 extern s32 D_80125FB0[];

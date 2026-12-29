@@ -521,7 +521,6 @@ f32 rangeFraction(s32 *r, s32 value);
 extern void unitCancelValue1C(EffectKind2B *record, s32 enabled);
 
 void sceneDrawModelIfSphereVisible(Scene *, s32, void *, void *, s32, s32, f32 *, f32);
-extern f32 D_80071E90;
 
 extern s32 D_80135E64;
 

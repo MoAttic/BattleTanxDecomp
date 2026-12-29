@@ -432,7 +432,38 @@ void sceneAddBillboardPartDrawItem(Scene *scene, s32 model, ViewMatrix *matrix, 
     }
 }
 
-#ifdef NON_MATCHING
+/**
+ * Queue the parts of a model for each view a mask names.
+ * @param scene the scene
+ * @param model the model
+ * @param matrix its matrix
+ * @param layer the draw layer
+ * @param frame the frame of an animated part, -1 or -2 for the running ones
+ * @param mask one bit for each view
+ * @param players how many views there are
+ */
+static inline void sceneAddModelMasked(Scene *scene, s32 model, ViewMatrix *matrix, s32 layer, s32 frame, u8 mask, s32 players) {
+    s32 player;
+
+    for (player = 0; player < players; player++) {
+        if ((mask >> player) & 1) {
+            sceneAddModelPartDrawItem(scene, model, matrix, NULL, layer, frame, player);
+        }
+    }
+}
+
+/**
+ * Queue the parts of a model for each view a mask names, after a list of commands that sets its colors.
+ * @param scene the scene
+ * @param model the model, or -1
+ * @param matrix its matrix
+ * @param layer the draw layer
+ * @param frame the frame of an animated part, -1 or -2 for the running ones
+ * @param mask one bit for each view
+ * @param source the commands in front of each part, or NULL for the plain model
+ * @param count how many commands there are
+ * @param override the picture of all parts, or NULL for the picture of each part
+ */
 void sceneQueueModelPartsMasked(Scene *scene, s32 model, ViewMatrix *matrix, s32 layer, s32 frame, u8 mask, Gfx *source, s32 count, Gfx *override) {
     s32 players = gameModeGet();
     SceneModelRef *ref;
@@ -448,11 +479,7 @@ void sceneQueueModelPartsMasked(Scene *scene, s32 model, ViewMatrix *matrix, s32
         return;
     }
     if (source == NULL) {
-        for (player = 0; player < players; player++) {
-            if ((mask >> player) & 1) {
-                sceneAddModelPartDrawItem(scene, model, matrix, NULL, layer, frame, player);
-            }
-        }
+        sceneAddModelMasked(scene, model, matrix, layer, frame, mask, players);
         return;
     }
     ref = &scene->modelRefs[model];
@@ -478,9 +505,6 @@ void sceneQueueModelPartsMasked(Scene *scene, s32 model, ViewMatrix *matrix, s32
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", sceneQueueModelPartsMasked);
-#endif
 
 /**
  * Queue the parts of a model for the views of a mask, with commands of the caller in front of each part when there
