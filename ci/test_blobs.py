@@ -6,6 +6,7 @@ import blob_audio
 import blob_data
 import blob_gfx
 import blob_images
+import blob_index
 import blob_lzari
 import blobs
 
@@ -75,6 +76,17 @@ class DisplayListTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             claimed("chain", chain + bytes(8))
 
+    def test_a_copy_across_two_blocks_decodes_as_they_do(self):
+        block = self.block(b"")
+        copy = (block * 2)[16:-8]
+        blocks = [("material", 0x100, block, None), ("material", 0x100 + len(block), block, None)]
+        jobs = blobs.remnant_jobs(copy, [[0, len(copy), 0x110]], blocks)
+        self.assertEqual(blobs.verify(jobs[0])[1], [[0, len(copy)]])
+        with self.assertRaises(ValueError):
+            blobs.verify(("remnant", 0, bytes([copy[0] ^ 1]) + copy[1:], jobs[0][3]))
+        with self.assertRaises(ValueError):
+            blobs.remnant_jobs(copy, [[0, len(copy), 0x900]], blocks)
+
     def test_unknown_opcodes_reserved_bits_and_missing_end_are_refused(self):
         for data in (command(0x99000000, 0), command(0xB8000000, 1), command(0xBF000000, 0)):
             with self.assertRaises(ValueError):
@@ -96,11 +108,88 @@ class ImageTests(unittest.TestCase):
         image = palette + bytes([0x12, 0x34])
         self.assertEqual(claimed("image", image + b"\x55" * 30, blob_images.CI4), [[0x1000, 0x1040]])
         container = struct.pack(">III", 2, 12, 12 + len(image)) + image + image
-        self.assertEqual(claimed("container", container, [blob_images.CI4] * 2), [[0x1000, 0x1000 + len(container)]])
+        whole = [[0x1000, 0x1000 + len(container)]]
+        self.assertEqual(claimed("container", container, ([blob_images.CI4] * 2,)), whole)
+        short = struct.pack(">III", 2, 8, 8 + len(image)) + image + image
+        self.assertEqual(claimed("container", short, ([blob_images.CI4] * 2, 4)), whole)
+        with self.assertRaises(ValueError):
+            claimed("container", short, ([blob_images.CI4] * 2,))
         sheet = 0xA0
         font = struct.pack(">6i", 1, 2, 0, 4, 2, sheet) + bytes(128) + bytes(4) + bytes(sheet - 0x9C) + bytes(range(8))
         fonts = struct.pack(">II", 1, 8) + font
         self.assertEqual(claimed("font", fonts), [[0x1000, 0x10A4], [0x10A8, 0x1000 + len(fonts)]])
+
+
+class IndexTests(unittest.TestCase):
+    FILES = blob_index.Files(0xCE, (164,))
+
+    def words(self, start=0xF00):
+        """A cut off page, a page whose last list runs into the next one, and that page."""
+        entries = [blob_index.Entry(8, b"A\0", 0, self.FILES)]
+        rest = blob_index.PAGE - 6
+        filler = []
+        while rest > 40:
+            filler.append(blob_index.Entry(0 if not filler else 2, b"B\0" * 8, 5, self.FILES))
+            rest -= len(blob_index.encode_entry(filler[-1]))
+        filler.append(blob_index.Entry(2, b"C\0", 0, blob_index.Files(0xDE, tuple([40000, 1]))))
+        filler.append(blob_index.Entry(2, b"D\0", 0, blob_index.Files(0xDF, tuple(range(60)))))
+        last = [blob_index.Entry(0, bytes(7) + b"\1", 2, self.FILES)]
+        return start, self.FILES, [(None, entries), (87, filler), (88, last)]
+
+    def test_file_lists_round_trip_in_every_code(self):
+        noise = random.Random(2)
+        for lead in range(blob_index.CODED, blob_index.CODED_END):
+            for size in (2, 3, 4, 5, 9, 40):
+                files = blob_index.Files(lead, tuple(noise.randrange(1 << noise.randrange(1, 12)) for _ in range(size)))
+                stored = blob_index.encode_files(files)
+                self.assertEqual(blob_index.decode_files(stored, 0), (files, len(stored)))
+        for lead, size in ((0xC8, 1), (0xD2, 2), (0xD3, 3), (0xD3, 4), (0xCF, 5), (0xCF, 20)):
+            files = blob_index.Files(lead, tuple(noise.randrange(16) for _ in range(size)))
+            stored = blob_index.encode_files(files)
+            self.assertEqual(blob_index.decode_files(stored, 0), (files, len(stored)))
+
+    def test_known_file_lists(self):
+        self.assertEqual(blob_index.encode_files(blob_index.Files(0xCE, (0b10101010,))), bytes([0xCE, 0x55, 0]))
+        self.assertEqual(blob_index.encode_files(blob_index.Files(0xA0, (0, 1))), bytes([0xA0, 0b00100000]))
+        for stored in (bytes([0x90, 0]), bytes([0xCE, 0x55, 1]), bytes([0xA0, *b"\xFF" * 8])):
+            with self.assertRaises(ValueError):
+                blob_index.decode_files(stored, 0)
+
+    def test_words_run_over_a_page_and_the_header_counts_them(self):
+        words = self.words()
+        data = blob_index.encode_words(words)[0][1]
+        self.assertEqual(len(data), 0x100 + 2 * blob_index.PAGE)
+        self.assertGreater(struct.unpack_from("<H", data, 0x100 + blob_index.PAGE + 4)[0], 2)
+        self.assertEqual(blob_index.decode_words(data, 0xF00), words)
+        self.assertEqual(claimed("index_words", data, 0xF00), [[0x1000, 0x1000 + len(data)]])
+        wrong = bytearray(data)
+        wrong[0x100 + blob_index.PAGE + 4] += 1
+        with self.assertRaises(ValueError):
+            claimed("index_words", bytes(wrong), 0xF00)
+
+    def test_values_documents_and_names_round_trip(self):
+        values = ((2 * blob_index.PAGE, 2, 1, *([0] * 1021)), [[(0, b"a\0\0\0"), (2, b"b\0")]])
+        data = blob_index.encode_values(values)[0][1]
+        self.assertEqual(blob_index.decode_values(data), values)
+        self.assertEqual(claimed("index_values", data), [[0x1000, 0x3000]])
+        documents = [[(0, b"a\0\0\0", (6, (1, 2))), (2, b"b\0\0\0", (0x80000001, (3, 4)))], []]
+        data = blob_index.encode_documents(documents)[0][1]
+        self.assertEqual(blob_index.decode_documents(data), documents)
+        self.assertEqual(claimed("index_documents", data), [[0x1000, 0x3000]])
+        names = (64, [(0x4000, "A.TXT\0"), (0x5000, "B.TXT\0")])
+        data = blob_index.encode_names(names)[0][1]
+        self.assertEqual(blob_index.decode_names(data), names)
+        self.assertEqual(claimed("index_names", data), [[0x1000, 0x1040]])
+
+    def test_broken_index_pages_are_refused(self):
+        for kind, data in (
+            ("index_values", bytes(blob_index.PAGE)),
+            ("index_values", bytes(100)),
+            ("index_documents", struct.pack("<2H", 4, 2).ljust(blob_index.PAGE, b"\xFF")),
+            ("index_names", struct.pack("<HI", 4, 5) + b"a\0\0\0"),
+        ):
+            with self.assertRaises(ValueError):
+                claimed(kind, data)
 
 
 class AudioTests(unittest.TestCase):

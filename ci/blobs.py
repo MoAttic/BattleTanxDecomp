@@ -15,15 +15,16 @@ import blob_audio
 import blob_data
 import blob_gfx
 import blob_images
+import blob_index
 import blob_lzari
 
 TABLE = Path("config/blobs.toml")
 ROM = Path("roms/baserom.us.z64")
 OUT = Path("build/us/blobs-decoded.json")
-SCHEMA = 3
+SCHEMA = 4
 KEYS = ("lzari", "levels", "geometry", "textures", "chains", "viewports", "sequences", "banks", "demos", "containers",
-        "fonts", "images", "text", "fill")
-TEXELS = {"ci4": blob_images.CI4, "ci8": blob_images.CI8, "ia16": blob_images.IA16}
+        "fonts", "images", "text", "fill", "texture_sets", "unlisted_images", "remnants", "index")
+TEXELS = {"ci4": blob_images.CI4, "ci8": blob_images.CI8, "ia16": blob_images.IA16, "rgba16": blob_gfx.RGBA16}
 ALIGNMENT = 16
 LEVEL_HEADER = 0x24
 MODEL_RECORD = ">IHHII"
@@ -45,7 +46,7 @@ def _pieces(kind, data, args):
     if kind == "image":
         return blob_images.encode_indexed(blob_images.decode_indexed(data, args))
     if kind == "container":
-        return blob_images.encode_container(blob_images.decode_container(data, args))
+        return blob_images.encode_container(blob_images.decode_container(data, *args))
     if kind == "font":
         return blob_images.encode_font_container(blob_images.decode_font_container(data))
     if kind == "bank":
@@ -62,7 +63,28 @@ def _pieces(kind, data, args):
         return blob_data.encode_text(blob_data.decode_text(data))
     if kind == "fill":
         return blob_data.encode_fill(blob_data.decode_fill(data))
+    if kind == "remnant":
+        return remnant_pieces(len(data), args)
+    if kind == "index_words":
+        return blob_index.encode_words(blob_index.decode_words(data, args))
+    if kind == "index_values":
+        return blob_index.encode_values(blob_index.decode_values(data))
+    if kind == "index_documents":
+        return blob_index.encode_documents(blob_index.decode_documents(data))
+    if kind == "index_names":
+        return blob_index.encode_names(blob_index.decode_names(data))
     raise ValueError(f"no decoder for {kind}")
+
+
+def remnant_pieces(size, blocks):
+    """The pieces of texture blocks that fall in a copy of `size` bytes. A block is (its offset in the copy, bytes)."""
+    pieces = []
+    for at, block in blocks:
+        for offset, part in blob_gfx.encode_block(blob_gfx.decode_block(block)):
+            low, high = max(at + offset, 0), min(at + offset + len(part), size)
+            if low < high:
+                pieces.append((low, part[low - at - offset:high - at - offset]))
+    return pieces
 
 
 def merge(intervals):
@@ -142,6 +164,18 @@ def block_jobs(rom, table, plains):
     return jobs
 
 
+def remnant_jobs(rom, remnants, blocks):
+    """One job per older copy of texture blocks, which decodes as the blocks at its source do."""
+    jobs = []
+    for start, stop, source in remnants:
+        held = [(low - source, block) for kind, low, block, _ in blocks
+                if kind == "material" and low < source + stop - start and source < low + len(block)]
+        if not held:
+            raise ValueError(f"the source of the copy at 0x{start:06X} is in no texture block")
+        jobs.append(("remnant", start, rom[start:stop], held))
+    return jobs
+
+
 def bank_jobs(rom, banks):
     jobs = []
     for bank in banks:
@@ -171,7 +205,8 @@ def asset_jobs(rom, table):
     jobs += [job("midi", start, stop) for start, stop in zip(bounds, bounds[1:])]
     jobs += [job("demo", start, stop) for start, stop in table["demos"]]
     jobs += [job("chain", start, stop) for start, stop in table["chains"]]
-    jobs += [job("container", start, stop, [TEXELS[k] for k in kinds]) for start, stop, kinds in table["containers"]]
+    for key, base in (("containers", 0), ("texture_sets", 4)):
+        jobs += [job("container", start, stop, ([TEXELS[k] for k in kinds], base)) for start, stop, kinds in table[key]]
     jobs += [job("font", start, stop) for start, stop in table["fonts"]]
     images = {}
     for group in table["images"]:
@@ -182,6 +217,10 @@ def asset_jobs(rom, table):
             if images.setdefault(entry[1], entry) != entry:
                 raise ValueError(f"two image table rows disagree about 0x{entry[1]:06X}")
     jobs += list(images.values())
+    jobs += [job("image", start, stop, TEXELS[texel]) for start, stop, texel in table["unlisted_images"]]
+    index = table["index"]
+    jobs.append(job("index_words", *index["words"], index["words"][0] - index["first_page"]))
+    jobs += [job(f"index_{part}", *index[part]) for part in ("values", "documents", "names")]
     jobs += [job("text", start, stop) for start, stop in table["text"]]
     jobs += [job("fill", start, stop) for start, stop, byte in table["fill"] if set(rom[start:stop]) == {byte}]
     if len([j for j in jobs if j[0] == "fill"]) != len(table["fill"]):
@@ -213,7 +252,8 @@ def main():
     levels = [blob_lzari.decode(rom[start:stop]) for start, stop in table["lzari"] if start in table["levels"]]
     if len(levels) != len(table["levels"]):
         raise ValueError(f"{TABLE} names a level that is not an LZARI span")
-    jobs = streams + block_jobs(rom, table, levels) + asset_jobs(rom, table)
+    blocks = block_jobs(rom, table, levels)
+    jobs = streams + blocks + remnant_jobs(rom, table["remnants"], blocks) + asset_jobs(rom, table)
     with ProcessPoolExecutor() as pool:
         results = list(pool.map(verify, jobs, chunksize=4))
     rows = entries([*results, padding(rom, results)])

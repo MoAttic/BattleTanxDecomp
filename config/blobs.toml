@@ -1,6 +1,6 @@
 # Packed assets of each version by ROM offset. ci/blobs.py decodes and re-encodes each one and lists only the bytes
 # the encoder writes again. Spans are [start, end); table entries are ROM offsets of pointer tables the game reads.
-schema = 3
+schema = 4
 
 [us]
 # Level assets among the LZARI streams. Their model records name the display list blocks of the next two regions.
@@ -46,7 +46,16 @@ images = [
     { table = 0x0D1330, count = 14, stride = 40, format = "ci4" },
 ]
 text = [[0x7E3210, 0x7E3250]]
-fill = [[0x7EA060, 0x800000, 0xFF]]
+fill = [[0xEFFFC, 0xF0000, 0xFF], [0x7EA060, 0x800000, 0xFF]]
+# Containers whose offsets leave the count out. No game table names this one.
+texture_sets = [[0x2C19B0, 0x2C3E50, ["rgba16", "rgba16", "rgba16", "rgba16"]]]
+# A level map between two maps of the second image table that no row of it names.
+unlisted_images = [[0x7E76D0, 0x7E7C50, "ci4"]]
+# Older copies of texture blocks: start, stop and where the same bytes sit in the texture region.
+remnants = [[0xFEFFC, 0x100000, 0x6631CC]]
+# The document search index of a development PC (ci/blob_index.py). Its first page began at first_page, and the
+# program and the viewports cover the start of that page.
+index = { first_page = 0xD6FFC, words = [0xD7360, 0xEFFFC], values = [0xF0000, 0xF4000], documents = [0xF4000, 0xFE000], names = [0xFE000, 0xFEFFC] }
 # LZARI streams. Alignment bytes after a stream are not part of it.
 lzari = [
     [0x2D2790, 0x2E2CCA],

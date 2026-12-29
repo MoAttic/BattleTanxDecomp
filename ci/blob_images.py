@@ -28,14 +28,17 @@ def encode_indexed(image):
     return [(0, blob_gfx.encode_texels(palette, blob_gfx.RGBA16) + blob_gfx.encode_texels(indices, texel))]
 
 
-def decode_container(data, kinds):
-    """A count, that many offsets, then the images. `kinds` names the texel format of each image."""
+def decode_container(data, kinds, base=0):
+    """A count, that many offsets, then the images. `kinds` names the texel format of each image.
+
+    The offsets count from `base`, 4 when they leave the count out.
+    """
     count = int.from_bytes(data[:4], "big")
     if count != len(kinds):
         raise ValueError(f"container has {count} entries, not {len(kinds)}")
     offsets = list(struct.unpack_from(f">{count}I", data, 4))
-    bounds = [*offsets, len(data)]
-    if offsets[0] < 4 + 4 * count or bounds != sorted(set(bounds)):
+    bounds = [*(base + offset for offset in offsets), len(data)]
+    if bounds[0] < 4 + 4 * count or bounds != sorted(set(bounds)):
         raise ValueError("container offsets are not ascending past the header")
     entries = []
     for start, stop, texel in zip(bounds, bounds[1:], kinds):
@@ -44,18 +47,18 @@ def decode_container(data, kinds):
             entries.append(decode_indexed(part, texel))
         else:
             entries.append((texel, None, blob_gfx.decode_texels(part, texel)))
-    return offsets, entries
+    return offsets, entries, base
 
 
 def encode_container(container):
-    offsets, entries = container
+    offsets, entries, base = container
     pieces = [(0, struct.pack(f">I{len(offsets)}I", len(offsets), *offsets))]
     for offset, entry in zip(offsets, entries):
         texel, palette, values = entry
         if palette is None:
-            pieces.append((offset, blob_gfx.encode_texels(values, texel)))
+            pieces.append((base + offset, blob_gfx.encode_texels(values, texel)))
         else:
-            pieces.append((offset, encode_indexed(entry)[0][1]))
+            pieces.append((base + offset, encode_indexed(entry)[0][1]))
     return pieces
 
 
