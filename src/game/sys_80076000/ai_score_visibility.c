@@ -9,7 +9,7 @@
 
 #include "game/sys_80076000.h"
 #include "span_1000/code_800e9538.h"
-f32 aiScoreInvertEval2001(struct ResetState *context)
+f32 aiScoreInvertEval2001(struct AiUnitContext *context)
 {
     return 1.0f - aiEvaluateScore(context, 0x2001);
 }
@@ -52,7 +52,7 @@ static inline f32 visibleScore(AiUnitContext *context, const f32 *weight) {
     player = playerGetRecord(index);
     for (i = 0; i < 5; i++) {
         unit = unitGetRecord(player->unitIds[i]);
-        if (unit->visible && unit->value98 != NULL) {
+        if (unit->visible && unit->carriedBoxes != NULL) {
             score = *weight;
             break;
         }
@@ -248,7 +248,7 @@ f32 aiScoreUnitFlag4(AiUnitContext *context) {
 f32 aiRailProgress(AiUnitContext *context) {
     f32 progress;
 
-    if (!context->player->value1A5) {
+    if (!context->player->facesRailEnd) {
         progress = context->unit->railPos / context->unit->railLength;
     } else {
         progress = D_80074810 - context->unit->railPos / context->unit->railLength;
@@ -260,7 +260,7 @@ f32 aiRailProgress(AiUnitContext *context) {
 f32 aiScoreRailProgress(AiUnitContext *context) {
     f32 progress;
 
-    if (context->player->value1A5) {
+    if (context->player->facesRailEnd) {
         progress = D_80074814 - context->unit->railPos / context->unit->railLength;
     } else {
         progress = context->unit->railPos / context->unit->railLength;

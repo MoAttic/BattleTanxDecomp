@@ -2,6 +2,8 @@
 #define SHARED_BT_RECORDS_H
 #include <ultra64.h>
 #include "shared/bt_unit.h"
+#include "shared/bt_player.h"
+#include "shared/bt_ai_team.h"
 #include "shared/bt_span_1000_code_8008b1f0.h"
 #include "shared/bt_span_1000_code_800824e4.h"
 
@@ -77,30 +79,29 @@ struct Scene;
 struct EffectKind05;
 struct QueryBox;
 struct PointZX;
-struct Unknown80097B04Raw0;
-struct Unknown8009BB5C;
+struct CombatUnit;
+struct CombatUnit;
 struct EffectKind00;
-struct Unknown8009F100;
+struct CombatUnit;
 struct EffectKind00;
 struct BlastReport;
 struct EffectKind00;
 struct EffectKind00;
-struct Unknown8009FC0C;
-struct Unknown8009FCD0;
+struct CombatUnit;
+struct Kinematics;
 struct Unknown800A0134;
 struct ShotEffect;
 struct PositionReport;
 struct ShotEffect;
 struct EffectKind1B;
 struct PositionReport;
-struct Unknown800A4500;
-struct Unknown800A4D34;
-struct Unknown800A5AA4;
-struct Unknown800A5CD0;
-struct Unknown800A5CD0Part1;
-struct Unknown800A5D5C;
-struct Unknown800A75EC;
-struct Unknown800A75ECPart1;
+struct PlayerRecord;
+struct PlayerRecord;
+struct PlayerRecord;
+struct CombatUnit;
+struct PlayerRecord;
+struct PlayerRecord;
+struct CombatUnit;
 struct Unknown800A979C;
 struct Unknown800A979CPart1;
 struct Unknown800AB0A4;
@@ -111,29 +112,28 @@ struct Unknown800AB15CPart1;
 struct Unknown800DF58C;
 struct Unknown800DF6F4;
 struct Unknown800DF6F4Part1;
-struct Unknown800E2058;
-struct Unknown800E2058Part1;
-struct Unknown800E262C;
-struct Unknown800E2640;
-struct Unknown800E26DC;
-struct Unknown800E26DCPart1;
-struct Unknown800E26DCPart2;
-struct Unknown800E2CFC;
-struct Unknown800E3A38;
-struct Unknown800E3A64;
-struct Unknown800E3A64Part1;
-struct Unknown800E3A64Part2;
-struct Unknown800E44ECRaw0;
-struct Unknown800E44ECRaw1;
-struct Unknown800E44ECRaw2;
+struct RouteProgress;
+struct CombatUnit;
+struct CombatUnit;
+struct CombatUnit;
+struct CallbackQueueSlot;
+struct CallbackStack;
+struct AiUnitContext;
+struct CombatUnit;
+struct SegmentSelection;
+struct CombatUnit;
+struct TargetSelection;
+struct CombatUnit;
+struct CombatUnit;
+struct PlayerRecord;
 struct Unknown800E4584;
 struct Unknown800E4584Part1;
-struct Unknown800E4820;
-struct Unknown800E4D2C;
-struct Unknown800E4D44;
-struct Unknown800E9854;
-struct Unknown800E99E0;
-struct Unknown800E9A00;
+struct AiUnitContext;
+struct AiTeam;
+struct AiTeam;
+struct CombatUnit;
+struct AiUnitContext;
+struct AiUnitContext;
 struct EffectKind10;
 struct EffectKind10;
 struct PositionReport;
@@ -155,7 +155,6 @@ struct EffectKind24;
 struct EffectKind19;
 struct EffectKind20;
 struct EffectKind20;
-struct Unknown800F46C8;
 struct Unknown80105290;
 struct Unknown80107F14;
 struct Unknown80107F14Part1;
@@ -539,103 +538,12 @@ typedef struct Unknown8008FC9C {
     s32 value00[17];
 } Unknown8008FC9C;
 
-typedef struct Unknown80097B04Raw0 {
-    u8 reserved00[0x458];
-    s32 value458;
-    s32 value45C;
-    u8 reserved460[0x90];
-    s32 value4F0;
-} Unknown80097B04Raw0;
-
-typedef struct Unknown8009BB5C {
-    u8 reserved00[0x4];
-    u8 value04;
-    u8 reserved05[0x457];
-    s32 value45C;
-} Unknown8009BB5C;
-
-typedef struct Unknown8009F100 {
-    u8 reserved00[0x3E0];
-    f32 value3E0;
-    f32 value3E4;
-} Unknown8009F100;
-
-typedef struct Unknown8009FC0C {
-    u8 reserved00[0x38C];
-    f32 value38C;
-    f32 value390;
-} Unknown8009FC0C;
-
-typedef struct Unknown8009FCD0 {
-    u8 reserved00[0x14];
-    f32 value14;
-    f32 value18;
-} Unknown8009FCD0;
-
 typedef struct Unknown800A0134 {
     u8 reserved00[0x280];
     s32 value280;
     s32 value284;
     u16 value288;
 } Unknown800A0134;
-
-typedef struct Unknown800A4500 {
-    s16 value00[16];
-    s16 value20;
-    u8 reserved22[0x184];
-    u8 value1A6;
-} Unknown800A4500;
-
-typedef struct Unknown800A4D34 {
-    u8 reserved00[0x48];
-    u8 value48[32];
-    u8 reserved68[0x88];
-    u8 valueF0;
-} Unknown800A4D34;
-
-typedef struct Unknown800A5AA4 {
-    u8 reserved00[0x210];
-    s32 value210;
-} Unknown800A5AA4;
-
-typedef struct Unknown800A5CD0 {
-    u8 value00;
-    u8 value01;
-    u8 reserved02[0x12];
-    s32 value14;
-    u8 reserved18[0x80];
-    s32 value98;
-    u8 reserved9C[0x30];
-    s32 valueCC;
-    u8 reservedD0[0x4];
-    s32 valueD4;
-} Unknown800A5CD0;
-
-typedef struct Unknown800A5CD0Part1 {
-    s16 value00[5];
-    u8 reserved0A[0x30];
-    u16 value3A;
-} Unknown800A5CD0Part1;
-
-typedef struct Unknown800A5D5C {
-    u8 reserved00[0x22];
-    u8 value22;
-    u8 reserved23[0x189];
-    u16 value1AC;
-    u8 reserved1AE[0x5A];
-    s32 value208;
-} Unknown800A5D5C;
-
-typedef struct Unknown800A75EC {
-    u8 reserved00[0x4];
-    u8 value04;
-} Unknown800A75EC;
-
-typedef struct Unknown800A75ECPart1 {
-    u8 reserved00[0x8];
-    s32 value08;
-    struct Unknown800A75EC *value0C;
-} Unknown800A75ECPart1;
 
 typedef struct Unknown800A979C {
     u32 value00;
@@ -703,119 +611,13 @@ typedef struct Unknown800DF6F4Part1 {
     u16 value11958;
 } Unknown800DF6F4Part1;
 
-typedef struct Unknown800E2058 {
-    f32 value00;
-    f32 value04;
-    u8 reserved08[0x8];
-    s16 value10;
-    u8 reserved12[0x2];
-    s8 value14;
-    s8 value15;
-} Unknown800E2058;
-
-typedef struct Unknown800E2058Part1 {
-    u8 reserved00[0x24];
-    f32 value24;
-    u8 reserved28[0x4];
-    f32 value2C;
-    u8 reserved30[0x74];
-    f32 valueA4[2];
-    u8 reservedAC[0x288];
-    Unknown800E2058 value334;
-} Unknown800E2058Part1;
-
-typedef struct Unknown800E262C {
-    u8 reserved00[0x14];
-    u16 value14;
-} Unknown800E262C;
-
-typedef struct Unknown800E2640 {
-    u8 reserved00[0x4];
-    u8 value04;
-} Unknown800E2640;
-
-typedef struct Unknown800E26DC {
-    s32 value00;
-    s32 value04;
-} Unknown800E26DC;
-
-typedef struct Unknown800E26DCPart1 {
-    u32 value00;
-    u8 reserved04[0x4];
-    Unknown800E26DC value08[1];
-} Unknown800E26DCPart1;
-
-typedef struct Unknown800E26DCPart2 {
-    void *value00;
-    void *value04;
-    void *value08;
-    s32 *value0C;
-    struct Unknown800E26DCPart1 *value10;
-    s32 value14;
-    u16 value18;
-    u16 value1A;
-    u8 value1C;
-    f32 value20[8];
-    s32 value40;
-    s32 value44;
-} Unknown800E26DCPart2;
-
-typedef struct Unknown800E2CFC {
-    u8 reserved00[0xB4];
-    u32 valueB4;
-    s32 valueB8;
-} Unknown800E2CFC;
-
-typedef struct Unknown800E3A38 {
-    s32 value00;
-    u8 reserved04[0x4];
-    f32 value08;
-    f32 value0C;
-    f32 value10;
-    f32 value14;
-} Unknown800E3A38;
-
-typedef struct Unknown800E3A64 {
-    u8 reserved00[0x4];
-    s32 value04;
-    s32 value08;
-    u8 reserved0C[0x10];
-    f32 value1C;
-    f32 value20;
-} Unknown800E3A64;
-
-typedef struct Unknown800E3A64Part1 {
-    u8 reserved00[0x34C];
-    struct Unknown800E3A64 *value34C;
-} Unknown800E3A64Part1;
-
-typedef struct Unknown800E3A64Part2 {
-    s32 value00;
-    f32 *value04;
-    f32 value08[2];
-    struct Unknown800E3A64 *value10;
-    s32 value14;
-} Unknown800E3A64Part2;
-
-typedef struct Unknown800E44ECRaw0 {
-    u8 reserved00[0x4];
-    u8 value04;
-    u8 reserved05[0x93];
-    s32 value98;
-} Unknown800E44ECRaw0;
-
-typedef struct Unknown800E44ECRaw1 {
-    u8 reserved00[0x4];
-    u8 value04;
-    u8 reserved05[0x93];
-    s32 value98;
-} Unknown800E44ECRaw1;
-
-typedef struct Unknown800E44ECRaw2 {
-    u8 reserved00[0x1AC];
-    u16 value1AC;
-    u8 reserved1AE[0x2];
-} Unknown800E44ECRaw2;
+/* A selection of mode 7: the segment between two points, in place of a unit. */
+typedef struct SegmentSelection {
+    s32 mode;
+    f32 *target;
+    PointZX start;
+    PointZX end;
+} SegmentSelection;
 
 typedef struct Unknown800E4584 {
     s32 value00;
@@ -831,60 +633,6 @@ typedef struct Unknown800E4584Part1 {
     s32 value98;
     Unknown800E4584 value9C;
 } Unknown800E4584Part1;
-
-typedef struct Unknown800E4820 {
-    u8 reserved00[0x10];
-    s32 value10;
-    u8 reserved14[0x34];
-} Unknown800E4820;
-
-typedef struct Unknown800E4D2C {
-    u8 reserved00[0x6];
-    s16 value06;
-    u8 reserved08[0x1E];
-    s16 value26;
-    u8 reserved28[0x6];
-    s16 value2E;
-    u8 reserved30[0x1E];
-    s16 value4E;
-    s8 value50;
-} Unknown800E4D2C;
-
-typedef struct Unknown800E4D44 {
-    s16 value00[3];
-    u16 value06;
-    s16 value08[15];
-    u16 value26;
-} Unknown800E4D44;
-
-typedef struct Unknown800E9854 {
-    u8 reserved00[0x10C];
-    f32 value10C[256];
-} Unknown800E9854;
-
-typedef struct Unknown800E99E0 {
-    u8 reserved00[0x30];
-    s32 value30[4];
-    s32 value40;
-    s32 value44;
-} Unknown800E99E0;
-
-typedef struct Unknown800E9A00 {
-    u8 reserved00[0x4];
-    struct Unknown800E262C *value04;
-    u8 reserved08[0x8];
-    s32 value10;
-    s32 value14;
-    u8 reserved18[0x8];
-    f32 value20[8];
-    s32 value40;
-} Unknown800E9A00;
-
-typedef struct Unknown800F46C8 {
-    u8 reserved00[0x28];
-    f32 value28;
-    f32 value2C;
-} Unknown800F46C8;
 
 typedef struct Unknown80105290 {
     s32 value00;

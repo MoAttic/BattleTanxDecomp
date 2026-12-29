@@ -19,7 +19,7 @@ f32 aiScoreElapsedSince(s32 startTime)
     return (f32)elapsed / D_8007488C;
 }
 
-f32 aiScoreUnitElapsed(struct ResetState *context) {
+f32 aiScoreUnitElapsed(struct AiUnitContext *context) {
     CombatUnit *unit = context->unit;
     s32 start = unit->startTick;
     s32 elapsed = gameGetTick() - start;
@@ -27,9 +27,9 @@ f32 aiScoreUnitElapsed(struct ResetState *context) {
     return (f32)elapsed / D_80074894;
 }
 
-f32 aiScoreElapsedTicks(struct ResetState *context) {
+f32 aiScoreElapsedTicks(struct AiUnitContext *context) {
     CombatUnit *unit = context->unit;
-    s32 start = unit->reserved368;
+    s32 start = unit->obstacleTick;
     s32 elapsed = gameGetTick() - start;
 
     if (elapsed >= 9000) {
@@ -37,7 +37,7 @@ f32 aiScoreElapsedTicks(struct ResetState *context) {
     }
     return (f32)elapsed / D_8007489C;
 }
-f32 aiScoreDeadline(struct ResetState *context) {
+f32 aiScoreDeadline(struct AiUnitContext *context) {
     CombatUnit *unit = context->unit;
     s32 deadline = unit->deadline;
 
@@ -53,7 +53,7 @@ f32 aiScoreDeadline(struct ResetState *context) {
         return score;
     }
 }
-f32 aiEvaluateScore(struct ResetState *context, s32 key) {
+f32 aiEvaluateScore(struct AiUnitContext *context, s32 key) {
     CombatUnit *unit;
     PlayerRecord *player;
     AiScoreFunction score;
@@ -69,7 +69,7 @@ f32 aiEvaluateScore(struct ResetState *context, s32 key) {
         if (key & 0x100) {
             score = D_auto_80135920[key & 0xFF];
         } else {
-            player = context->owner;
+            player = context->player;
             return (&player->aggressiveness)[key & 0xFF];
         }
     } else if (key & 0x8000) {

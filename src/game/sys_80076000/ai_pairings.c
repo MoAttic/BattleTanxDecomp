@@ -53,7 +53,7 @@ void aiBuildUnitPairings(u16 teamCount, AiTeam *teams) {
     D_8033B448 = 0;
     for (i = 0; i < 20; i++) {
         unit = unitGetRecord(i);
-        unit->value354 = i;
+        unit->rosterIndex = i;
     }
     for (i = 0; i < 20; i++) {
         for (j = 0; j < 20; j++) {
@@ -150,27 +150,27 @@ void aiPairingEvaluate(void *pairing) {
         return;
     }
 
-    if (!first->target || !second->target) {
+    if (!first->selection.target || !second->selection.target) {
         if (distance > D_80074650 || !unitIsState2(first) || !unitIsState2(second)) return;
         if ((first->flags | second->flags) & 4) return;
-        if (!first->target && !second->target) return;
-        reverse = first->target != NULL;
+        if (!first->selection.target && !second->selection.target) return;
+        reverse = first->selection.target != NULL;
     } else {
-        targets = pointDistanceApprox(first->target, second->target);
-        toSecond = pointDistanceApprox(a, second->target);
-        toFirst = pointDistanceApprox(b, first->target);
+        targets = pointDistanceApprox(first->selection.target, second->selection.target);
+        toSecond = pointDistanceApprox(a, second->selection.target);
+        toFirst = pointDistanceApprox(b, first->selection.target);
         if (!unitIsState2(first) || !unitIsState2(second)) return;
         if ((first->flags | second->flags) & 4) return;
         if (targets > D_auto_80074654 && toSecond > D_auto_80074654 &&
             toFirst > D_auto_80074654 && (!previous || distance > D_auto_80074654)) return;
         pair->flags[1] = 1;
-        if (!first->value34A || !second->value34A) return;
-        if (second->state == 8 && ((CombatUnit *)second->reserved0B0)->value98) {
+        if (!first->route.steering || !second->route.steering) return;
+        if (second->selection.mode == 8 && ((CombatUnit *)second->selection.link)->carriedBoxes) {
             reverse = 0;
-        } else if (first->state == 8 && ((CombatUnit *)first->reserved0B0)->value98) {
+        } else if (first->selection.mode == 8 && ((CombatUnit *)first->selection.link)->carriedBoxes) {
             reverse = 1;
         } else {
-            reverse = !second->value98 && (first->value98 || toSecond < toFirst);
+            reverse = !second->carriedBoxes && (first->carriedBoxes || toSecond < toFirst);
         }
     }
     if (reverse) unitResolveEncounter(pair->second, pair->first, distance);
@@ -289,7 +289,7 @@ void aiResetUnitPairings(s32 arg0, s32 arg1) {
         do {
             CombatUnit *unit = unitGetRecord(i);
             if (unit->visible != 0) {
-                unit->value34A = 1;
+                unit->route.steering = 1;
             }
             i++;
         } while (i < 20);
@@ -366,7 +366,7 @@ void aiUnitRunPathStep(CombatUnit *unit)
     point[1] = unit->position[0];
     flag = 1;
     point[0] = unit->position[2];
-    aiUnitSelectGoal(unit, &unit->state, point, &flag,
+    aiUnitSelectGoal(unit, &unit->selection.mode, point, &flag,
         aiParameterAddress(unit, 0x1004), aiParameterAddress(unit, 0x1005));
 }
 
@@ -430,7 +430,7 @@ block_31:
             if (var_s3 != 0) {
                 local.sp14 = (*(f32 *)((u8 *)(temp_v1_2) + 0x24));
                 local.sp10 = (*(f32 *)((u8 *)(temp_v1_2) + 0x2C));
-                (*(s8 *)((u8 *)(unit) + 0x35B)) = meshPathSearchRun(unit->reserved134, point, &local.sp10, unit);
+                (*(s8 *)((u8 *)(unit) + 0x35B)) = meshPathSearchRun(unit->path, point, &local.sp10, unit);
 block_39:
                 *flags = 0;
             }
@@ -457,7 +457,7 @@ block_40:
     case 8:
         followSelectionUpdate(command);
         if (var_s3 != 0) {
-            (*(s8 *)((u8 *)(unit) + 0x35B)) = meshPathSearchRun(unit->reserved134, point, command + 8, unit);
+            (*(s8 *)((u8 *)(unit) + 0x35B)) = meshPathSearchRun(unit->path, point, command + 8, unit);
             goto block_39;
         }
         goto block_40;
@@ -470,13 +470,13 @@ block_40:
         if ((temp_f0 < D_auto_800746A0) && ((temp_f0 < D_auto_800746A4) || ((*(u16 *)((u8 *)(unit) + 0x13C)) == 1))) {
             unitSetGoalPoint(unit, NULL);
         } else if (var_s3 != 0) {
-            (*(s8 *)((u8 *)(unit) + 0x35B)) = meshPathSearchRun(unit->reserved134, point, temp_s2, unit);
+            (*(s8 *)((u8 *)(unit) + 0x35B)) = meshPathSearchRun(unit->path, point, temp_s2, unit);
             goto block_39;
         }
         goto block_40;
     case 7:
         if (var_s3 != 0) {
-            (*(s8 *)((u8 *)(unit) + 0x35B)) = meshPathSearchRun(unit->reserved134, point, command + 8, unit);
+            (*(s8 *)((u8 *)(unit) + 0x35B)) = meshPathSearchRun(unit->path, point, command + 8, unit);
             goto block_39;
         }
         goto block_40;
@@ -496,7 +496,7 @@ block_40:
             if (var_s3 != 0) {
                 local.sp1C = (*(f32 *)((u8 *)(temp_s2_2) + 0x24));
                 local.sp18 = (*(f32 *)((u8 *)(temp_s2_2) + 0x2C));
-                meshPathBuildStraightRoute(unit->reserved134, point, &local.sp18);
+                meshPathBuildStraightRoute(unit->path, point, &local.sp18);
                 goto block_39;
             }
             goto block_40;
@@ -520,9 +520,9 @@ void aiUnitRunDualPathStep(CombatUnit *unit, s32 *flags)
     f32 point[2];
     point[1] = unit->position[0];
     point[0] = unit->position[2];
-    aiUnitSelectGoal(unit, &unit->state, point, flags,
+    aiUnitSelectGoal(unit, &unit->selection.mode, point, flags,
         aiParameterAddress(unit, 0x1004), aiParameterAddress(unit, 0x1005));
-    aiUnitSelectGoal(unit, &unit->secondaryState, point, 0,
+    aiUnitSelectGoal(unit, &unit->secondary.mode, point, 0,
         aiParameterAddress(unit, 0x1006), aiParameterAddress(unit, 0x1007));
 }
 
@@ -554,33 +554,33 @@ void aiUpdateUnitStates(s32 unused0, s32 unused1, s32 *flags) {
                 local.x = unit->position[0];
                 local.z = unit->position[2];
                 primary = aiParameterAddress(unit, 0x1004);
-                aiUnitSelectGoal(unit, &unit->state, &local.z, flags, primary, aiParameterAddress(unit, 0x1005));
+                aiUnitSelectGoal(unit, &unit->selection.mode, &local.z, flags, primary, aiParameterAddress(unit, 0x1005));
                 secondary = aiParameterAddress(unit, 0x1006);
-                aiUnitSelectGoal(unit, &unit->secondaryState, &local.z, NULL, secondary, aiParameterAddress(unit, 0x1007));
+                aiUnitSelectGoal(unit, &unit->secondary.mode, &local.z, NULL, secondary, aiParameterAddress(unit, 0x1007));
                 next = (D_801358B0 + 1) % 20;
                 D_801358B0 = next;
-                state = unit->state;
+                state = unit->selection.mode;
                 if ((u32)state >= 10) {
                     goto clear;
                 } else {
                     if ((u32)state < 8) {
-                        unit->value36C = 0;
+                        unit->strandedUntil = 0;
                         goto finish;
                     }
-                    if (unit->secondaryState == 0) {
+                    if (unit->secondary.mode == 0) {
                         goto update;
                     }
                 }
 clear:
-                unit->value36C = 0;
+                unit->strandedUntil = 0;
                 goto finish;
 update:
-                if (unit->value36C == 0) {
+                if (unit->strandedUntil == 0) {
                     now = gameGetTick();
-                    unit->value36C = now + gameSecondsToTicks(D_800746B0);
+                    unit->strandedUntil = now + gameSecondsToTicks(D_800746B0);
                     goto finish;
                 }
-                if (unit->value36C < gameGetTick()) {
+                if (unit->strandedUntil < gameGetTick()) {
                     unitAwardKill(unit);
                 } else {
                     goto finish;
@@ -589,9 +589,9 @@ update:
                 local.x = unit->position[0];
                 local.z = unit->position[2];
                 otherPrimary = aiParameterAddress(unit, 0x1004);
-                aiUnitSelectGoal(unit, &unit->state, &local.z, NULL, otherPrimary, aiParameterAddress(unit, 0x1005));
+                aiUnitSelectGoal(unit, &unit->selection.mode, &local.z, NULL, otherPrimary, aiParameterAddress(unit, 0x1005));
                 otherSecondary = aiParameterAddress(unit, 0x1006);
-                aiUnitSelectGoal(unit, &unit->secondaryState, &local.z, NULL, otherSecondary, aiParameterAddress(unit, 0x1007));
+                aiUnitSelectGoal(unit, &unit->secondary.mode, &local.z, NULL, otherSecondary, aiParameterAddress(unit, 0x1007));
             }
 finish:
             aiFindClosestPairedUnit(i);
@@ -711,18 +711,18 @@ INCLUDE_ASM("span_1000", aiUpdateFrame);
 #include "game/sys_80076000.h"
 #include "shared/bt_player.h"
 #include "span_1000/code_800e9538.h"
-s32 aiOpSelectObjectiveForOwner(struct ResetState *context)
+s32 aiOpSelectObjectiveForOwner(struct AiUnitContext *context)
 {
-    PlayerRecord *player = context->owner;
-    unitSelectionInit(context->selection, context->unk18, player->objectiveId, 1);
+    PlayerRecord *player = context->player;
+    unitSelectionInit(context->selection, context->unitId, player->objectiveId, 1);
     return -1;
 }
 
 #include "game/sys_80076000.h"
 #include "span_1000/code_800e9538.h"
 
-s32 aiOpSelectObjectiveFromContext(struct ResetState *arg0) {
-    unitSelectionInit(arg0->selection, arg0->unk18, arg0->unk1A, 1);
+s32 aiOpSelectObjectiveFromContext(struct AiUnitContext *arg0) {
+    unitSelectionInit(arg0->selection, arg0->unitId, arg0->playerId, 1);
     return -1;
 }
 
@@ -736,16 +736,9 @@ s32 aiOpApplyLookup(s32 arg0) {
     return -1;
 }
 
-typedef struct Record800E6A30A {
-    u8 reserved00[0xC];
-    s32 value0C;
-    u8 reserved10[0x8];
-    s16 value18;
-} Record800E6A30A;
-
 s32 aiOpSelectTargetFromUnit(void *arg0) {
-    Record800E6A30A *arg0Record = arg0;
-    targetSelectUnitMode10(arg0Record->value0C, arg0Record->value18, teamSelectLowestPairing(arg0));
+    AiUnitContext *context = arg0;
+    targetSelectUnitMode10(context->selection, context->unitId, teamSelectLowestPairing(arg0));
     return -1;
 }
 
@@ -755,18 +748,18 @@ s32 aiOpDoNothing6A70(void) {
     return -1;
 }
 
-s32 aiOpSetSegmentToOrigin(struct ResetState *context) {
+s32 aiOpSetSegmentToOrigin(struct AiUnitContext *context) {
     f32 point[2];
 
     point[1] = 0.0f;
     point[0] = 0.0f;
-    selectionSetSegment(context->selection, &((PlayerRecord *)context->owner)->value144, point);
+    selectionSetSegment(context->selection, &((PlayerRecord *)context->player)->originZ, point);
     return -1;
 }
 
-s32 aiOpResetSelectionPath(struct ResetState *context) {
+s32 aiOpResetSelectionPath(struct AiUnitContext *context) {
     selectionClear(context->selection);
-    if (context->field40 == 1 && context->params[0] > 0.0f) {
+    if (context->paramCount == 1 && context->params[0] > 0.0f) {
         historyTruncate(&((SelectionPath *)context->selection)->history, 0);
     }
     return -1;
@@ -775,8 +768,8 @@ s32 aiOpResetSelectionPath(struct ResetState *context) {
 #include "game/sys_80076000.h"
 #include "span_1000/code_800e9538.h"
 
-s32 aiOpUpdateSelectionOffset18(struct ResetState *arg0) {
-    selectionSetNearestShot(arg0->selection + 0x18, arg0->unk18);
+s32 aiOpUpdateSelectionOffset18(struct AiUnitContext *arg0) {
+    selectionSetNearestShot(&arg0->selection[1], arg0->unitId);
     return -1;
 }
 
@@ -801,18 +794,18 @@ s32 aiOpApplyLookupAlt(s32 arg0) {
 }
 #include "game/ai_commands.h"
 
-s32 aiOpSelectObjectiveFromCommand(struct ResetState *context) {
-    PlayerRecord *player = context->owner;
-    SelectionState *selection = context->selection;
+s32 aiOpSelectObjectiveFromCommand(struct AiUnitContext *context) {
+    PlayerRecord *player = context->player;
+    TargetSelection *secondary = &context->selection[1];
 
-    unitSelectionInit(selection->command, context->unk18, player->objectiveId, 0);
+    unitSelectionInit(secondary, context->unitId, player->objectiveId, 0);
     return -1;
 }
 #include "shared/bt_span_1000_code_800e21e4.h"
 
-s32 aiOpClearSelection(struct ResetState *context) {
-    SelectionState *selection = context->selection;
+s32 aiOpClearSelection(struct AiUnitContext *context) {
+    TargetSelection *secondary = &context->selection[1];
 
-    selectionClear(selection->command);
+    selectionClear(secondary);
     return -1;
 }

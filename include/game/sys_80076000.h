@@ -4,7 +4,6 @@
 #include "shared/bt_unit.h"
 #include "shared/bt_ai_team.h"
 #include "game/ai_objective.h"
-struct ResetState;
 struct CombatUnit;
 #ifndef GAME_SYS_80076000_H
 #define GAME_SYS_80076000_H
@@ -127,21 +126,21 @@ extern f32 D_8007471C;
 
 extern s32 aiOpApplyLookupAlt(s32);
 
-extern s32 aiOpSelectObjectiveFromContext(struct ResetState *);
-extern s32 aiOpRunUnitRoutine(struct ResetState *);
+extern s32 aiOpSelectObjectiveFromContext(struct AiUnitContext *);
+extern s32 aiOpRunUnitRoutine(struct AiUnitContext *);
 
-extern s32 aiOpRunContextRoutine(struct ResetState *);
+extern s32 aiOpRunContextRoutine(struct AiUnitContext *);
 
-extern void aiPushParam(Unknown800E9A00 *context, f32 value);
+extern void aiPushParam(AiUnitContext *context, f32 value);
 
 
-s32 aiSetStatusTicks(struct ResetState *context);
-s32 aiOpResetSelectionPath(struct ResetState *context);
+s32 aiSetStatusTicks(struct AiUnitContext *context);
+s32 aiOpResetSelectionPath(struct AiUnitContext *context);
 
 extern s8 D_8032900F;
 
 
-extern s32 aiOpClearSelection(struct ResetState *);
+extern s32 aiOpClearSelection(struct AiUnitContext *);
 
 
 extern s32 D_80137908;
@@ -155,12 +154,12 @@ extern s32 saveScreenRun(void);
 
 extern s32 D_8033AAC8[];
 
-extern s32 aiOpClearParameter1003(struct ResetState *);
-extern s32 aiOpUpdateSelectionOffset18(struct ResetState *);
+extern s32 aiOpClearParameter1003(struct AiUnitContext *);
+extern s32 aiOpUpdateSelectionOffset18(struct AiUnitContext *);
 
-extern s32 aiOpSelectObjectiveForOwner(struct ResetState *context);
+extern s32 aiOpSelectObjectiveForOwner(struct AiUnitContext *context);
 
-extern s32 aiOpFlagPlayer(struct ResetState *);
+extern s32 aiOpFlagPlayer(struct AiUnitContext *);
 
 
 
@@ -401,7 +400,7 @@ extern u64 D_80327A78;
 extern u64 D_80327A80;
 extern u64 D_80327A88;
 
-void aiResetParamStack(struct ResetState *arg0);
+void aiResetParamStack(struct AiUnitContext *arg0);
 
 extern s32 effectSpawnProfile39Scatter(s32, s32, s32);
 
@@ -463,7 +462,7 @@ extern s8 D_80327D2D;
 
 extern s8 D_80327C10;
 
-void aiScorePlayerOptions(struct ResetState *context);
+void aiScorePlayerOptions(struct AiUnitContext *context);
 
 extern s32 D_801C9188;
 extern u8 *D_801C918C;
@@ -1059,7 +1058,7 @@ s32 sceneViewSphereIsCulled(f32 x, f32 y, f32 r, SceneView *c);
 
 void listNodeUnlink(ListNode *node);
 
-s32 aiOpSetObjective1(struct ResetState *context);
+s32 aiOpSetObjective1(struct AiUnitContext *context);
 
 extern f32 D_80126038[];
 extern f32 D_80072C80;
@@ -1233,7 +1232,7 @@ extern s32 soundSetVolumeByNearestPlayer(s32 soundId, f32 x, f32 z);
 void effectUpdateGrenade(GrenadeEffect *e, s32 *status);
 
 
-s32 aiRuleSetModes832(struct ResetState *arg0);
+s32 aiRuleSetModes832(struct AiUnitContext *arg0);
 
 extern EffectMatrix16 D_80071B6C;
 extern f32 D_80071BAC;
@@ -1258,11 +1257,11 @@ EffectKind0A *effectSpawnKind0A(f32 *pos, s32 arg);
 
 void effectKind2BTick(EffectKind2B *effect, s32 *result);
 
-s32 aiOpSetObjective2(struct ResetState *context);
+s32 aiOpSetObjective2(struct AiUnitContext *context);
 
-s32 aiOpPushParam4(struct ResetState *context);
+s32 aiOpPushParam4(struct AiUnitContext *context);
 
-s32 aiOpPushParam6(struct ResetState *context);
+s32 aiOpPushParam6(struct AiUnitContext *context);
 
 extern s32 tableSelectMode(u32 mode);
 extern s16 D_80133FE0;
@@ -1270,19 +1269,19 @@ extern u32 D_80134058[];
 extern u32 D_80134080[];
 extern s32 D_80327EE4;
 
-s32 aiOpSetSegmentToOrigin(struct ResetState *);
-s32 aiOpSelectObjectiveFromCommand(struct ResetState *);
-s32 aiSetHealthThreshold(struct ResetState *);
-s32 aiSetMaxHealthThreshold(struct ResetState *);
-s32 aiSetStatusTicksByScore(struct ResetState *);
-s32 aiOpSetUnitStatus(struct ResetState *);
-extern s32 aiOpPushParam3AndRunB71C(Unknown800E26DCPart2 *context);
-extern s32 aiOpPushParam1AndRunB764(Unknown800E26DCPart2 *context);
-extern s32 aiRuleSetObjective255(Unknown800E26DCPart2 *context);
+s32 aiOpSetSegmentToOrigin(struct AiUnitContext *);
+s32 aiOpSelectObjectiveFromCommand(struct AiUnitContext *);
+s32 aiSetHealthThreshold(struct AiUnitContext *);
+s32 aiSetMaxHealthThreshold(struct AiUnitContext *);
+s32 aiSetStatusTicksByScore(struct AiUnitContext *);
+s32 aiOpSetUnitStatus(struct AiUnitContext *);
+extern s32 aiOpPushParam3AndRunB71C(AiUnitContext *context);
+extern s32 aiOpPushParam1AndRunB764(AiUnitContext *context);
+extern s32 aiRuleSetObjective255(AiUnitContext *context);
 
 extern f32 D_800749A0;
 extern f32 D_800749A4;
-s32 aiRuleHealthThresholdWeights(struct ResetState *context);
+s32 aiRuleHealthThresholdWeights(struct AiUnitContext *context);
 
 extern s32 D_80142B50[4];
 extern s32 D_80142B60[4];
@@ -1305,21 +1304,21 @@ extern u8 D_B02D2790[];
 
 void textureLoadTileFromTable(u32 table, u16 index, s32 tile);
 
-s32 aiRuleSelectObjectiveDeadline(struct ResetState *context);
+s32 aiRuleSelectObjectiveDeadline(struct AiUnitContext *context);
 
-s32 aiRuleResetSelectionPath(struct ResetState *context);
+s32 aiRuleResetSelectionPath(struct AiUnitContext *context);
 
-s32 aiRuleThresholdHealth05(struct ResetState *context);
+s32 aiRuleThresholdHealth05(struct AiUnitContext *context);
 
-s32 aiRuleFlagInvertedTimer(struct ResetState *context);
+s32 aiRuleFlagInvertedTimer(struct AiUnitContext *context);
 
 extern s32 D_803B8234;
 extern s32 D_803B8240;
 void spatialGridInit(s32 width, s32 height);
 
-s32 aiOpPushParam1AndRunB840(struct ResetState *context);
+s32 aiOpPushParam1AndRunB840(struct AiUnitContext *context);
 
-s32 aiOpPushParam1AndRunC314(struct ResetState *context);
+s32 aiOpPushParam1AndRunC314(struct AiUnitContext *context);
 
 void unitPairingInit(UnitPairing *pair, u8 first, u8 second, u8 connected);
 
@@ -1327,13 +1326,13 @@ void unitPairingInit(UnitPairing *pair, u8 first, u8 second, u8 connected);
 void menuDrawValueYellow3A(s32 value);
 
 extern struct Rule D_80137730;
-s32 aiRuleRoutine9A(struct ResetState *context);
+s32 aiRuleRoutine9A(struct AiUnitContext *context);
 
 extern struct Rule D_801377F8;
-s32 aiRuleRoutine9B(struct ResetState *context);
+s32 aiRuleRoutine9B(struct AiUnitContext *context);
 
 extern struct Rule D_80135D80;
-s32 aiOpSelectRuleStatusTicks(struct ResetState *context);
+s32 aiOpSelectRuleStatusTicks(struct AiUnitContext *context);
 
 extern void frameInitTarget(void);
 extern void flag802E17D0Set(void);
@@ -1417,7 +1416,7 @@ void effectFreeListPush(EffectSlot *node);
 
 extern s32 unitIsWithinStatusRange(void *member);
 
-extern f32 aiEvaluateScore(struct ResetState *context, s32 key);
+extern f32 aiEvaluateScore(struct AiUnitContext *context, s32 key);
 
 extern s32 D_80125C40;
 

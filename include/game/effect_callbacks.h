@@ -57,7 +57,7 @@ int effectKind15Expire(EffectKind15 *, s32 *);
 void effectKind15Draw(EffectKind15 *node);
 void effectCheckStateAndReportB(s32 arg0, void *arg1, s32 arg2, s32 unused3, s32 *arg4);
 void unitReleaseEffectsForAllyB(EffectKind14 *arg0, HandlerSender *arg1, s32 arg2);
-void effectInhibitEventCheck(void *arg0, Unknown800A75ECPart1 *context, s32 inhibited, void *arg3, s32 *result);
+void effectInhibitEventCheck(void *arg0, EffectKind00 *context, s32 inhibited, void *arg3, s32 *result);
 void stateCompleteResult(struct EffectKind0A *state, s32 *result);
 void aiUpdateFrame(void *arg0, s32 *arg1);
 void effectKind10Report(EffectKind10 *arg0, s32 arg1, u32 arg2, s32 arg3, PositionReport *arg4);

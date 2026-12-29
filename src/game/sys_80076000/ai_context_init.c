@@ -70,12 +70,12 @@ void aiScoreContextInit(AiUnitContext *arg0, s16 arg1) {
     arg0->player = player;
     temp_v1 = player->team;
     temp_a0 = arg0->unit;
-    arg0->value40 = 0;
-    arg0->value44 = 0;
+    arg0->paramCount = 0;
+    arg0->intParamCount = 0;
     arg0->teamId = temp_v1;
     arg0->team = &D_8033A980[temp_v1 & 0xFF];
-    arg0->selection = &temp_a0->state;
-    arg0->queue = &temp_a0->callbackQueue;
+    arg0->selection = &temp_a0->selection;
+    arg0->queue = &temp_a0->routines.count;
 }
 void aiContextInit(void *arg0, s32 arg1) {
     PlayerRecord *temp_v0;

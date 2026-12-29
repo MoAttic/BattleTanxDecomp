@@ -6,7 +6,7 @@
 
 /* aiOpCopyValue20ToPlayer -- stores the context's float at 0x20, as an unsigned integer, into its player's word at 0x14C, and returns -1. */
 int aiOpCopyValue20ToPlayer(AiUnitContext *context) {
-    context->player->value14C = (u32) context->value20;
+    context->player->playIndex = (u32) context->params[0];
     return -1;
 }
 

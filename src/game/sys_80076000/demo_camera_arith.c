@@ -23,11 +23,11 @@ void demoCameraInit(void)
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void quadCornersFromExtents(Unknown800F46C8 *extents, Vec3f *center, Vec3f *corners) {
+void quadCornersFromExtents(EffectKind2D *extents, Vec3f *center, Vec3f *corners) {
     f32 cosine = angleCos(0);
-    f32 offsetZ = extents->value28 * -angleSin(0);
-    f32 halfHeight = extents->value2C;
-    f32 offsetX = extents->value28 * cosine;
+    f32 offsetZ = extents->halfWidth * -angleSin(0);
+    f32 halfHeight = extents->halfHeight;
+    f32 offsetX = extents->halfWidth * cosine;
 
     corners[0].z = corners[3].z = center->z + offsetZ;
     corners[0].x = corners[3].x = center->x + offsetX;

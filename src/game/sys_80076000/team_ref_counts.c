@@ -360,7 +360,7 @@ block_15:
                 soundPlayEffectSlot(var_a0, 0);
                 playerShowTimedMessage(temp_v0_2, 0x23, 3.0f);
                 if (!((*(u16 *)((u8 *)(arg0) + 0x14)) & 0x100)) {
-                    temp_s2->value023 |= 1;
+                    temp_s2->progressFlags |= 1;
                 }
                 (*(s32 *)((u8 *)(arg1) + 0x28)) = (s32) (*(s32 *)((u8 *)(arg0) + 0x504));
             }
@@ -398,14 +398,14 @@ struct L;
 
 
 void unitReleaseEffectChain(CombatUnit *unit, EffectKind14 *owner) {
-    EffectKind15 *n = unit->value98;
+    EffectKind15 *n = unit->carriedBoxes;
     EffectKind15 *next;
     while (n != 0) {
         next = n->next;
         effectNodeRelease(n, owner->player);
         n = next;
     }
-    unit->value98 = 0;
+    unit->carriedBoxes = 0;
 }
 
 void effectCheckStateAndReport(s32 arg0, void *arg1, s32 unused2, s32 *arg3) {
@@ -480,7 +480,7 @@ void unitReleaseEffectsForAllyB(EffectKind14 *arg0, HandlerSender *arg1, s32 arg
         unit = arg1->unit;
         player = playerGetRecord(unit->player);
         if (player->team == playerGetRecord(arg0->player)->team) {
-            var_a0 = unit->value98;
+            var_a0 = unit->carriedBoxes;
             if (var_a0 != ((void *)0)) {
                 do {
                     temp_s0_2 = var_a0->next;
@@ -488,7 +488,7 @@ void unitReleaseEffectsForAllyB(EffectKind14 *arg0, HandlerSender *arg1, s32 arg
                     var_a0 = temp_s0_2;
                 } while (var_a0 != ((void *)0));
             }
-            unit->value98 = ((void *)0);
+            unit->carriedBoxes = ((void *)0);
         }
     }
 }
@@ -524,15 +524,15 @@ void effectSpawnKind1F(f32 arg0, f32 arg1, s32 arg2) {
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void effectInhibitCheck(void *arg0, Unknown800A75ECPart1 *context, void *arg2, s32 *result)
+void effectInhibitCheck(void *arg0, EffectKind00 *context, void *arg2, s32 *result)
 {
-    if (context->value08 == 0 && context->value0C->value04 == 0) {
+    if (context->header.kind == 0 && context->unit->player == 0) {
         *result = 9;
     }
 }
-void effectInhibitEventCheck(void *arg0, Unknown800A75ECPart1 *context, s32 inhibited, void *arg3, s32 *result)
+void effectInhibitEventCheck(void *arg0, EffectKind00 *context, s32 inhibited, void *arg3, s32 *result)
 {
-    if (inhibited == 0 && context->value08 == 0 && context->value0C->value04 == 0) {
+    if (inhibited == 0 && context->header.kind == 0 && context->unit->player == 0) {
         *result = 9;
     }
 }

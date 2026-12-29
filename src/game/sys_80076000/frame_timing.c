@@ -144,7 +144,7 @@ void gameRunStageRequest(s32 arg0, s32 arg1, s32 arg2, u16 arg3) {
         D_auto_801B4AD0++;
         if (D_auto_8012579B) {
             gameStageRequestInit(*(s32 *)(D_auto_80142DE8 + D_auto_801B4AD0 * 0x220 + 4),
-                          playerGetRecord(0)->value210, ((s32 *)D_80134E78)[4],
+                          playerGetRecord(0)->score, ((s32 *)D_80134E78)[4],
                           *(s16 *)&request[2], *D_803283B8, D_803282A8);
         }
     } while (D_auto_801B4AD0 < 17);

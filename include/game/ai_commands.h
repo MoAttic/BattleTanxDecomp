@@ -7,10 +7,6 @@
 #include "shared/bt_ai_team.h"
 #include "shared/bt_span_1000_code_800d1ad0.h"
 
-typedef struct SelectionState {
-    u8 reserved[24];
-    s32 command[2];
-} SelectionState;
 
 typedef struct ScoreLink {
     u8 reserved[44];
@@ -22,8 +18,12 @@ typedef struct PlayerLinks {
     ScoreLink *first;
 } PlayerLinks;
 
+/* The AI part of a CombatUnit, from its selection on. */
 typedef struct SelectionPath {
-    u8 reserved[0x98];
+    TargetSelection selection;
+    TargetSelection secondary;
+    CallbackStack routines;
+    f32 aiParams[10];
     U16HistoryQueue history;
 } SelectionPath;
 
@@ -59,8 +59,8 @@ extern const f32 D_80074854;
 extern const f32 D_80074858;
 extern const f32 D_auto_8007485C;
 
-struct ResetState;
-typedef f32 (*AiScoreFunction)(struct ResetState *context);
+struct AiUnitContext;
+typedef f32 (*AiScoreFunction)(struct AiUnitContext *context);
 extern AiScoreFunction D_801358C0[];
 extern AiScoreFunction D_auto_80135920[];
 extern AiScoreFunction D_auto_80135980[];

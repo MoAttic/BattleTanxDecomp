@@ -27,8 +27,8 @@ s32 entityProbeUnitPointSign(void *entity, s16 unitId)
     return (u32)result >> 31;
 }
 
-f32 aiScoreHasLinkedPlayer(struct ResetState *context) {
-    PlayerRecord *owner = context->owner;
+f32 aiScoreHasLinkedPlayer(struct AiUnitContext *context) {
+    PlayerRecord *owner = context->player;
     return owner->linkedId != 0xFF ? 1.0f : 0.0f;
 }
 
@@ -58,8 +58,8 @@ f32 aiScoreNoLinkedPlayer(AiUnitContext *context) {
     }
     return D_auto_80074824 - score;
 }
-f32 aiScoreLinkedAlly(struct ResetState *context) {
-    PlayerRecord *player = context->owner;
+f32 aiScoreLinkedAlly(struct AiUnitContext *context) {
+    PlayerRecord *player = context->player;
     s32 team;
     f32 score;
     CombatUnit *linked;
@@ -69,14 +69,14 @@ f32 aiScoreLinkedAlly(struct ResetState *context) {
         linked = unitGetRecord(id);
         team = playerGetRecord(linked->player)->team;
         score = D_80074828;
-        if (team == context->teamIndex) {
+        if (team == context->teamId) {
             return score;
         }
     }
     return 0.0f;
 }
-f32 aiScoreLinkedOpponent(struct ResetState *context) {
-    PlayerRecord *player = context->owner;
+f32 aiScoreLinkedOpponent(struct AiUnitContext *context) {
+    PlayerRecord *player = context->player;
     s32 team;
     f32 score;
     CombatUnit *linked;
@@ -86,14 +86,14 @@ f32 aiScoreLinkedOpponent(struct ResetState *context) {
         linked = unitGetRecord(id);
         team = playerGetRecord(linked->player)->team;
         score = D_8007482C;
-        if (team != context->teamIndex) {
+        if (team != context->teamId) {
             return score;
         }
     }
     return 0.0f;
 }
-f32 aiScoreLinkedHeading(struct ResetState *context) {
-    PlayerRecord *player = context->owner;
+f32 aiScoreLinkedHeading(struct AiUnitContext *context) {
+    PlayerRecord *player = context->player;
     CombatUnit *linked;
     f32 point[2];
     s32 delta;
@@ -113,8 +113,8 @@ f32 aiScoreLinkedHeading(struct ResetState *context) {
     }
     return 0.0f;
 }
-f32 aiScoreLinkedUnitAhead(struct ResetState *context) {
-    PlayerRecord *player = context->owner;
+f32 aiScoreLinkedUnitAhead(struct AiUnitContext *context) {
+    PlayerRecord *player = context->player;
     CombatUnit *linked;
     f32 point[2];
     s32 delta;
@@ -138,10 +138,10 @@ f32 aiScoreLinkedUnitAhead(struct ResetState *context) {
 }
 #include "game/sys_80076000.h"
 
-f32 aiScoreInvertEval1000(struct ResetState *context) {
+f32 aiScoreInvertEval1000(struct AiUnitContext *context) {
     return D_80074838 - aiEvaluateScore(context, 4096);
 }
-f32 aiScoreInvertEval1001(struct ResetState *context) {
+f32 aiScoreInvertEval1001(struct AiUnitContext *context) {
     return D_8007483C - aiEvaluateScore(context, 4097);
 }
 
@@ -265,11 +265,11 @@ f32 aiScoreSecondaryIsState1(void *arg0) {
 #include "game/sys_80076000.h"
 #include "shared/bt_unit.h"
 #include "span_1000/code_800e9538.h"
-f32 aiScoreSecondaryIsState1Inverse(struct ResetState *context)
+f32 aiScoreSecondaryIsState1Inverse(struct AiUnitContext *context)
 {
     f32 weight;
     CombatUnit *unit = context->unit;
-    if (unit->secondaryState == 1 && unitIsState1(unit->secondaryTarget)) {
+    if (unit->secondary.mode == 1 && unitIsState1(unit->secondary.unit)) {
         weight = D_80074848;
     } else {
         weight = 0.0f;
@@ -278,7 +278,7 @@ f32 aiScoreSecondaryIsState1Inverse(struct ResetState *context)
 }
 
 f32 aiScoreLinkCountA(CombatUnit *unit) {
-    ScoreLink *link = unit->value98;
+    ScoreLink *link = unit->carriedBoxes;
     f32 score = 0.0f;
 
     while (link) {
@@ -288,7 +288,7 @@ f32 aiScoreLinkCountA(CombatUnit *unit) {
     return score;
 }
 f32 aiScoreLinkCountB(AiUnitContext *context) {
-    ScoreLink *link = context->unit->value98;
+    ScoreLink *link = context->unit->carriedBoxes;
     f32 score = 0.0f;
 
     while (link) {
@@ -298,7 +298,7 @@ f32 aiScoreLinkCountB(AiUnitContext *context) {
     return score;
 }
 f32 aiScoreLinkCountInverted(AiUnitContext *context) {
-    ScoreLink *link = context->unit->value98;
+    ScoreLink *link = context->unit->carriedBoxes;
     f32 score = 0.0f;
 
     while (link) {

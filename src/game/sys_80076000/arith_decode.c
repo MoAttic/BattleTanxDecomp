@@ -663,8 +663,8 @@ void hudDrawForPlayers1(s32 unused) {
             local.sp5C = D_auto_801B4AAC;
             temp_s0_3 = timeBonusCompute(&local.sp40);
             temp_s4 = temp_s3->kills;
-            temp_s5 = temp_s3->value030;
-            temp_s1 = temp_s3->value210 - temp_s0_3;
+            temp_s5 = temp_s3->losses;
+            temp_s1 = temp_s3->score - temp_s0_3;
             temp_s6 = (s16) temp_s3->value03C + 1;
             temp_s2 = temp_s3->state == 2;
             var_t0 = -1;
@@ -682,7 +682,7 @@ void hudDrawForPlayers1(s32 unused) {
                 temp_s0_4 = (((*(s32 *)((u8 *)(gameGetCurrentState()) + 0x208)) - 5) / 3) + 1;
                 temp_s4_2 = *(s32 *)((u8 *)&D_auto_80142DEC + ((gameGetCurrentState()->unk8 + 1) * 0x220));
                 temp_s3_2 = *(s32 *)((u8 *)&D_auto_80142DF4 + ((gameGetCurrentState()->unk8 + 1) * 0x220));
-                hudDrawBonusTally(temp_s2_2, temp_s0_4, temp_s1_2, temp_s5_2, temp_s4_2, playerGetRecord(0U)->value210, temp_s3_2);
+                hudDrawBonusTally(temp_s2_2, temp_s0_4, temp_s1_2, temp_s5_2, temp_s4_2, playerGetRecord(0U)->score, temp_s3_2);
             }
         } else {
             resultsDrawStats();
@@ -815,7 +815,7 @@ block_15:
                 gfxSetTextRenderState((Unknown800AB128 **) &D_8037A174);
                 textSetColor(0xAA, 0xAA, 0xAA, 0xFF);
                 textSetPosition(0x30, 0x15);
-                temp_s0_5 = (s16) temp_v0->roundKills;
+                temp_s0_5 = (s16) temp_v0->reserves;
                 if (gameStateModeIs3To6() != 0) {
                     var_v0 = temp_s0_5;
                 } else {
@@ -1458,7 +1458,7 @@ void hudDrawForPlayers2(s32 unused) {
                 D_8037A174 = temp_t5 + 17;
                 (*(s32 *)((u8 *)(temp_t5) + 0x80)) = 0xFA000101;
                 (*(void **)((u8 *)(temp_t5) + 0x54)) = (void *) (D_8037ADCC + (&D_8037ADCC - 0x54));
-                (*(s32 *)((u8 *)(temp_t5) + 0x84)) = (s32) ((D_auto_8037A130->value1BC << 0x18) | (D_auto_8037A130->value1BD << 0x10) | (D_auto_8037A130->value1BE << 8) | D_auto_8037A170);
+                (*(s32 *)((u8 *)(temp_t5) + 0x84)) = (s32) ((D_auto_8037A130->red << 0x18) | (D_auto_8037A130->green << 0x10) | (D_auto_8037A130->blue << 8) | D_auto_8037A170);
                 if ((*(s32 *)((u8 *)(&D_auto_8037A150) + 0)) != 0) {
                     D_8037A174 = temp_t5 + 19;
                     (*(s32 *)((u8 *)(temp_t5) + 0x90)) = 0xB4000000;
@@ -1472,7 +1472,7 @@ void hudDrawForPlayers2(s32 unused) {
                 temp_a2 = D_8037A174;
                 D_8037A174 = temp_a2 + 1;
                 temp_a2->words.w0 = 0xFA000101;
-                temp_a2->words.w1 = (D_auto_8037A134->value1BC << 0x18) | (D_auto_8037A134->value1BD << 0x10) | (D_auto_8037A134->value1BE << 8) | D_auto_8037A170;
+                temp_a2->words.w1 = (D_auto_8037A134->red << 0x18) | (D_auto_8037A134->green << 0x10) | (D_auto_8037A134->blue << 8) | D_auto_8037A170;
                 if (D_auto_8037A154 != 0) {
                     D_8037A174 = temp_a2 + 3;
                     (*(s32 *)((u8 *)(temp_a2) + 0x10)) = 0xB4000000;
@@ -1489,7 +1489,7 @@ void hudDrawForPlayers2(s32 unused) {
             textSetColor(0xAA, 0xAA, 0xAA, 0xFF);
             if ((*(s32 *)((u8 *)(&D_auto_8037A150) + 0)) != 0) {
                 textSetPosition(0x10B, 0x16);
-                temp_s0 = (s16) D_auto_8037A130->roundKills;
+                temp_s0 = (s16) D_auto_8037A130->reserves;
                 if (gameStateModeIs3To6() != 0) {
                     var_v0 = temp_s0;
                 } else {
@@ -1499,7 +1499,7 @@ void hudDrawForPlayers2(s32 unused) {
             }
             if (D_auto_8037A154 != 0) {
                 textSetPosition(0x10B, 0x84);
-                temp_s0_2 = (s16) D_auto_8037A134->roundKills;
+                temp_s0_2 = (s16) D_auto_8037A134->reserves;
                 if (gameStateModeIs3To6() != 0) {
                     var_v0_2 = temp_s0_2;
                 } else {
@@ -2180,7 +2180,7 @@ void hudDrawForPlayers3(s32 unused) {
             D_8037A174 = temp_t5 + 17;
             (*(s32 *)((u8 *)(temp_t5) + 0x80)) = 0xFA000101;
             (*(void **)((u8 *)(temp_t5) + 0x54)) = (void *) (D_auto_8037ADC0 + (&D_auto_8037ADC0 - 0x48));
-            (*(s32 *)((u8 *)(temp_t5) + 0x84)) = (s32) ((D_auto_8037A130->value1BC << 0x18) | (D_auto_8037A130->value1BD << 0x10) | (D_auto_8037A130->value1BE << 8) | D_auto_8037A170);
+            (*(s32 *)((u8 *)(temp_t5) + 0x84)) = (s32) ((D_auto_8037A130->red << 0x18) | (D_auto_8037A130->green << 0x10) | (D_auto_8037A130->blue << 8) | D_auto_8037A170);
             if ((*(s32 *)((u8 *)(&D_auto_8037A150) + 0)) != 0) {
                 D_8037A174 = temp_t5 + 19;
                 (*(s32 *)((u8 *)(temp_t5) + 0x90)) = 0xB4000000;
@@ -2194,7 +2194,7 @@ void hudDrawForPlayers3(s32 unused) {
             temp_a2 = D_8037A174;
             D_8037A174 = temp_a2 + 1;
             temp_a2->words.w0 = 0xFA000101;
-            temp_a2->words.w1 = (D_auto_8037A134->value1BC << 0x18) | (D_auto_8037A134->value1BD << 0x10) | (D_auto_8037A134->value1BE << 8) | D_auto_8037A170;
+            temp_a2->words.w1 = (D_auto_8037A134->red << 0x18) | (D_auto_8037A134->green << 0x10) | (D_auto_8037A134->blue << 8) | D_auto_8037A170;
             if (D_auto_8037A154 != 0) {
                 D_8037A174 = temp_a2 + 3;
                 (*(s32 *)((u8 *)(temp_a2) + 0x10)) = 0xB4000000;
@@ -2208,7 +2208,7 @@ void hudDrawForPlayers3(s32 unused) {
             temp_a2_2 = D_8037A174;
             D_8037A174 = temp_a2_2 + 1;
             temp_a2_2->words.w0 = 0xFA000101;
-            temp_a2_2->words.w1 = (D_auto_8037A138->value1BC << 0x18) | (D_auto_8037A138->value1BD << 0x10) | (D_auto_8037A138->value1BE << 8) | D_auto_8037A170;
+            temp_a2_2->words.w1 = (D_auto_8037A138->red << 0x18) | (D_auto_8037A138->green << 0x10) | (D_auto_8037A138->blue << 8) | D_auto_8037A170;
             if (D_auto_8037A158 != 0) {
                 D_8037A174 = temp_a2_2 + 3;
                 (*(s32 *)((u8 *)(temp_a2_2) + 0x10)) = 0xB4000000;
@@ -2224,7 +2224,7 @@ void hudDrawForPlayers3(s32 unused) {
             textSetColor(0xAA, 0xAA, 0xAA, 0xFF);
             if ((*(s32 *)((u8 *)(&D_auto_8037A150) + 0)) != 0) {
                 textSetPosition(0x118, 0x10);
-                temp_s0 = (s16) D_auto_8037A130->roundKills;
+                temp_s0 = (s16) D_auto_8037A130->reserves;
                 if (gameStateModeIs3To6() != 0) {
                     var_v0 = temp_s0;
                 } else {
@@ -2234,7 +2234,7 @@ void hudDrawForPlayers3(s32 unused) {
             }
             if (D_auto_8037A154 != 0) {
                 textSetPosition(0x20, 0x7E);
-                temp_s0_2 = (s16) D_auto_8037A134->roundKills;
+                temp_s0_2 = (s16) D_auto_8037A134->reserves;
                 if (gameStateModeIs3To6() != 0) {
                     var_v0_2 = temp_s0_2;
                 } else {
@@ -2244,7 +2244,7 @@ void hudDrawForPlayers3(s32 unused) {
             }
             if (D_auto_8037A158 != 0) {
                 textSetPosition(0x118, 0x7E);
-                temp_s0_3 = (s16) D_auto_8037A138->roundKills;
+                temp_s0_3 = (s16) D_auto_8037A138->reserves;
                 if (gameStateModeIs3To6() != 0) {
                     var_v0_3 = temp_s0_3;
                 } else {
@@ -3107,7 +3107,7 @@ void hudDrawForPlayers4(s32 unused) {
             D_8037A174 = temp_t5 + 17;
             (*(s32 *)((u8 *)(temp_t5) + 0x80)) = 0xFA000101;
             (*(void **)((u8 *)(temp_t5) + 0x54)) = (void *) (D_auto_8037ADC0 + (&D_auto_8037ADC0 - 0x48));
-            (*(s32 *)((u8 *)(temp_t5) + 0x84)) = (s32) ((D_auto_8037A130->value1BC << 0x18) | (D_auto_8037A130->value1BD << 0x10) | (D_auto_8037A130->value1BE << 8) | D_auto_8037A170);
+            (*(s32 *)((u8 *)(temp_t5) + 0x84)) = (s32) ((D_auto_8037A130->red << 0x18) | (D_auto_8037A130->green << 0x10) | (D_auto_8037A130->blue << 8) | D_auto_8037A170);
             if ((*(s32 *)((u8 *)(&D_auto_8037A150) + 0)) != 0) {
                 D_8037A174 = temp_t5 + 19;
                 (*(s32 *)((u8 *)(temp_t5) + 0x90)) = 0xB4000000;
@@ -3121,7 +3121,7 @@ void hudDrawForPlayers4(s32 unused) {
             temp_a2 = D_8037A174;
             D_8037A174 = temp_a2 + 1;
             temp_a2->words.w0 = 0xFA000101;
-            temp_a2->words.w1 = (D_auto_8037A134->value1BC << 0x18) | (D_auto_8037A134->value1BD << 0x10) | (D_auto_8037A134->value1BE << 8) | D_auto_8037A170;
+            temp_a2->words.w1 = (D_auto_8037A134->red << 0x18) | (D_auto_8037A134->green << 0x10) | (D_auto_8037A134->blue << 8) | D_auto_8037A170;
             if (D_auto_8037A154 != 0) {
                 D_8037A174 = temp_a2 + 3;
                 (*(s32 *)((u8 *)(temp_a2) + 0x10)) = 0xB4000000;
@@ -3135,7 +3135,7 @@ void hudDrawForPlayers4(s32 unused) {
             temp_a2_2 = D_8037A174;
             D_8037A174 = temp_a2_2 + 1;
             temp_a2_2->words.w0 = 0xFA000101;
-            temp_a2_2->words.w1 = (D_auto_8037A138->value1BC << 0x18) | (D_auto_8037A138->value1BD << 0x10) | (D_auto_8037A138->value1BE << 8) | D_auto_8037A170;
+            temp_a2_2->words.w1 = (D_auto_8037A138->red << 0x18) | (D_auto_8037A138->green << 0x10) | (D_auto_8037A138->blue << 8) | D_auto_8037A170;
             if (D_auto_8037A158 != 0) {
                 D_8037A174 = temp_a2_2 + 3;
                 (*(s32 *)((u8 *)(temp_a2_2) + 0x10)) = 0xB4000000;
@@ -3149,7 +3149,7 @@ void hudDrawForPlayers4(s32 unused) {
             temp_a2_3 = D_8037A174;
             D_8037A174 = temp_a2_3 + 1;
             temp_a2_3->words.w0 = 0xFA000101;
-            temp_a2_3->words.w1 = (D_auto_8037A13C->value1BC << 0x18) | (D_auto_8037A13C->value1BD << 0x10) | (D_auto_8037A13C->value1BE << 8) | D_auto_8037A170;
+            temp_a2_3->words.w1 = (D_auto_8037A13C->red << 0x18) | (D_auto_8037A13C->green << 0x10) | (D_auto_8037A13C->blue << 8) | D_auto_8037A170;
             if (D_auto_8037A15C != 0) {
                 D_8037A174 = temp_a2_3 + 3;
                 (*(s32 *)((u8 *)(temp_a2_3) + 0x10)) = 0xB4000000;
@@ -3165,7 +3165,7 @@ void hudDrawForPlayers4(s32 unused) {
             textSetColor(0xAA, 0xAA, 0xAA, 0xFF);
             if ((*(s32 *)((u8 *)(&D_auto_8037A150) + 0)) != 0) {
                 textSetPosition(0x20, 0x10);
-                temp_s0 = (s16) D_auto_8037A130->roundKills;
+                temp_s0 = (s16) D_auto_8037A130->reserves;
                 if (gameStateModeIs3To6() != 0) {
                     var_v0 = temp_s0;
                 } else {
@@ -3175,7 +3175,7 @@ void hudDrawForPlayers4(s32 unused) {
             }
             if (D_auto_8037A154 != 0) {
                 textSetPosition(0x118, 0x10);
-                temp_s0_2 = (s16) D_auto_8037A134->roundKills;
+                temp_s0_2 = (s16) D_auto_8037A134->reserves;
                 if (gameStateModeIs3To6() != 0) {
                     var_v0_2 = temp_s0_2;
                 } else {
@@ -3185,7 +3185,7 @@ void hudDrawForPlayers4(s32 unused) {
             }
             if (D_auto_8037A158 != 0) {
                 textSetPosition(0x20, 0x7E);
-                temp_s0_3 = (s16) D_auto_8037A138->roundKills;
+                temp_s0_3 = (s16) D_auto_8037A138->reserves;
                 if (gameStateModeIs3To6() != 0) {
                     var_v0_3 = temp_s0_3;
                 } else {
@@ -3195,7 +3195,7 @@ void hudDrawForPlayers4(s32 unused) {
             }
             if (D_auto_8037A15C != 0) {
                 textSetPosition(0x118, 0x7E);
-                temp_s0_4 = (s16) D_auto_8037A13C->roundKills;
+                temp_s0_4 = (s16) D_auto_8037A13C->reserves;
                 if (gameStateModeIs3To6() != 0) {
                     var_v0_4 = temp_s0_4;
                 } else {
@@ -4038,11 +4038,11 @@ void hudDrawPlayerMarkers(s32 views) {
             continue;
         }
         player = playerGetRecord(i);
-        contact = (EffectContact *)player->value0EC;
+        contact = (EffectContact *)player->cameraEffect;
         if (contact->header.kind || !(contact->unit->flags & 0x80)) {
             continue;
         }
-        gSPDisplayList(D_8037A174++, player->value0F4);
+        gSPDisplayList(D_8037A174++, player->viewDisplayList);
         if (gameStateModeIs3To6()) {
             gDPSetPrimColor(D_8037A174++, 1, 1, D_auto_8014160F[0], D_auto_8014160F[1], D_auto_8014160F[2], 255);
         }
@@ -4052,11 +4052,11 @@ void hudDrawPlayerMarkers(s32 views) {
             }
             player = playerGetRecord(j);
             if (!gameStateModeIs3To6()) {
-                gDPSetPrimColor(D_8037A174++, 1, 1, player->value1BC, player->value1BD, player->value1BE, 255);
+                gDPSetPrimColor(D_8037A174++, 1, 1, player->red, player->green, player->blue, 255);
             }
             for (k = 0; k < 5; k++) {
                 unit = unitGetRecord(player->unitIds[k]);
-                if (unit->visible && !unit->value0C) {
+                if (unit->visible && !unit->protectedUntil) {
                     point[0] = unit->position[0];
                     point[1] = D_80075078;
                     point[2] = unit->position[2];
@@ -4814,11 +4814,11 @@ void resultsDrawStats(void) {
     textSetPosition(0x28, 0x4F);
     textDrawString((s32 *)&D_8037A174, &D_800750E0);
     textSetPosition(0xB4, 0x4F);
-    textDrawNumberReversed(&D_8037A174, player->value030);
+    textDrawNumberReversed(&D_8037A174, player->losses);
     textSetPosition(0x28, 0x5B);
     textDrawString((s32 *)&D_8037A174, &D_800750EC);
     textSetPosition(0xB4, 0x5B);
-    textDrawNumberReversed(&D_8037A174, player->value02C);
+    textDrawNumberReversed(&D_8037A174, player->friendlyKills);
     textSetPosition(0x28, 0x67);
     textDrawString((s32 *)&D_8037A174, &D_800750FC);
     textSetPosition(0xBE, 0x67);
@@ -4826,7 +4826,7 @@ void resultsDrawStats(void) {
     textSetPosition(0x28, 0x73);
     textDrawString((s32 *)&D_8037A174, &D_80075104);
     textSetPosition(0xB4, 0x73);
-    textDrawNumberReversed(&D_8037A174, player->value210);
+    textDrawNumberReversed(&D_8037A174, player->score);
     hudDrawStatusPanelDetails();
 }
 
@@ -5139,12 +5139,12 @@ void hudDrawStatusTwoPlayers(void) {
         textSetPosition(0x28, temp_s0_2);
         textDrawString(&D_8037A174, &D_800750E0);
         textSetPosition(0xC8, temp_s0_2);
-        textDrawNumberReversed(&D_8037A174, temp_s2->value030);
+        textDrawNumberReversed(&D_8037A174, temp_s2->losses);
         temp_s0_3 = temp_s1 + 0x46;
         textSetPosition(0x28, temp_s0_3);
         textDrawString(&D_8037A174, &D_800750EC);
         textSetPosition(0xC8, temp_s0_3);
-        textDrawNumberReversed(&D_8037A174, temp_s2->value02C);
+        textDrawNumberReversed(&D_8037A174, temp_s2->friendlyKills);
         temp_s0_4 = temp_s1 + 0x50;
         textSetPosition(0x28, temp_s0_4);
         textDrawString(&D_8037A174, &D_800750FC);
@@ -5241,11 +5241,11 @@ void hudDrawStatusThreePlayers(void) {
     textSetPosition(0x28, 0x3C);
     textDrawString(&D_8037A174, &D_800750E0);
     textSetPosition(0xC8, 0x3C);
-    textDrawNumberReversed(&D_8037A174, temp_s2->value030);
+    textDrawNumberReversed(&D_8037A174, temp_s2->losses);
     textSetPosition(0x28, 0x46);
     textDrawString(&D_8037A174, &D_800750EC);
     textSetPosition(0xC8, 0x46);
-    textDrawNumberReversed(&D_8037A174, temp_s2->value02C);
+    textDrawNumberReversed(&D_8037A174, temp_s2->friendlyKills);
     textSetPosition(0x28, 0x50);
     textDrawString(&D_8037A174, &D_800750FC);
     textSetPosition(0xD2, 0x50);
@@ -5313,11 +5313,11 @@ void hudDrawStatusThreePlayers(void) {
             textSetPosition(*temp_s1, *temp_s0_2 + 0xA);
             textDrawString(&D_8037A174, &D_800750E0);
             textSetPosition(*temp_s1 + 0x64, *temp_s0_2 + 0xA);
-            textDrawNumberReversed(&D_8037A174, temp_s2_2->value030);
+            textDrawNumberReversed(&D_8037A174, temp_s2_2->losses);
             textSetPosition(*temp_s1, *temp_s0_2 + 0x14);
             textDrawString(&D_8037A174, &D_800750EC);
             textSetPosition(*temp_s1 + 0x64, *temp_s0_2 + 0x14);
-            textDrawNumberReversed(&D_8037A174, temp_s2_2->value02C);
+            textDrawNumberReversed(&D_8037A174, temp_s2_2->friendlyKills);
             textSetPosition(*temp_s1, *temp_s0_2 + 0x1E);
             textDrawString(&D_8037A174, &D_800750FC);
             textSetPosition(*temp_s1 + 0x6E, *temp_s0_2 + 0x1E);
@@ -5414,11 +5414,11 @@ void hudDrawStatusFourPlayers(void) {
             textSetPosition(*temp_s1, *temp_s0_2 + 0xA);
             textDrawString(&D_8037A174, &D_800750E0);
             textSetPosition(*temp_s1 + 0x64, *temp_s0_2 + 0xA);
-            textDrawNumberReversed(&D_8037A174, temp_s2->value030);
+            textDrawNumberReversed(&D_8037A174, temp_s2->losses);
             textSetPosition(*temp_s1, *temp_s0_2 + 0x14);
             textDrawString(&D_8037A174, &D_800750EC);
             textSetPosition(*temp_s1 + 0x64, *temp_s0_2 + 0x14);
-            textDrawNumberReversed(&D_8037A174, temp_s2->value02C);
+            textDrawNumberReversed(&D_8037A174, temp_s2->friendlyKills);
             textSetPosition(*temp_s1, *temp_s0_2 + 0x1E);
             textDrawString(&D_8037A174, &D_800750FC);
             textSetPosition(*temp_s1 + 0x6E, *temp_s0_2 + 0x1E);

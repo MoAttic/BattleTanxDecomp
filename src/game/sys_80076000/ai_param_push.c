@@ -5,15 +5,15 @@
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void aiPushIntParam(Unknown800E99E0 *params, s32 value)
+void aiPushIntParam(AiUnitContext *params, s32 value)
 {
-    params->value30[params->value44] = value;
-    params->value44++;
+    params->intParams[params->intParamCount] = value;
+    params->intParamCount++;
 }
-void aiPushParam(Unknown800E9A00 *context, f32 value)
+void aiPushParam(AiUnitContext *context, f32 value)
 {
-    context->value20[context->value40] = value;
-    context->value40++;
+    context->params[context->paramCount] = value;
+    context->paramCount++;
 }
 #include "shared/bt_span_1000_code_800e9200.h"
 

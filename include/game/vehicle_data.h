@@ -2,6 +2,7 @@
 #define GAME_VEHICLE_DATA_H
 
 #include <ultra64.h>
+#include "shared/bt_unit.h"
 
 extern f64 D_80072150;
 extern f64 D_80072190;
@@ -78,17 +79,6 @@ extern f32 D_802D8154;
 
 s32 unitUpdateDriveControl(void *unit, f32 *input, u8 mode);
 s32 unitUpdateDriveAuto(void *unit, f32 *input);
-typedef struct Kinematics {
-    u8 reserved00[0xC];
-    f32 posX;
-    f32 posZ;
-    f32 velX;
-    f32 velZ;
-    f32 heading;
-    f32 value20;
-    u8 reserved24[0x18];
-} Kinematics;
-
 struct CombatUnit;
 u16 unitHeadingFromMotionVector(struct CombatUnit *unit, Kinematics *motion);
 void unitHandleContactWithEffect(struct CombatUnit *unit, void *object, s32 kind, f32 *point);

@@ -12,7 +12,7 @@
 
 
 
-s32 aiOpSelectRuleStatusTicks(struct ResetState *context)
+s32 aiOpSelectRuleStatusTicks(struct AiUnitContext *context)
 {
     aiPushParam(context, 0.0f);
     aiSetStatusTicks(context);
@@ -23,7 +23,7 @@ s32 aiOpSelectRuleStatusTicks(struct ResetState *context)
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-s32 aiOpSetRailSpeed02(Unknown800E26DCPart2 *context)
+s32 aiOpSetRailSpeed02(AiUnitContext *context)
 {
     aiOpClearSelection(context);
     aiPushParam(context, 0.2f);
@@ -53,7 +53,7 @@ void aiOpSelectRule135DDC(s32 arg0) {
     aiSelectRuleAction(arg0, &D_80135DDC);
 }
 
-s32 aiOpPushParam4(struct ResetState *context)
+s32 aiOpPushParam4(struct AiUnitContext *context)
 {
     aiPushParam(context, 4.0f);
     aiOpCopyValue20ToPlayer(context);
@@ -65,20 +65,20 @@ s32 aiOpPushParam4(struct ResetState *context)
 #include "span_1000/code_800e9538.h"
 
 
-s32 aiRuleRunContextRoutineA(struct ResetState *context) {
+s32 aiRuleRunContextRoutineA(struct AiUnitContext *context) {
     aiOpRunContextRoutine(context);
     return -1;
 }
 
-void aiSelectRule80135E64(struct ResetState *arg0) {
+void aiSelectRule80135E64(struct AiUnitContext *arg0) {
     aiSelectRuleAction(arg0, &D_80135E64);
 }
 
-void aiSelectRule80135F84(struct ResetState *arg0) {
+void aiSelectRule80135F84(struct AiUnitContext *arg0) {
     aiSelectRuleAction(arg0, &D_80135F84);
 }
 
-s32 aiRuleHealthThresholdWeights(struct ResetState *context)
+s32 aiRuleHealthThresholdWeights(struct AiUnitContext *context)
 {
     f32 weight0;
     f32 weight1;
@@ -96,7 +96,7 @@ s32 aiRuleHealthThresholdWeights(struct ResetState *context)
     return -1;
 }
 
-s32 aiRuleMaxHealthThreshold(Unknown800E26DCPart2 *context)
+s32 aiRuleMaxHealthThreshold(AiUnitContext *context)
 {
     f32 weight0;
 
@@ -110,7 +110,7 @@ s32 aiRuleMaxHealthThreshold(Unknown800E26DCPart2 *context)
     aiResetParamStack(context);
     return -1;
 }
-s32 aiRuleMaxHealthThresholdZero(Unknown800E26DCPart2 *context)
+s32 aiRuleMaxHealthThresholdZero(AiUnitContext *context)
 {
     aiPushParam(context, 0.0f);
     aiSetMaxHealthThreshold(context);
@@ -126,7 +126,7 @@ s32 aiRuleMaxHealthThresholdZero(Unknown800E26DCPart2 *context)
 
 
 
-s32 aiRuleThresholdHealth05(struct ResetState *context)
+s32 aiRuleThresholdHealth05(struct AiUnitContext *context)
 {
     aiSetThresholdBelowHealth(context);
     aiPushParam(context, 0.5f);
@@ -136,7 +136,7 @@ s32 aiRuleThresholdHealth05(struct ResetState *context)
     return -1;
 }
 
-s32 aiRuleThresholdHealth075(Unknown800E26DCPart2 *context)
+s32 aiRuleThresholdHealth075(AiUnitContext *context)
 {
     aiSetThresholdBelowHealth(context);
     aiPushParam(context, 0.75f);
@@ -174,7 +174,7 @@ void aiSelectRule80136164(s32 context) {
     aiSelectRuleAction(context, &D_80136164);
 }
 
-s32 aiRuleResetSelectionPath(struct ResetState *context)
+s32 aiRuleResetSelectionPath(struct AiUnitContext *context)
 {
     aiPushParam(context, 0.5f);
     aiSetStatusTicks(context);
@@ -229,7 +229,7 @@ void aiSelectRule801362A8(s32 context) {
     aiSelectRuleAction(context, &D_801362A8);
 }
 
-s32 aiRuleCopyValueToPlayer(Unknown800E26DCPart2 *context)
+s32 aiRuleCopyValueToPlayer(AiUnitContext *context)
 {
     aiPushParam(context, 1.0f);
     aiOpCopyValue20ToPlayer(context);
@@ -239,15 +239,15 @@ s32 aiRuleCopyValueToPlayer(Unknown800E26DCPart2 *context)
 #include "game/sys_80076000.h"
 
 
-s32 aiRuleRunContextRoutineB(struct ResetState *context) {
+s32 aiRuleRunContextRoutineB(struct AiUnitContext *context) {
     aiOpRunContextRoutine(context);
     return -1;
 }
 
-void aiRuleSelectObjective(struct ResetState *arg0) {
+void aiRuleSelectObjective(struct AiUnitContext *arg0) {
     aiOpClearSelection(arg0);
     aiOpSelectObjectiveForOwner(arg0);
-    aiPushParam((Unknown800E9A00 *) arg0, 0.0f);
+    aiPushParam((AiUnitContext *) arg0, 0.0f);
     aiSetStatusTicks(arg0);
     aiResetParamStack(arg0);
     aiSelectRuleAction(arg0, &D_auto_80136390);
@@ -259,7 +259,7 @@ void aiSelectRule801363E0(s32 context) {
     aiSelectRuleAction(context, &D_801363E0);
 }
 
-s32 aiRuleSetModes832(struct ResetState *arg0) {
+s32 aiRuleSetModes832(struct AiUnitContext *arg0) {
     aiOpSetMode8(arg0);
     aiOpSetMode3(arg0);
     aiOpSetMode2(arg0);
@@ -334,12 +334,12 @@ s32 aiOpPushParam5(void *context)
 #include "span_1000/code_800e9538.h"
 
 
-s32 aiOpRunContextRoutineB4E4(struct ResetState *context) {
+s32 aiOpRunContextRoutineB4E4(struct AiUnitContext *context) {
     aiOpRunContextRoutine(context);
     return -1;
 }
 
-s32 aiOpClearStatusTicksAndSelection(struct ResetState *arg0) {
+s32 aiOpClearStatusTicksAndSelection(struct AiUnitContext *arg0) {
     aiPushParam(arg0, 0);
     aiSetStatusTicks(arg0);
     aiResetParamStack(arg0);
@@ -351,7 +351,7 @@ s32 aiOpClearStatusTicksAndSelection(struct ResetState *arg0) {
 #include "game/mapped_data.h"
 
 void aiOpSetUnitStatus100(s32 arg0) {
-    aiPushParam((Unknown800E9A00 *)arg0, 100.0f);
+    aiPushParam((AiUnitContext *)arg0, 100.0f);
     aiOpSetUnitStatus(arg0);
     aiResetParamStack(arg0);
     aiSelectRuleAction(arg0, &D_auto_80136658);
@@ -369,7 +369,7 @@ void aiSelectRule801366A8(s32 context) {
     aiSelectRuleAction(context, &D_801366A8);
 }
 
-s32 aiRuleSelectObjectiveFromCommand(Unknown800E26DCPart2 *context)
+s32 aiRuleSelectObjectiveFromCommand(AiUnitContext *context)
 {
     aiPushParam(context, 0.5f);
     aiOpSetMode8(context);
@@ -399,7 +399,7 @@ void aiOpFlagPlayerSelectRule136774(s32 arg0) {
     aiSelectRuleAction(arg0, &D_80136774);
 }
 
-s32 aiOpPushParam2AndRun(Unknown800E26DCPart2 *context)
+s32 aiOpPushParam2AndRun(AiUnitContext *context)
 {
     aiPushParam(context, 2.0f);
     aiOpCopyValue20ToPlayer(context);
@@ -407,7 +407,7 @@ s32 aiOpPushParam2AndRun(Unknown800E26DCPart2 *context)
     aiOpRunContextRoutine(context);
     return -1;
 }
-s32 aiOpPushParam3AndRunB71C(Unknown800E26DCPart2 *context)
+s32 aiOpPushParam3AndRunB71C(AiUnitContext *context)
 {
     aiPushParam(context, 3.0f);
     aiOpCopyValue20ToPlayer(context);
@@ -415,7 +415,7 @@ s32 aiOpPushParam3AndRunB71C(Unknown800E26DCPart2 *context)
     aiOpRunContextRoutine(context);
     return -1;
 }
-s32 aiOpPushParam1AndRunB764(Unknown800E26DCPart2 *context)
+s32 aiOpPushParam1AndRunB764(AiUnitContext *context)
 {
     aiPushParam(context, 1.0f);
     aiOpCopyValue20ToPlayer(context);
@@ -423,7 +423,7 @@ s32 aiOpPushParam1AndRunB764(Unknown800E26DCPart2 *context)
     aiOpRunContextRoutine(context);
     return -1;
 }
-s32 aiRuleSetObjective255(Unknown800E26DCPart2 *context)
+s32 aiRuleSetObjective255(AiUnitContext *context)
 {
     aiPushParam(context, 255.0f);
     aiSetObjective(context);
@@ -442,7 +442,7 @@ void aiSelectRule80136930(s32 context) {
     aiSelectRuleAction(context, &D_80136930);
 }
 
-s32 aiOpPushParam1AndRunB840(struct ResetState *context)
+s32 aiOpPushParam1AndRunB840(struct AiUnitContext *context)
 {
     aiPushParam(context, 1.0f);
     aiOpCopyValue20ToPlayer(context);
@@ -457,7 +457,7 @@ void aiSelectRule80136A90(s32 context) {
     aiSelectRuleAction(context, &D_80136A90);
 }
 
-s32 aiOpPushParam3AndRunB8B0(Unknown800E26DCPart2 *context)
+s32 aiOpPushParam3AndRunB8B0(AiUnitContext *context)
 {
     aiPushParam(context, 3.0f);
     aiOpCopyValue20ToPlayer(context);
@@ -488,7 +488,7 @@ void aiSelectRule80136C18(s32 context) {
     aiSelectRuleAction(context, &D_80136C18);
 }
 
-s32 aiOpSetObjective1(struct ResetState *context)
+s32 aiOpSetObjective1(struct AiUnitContext *context)
 {
     aiPushParam(context, 1.0f);
     aiSetObjective(context);
@@ -504,7 +504,7 @@ void aiSelectRule80136D78(s32 context) {
     aiSelectRuleAction(context, &D_80136D78);
 }
 
-s32 aiOpSetObjective2(struct ResetState *context)
+s32 aiOpSetObjective2(struct AiUnitContext *context)
 {
     aiPushParam(context, 2.0f);
     aiSetObjective(context);
@@ -519,7 +519,7 @@ void aiSelectRule80136ED8(s32 context) {
     aiSelectRuleAction(context, &D_80136ED8);
 }
 
-s32 aiOpSetObjective3(Unknown800E26DCPart2 *context)
+s32 aiOpSetObjective3(AiUnitContext *context)
 {
     aiPushParam(context, 3.0f);
     aiSetObjective(context);
@@ -530,11 +530,11 @@ s32 aiOpSetObjective3(Unknown800E26DCPart2 *context)
 #include "game/sys_80076000.h"
 #include "span_1000/code_800e9538.h"
 
-void aiSelectRule80137038(struct ResetState *arg0) {
+void aiSelectRule80137038(struct AiUnitContext *arg0) {
     aiSelectRuleAction(arg0, &D_80137038);
 }
 
-s32 aiRuleSelectObjectiveDeadline(struct ResetState *context)
+s32 aiRuleSelectObjectiveDeadline(struct AiUnitContext *context)
 {
     aiOpClearUnitChildValue18(context);
     aiPushParam(context, 0.0f);
@@ -570,7 +570,7 @@ s32 aiOpDoNothingBBB4(void) {
     return -1;
 }
 
-s32 aiOpPushParam6(struct ResetState *context)
+s32 aiOpPushParam6(struct AiUnitContext *context)
 {
     aiPushParam(context, 6.0f);
     aiOpCopyValue20ToPlayer(context);
@@ -581,28 +581,28 @@ s32 aiOpPushParam6(struct ResetState *context)
 #include "game/sys_80076000.h"
 
 
-s32 aiOpRunContextRoutineBBFC(struct ResetState *context) {
+s32 aiOpRunContextRoutineBBFC(struct AiUnitContext *context) {
     aiOpRunContextRoutine(context);
     return -1;
 }
 
-void aiSelectRule801371D0(struct ResetState *arg0) {
+void aiSelectRule801371D0(struct AiUnitContext *arg0) {
     aiSelectRuleAction(arg0, &D_801371D0);
 }
 
-void aiSelectRule80137210(struct ResetState *arg0) {
+void aiSelectRule80137210(struct AiUnitContext *arg0) {
     aiSelectRuleAction(arg0, &D_80137210);
 }
 
-void aiSelectRule80137248(struct ResetState *arg0) {
+void aiSelectRule80137248(struct AiUnitContext *arg0) {
     aiSelectRuleAction(arg0, &D_80137248);
 }
 
-void aiSelectRule8013728C(struct ResetState *arg0) {
+void aiSelectRule8013728C(struct AiUnitContext *arg0) {
     aiSelectRuleAction(arg0, &D_8013728C);
 }
 
-void aiSelectRule80137310(struct ResetState *arg0) {
+void aiSelectRule80137310(struct AiUnitContext *arg0) {
     aiSelectRuleAction(arg0, &D_80137310);
 }
 
@@ -686,7 +686,7 @@ void aiSelectRule80137518(s32 context) {
     aiSelectRuleAction(context, &D_80137518);
 }
 
-s32 aiRuleFlagInvertedTimer(struct ResetState *context)
+s32 aiRuleFlagInvertedTimer(struct AiUnitContext *context)
 {
     aiOpCopyFlagInverted(context);
     aiPushParam(context, 2.0f);
@@ -702,7 +702,7 @@ void aiSelectRule8013755C(s32 context) {
     aiSelectRuleAction(context, &D_8013755C);
 }
 
-s32 aiRuleFlagTimer(Unknown800E26DCPart2 *context)
+s32 aiRuleFlagTimer(AiUnitContext *context)
 {
     aiOpCopyFlag(context);
     aiPushParam(context, 2.0f);
@@ -760,7 +760,7 @@ s32 aiOpClearStatusTicksAndSelectionC084(s32 arg0) {
 }
 
 void aiRuleRoutine8A(s32 arg0) {
-    aiPushParam((Unknown800E9A00 *)arg0, 8.0f);
+    aiPushParam((AiUnitContext *)arg0, 8.0f);
     aiOpCopyValue20ToPlayer(arg0);
     aiResetParamStack(arg0);
     aiOpRunContextRoutine(arg0);
@@ -772,7 +772,7 @@ void aiRuleRoutine8A(s32 arg0) {
 
 
 
-s32 aiRuleRoutine9A(struct ResetState *context)
+s32 aiRuleRoutine9A(struct AiUnitContext *context)
 {
     aiPushParam(context, 9.0f);
     aiOpCopyValue20ToPlayer(context);
@@ -782,14 +782,14 @@ s32 aiRuleRoutine9A(struct ResetState *context)
 }
 
 void aiRuleRoutine10A(s32 arg0) {
-    aiPushParam((Unknown800E9A00 *)arg0, 10.0f);
+    aiPushParam((AiUnitContext *)arg0, 10.0f);
     aiOpCopyValue20ToPlayer(arg0);
     aiResetParamStack(arg0);
     aiOpRunContextRoutine(arg0);
     aiSelectRuleAction(arg0, &D_auto_80137758);
 }
 
-s32 aiOpPushParam1AndRunC1D0(Unknown800E26DCPart2 *context)
+s32 aiOpPushParam1AndRunC1D0(AiUnitContext *context)
 {
     aiPushParam(context, 1.0f);
     aiOpCopyValue20ToPlayer(context);
@@ -799,7 +799,7 @@ s32 aiOpPushParam1AndRunC1D0(Unknown800E26DCPart2 *context)
 }
 
 void aiRuleRoutine8B(s32 arg0) {
-    aiPushParam((Unknown800E9A00 *)arg0, 8.0f);
+    aiPushParam((AiUnitContext *)arg0, 8.0f);
     aiOpCopyValue20ToPlayer(arg0);
     aiResetParamStack(arg0);
     aiOpRunContextRoutine(arg0);
@@ -811,7 +811,7 @@ void aiRuleRoutine8B(s32 arg0) {
 
 
 
-s32 aiRuleRoutine9B(struct ResetState *context)
+s32 aiRuleRoutine9B(struct AiUnitContext *context)
 {
     aiPushParam(context, 9.0f);
     aiOpCopyValue20ToPlayer(context);
@@ -821,7 +821,7 @@ s32 aiRuleRoutine9B(struct ResetState *context)
 }
 
 void aiRuleRoutine10B(s32 arg0) {
-    aiPushParam((Unknown800E9A00 *)arg0, 10.0f);
+    aiPushParam((AiUnitContext *)arg0, 10.0f);
     aiOpCopyValue20ToPlayer(arg0);
     aiResetParamStack(arg0);
     aiOpRunContextRoutine(arg0);
@@ -833,7 +833,7 @@ void aiRuleRoutine10B(s32 arg0) {
 
 
 
-s32 aiOpPushParam1AndRunC314(struct ResetState *context)
+s32 aiOpPushParam1AndRunC314(struct AiUnitContext *context)
 {
     aiPushParam(context, 1.0f);
     aiOpCopyValue20ToPlayer(context);

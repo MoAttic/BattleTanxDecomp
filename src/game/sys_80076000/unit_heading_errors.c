@@ -28,8 +28,8 @@ void unitComputeHeadingErrors(CombatUnit *unit, f32 *point, s32 *bodyDelta, s32 
 
     offset.x = point[1] - unit->position[0];
     offset.z = point[0] - unit->position[2];
-    head = (u32)(unit->value400 * (65536.0f / 360.0f));
-    body = (u32)(unit->value3FC * (65536.0f / 360.0f));
+    head = (u32)(unit->hullHeading * (65536.0f / 360.0f));
+    body = (u32)(unit->turretHeading * (65536.0f / 360.0f));
     length = vec2Length(&offset.z);
     heading = head;
     if (!(length < 0.01f)) {

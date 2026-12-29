@@ -412,7 +412,7 @@ block_4:
         return;
     }
 block_5:
-    if (((((*(u8 *)((u8 *)(arg0) + 0x30)) != 0x45) && ((*(u8 *)((u8 *)(arg0) + 0x31)) != 1)) || (temp_s4->value023 & 1)) && (((*(s32 *)((u8 *)(arg0) + 0x18)) + (*(s16 *)((u8 *)(arg0) + 0x14))) < D_801B4AA8) && (var_s3 = 0, ((randomNext() & 0xF) == 0)) && (countdownIsActive(temp_s4) & 0xFF)) {
+    if (((((*(u8 *)((u8 *)(arg0) + 0x30)) != 0x45) && ((*(u8 *)((u8 *)(arg0) + 0x31)) != 1)) || (temp_s4->progressFlags & 1)) && (((*(s32 *)((u8 *)(arg0) + 0x18)) + (*(s16 *)((u8 *)(arg0) + 0x14))) < D_801B4AA8) && (var_s3 = 0, ((randomNext() & 0xF) == 0)) && (countdownIsActive(temp_s4) & 0xFF)) {
         temp_v1 = (*(s32 *)((u8 *)(arg0) + 0x10));
         switch (temp_v1) {
         case 0:

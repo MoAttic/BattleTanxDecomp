@@ -168,14 +168,14 @@ s32 aiOpDoNothing6FA8(void) {
     return -1;
 }
 
-s32 aiOpClearParameter1003(struct ResetState *arg0) {
+s32 aiOpClearParameter1003(struct AiUnitContext *arg0) {
     aiSetParameter(arg0->unit, 0x1003, 0);
     return -1;
 }
 
 #include "game/sys_80076000.h"
 
-s32 aiOpRunContextRoutine(struct ResetState *context) {
+s32 aiOpRunContextRoutine(struct AiUnitContext *context) {
     aiScorePlayerOptions(context);
     return -1;
 }

@@ -31,7 +31,6 @@ EffectKind0A *effectSpawnKind0A(f32 *pos, s32 arg)
 
 #include "shared/bt_span_1000_code_800dad5c.h"
 #include <ultra64.h>
-#include "span_1000/code_800d455c.h"
 
 /* effectSpawnKind0A allocates 32 bytes, clears completion, copies two
  * coordinates, supplies the third, and stores its second argument. */

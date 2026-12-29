@@ -22,7 +22,7 @@ f32 aiScoreNearOrigin(AiScoreContext *context) {
     if (unitIsState1(context->unit) != 0) {
         return 0.0f;
     }
-    k = context->unit->state;
+    k = context->unit->selection.mode;
     pos[1] = context->unit->position[0];
     r = 0.0f;
     pos[0] = context->unit->position[2];
@@ -51,10 +51,10 @@ typedef struct AiCandidate {
 } AiCandidate;
 
 void aiQueueRunUntil(AiUnitContext *, u32);
-void callbackStackPush(Unknown800E26DCPart1 *, s32);
+void callbackStackPush(CallbackStack *, s32);
 
-void aiScorePlayerOptions(struct ResetState *context) {
-    PlayerRecord *player = context->owner;
+void aiScorePlayerOptions(struct AiUnitContext *context) {
+    PlayerRecord *player = context->player;
     AiCandidate candidates[5], *best;
     AiScoreContext score;
     AiUnitContext member;
@@ -64,20 +64,20 @@ void aiScorePlayerOptions(struct ResetState *context) {
     s32 i, remaining = 0;
 
     if (!player->active) return;
-    score.playerId = context->unk1A;
+    score.playerId = context->playerId;
     score.player = player;
     score.target = &D_8033A980[player->team];
     for (i = 0; i < 5; i++) {
         unit = unitGetRecord(player->unitIds[i]);
         candidates[i].unit = NULL;
-        if (unit->visible && unit->value357 != 0x42 && unit->state != 8) {
+        if (unit->visible && unit->role != 0x42 && unit->selection.mode != 8) {
             candidates[i].id = player->unitIds[i];
             candidates[i].unit = unit;
-            candidates[i].action = unit->callbackQueue ? unit->firstAction : 0;
+            candidates[i].action = unit->routines.count ? unit->routines.slots[0].kind : 0;
             remaining++;
         }
     }
-    play = D_auto_80135CF8[player->value14C];
+    play = D_auto_80135CF8[player->playIndex];
     while (remaining) {
         score.slotPlay = play->action;
         best = NULL;
@@ -87,12 +87,12 @@ void aiScorePlayerOptions(struct ResetState *context) {
             if (!unit) continue;
             score.unitId = candidates[i].id;
             score.unit = unit;
-            score.memberPlay = unit->callbackQueue ? unit->firstAction : 0;
+            score.memberPlay = unit->routines.count ? unit->routines.slots[0].kind : 0;
             if (!play->evaluate) {
                 best = &candidates[i];
                 break;
             }
-            if (unit->value357 == 0x42) continue;
+            if (unit->role == 0x42) continue;
             value = play->evaluate(&score);
             if (value > highest) {
                 highest = value;
@@ -110,11 +110,11 @@ void aiScorePlayerOptions(struct ResetState *context) {
                 member.player = playerGetRecord(unit->player);
                 member.teamId = member.player->team;
                 member.team = &D_8033A980[member.teamId];
-                member.selection = &unit->state;
-                member.queue = &unit->callbackQueue;
-                member.value40 = member.value44 = 0;
+                member.selection = &unit->selection.mode;
+                member.queue = &unit->routines.count;
+                member.paramCount = member.intParamCount = 0;
                 aiQueueRunUntil(&member, 0);
-                callbackStackPush((Unknown800E26DCPart1 *)member.queue, play->action);
+                callbackStackPush((CallbackStack *)member.queue, play->action);
             }
             best->unit = NULL;
             remaining--;
@@ -139,13 +139,13 @@ void slotClear(int *slot) {
 
 #include "game/ai_commands.h"
 
-void callbackStackPush(Unknown800E26DCPart1 *stack, s32 play) {
-    u32 count = stack->value00;
+void callbackStackPush(CallbackStack *stack, s32 play) {
+    u32 count = stack->count;
     struct CallbackDescriptor *descriptor = D_80137888[play];
 
-    stack->value08[count].value00 = play;
-    stack->value08[count].value04 = descriptor->payload;
-    stack->value00 = count + 1;
+    stack->slots[count].kind = play;
+    stack->slots[count].payload = descriptor->payload;
+    stack->count = count + 1;
 }
 #include "game/sys_80076000.h"
 #include "shared/bt_callback_queue.h"
@@ -203,7 +203,7 @@ s32 aiChooseAction(AiUnitContext *context) {
         }
         return settings->unk0 == 2 ? 26 : 10;
     case 2:
-        switch (context->unit->value357) {
+        switch (context->unit->role) {
         case 66:
         case 70:
             return 3;

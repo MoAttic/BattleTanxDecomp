@@ -42,9 +42,9 @@ void effectGateHandleEvent(EffectKind21 *effect, void *sender, void *input, void
     case 0:
         if (effect->hits != 0) {
             unit = message->object;
-            unit->value3D0 -= 6.0;
-            if (effect->hits & 1) unit->value3D4 -= 2.0f;
-            else unit->value3D4 += 2.0f;
+            unit->pitchVelocity -= 6.0;
+            if (effect->hits & 1) unit->rollVelocity -= 2.0f;
+            else unit->rollVelocity += 2.0f;
             effect->hits--;
             if (effect->hits == 0) modeFlagsClear(effect->record, 0x10);
             *result = 0;

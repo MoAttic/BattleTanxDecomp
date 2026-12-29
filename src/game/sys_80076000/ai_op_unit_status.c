@@ -9,7 +9,7 @@
 
 #include "game/sys_80076000.h"
 #include "shared/bt_unit.h"
-s32 aiOpSetUnitStatus(struct ResetState *context) {
+s32 aiOpSetUnitStatus(struct AiUnitContext *context) {
     CombatUnit *unit = context->unit;
     unit->status = (u32)context->params[0];
     return -1;
@@ -103,7 +103,7 @@ f32 aiScoreVisibleUnit(u16 index) {
         player = playerGetRecord(index);
         for (i = 0; i < 5; i++) {
             unit = unitGetRecord(player->unitIds[i]);
-            if (unit->visible && unit->value98 != NULL) {
+            if (unit->visible && unit->carriedBoxes != NULL) {
                 score = D_80074728;
                 break;
             }
@@ -206,7 +206,7 @@ f32 aiScoreLinksPlayer0(void) {
         owner = playerGetRecord(ownerIndex);
         for (i = 0; i < 5; i++) {
             unit = unitGetRecord(owner->unitIds[i]);
-            if (unit->visible && unit->value98 != NULL) {
+            if (unit->visible && unit->carriedBoxes != NULL) {
                 score = D_auto_80074730;
                 break;
             }
@@ -250,7 +250,7 @@ f32 aiScoreLinksPlayer1(void) {
         owner = playerGetRecord(ownerIndex);
         for (i = 0; i < 5; i++) {
             unit = unitGetRecord(owner->unitIds[i]);
-            if (unit->visible && unit->value98 != NULL) {
+            if (unit->visible && unit->carriedBoxes != NULL) {
                 score = D_auto_80074738;
                 break;
             }
@@ -294,7 +294,7 @@ f32 aiScoreLinksPlayer2(void) {
         owner = playerGetRecord(ownerIndex);
         for (i = 0; i < 5; i++) {
             unit = unitGetRecord(owner->unitIds[i]);
-            if (unit->visible && unit->value98 != NULL) {
+            if (unit->visible && unit->carriedBoxes != NULL) {
                 score = D_auto_80074740;
                 break;
             }
@@ -338,7 +338,7 @@ f32 aiScoreLinksPlayer3(void) {
         owner = playerGetRecord(ownerIndex);
         for (i = 0; i < 5; i++) {
             unit = unitGetRecord(owner->unitIds[i]);
-            if (unit->visible && unit->value98 != NULL) {
+            if (unit->visible && unit->carriedBoxes != NULL) {
                 score = D_auto_80074748;
                 break;
             }
@@ -444,7 +444,7 @@ f32 scoreTeam0HasVisibleHit(void) {
         player = playerGetRecord(index);
         for (i = 0; i < 5; i++) {
             unit = unitGetRecord(player->unitIds[i]);
-            if (unit->visible && unit->value98 != NULL) {
+            if (unit->visible && unit->carriedBoxes != NULL) {
                 score = D_8007475C;
                 break;
             }
@@ -466,7 +466,7 @@ f32 scoreTeam1HasVisibleHit(void) {
         player = playerGetRecord(index);
         for (i = 0; i < 5; i++) {
             unit = unitGetRecord(player->unitIds[i]);
-            if (unit->visible && unit->value98 != NULL) {
+            if (unit->visible && unit->carriedBoxes != NULL) {
                 score = D_80074760;
                 break;
             }
@@ -488,7 +488,7 @@ f32 scoreTeam2HasVisibleHit(void) {
         player = playerGetRecord(index);
         for (i = 0; i < 5; i++) {
             unit = unitGetRecord(player->unitIds[i]);
-            if (unit->visible && unit->value98 != NULL) {
+            if (unit->visible && unit->carriedBoxes != NULL) {
                 score = D_80074764;
                 break;
             }
@@ -510,7 +510,7 @@ f32 scoreTeam3HasVisibleHit(void) {
         player = playerGetRecord(index);
         for (i = 0; i < 5; i++) {
             unit = unitGetRecord(player->unitIds[i]);
-            if (unit->visible && unit->value98 != NULL) {
+            if (unit->visible && unit->carriedBoxes != NULL) {
                 score = D_80074768;
                 break;
             }

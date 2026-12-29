@@ -27,15 +27,15 @@ INCLUDE_DATA("span_1000", D_80074644);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void unitApplyModeValue(Unknown800E2CFC *obj, s32 arg1)
+void unitApplyModeValue(CombatUnit *obj, s32 arg1)
 {
     s32 value;
 
-    if (obj->valueB4 != 0) {
-        if (obj->valueB4 >= 5) {
+    if (obj->secondary.mode != 0) {
+        if ((u32)obj->secondary.mode >= 5) {
             return;
         }
-        value = obj->valueB8;
+        value = obj->secondary.target;
     } else {
         value = 0;
     }
@@ -51,15 +51,15 @@ s32 unitIsWithinStatusRange(void *arg)
     CombatUnit *member = arg;
     f32 distance;
 
-    switch ((u32)member->state) {
+    switch ((u32)member->selection.mode) {
     case 6:
-        distance = unitDistanceToPoint(member, member->targetPoint);
+        distance = unitDistanceToPoint(member, &member->selection.point.z);
         break;
     case 7:
-        distance = unitDistanceToPoint(member, member->targetPoint);
+        distance = unitDistanceToPoint(member, &member->selection.point.z);
         break;
     case 5:
-        distance = positionDistanceApprox(member->position, member->leader->position);
+        distance = positionDistanceApprox(member->position, member->selection.unit->position);
         break;
     default:
         distance = D_800745D0;
@@ -343,14 +343,14 @@ INCLUDE_ASM("span_1000", aiComputeUnitInput);
               /* size 0x0 */
 
 s32 unitIsState2(const CombatUnit *unit) {
-    return unit->value350 == 2;
+    return unit->mode == 2;
 }
 
 int unitIsState1(CombatUnit *unit) {
-    return unit->value350 == 1;
+    return unit->mode == 1;
 }
 
-struct Unknown800E349C;
+struct CombatUnit;
 
 
 
@@ -367,10 +367,10 @@ void selectionClear(int *p) {
     p[1] = 0;
 }
 
-void unitClearTurnState(struct Unknown800E349C *s) {
-    s->half_344 = 0;
-    s->byte_34A = 0;
-    s->byte_348 = 0;
+void unitClearTurnState(struct CombatUnit *s) {
+    s->route.stallTicks = 0;
+    s->route.steering = 0;
+    s->route.goalSet = 0;
 }
 
 
@@ -389,12 +389,12 @@ void unitClearTurnState(struct Unknown800E349C *s) {
 
 
 
-void unitClearTurnStateFull(struct Unknown800E349C *self) {
-    self->word_09C = 0;
-    self->word_0A0 = 0;
-    self->half_344 = 0;
-    self->byte_34A = 0;
-    self->byte_348 = 0;
+void unitClearTurnStateFull(struct CombatUnit *self) {
+    self->selection.mode = 0;
+    self->selection.target = 0;
+    self->route.stallTicks = 0;
+    self->route.steering = 0;
+    self->route.goalSet = 0;
 }
 
 /* extern */
@@ -414,7 +414,7 @@ void targetSelectUnitWithPoint(TargetSelection *arg0, s16 arg1, s16 arg2) {
         (void)(arg2 << 0x10);
         temp_v0 = unitGetRecord(arg2);
         arg0->unit = temp_v0;
-        arg0->value14 = unitFindPairing(arg1, arg2);
+        arg0->link = unitFindPairing(arg1, arg2);
         arg0->point.x = temp_v0->position[0];
         ordered_value = &arg0->point.z;
         *ordered_value = temp_v0->position[2];
@@ -432,7 +432,7 @@ void selectionSetNearestShot(TargetSelection *selection, s16 id) {
 
     if (shot != NULL) {
         selection->unit = (CombatUnit *)shot;
-        selection->value14 = shot->header.serial;
+        selection->link = shot->header.serial;
         selection->point.x = shot->position[0];
         selection->point.z = shot->position[2];
         selection->target = &selection->point.z;
@@ -447,7 +447,7 @@ INCLUDE_ASM("span_1000", selectionSetNearestShot);
 #endif
 
 void targetSelectionReset(TargetSelection *selection) {
-    selection->value14 = -1;
+    selection->link = -1;
     selection->unit = NULL;
     selection->point.x = 0.0f;
     selection->point.z = 0.0f;
@@ -500,11 +500,11 @@ static inline void followSelectionResolve(FollowSelection *selection, FollowView
         selection->point.z = view->pointZ;
         return;
     }
-    unit->state = 0;
-    unit->target = NULL;
-    unit->value344 = 0;
-    unit->value34A = 0;
-    unit->value348 = 0;
+    unit->selection.mode = 0;
+    unit->selection.target = NULL;
+    unit->route.stallTicks = 0;
+    unit->route.steering = 0;
+    unit->route.goalSet = 0;
 }
 
 void followSelectionUpdate(void *data) {
@@ -521,8 +521,8 @@ void followSelectionUpdate(void *data) {
         return;
     }
 
-    view = (FollowView *)&source->state;
-    if (!*(u16 *)&source->value344) {
+    view = (FollowView *)&source->selection.mode;
+    if (!*(u16 *)&source->route.stallTicks) {
         x = unit->position[0];
         z = unit->position[2];
         selection->target = &selection->point.z;
@@ -530,7 +530,7 @@ void followSelectionUpdate(void *data) {
         selection->point.x = x;
         selection->point.z = z;
     }
-    followSelectionResolve(selection, (FollowView *)&source->state, view->state, unit);
+    followSelectionResolve(selection, (FollowView *)&source->selection.mode, view->state, unit);
 }
 
 #ifdef NON_MATCHING
@@ -643,79 +643,61 @@ INCLUDE_ASM("span_1000", followSelectionInit);
 INCLUDE_ASM("span_1000", aiFindNearestPlayerUnit);
 #endif
 
-typedef struct Record800E3980A {
-    s32 value00;
-    void *value04;
-    s32 value08;
-    s32 value0C;
-    void *value10;
-    void *value14;
-} Record800E3980A;
-
-typedef struct Record800E3980B {
-    u8 reserved00[0x344];
-    s16 value344;
-    u8 reserved346[0x2];
-    s8 value348;
-    u8 reserved349[0x1];
-    s8 value34A;
-} Record800E3980B;
-
 typedef struct Record800E3980C {
     u8 reserved00[0x4];
     void *value04;
 } Record800E3980C;
 
 s32 unitSelectionInit(void *arg0, s16 arg1, u16 arg2, s32 arg3) {
-    Record800E3980A *arg0Record = arg0;
+    TargetSelection *arg0Record = arg0;
     void *temp_s1;
-    Record800E3980B *temp_v0;
+    CombatUnit *temp_v0;
     Record800E3980C *var_v0;
 
     temp_s1 = arg0 + 8;
-    arg0Record->value10 = NULL;
-    arg0Record->value14 = (void *)-1;
-    arg0Record->value0C = 0;
-    arg0Record->value08 = 0;
-    arg0Record->value04 = NULL;
+    arg0Record->unit = NULL;
+    arg0Record->link = (void *)-1;
+    arg0Record->point.x = 0;
+    arg0Record->point.z = 0;
+    arg0Record->target = NULL;
     if (arg3 != 0) {
-        arg0Record->value00 = 6;
+        arg0Record->mode = 6;
         temp_v0 = unitGetRecord(arg1);
-        temp_v0->value344 = 0;
-        temp_v0->value34A = 0;
-        temp_v0->value348 = 0;
+        temp_v0->route.stallTicks = 0;
+        temp_v0->route.steering = 0;
+        temp_v0->route.goalSet = 0;
     } else {
-        arg0Record->value00 = 2;
-        arg0Record->value04 = temp_s1;
+        arg0Record->mode = 2;
+        arg0Record->target = temp_s1;
     }
     var_v0 = aiFindNearestPlayerUnit(arg2 & 0xFFFF, temp_s1, arg3);
     if (var_v0 != NULL) {
-        arg0Record->value10 = var_v0;
+        arg0Record->unit = var_v0;
         var_v0 = var_v0->value04;
-        arg0Record->value14 = var_v0;
+        arg0Record->link = var_v0;
     }
     return (s32) var_v0;
 }
 
-void selectionSetSegment(Unknown800E3A38 *command, f32 *first, f32 *second)
+void selectionSetSegment(SegmentSelection *command, f32 *first, f32 *second)
 {
-    command->value0C = first[1];
-    command->value08 = first[0];
-    command->value14 = second[1];
-    command->value10 = second[0];
-    command->value00 = 7;
+    command->start.x = first[1];
+    command->start.z = first[0];
+    command->end.x = second[1];
+    command->end.z = second[0];
+    command->mode = 7;
 }
-void targetFillFromObject(Unknown800E3A64Part2 *out, Unknown800E3A64Part1 *owner)
+void targetFillFromObject(TargetSelection *out, CombatUnit *owner)
 {
-    Unknown800E3A64 *object = owner->value34C;
+    EffectKind1B *object = owner->tracked;
 
-    if (object != 0 && object->value08 == 0x1B) {
-        out->value10 = object;
-        out->value14 = object->value04;
-        out->value08[1] = object->value20;
-        out->value08[0] = object->value1C;
-        out->value04 = out->value08;
-        out->value00 = 3;
+    if (object != 0 && object->header.kind == 0x1B) {
+        out->unit = object;
+        out->link = object->header.serial;
+        out->point.x = object->point.x;
+        out->point.z = object->point.z;
+        out->target = &out->point.z;
+        out->mode = 3;
     }
 }
 #include "shared/bt_span_1000_code_800e21e4.h"
@@ -726,7 +708,7 @@ void targetSelectUnitMode5(TargetSelection *selection, s16 sourceId, s16 targetI
     if (targetId != 0xFF) {
         unitGetRecord(sourceId);
         selection->unit = unitGetRecord(targetId);
-        selection->value14 = (s32)unitFindPairing(sourceId, targetId);
+        selection->link = (s32)unitFindPairing(sourceId, targetId);
         selection->target = 0;
         selection->mode = 5;
     } else {
@@ -741,7 +723,7 @@ void targetSelectUnitMode10(void *arg0, s16 sourceId, s16 targetId) {
     if (targetId != 0xFF) {
         unitGetRecord(sourceId);
         selection->unit = unitGetRecord(targetId);
-        selection->value14 = (s32)unitFindPairing(sourceId, targetId);
+        selection->link = (s32)unitFindPairing(sourceId, targetId);
         selection->target = 0;
         selection->mode = 10;
     } else {
@@ -750,18 +732,11 @@ void targetSelectUnitMode10(void *arg0, s16 sourceId, s16 targetId) {
     }
 }
 
-typedef struct Record800E3BC0A {
-    u8 reserved00[0x9C];
-    s32 value9C;
-    u8 reservedA0[0x14];
-    u32 valueB4;
-} Record800E3BC0A;
-
 s32 unitSecondaryMatchesMode(void *arg0) {
-    Record800E3BC0A *arg0Record = arg0;
+    CombatUnit *arg0Record = arg0;
     u32 temp_v1;
 
-    temp_v1 = arg0Record->valueB4;
+    temp_v1 = arg0Record->secondary.mode;
     if (temp_v1 == 2) {
         goto second;
     }
@@ -773,9 +748,9 @@ s32 unitSecondaryMatchesMode(void *arg0) {
     }
     return 0;
 second:
-    return arg0Record->value9C == 6;
+    return arg0Record->selection.mode == 6;
 first:
-    return arg0Record->value9C == 5;
+    return arg0Record->selection.mode == 5;
 other:
     return 0;
 }

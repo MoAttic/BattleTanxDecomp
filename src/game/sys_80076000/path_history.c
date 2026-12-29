@@ -347,7 +347,7 @@ void aiClearVisibleSlots(u8 *slots, CombatUnit *skip, AiGroup *group) {
             if (unit != skip) {
                 if (!(unit->flags & 4)) {
                     if (unitIsState1(unit) == 0) {
-                        slots[unit->slot] = 0;
+                        slots[unit->route.slot] = 0;
                     }
                 }
             }
@@ -382,7 +382,7 @@ void meshPathScoreUnitsNearCell(s32 arg0, s32 arg1, void *arg2) {
                     } else {
                         var_v1 = (s32) temp_f2;
                     }
-                    temp_v1 = temp_v0->slot;
+                    temp_v1 = temp_v0->route.slot;
                     if ((4 - var_v1) & 0xFFFF) {
                         temp_v1_2 = temp_v1 + arg0;
                         *temp_v1_2 += 1;
@@ -457,7 +457,7 @@ void meshPathSearchExpand(void *arg0, s32 unused1, void *arg2, s32 unused3, void
                         } else {
                             var_v1 = (s32) temp_f2;
                         }
-                        temp_v1_2 = temp_v0_2->slot;
+                        temp_v1_2 = temp_v0_2->route.slot;
                         if ((4 - var_v1) & 0xFFFF) {
                             temp_v1_3 = temp_v1_2 + temp_s4;
                             *temp_v1_3 += 1;

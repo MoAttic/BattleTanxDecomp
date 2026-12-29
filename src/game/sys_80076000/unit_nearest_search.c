@@ -221,7 +221,7 @@ void unitResolveEncounter(s16 firstId, s16 secondId, f32 distance) {
 
     first = unitGetRecord(firstId);
     second = unitGetRecord(secondId);
-    state = second->state;
+    state = second->selection.mode;
     if (state == 9) {
         unitClearTurnStateFull(second);
         return;
@@ -230,25 +230,25 @@ void unitResolveEncounter(s16 firstId, s16 secondId, f32 distance) {
         if (distance < D_800744EC) {
             unitClearTurnStateFull(first);
         }
-    } else if (first->state == 8) {
+    } else if (first->selection.mode == 8) {
         if (distance < D_auto_800744F0) {
-            if (first->reserved0B0 != (u32)second) {
+            if (first->selection.link != (u32)second) {
                 unitAwardKill(first);
             } else {
-                second->target = 0;
-                second->value34A = 0;
+                second->selection.target = 0;
+                second->route.steering = 0;
             }
         }
     } else {
         if (D_auto_800744F4 < distance) {
-            first->target = 0;
-            first->value34A = 0;
+            first->selection.target = 0;
+            first->route.steering = 0;
             return;
         }
-        if (*(u16 *)&second->value344 != 0) {
-            followSelectionInit(&first->state, firstId, secondId);
-            second->target = 0;
-            second->value34A = 0;
+        if (*(u16 *)&second->route.stallTicks != 0) {
+            followSelectionInit(&first->selection.mode, firstId, secondId);
+            second->selection.target = 0;
+            second->route.steering = 0;
         }
     }
 }
@@ -257,28 +257,28 @@ void unitResolveEncounter(s16 firstId, s16 secondId, f32 distance) {
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void unitSetGoalPoint(Unknown800E2058Part1 *unit, f32 *point)
+void unitSetGoalPoint(CombatUnit *unit, f32 *point)
 {
-    Unknown800E2058 *goal = &unit->value334;
+    RouteProgress *goal = &unit->route;
     f32 delta[2];
     f32 scale;
 
     if (point == 0) {
-        if (unit->valueA4 == 0) {
+        if (&unit->selection.point.z == 0) {
             return;
         }
-        delta[1] = unit->valueA4[1] - unit->value24;
-        delta[0] = unit->valueA4[0] - unit->value2C;
+        delta[1] = unit->selection.point.x - unit->position[0];
+        delta[0] = unit->selection.point.z - unit->position[2];
         scale = D_800744F8 / vectorLengthApprox(delta);
-        goal->value04 = unit->valueA4[1] + delta[1] * scale;
-        goal->value00 = unit->valueA4[0] + delta[0] * scale;
+        goal->goal.x = unit->selection.point.x + delta[1] * scale;
+        goal->goal.z = unit->selection.point.z + delta[0] * scale;
     } else {
-        goal->value04 = point[1];
-        goal->value00 = point[0];
+        goal->goal.x = point[1];
+        goal->goal.z = point[0];
     }
-    goal->value10 = 0;
-    goal->value15 = 1;
-    goal->value14 = 1;
+    goal->stallTicks = 0;
+    goal->approaching = 1;
+    goal->goalSet = 1;
 }
 s32 unitLineOfFireBlocked(CombatUnit *unit, f32 *target) {
     struct {
@@ -346,7 +346,7 @@ void aiProbeObstacleRays(CombatUnit *unit, DriveCommand *out, void *target) {
 
     secondary = 0;
     temp_s0 = playerGetRecord((u16) unit->player);
-    temp_f4 = aiScoreElapsedSince(unit->reserved368);
+    temp_f4 = aiScoreElapsedSince(unit->obstacleTick);
     if (unit->kind == 2) {
         if (unit->flags & 4) {
             var_f2 = temp_s0->railFireRate;
@@ -422,7 +422,7 @@ void aiProbeObstacleRays(CombatUnit *unit, DriveCommand *out, void *target) {
                     if ((temp_v0 == 0) && (temp_s2 != 1)) {
                         unit->ammo[var_s0] = temp_v0 + 1;
                     }
-                    unit->value474 = var_s0;
+                    unit->specialWeapon = var_s0;
                     secondary = 1;
                 } else {
                     goto block_50;
@@ -434,8 +434,8 @@ void aiProbeObstacleRays(CombatUnit *unit, DriveCommand *out, void *target) {
                 if (temp_f24 < var_f22) {
                     var_f22 = temp_f24;
                 }
-                if (unit->secondaryState == 1) {
-                    temp_a0 = unit->secondaryTarget;
+                if (unit->secondary.mode == 1) {
+                    temp_a0 = unit->secondary.unit;
                     temp_s2 = (*(u8 *)((u8 *)(unit) + 0x15)) & 4;
                     var_s0 = (*(u8 *)((u8 *)(temp_a0) + 0x15)) & 4;
                     temp_v0_2 = unitIsState1(temp_a0) & 0xFF;
@@ -448,7 +448,7 @@ void aiProbeObstacleRays(CombatUnit *unit, DriveCommand *out, void *target) {
                             }
                             if (var_v0_3 != 0) {
                                 secondary = 1;
-                                unit->value474 = 5;
+                                unit->specialWeapon = 5;
                                 unit->ammo[5] = (u16) unit->ammo[5] + 1;
                             } else {
                                 goto block_50;
@@ -463,7 +463,7 @@ void aiProbeObstacleRays(CombatUnit *unit, DriveCommand *out, void *target) {
                             var_v0_4 = 0;
                         }
                         if (var_v0_4 != 0) {
-                            unit->value474 = 0;
+                            unit->specialWeapon = 0;
                             secondary = 1;
                         } else {
                             goto block_50;
@@ -485,7 +485,7 @@ block_50:
             out->buttons[2] = secondary;
             out->buttons[3] = secondary;
             if ((var_s5 == 0) && ((secondary | primary) != 0)) {
-                unit->reserved368 = gameGetTick();
+                unit->obstacleTick = gameGetTick();
             }
         }
     }
@@ -501,7 +501,7 @@ INCLUDE_ASM("span_1000", aiProbeObstacleRays);
 
 s32 unitSetMode16(CombatUnit *unit) {
     s32 value = 0x10;
-    unit->value40A = value;
+    unit->collisionMask = value;
     return value;
 }
 
@@ -509,21 +509,21 @@ s32 unitSetMode16(CombatUnit *unit) {
 
 s32 unitSetMode128(CombatUnit *unit) {
     s32 value = 0x80;
-    unit->value40A = value;
+    unit->collisionMask = value;
     return value;
 }
 
-s32 memberFlagBit5Clear(Unknown800E262C *member)
+s32 memberFlagBit5Clear(CombatUnit *member)
 {
-    return ((member->value14 >> 5) ^ 1) & 1;
+    return ((member->flags >> 5) ^ 1) & 1;
 }
 #include "span_1000/code_80097038.h"
 
-s32 unitFindIndexInGroup(Unknown800E2640 *unit) {
+s32 unitFindIndexInGroup(CombatUnit *unit) {
     s16 i;
     s32 start;
 
-    start = unit->value04 * 5;
+    start = unit->player * 5;
     for (i = start; i < start + 5; i++) {
         if (unit == unitGetRecord(i)) {
             return i;
@@ -546,20 +546,20 @@ static inline s16 findUnitMemberId(CombatUnit *unit) {
 }
 
 void unitSetEngageMode(CombatUnit *unit, u8 mode) {
-    Unknown800E26DCPart2 context;
+    AiUnitContext context;
     s32 previous;
 
-    previous = unit->value350;
-    unit->value350 = mode;
+    previous = unit->mode;
+    unit->mode = mode;
     if (mode == 2) {
-        unit->value40A = 0x80;
+        unit->collisionMask = 0x80;
         if (previous == 1 && !(unit->flags & 4)) {
             aiScoreContextInit(&context, findUnitMemberId(unit));
             aiQueueRunUntil(&context, 0);
-            callbackStackPush(context.value10, 0xB);
+            callbackStackPush(context.queue, 0xB);
         }
     } else {
-        unit->value40A = 0x10;
+        unit->collisionMask = 0x10;
     }
 }
 #include "game/sys_80076000.h"

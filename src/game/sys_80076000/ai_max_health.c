@@ -2,7 +2,7 @@
 #include "span_1000/code_800e9538.h"
 #include "shared/bt_unit.h"
 
-s32 aiSetMaxHealthThreshold(struct ResetState *context) {
+s32 aiSetMaxHealthThreshold(struct AiUnitContext *context) {
     CombatUnit *unit;
     f32 health;
 

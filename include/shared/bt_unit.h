@@ -3,6 +3,57 @@
 #include <ultra64.h>
 #include "shared/bt_gfx.h"
 #include "span_1000/code_80097038.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
+#include "shared/bt_callback_queue.h"
+
+/* The motion unitIntegrateMotion advances: the forces of this tick, then the ones held for the next. */
+typedef struct Kinematics {
+    f32 inverseMass;
+    f32 inverseInertia;
+    f32 height;
+    f32 posX;
+    f32 posZ;
+    f32 velX;
+    f32 velZ;
+    f32 heading;
+    f32 spin;
+    f32 forceX;
+    f32 forceZ;
+    f32 torque;
+    f32 nextTorque;
+    f32 nextForceX;
+    f32 nextForceZ;
+} Kinematics;
+
+/* What a unit has picked: a mode, the point it aims at and the unit it follows. link is the pairing with that unit,
+ * or the serial of an effect. */
+typedef struct TargetSelection {
+    s32 mode;
+    f32 *target;
+    PointZX point;
+    struct CombatUnit *unit;
+    s32 link;
+} TargetSelection;
+
+/* The way to the picked point: the last distance to it and how much closer the last step came. */
+typedef struct RouteProgress {
+    PointZX goal;
+    f32 distance;
+    f32 closing;
+    s16 stallTicks;
+    u16 slot;
+    s8 goalSet;
+    u8 approaching;
+    u8 steering;
+} RouteProgress;
+
+/* The routines a unit runs: the newest entry is the active one. */
+typedef struct CallbackStack {
+    u32 count;
+    u32 reserved04;
+    struct CallbackQueueSlot slots[7];
+} CallbackStack;
+
 /* Shared record in the twenty-entry unit pool. */
 typedef struct CombatUnit {
     u8 active;
@@ -11,46 +62,35 @@ typedef struct CombatUnit {
     u8 primary;
     u8 player;
     u8 team;
-    s32 value08;
-    s32 value0C;
-    s32 value10;
+    s32 hitGlow;
+    s32 protectedUntil;
+    s32 protected;
     u16 flags;
     u32 kind;
     s32 health;
     s32 maxHealth;
     f32 position[3];
-    f32 value30;
+    f32 pitch;
     f32 heading;
-    f32 value38;
-    u8 reserved03C[0x18];
+    f32 roll;
+    Vec3f lastPosition;
+    f32 lastPitch;
+    f32 lastHeading;
+    f32 lastRoll;
     ViewMatrix matrix;
-    void *value98;
-    s32 state;
-    f32 *target;
-    f32 targetPoint[2];
-    struct CombatUnit *leader;
-    u32 reserved0B0;
-    s32 secondaryState;
-    u8 reserved0B8[0xC];
-    struct CombatUnit *secondaryTarget;
-    u8 reserved0C8[0x4];
-    u32 callbackQueue;
-    u32 reserved0D0;
-    s32 firstAction;
-    u8 reserved0D8[0x34];
+    void *carriedBoxes;
+    TargetSelection selection;
+    TargetSelection secondary;
+    CallbackStack routines;
     f32 aiParams[10];
-    u8 reserved134[0x210];
-    s16 value344;
-    u16 slot;
-    s8 value348;
-    u8 reserved349;
-    u8 value34A;
+    u8 path[0x200];
+    RouteProgress route;
     void *tracked;
-    u8 value350;
-    u8 reserved351[3];
-    u8 value354;
+    u8 mode;
+    u8 contactPause[3];
+    u8 rosterIndex;
     u8 reserved355[2];
-    u8 value357;
+    u8 role;
     u8 tracking;
     u8 nearestMember;
     u16 reserved35A;
@@ -58,56 +98,51 @@ typedef struct CombatUnit {
     u16 status;
     s32 deadline;
     s32 startTick;
-    s32 reserved368;
-    s32 value36C;
+    s32 obstacleTick;
+    s32 strandedUntil;
     u8 value370;
     s32 value374;
-    f32 value378;
-    f32 value37C;
-    f32 value380;
-    f32 value384;
-    f32 value388;
-    u8 reserved38C[0x8];
-    f32 value394;
-    u8 reserved398[0x1C];
-    f32 value3B4;
-    f32 value3B8;
+    Kinematics motion;
+    f32 speed;
+    f32 thrust;
     f32 value3BC;
-    f32 value3C0;
-    f32 value3C4;
-    s32 value3C8[2];
-    f32 value3D0, value3D4;
-    s32 value3D8[6];
+    f32 turnRate;
+    f32 drag;
+    f32 tiltPitch, tiltRoll;
+    f32 pitchVelocity, rollVelocity;
+    f32 shakePitch, shakeRoll;
+    f32 pitchShock, rollShock;
+    f32 hopSpeed, hopHeight;
     signed long long value3F0;
-    f32 value3F8;
-    f32 value3FC;
-    f32 value400;
-    u8 value404;
-    u8 value405;
-    u8 value406;
-    u8 value407;
-    u8 reserved408[0x2];
-    u8 value40A;
+    f32 viewHeading;
+    f32 turretHeading;
+    f32 hullHeading;
+    u8 leftTreadSpeed;
+    u8 rightTreadSpeed;
+    u8 leftTreadOffset;
+    u8 rightTreadOffset;
+    u8 weaponReady[0x2];
+    u8 collisionMask;
     ViewMatrix savedMatrix;
     s32 value450;
     s32 value454;
-    s32 value458;
-    s32 value45C;
+    s32 engineSound;
+    s32 moveSound;
     s32 value460;
-    u8 value464;
-    s32 value468;
-    s32 value46C;
+    u8 hitSoundTicks;
+    s32 mainWeapon;
+    s32 mainFiredTick;
     u8 reserved470[0x4];
-    s32 value474;
-    s32 value478;
+    s32 specialWeapon;
+    s32 specialFiredTick;
     u8 reserved47C[0x4];
     s16 ammo[17];
-    s32 value4A4;
+    s32 record;
     f32 value4A8;
     u8 reserved4AC[0x4];
-    s32 value4B0;
-    s32 value4B4;
-    s32 value4B8;
+    s32 usedTick;
+    s32 firedTick;
+    s32 damagedTick;
     u8 reserved4BC[0x14];
     f32 railX;
     f32 railZ;
@@ -115,12 +150,12 @@ typedef struct CombatUnit {
     f32 railDirZ;
     f32 railLength;
     f32 railPos;
-    s32 value4E8;
-    s32 value4EC;
-    s32 value4F0;
-    s32 value4F4;
+    f32 railVelocity;
+    s32 derailTick;
+    s32 derailSound;
+    s32 teleportTick;
     u8 reserved4F8[0x4];
-    s32 value4FC;
+    s32 shield;
     u32 shieldSerial;
     void *effect;
 } CombatUnit;

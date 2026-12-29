@@ -62,7 +62,7 @@ void effectDrawOverlayDisc(EffectKind2B *obj) {
     s32 *var_s3;
     s32 *var_s5;
     PlayerRecord *temp_v0_2;
-    EffectKind2B *temp_s6;
+    Vec3f *temp_s6;
     f32 temp_f2;
     f32 temp_f2_2;
     f32 var_f20;
@@ -129,7 +129,7 @@ void effectDrawOverlayDisc(EffectKind2B *obj) {
 block_25:
         matrixSetYRotationTranslation(&local.sp28, (*(f32 *)((u8 *)(obj) + 0x10)), (*(s32 *)((u8 *)(obj) + 0x14)), (*(s32 *)((u8 *)(obj) + 0x18)), (*(f32 *)((u8 *)(obj) + 0x28)), (*(f32 *)((u8 *)(obj) + 0x24)));
         matrixAppendCachedList1(&local.sp28, 2);
-        temp_s6 = obj + 0x10;
+        temp_s6 = &obj->position;
         temp_s7 = gameModeGet();
         if ((*(u8 *)((u8 *)(obj) + 0x30)) != 3) {
             menuAppendBackgroundList(1);

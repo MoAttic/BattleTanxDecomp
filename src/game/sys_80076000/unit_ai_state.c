@@ -36,7 +36,7 @@ s32 unitCanReachTargetEffect(CombatUnit *unit, void *object, u32 serial) {
     origin.x = unit->position[0];
     origin.z = unit->position[2];
     historyInitBuffer((struct InlineBuffer *)storage);
-    historyQueuePush((U16HistoryQueue *)storage, unit->slot * 3);
+    historyQueuePush((U16HistoryQueue *)storage, unit->route.slot * 3);
     return (u16)meshPathStepCell(storage, &origin, &target->point, 1, 0) != 0;
 }
 #ifdef NON_MATCHING
@@ -71,7 +71,7 @@ s16 aiResolveUnitTracking(AiUnitContext *context, f32 *weights, s32 *tracking) {
         score = 0.0f;
         if (pair->flags[1] && unitIsIdleLongEnough(candidate)) score += weights[1];
         score += weights[2] * aiScoreLinkCountA(candidate);
-        if (candidate->value350 == 1) score += weights[4];
+        if (candidate->mode == 1) score += weights[4];
         if (candidate->flags & 4) score += weights[3];
         score += weights[5] * pair->value * D_auto_80074634;
         if ((candidate->flags & 4) && !context->player->isAi) score = 0.0f;
@@ -166,10 +166,10 @@ void unitInitAiState(s16 arg0, s32 arg1, s8 arg2) {
     temp_v0 = unitGetRecord(arg0);
     temp_s1 = temp_v0 + 0x9C;
     temp_s3 = playerGetRecord((u16) temp_v0->player);
-    temp_v0->value350 = 3;
-    temp_v0->value40A = 0x10;
+    temp_v0->mode = 3;
+    temp_v0->collisionMask = 0x10;
     temp_s0 = temp_s1 + 0x30;
-    temp_v0->state = 0;
+    temp_v0->selection.mode = 0;
     (*(s32 *)((u8 *)(temp_s1) + 4)) = 0;
     (*(s32 *)((u8 *)(temp_s1) + 0x18)) = 0;
     (*(s32 *)((u8 *)(temp_s1) + 0x1C)) = 0;
@@ -208,7 +208,7 @@ void unitInitAiState(s16 arg0, s32 arg1, s8 arg2) {
         (*(s8 *)((u8 *)(temp_s1) + 0x2BB)) = 0;
         temp_s0_3 = playerGetRecord((u16) temp_v0->player);
         unitComputeHeadingErrors(temp_v0, temp_v0 + 0x4D0, NULL, &local.sp68, 0);
-        temp_s0_3->value1A5 = local.sp68 <= 0x7FFF;
+        temp_s0_3->facesRailEnd = local.sp68 <= 0x7FFF;
     }
     (*(s8 *)((u8 *)(temp_s1) + 0x2BD)) = 0xFF;
     (*(s8 *)((u8 *)(temp_s1) + 0x2BE)) = 1;
@@ -242,20 +242,20 @@ static inline s16 findUnitMemberId(CombatUnit *unit) {
     return 0xFF;
 }
 static inline void setUnitMode(CombatUnit *unit, u8 mode) {
-    Unknown800E26DCPart2 context;
+    AiUnitContext context;
     s32 previous;
 
-    previous = unit->value350;
-    unit->value350 = mode;
+    previous = unit->mode;
+    unit->mode = mode;
     if (mode == 2) {
-        unit->value40A = 0x80;
+        unit->collisionMask = 0x80;
         if (previous == 1 && !(unit->flags & 4)) {
             aiScoreContextInit(&context, findUnitMemberId(unit));
             aiQueueRunUntil(&context, 0);
-            callbackStackPush(context.value10, 0xB);
+            callbackStackPush(context.queue, 0xB);
         }
     } else {
-        unit->value40A = 0x10;
+        unit->collisionMask = 0x10;
     }
 }
 
@@ -292,30 +292,30 @@ void unitAwardKill(CombatUnit *unit)
     }
 }
 
-void unitAwardKillEither(Unknown800E44ECRaw0 *arg0, Unknown800E44ECRaw1 *arg1) {
+void unitAwardKillEither(CombatUnit *arg0, CombatUnit *arg1) {
     u16 temp_v1;
     u8 var_a0;
-    Unknown800E44ECRaw2 *temp_v0;
+    PlayerRecord *temp_v0;
 
-    if ((arg0->value98) != 0) {
-        unitTakeDamage(arg1, 0x2710, (arg1->value04), 0);
-        var_a0 = (arg1->value04);
+    if ((arg0->carriedBoxes) != 0) {
+        unitTakeDamage(arg1, 0x2710, (arg1->player), 0);
+        var_a0 = (arg1->player);
         goto block_4;
     }
-    if ((arg1->value98) != 0) {
-        unitTakeDamage(arg0, 0x2710, (arg0->value04), 0);
-        var_a0 = (arg0->value04);
+    if ((arg1->carriedBoxes) != 0) {
+        unitTakeDamage(arg0, 0x2710, (arg0->player), 0);
+        var_a0 = (arg0->player);
 block_4:
         temp_v0 = playerGetRecord(var_a0);
-        temp_v1 = (temp_v0->value1AC);
+        temp_v1 = (temp_v0->killCount);
         if (temp_v1 < 0x2710U) {
-            (temp_v0->value1AC) = (u16) (temp_v1 + 1);
+            (temp_v0->killCount) = (u16) (temp_v1 + 1);
         }
     }
 }
 void unitAwardKillPair(Unknown800E4584Part1 *first, Unknown800E4584Part1 *second)
 {
-    Unknown800A5D5C *record;
+    PlayerRecord *record;
     u8 entityId;
     Unknown800E4584 *contact = &second->value9C;
 
@@ -336,8 +336,8 @@ void unitAwardKillPair(Unknown800E4584Part1 *first, Unknown800E4584Part1 *second
     }
 
     record = playerGetRecord(entityId);
-    if (record->value1AC < 10000) {
-        record->value1AC++;
+    if (record->killCount < 10000) {
+        record->killCount++;
     }
 }
 #ifdef NON_MATCHING
@@ -367,7 +367,7 @@ void unitHandleContactWithEffect(CombatUnit *unit, void *effect, s32 unused, f32
     s32 delta;
     s32 kind;
 
-    if (unit->value350 == 1 || !effect) {
+    if (unit->mode == 1 || !effect) {
         return;
     }
     kind = contact->kind;
@@ -375,16 +375,16 @@ void unitHandleContactWithEffect(CombatUnit *unit, void *effect, s32 unused, f32
         effectKind1BExplode(effect);
     } else if (kind == 0) {
         other = contact->unit;
-        if (unit->value350 == 2) {
-            if (other->value350 != 2) {
-                unit->reserved351[0] = 60;
+        if (unit->mode == 2) {
+            if (other->mode != 2) {
+                unit->contactPause[0] = 60;
             } else if (playerGetRecord(unit->player)->team == playerGetRecord(other->player)->team) {
-                if (unit->state == 8 && unit->reserved0B0 == (u32)other) {
+                if (unit->selection.mode == 8 && unit->selection.link == (u32)other) {
                     ((UnitContactLatch *)unit)->held = 1;
-                } else if (other->state == 8 && other->reserved0B0 == (u32)unit) {
+                } else if (other->selection.mode == 8 && other->selection.link == (u32)unit) {
                     ((UnitContactLatch *)other)->held = 1;
                 }
-                victim = unit->value98 ? other : (other->value98 ? unit : NULL);
+                victim = unit->carriedBoxes ? other : (other->carriedBoxes ? unit : NULL);
                 if (victim) {
                     unitTakeDamage(victim, 10000, victim->player, 0);
                     player = playerGetRecord(victim->player);
@@ -393,8 +393,8 @@ void unitHandleContactWithEffect(CombatUnit *unit, void *effect, s32 unused, f32
                     }
                 }
             }
-        } else if (other->value350 == 2) {
-            other->reserved351[0] = 60;
+        } else if (other->mode == 2) {
+            other->contactPause[0] = 60;
         }
     } else {
         return;

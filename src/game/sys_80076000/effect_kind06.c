@@ -479,7 +479,8 @@ void effectKind06Event(Kind06Effect *marker, s32 sender, u32 event, f32 *point, 
                 marker->heading = 0;
             } else {
                 angle = angleFromRadiansLookup(-dz / sqrtf(dx * dx + dz * dz));
-                marker->heading = dx > 0.0f ? -angle : angle;
+                angle = dx > 0.0f ? -angle : angle;
+                marker->heading = angle;
             }
             scene->objects[marker->object].flags &= 15;
             if (marker->record >= 0) {

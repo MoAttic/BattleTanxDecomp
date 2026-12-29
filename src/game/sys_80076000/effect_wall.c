@@ -459,7 +459,7 @@ void effectDrawFadeOverlay(void *arg0) {
     if (slot == -1) {
         flag = 0;
         if (value80137900Get() != 0) {
-            flag = playerGetRecord(0)->value0F4 == (s32)&D_auto_010001E0;
+            flag = playerGetRecord(0)->viewDisplayList == (s32)&D_auto_010001E0;
         }
         colorSet801257F0(fade->red, fade->green, fade->blue, ~((fade->elapsed << 8) / fade->duration), flag);
     } else {

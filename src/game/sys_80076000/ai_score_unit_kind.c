@@ -9,7 +9,7 @@
 
 #include "game/sys_80076000.h"
 #include "shared/bt_unit.h"
-f32 aiScoreUnitKindIs1(struct ResetState *context) {
+f32 aiScoreUnitKindIs1(struct AiUnitContext *context) {
     CombatUnit *unit = context->unit;
     if (unit->kind == 1) return 1.0f;
     return 0.0f;
@@ -25,7 +25,7 @@ INCLUDE_RODATA("span_1000", D_80074878);
  * @behavior For the move states 6 and 7 measure the approximate distance to the target point and return the path
  * score, for state 5 return the score constant when the unit leader belongs to a team and for other states return 0.
  */
-f32 aiScoreUnitPathDistance(struct ResetState *context) {
+f32 aiScoreUnitPathDistance(struct AiUnitContext *context) {
     struct {
         f32 start[2];
         s32 path[128];
@@ -43,11 +43,11 @@ f32 aiScoreUnitPathDistance(struct ResetState *context) {
     f32 *point;
 
     unit = context->unit;
-    status = unit->state;
+    status = unit->selection.mode;
     switch (status) {
     case 6:
         local.start[1] = unit->position[0];
-        target = unit->targetPoint;
+        target = &unit->selection.point.z;
         local.start[0] = ((CombatUnit *)context->unit)->position[2];
         distance = pointDistanceApprox(local.start, target);
         if (!(historyDistanceLimit() < distance)) {
@@ -66,7 +66,7 @@ checkPath:
     case 7:
         local.alternateStart[1] = unit->position[0];
         local.alternateStart[0] = ((CombatUnit *)context->unit)->position[2];
-        point = unit->targetPoint;
+        point = &unit->selection.point.z;
         historyInitBuffer((struct InlineBuffer *)local.alternatePath);
         path = local.alternatePath;
         end = point;
@@ -74,7 +74,7 @@ checkPath:
         goto checkPath;
     case 5:
         result = 0.0f;
-        if (((CombatUnit *)unit->reserved0B0)->team) {
+        if (((CombatUnit *)unit->selection.link)->team) {
             result = D_auto_80074868;
         }
         return result;

@@ -469,7 +469,7 @@ block_29:
             do {
                 temp_v0_9 = unitGetRecord((*(s16 *)((u8 *)(var_s2) + 8)));
                 if ((temp_v0_9->visible != 0) && (temp_v0_9 != temp_s4) && !(temp_v0_9->flags & 4) && (unitIsState1(temp_v0_9) == 0)) {
-                    *(u8 *)(temp_s5_2 + temp_v0_9->slot) = 0;
+                    *(u8 *)(temp_s5_2 + temp_v0_9->route.slot) = 0;
                 }
                 var_s1 += 1;
                 var_s2 += 2;

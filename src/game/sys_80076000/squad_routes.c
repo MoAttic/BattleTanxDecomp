@@ -122,30 +122,30 @@ INCLUDE_ASM("span_1000", squadSetModesFromVisibility);
 #include "shared/bt_unit.h"
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
-static inline CombatUnit *makeUnitActive(Unknown800A4500 *squad, CombatUnit *unit, s16 *slot) {
+static inline CombatUnit *makeUnitActive(PlayerRecord *squad, CombatUnit *unit, s16 *slot) {
     unit->primary = 1;
     unit->flags &= 0x7FFF;
-    squad->value20 = *slot;
-    if (squad->value1A6 == 0 && D_80135834 != 0) {
+    squad->selectedUnit = *slot;
+    if (squad->isAi == 0 && D_80135834 != 0) {
         unitSetModeFromVisibility(unit, 0);
     }
     return unit;
 }
 
-CombatUnit *squadFindActiveUnit(Unknown800A4500 *squad) {
+CombatUnit *squadFindActiveUnit(PlayerRecord *squad) {
     CombatUnit *unit;
     s32 i;
 
     for (i = 0; i < 5; i++) {
-        unit = unitGetRecord(squad->value00[i]);
+        unit = unitGetRecord(squad->unitIds[i]);
         if (unit->visible & unitQueryNearbyByKind(unit)) {
-            return makeUnitActive(squad, unit, &squad->value00[i]);
+            return makeUnitActive(squad, unit, &squad->unitIds[i]);
         }
     }
     for (i = 0; i < 5; i++) {
-        unit = unitGetRecord(squad->value00[i]);
+        unit = unitGetRecord(squad->unitIds[i]);
         if (unit->visible != 0 && entityFindReachablePoint(unit) > 0) {
-            return makeUnitActive(squad, unit, &squad->value00[i]);
+            return makeUnitActive(squad, unit, &squad->unitIds[i]);
         }
     }
     return 0;

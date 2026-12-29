@@ -20,7 +20,7 @@ void unitComputeDriveSteering(CombatUnit *unit, DriveCommand *out, void *target)
     f32 rate;
 
     if (target == 0) {
-        s32 diff = (u16)(u32)(unit->value400 * 182.04445f) - (u16)(u32)(unit->value3FC * 182.04445f);
+        s32 diff = (u16)(u32)(unit->hullHeading * 182.04445f) - (u16)(u32)(unit->turretHeading * 182.04445f);
 
         if (diff > 0) {
             if (diff > 0x8000) {

@@ -514,7 +514,7 @@ s32 playerUpdateCameraControl(s16 *arg0) {
         var_s2 = controllerReadMirrored(player->type);
         if (((*(s32 *)((u8 *)(var_s2) + 8)) & 0x1000) && (D_8012578C != 0)) {
             if ((u32) D_8012578C < 3U) {
-                player->value014 = (u8) (player->value014 ^ 1);
+                player->paused = (u8) (player->paused ^ 1);
             } else if (((u32) D_8012578C < 8U) && ((u32) D_8012578C >= 6U)) {
                 D_auto_801B4AD4 = 0;
             }
@@ -522,15 +522,15 @@ s32 playerUpdateCameraControl(s16 *arg0) {
     }
     if (player->active != 0) {
         var_s3 = 0;
-        if ((gameStateModeIs3To6() != 0) && ((player->value03E != 0) || (player->value040 != 0)) && ((player->count - player->value024) < (player->maxUnits - 1))) {
+        if ((gameStateModeIs3To6() != 0) && ((player->value03E != 0) || (player->value040 != 0)) && ((player->count - player->mainUnitAlive) < (player->maxUnits - 1))) {
             playerCameraFindTarget(arg0);
         }
         var_s0 = 0;
-        if (((player->roundKills != 0) || (player->value308 != 0)) && ((u8) player->count < (u8) player->maxUnits)) {
+        if (((player->reserves != 0) || (player->endlessReserves != 0)) && ((u8) player->count < (u8) player->maxUnits)) {
             var_s0 = 1;
         }
         if ((gameStateModeIs3To6() != 0) && (player->isAi == 0)) {
-            var_s0 &= -(player->value024 == 0);
+            var_s0 &= -(player->mainUnitAlive == 0);
         }
         temp_v1 = player->respawnTick;
         if (temp_v1 != 0) {
@@ -541,7 +541,7 @@ s32 playerUpdateCameraControl(s16 *arg0) {
             }
         } else if (var_s0 != 0) {
             player->respawnTick = (s32) (D_801B4AA8 + player->respawnDelay);
-            if ((gameGetCurrentState()->unk0 == 0U) && (player->roundKills <= 0)) {
+            if ((gameGetCurrentState()->unk0 == 0U) && (player->reserves <= 0)) {
                 temp_f2 = ((*(f32 *)((u8 *)(arg0) + 0x318)) / D_80072DD0) * D_auto_80072DD8;
                 temp_v0 = player->respawnDelay + (s32) (((*(f32 *)((u8 *)(arg0) + 0x318)) / D_80072DD0) * D_auto_80072DD4);
                 player->respawnDelay = temp_v0;
@@ -550,7 +550,7 @@ s32 playerUpdateCameraControl(s16 *arg0) {
                 }
             }
         }
-        if ((player->isAi == 0) && (player->value014 == 0)) {
+        if ((player->isAi == 0) && (player->paused == 0)) {
             if ((D_80134E68 == 0) && ((*(s32 *)((u8 *)(var_s2) + 8)) & player->controlFlags[2])) {
                 temp_a0 = player->selectedUnit;
                 if (temp_a0 != 0xFF) {
@@ -590,15 +590,15 @@ s32 playerUpdateCameraControl(s16 *arg0) {
                 }
             }
         }
-        if (player->roundKills != 0) {
+        if (player->reserves != 0) {
             var_s3 = 1;
-        } else if (player->value308 != 0) {
+        } else if (player->endlessReserves != 0) {
             var_s3 = 1;
         } else {
             var_s2_2 = 0;
-            if (player->value208 != 0) {
+            if (player->unitsToSpawn != 0) {
                 var_s0_2 = arg0;
-                if (player->value20C != 0) {
+                if (player->spawning != 0) {
                     var_s3 = 1;
                 } else {
                     goto loop_63;
@@ -658,7 +658,7 @@ unsigned short angleFromTableSigned(A *a) {
 }
 
 s32 playerGetValue0F4(PlayerRecord *player) {
-    return player->value0F4;
+    return player->viewDisplayList;
 }
 
 s32 callbackWordValueGet(s32 arg0) {

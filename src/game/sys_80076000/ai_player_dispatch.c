@@ -12,29 +12,29 @@
 void playerRefreshUnitQueues(u16 slot)
 {
     s16 *members = playerGetRecord(slot);
-    Unknown800E4820 query;
-    Unknown800A5CD0 *unit;
+    AiUnitContext query;
+    CombatUnit *unit;
     s16 id;
     u16 i;
 
     for (i = 0; i < 5; i++) {
         id = members[i];
         unit = unitGetRecord(id);
-        if (unit->value01 == 0) {
+        if (unit->visible == 0) {
             continue;
         }
         if (unitIsState1(unit)) {
             continue;
         }
-        if (unit->value98 == 0) {
-            if (unit->valueCC != 0 && unit->valueD4 == 16) {
+        if (unit->carriedBoxes == 0) {
+            if (unit->routines.count != 0 && unit->routines.slots[0].kind == 16) {
                 aiScoreContextInit(&query, id);
                 aiQueueRunUntil(&query, 0);
             }
-        } else if (unit->valueCC != 0 && unit->valueD4 != 16) {
+        } else if (unit->routines.count != 0 && unit->routines.slots[0].kind != 16) {
             aiScoreContextInit(&query, id);
             aiQueueRunUntil(&query, 0);
-            callbackStackPush(query.value10, 16);
+            callbackStackPush(query.queue, 16);
         }
     }
 }
@@ -51,7 +51,7 @@ void aiDispatchUnitsForTeam(s32 index) {
         for (i = 0; i < team->own.unitCount; i++) {
             id = team->own.unitIds[i];
             unit = unitGetRecord(id);
-            if (unit->visible && unit->value350 == 2) {
+            if (unit->visible && unit->mode == 2) {
                 aiRunOpWithTargetMode2((s32)team, unit, index, id);
             }
         }
@@ -78,7 +78,7 @@ void aiFlagAllPlayers(void) {
 #include "game/world_data.h"
 
 void aiTickAllPlayers(void) {
-    Unknown800E26DCPart2 context;
+    AiUnitContext context;
     PlayerRecord *player;
     CombatUnit *unit;
     AiTeam *team;
@@ -102,15 +102,15 @@ void aiTickAllPlayers(void) {
             if (!unit->visible || unitIsState1(unit)) {
                 continue;
             }
-            if (!unit->value98) {
-                if (unit->callbackQueue && unit->firstAction == 16) {
+            if (!unit->carriedBoxes) {
+                if (unit->routines.count && unit->routines.slots[0].kind == 16) {
                     aiScoreContextInit(&context, id);
                     aiQueueRunUntil(&context, 0);
                 }
-            } else if (unit->callbackQueue && unit->firstAction != 16) {
+            } else if (unit->routines.count && unit->routines.slots[0].kind != 16) {
                 aiScoreContextInit(&context, id);
                 aiQueueRunUntil(&context, 0);
-                callbackStackPush(context.value10, 16);
+                callbackStackPush(context.queue, 16);
             }
         }
         if (D_8033AAC8[i]) {
@@ -127,23 +127,23 @@ void aiTickAllPlayers(void) {
             for (slot = 0; slot < team->own.unitCount; slot++) {
                 memberId = team->own.unitIds[slot];
                 member = unitGetRecord(memberId);
-                if (member->visible && member->value350 == 2) {
+                if (member->visible && member->mode == 2) {
                     aiRunOpWithTargetMode2((s32)team, member, i, memberId);
                 }
             }
         }
     }
 }
-void fieldsClearFive(Unknown800E4D2C *fields)
+void fieldsClearFive(AiTeam *fields)
 {
-    fields->value2E = 0;
-    fields->value4E = 0;
-    fields->value06 = 0;
-    fields->value26 = 0;
-    fields->value50 = 0;
+    fields->allies.entityCount = 0;
+    fields->allies.unitCount = 0;
+    fields->own.entityCount = 0;
+    fields->own.unitCount = 0;
+    fields->active = 0;
 }
 
-void aiListsAppendPlayerUnits(Unknown800E4D44 *lists, s16 id)
+void aiListsAppendPlayerUnits(AiTeam *lists, s16 id)
 {
     s16 linkedId;
     s16 *linkedIds;
@@ -151,14 +151,14 @@ void aiListsAppendPlayerUnits(Unknown800E4D44 *lists, s16 id)
     s32 index;
 
     linkedIds = playerGetRecord(id & 0xFFFF);
-    lists->value00[lists->value06] = id;
-    lists->value06++;
+    lists->own.entityIds[lists->own.entityCount] = id;
+    lists->own.entityCount++;
     for (i = 0; (u32)(i & 0xFFFF) < 5U; i++) {
         index = i & 0xFFFF;
         linkedId = linkedIds[index];
         unitGetRecord(linkedId);
-        lists->value08[lists->value26] = linkedId;
-        lists->value26++;
+        lists->own.unitIds[lists->own.unitCount] = linkedId;
+        lists->own.unitCount++;
     }
 }
 #ifdef NON_MATCHING
@@ -263,7 +263,7 @@ void cameraAnchorFollowSelected(void)
     }
     if (D_8013589D < 20) {
         CombatUnit *selected = unitGetRecord(D_8013589D);
-        D_8013589E = selected->value350;
+        D_8013589E = selected->mode;
         if (selected->visible != 0 && D_8013589F != 0) {
             player->camera.anchor = selected->effect;
         } else {

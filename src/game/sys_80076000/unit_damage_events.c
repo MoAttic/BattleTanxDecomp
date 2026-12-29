@@ -100,7 +100,7 @@ void effectKind00Update(void *arg0, s32 *arg1) {
             if ((*(u8 *)((u8 *)(temp_a0_3) + 3)) == 0) {
                 goto block_18;
             }
-            if (playerGetRecord((u16) (*(u8 *)((u8 *)(temp_a0_3) + 4)))->value0F0 != 0) {
+            if (playerGetRecord((u16) (*(u8 *)((u8 *)(temp_a0_3) + 4)))->cameraAttached != 0) {
                 temp_v0 = controllerReadMirrored((*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xC))) + 4)));
                 var_s0 = temp_v0;
                 temp_a0_4 = (*(s32 *)((u8 *)(temp_v0) + 4));
@@ -108,7 +108,7 @@ void effectKind00Update(void *arg0, s32 *arg1) {
                     unitSpawnDebrisByType((*(void **)((u8 *)(arg0) + 0xC)));
                     unitHandleKilled((*(void **)((u8 *)(arg0) + 0xC)), -1, 0);
                     temp_v0_2 = playerGetRecord((u16) (*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xC))) + 4)));
-                    temp_v0_2->value023 |= 4;
+                    temp_v0_2->progressFlags |= 4;
                     if (gameGetCurrentState()->unk0 == 9U) {
                         playerAdjustTeamCounter((*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xC))) + 4)), -1);
                     }
@@ -460,13 +460,13 @@ void effectKind00EventDamage(void *arg0, QueryObject *arg1, Vec3f *arg2, u32 *ar
     case 2:
     case 22:
     case 34:
-        temp_v1_2 = temp_s0->value4FC;
+        temp_v1_2 = temp_s0->shield;
         if (temp_v1_2 != 0) {
             temp_a0 = (*(u32 *)((u8 *)(arg1) + 8));
             if (((temp_a0 != 2) || ((*(s32 *)((u8 *)(arg1) + 0x34)) != temp_v1_2)) && ((temp_a0 != 0x22) || ((*(s32 *)((u8 *)(arg1) + 0x2C)) != temp_v1_2))) {
                 temp_v0 = (*(s32 *)((u8 *)(temp_v1_2) + 8));
                 if (D_802C3804[temp_v0].callback != NULL) {
-                    D_802C3804[temp_v0].callback((QueryResult *) temp_s0->value4FC, arg1, 0, arg2, arg3);
+                    D_802C3804[temp_v0].callback((QueryResult *) temp_s0->shield, arg1, 0, arg2, arg3);
                     return;
                 }
             }
@@ -477,12 +477,12 @@ void effectKind00EventDamage(void *arg0, QueryObject *arg1, Vec3f *arg2, u32 *ar
             if (var_v0 < 0) {
                 var_v0 += 3;
             }
-            *(f32 *)&temp_s0->value3D8[2] += (f32) (var_v0 >> 2);
+            temp_s0->pitchShock += (f32) (var_v0 >> 2);
             var_v0_2 = (*(s32 *)((u8 *)(arg2) + 0x10));
             if (var_v0_2 < 0) {
                 var_v0_2 += 3;
             }
-            *(f32 *)&temp_s0->value3D8[3] += (f32) (var_v0_2 >> 2);
+            temp_s0->rollShock += (f32) (var_v0_2 >> 2);
             if (temp_s0->health <= 0) {
                 *arg3 = 6;
                 return;
@@ -513,8 +513,8 @@ void effectKind00EventDamage(void *arg0, QueryObject *arg1, Vec3f *arg2, u32 *ar
         break;
     case 15:
         unitTakeDamage(temp_s0, (*(s32 *)((u8 *)(arg2) + 0x10)), (s32) (*(u8 *)((u8 *)(arg1) + 0x28)), (s32) (*(u8 *)((u8 *)(arg2) + 0x18)));
-        *(f32 *)&temp_s0->value3D8[2] += D_auto_80072A3C;
-        *(f32 *)&temp_s0->value3D8[3] += D_auto_80072A3C;
+        temp_s0->pitchShock += D_auto_80072A3C;
+        temp_s0->rollShock += D_auto_80072A3C;
         *arg3 = 1;
         return;
     }
@@ -524,11 +524,11 @@ INCLUDE_ASM("span_1000", effectKind00EventDamage);
 #endif
 
 void unitApplyDamageEvent(EffectKind00 *context, void *unused, BlastReport *event) {
-    Unknown8009F100 *unit = context->unit;
+    CombatUnit *unit = context->unit;
 
     unitTakeDamage((CombatUnit *)unit, event->damage, event->owner, 0);
-    unit->value3E0 += event->damage / 4;
-    unit->value3E4 += event->damage / 4;
+    unit->pitchShock += event->damage / 4;
+    unit->rollShock += event->damage / 4;
 }
 #ifdef NON_MATCHING
 void unitBuildAttachMatrix(void *arg0, s32 unused1, s32 *arg2, f32 (*arg3)[4]) {
@@ -669,7 +669,7 @@ void effectKind00EventBlast(void *arg0, s32 unused1, void *arg2) {
                 temp_s0->health = -1;
                 unitHandleKilled(temp_s0, -1, 0);
             }
-            temp_s0->value3D0 = (f32) ((f64) temp_s0->value3D0 - D_80072A80);
+            temp_s0->pitchVelocity = (f32) ((f64) temp_s0->pitchVelocity - D_80072A80);
         }
     }
 }
@@ -684,17 +684,17 @@ void contactUnitStopSounds(EffectKind00 *contact)
     CombatUnit *unit;
 
     unit = contact->unit;
-    if (unit->value458 != -1) {
-        soundStopSlot(unit->value458);
-        unit->value458 = -1;
+    if (unit->engineSound != -1) {
+        soundStopSlot(unit->engineSound);
+        unit->engineSound = -1;
     }
-    if (unit->value45C != -1) {
-        soundStopSlot(unit->value45C);
-        unit->value45C = -1;
+    if (unit->moveSound != -1) {
+        soundStopSlot(unit->moveSound);
+        unit->moveSound = -1;
     }
-    if (unit->value4F0 != -1) {
-        soundStopSlot(unit->value4F0);
-        unit->value4F0 = -1;
+    if (unit->derailSound != -1) {
+        soundStopSlot(unit->derailSound);
+        unit->derailSound = -1;
     }
 }
 #include "game/ai_commands.h"
@@ -748,7 +748,7 @@ void effectKind00Event(void *arg0, QueryObject *arg1, u32 arg2, void *arg3, f32 
         var_a3 = arg4;
         switch (temp_a2) {
         case 0:
-            var_a1 = &temp_s0->value30;
+            var_a1 = &temp_s0->pitch;
 block_23:
             matrixFromEulerRadians(arg4, var_a1);
             vec3CopyToUnk30(arg4, temp_s0->position);
@@ -766,12 +766,12 @@ block_23:
             return;
         case 2:
             sp24 = 0.0f;
-            sp20 = temp_s0->value3D8[0];
-            sp28 = temp_s0->value3D8[1];
+            sp20 = temp_s0->shakePitch;
+            sp28 = *(s32 *)&temp_s0->shakeRoll;
             sp10 = sp20;
             sp14 = sp24;
             sp18 = sp28;
-            var_f2 = temp_s0->value3FC - temp_s0->value3F8;
+            var_f2 = temp_s0->turretHeading - temp_s0->viewHeading;
             var_f0 = (f64) var_f2;
             if (D_auto_80072AB0 < var_f0) {
                 do {
@@ -787,16 +787,16 @@ block_23:
                 } while (var_f0_2 < D_auto_80072AC0);
             }
             if (var_f2 > 0.0f) {
-                var_f0_3 = temp_s0->value3FC - 0.0f;
+                var_f0_3 = temp_s0->turretHeading - 0.0f;
                 goto block_21;
             }
             if (var_f2 < D_80072A88) {
-                var_f0_3 = temp_s0->value3FC + 0.0f;
+                var_f0_3 = temp_s0->turretHeading + 0.0f;
 block_21:
-                temp_s0->value3F8 = var_f0_3;
+                temp_s0->viewHeading = var_f0_3;
             }
             var_a1 = &sp10;
-            sp14 = temp_s0->value3F8;
+            sp14 = temp_s0->viewHeading;
             goto block_23;
         }
         break;
@@ -813,20 +813,20 @@ block_21:
         return;
     case 4:
         temp_s0_2 = (*(CombatUnit **)((u8 *)(arg0) + 0xC));
-        temp_a0 = temp_s0_2->value458;
+        temp_a0 = temp_s0_2->engineSound;
         if (temp_a0 != -1) {
             soundStopSlot(temp_a0);
-            temp_s0_2->value458 = -1;
+            temp_s0_2->engineSound = -1;
         }
-        temp_a0_2 = temp_s0_2->value45C;
+        temp_a0_2 = temp_s0_2->moveSound;
         if (temp_a0_2 != -1) {
             soundStopSlot(temp_a0_2);
-            temp_s0_2->value45C = -1;
+            temp_s0_2->moveSound = -1;
         }
-        temp_a0_3 = temp_s0_2->value4F0;
+        temp_a0_3 = temp_s0_2->derailSound;
         if (temp_a0_3 != -1) {
             soundStopSlot(temp_a0_3);
-            temp_s0_2->value4F0 = -1;
+            temp_s0_2->derailSound = -1;
             return;
         }
         break;
@@ -843,12 +843,12 @@ block_21:
         if (var_v0 < 0) {
             var_v0 += 3;
         }
-        *(f32 *)&temp_s1->value3D8[2] += (f32) (var_v0 >> 2);
+        temp_s1->pitchShock += (f32) (var_v0 >> 2);
         var_v0_2 = (*(s32 *)((u8 *)(arg3) + 8));
         if (var_v0_2 < 0) {
             var_v0_2 += 3;
         }
-        *(f32 *)&temp_s1->value3D8[3] += (f32) (var_v0_2 >> 2);
+        temp_s1->rollShock += (f32) (var_v0_2 >> 2);
         break;
     }
 }
@@ -856,15 +856,15 @@ block_21:
 INCLUDE_ASM("span_1000", effectKind00Event);
 #endif
 
-void unitClampValues3E0And3E4(Unknown8009F100 *t, f32 x, f32 y)
+void unitClampValues3E0And3E4(CombatUnit *t, f32 x, f32 y)
 {
-    if (t->value3E0 < x) {
-        t->value3E0 += x;
-        t->value3E0 = ((t->value3E0) < (x) ? (t->value3E0) : (x));
+    if (t->pitchShock < x) {
+        t->pitchShock += x;
+        t->pitchShock = ((t->pitchShock) < (x) ? (t->pitchShock) : (x));
     }
-    if (t->value3E4 < y) {
-        t->value3E4 += y;
-        t->value3E4 = ((t->value3E4) < (y) ? (t->value3E4) : (y));
+    if (t->rollShock < y) {
+        t->rollShock += y;
+        t->rollShock = ((t->rollShock) < (y) ? (t->rollShock) : (y));
     }
 }
 #include "shared/bt_span_1000_code_80091a60.h"

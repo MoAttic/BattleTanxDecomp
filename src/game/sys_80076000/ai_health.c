@@ -3,7 +3,7 @@
 #include "shared/bt_unit.h"
 #include "game/ai_commands.h"
 
-s32 aiSetHealthThreshold(struct ResetState *context) {
+s32 aiSetHealthThreshold(struct AiUnitContext *context) {
     CombatUnit *unit;
 
     f32 low = context->params[0];

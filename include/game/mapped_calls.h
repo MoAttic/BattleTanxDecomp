@@ -11,7 +11,6 @@ void entryNameDecode(u8 *name, u8 *entry);
 s32 controllerPakFindSaveEntryAlt(void);
 void hudSetupResultsRenderState(s32 count);
 
-struct Unknown800E9854;
 void *cameraEffectCreate(f32 x, f32 z, u16 angle, s8 mode, u8 index);
 void colorLerpRgba(void *, void *, void *, f32);
 void playerRecordSyncValue450(void *);
@@ -20,7 +19,7 @@ void sceneQueueSphereForVisibleViews(void *, s32, void *, s32, f32, f32, u16, Gf
 void sceneDrawModelIfVisibleMasked(s32, s32, s32, s32, s32, void *, u8);
 void matrixFromEulerAngles16(f32 matrix[4][4], u16 yaw, u16 pitch, u16 roll);
 f32 aiPathHistoryTrimByDistance(void *, void *, f32 *);
-f32 aiStoreFloatGet(struct Unknown800E9854 *store, u8 index);
+f32 aiStoreFloatGet(struct CombatUnit *store, u8 index);
 void textDrawNumberReversed(void *context, s64 value);
 void textDrawTimeReversed(s32 context, s64 total);
 void counter803C4D70Increment(void);

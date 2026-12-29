@@ -128,13 +128,13 @@ s32 unitSpawnDeathEffectSlot(s32 arg0, void *arg1) {
             temp_s0 = sceneGet();
             if (((*(u8 *)((u8 *)(temp_s1) + 3)) == 0) || (temp_v0->isAi != 0) || (var_a0 = temp_s1 + 0x378, (gameGetCurrentState()->unk0 == 7U))) {
                 var_a0 = temp_s1 + 0x378;
-                if (((*(u8 *)((u8 *)((temp_s0 + (D_801260A0[(*(u8 *)((u8 *)(temp_s1) + 4))] * 0x14))) + 0xC8)) != 0) && !(temp_v0->value023 & 2)) {
+                if (((*(u8 *)((u8 *)((temp_s0 + (D_801260A0[(*(u8 *)((u8 *)(temp_s1) + 4))] * 0x14))) + 0xC8)) != 0) && !(temp_v0->progressFlags & 2)) {
                     var_a0 = temp_s1 + 0x378;
                     if (gameGetCurrentState()->unk0 != 9U) {
                         var_a0 = temp_s1 + 0x378;
                         if (gameGetCurrentState()->unk0 != 2U) {
                             (*(u16 *)((u8 *)(temp_s1) + 0x14)) = (u16) ((*(u16 *)((u8 *)(temp_s1) + 0x14)) | 0x804);
-                            temp_v0->value023 |= 2;
+                            temp_v0->progressFlags |= 2;
                             (*(f32 *)((u8 *)(temp_s1) + 0x4D4)) = (f32) (*(f32 *)((u8 *)((temp_s0 + (D_801260A0[(*(u8 *)((u8 *)(temp_s1) + 4))] * 0x14))) + 0xD0));
                             (*(f32 *)((u8 *)(temp_s1) + 0x4D0)) = (f32) (*(f32 *)((u8 *)((temp_s0 + (D_801260A0[(*(u8 *)((u8 *)(temp_s1) + 4))] * 0x14))) + 0xCC));
                             temp_v0_4 = temp_s0 + (D_801260A0[(*(u8 *)((u8 *)(temp_s1) + 4))] * 0x14);
@@ -287,7 +287,7 @@ block_23:
         }
         (*(s32 *)((u8 *)(temp_s1) + 0x10)) = 0;
         (*(f32 *)((u8 *)(temp_s1) + 0x4A8)) = (f32) D_auto_800721A0;
-        heading = (u16)(u32)(((CombatUnit *)temp_s1)->value400 * D_80072190);
+        heading = (u16)(u32)(((CombatUnit *)temp_s1)->hullHeading * D_80072190);
         temp_a0 = (*(s32 *)((u8 *)(temp_s1) + 0x18));
         switch (temp_a0) {
         default:
@@ -299,7 +299,7 @@ block_23:
             (*(s16 *)((u8 *)(temp_s1) + 0x484)) = 0x96;
             var_a3 = -0x1A;
 block_60:
-            ((CombatUnit *)temp_s1)->value4A4 = spatialRecordInsert(
+            ((CombatUnit *)temp_s1)->record = spatialRecordInsert(
                 ((CombatUnit *)temp_s1)->effect,
                 (s32)((CombatUnit *)temp_s1)->position[0], (s32)((CombatUnit *)temp_s1)->position[2],
                 var_a3, -var_a3, temp_a0 == 1 ? -38 : (temp_a0 == 0 ? -73 : -75),
@@ -355,9 +355,9 @@ block_79:
         case 1:
         case 2:
         case 9:
-            temp_v1_3 = temp_v0->value023;
+            temp_v1_3 = temp_v0->progressFlags;
             if ((temp_v1_3 & 4) && !((*(u16 *)((u8 *)(temp_s1) + 0x14)) & 0x100)) {
-                temp_v0->value023 = temp_v1_3 & 0xFB;
+                temp_v0->progressFlags = temp_v1_3 & 0xFB;
             } else {
                 goto block_79;
             }
@@ -376,25 +376,25 @@ INCLUDE_ASM("span_1000", unitSpawnDeathEffectSlot);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void unitStopSounds(Unknown80097B04Raw0 *arg0) {
+void unitStopSounds(CombatUnit *arg0) {
     s32 temp_a0;
     s32 temp_a0_2;
     s32 temp_a0_3;
 
-    temp_a0 = (arg0->value458);
+    temp_a0 = (arg0->engineSound);
     if (temp_a0 != -1) {
         soundStopSlot(temp_a0);
-        (arg0->value458) = -1;
+        (arg0->engineSound) = -1;
     }
-    temp_a0_2 = (arg0->value45C);
+    temp_a0_2 = (arg0->moveSound);
     if (temp_a0_2 != -1) {
         soundStopSlot(temp_a0_2);
-        (arg0->value45C) = -1;
+        (arg0->moveSound) = -1;
     }
-    temp_a0_3 = (arg0->value4F0);
+    temp_a0_3 = (arg0->derailSound);
     if (temp_a0_3 != -1) {
         soundStopSlot(temp_a0_3);
-        (arg0->value4F0) = -1;
+        (arg0->derailSound) = -1;
     }
 }
 #include "game/object_calls.h"
@@ -427,20 +427,20 @@ void unitsStopAllSounds(void) {
     do {
         unit = unitGetRecord((s16)var_s1);
         if (unit->visible != 0) {
-            temp_a0 = unit->value458;
+            temp_a0 = unit->engineSound;
             if (temp_a0 != -1) {
                 soundStopSlot(temp_a0);
-                unit->value458 = -1;
+                unit->engineSound = -1;
             }
-            temp_a0_2 = unit->value45C;
+            temp_a0_2 = unit->moveSound;
             if (temp_a0_2 != -1) {
                 soundStopSlot(temp_a0_2);
-                unit->value45C = -1;
+                unit->moveSound = -1;
             }
-            temp_a0_3 = unit->value4F0;
+            temp_a0_3 = unit->derailSound;
             if (temp_a0_3 != -1) {
                 soundStopSlot(temp_a0_3);
-                unit->value4F0 = -1;
+                unit->derailSound = -1;
             }
         }
         var_s1 += 1;

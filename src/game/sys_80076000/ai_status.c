@@ -3,7 +3,7 @@
 #include "span_1000/code_800e9538.h"
 #include "shared/bt_unit.h"
 
-s32 aiSetStatusTicks(struct ResetState *context) {
+s32 aiSetStatusTicks(struct AiUnitContext *context) {
     CombatUnit *unit;
 
     unit = context->unit;
@@ -11,7 +11,7 @@ s32 aiSetStatusTicks(struct ResetState *context) {
     return -1;
 }
 
-s32 aiSetStatusTicksByScore(struct ResetState *context) {
+s32 aiSetStatusTicksByScore(struct AiUnitContext *context) {
     CombatUnit *unit;
 
     f32 low = context->params[0];

@@ -7,7 +7,7 @@
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void entityResetValueF0SetAnchor(Unknown800A4D34 *entity, s32 value) { entity->valueF0 = 0; cameraSetAnchor(entity->value48, value); }
+void entityResetValueF0SetAnchor(PlayerRecord *entity, s32 value) { entity->cameraAttached = 0; cameraSetAnchor(&entity->camera, value); }
 
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
@@ -122,10 +122,10 @@ void cameraAttachEffect(void *data, EffectHeader *effect) {
     EffectContact *contact;
     AttachedCamera *camera;
 
-    player->value0EC = (s32)effect;
-    if (player->value0F0) {
+    player->cameraEffect = (s32)effect;
+    if (player->cameraAttached) {
         cameraSetAnchor(&player->camera, effect);
-        contact = (EffectContact *)player->value0EC;
+        contact = (EffectContact *)player->cameraEffect;
         switch (contact->header.kind) {
         case 0:
             camera = &player->camera;
@@ -181,7 +181,7 @@ void cameraAttachEffectOnce(void *arg0) {
 }
 
 static inline void applyCameraOffsets(PlayerRecord *player, AttachedCamera *camera) {
-    EffectContact *contact = (EffectContact *)player->value0EC;
+    EffectContact *contact = (EffectContact *)player->cameraEffect;
 
     switch (contact->header.kind) {
     case 0:
@@ -197,7 +197,7 @@ static inline void applyCameraOffsets(PlayerRecord *player, AttachedCamera *came
 
 void cameraUpdateEffectMode(void *data) {
     PlayerRecord *player = data;
-    EffectContact *contact = (EffectContact *)player->value0EC;
+    EffectContact *contact = (EffectContact *)player->cameraEffect;
     CombatUnit *unit;
     AttachedCamera *camera;
     EffectHeader *effect;
@@ -209,12 +209,12 @@ void cameraUpdateEffectMode(void *data) {
     case 0:
         unit = contact->unit;
         effect = cameraEffectCreate(unit->position[0], unit->position[2],
-                                    (u16)(u32)(unit->value3FC * (65536.0f / 360.0f)), 0, player->type);
+                                    (u16)(u32)(unit->turretHeading * (65536.0f / 360.0f)), 0, player->type);
         if (!effect) {
             return;
         }
-        player->value0EC = (s32)effect;
-        if (player->value0F0) {
+        player->cameraEffect = (s32)effect;
+        if (player->cameraAttached) {
             camera = &player->camera;
             cameraSetAnchor(camera, effect);
             applyCameraOffsets(player, camera);
@@ -470,19 +470,19 @@ void playerRecordAddScore(FuncA59E8State_Shared800A59E8 *arg0, s32 arg1) {
 
 void playerAddScoreById(u16 id, s32 amount)
 {
-    Unknown800A5AA4 *entity;
+    PlayerRecord *entity;
     s32 progress;
     s32 previousThreshold;
     s32 newThreshold;
 
     entity = playerGetRecord(id);
-    progress = entity->value210 + amount;
+    progress = entity->score + amount;
     newThreshold = progress / 50000;
-    previousThreshold = entity->value210 / 50000;
+    previousThreshold = entity->score / 50000;
     if (previousThreshold < newThreshold && gameStateModeIs3To7() != 0) {
         playerAddKill(entity, newThreshold * 50000);
     }
-    entity->value210 = progress;
+    entity->score = progress;
 }
 #include "game/sys_80076000.h"
 #include "shared/bt_ai_team.h"
@@ -541,14 +541,14 @@ void playerAdjustTeamCounter(u16 index, s32 delta) {
 
 #include "span_1000/code_80097038.h"
 
-void squadCountActiveUnits(Unknown800A5CD0Part1 *squad) {
+void squadCountActiveUnits(PlayerRecord *squad) {
     s32 i;
-    Unknown800A5CD0 *unit;
+    CombatUnit *unit;
 
     for (i = 0; i < 5; i++) {
-        unit = unitGetRecord(squad->value00[i]);
-        if (unit->value01 != 0 && !(unit->value14 & 0x09000000)) {
-            squad->value3A++;
+        unit = unitGetRecord(squad->unitIds[i]);
+        if (unit->visible != 0 && !(*(u32 *)&unit->flags & 0x09000000)) {
+            squad->reserves++;
         }
     }
 }
@@ -561,10 +561,10 @@ s32 playerSumValues22And208(void)
     u16 i;
 
     for (i = 1; i < count; i++) {
-        Unknown800A5D5C *record = playerGetRecord(i);
+        PlayerRecord *record = playerGetRecord(i);
 
-        total += record->value22;
-        total += record->value208;
+        total += record->count;
+        total += record->unitsToSpawn;
     }
     return total;
 }
@@ -590,7 +590,7 @@ void playerAddKill(PlayerRecord *entity, s32 threshold) {
     }
     entity->kills++;
     if (gameGetCurrentState()->unk0 != 7) {
-        entity->roundKills++;
+        entity->reserves++;
     }
     if (threshold == 0) {
         return;

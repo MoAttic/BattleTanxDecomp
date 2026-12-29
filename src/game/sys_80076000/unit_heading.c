@@ -18,13 +18,13 @@ s32 unitIsIdleLongEnough(CombatUnit *unit) {
     s32 var_v0;
 
     var_v0 = 0;
-    if (unit->value10 == 0) {
+    if (unit->protected == 0) {
         var_v0 = 1;
-        if (unit->value98 == 0) {
+        if (unit->carriedBoxes == 0) {
             var_v0 = 0;
-            if ((D_801B4AA8 - 0x5A) >= unit->value4B0) {
-                if (unit->value0C != 0) {
-                    return (D_801B4AA8 - 0x2D) < unit->value4B4;
+            if ((D_801B4AA8 - 0x5A) >= unit->usedTick) {
+                if (unit->protectedUntil != 0) {
+                    return (D_801B4AA8 - 0x2D) < unit->firedTick;
                 }
                 var_v0 = 1;
                 return var_v0;
@@ -46,9 +46,9 @@ u8 unitGetTeam(CombatUnit *unit) {
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-u16 unitHeadingFromVelocity(Unknown8009FC0C *unit) {
-    f32 x = unit->value38C;
-    f32 z = unit->value390;
+u16 unitHeadingFromVelocity(CombatUnit *unit) {
+    f32 x = unit->motion.velX;
+    f32 z = unit->motion.velZ;
     f32 length;
     f32 cosine;
     u16 angle;
@@ -65,9 +65,9 @@ u16 unitHeadingFromVelocity(Unknown8009FC0C *unit) {
     }
     return angle;
 }
-u16 vectorHeadingFromXZ(Unknown8009FCD0 *vec) {
-    f32 x = vec->value14;
-    f32 z = vec->value18;
+u16 vectorHeadingFromXZ(Kinematics *vec) {
+    f32 x = vec->velX;
+    f32 z = vec->velZ;
     f32 length;
     f32 cosine;
     u16 angle;
@@ -115,7 +115,7 @@ u16 unitHeadingFromMotionVector(CombatUnit *unit, Kinematics *motion) {
 #ifdef NON_MATCHING
 #include "shared/bt_span_1000_code_80107168.h"
 
-s32 unitUpdateSpatialBox(Unknown800A75EC *entity, s32 a, s32 b, u16 angle) {
+s32 unitUpdateSpatialBox(CombatUnit *entity, s32 a, s32 b, u16 angle) {
     CombatUnit *unit = (CombatUnit *)entity;
     union { s32 bits; f32 value; } x, z;
     AreaBox box;
@@ -150,11 +150,11 @@ s32 unitUpdateSpatialBox(Unknown800A75EC *entity, s32 a, s32 b, u16 angle) {
     if (count && (count != 1 || hits[0] != unit->effect)) {
         return -1;
     }
-    unit->position[0] = unit->value384 = x.value;
-    unit->position[2] = unit->value388 = z.value;
-    unit->heading = unit->value400 = unit->value3FC = angle * D_80072AD0;
-    spatialRecordRemove(unit->value4A4);
-    unit->value4A4 = spatialRecordInsert((s32)unit->effect, (s32)x.value, (s32)z.value,
+    unit->position[0] = unit->motion.posX = x.value;
+    unit->position[2] = unit->motion.posZ = z.value;
+    unit->heading = unit->hullHeading = unit->turretHeading = angle * D_80072AD0;
+    spatialRecordRemove(unit->record);
+    unit->record = spatialRecordInsert((s32)unit->effect, (s32)x.value, (s32)z.value,
                                    -radius, radius, -back, front, 0x4D6, angle);
     return 1;
 }
@@ -164,7 +164,7 @@ INCLUDE_ASM("span_1000", unitUpdateSpatialBox);
 #include "shared/bt_span_1000_code_8007a470.h"
 #include "shared/bt_span_1000_code_8008011c.h"
 
-s32 entityFindReachablePoint(Unknown800A75EC *entity)
+s32 entityFindReachablePoint(CombatUnit *entity)
 {
     void *session = sceneGet();
     s32 i;
@@ -174,7 +174,7 @@ s32 entityFindReachablePoint(Unknown800A75EC *entity)
 
     for (i = 0; i < playerGetCount(); i++) {
         j = 0;
-        offset = ((entity->value04 + i) % playerGetCount()) * 0x3C;
+        offset = ((entity->player + i) % playerGetCount()) * 0x3C;
         do {
             point = (Unknown800A0134 *) ((u8 *) session + offset);
             if (unitUpdateSpatialBox(entity, point->value280, point->value284, point->value288) >= 0) {

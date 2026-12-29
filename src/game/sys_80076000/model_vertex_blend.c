@@ -908,11 +908,11 @@ void sequenceContactHandleEvent(SequenceContact *contact, EffectContact *sender,
     case 0:
         if (contact->cycles) {
             unit = sender->unit;
-            unit->value3D0 -= D_80072008;
+            unit->pitchVelocity -= D_80072008;
             if (contact->cycles & 1) {
-                unit->value3D4 -= D_auto_80072010;
+                unit->rollVelocity -= D_auto_80072010;
             } else {
-                unit->value3D4 += D_auto_80072014;
+                unit->rollVelocity += D_auto_80072014;
             }
             if (--contact->cycles == 0) {
                 modeFlagsClear(contact->motion, 0x10);

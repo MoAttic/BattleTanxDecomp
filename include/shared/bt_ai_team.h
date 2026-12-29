@@ -25,16 +25,16 @@ typedef struct AiUnitContext {
     AiTeam *team;
     PlayerRecord *player;
     CombatUnit *unit;
-    s32 *selection;
+    TargetSelection *selection; /* the picked target, then the secondary one */
     u32 *queue;
     s32 mode;
     s16 unitId;
     s16 playerId;
     u8 teamId;
-    f32 value20;
-    u8 reserved24[0x1C];
-    s32 value40;
-    s32 value44;
+    f32 params[4];
+    s32 intParams[4];
+    s32 paramCount;
+    s32 intParamCount;
 } AiUnitContext;
 extern struct AiPlay *D_auto_80135CF8[];
 #endif
