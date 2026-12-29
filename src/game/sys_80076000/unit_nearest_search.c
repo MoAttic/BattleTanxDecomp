@@ -28,21 +28,13 @@ f32 unitDistanceToPoint(CombatUnit *unit, f32 *point) {
 }
 #include "span_1000/code_800dda08.h"
 
-typedef struct NavigationItem {
-    EffectHeader header;
-    PointZX point;
-    s32 value14, state, value1C;
-    u8 disabled;
-} NavigationItem;
-
-
-NavigationItem *unitFindNearestItemKind3(CombatUnit *unit) {
+EffectKind03 *unitFindNearestItemKind3(CombatUnit *unit) {
     union {
         InlineBuffer header;
         u8 storage[0x200];
     } buffer;
-    NavigationItem *best = NULL;
-    NavigationItem *item;
+    EffectKind03 *best = NULL;
+    EffectKind03 *item;
     f32 distance = D_800744D0;
     f32 current;
     f32 point[2];
@@ -53,11 +45,11 @@ NavigationItem *unitFindNearestItemKind3(CombatUnit *unit) {
     point[1] = unit->position[0];
     point[0] = unit->position[2];
     for (id = D_803B8240; id != -1; id = D_803B8248[id].next) {
-        item = (NavigationItem *)D_803B8248[id].owner;
-        if (item && item->header.kind == 3 && !item->state && !item->disabled) {
-            current = pointDistanceApprox(point, &item->point.z);
+        item = (EffectKind03 *)D_803B8248[id].owner;
+        if (item && item->header.kind == 3 && !item->kind && !item->taken) {
+            current = pointDistanceApprox(point, &item->position.z);
             if (!(distance <= current)) {
-                cell = meshPathHistoryRebuild(&buffer.header, &item->point);
+                cell = meshPathHistoryRebuild(&buffer.header, &item->position);
                 if (cell && !(u8)byteAnd(meshCellEnabled(cell), 3)) {
                     best = item;
                     distance = current;

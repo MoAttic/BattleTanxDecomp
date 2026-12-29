@@ -890,17 +890,17 @@ void saveSettingsInitDefaults(void) {
     SavedSettings *next, *third;
     SavedSettings *dest;
 
-    settings->value08 = 1;
+    settings->level = 1;
     next = D_80134E78;
-    settings->value00 = 0x42A;
-    settings->value04 = 0x42A;
-    next->value16 = 0;
+    settings->version = 0x42A;
+    settings->versionCopy = 0x42A;
+    next->difficulty = 0;
     third = D_80134E78;
-    next->value0C = 0;
-    next->value14 = 0;
-    third->value19 = 0;
+    next->score = 0;
+    next->stage = 0;
+    third->controllerPreset = 0;
     dest = D_80134E78;
-    third->value10 = 9;
+    third->lives = 9;
     dest->preset = *(SavedPreset *)controllerGetPreset(0);
 }
 
@@ -966,18 +966,18 @@ s32 gameStageRequestInit(s8 arg0, s32 arg1, s32 arg2, s16 arg3, u8 arg4, s32 *ar
     SavedPreset *var_t3;
 
     var_t3 = (SavedPreset *)arg5;
-    ((SavedSettings *)D_80134E78)->value08 = arg0;
-    ((SavedSettings *)D_80134E78)->value16 = (u8) D_80134E64;
-    ((SavedSettings *)D_80134E78)->value0C = arg1;
-    ((SavedSettings *)D_80134E78)->value10 = arg2;
-    ((SavedSettings *)D_80134E78)->value14 = arg3;
-    ((SavedSettings *)D_80134E78)->value17 = (u8) D_80134E65;
-    ((SavedSettings *)D_80134E78)->value1C = (s32) D_80125790;
-    ((SavedSettings *)D_80134E78)->value20 = (s32) D_80125794;
-    ((SavedSettings *)D_80134E78)->value18 = (u8) D_80134E66;
-    ((SavedSettings *)D_80134E78)->value1A = (u8) D_80134E67;
-    ((SavedSettings *)D_80134E78)->value1B = (u8) D_80134E69;
-    ((SavedSettings *)D_80134E78)->value19 = arg4;
+    ((SavedSettings *)D_80134E78)->level = arg0;
+    ((SavedSettings *)D_80134E78)->difficulty = (u8) D_80134E64;
+    ((SavedSettings *)D_80134E78)->score = arg1;
+    ((SavedSettings *)D_80134E78)->lives = arg2;
+    ((SavedSettings *)D_80134E78)->stage = arg3;
+    ((SavedSettings *)D_80134E78)->powerups = (u8) D_80134E65;
+    ((SavedSettings *)D_80134E78)->effectsVolume = (s32) D_80125790;
+    ((SavedSettings *)D_80134E78)->musicVolume = (s32) D_80125794;
+    ((SavedSettings *)D_80134E78)->powerupRegen = (u8) D_80134E66;
+    ((SavedSettings *)D_80134E78)->baseDefense = (u8) D_80134E67;
+    ((SavedSettings *)D_80134E78)->unlimitedAmmo = (u8) D_80134E69;
+    ((SavedSettings *)D_80134E78)->controllerPreset = arg4;
     ((SavedSettings *)D_80134E78)->preset = *(SavedPreset *)var_t3;
     if (controllerPakFindSaveEntry() != 0) {
         cartWaitCommandDone();
@@ -1066,13 +1066,13 @@ s32 saveSettingsApplyLoaded(void) {
     if (temp_v0 == 0) {
         SavedSettings *settings = D_80134E78;
 
-        D_80134E64 = settings->value16;
-        D_80125790 = settings->value1C;
-        D_80125794 = settings->value20;
-        D_80134E65 = settings->value17;
-        D_80134E66 = settings->value18;
-        D_80134E67 = settings->value1A;
-        D_80134E69 = settings->value1B;
+        D_80134E64 = settings->difficulty;
+        D_80125790 = settings->effectsVolume;
+        D_80125794 = settings->musicVolume;
+        D_80134E65 = settings->powerups;
+        D_80134E66 = settings->powerupRegen;
+        D_80134E67 = settings->baseDefense;
+        D_80134E69 = settings->unlimitedAmmo;
         D_80134E5C = 0;
         D_80134E58 = 1;
         result = 0;

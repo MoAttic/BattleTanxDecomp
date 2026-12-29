@@ -4,12 +4,12 @@
 #include "game/sys_80076000.h"
 s32 lookupAndResolveEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 key)
 {
-    s32 value0;
-    s32 value1;
-    s32 value2;
-    s32 value3;
-    if (sceneClipEdgeToView(arg0, arg1, arg2, arg3, key, &value0, &value1, &value2, &value3) != 0) {
-        return depthSamplesTestSpan(value0, value1, value2, value3, arg4, key);
+    s32 startX;
+    s32 startDepth;
+    s32 endX;
+    s32 endDepth;
+    if (sceneClipEdgeToView(arg0, arg1, arg2, arg3, key, &startX, &startDepth, &endX, &endDepth) != 0) {
+        return depthSamplesTestSpan(startX, startDepth, endX, endDepth, arg4, key);
     }
     return 0;
 }

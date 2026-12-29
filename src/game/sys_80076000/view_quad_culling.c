@@ -7,7 +7,7 @@
 #include "shared/bt_span_1000_code_8008011c.h"
 #include "span_1000/code_8007eba0.h"
 
-s32 sceneViewQuadIsCulled(f32 (*points)[2], s32 count, SceneView *view)
+s32 sceneViewQuadIsCulled(f32 (*points)[2], s32 count, SceneCamera *view)
 {
     f32 rel[4][2];
     f32 proj[4][2];
@@ -69,7 +69,7 @@ s32 sceneViewQuadIsCulled(f32 (*points)[2], s32 count, SceneView *view)
     return 1;
 }
 
-static inline s32 classifyViewSector(f32 x, f32 y, SceneView *c) {
+static inline s32 classifyViewSector(f32 x, f32 y, SceneCamera *c) {
     f32 dx;
     f32 dy;
     f32 a;

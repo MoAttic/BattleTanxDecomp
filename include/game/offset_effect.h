@@ -4,7 +4,7 @@
 #include "shared/bt_span_1000_code_8008b1f0.h"
 
 typedef struct EffectProfile {
-    u8 reserved[4];
+    u8 unreadHead[4];
     union {
         u16 duration;
         u32 period;

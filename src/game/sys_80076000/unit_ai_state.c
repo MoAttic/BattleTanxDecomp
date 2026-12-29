@@ -342,12 +342,6 @@ void unitAwardKillPair(CombatUnit *first, CombatUnit *second)
 }
 #ifdef NON_MATCHING
 
-/* The byte at 0xAD of a unit that its contact handler sets to hold the unit out of the next contact. */
-typedef struct UnitContactLatch {
-    u8 reserved000[0xAD];
-    u8 held;
-} UnitContactLatch;
-
 /**
  * Handle a contact between a unit and an effect.
  *
@@ -380,9 +374,9 @@ void unitHandleContactWithEffect(CombatUnit *unit, void *effect, s32 unused, f32
                 unit->contactPause[0] = 60;
             } else if (playerGetRecord(unit->player)->team == playerGetRecord(other->player)->team) {
                 if (unit->selection.mode == 8 && unit->selection.link == (u32)other) {
-                    ((UnitContactLatch *)unit)->held = 1;
+                    ((FollowSelection *)&unit->selection)->status = 1;
                 } else if (other->selection.mode == 8 && other->selection.link == (u32)unit) {
-                    ((UnitContactLatch *)other)->held = 1;
+                    ((FollowSelection *)&other->selection)->status = 1;
                 }
                 victim = unit->carriedBoxes ? other : (other->carriedBoxes ? unit : NULL);
                 if (victim) {

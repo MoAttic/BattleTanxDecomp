@@ -116,20 +116,20 @@ s32 gameStateModeIsInGroup(void) {
 
 void gameSettingsMerge(GameSettings *src, GameSettings *dst) {
     s32 i;
-    if (src->value00 != 0.0f) dst->value00 = src->value00;
-    if (src->value04 != 0.0f) dst->value04 = src->value04;
-    if (src->value08 != 0) dst->value08 = src->value08;
-    if (src->value0C != 0) dst->value0C = src->value0C;
-    if (src->value10 != 0) dst->value10 = src->value10;
+    if (src->aggressiveness != 0.0f) dst->aggressiveness = src->aggressiveness;
+    if (src->intelligence != 0.0f) dst->intelligence = src->intelligence;
+    if (src->offense != 0) dst->offense = src->offense;
+    if (src->defense != 0) dst->defense = src->defense;
+    if (src->resurrection != 0) dst->resurrection = src->resurrection;
     for (i = 0; i < 4; i++) {
-        if (src->listA[i] != 0) dst->listA[i] = src->listA[i];
-        if (src->listB[i] != 0) dst->listB[i] = src->listB[i];
+        if (src->gunDamage[i] != 0) dst->gunDamage[i] = src->gunDamage[i];
+        if (src->gunFireRate[i] != 0) dst->gunFireRate[i] = src->gunFireRate[i];
     }
-    if (src->value1C != 0) dst->value1C = src->value1C;
-    if (src->value1D != 0) dst->value1D = src->value1D;
-    if (src->value1E != 0) dst->value1E = src->value1E;
-    if (src->value1F != 0) dst->value1F = src->value1F;
-    if (src->value20 != 0) dst->value20 = src->value20;
+    if (src->aiSpeed != 0) dst->aiSpeed = src->aiSpeed;
+    if (src->aiFireRate != 0) dst->aiFireRate = src->aiFireRate;
+    if (src->railFireRate != 0) dst->railFireRate = src->railFireRate;
+    if (src->offRailFireRate != 0) dst->offRailFireRate = src->offRailFireRate;
+    if (src->railSpeed != 0) dst->railSpeed = src->railSpeed;
 }
 
 #ifdef NON_MATCHING

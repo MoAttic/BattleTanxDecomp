@@ -29,5 +29,5 @@ void sequenceRestorePosition(AlSeq *dst, AlSeqMarker *src) {
               /* size 0x0 */
 
 s32 sequenceGetTicks(s32 arg0) {
-    return ((CallbackValue *)arg0)->value;
+    return ((AlSeq *)arg0)->lastTicks;
 }

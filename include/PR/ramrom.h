@@ -3,7 +3,7 @@
 
 /**************************************************************************
  *									  *
- *		 Copyright (ALSound_s) 1994, Silicon Graphics, Inc.		  *
+ *		 Copyright (C) 1994, Silicon Graphics, Inc.		  *
  *									  *
  *  These coded instructions, statements, and computer programs  contain  *
  *  unpublished  proprietary  information of Silicon Graphics, Inc., and  *

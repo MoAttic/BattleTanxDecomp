@@ -763,13 +763,13 @@ extern s32 D_802DF580[];
 extern s32 D_802DF590[];
 extern s32 D_802DF5A0[];
 
-extern void depthSamplesWriteRect(s32 value0, s32 value1, s32 value2, s32 value3, s32 arg4, s32 arg5, s32 key);
+extern void depthSamplesWriteRect(s32 startX, s32 startDepth, s32 endX, s32 endDepth, s32 arg4, s32 arg5, s32 key);
 void keyLookupThenStore(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 key);
 
 extern void soundPostType01(void *sound);
 extern s16 D_801B4A58[];
 
-extern s32 depthSamplesTestSpan(s32 value0, s32 value1, s32 value2, s32 value3, s32 arg4, s32 key);
+extern s32 depthSamplesTestSpan(s32 startX, s32 startDepth, s32 endX, s32 endDepth, s32 arg4, s32 key);
 s32 lookupAndResolveEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 key);
 
 void cartWriteByte(u32 address, u8 value);
@@ -1017,7 +1017,7 @@ extern void textDrawNumberDigits(void **displayList, s64 value);
 void menuDrawValueWhite46(s32 value);
 
 void effectKind04ReleaseByOwner(void *);
-void sequenceEffectAdvanceStepFlagged(SequenceEffect *effect);
+void sequenceEffectAdvanceStepFlagged(EffectKind05 *effect);
 
 extern f32 D_800730B0;
 void matrixIdentity(f32 matrix[4][4]);
@@ -1040,14 +1040,14 @@ extern void sceneAddBillboardPartDrawItem(Scene *, s32, void *, void *, s32, s32
 
 extern f32 D_800730D0;
 
-s32 sceneViewQuadIsCulled(f32 (*points)[2], s32 count, SceneView *view);
+s32 sceneViewQuadIsCulled(f32 (*points)[2], s32 count, SceneCamera *view);
 
 extern BitStrideEntry D_8013578C[];
 u32 bitsXorStrideTable(u32 value);
 
 extern f64 D_80072020;
 extern f64 D_80072028;
-s32 sceneViewSphereIsCulled(f32 x, f32 y, f32 r, SceneView *c);
+s32 sceneViewSphereIsCulled(f32 x, f32 y, f32 r, SceneCamera *c);
 
 void listNodeUnlink(ListNode *node);
 
@@ -1242,8 +1242,8 @@ EffectKind2B *effectSpawnKind2B(EffectKind2BParams *params);
 extern u32 D_80142CD0;
 s32 effectSpawnKind2D(EffectKind2DParams *params);
 
-s32 effectSpawnKind0D(f32 *pos, s16 value18, s8 value1A, s16 value1C, s32 value20, s32 value24,
-                         s32 value28, s32 value2C);
+s32 effectSpawnKind0D(f32 *pos, s16 heading, s8 player, s16 impactVariant, s32 damage, s32 bounces,
+                         s32 ignored, s32 delay);
 
 extern f32 D_8007438C;
 EffectKind0A *effectSpawnKind0A(f32 *pos, s32 arg);
@@ -1506,8 +1506,8 @@ extern f32 D_80074E00;
 
 extern f32 D_80074E04;
 struct EffectKind17;
-struct WallHit;
-extern int effectWallHandleHit(struct EffectKind17 *wall, void *sender, struct WallHit *hit, void *output);
+struct HitReport;
+extern int effectWallHandleHit(struct EffectKind17 *wall, void *sender, struct HitReport *hit, void *output);
 
 extern s16 D_8033AAE0;
 extern s8 D_8033B44A;

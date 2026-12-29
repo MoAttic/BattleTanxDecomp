@@ -9,7 +9,8 @@ struct InlineBuffer {
     short count;
     short historyCount;
     short capacity;
-    short reserved_E;
+    char blocked;
+    char spare;
     char data[1];
 };
 

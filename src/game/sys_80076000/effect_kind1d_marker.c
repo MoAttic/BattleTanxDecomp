@@ -195,12 +195,12 @@ void effectKind1DTick(EffectKind1D *effect, s32 *state)
 
 
 /* Checks the pending action and updates its result fields when the timer allows it. */
-inline void effectKind1DHandler(EffectKind1D *arg0, HandlerSender *arg1, s32 arg2, EffectMessage *arg3) {
+inline void effectKind1DHandler(EffectKind1D *arg0, EffectKind00 *arg1, s32 arg2, EffectMessage *arg3) {
     s32 action;
     s32 result;
 
     if (arg0->startTick == 0) {
-        action = arg1->unk8;
+        action = arg1->header.kind;
         switch (action) {
         case 0:
             if ((arg0->createTick + 0x3C) < D_801B4AA8) {
@@ -244,7 +244,7 @@ void effectForwardTo8B89C(void *effect) {
     effectMoveToFreeList(effect);
 }
 
-void effectKind1DHandleEvent(EffectKind1D *effect, HandlerSender *sender, u32 action,
+void effectKind1DHandleEvent(EffectKind1D *effect, EffectKind00 *sender, u32 action,
                    void *unused, EffectMessage *result) {
     switch (action) {
     case 0:
@@ -260,7 +260,7 @@ void effectKind1DHandleEvent(EffectKind1D *effect, HandlerSender *sender, u32 ac
     }
 }
 
-void effectSpawnKind1E(PointZX *a, PointZX *b, PointZX *c, s32 param, u16 value30, u8 value32) {
+void effectSpawnKind1E(PointZX *a, PointZX *b, PointZX *c, s32 param, u16 angle, u8 useEntity) {
     EffectKind1E *e = effectAllocate(1, 0x1E, 0x34);
 
     if (e != 0) {
@@ -273,7 +273,7 @@ void effectSpawnKind1E(PointZX *a, PointZX *b, PointZX *c, s32 param, u16 value3
         e->target = param;
         e->row = 0;
         e->column = 0;
-        e->angle = value30;
-        e->useEntity = value32;
+        e->angle = angle;
+        e->useEntity = useEntity;
     }
 }

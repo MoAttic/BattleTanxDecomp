@@ -4,7 +4,7 @@
 #include <ultra64.h>
 #include "span_1000/code_800e21e4.h"
 
-struct Obj;
+#include "shared/bt_unit.h"
 
 
 
@@ -16,13 +16,13 @@ struct Obj;
  */
 
 
-void objectSetLinkIfEmpty(Obj *obj, void *value) {
+void objectSetLinkIfEmpty(CombatUnit *obj, void *value) {
     void *cur;
 
-    cur = obj->unk_34C;
+    cur = obj->tracked;
     if (cur == 0) {
-        obj->unk_34C = value;
-        obj->unk_358 = 0;
+        obj->tracked = value;
+        obj->tracking = 0;
     }
 }
 

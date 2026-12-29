@@ -2,21 +2,21 @@
 #include "sdk/audio_filters.h"
 #include "sdk/voice_lists.h"
 
-void audioVoicePostType14(AudioClock *clock, AudioParameter *parameter, s32 value) {
+void audioVoicePostType14(AlSynth *clock, AlVoice *voice, s32 value) {
     AudioUpdate *update;
     AudioSource *filter;
 
-    if (!parameter->voice) {
+    if (!voice->pvoice) {
         return;
     }
     update = (AudioUpdate *)audioAllocateUpdate();
     if (update) {
-        update->time = clock->time + parameter->voice->offset;
+        update->time = clock->paramSamples + voice->pvoice->offset;
         update->type = 14;
         update->data.value = value;
         update->next = NULL;
-        update->parameter = parameter->parameter;
-        filter = parameter->voice->filter;
+        update->parameter = voice->unityPitch;
+        filter = voice->pvoice->filter;
         filter->setParameter(filter, 3, update);
     }
 }

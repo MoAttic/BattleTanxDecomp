@@ -196,13 +196,6 @@ s32 unitHandleKilled(CombatUnit *unit, u32 attacker, s32 spawn) {
 #include "span_1000/code_8008f4ec.h"
 #include "shared/bt_externs.h"
 
-typedef struct DamageShield {
-    EffectHeader header;
-    u8 reserved[12];
-    s32 remaining;
-} DamageShield;
-
-
 static s32 unitImpactStrength(s32 damage) {
     s32 strength = damage / 3 + 20;
 
@@ -211,7 +204,7 @@ static s32 unitImpactStrength(s32 damage) {
 
 s32 unitTakeDamage(CombatUnit *unit, s32 amount, s32 entityId, s32 friendly) {
     PlayerRecord *player;
-    DamageShield *shield;
+    EffectKind17 *shield;
     s32 damage;
     u8 defender;
 
@@ -239,13 +232,13 @@ s32 unitTakeDamage(CombatUnit *unit, s32 amount, s32 entityId, s32 friendly) {
     if (!unitIsState2(unit)) {
         rumbleStart(unit->player, unitImpactStrength(damage), 6, 4);
     }
-    shield = (DamageShield *)unit->shield;
+    shield = (EffectKind17 *)unit->shield;
     if (shield && unit->shieldSerial == shield->header.serial) {
-        if (shield->remaining < damage) {
-            damage -= shield->remaining;
-            shield->remaining = 0;
+        if (shield->strength < damage) {
+            damage -= shield->strength;
+            shield->strength = 0;
         } else {
-            shield->remaining -= damage;
+            shield->strength -= damage;
             damage = 0;
         }
     }
@@ -1339,24 +1332,6 @@ void unitStopSoundShowMessage(CombatUnit *unit)
 #include "game/vehicle_data.h"
 #include "shared/bt_span_1000_code_800e3bc0.h"
 
-typedef struct ContactHit {
-    struct QueryResult *object;
-    f32 x;
-    s32 value08;
-    f32 z;
-    u8 reserved10[8];
-} ContactHit;
-
-typedef struct ContactProbe {
-    f32 x;
-    f32 y;
-    f32 z;
-    s16 angle;
-    s32 kind;
-    s32 player;
-    u8 friendly;
-} ContactProbe;
-
 typedef struct DriveInput {
     f32 drive;
     f32 turn;
@@ -1374,8 +1349,8 @@ typedef struct DriveInput {
 s32 unitUpdateDriveAuto(void *self, f32 *rawInput) {
     CombatUnit *unit = self;
     DriveInput *input = (DriveInput *)rawInput;
-    ContactHit hits[35];
-    ContactProbe probe;
+    SegmentHit hits[35];
+    HitReport probe;
     s32 hitCount;
     s32 reply[4];
     f32 m1[4][4];
@@ -1394,7 +1369,7 @@ s32 unitUpdateDriveAuto(void *self, f32 *rawInput) {
     s32 event;
     s32 i;
     s32 hitAngle;
-    ContactHit *hit;
+    SegmentHit *hit;
     QueryCallback callback;
     s32 *defaults;
     s32 pending;
@@ -1506,7 +1481,7 @@ s32 unitUpdateDriveAuto(void *self, f32 *rawInput) {
     unit->position[2] = unit->railX + unit->railDirX * unit->railPos;
     spatialSampleMotionAt(unit->record, (s32)unit->position[0], (s32)unit->position[2], ANGLE_UNITS(unit->hullHeading));
 
-    if (spatialBodyCollidesAny(unit->record, (struct ContactResult *)hits, &hitCount) != 0) {
+    if (spatialBodyCollidesAny(unit->record, (struct SegmentHit *)hits, &hitCount) != 0) {
         defaults = &D_80072498;
         reply[0] = defaults[0];
         reply[1] = defaults[1];
@@ -1535,9 +1510,9 @@ s32 unitUpdateDriveAuto(void *self, f32 *rawInput) {
                     if (!(0.0f <= unit->railVelocity)) {
                         hitAngle += 0x8000;
                     }
-                    probe.angle = hitAngle;
-                    probe.x = hit->x;
-                    probe.z = hit->z;
+                    probe.heading = hitAngle;
+                    probe.position.x = hit->x;
+                    probe.position.z = hit->z;
                     callback = D_802C3804[((s32 *)hit->object)[2]].callback;
                     if (callback != 0) {
                         callback(hit->object, unit->effect, 0, &probe, reply);
@@ -1667,9 +1642,9 @@ s32 unitUpdateDriveAuto(void *self, f32 *rawInput) {
 s32 unitUpdateDriveControl(void *self, f32 *rawInput, u8 mode) {
     CombatUnit *unit = self;
     DriveInput *input = (DriveInput *)rawInput;
-    ContactHit hits[32];
-    ContactProbe probe;
-    ContactProbe contactProbe;
+    SegmentHit hits[32];
+    HitReport probe;
+    HitReport contactProbe;
     Kinematics k;
     s32 hitCount;
     s32 reply[4];
@@ -1702,7 +1677,7 @@ s32 unitUpdateDriveControl(void *self, f32 *rawInput, u8 mode) {
     s32 i;
     s32 pending;
     s32 probeMotion;
-    ContactHit *hit;
+    SegmentHit *hit;
     QueryCallback callback;
     s32 *defaults;
     u8 *snapshot;
@@ -1932,19 +1907,19 @@ s32 unitUpdateDriveControl(void *self, f32 *rawInput, u8 mode) {
                 reply[1] = defaults[1];
                 reply[2] = defaults[2];
                 reply[3] = defaults[3];
-                probe.angle = unitHeadingFromMotionVector(unit, &k);
-                probe.x = pos[1];
-                probe.y = 0.0f;
-                probe.z = pos[0];
+                probe.heading = unitHeadingFromMotionVector(unit, &k);
+                probe.position.x = pos[1];
+                probe.position.y = 0.0f;
+                probe.position.z = pos[0];
                 if (unit->kind == 1) {
-                    probe.kind = 0xA;
+                    probe.damage = 0xA;
                 } else if (unit->kind == 0) {
-                    probe.kind = 0x11;
+                    probe.damage = 0x11;
                 } else if (unit->kind == 2) {
-                    probe.kind = 0x11;
+                    probe.damage = 0x11;
                 }
                 probe.player = unit->player;
-                probe.friendly = !unitIsState2(unit);
+                probe.direct = !unitIsState2(unit);
                 callback = D_802C3804[((s32 *)objectOut)[2]].callback;
                 if (callback != 0) {
                     callback((struct QueryResult *)objectOut, unit->effect, 0, &probe, reply);
@@ -2006,7 +1981,7 @@ settle:
         if (unit->kind == 1) {
             unit->turretHeading = unit->hullHeading;
         }
-        if (spatialBodyCollidesAny(unit->record, (struct ContactResult *)hits, &hitCount) & 0xFF) {
+        if (spatialBodyCollidesAny(unit->record, (struct SegmentHit *)hits, &hitCount) & 0xFF) {
             defaults = &D_80072498;
             contactReply[0] = defaults[0];
             contactReply[1] = defaults[1];
@@ -2016,15 +1991,15 @@ settle:
                 if ((u32)hit->object < 4) {
                     continue;
                 }
-                contactProbe.angle = unitHeadingFromMotionVector(unit, &k);
-                contactProbe.x = hit->x;
-                contactProbe.z = hit->z;
+                contactProbe.heading = unitHeadingFromMotionVector(unit, &k);
+                contactProbe.position.x = hit->x;
+                contactProbe.position.z = hit->z;
                 callback = D_802C3804[((s32 *)hit->object)[2]].callback;
                 if (callback != 0) {
                     callback(hit->object, unit->effect, 0, &contactProbe, contactReply);
                 }
-                point[1] = contactProbe.x;
-                point[0] = contactProbe.z;
+                point[1] = contactProbe.position.x;
+                point[0] = contactProbe.position.z;
                 unitHandleContactWithEffect(unit, hit->object, 0, point);
                 switch (contactReply[0]) {
                 case 3:

@@ -12,7 +12,7 @@ typedef struct NavigationMesh {
     MeshCorner *triangles;
     u8 *kinds;
     u8 *enabled;
-    s32 unk20;
+    s32 loadStage;
 } NavigationMesh;
 extern NavigationMesh *D_80135834;
 #endif

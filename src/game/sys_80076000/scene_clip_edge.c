@@ -12,7 +12,7 @@
  */
 s32 sceneClipEdgeToView(s32 a, s32 b, s32 c, s32 d, s32 view, s32 *x0, s32 *d0, s32 *x1, s32 *d1) {
     Scene *scene = sceneGet();
-    SceneView *v = &scene->views[view];
+    SceneCamera *v = &scene->views[view];
     f32 px1;
     f32 py1;
     f32 px2;

@@ -4,7 +4,7 @@
 
 /**************************************************************************
  *                                                                        *
- *               Copyright (ALSound_s) 1995, Silicon Graphics, Inc.               *
+ *               Copyright (C) 1995, Silicon Graphics, Inc.               *
  *                                                                        *
  *  These coded instructions, statements, and computer programs  contain  *
  *  unpublished  proprietary  information of Silicon Graphics, Inc., and  *
@@ -83,7 +83,7 @@ typedef unsigned long   size_t;
 #endif
 
 #ifdef _LANGUAGE_C_PLUS_PLUS
-#define PR_BEGIN_DECLS extern "ALSound_s" {
+#define PR_BEGIN_DECLS extern "C" {
 #define PR_END_DECLS }
 #else
 #define PR_BEGIN_DECLS

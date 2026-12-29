@@ -8,20 +8,20 @@ typedef struct SavedPreset {
 } SavedPreset;
 
 typedef struct SavedSettings {
-    s32 value00;
-    s32 value04;
-    s8 value08;
-    s32 value0C;
-    s32 value10;
-    s16 value14;
-    u8 value16;
-    u8 value17;
-    u8 value18;
-    u8 value19;
-    u8 value1A;
-    u8 value1B;
-    s32 value1C;
-    s32 value20;
+    s32 version;
+    s32 versionCopy;
+    s8 level;
+    s32 score;
+    s32 lives;
+    s16 stage;
+    u8 difficulty;
+    u8 powerups;
+    u8 powerupRegen;
+    u8 controllerPreset;
+    u8 baseDefense;
+    u8 unlimitedAmmo;
+    s32 effectsVolume;
+    s32 musicVolume;
     SavedPreset preset;
 } SavedSettings;
 

@@ -461,15 +461,7 @@ void selectionSetPoint(TargetSelection *selection, s32 unused, f32 x, f32 z) {
     selection->mode = 9;
 }
 
-typedef struct FollowView {
-    s32 state;
-    void *target;
-    f32 pointZ;
-    f32 pointX;
-    CombatUnit *leader;
-} FollowView;
-
-static inline void followSelectionResolve(FollowSelection *selection, FollowView *view, s32 state, CombatUnit *unit) {
+static inline void followSelectionResolve(FollowSelection *selection, TargetSelection *view, s32 state, CombatUnit *unit) {
     CombatUnit *leader;
 
     switch (state) {
@@ -477,7 +469,7 @@ static inline void followSelectionResolve(FollowSelection *selection, FollowView
     case 9:
         break;
     case 5:
-        leader = view->leader;
+        leader = view->unit;
         if (leader->visible) {
             selection->point.x = leader->position[0];
             selection->point.z = leader->position[2];
@@ -487,8 +479,8 @@ static inline void followSelectionResolve(FollowSelection *selection, FollowView
     case 6:
     case 7:
     case 8:
-        selection->point.x = view->pointX;
-        selection->point.z = view->pointZ;
+        selection->point.x = view->point.x;
+        selection->point.z = view->point.z;
         return;
     }
     unit->selection.mode = 0;
@@ -501,7 +493,7 @@ static inline void followSelectionResolve(FollowSelection *selection, FollowView
 void followSelectionUpdate(void *data) {
     FollowSelection *selection = data;
     CombatUnit *source = selection->source;
-    FollowView *view;
+    TargetSelection *view;
     CombatUnit *unit = (CombatUnit *)unitGetRecord(selection->index);
     f32 x;
     f32 z;
@@ -512,7 +504,7 @@ void followSelectionUpdate(void *data) {
         return;
     }
 
-    view = (FollowView *)&source->selection.mode;
+    view = (TargetSelection *)&source->selection.mode;
     if (!*(u16 *)&source->route.stallTicks) {
         x = unit->position[0];
         z = unit->position[2];
@@ -521,7 +513,7 @@ void followSelectionUpdate(void *data) {
         selection->point.x = x;
         selection->point.z = z;
     }
-    followSelectionResolve(selection, (FollowView *)&source->selection.mode, view->state, unit);
+    followSelectionResolve(selection, (TargetSelection *)&source->selection.mode, view->mode, unit);
 }
 
 #ifdef NON_MATCHING

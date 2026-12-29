@@ -12,11 +12,11 @@ typedef struct VideoContext {
     u32 control;
     OSMesgQueue *queue;
     OSMesg message;
-    u8 reserved18[8];
+    f32 xFactor;
+    u16 xOffset;
     u32 xScale;
     f32 yFactor;
     u16 yOffset;
-    u16 reserved2A;
     u32 yScale;
 } VideoContext;
 

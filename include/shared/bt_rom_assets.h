@@ -97,15 +97,7 @@ extern u8 D_auto_B03102D0[];
 extern u8 D_auto_B0312D90[];
 extern u8 D_auto_B0316C60[];
 
-typedef struct MenuImage {
-    u8 *start, *end;
-    u8 reserved[8];
-} MenuImage;
-extern MenuImage D_auto_80141768[];
-typedef struct MenuIcon {
-    u8 *start, *end;
-    u8 reserved[32];
-} MenuIcon;
-extern MenuIcon D_auto_80141308[];
+extern StageImage D_auto_80141768[];
+extern HudIcon D_auto_80141308[];
 
 #endif

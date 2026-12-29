@@ -110,7 +110,7 @@ s32 areaIsClearAtSized(f32 x, f32 y, s32 unused2, s32 unused3, s32 sizeIndex)
 typedef struct PlacedEffect {
     EffectKind1B base;
     s8 fadeIn;
-    u8 sequence, value32, value33;
+    u8 fireDelay, value32, variant;
     s32 value34;
 } PlacedEffect;
 
@@ -133,7 +133,7 @@ s32 effectSpawnKind1B(s32 owner, s32 id, s32 sizeIndex, u16 angle, PointZX *from
     effect = effectAllocate(1, 0x1B, 0x3C);
     if (!effect) return -1;
     base = &effect->base;
-    effect->sequence = D_8012607C;
+    effect->fireDelay = D_8012607C;
     D_8012607C = (D_8012607C + 1) % 16;
     effect->value32 = 0;
     base->team = owner;
@@ -144,7 +144,7 @@ s32 effectSpawnKind1B(s32 owner, s32 id, s32 sizeIndex, u16 angle, PointZX *from
     base->heading = angle;
     base->respawnTick = 0;
     base->state = 0;
-    effect->value33 = variant;
+    effect->variant = variant;
     effect->fadeIn = -1;
     base->remaining = D_auto_80126010[sizeIndex];
     effectKind1BFindIdleTarget(base);
@@ -737,7 +737,7 @@ block_172:
 #include "game/contact_data.h"
 
 /**
- * Report a hit on a kind 1ALSeqPlayer target by the kind of its sender.
+ * Report a hit on a kind 1B target by the kind of its sender.
  *
  * @behavior For hit senders, count down the hit points of the target. When they run out and the target is not
  * flagged, spawn the break effects, mark the target and credit the score of the target kind to the hitting player

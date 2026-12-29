@@ -5,13 +5,16 @@
 
 typedef struct {
     AudioSource *input;
-    u8 reserved04[16];
+    s32 (*pull)();
+    s32 (*setParameter)();
+    s16 inputOffset, outputOffset;
+    s32 type;
     void *history;
     f32 ratio;
     s32 unity;
     f32 phase;
     s32 first;
-    u8 reserved28[8];
+    void *updateHead, *updateTail;
     s32 stopped;
 } Resampler;
 

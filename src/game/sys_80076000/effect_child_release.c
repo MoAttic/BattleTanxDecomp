@@ -20,15 +20,11 @@ void values80125D40Clear(void) {
  * Spawn the trail child of an effect and chain it into the child list.
  *
  * @behavior Allocate a 0x2C byte child record, store the origin, the negated deltas and the lifetime in it, spawn the
- * kind 2ALSeqPlayer effect that follows it, append the record to the child list and release the oldest record when more than
+ * kind 2B effect that follows it, append the record to the child list and release the oldest record when more than
  * ten are live.
  */
 void effectKind04Spawn(void *arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4) {
     typedef struct { s32 v[3]; } W3;
-    typedef struct EffectChildOrigin {
-        u8 reserved00[0x14];
-        W3 origin;
-    } EffectChildOrigin;
     EffectKind2BParams local;
     EffectKind2B *child;
     s32 cnt;
@@ -39,7 +35,7 @@ void effectKind04Spawn(void *arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4) {
 
     temp_v0 = effectAllocate(0, 4, 0x2C);
     if (temp_v0 != NULL) {
-        ((EffectChildOrigin *)temp_v0)->origin = *(W3 *)arg0;
+        *(W3 *)&((EffectKind04 *)temp_v0)->origin = *(W3 *)arg0;
         temp_f2 = -arg1;
         temp_f0 = -arg2;
         (*(s32 *)((u8 *)(temp_v0) + 0x28)) = 0;

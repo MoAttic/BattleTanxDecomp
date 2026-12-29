@@ -27,17 +27,17 @@
 
 
 typedef struct GameSettings {
-    f32 value00;
-    f32 value04;
-    s32 value08;
-    s32 value0C;
-    s32 value10;
-    s16 *listA;
-    s16 *listB;
-    u8 value1C;
-    u8 value1D;
-    u8 value1E;
-    u8 value1F;
-    u8 value20;
+    f32 aggressiveness;
+    f32 intelligence;
+    s32 offense;
+    s32 defense;
+    s32 resurrection;
+    s16 *gunDamage;
+    s16 *gunFireRate;
+    u8 aiSpeed;
+    u8 aiFireRate;
+    u8 railFireRate;
+    u8 offRailFireRate;
+    u8 railSpeed;
 } GameSettings;
 #endif

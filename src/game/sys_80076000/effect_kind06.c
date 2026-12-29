@@ -83,25 +83,6 @@ typedef struct Kind06Effect {
     u8 flags;
 } Kind06Effect;
 
-/** The object that struck the prop. */
-typedef struct Kind06Striker {
-    u8 reserved000[0x3B4];
-    f32 power;
-} Kind06Striker;
-
-/** The hit event of a prop: a kind other than zero is refused. */
-typedef struct Kind06Hit {
-    u8 reserved00[8];
-    s32 kind;
-    Kind06Striker *striker;
-} Kind06Hit;
-
-/** Where the hit landed and the direction it came from. */
-typedef struct Kind06Impact {
-    u8 reserved00[12];
-    u16 heading;
-} Kind06Impact;
-
 #ifdef NON_MATCHING
 u16 angleFromRadiansShifted(f32);
 s32 spatialQueryBox(AreaBox *, s32, s32 *, s32 *);
@@ -331,7 +312,7 @@ s32 effectSpawnKind06(f32 x, f32 z, s32 object, s16 angle, u16 range, s32 flags)
  * @behavior Take the strength of the striker from the health of the prop. A prop without health breaks: it leaves the
  * update list, throws debris when its variant has a broken model and drops its spatial record.
  */
-void effectKind06EventHit(Kind06Effect *effect, Kind06Hit *hit, Kind06Impact *impact, s32 *reply) {
+void effectKind06EventHit(Kind06Effect *effect, EffectContact *hit, HitReport *impact, s32 *reply) {
     f32 origin[3];
     f32 damage;
     s16 health;
@@ -339,10 +320,10 @@ void effectKind06EventHit(Kind06Effect *effect, Kind06Hit *hit, Kind06Impact *im
     s32 record;
     Scene *scene;
 
-    if (hit->kind == 0) {
+    if (hit->header.kind == 0) {
         health = effect->health;
         if (health != 0) {
-            damage = hit->striker->power * D_80074C20;
+            damage = hit->unit->speed * D_80074C20;
             next = health - 1;
             if (D_auto_80074C24 < damage) {
                 next = health - (s16)(s32)damage;
@@ -459,7 +440,7 @@ void effectKind06Event(Kind06Effect *marker, s32 sender, u32 event, f32 *point, 
 
     switch (event) {
     case 0:
-        effectKind06EventHit((Kind06Effect *)marker, (Kind06Hit *)sender, (Kind06Impact *)point, reply);
+        effectKind06EventHit((Kind06Effect *)marker, (EffectContact *)sender, (HitReport *)point, reply);
         break;
     case 2:
         if (!marker->tilt) {

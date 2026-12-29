@@ -342,7 +342,7 @@ void sceneQueueQuadForVisibleViews(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 a
     s32 var_s0;
     s32 var_s1;
     s32 var_v0;
-    SceneView *temp_a2;
+    SceneCamera *temp_a2;
     void *var_v1;
 
     temp_v0 = gameModeGet();
@@ -399,7 +399,7 @@ s32 sceneQuadVisibleMask(Scene *scene, f32 (*quad)[2])
     u8 mask = 0;
     s32 count = gameModeGet();
     s32 j;
-    SceneView *view;
+    SceneCamera *view;
     while (i < count) {
         j = 0;
         view = &scene->views[i];
@@ -424,7 +424,7 @@ u8 sceneSphereVisibleMask(Scene *table, f32 x, f32 y, f32 radius) {
     s32 j;
 
     for (i = 0; i < count; i++) {
-        SceneView *point;
+        SceneCamera *point;
 
         j = 0;
         point = &table->views[i];
@@ -458,7 +458,7 @@ void sceneSpawnForMaskedPlayers(Scene *level, s32 arg1, void *arg2, s32 arg3, s3
     }
 }
 
-static inline s32 levelPointInRadius(f32 y, f32 x, SceneView *view) {
+static inline s32 levelPointInRadius(f32 y, f32 x, SceneCamera *view) {
     f32 dy = view->x - y;
     f32 dx = view->z - x;
     if (dy * dy + dx * dx < (f32)D_801C9174) return 1;
@@ -468,7 +468,7 @@ static inline s32 levelPointInRadius(f32 y, f32 x, SceneView *view) {
 void sceneDrawModelIfVisible(s32 scene, s32 model, s32 matrix, s32 layer, s32 phase, void *point) {
     s32 count = gameModeGet();
     s32 i;
-    SceneView *view;
+    SceneCamera *view;
     f32 x, y;
 
     for (i = 0; i < count; i++) {
@@ -484,7 +484,7 @@ void sceneDrawModelIfVisible(s32 scene, s32 model, s32 matrix, s32 layer, s32 ph
 void sceneDrawModelIfVisibleMasked(s32 scene, s32 model, s32 matrix, s32 layer, s32 phase, void *point, u8 enabled) {
     s32 count = gameModeGet();
     s32 i;
-    SceneView *view;
+    SceneCamera *view;
     f32 x, y;
 
     for (i = 0; i < count; i++) {
@@ -506,7 +506,7 @@ void sceneDrawModelIfSphereVisible(Scene *scene, s32 model, void *matrix, void *
     f32 y;
     s32 count = gameModeGet();
     s32 i;
-    SceneView *view;
+    SceneCamera *view;
     for (i = 0; i < count; i++) {
         y = pos[1];
         view = &scene->views[i];
@@ -520,7 +520,7 @@ void sceneQueueDrawForVisibleViews(s32 scene, s32 arg1, s32 arg2, s32 arg3, s32 
     u8 mask = 0;
     s32 count = gameModeGet();
     s32 i;
-    SceneView *view;
+    SceneCamera *view;
     f32 x, y;
 
     for (i = 0; i < count; i++) {
@@ -552,7 +552,7 @@ void tableInsertDefaultLimit(void *table, s32 model, s32 view, s32 fixed, s32 la
 void sceneQueueSphereForVisibleViews(void *arg0, s32 arg1, void *arg2, s32 arg3, f32 arg4, f32 arg5, u16 arg6, Gfx *arg7, s32 arg8, f32 arg9) {
     u16 sp2E;
     Gfx *temp_s4;
-    SceneView *temp_a3;
+    SceneCamera *temp_a3;
     f32 temp_f0;
     f32 temp_f12;
     f32 temp_f14;
@@ -898,7 +898,7 @@ void sceneQueuePointForVisibleViews(s32 session, s32 model, ViewMatrix *xf, void
     s32 count = gameModeGet();
     s32 view;
     f32 *point = position;
-    SceneView *camera = ((Scene *)session)->views;
+    SceneCamera *camera = ((Scene *)session)->views;
     s32 *offsets = (s32 *)model;
     Gfx **lists = (Gfx **)(session + 0x57C);
 
@@ -974,18 +974,18 @@ void soundPlayEffectByNearestPlayerDistance(s32 soundId, f32 x, f32 z, f32 scale
     }
 }
 
-typedef struct Record80085D84A {
-    f32 value00;
-    f32 value04;
-    f32 value08;
-    f32 value0C;
-} Record80085D84A;
+typedef struct GroundBounds {
+    f32 minX;
+    f32 minZ;
+    f32 maxX;
+    f32 maxZ;
+} GroundBounds;
 
 s32 pointInsideBounds(f32 arg0, f32 arg1) {
     s32 var_v0;
 
     var_v0 = 0;
-    if ((((Record80085D84A *)D_801C9170)->value00 < arg0) && (arg0 < ((Record80085D84A *)D_801C9170)->value08) && (((Record80085D84A *)D_801C9170)->value04 < arg1) && (arg1 < ((Record80085D84A *)D_801C9170)->value0C)) {
+    if ((((GroundBounds *)D_801C9170)->minX < arg0) && (arg0 < ((GroundBounds *)D_801C9170)->maxX) && (((GroundBounds *)D_801C9170)->minZ < arg1) && (arg1 < ((GroundBounds *)D_801C9170)->maxZ)) {
         var_v0 = 1;
     }
     return var_v0;

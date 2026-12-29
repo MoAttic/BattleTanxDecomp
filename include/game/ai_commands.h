@@ -8,16 +8,6 @@
 #include "shared/bt_span_1000_code_800d1ad0.h"
 
 
-typedef struct ScoreLink {
-    u8 reserved[44];
-    struct ScoreLink *next;
-} ScoreLink;
-
-typedef struct PlayerLinks {
-    u8 reserved[0x10];
-    ScoreLink *first;
-} PlayerLinks;
-
 /* The AI part of a CombatUnit, from its selection on. */
 typedef struct SelectionPath {
     TargetSelection selection;
@@ -37,11 +27,6 @@ typedef struct SearchResult {
     u8 kind;
     u8 active;
 } SearchResult;
-
-typedef struct UnitReference {
-    u8 reserved[12];
-    CombatUnit *unit;
-} UnitReference;
 
 extern PlayerRecord D_auto_802DE620[];
 extern const f32 D_800744E8;

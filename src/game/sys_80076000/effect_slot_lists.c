@@ -513,13 +513,7 @@ void effectProfile40BuildEntries(void *position, s32 radius) {
     }
 }
 
-typedef struct EffectRadius {
-    PointZX origin;
-    s32 squared;
-    s32 value0C;
-} EffectRadius;
-
-static void effectNotifyRadius(EffectSortEntry *entry, EffectRadius *area) {
+static void effectNotifyRadius(EffectSortEntry *entry, BlastReport *area) {
     EffectSlot *slot = entry->slot;
     QueryCallback callback;
 
@@ -532,14 +526,14 @@ static void effectNotifyRadius(EffectSortEntry *entry, EffectRadius *area) {
 }
 
 void effectProfile40NotifyEntries(s32 radius) {
-    EffectRadius area;
+    BlastReport area;
     s32 i;
     s32 squared = radius * radius;
 
-    area.origin.x = D_auto_802C13EC;
-    area.origin.z = D_auto_802C13E8;
-    area.squared = squared;
-    area.value0C = D_802C13F0;
+    area.center.x = D_auto_802C13EC;
+    area.center.z = D_auto_802C13E8;
+    area.damage = squared;
+    area.owner = D_802C13F0;
     for (i = 0; i < D_auto_802C37FC && D_auto_802C13F8[i].key == -1; i++) {
         effectNotifyRadius(&D_auto_802C13F8[i], &area);
     }
@@ -948,8 +942,8 @@ void effectPlaceModelKindA(void *arg0) {
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-s32 effectSpawnKind02(f32 *pos, f32 *pairA, f32 *pairB, s16 value28, u8 value2D,
-                                u8 value2C, u16 value2E, u16 value30, s32 value34, u8 value32)
+s32 effectSpawnKind02(f32 *pos, f32 *velocity, f32 *acceleration, s16 heading, u8 player,
+                                u8 damage, u16 mode, u16 trailVariant, s32 ignored, u8 direct)
 {
     EffectKind02 *effect;
 
@@ -957,21 +951,21 @@ s32 effectSpawnKind02(f32 *pos, f32 *pairA, f32 *pairB, s16 value28, u8 value2D,
     if (effect == 0) {
         return -1;
     }
-    effect->direct = value32;
-    effect->mode = value2E;
-    effect->trailVariant = value30;
+    effect->direct = direct;
+    effect->mode = mode;
+    effect->trailVariant = trailVariant;
     effect->position.x = pos[0];
     effect->position.y = pos[1];
     effect->position.z = pos[2];
-    effect->velocity.x = pairA[1];
-    effect->velocity.z = pairA[0];
-    effect->acceleration.x = pairB[1];
-    effect->acceleration.z = pairB[0];
-    effect->damage = value2C;
-    effect->heading = value28;
+    effect->velocity.x = velocity[1];
+    effect->velocity.z = velocity[0];
+    effect->acceleration.x = acceleration[1];
+    effect->acceleration.z = acceleration[0];
+    effect->damage = damage;
+    effect->heading = heading;
     effect->ticksLeft = 0x70;
-    effect->player = value2D;
-    effect->ignored = value34;
+    effect->player = player;
+    effect->ignored = ignored;
     return 0;
 }
 #ifdef NON_MATCHING
@@ -1274,8 +1268,8 @@ typedef struct RayEffect {
 } RayEffect;
 
 
-s32 effectSpawnRay(f32 *origin, f32 *velocity, f32 speed, s16 angle, u8 value38,
-                  u8 value37, u16 value34, u16 value35, s32 owner, u8 enabled) {
+s32 effectSpawnRay(f32 *origin, f32 *velocity, f32 speed, s16 angle, u8 player,
+                  u8 damage, u16 mode, u16 trailVariant, s32 owner, u8 enabled) {
     RayEffect *effect = effectAllocate(1, 0x22, sizeof(RayEffect));
     f32 start[2], end[2], hit[6];
     f32 dx, dz;
@@ -1284,17 +1278,17 @@ s32 effectSpawnRay(f32 *origin, f32 *velocity, f32 speed, s16 angle, u8 value38,
         return -1;
     }
     effect->enabled = enabled != 0;
-    effect->mode = value34;
-    effect->trailVariant = value35;
+    effect->mode = mode;
+    effect->trailVariant = trailVariant;
     effect->position[0] = origin[0];
     effect->position[1] = origin[1];
     effect->position[2] = origin[2];
     effect->velocity[1] = velocity[1];
     effect->velocity[2] = speed;
-    effect->damage = value37;
+    effect->damage = damage;
     effect->angle = angle;
     effect->ticksLeft = 0x70;
-    effect->player = value38;
+    effect->player = player;
     effect->ignored = owner;
     effect->travelled = 0;
     effect->range = D_80071BB4;

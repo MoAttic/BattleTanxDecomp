@@ -658,7 +658,7 @@ u8 *meshArenaAllocate(u32 size) {
 #include "span_1000/code_800e0b00.h"
 #include "game/sys_80076000.h"
 void meshSetField20(s32 arg0) {
-    D_80135834->unk20 = arg0;
+    D_80135834->loadStage = arg0;
 }
 
 void meshCornerClear(u16 index) {

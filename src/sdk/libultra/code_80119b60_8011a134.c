@@ -5,7 +5,6 @@
 #include "span_1000/code_800a6864.h"
 #include "sdk/libultra.h"
 
-struct L;
 
 struct ALVoiceState_s;
 

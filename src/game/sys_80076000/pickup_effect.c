@@ -75,24 +75,14 @@ void quadOffsetFromOrigin(struct PolygonPoint *origin, struct PolygonPoint *out)
 }
 
 #ifdef NON_MATCHING
-typedef struct PickupEffect {
-    EffectHeader header;
-    struct PolygonPoint position;
-    s32 reserved14;
-    s32 kind, motion;
-    u8 state;
-    s32 value24, deadline, owner;
-    u8 value30;
-} PickupEffect;
-
 s32 pickupEffectSpawn(struct PolygonPoint *position, s32 kind, s32 duration, s32 owner) {
-    PickupEffect *effect;
+    EffectKind03 *effect;
     struct PolygonPoint corners[4];
 
     if (kind == 5 ? D_80134E69 : (kind && !D_80134E65)) {
         return 0;
     }
-    effect = effectAllocate(duration > 0, 3, sizeof(PickupEffect));
+    effect = effectAllocate(duration > 0, 3, sizeof(EffectKind03));
     if (!effect) {
         return -1;
     }
@@ -101,15 +91,15 @@ s32 pickupEffectSpawn(struct PolygonPoint *position, s32 kind, s32 duration, s32
         D_802D5BB7++;
     }
     effect->kind = kind;
-    effect->state = 0;
-    effect->position = *position;
-    quadOffsetFromOrigin(&effect->position, corners);
-    effect->motion = spatialRecordInsert((s32)effect, (s32)position->x, (s32)position->y,
+    effect->taken = 0;
+    effect->position = *(PointZX *)position;
+    quadOffsetFromOrigin(position, corners);
+    effect->record = spatialRecordInsert((s32)effect, (s32)position->x, (s32)position->y,
                                    -35, 35, -35, 35, 2, 0);
     effect->deadline = duration > 0 ? D_801B4AA8 + duration : 0;
-    effect->value24 = 0;
-    effect->owner = owner;
-    effect->value30 = 0xFF;
+    effect->respawnTick = 0;
+    effect->team = owner;
+    effect->viewMask = 0xFF;
     return 0;
 }
 
@@ -226,12 +216,12 @@ INCLUDE_ASM("span_1000", effectKind03Update);
 
 
 
-void effectPickupHandlerA(HandlerEffect *arg0, HandlerSender *arg1, void *arg2, HandlerReply *arg3) {
-    if (arg0->unk20 == 0) {
-        if ((arg1->unk8 == 0) && ((unitGetTeam(arg1->unit) & 0xFF) != arg0->unk2C) && (unitIsState2(arg1->unit) == 0)) {
+void effectPickupHandlerA(EffectKind03 *arg0, EffectKind00 *arg1, void *arg2, HandlerReply *arg3) {
+    if (arg0->taken == 0) {
+        if ((arg1->header.kind == 0) && ((unitGetTeam(arg1->unit) & 0xFF) != arg0->team) && (unitIsState2(arg1->unit) == 0)) {
             arg3->code = 3;
-            arg3->value = (s32) arg0->unk18;
-            arg0->unk20 = 1U;
+            arg3->value = (s32) arg0->kind;
+            arg0->taken = 1U;
             effectMoveToFreeList(arg0);
             return;
         }
@@ -259,17 +249,17 @@ block_6:
                              /* extern */
                              /* extern */
 
-void effectPickupHandlerB(HandlerEffect *arg0, HandlerSender *arg1, s32 arg2, void *arg3, HandlerReply *arg4) {
+void effectPickupHandlerB(EffectKind03 *arg0, EffectKind00 *arg1, s32 arg2, void *arg3, HandlerReply *arg4) {
     s32 temp_v0;
     s32 local_arr[1];
 
     local_arr[0] = (s32) arg1;
     if (arg2 == 0) {
-        if ((arg0->unk20 == 0) && (arg1->unk8 == 0) && ((unitGetTeam(arg1->unit) & 0xFF) != arg0->unk2C) && (unitIsState2(arg1->unit) == 0)) {
+        if ((arg0->taken == 0) && (arg1->header.kind == 0) && ((unitGetTeam(arg1->unit) & 0xFF) != arg0->team) && (unitIsState2(arg1->unit) == 0)) {
             arg4->code = 3;
-            temp_v0 = (s32) arg0->unk18;
+            temp_v0 = (s32) arg0->kind;
             arg4->value = temp_v0;
-            arg0->unk20 = 1U;
+            arg0->taken = 1U;
             effectMoveToFreeList(arg0);
             return;
         }

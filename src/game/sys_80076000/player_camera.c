@@ -141,37 +141,37 @@ void playerInitCameraView(void *arg0, void *arg1) {
         var_v1_2 += 1;
         var_v0 = var_v1_2 & 0xFFFF;
     } while ((u32) (var_v1_2 & 0xFFFF) < 2U);
-    (*(f32 *)((u8 *)(arg0) + 0x190)) = (f32) temp_s0->value00;
-    (*(f32 *)((u8 *)(arg0) + 0x194)) = (f32) temp_s0->value04;
-    (*(f32 *)((u8 *)(arg0) + 0x330)) = (f32) (temp_s0->value00 * D_80072DA0);
+    (*(f32 *)((u8 *)(arg0) + 0x190)) = (f32) temp_s0->aggressiveness;
+    (*(f32 *)((u8 *)(arg0) + 0x194)) = (f32) temp_s0->intelligence;
+    (*(f32 *)((u8 *)(arg0) + 0x330)) = (f32) (temp_s0->aggressiveness * D_80072DA0);
     (*(s32 *)((u8 *)(arg0) + 0x198)) = 0;
     (*(s32 *)((u8 *)(arg0) + 0x19C)) = 0;
     (*(s32 *)((u8 *)(arg0) + 0x1A0)) = 0;
     (*(s8 *)((u8 *)(arg0) + 0x1A4)) = 1;
     (*(s8 *)((u8 *)(arg0) + 0x1A5)) = 1;
-    (*(f32 *)((u8 *)(arg0) + 0x334)) = (f32) (temp_s0->value04 * D_80072DA0);
+    (*(f32 *)((u8 *)(arg0) + 0x334)) = (f32) (temp_s0->intelligence * D_80072DA0);
     (*(s16 *)((u8 *)(arg0) + 0x1A8)) = 0xFF;
     (*(s16 *)((u8 *)(arg0) + 0x1AA)) = 0xFF;
     (*(s16 *)((u8 *)(arg0) + 0x1AC)) = 0;
     (*(u8 *)((u8 *)(arg0) + 0x1A6)) = (u8) (*(u8 *)((u8 *)(arg1) + 0x11));
     (*(s32 *)((u8 *)(arg0) + 0x30C)) = (s32) (*(s32 *)((u8 *)(arg1) + 0x34));
-    (*(f32 *)((u8 *)(arg0) + 0x31C)) = (f32) temp_s0->value1C;
-    (*(f32 *)((u8 *)(arg0) + 0x320)) = (f32) temp_s0->value1D;
-    (*(f32 *)((u8 *)(arg0) + 0x324)) = (f32) temp_s0->value1E;
-    (*(f32 *)((u8 *)(arg0) + 0x328)) = (f32) temp_s0->value1F;
+    (*(f32 *)((u8 *)(arg0) + 0x31C)) = (f32) temp_s0->aiSpeed;
+    (*(f32 *)((u8 *)(arg0) + 0x320)) = (f32) temp_s0->aiFireRate;
+    (*(f32 *)((u8 *)(arg0) + 0x324)) = (f32) temp_s0->railFireRate;
+    (*(f32 *)((u8 *)(arg0) + 0x328)) = (f32) temp_s0->offRailFireRate;
     var_s2_2 = 0;
-    (*(f32 *)((u8 *)(arg0) + 0x32C)) = (f32) temp_s0->value20;
+    (*(f32 *)((u8 *)(arg0) + 0x32C)) = (f32) temp_s0->railSpeed;
     do {
         temp_v0_3 = var_s2_2 & 0xFFFF;
         temp_a0_2 = (temp_v0_3 * 2) + arg0;
-        (*(u16 *)((u8 *)(temp_a0_2) + 0x338)) = (u16) temp_s0->listA[temp_v0_3];
+        (*(u16 *)((u8 *)(temp_a0_2) + 0x338)) = (u16) temp_s0->gunDamage[temp_v0_3];
         var_s2_2 += 1;
-        (*(u16 *)((u8 *)(temp_a0_2) + 0x340)) = (u16) temp_s0->listB[temp_v0_3];
+        (*(u16 *)((u8 *)(temp_a0_2) + 0x340)) = (u16) temp_s0->gunFireRate[temp_v0_3];
     } while ((u32) (var_s2_2 & 0xFFFF) < 4U);
     if ((*(u8 *)((u8 *)(arg0) + 0x1A6)) != 0) {
-        (*(f32 *)((u8 *)(arg0) + 0x310)) = (f32) temp_s0->value08;
-        (*(f32 *)((u8 *)(arg0) + 0x314)) = (f32) temp_s0->value0C;
-        (*(f32 *)((u8 *)(arg0) + 0x318)) = (f32) temp_s0->value10;
+        (*(f32 *)((u8 *)(arg0) + 0x310)) = (f32) temp_s0->offense;
+        (*(f32 *)((u8 *)(arg0) + 0x314)) = (f32) temp_s0->defense;
+        (*(f32 *)((u8 *)(arg0) + 0x318)) = (f32) temp_s0->resurrection;
     } else {
         temp_v1_2 = (*(s32 *)((u8 *)(arg0) + 0x30C));
         switch (temp_v1_2) {
@@ -639,7 +639,7 @@ INCLUDE_ASM("span_1000", playerUpdateCameraControl);
 AttachedCamera *playerGetCamera(PlayerRecord *player) {
     return &player->camera;
 }
-struct A;
+struct PlayerRecord;
 
 
 
@@ -647,12 +647,12 @@ struct A;
 /* angleFromTableSigned -- the value angleFromRadiansLookup gives for the float at 0xB0, negated when the float at 0xB8 is negative, as a halfword. */
 
 
-unsigned short angleFromTableSigned(A *a) {
+unsigned short angleFromTableSigned(PlayerRecord *a) {
     unsigned short r;
-    if (a->b8 < 0.0f) {
-        r = -angleFromRadiansLookup(a->b0);
+    if (a->camera.view.matrix[2][2] < 0.0f) {
+        r = -angleFromRadiansLookup(a->camera.view.matrix[2][0]);
     } else {
-        r = angleFromRadiansLookup(a->b0);
+        r = angleFromRadiansLookup(a->camera.view.matrix[2][0]);
     }
     return r;
 }
@@ -662,6 +662,6 @@ s32 playerGetValue0F4(PlayerRecord *player) {
 }
 
 s32 callbackWordValueGet(s32 arg0) {
-    return ((CallbackWord *)arg0)->value;
+    return ((PlayerRecord *)arg0)->state;
 }
 

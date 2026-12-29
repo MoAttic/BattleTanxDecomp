@@ -52,8 +52,8 @@ void *effectSpawnKind17(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
 
               /* size 0x0 */
 
-void callbackStateClear(struct CallbackState *arg0) {
-    ((arg0))->state = 0;
+void callbackStateClear(struct EffectKind17 *arg0) {
+    ((arg0))->strength = 0;
 }
 
 void effectWallSyncBox(EffectKind17 *effect, void *sender, s32 *index)
@@ -67,14 +67,7 @@ void effectWallSyncBox(EffectKind17 *effect, void *sender, s32 *index)
         box.minZ * D_80074E00, box.maxZ * D_80074E00);
 }
 
-typedef struct WallHit {
-    Vec3f position;
-    u16 angle;
-    s32 damage;
-    s32 owner;
-} WallHit;
-
-s32 effectWallHandleHit(EffectKind17 *wall, void *sender, WallHit *hit, void *output) {
+s32 effectWallHandleHit(EffectKind17 *wall, void *sender, HitReport *hit, void *output) {
     f32 point[2];
     f32 corners[8];
     Vec3f offset;
@@ -91,9 +84,9 @@ s32 effectWallHandleHit(EffectKind17 *wall, void *sender, WallHit *hit, void *ou
     default:
         goto ignore;
     }
-    if (hit->owner != wall->owner) {
-        point[1] = hit->position.x + angleSin(hit->angle);
-        point[0] = hit->position.z + angleCos(hit->angle);
+    if (hit->player != wall->owner) {
+        point[1] = hit->position.x + angleSin(hit->heading);
+        point[0] = hit->position.z + angleCos(hit->heading);
         spatialIndexGetCorners(wall->record, corners);
         if (quadContainsPoint(corners, &point[0]) == 0) {
             goto ignore;
@@ -108,9 +101,9 @@ s32 effectWallHandleHit(EffectKind17 *wall, void *sender, WallHit *hit, void *ou
         } else {
             angle = angleFromRadiansLookup(-dz);
         }
-        halfAngle = (s32) (hit->angle + (angle & 0xFFFF) + 0x8000) >> 1;
+        halfAngle = (s32) (hit->heading + (angle & 0xFFFF) + 0x8000) >> 1;
         (*(s32 *)((u8 *)(output) + 0)) = 7;
-        (*(s16 *)((u8 *)(output) + 0xC)) = (s16) (((halfAngle & 0xFFFF) * 2) - hit->angle);
+        (*(s16 *)((u8 *)(output) + 0xC)) = (s16) (((halfAngle & 0xFFFF) * 2) - hit->heading);
         offset.x = hit->position.x - wall->x;
         offset.y = hit->position.y;
         offset.z = hit->position.z - wall->z;
@@ -130,7 +123,7 @@ void effectWallHandleEvent(EffectKind17 *effect, void *sender, u32 event, s32 *i
     QueryBox box;
     switch (event) {
     case 0:
-        effectWallHandleHit(effect, sender, (WallHit *)index, output);
+        effectWallHandleHit(effect, sender, (HitReport *)index, output);
         break;
     case 5:
     box = D_803B8254[*index].box;
@@ -230,7 +223,7 @@ void effectKind18Draw(QueryObject *arg0) {
     } while (var_a2 != (void *)((u8 *)&D_80074E08 + 0x40));
     local.spA0 = *(s32 *)var_a2;
     var_v0 = 0x10;
-    if ((*(s32 *)((u8 *)(arg0) + 0x20)) == (*(QueryResult **)((u8 *)(arg0) + 0x1C))->unused[1]) {
+    if ((*(s32 *)((u8 *)(arg0) + 0x20)) == (*(QueryResult **)((u8 *)(arg0) + 0x1C))->serial) {
         local.spA0 = 0;
         temp_v1 = (*(QueryResult **)((u8 *)(arg0) + 0x1C))->kind;
         if (D_802C3804[temp_v1].callback != NULL) {
@@ -397,7 +390,7 @@ void effectDrawRotatedModel(void *arg0) {
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void effectSpawnKind19(u8 red, u8 green, u8 blue, s32 value10, s32 value18)
+void effectSpawnKind19(u8 red, u8 green, u8 blue, s32 frameLimit, s32 player)
 {
     EffectKind19 *effect;
 
@@ -406,9 +399,9 @@ void effectSpawnKind19(u8 red, u8 green, u8 blue, s32 value10, s32 value18)
         effect->red = red;
         effect->green = green;
         effect->blue = blue;
-        effect->frameLimit = value10;
+        effect->frameLimit = frameLimit;
         effect->frame = 0;
-        effect->player = value18;
+        effect->player = player;
     }
 }
 #include "game/sys_80076000.h"

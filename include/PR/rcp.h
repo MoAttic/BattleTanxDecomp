@@ -3,7 +3,7 @@
 
 /**************************************************************************
  *                                                                        *
- *               Copyright (ALSound_s) 1995, Silicon Graphics, Inc.               *
+ *               Copyright (C) 1995, Silicon Graphics, Inc.               *
  *                                                                        *
  *  These coded instructions, statements, and computer programs  contain  *
  *  unpublished  proprietary  information of Silicon Graphics, Inc., and  *
@@ -532,9 +532,9 @@
  *
  *            Size      Description     Mode
  *  1FC007FF    +-------+-----------------+-----+
- *              |  64 ALSeqPlayer | JoyChannel RAM  | R/W |
+ *              |  64 B | JoyChannel RAM  | R/W |
  *  1FC007C0    +-------+-----------------+-----+
- *              |1984 ALSeqPlayer |    Boot ROM     |  *  |  * = Reserved
+ *              |1984 B |    Boot ROM     |  *  |  * = Reserved
  *  1FC00000    +-------+-----------------+-----+
  */
 #define PIF_ROM_START   0x1FC00000
@@ -1014,7 +1014,7 @@
  */
 #define AI_BASE_REG     0x04500000
 
-/* AI DRAM address (W): [23:0] starting RDRAM address (8ALSeqPlayer-aligned) */
+/* AI DRAM address (W): [23:0] starting RDRAM address (8B-aligned) */
 #define AI_DRAM_ADDR_REG    (AI_BASE_REG + 0x00)    /* R0: DRAM address */
 
 /* AI length (R/W): [14:0] transfer length (v1.0) - Bottom 3 bits are ignored */
@@ -1222,12 +1222,12 @@
 /* SI DRAM address (R/W): [23:0] starting RDRAM address */
 #define SI_DRAM_ADDR_REG        (SI_BASE_REG + 0x00)
 
-/* SI address read 64ALSeqPlayer (W): [] write begins a 64ALSeqPlayer DMA write PIF RAM -> RDRAM */
+/* SI address read 64B (W): [] write begins a 64B DMA write PIF RAM -> RDRAM */
 #define SI_PIF_ADDR_RD64B_REG   (SI_BASE_REG + 0x04)
 
 /* Address SI_BASE_REG + (0x08, 0x0C, 0x14) are reserved */
 
-/* SI address write 64ALSeqPlayer (W): [] write begins a 64ALSeqPlayer DMA read RDRAM -> PIF RAM */
+/* SI address write 64B (W): [] write begins a 64B DMA read RDRAM -> PIF RAM */
 #define SI_PIF_ADDR_WR64B_REG   (SI_BASE_REG + 0x10)
 
 /* SI status (R/W): [] any write clears interrupt */

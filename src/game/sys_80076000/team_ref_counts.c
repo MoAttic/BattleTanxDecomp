@@ -131,14 +131,6 @@ EffectKind15 *effectSpawnKind15Box(u8 player, PointZX *point) {
     return node;
 }
 
-typedef struct PlayerStation {
-    EffectKind14 effect;
-    EffectKind15 *head;
-    void *source;
-    s32 value18;
-    PointZX corners[2];
-} PlayerStation;
-
 s32 effectSpawnKind14Station(u8 player, PointZX *point, void *unused, u8 *source) {
     PlayerStation *station = effectAllocate(0, 0x14, sizeof(PlayerStation));
     PointZX corners[4];
@@ -157,7 +149,7 @@ s32 effectSpawnKind14Station(u8 player, PointZX *point, void *unused, u8 *source
         station->head->carrier = (s32)station;
     }
     station->source = source;
-    station->value18 = 0;
+    station->wallsBroken = 0;
     spatialIndexGetCorners(index, corners);
     station->corners[0].x = corners[2].x;
     station->corners[0].z = corners[2].z;
@@ -219,7 +211,6 @@ INCLUDE_ASM("span_1000", effectKind15Draw);
 #include "shared/bt_span_1000_code_800a6864.h"
 #include "span_1000/code_800a6864.h"
 
-struct L;
 
 
 
@@ -231,7 +222,7 @@ struct L;
 
 
 
-inline int effectListCount(L *arg0) {
+inline int effectListCount(PlayerStation *arg0) {
     EffectKind15 *n = arg0->head;
     int count = 0;
     while (n != 0) {
@@ -243,7 +234,7 @@ inline int effectListCount(L *arg0) {
 
 void effectNodeRelease(EffectKind15 *node, u16 player) {
     PlayerRecord *record;
-    L *station;
+    PlayerStation *station;
     s32 n;
 
     node->state = 0;
@@ -254,7 +245,7 @@ void effectNodeRelease(EffectKind15 *node, u16 player) {
         node->record = -1;
     }
     record = playerGetRecord(player);
-    station = (L *)record->pointId;
+    station = (PlayerStation *)record->pointId;
     n = effectListCount(station);
     node->record = spatialRecordInsert((s32)node, record->points[0].x + D_auto_801266D0[n].x, record->points[0].z + D_auto_801266D0[n].z, -20, 20, -20, 20, 2, 0);
     node->point.x = record->points[0].x + D_auto_801266D0[n].x;
@@ -376,7 +367,6 @@ INCLUDE_ASM("span_1000", effectNodeAwardAndRelease);
 #include "sdk/libultra.h"
 #include "game/sys_80076000.h"
 
-struct L;
 
 
 
@@ -470,13 +460,13 @@ void unitReleaseEffectsForAllyA(void *arg0, void *arg1) {
 /* extern */
 
 /* Releases linked resources when the selected object matches the active one. */
-void unitReleaseEffectsForAllyB(EffectKind14 *arg0, HandlerSender *arg1, s32 arg2) {
+void unitReleaseEffectsForAllyB(EffectKind14 *arg0, EffectKind00 *arg1, s32 arg2) {
     PlayerRecord *player;
     void *temp_s0_2;
     CombatUnit *unit;
     EffectKind15 *var_a0;
 
-    if ((arg2 == 0) && (arg1->unk8 == 0)) {
+    if ((arg2 == 0) && (arg1->header.kind == 0)) {
         unit = arg1->unit;
         player = playerGetRecord(unit->player);
         if (player->team == playerGetRecord(arg0->player)->team) {

@@ -2,7 +2,7 @@
 #define SHARED_BT_COMMON_TYPES_D507C48987BB_H
 struct QueryResult;
 
-struct QueryResult { int unused[2]; int kind; void *object; };
+struct QueryResult { int next; int serial; int kind; void *object; };
 
 
 

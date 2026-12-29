@@ -226,7 +226,7 @@ f32 aiScoreSecondaryIsState1Inverse(struct AiUnitContext *context)
 }
 
 f32 aiScoreLinkCountA(CombatUnit *unit) {
-    ScoreLink *link = unit->carriedBoxes;
+    EffectKind15 *link = unit->carriedBoxes;
     f32 score = 0.0f;
 
     while (link) {
@@ -236,7 +236,7 @@ f32 aiScoreLinkCountA(CombatUnit *unit) {
     return score;
 }
 f32 aiScoreLinkCountB(AiUnitContext *context) {
-    ScoreLink *link = context->unit->carriedBoxes;
+    EffectKind15 *link = context->unit->carriedBoxes;
     f32 score = 0.0f;
 
     while (link) {
@@ -246,7 +246,7 @@ f32 aiScoreLinkCountB(AiUnitContext *context) {
     return score;
 }
 f32 aiScoreLinkCountInverted(AiUnitContext *context) {
-    ScoreLink *link = context->unit->carriedBoxes;
+    EffectKind15 *link = context->unit->carriedBoxes;
     f32 score = 0.0f;
 
     while (link) {

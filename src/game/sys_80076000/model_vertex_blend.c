@@ -170,7 +170,7 @@ void modelBlendVertices(s32 weight, Gfx *start, Gfx *end, Gfx *output) {
 #else
 INCLUDE_ASM("span_1000", modelBlendVertices);
 #endif
-EffectKind13 *effectKind13Create(s32 value0C, s32 value10, s32 value14)
+EffectKind13 *effectKind13Create(s32 model, s32 transform, s32 point)
 {
     EffectKind13 *effect;
 
@@ -178,9 +178,9 @@ EffectKind13 *effectKind13Create(s32 value0C, s32 value10, s32 value14)
     if (effect == 0) {
         return 0;
     }
-    effect->model = value0C;
-    effect->transform = value10;
-    effect->point = value14;
+    effect->model = model;
+    effect->transform = transform;
+    effect->point = point;
     return effect;
 }
 #include "shared/bt_span_1000_code_80091a60.h"
@@ -198,7 +198,7 @@ void sceneStartEffectFromRecord(EffectKind13 *arg0) {
     sceneDrawModelIfSphereVisible(sceneGet(), arg0->model, 0, arg0->transform, 6, 0, arg0->point, D_80071E90);
 }
 
-EffectKind09 *effectSpawnKind09(s32 index, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, u16 flags, u8 value0C)
+EffectKind09 *effectSpawnKind09(s32 index, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, u16 heading, u8 flags)
 {
     EffectKind09 *effect;
     Scene *context;
@@ -209,12 +209,12 @@ EffectKind09 *effectSpawnKind09(s32 index, s32 arg1, s32 arg2, s32 arg3, s32 arg
     if (effect == 0) {
         return 0;
     }
-    effect->flags = value0C;
+    effect->flags = flags;
     effect->object = index;
     context = sceneGet();
     entry = &context->objects[effect->object];
     slot = &context->objectModels[entry->alternateModel];
-    effect->record = spatialRecordInsert(effect, arg1, arg2, arg3, arg4, arg5, arg6, 0x56, flags);
+    effect->record = spatialRecordInsert(effect, arg1, arg2, arg3, arg4, arg5, arg6, 0x56, heading);
     {
         EffectKind09 *e = effect;
         u8 v = slot->count;
@@ -717,24 +717,9 @@ block_72:
 #include "shared/bt_externs.h"
 #include "shared/bt_span_1000_code_800824e4.h"
 
-typedef struct SequenceDamage {
-    SequenceEffect sequence;
-    u16 reserved10;
-    s16 remaining;
-    s16 object;
-} SequenceDamage;
-
-typedef struct SequenceHit {
-    u8 reserved00[16];
-    s32 damage;
-    u16 reserved14;
-    u16 player;
-    u8 value18;
-} SequenceHit;
-
 void sequenceDamageHandleEvent(void *target, EffectContact *sender, void *data, s32 *result) {
-    SequenceDamage *effect = target;
-    SequenceHit *hit = data;
+    EffectKind05 *effect = target;
+    HitReport *hit = data;
     SceneObject *object;
     PlayerRecord *owner, *attacker;
 
@@ -744,14 +729,14 @@ void sequenceDamageHandleEvent(void *target, EffectContact *sender, void *data, 
     case 22:
     case 34:
         object = &sceneGet()->objects[effect->object];
-        if (object->kind == 20 && !hit->value18) {
+        if (object->kind == 20 && !hit->direct) {
             hit->damage = 0;
         }
         effect->remaining -= hit->damage;
         if (effect->remaining < 0) {
             effect->remaining = 0;
         }
-        if (effect->sequence.flags & 0x80) {
+        if (effect->flags & 0x80) {
             *result = 0;
             return;
         }
@@ -763,14 +748,14 @@ void sequenceDamageHandleEvent(void *target, EffectContact *sender, void *data, 
             return;
         }
         effectMoveToFreeList(effect);
-        effect->sequence.flags |= 0x80;
+        effect->flags |= 0x80;
         *result = 0;
         effectKind04ReleaseByOwner(effect);
-        effect->remaining = (effect->sequence.flags & 0x20) ? 1 : 17;
-        if (effect->sequence.step == effect->sequence.stepCount - 2 &&
+        effect->remaining = (effect->flags & 0x20) ? 1 : 17;
+        if (effect->step == effect->stepCount - 2 &&
             object->kind >= 11 && object->kind <= 14) {
             owner = playerGetRecord(D_801260A4[object->kind - 11]);
-            attacker = playerGetRecord(hit->player);
+            attacker = playerGetRecord((u16)hit->player);
             if (owner->team != attacker->team) {
                 playerRecordAddScore(attacker, 1000);
             }
@@ -798,7 +783,7 @@ void effectReportNodePosition(void *arg0, s32 unused1, s32 unused2, void *arg3) 
 }
 #include "game/sys_80076000.h"
 #include "span_1000/code_8008f4ec.h"
-void sequenceEffectAdvanceStepFlagged(SequenceEffect *effect)
+void sequenceEffectAdvanceStepFlagged(EffectKind05 *effect)
 {
     if (effect->step < effect->stepCount - 1) {
         effectMoveToFreeList(effect);
@@ -807,7 +792,7 @@ void sequenceEffectAdvanceStepFlagged(SequenceEffect *effect)
     }
 }
 
-void sequenceEffectAdvanceStep(SequenceEffect *effect)
+void sequenceEffectAdvanceStep(EffectKind05 *effect)
 {
     if (effect->step < effect->stepCount - 1) {
         effectMoveToFreeList(effect);
@@ -822,7 +807,7 @@ void sequenceEffectAdvanceStep(SequenceEffect *effect)
  * the remaining cases.
  */
 void effectSequenceReport(void *arg0, EffectContact *sender, u32 event, void *arg3, void *arg4) {
-    SequenceEffect *effect = arg0;
+    EffectKind05 *effect = arg0;
     SceneObject *entry;
 
     switch (event) {
@@ -832,7 +817,7 @@ void effectSequenceReport(void *arg0, EffectContact *sender, u32 event, void *ar
     case 2:
         if (effect->step < effect->stepCount - 1) {
             *(s8 *)arg4 = 1;
-            entry = &sceneGet()->objects[effect->objectIndex];
+            entry = &sceneGet()->objects[effect->object];
             ((f32 *)arg4)[2] = entry->x;
             ((f32 *)arg4)[1] = entry->z;
             return;
@@ -857,16 +842,8 @@ void effectSequenceReport(void *arg0, EffectContact *sender, u32 event, void *ar
 #ifdef NON_MATCHING
 #include "shared/bt_unit.h"
 
-typedef struct SequenceContact {
-    SequenceEffect sequence;
-    s32 value10, motion;
-    s32 tick;
-    s16 cycles;
-} SequenceContact;
 
-
-void sequenceContactHandleEvent(SequenceContact *contact, EffectContact *sender, void *unused, s32 *result) {
-    SequenceEffect *effect = &contact->sequence;
+void sequenceContactHandleEvent(EffectKind09 *effect, EffectContact *sender, void *unused, s32 *result) {
     CombatUnit *unit;
 
     switch (sender->header.kind) {
@@ -889,16 +866,16 @@ void sequenceContactHandleEvent(SequenceContact *contact, EffectContact *sender,
         }
         break;
     case 0:
-        if (contact->cycles) {
+        if (effect->ramsLeft) {
             unit = sender->unit;
             unit->pitchVelocity -= D_80072008;
-            if (contact->cycles & 1) {
+            if (effect->ramsLeft & 1) {
                 unit->rollVelocity -= D_auto_80072010;
             } else {
                 unit->rollVelocity += D_auto_80072014;
             }
-            if (--contact->cycles == 0) {
-                modeFlagsClear(contact->motion, 0x10);
+            if (--effect->ramsLeft == 0) {
+                modeFlagsClear(effect->record, 0x10);
             }
             *result = 0;
             return;
@@ -907,9 +884,9 @@ void sequenceContactHandleEvent(SequenceContact *contact, EffectContact *sender,
             effectMoveToFreeList(effect);
             effect->flags |= 4;
         }
-        if (contact->tick + 10 < (s32)D_801B4AA0) {
+        if (effect->contactTick + 10 < (s32)D_801B4AA0) {
             *result = effect->step == 0 ? 5 : 4;
-            contact->tick = D_801B4AA0;
+            effect->contactTick = D_801B4AA0;
             return;
         }
         break;
@@ -1003,7 +980,7 @@ void sequenceContactMarkNearB(void *arg0, s32 unused1, void *arg2) {
 }
 #ifdef NON_MATCHING
 
-void sequenceContactDispatch(SequenceContact *contact, EffectContact *sender, u32 event, void *data, void *result) {
+void sequenceContactDispatch(EffectKind09 *contact, EffectContact *sender, u32 event, void *data, void *result) {
     switch (event) {
     case 0:
         sequenceContactHandleEvent(contact, sender, data, result);

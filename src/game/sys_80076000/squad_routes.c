@@ -7,8 +7,8 @@
 #include "shared/bt_callback_state.h"
 #include "game/sys_80076000.h"
 #include "shared/bt_player.h"
-u8 callbackWordFlagGet(CallbackWord *arg0) {
-    return arg0->flag;
+u8 callbackWordFlagGet(PlayerRecord *arg0) {
+    return arg0->paused;
 }
 
 void playerCameraSetUnitOffset(PlayerRecord *player, s32 unused, CombatUnit *unit)
@@ -26,7 +26,7 @@ void playerCameraSetUnitOffset(PlayerRecord *player, s32 unused, CombatUnit *uni
 #include "shared/bt_span_1000_code_800a27d0.h"
 #include "shared/bt_callback_control.h"
 void callbackControlSetFF(s32 arg0) {
-    ((CallbackControl *)arg0)->value = 0xFF;
+    ((PlayerRecord *)arg0)->selectedUnit = 0xFF;
 }
 
 #ifdef NON_MATCHING

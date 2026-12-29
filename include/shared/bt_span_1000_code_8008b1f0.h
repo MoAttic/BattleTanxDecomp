@@ -371,23 +371,6 @@ typedef struct EffectKind24 {
     u8 blue;
 } EffectKind24;
 
-/**
- * An effect that plays a counted series of steps.
- *
- * @behavior Hold the step counter and its count after the effect header, and the index of the scene object the
- * effect follows.
- */
-typedef struct SequenceEffect {
-    EffectHeader header;
-    u8 flags;
-    u8 stepCount;
-    u8 step;
-    u8 meshKind;
-    s16 tick;
-    s16 remaining;
-    s16 objectIndex;
-} SequenceEffect;
-
 typedef struct EffectKind0C {
     EffectHeader header;
     Vec3f position;
@@ -466,6 +449,39 @@ typedef struct EffectKind1B {
     s16 remaining;
     s16 targetUnit;
 } EffectKind1B;
+/* A bunker: the kind 0x14 effect of a player, the boxes it holds, the walls it lost and two corners of its place. */
+typedef struct PlayerStation {
+    EffectKind14 effect;
+    EffectKind15 *head;
+    void *source;
+    s32 wallsBroken;
+    PointZX corners[2];
+} PlayerStation;
+
+/* Kind 0x03: a pickup on the ground. respawnTick is set while a taken pickup of the level waits to return, and
+ * viewMask holds the views its place is visible in, or 0xFF before the first test. */
+typedef struct EffectKind03 {
+    EffectHeader header;
+    PointZX position;
+    s32 spin;
+    s32 kind;
+    s32 record;
+    u8 taken;
+    s32 respawnTick;
+    s32 deadline;
+    s32 team;
+    u8 viewMask;
+} EffectKind03;
+
+/* What a shot or a unit sends to an effect it touches. direct is set for the shot of a player unit. */
+typedef struct HitReport {
+    Vec3f position;
+    u16 heading;
+    s32 damage;
+    s32 player;
+    u8 direct;
+} HitReport;
+
 /* The three-word message an effect event writes back: a code, a kind and the owner. */
 typedef struct EffectMessage {
     s32 code;

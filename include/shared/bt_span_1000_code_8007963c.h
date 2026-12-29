@@ -8,25 +8,7 @@ extern void noopStub80079684(void);
 
 
 
-struct Func79EFCArg_Shared80079EFC;
-typedef struct Func79EFCArg_Shared80079EFC Func79EFCArg_Shared80079EFC;
 
-struct Func79EFCArg_Shared80079EFC {
-    s32 unk0;
-    s32 unk4;
-    s8 unk8;
-    s8 unk9;
-    s8 padA[2];
-    union {
-        void *values[4];
-        struct {
-            void *unkC;
-            void *unk10;
-            void *unk14;
-            void *unk18;
-        } fields;
-    } tail;
-};
 
 
 extern void noopStub8007967C(void);

@@ -2253,7 +2253,7 @@ s32 polygonPointDistanceClass(struct PolygonPoint *a, struct PolygonPoint *b, s3
 void sceneUpdateViewCones(Scene *scene) {
     s32 count = gameModeGet();
     s32 i;
-    SceneView *view;
+    SceneCamera *view;
     AttachedCamera *camera;
     f32 dx, dy, dz, distance, scale;
 
@@ -2602,10 +2602,10 @@ s32 pointInsideRadius(s32 base, s32 index, f32 x, f32 z) {
     f32 dz;
     f32 dx;
     s32 inside;
-    SceneView *point;
+    SceneCamera *point;
     s32 offset = index * 0x2C + 0x584;
 
-    point = (SceneView *)(base + offset);
+    point = (SceneCamera *)(base + offset);
     dx = point->x - x;
     dz = point->z - z;
     inside = 1;

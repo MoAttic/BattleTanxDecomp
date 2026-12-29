@@ -6,11 +6,3 @@
 struct UnitPairing;
 struct UnitPairing *unitFindPairing(s32 first, s32 second);
 
-typedef struct Obj Obj;
-struct Obj {
-    char pad0[0x34C];
-    void *unk_34C;
-    char pad350[0x358 - 0x350];
-    unsigned char unk_358;
-};
-

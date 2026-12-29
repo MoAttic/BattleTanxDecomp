@@ -31,16 +31,16 @@ void matrixSetYRotationScaled(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 
-void targetSetRotationBasis(void *target, s32 value14, f32 height, s32 value10, u16 flags) {
+void targetSetRotationBasis(void *target, s32 x, f32 height, s32 z, u16 heading) {
     ViewMatrix *targetRecord = target;
     f32 temp_f0;
     f32 temp_f20;
     u32 temp_s1;
 
-    *(s32 *)&targetRecord->matrix[3][0] = value14;
+    *(s32 *)&targetRecord->matrix[3][0] = x;
     targetRecord->matrix[3][1] = height;
-    temp_s1 = flags & 0xFFFF;
-    *(s32 *)&targetRecord->matrix[3][2] = value10;
+    temp_s1 = heading & 0xFFFF;
+    *(s32 *)&targetRecord->matrix[3][2] = z;
     if (temp_s1 != 0) {
         temp_f20 = angleCos(temp_s1);
         temp_f0 = angleSin(temp_s1);

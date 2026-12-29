@@ -20,20 +20,20 @@ void audioReclaimLameList(void *driver) {
 }
 
 void updatePoolFree(s32 *entry) {
-    UpdatePool *pool = (UpdatePool *)audioSynthDriver;
+    AlSynth *driver = (AlSynth *)audioSynthDriver;
 
-    *entry = (s32)pool->free;
-    pool->free = entry;
+    *entry = (s32)*(s32 **)&driver->paramList;
+    *(s32 **)&driver->paramList = entry;
 }
 
 s32 *audioAllocateUpdate(void) {
-    UpdatePool *pool = (UpdatePool *)audioSynthDriver;
+    AlSynth *driver = (AlSynth *)audioSynthDriver;
     s32 *result = NULL;
-    s32 *entry = pool->free;
+    s32 *entry = *(s32 **)&driver->paramList;
 
     if (entry) {
         result = entry;
-        pool->free = (s32 *)*entry;
+        *(s32 **)&driver->paramList = (s32 *)*entry;
         *entry = 0;
     }
     return result;

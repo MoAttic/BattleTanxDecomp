@@ -2029,7 +2029,7 @@ s32 optionsScreenRun(void) {
             return 8;
         }
         if (D_auto_80135769 != 0xFF) {
-            ((SavedSettings *)D_80134E78)->value08 = D_auto_80135769;
+            ((SavedSettings *)D_80134E78)->level = D_auto_80135769;
         }
         if (D_80135768) {
             return 11;

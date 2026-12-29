@@ -15,7 +15,7 @@ typedef struct VoiceStart {
     ALWaveTable *wave;
 } VoiceStart;
 
-void audioStartVoice(AudioClock *clock, AudioParameter *parameter, ALWaveTable *wave,
+void audioStartVoice(AlSynth *clock, AlVoice *voice, ALWaveTable *wave,
                    f32 pitch, s16 volume, u8 pan, u8 mix, s32 duration);
 
 #endif

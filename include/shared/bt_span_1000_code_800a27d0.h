@@ -3,7 +3,7 @@
 #include <ultra64.h>
 #include "shared/bt_callback_control.h"
 #include "shared/bt_callback_state.h"
-extern unsigned char callbackWordFlagGet(CallbackWord * arg0);
+extern unsigned char callbackWordFlagGet(struct PlayerRecord *player);
 
 
 

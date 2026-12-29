@@ -71,7 +71,7 @@ s32 viewConeClassifySide(f32 x, f32 z, ViewCone *probe)
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 
-s32 sceneViewSphereIsCulled(f32 x, f32 y, f32 r, SceneView *c) {
+s32 sceneViewSphereIsCulled(f32 x, f32 y, f32 r, SceneCamera *c) {
     f32 dx;
     f32 dy;
     f32 a;

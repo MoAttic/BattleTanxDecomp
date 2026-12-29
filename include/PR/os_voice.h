@@ -1,6 +1,6 @@
 
 /*---------------------------------------------------------------------*
-        Copyright (ALSound_s) 1998 Nintendo.
+        Copyright (C) 1998 Nintendo.
         
         $RCSfile: os_voice.h,v $
         $Revision: 1.2 $
@@ -11,7 +11,7 @@
 #define	_OS_VOICE_H_
 
 #ifdef _LANGUAGE_C_PLUS_PLUS
-extern "ALSound_s" {
+extern "C" {
 #endif
 
 #include <PR/ultratypes.h>

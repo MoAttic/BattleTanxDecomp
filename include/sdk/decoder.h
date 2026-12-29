@@ -6,7 +6,8 @@
 
 typedef struct Decoder {
     AudioSource source;
-    u8 reserved0C[8];
+    s16 inputOffset, outputOffset;
+    s32 type;
     void *state;
     void *history;
     u32 start, end, count;

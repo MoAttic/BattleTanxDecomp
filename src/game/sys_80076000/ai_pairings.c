@@ -85,7 +85,6 @@ INCLUDE_ASM("span_1000", aiBuildUnitPairings);
 #include "span_1000/code_800e5328.h"
 #include "game/sys_80076000.h"
 
-struct Rec;
 
 
 
@@ -95,13 +94,13 @@ struct Rec;
 
 
 
-void recordClearSixFields(struct Rec *r) {
-    r->b = 0;
-    r->c = 0;
-    r->d = 0;
-    r->e = 0;
-    r->f = 0;
-    r->a = 0;
+void recordClearSixFields(UnitPairing *pair) {
+    pair->flags[0] = 0;
+    pair->flags[1] = 0;
+    pair->flags[2] = 0;
+    pair->flags[3] = 0;
+    *(s32 *)&pair->value = 0;
+    pair->state = 0;
 }
 
 void unitPairingInit(UnitPairing *pair, u8 first, u8 second, u8 connected)

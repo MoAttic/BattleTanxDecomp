@@ -114,8 +114,8 @@ void unitSpawnDeathEffect(s16 arg0, u16 arg1, void *arg2, s32 arg3, u8 arg4, u8 
 s32 unitRouteSelectNextA(s16 *arg0);
 s32 unitRouteSelectNextB();
 void playerRecordAddScore();
-struct L;
-int effectListCount(struct L *list);
+struct PlayerStation;
+int effectListCount(struct PlayerStation *list);
 void refCountDecrement(s32 arg0);
 void effectNodeAwardAndRelease(void *arg0, void *arg1);
 void matrixSetYRotationScaled(void *arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -155,7 +155,7 @@ void aiRunOpWithTargetMode2(s32 arg0, void *arg1, u16 arg2, s32 arg3);
 void effectSpawnColorSparks();
 void *effectSpawnKind17(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 void effectSpawnKind18(struct EffectHeader *owner, struct Vec3f *position, u16 angle);
-void effectSpawnKind19(u8 red, u8 green, u8 blue, s32 value10, s32 value18);
+void effectSpawnKind19(u8 red, u8 green, u8 blue, s32 frameLimit, s32 player);
 s32 hudDrawAll();
 void textSetScale(f32 arg0, f32 arg1);
 s32 spatialCollectInRadius();
@@ -178,8 +178,6 @@ void soundPostType00IfIdle(void *arg0);
 void slotTableSetValue();
 void listPushFrontMasked(void *arg0, void *arg1);
 #include "sdk/voice_volume.h"
-struct AudioClock;
-struct AudioParameter;
 s32 audioDurationToSamples(void *clock, s32 duration);
 struct InlineBuffer;
 

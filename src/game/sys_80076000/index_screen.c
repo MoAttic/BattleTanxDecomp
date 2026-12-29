@@ -2,6 +2,7 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
+#include "game/saved_settings.h"
 #include "span_1000/code_800e9538.h"
 #include "sdk/format_calls.h"
 #include "game/cart_boot.h"
@@ -1206,25 +1207,16 @@ s32 screenRunLoop(void) {
 }
 
 #ifdef NON_MATCHING
-typedef struct PasswordProgress {
-    u8 reserved00[8];
-    u8 level;
-    s32 score, lives;
-    s16 stage;
-    u8 mode;
-} PasswordProgress;
-
-
 void passwordApplyProgress(void) {
     s32 level, stage, score, lives, mode, i, j;
-    PasswordProgress *progress;
+    SavedSettings *progress;
 
     if (passwordDecodeFields(D_80328430, &level, &stage, &score, &lives, &mode)) {
         D_8032843A = 1;
         D_80328440 = 14;
         progress = D_80134E78;
         progress->level = level;
-        progress->mode = mode;
+        progress->difficulty = mode;
         progress->score = score;
         progress->stage = stage;
         progress->lives = lives;

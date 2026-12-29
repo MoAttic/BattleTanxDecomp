@@ -27,8 +27,8 @@ void sequenceReleaseVoice(ALSeqPlayer *player, AlVoice *voice, s32 delta) {
     state->envPhase = 3;
     state->envGain = 0;
     state->envEndTime = player->curTime + delta;
-    audioSetPriority(player->drvr, (AudioParameter *)voice, 0);
-    audioScheduleVolume((struct AudioClock *)player->drvr, (struct AudioParameter *)voice, 0, delta);
+    audioSetPriority(player->drvr, (AlVoice *)voice, 0);
+    audioScheduleVolume((AlSynth *)player->drvr, (AlVoice *)voice, 0, delta);
     event.type = 5;
     event.msg.note.voice = voice;
     audioPostEvent((u8 *)&player->evtq, &event.type, delta);

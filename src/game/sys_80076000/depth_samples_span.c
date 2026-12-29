@@ -11,7 +11,7 @@
  * span as depth samples.
  */
 void sceneDrawRectEdgesForView(s32 x0, s32 z0, s32 x1, s32 z1, s32 arg4, s32 arg5, s32 key) {
-    SceneView *zone;
+    SceneCamera *zone;
     s32 cx;
     s32 cz;
     s32 clipX0;

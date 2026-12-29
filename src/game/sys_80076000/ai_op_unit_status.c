@@ -73,16 +73,16 @@ void aiScoreResetElapsed(void) {
 
 f32 aiScorePlayerLinks(u16 index) {
     PlayerRecord *player;
-    PlayerLinks *links;
-    ScoreLink *node;
+    PlayerStation *links;
+    EffectKind15 *node;
     f32 score = 0.0f;
 
     if (index < playerGetCount()) {
         player = playerGetRecord(index);
         if (player->pointCount != 0) {
-            links = (PlayerLinks *)player->pointId;
+            links = (PlayerStation *)player->pointId;
             if (links != NULL) {
-                for (node = links->first; node != NULL; node = node->next) {
+                for (node = links->head; node != NULL; node = node->next) {
                     score += D_80074724;
                 }
             }
@@ -174,8 +174,8 @@ f32 aiScoreZero7928(void) {
 
 f32 aiScoreLinksPlayer0(void) {
     PlayerRecord *player;
-    PlayerLinks *links;
-    ScoreLink *node;
+    PlayerStation *links;
+    EffectKind15 *node;
     f32 score = 0.0f;
     CombatUnit *unit;
     u16 i;
@@ -188,9 +188,9 @@ f32 aiScoreLinksPlayer0(void) {
     if (index < playerGetCount()) {
         player = playerGetRecord(index);
         if (player->pointCount != 0) {
-            links = (PlayerLinks *)player->pointId;
+            links = (PlayerStation *)player->pointId;
             if (links != NULL) {
-                for (node = links->first; node != NULL; node = node->next) {
+                for (node = links->head; node != NULL; node = node->next) {
                     score += D_8007472C;
                 }
             }
@@ -218,8 +218,8 @@ f32 aiScoreLinksPlayer0(void) {
 
 f32 aiScoreLinksPlayer1(void) {
     PlayerRecord *player;
-    PlayerLinks *links;
-    ScoreLink *node;
+    PlayerStation *links;
+    EffectKind15 *node;
     f32 score = 0.0f;
     CombatUnit *unit;
     u16 i;
@@ -232,9 +232,9 @@ f32 aiScoreLinksPlayer1(void) {
     if (index < playerGetCount()) {
         player = playerGetRecord(index);
         if (player->pointCount != 0) {
-            links = (PlayerLinks *)player->pointId;
+            links = (PlayerStation *)player->pointId;
             if (links != NULL) {
-                for (node = links->first; node != NULL; node = node->next) {
+                for (node = links->head; node != NULL; node = node->next) {
                     score += D_80074734;
                 }
             }
@@ -262,8 +262,8 @@ f32 aiScoreLinksPlayer1(void) {
 
 f32 aiScoreLinksPlayer2(void) {
     PlayerRecord *player;
-    PlayerLinks *links;
-    ScoreLink *node;
+    PlayerStation *links;
+    EffectKind15 *node;
     f32 score = 0.0f;
     CombatUnit *unit;
     u16 i;
@@ -276,9 +276,9 @@ f32 aiScoreLinksPlayer2(void) {
     if (index < playerGetCount()) {
         player = playerGetRecord(index);
         if (player->pointCount != 0) {
-            links = (PlayerLinks *)player->pointId;
+            links = (PlayerStation *)player->pointId;
             if (links != NULL) {
-                for (node = links->first; node != NULL; node = node->next) {
+                for (node = links->head; node != NULL; node = node->next) {
                     score += D_8007473C;
                 }
             }
@@ -306,8 +306,8 @@ f32 aiScoreLinksPlayer2(void) {
 
 f32 aiScoreLinksPlayer3(void) {
     PlayerRecord *player;
-    PlayerLinks *links;
-    ScoreLink *node;
+    PlayerStation *links;
+    EffectKind15 *node;
     f32 score = 0.0f;
     CombatUnit *unit;
     u16 i;
@@ -320,9 +320,9 @@ f32 aiScoreLinksPlayer3(void) {
     if (index < playerGetCount()) {
         player = playerGetRecord(index);
         if (player->pointCount != 0) {
-            links = (PlayerLinks *)player->pointId;
+            links = (PlayerStation *)player->pointId;
             if (links != NULL) {
-                for (node = links->first; node != NULL; node = node->next) {
+                for (node = links->head; node != NULL; node = node->next) {
                     score += D_80074744;
                 }
             }
@@ -350,16 +350,16 @@ f32 aiScoreLinksPlayer3(void) {
 
 f32 scorePlayer0Points(void) {
     PlayerRecord *player;
-    PlayerLinks *links;
-    ScoreLink *node;
+    PlayerStation *links;
+    EffectKind15 *node;
     f32 score = 0.0f;
 
     if (0 < playerGetCount()) {
         player = playerGetRecord(0);
         if (player->pointCount != 0) {
-            links = (PlayerLinks *)player->pointId;
+            links = (PlayerStation *)player->pointId;
             if (links != NULL) {
-                for (node = links->first; node != NULL; node = node->next) {
+                for (node = links->head; node != NULL; node = node->next) {
                     score += D_8007474C;
                 }
             }
@@ -370,17 +370,17 @@ f32 scorePlayer0Points(void) {
 
 f32 scorePlayer1Points(void) {
     PlayerRecord *player;
-    PlayerLinks *links;
-    ScoreLink *node;
+    PlayerStation *links;
+    EffectKind15 *node;
     f32 score = 0.0f;
     s32 index = 1;
 
     if (index < playerGetCount()) {
         player = playerGetRecord(index);
         if (player->pointCount != 0) {
-            links = (PlayerLinks *)player->pointId;
+            links = (PlayerStation *)player->pointId;
             if (links != NULL) {
-                for (node = links->first; node != NULL; node = node->next) {
+                for (node = links->head; node != NULL; node = node->next) {
                     score += D_80074750;
                 }
             }
@@ -391,17 +391,17 @@ f32 scorePlayer1Points(void) {
 
 f32 scorePlayer2Points(void) {
     PlayerRecord *player;
-    PlayerLinks *links;
-    ScoreLink *node;
+    PlayerStation *links;
+    EffectKind15 *node;
     f32 score = 0.0f;
     s32 index = 2;
 
     if (index < playerGetCount()) {
         player = playerGetRecord(index);
         if (player->pointCount != 0) {
-            links = (PlayerLinks *)player->pointId;
+            links = (PlayerStation *)player->pointId;
             if (links != NULL) {
-                for (node = links->first; node != NULL; node = node->next) {
+                for (node = links->head; node != NULL; node = node->next) {
                     score += D_80074754;
                 }
             }
@@ -412,17 +412,17 @@ f32 scorePlayer2Points(void) {
 
 f32 scorePlayer3Points(void) {
     PlayerRecord *player;
-    PlayerLinks *links;
-    ScoreLink *node;
+    PlayerStation *links;
+    EffectKind15 *node;
     f32 score = 0.0f;
     s32 index = 3;
 
     if (index < playerGetCount()) {
         player = playerGetRecord(index);
         if (player->pointCount != 0) {
-            links = (PlayerLinks *)player->pointId;
+            links = (PlayerStation *)player->pointId;
             if (links != NULL) {
-                for (node = links->first; node != NULL; node = node->next) {
+                for (node = links->head; node != NULL; node = node->next) {
                     score += D_80074758;
                 }
             }

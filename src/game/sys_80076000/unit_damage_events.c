@@ -701,7 +701,7 @@ void contactUnitStopSounds(EffectKind00 *contact)
 
 #include "shared/bt_span_1000_code_8008b1f0.h"
 
-void unitReferenceGetPosition(UnitReference *reference, f32 position[3]) {
+void unitReferenceGetPosition(EffectKind00 *reference, f32 position[3]) {
     *(Vec3f *)position = *(Vec3f *)reference->unit->position;
 }
 #ifdef NON_MATCHING

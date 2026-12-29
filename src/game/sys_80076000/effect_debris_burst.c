@@ -571,8 +571,8 @@ INCLUDE_ASM("span_1000", effectSpawnModelDebrisAt);
 #include "shared/bt_span_1000_code_8008b1f0.h"
 #include "span_1000/code_8008f4ec.h"
 
-/* effectAllocate: types.abi.declared: reuse existing ALSound_s; propagated semantic conflicts remain named */
-/* spatialRecordInsert: types.abi.declared: reuse existing ALSound_s; propagated semantic conflicts remain named; types.abi.draft_words: complete O32 argument slots, including caller stack operands */
+/* effectAllocate: types.abi.declared: reuse existing C; propagated semantic conflicts remain named */
+/* spatialRecordInsert: types.abi.declared: reuse existing C; propagated semantic conflicts remain named; types.abi.draft_words: complete O32 argument slots, including caller stack operands */
 
 /* types.abi.stack_argument: spatialRecordInsert: stack16: all mapped call sites prove the operand */
 /* types.abi.stack_argument: spatialRecordInsert: stack20: all mapped call sites prove the operand */

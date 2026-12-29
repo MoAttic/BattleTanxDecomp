@@ -6,9 +6,10 @@
 f32 audioLfoStep(void *tap, s32 count);
 
 typedef struct DelayResampler {
-    u8 reserved00[0x14];
+    AudioFilter filter;
     void *state;
-    u8 reserved18[8];
+    f32 ratio;
+    s32 unity;
     f32 fraction;
     s32 flags;
 } DelayResampler;
@@ -26,7 +27,9 @@ typedef struct DelayTap {
 typedef struct DelayLine {
     AudioSource *input;
     void *(*pull)(struct DelayLine *, s32, s32, s32, Acmd *);
-    u8 reserved08[12];
+    s32 (*setFilterParameter)();
+    s16 inputOffset, outputOffset;
+    s32 type;
     u32 start, cursor;
     s32 length;
     DelayTap *taps;

@@ -2,25 +2,25 @@
 #include "sdk/voice_lists.h"
 #include "game/mapped_calls.h"
 
-void audioSetPriority(void *context, AudioParameter *parameter, u16 value) {
-    parameter->value = value;
+void audioSetPriority(void *context, AlVoice *voice, u16 value) {
+    voice->priority = value;
 }
 
-void audioScheduleVolume(AudioClock *clock, AudioParameter *parameter, s16 value, s32 duration) {
+void audioScheduleVolume(AlSynth *clock, AlVoice *voice, s16 value, s32 duration) {
     AudioUpdate *update;
     AudioSource *filter;
 
-    if (!parameter->voice) {
+    if (!voice->pvoice) {
         return;
     }
     update = (AudioUpdate *)audioAllocateUpdate();
     if (update) {
-        update->time = clock->time + parameter->voice->offset;
+        update->time = clock->paramSamples + voice->pvoice->offset;
         update->type = 11;
         update->data.value = value;
         update->duration = audioDurationToSamples(clock, duration);
         update->next = NULL;
-        filter = parameter->voice->filter;
+        filter = voice->pvoice->filter;
         filter->setParameter(filter, 3, update);
     }
 }

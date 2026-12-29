@@ -16,20 +16,20 @@
                   /* extern */
 
 void audioInitSynthDriver(void) {
-    Func79EFCArg_Shared80079EFC arg;
+    AlSeqpConfig config;
     s32 temp_v0;
 
-    arg.unk0 = 0x30;
-    arg.unk4 = 0x40;
-    arg.unk8 = 0x10;
-    arg.tail.values[0] = &D_80150340;
-    arg.tail.values[1] = 0;
-    arg.tail.values[2] = 0;
-    arg.tail.values[3] = 0;
-    arg.unk9 = 0;
+    config.maxVoices = 0x30;
+    config.maxEvents = 0x40;
+    config.maxChannels = 0x10;
+    config.heap = (AlHeap *)&D_80150340;
+    config.initOsc = 0;
+    config.updateOsc = 0;
+    config.stopOsc = 0;
+    config.debugFlags = 0;
     temp_v0 = audioHeapAllocate(0, 0, &D_80150340, 1, 0x88);
     D_80150350 = temp_v0;
-    seqPlayerInit(temp_v0, &arg);
+    seqPlayerInit(temp_v0, &config);
     D_80150354 = audioHeapAllocate(0, 0, &D_80150340, 1, 0x1C);
 }
 
@@ -85,7 +85,8 @@ s32 audioLoadBanksAndSequenceBuffer(void) {
 s32 audioInitBlockPool(void) {
     typedef struct AudioBlock {
         ListNode link;
-        u32 reserved[2];
+        s32 address;
+        u32 lastFrame;
         s32 buffer;
     } AudioBlock;
     s32 *head = &D_8015039C;

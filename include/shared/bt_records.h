@@ -23,7 +23,7 @@ struct FrameLists;
 struct ViewMatrix;
 struct FrameLists;
 struct FrameLists;
-struct SceneView;
+struct SceneCamera;
 struct EffectKind01;
 struct EffectKind02;
 struct EffectKind16;

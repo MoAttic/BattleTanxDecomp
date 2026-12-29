@@ -7,7 +7,6 @@
 
 #include "shared/bt_camera.h"
 
-struct SequenceContact;
 struct PulseEffect;
 struct OffsetEffect;
 struct EffectKind0A;
@@ -43,7 +42,7 @@ void sceneStartEffectFromRecord(EffectKind13 *arg0);
 void effectKind09Update(EffectKind09 *effect, s32 *result);
 extern void effectKind05Update();
 void effectSequenceReport(void *arg0, EffectContact *sender, u32 arg2, void *arg3, void *arg4);
-void sequenceContactDispatch(struct SequenceContact *contact, EffectContact *sender, u32 event, void *data, void *result);
+void sequenceContactDispatch(EffectKind09 *contact, EffectContact *sender, u32 event, void *data, void *result);
 int effectReleaseChild(EffectKind04 *, s32 *);
 extern void effectKind00Update();
 void unitContextReleaseSub(EffectKind00 *context);
@@ -56,7 +55,7 @@ void effectKind1BReport(EffectKind1B *arg0, s32 arg1, u32 arg2, s32 arg3, Positi
 int effectKind15Expire(EffectKind15 *, s32 *);
 void effectKind15Draw(EffectKind15 *node);
 void effectCheckStateAndReportB(s32 arg0, void *arg1, s32 arg2, s32 unused3, s32 *arg4);
-void unitReleaseEffectsForAllyB(EffectKind14 *arg0, HandlerSender *arg1, s32 arg2);
+void unitReleaseEffectsForAllyB(EffectKind14 *arg0, EffectKind00 *arg1, s32 arg2);
 void effectInhibitEventCheck(void *arg0, EffectKind00 *context, s32 inhibited, void *arg3, s32 *result);
 void stateCompleteResult(struct EffectKind0A *state, s32 *result);
 void aiUpdateFrame(void *arg0, s32 *arg1);
@@ -97,7 +96,7 @@ void effectKind2DDrawLine(EffectKind2D *line);
 extern void effectKind1CUpdate();
 void effectKind1DDraw(EffectKind1D *effect);
 void effectKind1DTick(EffectKind1D *effect, s32 *state);
-void effectKind1DHandleEvent(EffectKind1D *effect, HandlerSender *sender, u32 action, void *unused, EffectMessage *result);
+void effectKind1DHandleEvent(EffectKind1D *effect, EffectKind00 *sender, u32 action, void *unused, EffectMessage *result);
 void effectUpdateBarrage(void *arg, s32 *state);
 void videoInterpolateFadeColor(EffectKind20 *fade);
 void values80125D40Clear(void);

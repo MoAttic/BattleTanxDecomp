@@ -3,7 +3,7 @@
 
 #include <ultra64.h>
 
-struct ContactResult;
+struct SegmentHit;
 struct Scene;
 struct ViewMatrix;
 struct CombatUnit;
@@ -14,6 +14,6 @@ void sceneQueueModelPartsMasked(struct Scene *scene, s32 model, void *view, s32 
 s32 sceneQuadVisibleMask(struct Scene *scene, f32 (*quad)[2]);
 u8 sceneSphereVisibleMask(struct Scene *table, f32 x, f32 y, f32 radius);
 void unitClampValues3E0And3E4(struct CombatUnit *t, f32 x, f32 y);
-u8 spatialBodyCollidesAny(s32 id, struct ContactResult *results, s32 *count);
+u8 spatialBodyCollidesAny(s32 id, struct SegmentHit *results, s32 *count);
 
 #endif

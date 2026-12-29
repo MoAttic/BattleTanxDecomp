@@ -483,15 +483,7 @@ u8 spatialQueryBox(QueryBox *box, s32 mask, struct QueryResult **results, s32 *c
 }
 #ifdef NON_MATCHING
 
-typedef struct ContactResult {
-    s32 owner;
-    s32 value04;
-    s32 reserved08;
-    s32 value0C;
-    s32 reserved10[2];
-} ContactResult;
-
-u8 spatialBodyCollidesAny(s32 id, ContactResult *results, s32 *count) {
+u8 spatialBodyCollidesAny(s32 id, SegmentHit *results, s32 *count) {
     SpatialRecord *self, *other;
     s32 layer, slot, x, z, i, found = 0;
     s16 index;
@@ -533,14 +525,14 @@ u8 spatialBodyCollidesAny(s32 id, ContactResult *results, s32 *count) {
             }
             overlap = 1;
             if (other->owner) {
-                for (i = 0; i < found && results[i].owner != other->owner; i++) {
+                for (i = 0; i < found && results[i].object != other->owner; i++) {
                 }
                 if (i < found) {
                     continue;
                 }
             }
-            results[found].owner = other->owner;
-            results[found].value04 = results[found].value0C = 0;
+            results[found].object = other->owner;
+            results[found].x = results[found].z = 0;
             if (++found == 16) {
                 break;
             }
@@ -974,7 +966,7 @@ void areaBoxInit(AreaBox *box, s32 x, s32 y, s32 minA, s32 maxA, s32 minB, s32 m
 #include "shared/bt_span_1000_code_80091a60.h"
 #include "game/sys_80076000.h"
 
-struct Record;
+struct QueryBox;
 
 
 
@@ -984,10 +976,10 @@ struct Record;
    fields as shorts and the arguments as plain words. */
 
 
-void recordSetThree(Record *record, int a, int b, int c) {
-    record->unk2 = a;
-    record->unk4 = b;
-    record->unk10 = c;
+void recordSetThree(QueryBox *record, int a, int b, int c) {
+    record->x = a;
+    record->z = b;
+    record->heading = c;
 }
 
 void spatialRecordSetBounds(QueryRecord *record, s32 minZ, s32 maxZ, s32 minX, s32 maxX)

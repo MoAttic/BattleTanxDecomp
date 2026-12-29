@@ -21,23 +21,6 @@ typedef struct AudioFilter {
     s32 type;
 } AudioFilter;
 
-/* The filter that decodes a wave table. The names are those of the decoder state it hands to the RSP. */
-typedef struct LoadFilter {
-    AudioFilter filter;
-    s32 state;
-    s32 loopState;
-    ALADPCMloop *loop;
-    u32 loopStart, loopEnd;
-    void *table;
-    s32 bookSize;
-    s32 dma;
-    void *dmaState;
-    s32 sample;
-    s32 lastSample;
-    s32 first;
-    s32 memoryIn;
-} LoadFilter;
-
 /* The filter that applies volume and pan: the gains now, the rates they move by and the targets they reach. */
 typedef struct EnvelopeFilter {
     AudioFilter filter;
@@ -83,11 +66,6 @@ typedef struct AudioUpdate {
     s32 duration;
 } AudioUpdate;
 
-typedef struct AudioClock {
-    u8 reserved00[0x1C];
-    s32 time;
-} AudioClock;
-
 enum {
     MIX_LEFT = 0x440,
     MIX_RIGHT = 0x580,
@@ -95,23 +73,17 @@ enum {
     AUX_RIGHT = 0x800
 };
 
-typedef struct AudioParameter {
-    u8 reserved[8];
-    AudioVoice *voice;
-    u8 reserved0C[10];
-    s16 value;
-    u8 reserved18[2];
-    s16 parameter;
-} AudioParameter;
-
 typedef struct FilterState {
     void *input;
-    u8 reserved[16];
+    s32 (*pull)();
+    s32 (*setParameter)();
+    s16 inputOffset, outputOffset;
+    s32 type;
     void *output;
 } FilterState;
 
 typedef struct AudioBufferList {
-    u8 reserved[20];
+    AudioFilter filter;
     s32 count;
     u32 capacity;
     void **buffers;
