@@ -7,390 +7,123 @@
 #include "shared/bt_externs.h"
 #include "include_asm.h"
 
-#ifdef NON_MATCHING
 #include "game/vehicle_data.h"
-s32 *controllerReadMirrored(u8);
-s32 controllerButtonsAllHeld(u8);
-s32 aiComputeUnitInput(void *, f32 *);
-s32 unitIsState2(void *);
+#include "game/navigation_calls.h"
+#include "game/object_calls.h"
+#include "span_1000/code_8008f4ec.h"
+#include "shared/bt_span_1000_code_80094704.h"
+#include "shared/bt_span_1000_code_800e21e4.h"
 
-void effectKind00Update(void *arg0, s32 *arg1) {
-    s32 sp10[4];
-    f32 sp20[3];
-    s8 sp2C;
-    s8 sp2D;
-    s8 sp2E;
-    s8 sp2F;
-    s8 sp30;
-    s8 sp31;
-    s32 *temp_v0;
-    s32 *var_s0;
-    PlayerRecord *temp_v0_2;
-    f32 var_f0;
-    f32 var_f0_2;
-    f32 var_f0_3;
-    f32 var_f0_4;
-    f32 var_f0_5;
-    f32 var_f0_6;
-    f32 var_f2;
-    f32 var_f2_2;
-    f32 var_f2_3;
-    f32 var_f2_4;
-    f32 var_f2_5;
-    s32 temp_a0_4;
-    s32 temp_a0_5;
-    s32 temp_a0_6;
-    s32 temp_a0_7;
-    s32 temp_a0_8;
-    s32 temp_a0_9;
-    s32 temp_v1;
-    s32 temp_v1_2;
-    s8 temp_v0_10;
-    s8 temp_v0_11;
-    s8 temp_v0_12;
-    s8 temp_v0_3;
-    s8 temp_v0_4;
-    s8 temp_v0_5;
-    s8 temp_v0_6;
-    s8 temp_v0_7;
-    s8 temp_v0_8;
-    s8 temp_v0_9;
-    s8 var_a0;
-    u32 temp_v1_3;
-    u32 temp_v1_4;
-    u32 temp_v1_5;
-    u32 temp_v1_6;
-    u32 temp_v1_7;
-    u8 temp_s3;
-    u8 var_a2;
-    void *temp_a0;
-    void *temp_a0_2;
-    void *temp_a0_3;
-    void *temp_s1;
+#define ABS(x) ((x) < 0 ? -(x) : (x))
 
-    temp_a0 = (*(void **)((u8 *)(arg0) + 0xC));
-    var_s0 = &sp10[0];
-    if ((*(u8 *)((u8 *)(temp_a0) + 1)) != 0) {
-        if ((*(u8 *)((u8 *)(arg0) + 0x11)) != 0) {
-            unitUpdateDriveDemo((*(void **)((u8 *)(arg0) + 0xC)), tableEntryOrNull8033B61C((s32) (*(u16 *)((u8 *)(arg0) + 0x12))));
-        } else if (unitIsState2(temp_a0) != 0) {
-            aiComputeUnitInput((*(void **)((u8 *)(arg0) + 0xC)), &sp20[0]);
-            temp_a0_2 = (*(void **)((u8 *)(arg0) + 0xC));
-            if ((*(s32 *)((u8 *)(temp_a0_2) + 0x18)) == 1) {
-                var_a2 = 1;
-                goto block_173;
-            }
-            var_a2 = 0;
-            if ((*(u16 *)((u8 *)(temp_a0_2) + 0x14)) & 4) {
-                unitUpdateDriveAuto(temp_a0_2, &sp20[0]);
-            } else {
-                goto block_173;
-            }
-        } else {
-            temp_s1 = playerGetRecord((u16) (*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xC))) + 4))) + 0x1C0;
-            temp_a0_3 = (*(void **)((u8 *)(arg0) + 0xC));
-            temp_s3 = playerGetRecord((u16) (*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xC))) + 4)))->locked;
-            if ((*(u8 *)((u8 *)(temp_a0_3) + 3)) == 0) {
-                goto block_18;
-            }
-            if (playerGetRecord((u16) (*(u8 *)((u8 *)(temp_a0_3) + 4)))->cameraAttached != 0) {
-                temp_v0 = controllerReadMirrored((*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xC))) + 4)));
-                var_s0 = temp_v0;
-                temp_a0_4 = (*(s32 *)((u8 *)(temp_v0) + 4));
-                if (((temp_a0_4 & 0x300) == 0x300) && ((*(s32 *)((u8 *)(var_s0) + 8)) & 0x800) && (temp_a0_4 & 0x400) && (controllerButtonsAllHeld((*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xC))) + 4))) & 0xFFFF)) {
-                    unitSpawnDebrisByType((*(void **)((u8 *)(arg0) + 0xC)));
-                    unitHandleKilled((*(void **)((u8 *)(arg0) + 0xC)), -1, 0);
-                    temp_v0_2 = playerGetRecord((u16) (*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xC))) + 4)));
-                    temp_v0_2->progressFlags |= 4;
-                    if (gameGetCurrentState()->mode == 9U) {
-                        playerAdjustTeamCounter((*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xC))) + 4)), -1);
-                    }
-                }
-            } else {
-block_18:
-                bzero(var_s0, 0x10);
-            }
-            if (D_80134E68 != 0) {
-                temp_v1 = (*(s32 *)((u8 *)(var_s0) + 4));
-                var_a0 = 0;
-                if ((temp_v1 & 0x2000) || (temp_v1 & (*(s32 *)((u8 *)(temp_s1) + 4))) || (temp_v1 & (*(s32 *)((u8 *)(temp_s1) + 8)))) {
-                    var_a0 = 1;
-                }
-                sp2C = var_a0;
-                temp_v1_2 = (*(s32 *)((u8 *)(var_s0) + 8));
-                if (!(temp_v1_2 & 0x2000) && !(temp_v1_2 & (*(s32 *)((u8 *)(temp_s1) + 4)))) {
-                    if (!(temp_v1_2 & (*(s32 *)((u8 *)(temp_s1) + 8)))) {
-                        sp2D = 0;
-                    } else {
-                        goto block_29;
-                    }
-                } else {
-block_29:
-                    sp2D = 1;
-                }
-            } else {
-                sp2C = ((*(s32 *)((u8 *)(var_s0) + 4)) & (*(s32 *)((u8 *)(temp_s1) + 0))) != 0;
-                sp2D = ((*(s32 *)((u8 *)(var_s0) + 8)) & (*(s32 *)((u8 *)(temp_s1) + 0))) != 0;
-            }
-            sp2E = ((*(s32 *)((u8 *)(var_s0) + 4)) & (*(s32 *)((u8 *)(temp_s1) + 4))) != 0;
-            sp2F = ((*(s32 *)((u8 *)(var_s0) + 8)) & (*(s32 *)((u8 *)(temp_s1) + 4))) != 0;
-            if ((*(u16 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xC))) + 0x14)) & 4) {
-                temp_v1_3 = (*(u32 *)((u8 *)(temp_s1) + 0x30));
-                switch (temp_v1_3) {
-                case 0x200000:
-                    temp_v0_3 = (*(s8 *)((u8 *)(var_s0) + 0));
-                    if (temp_v0_3 < 0) {
-                        if (3.0 < (f64) -temp_v0_3) {
-                            goto block_45;
-                        }
-                        goto block_54;
-                    }
-                    if (3.0 < (f64) temp_v0_3) {
-block_45:
-                        sp20[1] = (f32) (*(s8 *)((u8 *)(var_s0) + 0));
-                    } else {
-                    case 0x100000:
-block_54:
-                        sp20[1] = 0.0f;
-                    }
-                    break;
-                case 0x400000:
-                    temp_v0_4 = (*(s8 *)((u8 *)(var_s0) + 1));
-                    if (temp_v0_4 < 0) {
-                        if (3.0 < (f64) -temp_v0_4) {
-                            goto block_53;
-                        }
-                        goto block_54;
-                    }
-                    if (3.0 < (f64) temp_v0_4) {
-block_53:
-                        sp20[1] = (f32) (*(s8 *)((u8 *)(var_s0) + 1));
-                    } else {
-                        goto block_54;
-                    }
-                    break;
-                default:
-                    temp_a0_5 = (*(s32 *)((u8 *)(var_s0) + 4));
-                    var_f2 = 0.0f;
-                    if (temp_a0_5 & temp_v1_3) {
-                        var_f2 = 80.0f;
-                    }
-                    var_f0 = var_f2;
-                    if (temp_a0_5 & (*(s32 *)((u8 *)(temp_s1) + 0x34))) {
-                        var_f0 = var_f2 - 80.0f;
-                    }
-                    sp20[1] = var_f0;
-                    break;
-                }
-                temp_v1_4 = (*(u32 *)((u8 *)(temp_s1) + 0x38));
-                switch (temp_v1_4) {
-                case 0x200000:
-                    temp_v0_5 = (*(s8 *)((u8 *)(var_s0) + 0));
-                    if (temp_v0_5 < 0) {
-                        if (3.0 < (f64) -temp_v0_5) {
-                            goto block_73;
-                        }
-                        goto block_82;
-                    }
-                    if (3.0 < (f64) temp_v0_5) {
-block_73:
-                        var_f0_2 = (f32) (*(s8 *)((u8 *)(var_s0) + 0));
-                    } else {
-                    case 0x100000:
-block_82:
-                        var_f0_2 = 0.0f;
-                    }
-                    break;
-                case 0x400000:
-                    temp_v0_6 = (*(s8 *)((u8 *)(var_s0) + 1));
-                    if (temp_v0_6 < 0) {
-                        if (3.0 < (f64) -temp_v0_6) {
-                            goto block_81;
-                        }
-                        goto block_82;
-                    }
-                    if (3.0 < (f64) temp_v0_6) {
-block_81:
-                        var_f0_2 = (f32) (*(s8 *)((u8 *)(var_s0) + 1));
-                    } else {
-                        goto block_82;
-                    }
-                    break;
-                default:
-                    temp_a0_6 = (*(s32 *)((u8 *)(var_s0) + 4));
-                    var_f2_2 = 0.0f;
-                    if (temp_a0_6 & temp_v1_4) {
-                        var_f2_2 = 80.0f;
-                    }
-                    var_f0_2 = var_f2_2;
-                    if (temp_a0_6 & (*(s32 *)((u8 *)(temp_s1) + 0x3C))) {
-                        var_f0_2 = var_f2_2 - 80.0f;
-                    }
-                    break;
-                }
-                sp20[2] = -var_f0_2 / 80.0f;
-                sp30 = ((*(s32 *)((u8 *)(var_s0) + 4)) & (*(s32 *)((u8 *)(temp_s1) + 0x14))) != 0;
-                unitUpdateDriveAuto((*(void **)((u8 *)(arg0) + 0xC)), &sp20[0]);
-            } else {
-                temp_v1_5 = (*(u32 *)((u8 *)(temp_s1) + 0x20));
-                switch (temp_v1_5) {
-                case 0x200000:
-                    temp_v0_7 = (*(s8 *)((u8 *)(var_s0) + 0));
-                    if (temp_v0_7 < 0) {
-                        if (3.0 < (f64) -temp_v0_7) {
-                            goto block_101;
-                        }
-                        goto block_110;
-                    }
-                    if (3.0 < (f64) temp_v0_7) {
-block_101:
-                        sp20[0] = (f32) (*(s8 *)((u8 *)(var_s0) + 0));
-                    } else {
-                    case 0x100000:
-block_110:
-                        sp20[0] = 0.0f;
-                    }
-                    break;
-                case 0x400000:
-                    temp_v0_8 = (*(s8 *)((u8 *)(var_s0) + 1));
-                    if (temp_v0_8 < 0) {
-                        if (3.0 < (f64) -temp_v0_8) {
-                            goto block_109;
-                        }
-                        goto block_110;
-                    }
-                    if (3.0 < (f64) temp_v0_8) {
-block_109:
-                        sp20[0] = (f32) (*(s8 *)((u8 *)(var_s0) + 1));
-                    } else {
-                        goto block_110;
-                    }
-                    break;
-                default:
-                    temp_a0_7 = (*(s32 *)((u8 *)(var_s0) + 4));
-                    var_f2_3 = 0.0f;
-                    if (temp_a0_7 & temp_v1_5) {
-                        var_f2_3 = 80.0f;
-                    }
-                    var_f0_3 = var_f2_3;
-                    if (temp_a0_7 & (*(s32 *)((u8 *)(temp_s1) + 0x24))) {
-                        var_f0_3 = var_f2_3 - 80.0f;
-                    }
-                    sp20[0] = var_f0_3;
-                    break;
-                }
-                temp_v1_6 = (*(u32 *)((u8 *)(temp_s1) + 0x28));
-                switch (temp_v1_6) {
-                case 0x200000:
-                    temp_v0_9 = (*(s8 *)((u8 *)(var_s0) + 0));
-                    if (temp_v0_9 < 0) {
-                        if (3.0 < (f64) -temp_v0_9) {
-                            goto block_129;
-                        }
-                        goto block_138;
-                    }
-                    if (3.0 < (f64) temp_v0_9) {
-block_129:
-                        sp20[1] = (f32) (*(s8 *)((u8 *)(var_s0) + 0));
-                    } else {
-                    case 0x100000:
-block_138:
-                        sp20[1] = 0.0f;
-                    }
-                    break;
-                case 0x400000:
-                    temp_v0_10 = (*(s8 *)((u8 *)(var_s0) + 1));
-                    if (temp_v0_10 < 0) {
-                        if (3.0 < (f64) -temp_v0_10) {
-                            goto block_137;
-                        }
-                        goto block_138;
-                    }
-                    if (3.0 < (f64) temp_v0_10) {
-block_137:
-                        sp20[1] = (f32) (*(s8 *)((u8 *)(var_s0) + 1));
-                    } else {
-                        goto block_138;
-                    }
-                    break;
-                default:
-                    temp_a0_8 = (*(s32 *)((u8 *)(var_s0) + 4));
-                    var_f2_4 = 0.0f;
-                    if (temp_a0_8 & temp_v1_6) {
-                        var_f2_4 = 80.0f;
-                    }
-                    var_f0_4 = var_f2_4;
-                    if (temp_a0_8 & (*(s32 *)((u8 *)(temp_s1) + 0x2C))) {
-                        var_f0_4 = var_f2_4 - 80.0f;
-                    }
-                    sp20[1] = var_f0_4;
-                    break;
-                }
-                temp_v1_7 = (*(u32 *)((u8 *)(temp_s1) + 0x18));
-                switch (temp_v1_7) {
-                case 0x200000:
-                    temp_v0_11 = (*(s8 *)((u8 *)(var_s0) + 0));
-                    if (temp_v0_11 < 0) {
-                        if (3.0 < (f64) -temp_v0_11) {
-                            goto block_157;
-                        }
-                        goto block_166;
-                    }
-                    if (3.0 < (f64) temp_v0_11) {
-block_157:
-                        var_f0_5 = -(f32) (*(s8 *)((u8 *)(var_s0) + 0));
-                    } else {
-                    case 0x100000:
-block_166:
-                        var_f0_5 = -0.0f;
-                    }
-                    break;
-                case 0x400000:
-                    temp_v0_12 = (*(s8 *)((u8 *)(var_s0) + 1));
-                    if (temp_v0_12 < 0) {
-                        if (3.0 < (f64) -temp_v0_12) {
-                            goto block_165;
-                        }
-                        goto block_166;
-                    }
-                    if (3.0 < (f64) temp_v0_12) {
-block_165:
-                        var_f0_5 = -(f32) (*(s8 *)((u8 *)(var_s0) + 1));
-                    } else {
-                        goto block_166;
-                    }
-                    break;
-                default:
-                    temp_a0_9 = (*(s32 *)((u8 *)(var_s0) + 4));
-                    var_f2_5 = 0.0f;
-                    if (temp_a0_9 & temp_v1_7) {
-                        var_f2_5 = 80.0f;
-                    }
-                    var_f0_6 = var_f2_5;
-                    if (temp_a0_9 & (*(s32 *)((u8 *)(temp_s1) + 0x1C))) {
-                        var_f0_6 = var_f2_5 - 80.0f;
-                    }
-                    var_f0_5 = -var_f0_6;
-                    break;
-                }
-                sp20[2] = var_f0_5;
-                sp31 = ((*(s32 *)((u8 *)(var_s0) + 4)) & (*(s32 *)((u8 *)(temp_s1) + 0x40))) != 0;
-                var_a2 = temp_s3;
-block_173:
-                unitUpdateDriveControl((*(void **)((u8 *)(arg0) + 0xC)), &sp20[0], var_a2);
-            }
+/* How a direction of a control preset is steered: by the buttons it names, not at all, or by an axis of the stick. */
+enum { STEER_OFF = 0x100000, STEER_STICK_X = 0x200000, STEER_STICK_Y = 0x400000 };
+
+/**
+ * Reads one steering direction of a control preset.
+ * @param pad what the controller holds
+ * @param controls the words of the preset
+ * @param index the word with the button for one way or a STEER_ value, before the word with the button for the other way
+ * @return -80 to 80, and 0 within 3 of the middle of the stick
+ */
+static inline f32 unitReadSteering(ButtonState *pad, u32 *controls, s32 index) {
+    f32 steering;
+    u32 button = controls[index];
+
+    switch (button) {
+    case STEER_STICK_X:
+        if (ABS(pad->stickX) > 3.0) {
+            return pad->stickX;
         }
-        if ((*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xC))) + 1)) == 0) {
-            goto block_175;
+        return 0.0f;
+    case STEER_STICK_Y:
+        if (ABS(pad->stickY) > 3.0) {
+            return pad->stickY;
         }
-    } else {
-block_175:
-        *arg1 = 2;
+        return 0.0f;
+    case STEER_OFF:
+        return 0.0f;
+    default:
+        steering = 0.0f;
+        if (pad->buttons & button) {
+            steering = 80.0f;
+        }
+        if (pad->buttons & controls[index + 1]) {
+            steering -= 80.0f;
+        }
+        return steering;
     }
 }
-#else
-INCLUDE_ASM("span_1000", effectKind00Update);
-#endif
+
+/**
+ * Drives a unit for one frame: by the demo that plays, by its AI, or by the controller of its player.
+ * @param effect the effect of the unit
+ * @param state gets 2 when the unit is gone
+ */
+void effectKind00Update(EffectKind00 *effect, s32 *state) {
+    ButtonState idle;
+    DriveCommand command;
+    ButtonState *pad = &idle;
+    u32 *controls;
+    u8 locked;
+
+    if (effect->unit->visible) {
+        if (effect->fromPointTable) {
+            unitUpdateDriveDemo(effect->unit, tableEntryOrNull8033B61C(effect->pointIndex));
+        } else if (unitIsState2(effect->unit)) {
+            aiComputeUnitInput(effect->unit, &command);
+            if (effect->unit->kind == 1) {
+                unitUpdateDriveControl(effect->unit, &command, 1);
+            } else if (effect->unit->flags & 4) {
+                unitUpdateDriveAuto(effect->unit, &command);
+            } else {
+                unitUpdateDriveControl(effect->unit, &command, 0);
+            }
+        } else {
+            controls = playerGetRecord(effect->unit->player)->controlFlags;
+            locked = playerGetRecord(effect->unit->player)->locked;
+            if (effect->unit->primary && playerGetRecord(effect->unit->player)->cameraAttached) {
+                pad = controllerReadMirrored(effect->unit->player);
+                if ((pad->buttons & 0x300) == 0x300 && (pad->pressed & 0x800) && (pad->buttons & 0x400)
+                    && (u16)controllerButtonsAllHeld(effect->unit->player)) {
+                    unitSpawnDebrisByType(effect->unit);
+                    unitHandleKilled(effect->unit, -1, 0);
+                    playerGetRecord(effect->unit->player)->progressFlags |= 4;
+                    if (gameGetCurrentState()->mode == 9) {
+                        playerAdjustTeamCounter(effect->unit->player, -1);
+                    }
+                }
+            } else {
+                bzero(pad, sizeof(ButtonState));
+            }
+            if (D_80134E68) {
+                command.fireMain = (pad->buttons & 0x2000) || (pad->buttons & controls[1]) || (pad->buttons & controls[2]);
+                command.mainPressed = (pad->pressed & 0x2000) || (pad->pressed & controls[1]) || (pad->pressed & controls[2]);
+            } else {
+                command.fireMain = (pad->buttons & controls[0]) != 0;
+                command.mainPressed = (pad->pressed & controls[0]) != 0;
+            }
+            command.fireSpecial = (pad->buttons & controls[1]) != 0;
+            command.specialPressed = (pad->pressed & controls[1]) != 0;
+            if (effect->unit->flags & 4) {
+                command.turn = unitReadSteering(pad, controls, 12);
+                command.turretTurn = -unitReadSteering(pad, controls, 14) / 80.0f;
+                command.leaveRail = (pad->buttons & controls[5]) != 0;
+                unitUpdateDriveAuto(effect->unit, &command);
+            } else {
+                command.drive = unitReadSteering(pad, controls, 8);
+                command.turn = unitReadSteering(pad, controls, 10);
+                command.turretTurn = -unitReadSteering(pad, controls, 6);
+                command.holdHull = (pad->buttons & controls[16]) != 0;
+                unitUpdateDriveControl(effect->unit, &command, locked);
+            }
+        }
+        if (effect->unit->visible) {
+            return;
+        }
+    }
+    *state = 2;
+}
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 #include "shared/bt_records.h"
@@ -747,8 +480,14 @@ void effectBroadcastRadius(void *sender, PointZX *center, f32 radius, f32 damage
         }
     }
 }
-#ifdef NON_MATCHING
-static inline void spawnRequestSet(SpawnRequest *request, u16 player, PlacementSpot *spot, s32 kind) {
+/**
+ * Fills the request to put a unit on the ground at one place.
+ * @param request the request to fill
+ * @param player the player the unit belongs to
+ * @param spot the place
+ * @param kind the kind of the unit
+ */
+static inline void spawnRequestSet(SpawnRequest *request, s32 player, PlacementSpot *spot, s32 kind) {
     request->selected = 0;
     request->player = player;
     request->x = spot->x;
@@ -761,7 +500,17 @@ static inline void spawnRequestSet(SpawnRequest *request, u16 player, PlacementS
     request->unitKind = kind;
 }
 
-void unitSpawnDeathEffect(s16 id, u16 player, PlacementSpot *spot, s32 kind, u8 role, u8 held, u8 silent) {
+/**
+ * Puts a unit back into the game at a place.
+ * @param id the unit
+ * @param player the player it belongs to
+ * @param spot the place
+ * @param kind the kind of the unit
+ * @param role the role it starts with
+ * @param held 1 for a unit a mission holds
+ * @param silent 1 to start it protected
+ */
+void unitSpawnDeathEffect(s16 id, s32 player, PlacementSpot *spot, s32 kind, u8 role, u8 held, u8 silent) {
     SpawnOrder order;
     s32 flags;
 
@@ -775,6 +524,3 @@ void unitSpawnDeathEffect(s16 id, u16 player, PlacementSpot *spot, s32 kind, u8 
     order.role = role;
     unitSpawnDeathEffectSlot(id, &order);
 }
-#else
-INCLUDE_ASM("span_1000", unitSpawnDeathEffect);
-#endif

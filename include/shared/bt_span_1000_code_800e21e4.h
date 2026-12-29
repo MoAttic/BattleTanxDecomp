@@ -33,7 +33,12 @@ typedef struct DriveCommand {
     f32 drive;
     f32 turn;
     f32 turretTurn;
-    s8 buttons[5];
+    u8 fireMain;
+    u8 mainPressed;
+    u8 fireSpecial;
+    u8 specialPressed;
+    u8 leaveRail;
+    u8 holdHull; /* off a rail: the hull stays when the turret turns */
 } DriveCommand;
 #include "shared/bt_unit.h"
 #endif

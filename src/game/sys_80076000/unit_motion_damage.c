@@ -1039,24 +1039,11 @@ void unitStopSoundShowMessage(CombatUnit *unit)
 #ifdef NON_MATCHING
 #include "game/vehicle_data.h"
 #include "shared/bt_span_1000_code_800e3bc0.h"
-
-typedef struct DriveInput {
-    f32 drive;
-    f32 turn;
-    f32 turretTurn;
-    u8 fireMain;
-    u8 mainPressed;
-    u8 fireSpecial;
-    u8 specialPressed;
-    u8 leaveRail;
-    u8 holdHull;
-} DriveInput;
+#include "shared/bt_span_1000_code_800e21e4.h"
 
 #define ANGLE_UNITS(degrees) ((u16)(u32)((degrees) * 182.04445f))
 
-s32 unitUpdateDriveAuto(void *self, f32 *rawInput) {
-    CombatUnit *unit = self;
-    DriveInput *input = (DriveInput *)rawInput;
+s32 unitUpdateDriveAuto(CombatUnit *unit, DriveCommand *input) {
     SegmentHit hits[35];
     HitReport probe;
     s32 hitCount;
@@ -1347,9 +1334,7 @@ s32 unitUpdateDriveAuto(void *self, f32 *rawInput) {
 #define UNIT_F32(unit, offset) (*(f32 *)((u8 *)(unit) + (offset)))
 #define UNIT_S32(unit, offset) (*(s32 *)((u8 *)(unit) + (offset)))
 
-s32 unitUpdateDriveControl(void *self, f32 *rawInput, u8 mode) {
-    CombatUnit *unit = self;
-    DriveInput *input = (DriveInput *)rawInput;
+s32 unitUpdateDriveControl(CombatUnit *unit, DriveCommand *input, u8 mode) {
     SegmentHit hits[32];
     HitReport probe;
     HitReport contactProbe;

@@ -24,11 +24,11 @@ inline void driveCommandClear(s32 unused, DriveCommand *command)
     command->drive = 0.0f;
     command->turn = 0.0f;
     command->turretTurn = 0.0f;
-    command->buttons[0] = 0;
-    command->buttons[1] = 0;
-    command->buttons[2] = 0;
-    command->buttons[3] = 0;
-    command->buttons[4] = 0;
+    command->fireMain = 0;
+    command->mainPressed = 0;
+    command->fireSpecial = 0;
+    command->specialPressed = 0;
+    command->leaveRail = 0;
 }
 
 void unitComputeDriveSteering(CombatUnit *unit, DriveCommand *out, void *target) {

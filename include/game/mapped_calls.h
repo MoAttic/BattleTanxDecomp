@@ -110,7 +110,7 @@ void sequenceDamageHandleEvent(void *, struct EffectContact *, void *, s32 *);
 s32 quadContainsPoint(f32 *arg0, f32 *arg1);
 void unitHandleKilled();
 struct PlacementSpot;
-void unitSpawnDeathEffect(s16 id, u16 player, struct PlacementSpot *spot, s32 kind, u8 role, u8 held, u8 silent);
+void unitSpawnDeathEffect(s16 id, s32 player, struct PlacementSpot *spot, s32 kind, u8 role, u8 held, u8 silent);
 s32 unitRouteSelectNextA(s16 *arg0);
 s32 unitRouteSelectNextB();
 void playerRecordAddScore();

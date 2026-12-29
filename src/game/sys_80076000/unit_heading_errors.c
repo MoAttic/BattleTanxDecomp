@@ -178,10 +178,10 @@ void aiProbeObstacleRays(CombatUnit *unit, DriveCommand *out, void *target) {
             primary = 1;
             secondary = 0;
         }
-        out->buttons[0] = primary;
-        out->buttons[1] = primary;
-        out->buttons[2] = secondary;
-        out->buttons[3] = secondary;
+        out->fireMain = primary;
+        out->mainPressed = primary;
+        out->fireSpecial = secondary;
+        out->specialPressed = secondary;
         if (!waiting && (secondary | primary)) {
             unit->obstacleTick = gameGetTick();
         }

@@ -15,16 +15,15 @@ extern f32 D_auto_80125F24[3]; /* mass */
 extern s32 D_80125FA0;
 extern struct NavigationMesh *D_80135834;
 extern s32 D_801B4AA8;
-extern f64 D_800728B0;
-extern f64 D_80072908;
 extern s32 D_auto_801B4AD4;
 extern f32 D_80125F94[];
 extern f32 D_802D8150;
 extern f32 D_802D8154;
 
-s32 unitUpdateDriveControl(void *unit, f32 *input, u8 mode);
-s32 unitUpdateDriveAuto(void *unit, f32 *input);
+struct DriveCommand;
 struct CombatUnit;
+s32 unitUpdateDriveControl(struct CombatUnit *unit, struct DriveCommand *input, u8 locked);
+s32 unitUpdateDriveAuto(struct CombatUnit *unit, struct DriveCommand *input);
 u16 unitHeadingFromMotionVector(struct CombatUnit *unit, Kinematics *motion);
 void unitHandleContactWithEffect(struct CombatUnit *unit, void *object, s32 kind, f32 *point);
 
