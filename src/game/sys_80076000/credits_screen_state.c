@@ -18,45 +18,26 @@ void menuValuesReset800C0880(void) {
 #include "shared/bt_menu_render.h"
 #include "game/menu_transitions.h"
 
-#ifdef NON_MATCHING
 #include "game/world_calls.h"
 
+/* Read the picture of a credits page from the cartridge and unpack it. */
+#define CREDITS_LOAD_PICTURE(start, end) \
+    size = (u8 *)(end) - (u8 *)(start); \
+    cartDmaRead((u8 *)(start), D_803DA800, size); \
+    arithDecompressBlock(size, D_803DA800, 0x3A980U, D_803275F4)
+
 /**
- * Read a part of the cartridge into memory.
- * @param start where it begins
- * @param end where it ends
- * @param dst where it goes
- * @return its size
+ * Load the picture of the credits page that comes next and set the times at which it fades in, moves and leaves.
  */
-static inline s32 loadRomSpan(u8 *start, u8 *end, u8 *dst) {
-    s32 size = end - start;
-
-    cartDmaRead(start, dst, size);
-    return size;
-}
-
 void creditsScreenUpdateState(void) {
     s32 size;
-    u8 *start, *end;
-    u64 temp_ret_10;
-    u64 temp_ret_12;
-    u64 temp_ret_14;
-    u64 temp_ret_2;
-    u64 temp_ret_4;
-    u64 temp_ret_6;
-    u64 temp_ret_8;
+    u64 leaveTime;
 
-    if ((u8) D_80327D40 >= 5U) {
-        end = (u8 *)D_B0596EA0;
-        start = (u8 *)&D_auto_B058AE00;
-        size = end - start;
+    if ((u8)D_80327D40 >= 5) {
+        CREDITS_LOAD_PICTURE(&D_auto_B058AE00, D_B0596EA0);
     } else {
-        end = (u8 *)&D_auto_B058AE00;
-        start = (u8 *)&D_auto_B056FDB0;
-        size = end - start;
+        CREDITS_LOAD_PICTURE(&D_auto_B056FDB0, &D_auto_B058AE00);
     }
-    cartDmaRead(start, D_803DA800, size);
-    arithDecompressBlock(size, D_803DA800, 0x3A980U, D_803275F4);
     fontInitTable(1U);
     D_80327E31 = 0;
     D_80327E30 = 0;
@@ -75,11 +56,11 @@ void creditsScreenUpdateState(void) {
         D_auto_80327DF0 = osGetTime() * 1000000ULL / D_80145DA0 + 0xB71B00ULL;
         D_auto_80327DF8 = osGetTime() * 1000000ULL / D_80145DA0;
         D_auto_80327E00 = osGetTime() * 1000000ULL / D_80145DA0 + 0x3D0900ULL;
-        temp_ret_14 = osGetTime() * 1000000ULL / D_80145DA0;
+        leaveTime = osGetTime() * 1000000ULL / D_80145DA0;
         D_auto_80327E16 = 0;
         D_auto_80327E15 = 0;
-        temp_ret_14 += 0x7A1200ULL;
-        D_auto_80327E08 = temp_ret_14;
+        leaveTime += 0x7A1200ULL;
+        D_auto_80327E08 = leaveTime;
         D_auto_80327E14 = 0xFF;
         D_auto_80327E19 = 1;
         D_auto_80327E18 = 1;
@@ -89,9 +70,6 @@ void creditsScreenUpdateState(void) {
     }
     D_80132EF0 = 1;
 }
-#else
-INCLUDE_ASM("span_1000", creditsScreenUpdateState);
-#endif
 
 void creditsScreenDrawState1(void) {
     u32 base;

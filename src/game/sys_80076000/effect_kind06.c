@@ -82,13 +82,25 @@ typedef struct Kind06Effect {
     u8 flags;
 } Kind06Effect;
 
-#ifdef NON_MATCHING
 u16 angleFromRadiansShifted(f32);
 #include "game/contact_data.h"
 #include "shared/bt_span_1000_code_8008f248.h"
 
 /* The answer of a thing that does not answer. */
 static const EffectReply noReply = {1, 0, 0, 0};
+
+/**
+ * Put a scene object where a falling effect lies, turned as the effect.
+ * @param object the object
+ * @param effect the effect
+ */
+static inline void objectTurn(SceneObject *object, Kind06Effect *effect) {
+    f32 matrix[4][4];
+
+    matrixIdentity(matrix);
+    matrixSetYRotationScaled(matrix, effect->x, effect->z, effect->heading);
+    matrixPackFixed(matrix, (s32 *)object->transform);
+}
 
 void effectKind06Update(EffectHeader *header, s32 *state) {
     Kind06Effect *effect = (Kind06Effect *)header;
@@ -128,7 +140,11 @@ void effectKind06Update(EffectHeader *header, s32 *state) {
                     } else {
                         angle = angleFromRadiansLookup(hit.normalZ);
                     }
-                    effect->turn = (u16)((effect->heading - (s32)(angle | 0xFFFF0000)) % 0x10000) <= 0x8000 ? 2 : 1;
+                    if ((u16)((effect->heading - (s32)(angle | 0xFFFF0000)) % 0x10000) <= 0x8000) {
+                        effect->turn = 2;
+                    } else {
+                        effect->turn = 1;
+                    }
                 }
                 heading = effect->heading;
                 effect->heading = effect->turn == 1 ? heading + 0x400 : heading - 0x400;
@@ -182,22 +198,16 @@ void effectKind06Update(EffectHeader *header, s32 *state) {
         scene = sceneGet();
         object = &scene->objects[effect->object];
         if (object->alternateModel != -1) {
-            f32 matrix[4][4];
             SceneModelRange *range = &scene->objectModels[object->alternateModel];
             u16 first = range->first;
 
             object->model = effect->flags & 1 ? first + 3 : first + 1;
-            matrixIdentity(matrix);
-            matrixSetYRotationScaled(matrix, effect->x, effect->z, effect->heading);
-            matrixPackFixed(matrix, (s32 *)object->transform);
+            objectTurn(object, effect);
         }
         *state = 2;
         ((Scene *)sceneGet())->objects[effect->object].flags |= 0xF0;
     }
 }
-#else
-INCLUDE_ASM("span_1000", effectKind06Update);
-#endif
 
 /**
  * Place a destructible prop effect on a scene object.
@@ -252,9 +262,9 @@ void effectKind06EventHit(Kind06Effect *effect, EffectContact *hit, HitReport *i
     if (hit->header.kind == 0) {
         health = effect->health;
         if (health != 0) {
-            damage = hit->unit->speed * D_80074C20;
+            damage = hit->unit->speed * 10.0f;
             next = health - 1;
-            if (D_auto_80074C24 < damage) {
+            if (1.0f < damage) {
                 next = health - (s16)(s32)damage;
             }
             if ((effect->health = next & (~(s16)next >> 31)) == 0) {

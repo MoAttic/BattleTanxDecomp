@@ -803,20 +803,35 @@ void objectReportValues(EffectKind1B *object, s32 arg1, s32 arg2, PositionReport
     report->x = object->point.x;
     report->z = object->point.z;
 }
-#ifdef NON_MATCHING
 #include "shared/bt_span_1000_code_800f29f0.h"
 
 
-static void effectPlayImpact(EffectKind1B *effect, f32 dx, f32 dz) {
-    f32 position[3];
-    u16 angle = 0;
-
-    if (dx != 0.0f || dz != 0.0f) {
-        angle = angleFromRadiansLookup(-dz / sqrtf(dx * dx + dz * dz));
-        if (dx > 0.0f) {
-            angle = -angle;
+/**
+ * The heading that points against a ground offset, or 0 for no offset.
+ * @param dx the offset along x
+ * @param dz the offset along z
+ * @return the heading in 1/65536 turns
+ */
+static inline s32 headingFromDelta(f32 dx, f32 dz) {
+    if ((dx != 0.0f) | (dz != 0.0f)) {
+        if (-dx < 0.0f) {
+            return -angleFromRadiansLookup(-dz / sqrtf(dx * dx + dz * dz));
         }
+        return angleFromRadiansLookup(-dz / sqrtf(dx * dx + dz * dz));
     }
+    return 0;
+}
+
+/**
+ * Throw the pieces of a turret away from what hit it.
+ * @param effect the turret
+ * @param dx the way to the hit along x
+ * @param dz the way to the hit along z
+ */
+static inline void effectPlayImpact(EffectKind1B *effect, f32 dx, f32 dz) {
+    f32 position[3];
+    s32 angle = headingFromDelta(dx, dz);
+
     position[0] = effect->point.x;
     position[1] = 0.0f;
     position[2] = effect->point.z;
@@ -824,15 +839,24 @@ static void effectPlayImpact(EffectKind1B *effect, f32 dx, f32 dz) {
                   effect->heading, 0, angle, playerGetRecord(effect->player)->soundClass);
 }
 
+/**
+ * Damage a turret by a blast near it, the more the nearer, and blow it up when nothing is left of it.
+ * @param effect the turret
+ * @param unused not read
+ * @param input the point of the blast
+ * @param flags not read
+ */
 void effectKind1BApplyPointDamage(EffectKind1B *effect, s32 unused, s32 input, s32 flags) {
     PointZX *point = (PointZX *)input;
     f32 dx = point->x - effect->point.x;
     f32 dz = point->z - effect->point.z;
     f32 distance = sqrtf(dx * dx + dz * dz);
-    s32 damage = 50;
+    s32 damage;
 
-    if (distance <= D_80072D88) {
-        damage += (s32)((D_auto_80072D8C - distance / D_80072D88) * D_auto_80072D90);
+    if (distance > 4000.0f) {
+        damage = 50;
+    } else {
+        damage = (s32)((1.0f - distance / 4000.0f) * 50.0f) + 50;
     }
     effect->remaining -= damage;
     if (effect->remaining <= 0) {
@@ -841,6 +865,12 @@ void effectKind1BApplyPointDamage(EffectKind1B *effect, s32 unused, s32 input, s
     }
 }
 
+/**
+ * Damage a turret by a blast report, and blow it up when nothing is left of it.
+ * @param effect the turret
+ * @param unused not read
+ * @param input the report
+ */
 void effectKind1BApplyImpact(EffectKind1B *effect, s32 unused, s32 input) {
     BlastReport *impact = (BlastReport *)input;
 
@@ -850,10 +880,6 @@ void effectKind1BApplyImpact(EffectKind1B *effect, s32 unused, s32 input) {
         effectPlayImpact(effect, impact->center.x - effect->point.x, impact->center.z - effect->point.z);
     }
 }
-#else
-INCLUDE_ASM("span_1000", effectKind1BApplyPointDamage);
-INCLUDE_ASM("span_1000", effectKind1BApplyImpact);
-#endif
 
 void effectKind1BExplode(EffectKind1B *effect) {
     f32 position[3];
@@ -864,7 +890,7 @@ void effectKind1BExplode(EffectKind1B *effect) {
     position[1] = 0.0f;
     position[2] = effect->point.z;
     effectSpawnKind26((Vec3f *)position, 5);
-    effectSpawnKind08(position, &velocity, 0, effect->heading, 0, D_80072D94,
+    effectSpawnKind08(position, &velocity, 0, effect->heading, 0, 1.5f,
                   D_80125FB0[effect->sizeIndex], 1, D_80126038[effect->sizeIndex],
                   playerGetRecord(effect->player)->soundClass);
     effect->state |= 0x11;

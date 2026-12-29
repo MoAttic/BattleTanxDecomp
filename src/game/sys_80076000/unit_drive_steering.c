@@ -88,7 +88,6 @@ void unitComputeDriveSteering(CombatUnit *unit, DriveCommand *out, void *target)
     }
 }
 
-INCLUDE_RODATA("span_1000", D_80074628);
 INCLUDE_RODATA("span_1000", D_80074638);
 INCLUDE_RODATA("span_1000", D_8007463C);
 INCLUDE_DATA("span_1000", D_80074644);
@@ -483,7 +482,6 @@ void followSelectionUpdate(void *data) {
 }
 
 #ifdef NON_MATCHING
-
 void followSelectionInit(void *data, s32 index, s32 sourceId) {
     FollowSelection *selection = data;
     CombatUnit *unit = unitGetRecord((s16)index);
@@ -496,6 +494,9 @@ void followSelectionInit(void *data, s32 index, s32 sourceId) {
     followSelectionUpdate(selection);
     aiUnitRunPathStep(unit);
 }
+#else
+INCLUDE_ASM("span_1000", followSelectionInit);
+#endif
 
 void *aiFindNearestPlayerUnit(s32 arg0, PointZX *out, s32 arg2) {
     PointZX from, center, delta;
@@ -506,8 +507,11 @@ void *aiFindNearestPlayerUnit(s32 arg0, PointZX *out, s32 arg2) {
     s32 i;
 
     if ((u16)arg0 != 0xFF) {
-        player = playerGetRecord((u16)arg0);
-        if (player->pointCount == 0) {
+        do {
+            player = playerGetRecord((u16)arg0);
+            if (player->pointCount != 0) {
+                break;
+            }
             team = &D_8033A980[player->team];
             for (i = 0; (u16)i < team->own.entityCount; i++) {
                 player = playerGetRecord((u16)team->own.entityIds[(u16)i]);
@@ -515,19 +519,16 @@ void *aiFindNearestPlayerUnit(s32 arg0, PointZX *out, s32 arg2) {
                     break;
                 }
             }
-        }
+        } while (0);
         if (player->pointCount != 0) {
             station = (PlayerStation *)player->pointId;
         }
     }
     if (station == NULL) {
-        if (out == NULL) {
-            return station;
+        if (out != NULL) {
+            out->x = out->z = 0.0f;
         }
-        out->x = out->z = 0.0f;
-        return station;
-    }
-    if (out != NULL) {
+    } else if (out != NULL) {
         if (station->wallsBroken >= 2 || arg2 == 0) {
             EffectKind15 *head = station->head;
 
@@ -554,10 +555,6 @@ void *aiFindNearestPlayerUnit(s32 arg0, PointZX *out, s32 arg2) {
     }
     return station;
 }
-#else
-INCLUDE_ASM("span_1000", followSelectionInit);
-INCLUDE_ASM("span_1000", aiFindNearestPlayerUnit);
-#endif
 
 s32 unitSelectionInit(void *arg0, s16 arg1, u16 arg2, s32 arg3) {
     TargetSelection *arg0Record = arg0;

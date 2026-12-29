@@ -175,6 +175,7 @@ void unitInitAiState(s16 id, s32 engaged, s8 role) {
     UnitAi *ai = (UnitAi *)&unit->selection;
     PlayerRecord *player = playerGetRecord(unit->player);
     s32 tick;
+    f32 base;
     u16 i;
 
     unit->mode = 3;
@@ -190,8 +191,10 @@ void unitInitAiState(s16 id, s32 engaged, s8 role) {
     for (i = 0; i < 10; i++) {
         ai->aiParams[i] = 0.0f;
     }
-    ai->aiParams[0] = player->aggressiveness * 0.6f + randomFloatAveraged() * 0.4f;
-    ai->aiParams[1] = player->intelligence * 0.6f + randomFloatAveraged() * 0.4f;
+    base = player->aggressiveness;
+    ai->aiParams[0] = base * 0.6f + randomFloatAveraged() * 0.4f;
+    base = player->intelligence;
+    ai->aiParams[1] = base * 0.6f + randomFloatAveraged() * 0.4f;
     historyInitBuffer((struct InlineBuffer *)ai->path);
     searchResultReset(&ai->route);
     point.x = unit->position[0];
@@ -204,10 +207,12 @@ void unitInitAiState(s16 id, s32 engaged, s8 role) {
     ai->alwaysZero = 0;
     ai->selectionActive = 1;
     if (unit->flags & 4) {
+        PlayerRecord *driver;
+
         ai->role = 0;
-        player = playerGetRecord(unit->player);
+        driver = playerGetRecord(unit->player);
         unitComputeHeadingErrors(unit, &unit->railX, NULL, &delta, 0);
-        player->facesRailEnd = delta <= 0x7FFF;
+        driver->facesRailEnd = delta <= 0x7FFF;
     } else {
         ai->role = role;
     }

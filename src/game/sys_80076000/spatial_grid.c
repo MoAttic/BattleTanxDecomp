@@ -770,8 +770,10 @@ s32 spatialRayCast(f32 *start, f32 *end, s32 mask, SpatialHit *hit, s32 ignore) 
             dz = stepZ;
         }
     }
-    x = (s32)(start[1] + dx / 2.0f) + D_803B8238;
-    z = (s32)(start[0] + dz / 2.0f) + D_803B823C;
+    sx = dx / 2.0f;
+    sz = dz / 2.0f;
+    x = (s32)(start[1] + sx) + D_803B8238;
+    z = (s32)(start[0] + sz) + D_803B823C;
     for (i = 0; i <= steps; i++) {
         for (layer = 0; layer < 5; layer++) {
             if (layer < 4) {
@@ -789,7 +791,7 @@ s32 spatialRayCast(f32 *start, f32 *end, s32 mask, SpatialHit *hit, s32 ignore) 
             }
             while (id != -1) {
                 other = &D_803B8248[id];
-                if ((other->mode & wanted) && other->owner != ignore) {
+                if ((wanted & other->mode) && other->owner != ignore) {
                     if ((u8)spatialRayCastBoxSweep(start, end, &other->body, point, normal)) {
                         sx = startX - point[1];
                         sz = startZ - point[0];

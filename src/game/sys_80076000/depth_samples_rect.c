@@ -1,10 +1,32 @@
 #include "include_asm.h"
 
-#ifdef NON_MATCHING
 #include <ultra64.h>
 
 #include "game/depth_samples.h"
 
+/**
+ * Keep a depth in a sample when it is nearer than what stands there.
+ * @param sample the sample
+ * @param depth the depth
+ * @param owner who is seen there
+ */
+static inline void depthSampleWrite(DepthSample *sample, s32 depth, s32 owner) {
+    if (depth < sample->depth) {
+        sample->depth = depth;
+        sample->owner = owner;
+    }
+}
+
+/**
+ * Draw a wall into the depth samples of a view, column by column.
+ * @param left the first column
+ * @param z0 the depth there
+ * @param right the last column
+ * @param z1 the depth there
+ * @param rows how many rows it covers
+ * @param owner who is seen there
+ * @param view the view
+ */
 void depthSamplesWriteRect(s32 left, s32 z0, s32 right, s32 z1, s32 rows, s32 owner, s32 view) {
     s32 owners[2][3];
     s32 width = right - left;
@@ -14,10 +36,7 @@ void depthSamplesWriteRect(s32 left, s32 z0, s32 right, s32 z1, s32 rows, s32 ow
 
     if (width == 0) {
         for (i = 0; i < rows; i++) {
-            if (z0 < D_802D5BC0[view][i][left].depth) {
-                D_802D5BC0[view][i][left].depth = z0;
-                D_802D5BC0[view][i][left].owner = owner;
-            }
+            depthSampleWrite(&D_802D5BC0[view][i][left], z0, owner);
         }
         return;
     }
@@ -52,13 +71,7 @@ void depthSamplesWriteRect(s32 left, s32 z0, s32 right, s32 z1, s32 rows, s32 ow
     for (x = left + 1; x <= right - 1; x++) {
         depth = z0 + (x - left) * (z1 - z0) / width;
         for (i = 0; i < rows; i++) {
-            if (depth < D_802D5BC0[view][i][x].depth) {
-                D_802D5BC0[view][i][x].depth = depth;
-                D_802D5BC0[view][i][x].owner = owner;
-            }
+            depthSampleWrite(&D_802D5BC0[view][i][x], depth, owner);
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", depthSamplesWriteRect);
-#endif

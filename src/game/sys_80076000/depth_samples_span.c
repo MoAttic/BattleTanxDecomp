@@ -187,36 +187,45 @@ next_slot:;
     return count;
 }
 
-#ifdef NON_MATCHING
+/**
+ * Whether a wall shows in a view: whether some part of it is nearer than what a row of depth samples holds. A narrow
+ * wall is tested in the middle only.
+ * @param x0 its first column
+ * @param y0 the depth there
+ * @param x1 its last column
+ * @param y1 the depth there
+ * @param group the row of samples, from 1
+ * @param view the view
+ * @return 1 when it shows
+ */
 s32 depthSamplesTestSpan(s32 x0, s32 y0, s32 x1, s32 y1, s32 group, s32 view) {
     s32 width = x1 - x0;
     s32 dy;
     s32 x;
+    s32 owner;
+    s32 row = group - 1;
 
-    group--;
     if (width == 0) {
-        return y0 < D_802D5BC0[view][group][x0].depth;
+        return y0 < D_802D5BC0[view][row][x0].depth;
     }
     dy = y1 - y0;
-    if (y0 < D_802D5BC0[view][group][x0].depth) {
+    if (y0 < D_802D5BC0[view][row][x0].depth) {
         return 1;
     }
-    if (y1 < D_802D5BC0[view][group][x1].depth) {
+    owner = D_802D5BC0[view][row][x0].owner;
+    if (y1 < D_802D5BC0[view][row][x1].depth) {
         return 1;
     }
-    if (D_802D5BC0[view][group][x0].owner == D_802D5BC0[view][group][x1].owner) {
+    if (owner == D_802D5BC0[view][row][x1].owner) {
         return 0;
     }
     if (width < 10) {
-        return D_802D5BC0[view][group][x0 + width / 2].depth > (y0 + y1) / 2;
+        return D_802D5BC0[view][row][x0 + width / 2].depth > (y0 + y1) / 2;
     }
     for (x = x0 + 1; x <= x1 - 1; x++) {
-        if (y0 + (x - x0) * dy / width < D_802D5BC0[view][group][x].depth) {
+        if (y0 + (x - x0) * dy / width < D_802D5BC0[view][row][x].depth) {
             return 1;
         }
     }
     return 0;
 }
-#else
-INCLUDE_ASM("span_1000", depthSamplesTestSpan);
-#endif

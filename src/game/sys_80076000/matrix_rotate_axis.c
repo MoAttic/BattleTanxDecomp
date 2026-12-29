@@ -413,24 +413,38 @@ void matrixRotateXByAngle(f32 source[4][4], f32 output[4][4], u16 angle) {
     output[3][0] = source[3][0];
 }
 
-#ifdef NON_MATCHING
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
+/**
+ * Move a matrix to a point.
+ * @param matrix the matrix
+ * @param point the point
+ */
+static inline void matrixPlace(f32 (*matrix)[4], Vec3f *point) {
+    matrix[3][0] = point->x;
+    matrix[3][1] = point->y;
+    matrix[3][2] = point->z;
+}
+
+/**
+ * Build the matrix that turns an object about its pivot and puts it in its place.
+ * @param out receives the matrix
+ * @param pivot the point of the model it turns about
+ * @param position where that point stands
+ * @param yaw the turn to the side
+ * @param pitch the turn up and down
+ * @param roll the tilt
+ */
 void objectBuildTransformSinCos(ViewMatrix *out, Vec3f *pivot, Vec3f *position, u16 yaw, u16 pitch, u16 roll) {
     Vec3f moved;
 
     out->matrix[0][3] = 0.0f;
     out->matrix[1][3] = 0.0f;
     out->matrix[2][3] = 0.0f;
-    out->matrix[3][0] = position->x;
-    out->matrix[3][1] = position->y;
-    out->matrix[3][2] = position->z;
+    matrixPlace(out->matrix, position);
     matrixFromEulerAngles16(out->matrix, yaw, pitch, roll);
     matrixTransformPoint(out->matrix, pivot, &moved);
     out->matrix[3][0] = moved.x;
     out->matrix[3][1] = moved.y;
     out->matrix[3][2] = moved.z;
 }
-#else
-INCLUDE_ASM("span_1000", objectBuildTransformSinCos);
-#endif

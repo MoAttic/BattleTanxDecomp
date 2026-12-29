@@ -254,6 +254,12 @@ EffectKind05 *effectSpawnKind05Sprite(s32 group, s32 arg1, s32 arg2, s32 arg3, s
     return effect;
 }
 #ifdef NON_MATCHING
+static inline SceneModelRange *modelGroup(Scene *scene, s32 model) {
+    SceneModelRef *ref = &scene->modelRefs[model];
+
+    return &scene->modelGroups[ref->first];
+}
+
 void effectKind09Update(EffectKind09 *effect, s32 *result) {
     Scene *scene;
     SceneObject *object;
@@ -264,10 +270,14 @@ void effectKind09Update(EffectKind09 *effect, s32 *result) {
     s32 model;
     s32 i;
     s32 left;
+    SceneModelPart *from;
+    SceneModelPart *to;
+    s32 full;
     s16 weight;
 
     if (effect->flags & 2) {
         Vec3f position;
+        s32 model;
 
         scene = sceneGet();
         object = &scene->objects[effect->object];
@@ -275,7 +285,11 @@ void effectKind09Update(EffectKind09 *effect, s32 *result) {
         position.x = object->x;
         position.y = 0.0f;
         position.z = object->z;
-        model = models->count >= 3 ? models->first + 2 : models->first;
+        if (models->count >= 3) {
+            model = models->first + 2;
+        } else {
+            model = models->first;
+        }
         if (effect->flags & 8) {
             effectSpawnModelDebris(model, &position, 0, object->heading, 0, effect->heading, object->flags & 15);
         } else {
@@ -287,14 +301,15 @@ void effectKind09Update(EffectKind09 *effect, s32 *result) {
         return;
     }
     effect->tick++;
+    full = 225;
     left = 15 - effect->tick;
-    weight = (225 - left * left) * 256 / 225;
+    weight = (full - left * left) * 256 / full;
     scene = sceneGet();
     object = &scene->objects[effect->object];
     models = &scene->objectModels[object->alternateModel];
-    model = models->first + effect->step;
-    current = &scene->modelGroups[scene->modelRefs[object->model].first];
-    start = &scene->modelGroups[scene->modelRefs[model].first];
+    model = models->first + (u8)effect->step;
+    current = modelGroup(scene, object->model);
+    start = modelGroup(scene, model);
     end = &scene->modelGroups[scene->modelRefs[model + 1].first];
     if (current->count != start->count || current->count != end->count) {
         return;
@@ -304,21 +319,26 @@ void effectKind09Update(EffectKind09 *effect, s32 *result) {
 
         soundSetVolumeByNearestPlayer(2, object->x, object->z);
         position.x = object->x;
-        position.y = 0.0f;
         position.z = object->z;
+        position.y = 0.0f;
         effectSpawnKind26(&position, 7);
         for (i = 0; i < current->count; i++) {
-            SceneModelPart *from = &scene->modelParts[end->first + i];
-            SceneModelPart *to = &scene->modelParts[current->first + i];
+            s32 shown = end->first + i;
+            s32 hidden = current->first + i;
 
+            from = &scene->modelParts[shown];
+            to = &scene->modelParts[hidden];
             to->frame = from->frame;
             to->animation = from->animation;
         }
     }
     for (i = 0; i < current->count; i++) {
-        modelBlendVertices(weight, &scene->parts[scene->modelParts[start->first + i].part],
-                           &scene->parts[scene->modelParts[end->first + i].part],
-                           &scene->parts[scene->modelParts[current->first + i].part]);
+        SceneModelPart *before;
+
+        to = &scene->modelParts[current->first + i];
+        before = &scene->modelParts[start->first + i];
+        from = &scene->modelParts[end->first + i];
+        modelBlendVertices(weight, &((Gfx *)scene->parts)[before->part], &((Gfx *)scene->parts)[from->part], &((Gfx *)scene->parts)[to->part]);
     }
     if (effect->tick == 15) {
         effect->tick = 0;
