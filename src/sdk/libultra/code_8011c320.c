@@ -70,7 +70,6 @@ void audioProcessSoundEvents(void *arg0) {
         s16 spBA;
         u8 reservedBC[4];
         s16 spC0;
-        u8 reservedC2[2];
         void *spC4;
         u8 reservedC8[8];
         f32 spD0;

@@ -467,7 +467,6 @@ typedef struct FollowSelection {
     PointZX point;
     u8 index;
     u8 status;
-    u8 reserved[2];
     CombatUnit *source;
 } FollowSelection;
 

@@ -11,12 +11,10 @@ typedef struct CombatUnit {
     u8 primary;
     u8 player;
     u8 team;
-    u8 reserved006[0x2];
     s32 value08;
     s32 value0C;
     s32 value10;
     u16 flags;
-    u8 reserved016[0x2];
     u32 kind;
     s32 health;
     s32 maxHealth;
@@ -47,7 +45,6 @@ typedef struct CombatUnit {
     s8 value348;
     u8 reserved349;
     u8 value34A;
-    u8 reserved34B;
     void *tracked;
     u8 value350;
     u8 reserved351[3];
@@ -64,7 +61,6 @@ typedef struct CombatUnit {
     s32 reserved368;
     s32 value36C;
     u8 value370;
-    u8 reserved371[0x3];
     s32 value374;
     f32 value378;
     f32 value37C;
@@ -92,7 +88,6 @@ typedef struct CombatUnit {
     u8 value407;
     u8 reserved408[0x2];
     u8 value40A;
-    u8 reserved40B[0x1];
     ViewMatrix savedMatrix;
     s32 value450;
     s32 value454;
@@ -100,7 +95,6 @@ typedef struct CombatUnit {
     s32 value45C;
     s32 value460;
     u8 value464;
-    u8 reserved465[0x3];
     s32 value468;
     s32 value46C;
     u8 reserved470[0x4];
@@ -108,7 +102,6 @@ typedef struct CombatUnit {
     s32 value478;
     u8 reserved47C[0x4];
     s16 ammo[17];
-    u8 reserved4A2[0x2];
     s32 value4A4;
     f32 value4A8;
     u8 reserved4AC[0x4];

@@ -24,24 +24,24 @@ EffectKind2B *effectSpawnKind2B(EffectKind2BParams *params)
     if (effect == 0) {
         return 0;
     }
-    effect->value0C = params->value00;
+    effect->shape = params->shape;
     effect->position = params->position;
-    effect->value28 = params->value10;
-    effect->value24 = params->value14;
-    effect->value2C = params->value18;
+    effect->facingX = params->facingX;
+    effect->facingZ = params->facingZ;
+    effect->displayList = params->displayList;
     effect->lifetime = params->lifetime;
-    effect->value20 = params->value20;
-    effect->value22 = (u32)(params->value22 * D_80075510);
-    effect->value32 = params->value24;
-    effect->value34 = params->value26;
-    effect->value36 = params->value28;
-    effect->drift = D_80075518 / effect->value32;
+    effect->halfWidth = params->halfWidth;
+    effect->halfHeight = (u32)(params->halfHeight * D_80075510);
+    effect->growTicks = params->growTicks;
+    effect->holdTicks = params->holdTicks;
+    effect->fadeTicks = params->fadeTicks;
+    effect->drift = D_80075518 / effect->growTicks;
     effect->mode = 0;
     index = randomNext() & 7;
     effect->currentIndex = index;
     effect->nextIndex = D_80142B70[index];
-    effect->value3E = randomNext();
-    effect->value3F = randomNext();
+    effect->envPhase = randomNext();
+    effect->primPhase = randomNext();
     effect->blend = 0;
     effect->blendStep = 0x40;
     return effect;

@@ -33,7 +33,6 @@ typedef struct FrameFinishLists {
     s32 strideC8;
     u16 *pixelsCC;
     u16 indexD0;
-    u8 reservedD2[2];
     FrameFinishTask *currentD4;
 } FrameFinishLists;
 
@@ -2367,7 +2366,7 @@ block_11:
                 var_a0 = 1;
             }
         }
-        temp_s2 = level->modelGroups + (((*(u16 *)((u8 *)(temp_v1) + 2)) + var_a0) * 4);
+        temp_s2 = (void *)level->modelGroups + (((*(u16 *)((u8 *)(temp_v1) + 2)) + var_a0) * 4);
         var_s0 = 0;
         if ((s32) (*(u8 *)((u8 *)(temp_s2) + 0)) > 0) {
             do {
@@ -2448,7 +2447,7 @@ block_11:
                 var_a0 = 1;
             }
         }
-        temp_s1 = arg0->modelGroups + (((*(u16 *)((u8 *)(temp_v1) + 2)) + var_a0) * 4);
+        temp_s1 = (void *)arg0->modelGroups + (((*(u16 *)((u8 *)(temp_v1) + 2)) + var_a0) * 4);
         var_s0 = 0;
         if ((s32) (*(u8 *)((u8 *)(temp_s1) + 0)) > 0) {
             do {
@@ -2509,7 +2508,7 @@ void sceneQueueModelPartsMasked(Scene *scene, s32 model, void *view, s32 layer, 
         }
         return;
     }
-    group = scene->modelGroups + *(u16 *)(scene->modelRefs + model * 12 + 2) * 4;
+    group = (void *)scene->modelGroups + *(u16 *)(scene->modelRefs + model * 12 + 2) * 4;
     for (i = 0; i < *group; i++) {
         part = &scene->modelParts[*(u16 *)(group + 2) + i];
         list = (Gfx *)(scene->parts + part->part * 8);
@@ -2538,7 +2537,7 @@ void sceneQueueModelPartsForViews(void *table, s32 model, s32 view, s32 fixed, s
     if (model == -1) {
         return;
     }
-    group = scene->modelGroups + *(u16 *)(scene->modelRefs + model * 12 + 2) * 4;
+    group = (void *)scene->modelGroups + *(u16 *)(scene->modelRefs + model * 12 + 2) * 4;
     for (i = 0; i < (count > 0 ? *group : 1); i++) {
         part = &scene->modelParts[*(u16 *)(group + 2) + i];
         list = (Gfx *)(scene->parts + part->part * 8);

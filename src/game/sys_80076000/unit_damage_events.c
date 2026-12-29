@@ -403,7 +403,7 @@ INCLUDE_ASM("span_1000", effectKind00Update);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void unitContextReleaseSub(Unknown8009EDAC *context) { unitQueueDrawParts(context->value0C); }
+void unitContextReleaseSub(EffectKind00 *context) { unitQueueDrawParts(context->unit); }
 #include "shared/bt_unit.h"
 
 void unitSpawnDebrisByType(void *data) {
@@ -434,7 +434,7 @@ void unitSpawnDebrisByType(void *data) {
 #ifdef NON_MATCHING
 #include "game/contact_data.h"
 
-void effectKind00EventDamage(void *arg0, QueryObject *arg1, Unknown800ED8C0 *arg2, u32 *arg3) {
+void effectKind00EventDamage(void *arg0, QueryObject *arg1, Vec3f *arg2, u32 *arg3) {
     CombatUnit *temp_s0;
     s32 temp_v0;
     s32 temp_v1_2;
@@ -523,12 +523,12 @@ void effectKind00EventDamage(void *arg0, QueryObject *arg1, Unknown800ED8C0 *arg
 INCLUDE_ASM("span_1000", effectKind00EventDamage);
 #endif
 
-void unitApplyDamageEvent(Unknown8009F100Part1 *context, void *unused, Unknown8009F100Part2 *event) {
-    Unknown8009F100 *unit = context->value0C;
+void unitApplyDamageEvent(EffectKind00 *context, void *unused, BlastReport *event) {
+    Unknown8009F100 *unit = context->unit;
 
-    unitTakeDamage((CombatUnit *)unit, event->value08, event->value0C, 0);
-    unit->value3E0 += event->value08 / 4;
-    unit->value3E4 += event->value08 / 4;
+    unitTakeDamage((CombatUnit *)unit, event->damage, event->owner, 0);
+    unit->value3E0 += event->damage / 4;
+    unit->value3E4 += event->damage / 4;
 }
 #ifdef NON_MATCHING
 void unitBuildAttachMatrix(void *arg0, s32 unused1, s32 *arg2, f32 (*arg3)[4]) {
@@ -611,11 +611,11 @@ block_18:
 #else
 INCLUDE_ASM("span_1000", unitBuildAttachMatrix);
 #endif
-void unitCheckValue1CPositive(Unknown8009F34CPart1 *object, s32 arg1, s32 arg2, s8 *result)
+void unitCheckValue1CPositive(EffectKind00 *object, s32 arg1, s32 arg2, s8 *result)
 {
-    if (object->value0C->value1C > 0) {
+    if (object->unit->health > 0) {
         *result = 2;
-        object->value10 = 0;
+        object->blastTaken = 0;
     }
 }
 #ifdef NON_MATCHING
@@ -679,11 +679,11 @@ INCLUDE_ASM("span_1000", effectKind00EventBlast);
 #include "shared/bt_menu_render.h"
 #include "shared/bt_unit.h"
 
-void contactUnitStopSounds(Unknown8009F544 *contact)
+void contactUnitStopSounds(EffectKind00 *contact)
 {
     CombatUnit *unit;
 
-    unit = contact->value0C;
+    unit = contact->unit;
     if (unit->value458 != -1) {
         soundStopSlot(unit->value458);
         unit->value458 = -1;
@@ -915,17 +915,14 @@ void effectBroadcastRadius(void *sender, PointZX *center, f32 radius, f32 damage
 void unitSpawnDeathEffect(s16 arg0, u16 arg1, void *arg2, s32 arg3, u8 arg4, u8 arg5, u8 arg6) {
     struct {
         s8 sp10;
-        u8 reserved11[0x1];
         u16 sp12;
         f32 sp14;
         s32 sp18;
         f32 sp1C;
         u16 sp20;
         s8 sp22;
-        u8 reserved23[0x1];
         s16 sp24;
         s8 sp26;
-        u8 reserved27[0x1];
         s32 sp28;
         u16 sp2C;
         u8 sp2E;

@@ -23,7 +23,7 @@ void effectKind2BTick(EffectKind2B *effect, s32 *result)
         }
     }
     if (effect->mode == 1) {
-        effect->value3E += (u32)effect->drift;
+        effect->envPhase += (u32)effect->drift;
     }
     if (effect->mode != 3) {
         effect->blend += effect->blendStep;
@@ -42,7 +42,7 @@ s32 pointInsideRadius(s32, s32, f32, f32);
 s32 matrixSetYRotationTranslation(s32 *, f32, s32, s32, f32, f32);
 #include "game/display_state.h"
 
-void effectDrawOverlayDisc(Unknown8010CAE8 *obj) {
+void effectDrawOverlayDisc(EffectKind2B *obj) {
     struct {
         u8 sp18;
         u8 reserved19[2];
@@ -62,7 +62,7 @@ void effectDrawOverlayDisc(Unknown8010CAE8 *obj) {
     s32 *var_s3;
     s32 *var_s5;
     PlayerRecord *temp_v0_2;
-    Unknown8010CAE8 *temp_s6;
+    EffectKind2B *temp_s6;
     f32 temp_f2;
     f32 temp_f2_2;
     f32 var_f20;
@@ -133,7 +133,7 @@ block_25:
         temp_s7 = gameModeGet();
         if ((*(u8 *)((u8 *)(obj) + 0x30)) != 3) {
             menuAppendBackgroundList(1);
-            if (obj->value0C != 0) {
+            if (obj->shape != 0) {
                 var_f22 = D_auto_80075584;
                 textureLoadTileFromTable(0U, (u16) (*(u8 *)((u8 *)(obj) + 0x3C)), 0);
                 var_a0_2 = 0;
@@ -381,20 +381,20 @@ void frameEmitQuad(s32 unused, f32 (*v)[3]) {
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void effectDispatchIfListNotFull(Unknown8010CAE8 *obj) {
+void effectDispatchIfListNotFull(EffectKind2B *obj) {
     void *other = obj;
 
     if (frameListsIsFull() == 0) {
-        if (obj->value0C < 2) {
+        if (obj->shape < 2) {
             effectDrawOverlayDisc(obj);
         } else {
             effectDrawOverlayQuad(other);
         }
     }
 }
-void unitCancelValue1C(Unknown8009F34C *record, s32 enabled)
+void unitCancelValue1C(EffectKind2B *record, s32 enabled)
 {
     if (enabled == 0) {
-        record->value1C = 0;
+        record->lifetime = 0;
     }
 }

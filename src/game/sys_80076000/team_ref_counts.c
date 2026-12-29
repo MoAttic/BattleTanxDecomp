@@ -111,9 +111,9 @@ EffectKind15 *effectSpawnKind15Box(u8 player, PointZX *point) {
         return NULL;
     }
     node->player = player;
-    node->value0D = player;
+    node->homePlayer = player;
     node->state = 0;
-    node->value14 = player;
+    node->holder = player;
     node->next = NULL;
     corners[0].x = point->x - D_80073050;
     corners[0].z = point->z - D_80073050;
@@ -123,7 +123,7 @@ EffectKind15 *effectSpawnKind15Box(u8 player, PointZX *point) {
     corners[2].z = point->z + D_80073050;
     corners[3].x = point->x - D_80073050;
     corners[3].z = point->z + D_80073050;
-    node->value18 = spatialRecordInsert((s32)node, point->x, point->z, -20, 20, -20, 20, 2, 0);
+    node->record = spatialRecordInsert((s32)node, point->x, point->z, -20, 20, -20, 20, 2, 0);
     node->point.x = point->x;
     node->point.z = point->z;
     node->allNext = (EffectKind15 *)D_802DF350;
@@ -154,7 +154,7 @@ s32 effectSpawnKind14Station(u8 player, PointZX *point, void *unused, u8 *source
         station->head = NULL;
     } else {
         station->head = effectSpawnKind15Box(player, point);
-        station->head->value28 = (s32)station;
+        station->head->carrier = (s32)station;
     }
     station->source = source;
     station->value18 = 0;
@@ -188,8 +188,8 @@ void effectKind15Draw(EffectKind15 *node) {
         position.coords[1] = 0.0f;
         position.coords[2] = node->point.z;
         scene = sceneGet();
-        sprite = 95 - playerGetRecord(node->value0D)->team;
-        if (gameGetCurrentState()->unk4 == 16 && node->value0D != 0) {
+        sprite = 95 - playerGetRecord(node->homePlayer)->team;
+        if (gameGetCurrentState()->unk4 == 16 && node->homePlayer != 0) {
             sprite = 179;
         }
         if (D_auto_80135776) {
@@ -205,7 +205,7 @@ void effectKind15Draw(EffectKind15 *node) {
         }
         break;
     case 1:
-        sender = (EffectContact *)node->value28;
+        sender = (EffectContact *)node->carrier;
         if (sender->header.kind == 0 && !((CombatUnit *)sender->unit)->visible) {
             effectKind15Update(node);
         }
@@ -247,16 +247,16 @@ void effectNodeRelease(EffectKind15 *node, u16 player) {
     s32 n;
 
     node->state = 0;
-    node->value14 = player;
+    node->holder = player;
     node->next = NULL;
-    if (node->value18 != -1) {
-        spatialRecordRemove(node->value18);
-        node->value18 = -1;
+    if (node->record != -1) {
+        spatialRecordRemove(node->record);
+        node->record = -1;
     }
     record = playerGetRecord(player);
     station = (L *)record->pointId;
     n = effectListCount(station);
-    node->value18 = spatialRecordInsert((s32)node, record->points[0].x + D_auto_801266D0[n].x, record->points[0].z + D_auto_801266D0[n].z, -20, 20, -20, 20, 2, 0);
+    node->record = spatialRecordInsert((s32)node, record->points[0].x + D_auto_801266D0[n].x, record->points[0].z + D_auto_801266D0[n].z, -20, 20, -20, 20, 2, 0);
     node->point.x = record->points[0].x + D_auto_801266D0[n].x;
     node->point.z = record->points[0].z + D_auto_801266D0[n].z;
     node->next = station->head;
@@ -269,19 +269,19 @@ void effectNodeRelease(EffectKind15 *node, u16 player) {
     if (D_auto_801266F0) {
         node->player = player;
     }
-    node->value28 = (s32)station;
+    node->carrier = (s32)station;
 }
 
 void effectNodeCancel(EffectKind15 *node, f32 x, f32 z, s32 index) {
     node->state = 2;
     node->next = 0;
-    if (node->value18 == -1) {
-        node->value18 = spatialRecordInsert((s32)node, x + D_auto_801266D0[index].x, z + D_auto_801266D0[index].z, -20, 20, -20, 20, 2, 0);
+    if (node->record == -1) {
+        node->record = spatialRecordInsert((s32)node, x + D_auto_801266D0[index].x, z + D_auto_801266D0[index].z, -20, 20, -20, 20, 2, 0);
         node->point.x = x + D_auto_801266D0[index].x;
         node->point.z = z + D_auto_801266D0[index].z;
         node->deadline = D_801B4AA8 + 120;
         effectMoveToFreeList(node);
-        node->value28 = 0;
+        node->carrier = 0;
     }
 }
 
@@ -515,9 +515,9 @@ void effectSpawnKind1F(f32 arg0, f32 arg1, s32 arg2) {
     effect = effectAllocate(0, 0x1F, 0x18);
     if (effect != ((void *)0)) {
         temp_a3 = -arg2;
-        effect->value0C = spatialRecordInsert(effect, (s32) arg0, (s32) arg1, temp_a3, arg2, temp_a3, arg2, 2, 0);
-        effect->value14 = arg0;
-        effect->value10 = arg1;
+        effect->record = spatialRecordInsert(effect, (s32) arg0, (s32) arg1, temp_a3, arg2, temp_a3, arg2, 2, 0);
+        effect->x = arg0;
+        effect->z = arg1;
     }
 }
 

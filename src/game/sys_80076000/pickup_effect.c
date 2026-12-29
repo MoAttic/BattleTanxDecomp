@@ -80,9 +80,9 @@ typedef struct PickupEffect {
     struct PolygonPoint position;
     s32 reserved14;
     s32 kind, motion;
-    u8 state, reserved21[3];
+    u8 state;
     s32 value24, deadline, owner;
-    u8 value30, reserved31[3];
+    u8 value30;
 } PickupEffect;
 
 s32 pickupEffectSpawn(struct PolygonPoint *position, s32 kind, s32 duration, s32 owner) {

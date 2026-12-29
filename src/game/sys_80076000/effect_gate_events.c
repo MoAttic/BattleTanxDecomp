@@ -46,7 +46,7 @@ void effectGateHandleEvent(EffectKind21 *effect, void *sender, void *input, void
             if (effect->hits & 1) unit->value3D4 -= 2.0f;
             else unit->value3D4 += 2.0f;
             effect->hits--;
-            if (effect->hits == 0) modeFlagsClear(effect->motion, 0x10);
+            if (effect->hits == 0) modeFlagsClear(effect->record, 0x10);
             *result = 0;
             break;
         }
@@ -219,7 +219,6 @@ s32 effectKind0CSpawn(void *spawnArgs, u16 arg1, u8 arg2, s16 arg3, s32 arg4, s3
         f32 sp4C;
         f32 sp50;
         u16 sp54;
-        u8 reserved56[2];
         s32 sp58;
         s32 sp5C;
         u8 sp60;
@@ -337,7 +336,7 @@ s32 effectKind0CSpawn(void *spawnArgs, u16 arg1, u8 arg2, s16 arg3, s32 arg4, s3
     } while (var_s3 == 0);
     if (var_s5 != 0) {
         hit.y = (*(f32 *)((u8 *)(spawnArgs) + 4));
-        effectSpawnKind26((Unknown800ED8C0 *) &hit.x, (s32) arg3);
+        effectSpawnKind26((Vec3f *) &hit.x, (s32) arg3);
         if (arg3 == 8) {
             (*(s32 *)((u8 *)(temp_v0) + 0x24)) = 0xB;
         }
@@ -385,8 +384,8 @@ INCLUDE_ASM("span_1000", effectKind0CSpawn);
 
 
 
-s32 effectSpawnKind0D(f32 *pos, s16 value18, s8 value1A, s16 value1C, s32 value20, s32 value24,
-                         s32 value28, s32 value2C)
+s32 effectSpawnKind0D(f32 *pos, s16 heading, s8 player, s16 impactVariant, s32 damage, s32 bounces,
+                         s32 ignored, s32 delay)
 {
     EffectKind0D *effect;
 
@@ -394,31 +393,31 @@ s32 effectSpawnKind0D(f32 *pos, s16 value18, s8 value1A, s16 value1C, s32 value2
     if (effect == 0) {
         return -1;
     }
-    effect->value0C = pos[0];
-    effect->value10 = pos[1];
-    effect->value14 = pos[2];
-    effect->value18 = value18;
-    effect->value1A = value1A;
-    effect->value1C = value1C;
-    effect->value20 = value20;
-    effect->value24 = value24;
-    effect->value28 = value28;
-    effect->value2C = value2C;
+    effect->position.x = pos[0];
+    effect->position.y = pos[1];
+    effect->position.z = pos[2];
+    effect->heading = heading;
+    effect->player = player;
+    effect->impactVariant = impactVariant;
+    effect->damage = damage;
+    effect->bounces = bounces;
+    effect->ignored = ignored;
+    effect->delay = delay;
     return 1;
 }
 
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void effectTickSpawnDelay(Unknown800F1670 *spawn, s32 *state)
+void effectTickSpawnDelay(EffectKind0D *spawn, s32 *state)
 {
-    if (spawn->value2C == 0) {
-        effectKind0CSpawn(spawn->value0C, spawn->value18, spawn->value1A, spawn->value1C, spawn->value20,
-                      spawn->value24, spawn->value28, 1);
+    if (spawn->delay == 0) {
+        effectKind0CSpawn(&spawn->position.x, spawn->heading, spawn->player, spawn->impactVariant, spawn->damage,
+                      spawn->bounces, spawn->ignored, 1);
         *state = 2;
         return;
     }
-    spawn->value2C--;
+    spawn->delay--;
 }
 #include "game/sys_80076000.h"
 void effectKind23Update(EffectKind23 *effect, s32 *state)
@@ -548,41 +547,41 @@ void effectSpawnSparkBurst(f32 *origin, u8 byte0, u8 byte1, u8 byte2) {
 }
 
 void effectUpdateSparkDrift(void *arg0, s32 *result) {
-    Unknown800F1DC4Part1 *effect = arg0;
-    Unknown800F1DC4 position;
+    EffectKind24 *effect = arg0;
+    Vec3f position;
     f32 offset;
     f32 range = D_auto_80074DEC;
 
-    effect->value18.value04 -= D_80074DE8;
-    position.value00 = effect->value0C.value00 + effect->value18.value00 + randomFloatScaled(range) - (offset = D_auto_80074DF0);
-    position.value04 = effect->value0C.value04 + effect->value18.value04 + randomFloatScaled(range) - offset;
-    position.value08 = effect->value0C.value08 + effect->value18.value08 + randomFloatScaled(range) - offset;
-    effectKind23Spawn(&effect->value0C.value00, &position.value00, sizeof(position), 1,
-                  effect->value24, effect->value25, effect->value26);
-    effect->value0C = position;
-    if (effect->value0C.value04 < 0.0f) {
+    effect->velocity.y -= D_80074DE8;
+    position.x = effect->position.x + effect->velocity.x + randomFloatScaled(range) - (offset = D_auto_80074DF0);
+    position.y = effect->position.y + effect->velocity.y + randomFloatScaled(range) - offset;
+    position.z = effect->position.z + effect->velocity.z + randomFloatScaled(range) - offset;
+    effectKind23Spawn(&effect->position.x, &position.x, sizeof(position), 1,
+                  effect->red, effect->green, effect->blue);
+    effect->position = position;
+    if (effect->position.y < 0.0f) {
         *result = 2;
     }
 }
-s32 effectSpawnKind24(Unknown800F1DC4 *a, Unknown800F1DC4 *b, s32 arg2, s32 arg3, u8 arg4)
+s32 effectSpawnKind24(Vec3f *a, Vec3f *b, s32 arg2, s32 arg3, u8 arg4)
 {
-    Unknown800F1DC4Part1 *effect = effectAllocate(1, 0x24, 0x28);
+    EffectKind24 *effect = effectAllocate(1, 0x24, 0x28);
 
     if (effect == 0) {
         return -1;
     }
-    effect->value0C = *a;
-    effect->value18 = *b;
-    effect->value24 = arg2;
-    effect->value25 = arg3;
-    effect->value26 = arg4;
+    effect->position = *a;
+    effect->velocity = *b;
+    effect->red = arg2;
+    effect->green = arg3;
+    effect->blue = arg4;
     return 0;
 }
 #include "shared/bt_span_1000_code_800f29f0.h"
 
-void effectSpawnColorSparks(Unknown800F1DC4 *origin) {
-    Unknown800F1DC4 velocity;
-    Unknown800F1E74 *effect;
+void effectSpawnColorSparks(Vec3f *origin) {
+    Vec3f velocity;
+    EffectKind24 *effect;
     f64 scale;
     f32 sinPitch;
     u16 yaw;
@@ -597,19 +596,19 @@ void effectSpawnColorSparks(Unknown800F1DC4 *origin) {
         yaw = randomNext() % 65535;
         pitch = randomNext() & 0x1FFF;
         sinPitch = angleSin(pitch);
-        velocity.value00 = sinPitch * scale * angleSin(yaw);
-        velocity.value04 = angleCos(pitch) * scale;
-        velocity.value08 = sinPitch * scale * angleCos(yaw);
+        velocity.x = sinPitch * scale * angleSin(yaw);
+        velocity.y = angleCos(pitch) * scale;
+        velocity.z = sinPitch * scale * angleCos(yaw);
         red = (i & 1) ? -6 : 0;
         green = (i & 2) ? -6 : 0;
         blue = (i & 4) ? -6 : 0;
         effect = effectAllocate(1, 0x24, 0x28);
         if (effect != 0) {
-            effect->value0C = *origin;
-            effect->value18 = velocity;
-            effect->value24[0] = red;
-            effect->value24[1] = green;
-            effect->value24[2] = blue;
+            effect->position = *origin;
+            effect->velocity = velocity;
+            effect->red = red;
+            effect->green = green;
+            effect->blue = blue;
         }
     }
 }

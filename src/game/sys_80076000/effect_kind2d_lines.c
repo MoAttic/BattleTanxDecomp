@@ -25,21 +25,21 @@ s32 effectSpawnKind2D(EffectKind2DParams *params)
     if (effect == 0) {
         return -1;
     }
-    effect->value0C = params->value00;
-    effect->value18 = params->value0C;
+    effect->position = params->position;
+    effect->angle = params->angle;
     effect->value1C = params->value10;
-    effect->value20 = params->value14;
-    effect->value24 = params->value18;
-    effect->value28 = params->value1C;
-    effect->value2C = params->value20;
+    effect->panelCount = params->panelCount;
+    effect->lifetime = params->lifetime;
+    effect->halfWidth = params->halfWidth;
+    effect->halfHeight = params->halfHeight;
     phase = randomNext() & 7;
-    effect->value30 = phase;
-    effect->value32 = 0x80;
-    effect->value31 = (phase + 1) % D_80142CD0;
-    effect->value34 = randomNext();
-    effect->value35 = randomNext();
-    effect->value36 = 0;
-    effect->value38 = 0x80;
+    effect->frame = phase;
+    effect->glow = 0x80;
+    effect->nextFrame = (phase + 1) % D_80142CD0;
+    effect->envPhase = randomNext();
+    effect->primPhase = randomNext();
+    effect->frameBlend = 0;
+    effect->frameBlendStep = 0x80;
     return 0;
 }
 
@@ -51,38 +51,38 @@ void effectUpdateKind2DFrames(EffectKind2D *effect) {
     s32 timer;
     u16 phase;
 
-    timer = effect->value24;
+    timer = effect->lifetime;
     if (timer != -1) {
         if (timer != 0) {
-            effect->value24 = timer - 1;
+            effect->lifetime = timer - 1;
         }
     }
-    if (effect->value32 > 0) {
-        effect->value32 -= randomNext() & 1;
-        if (effect->value32 < 0) {
-            effect->value32 = 0;
+    if (effect->glow > 0) {
+        effect->glow -= randomNext() & 1;
+        if (effect->glow < 0) {
+            effect->glow = 0;
         }
     }
-    effect->value34++;
-    effect->value35++;
-    phase = effect->value36 + effect->value38;
-    effect->value36 = phase;
+    effect->envPhase++;
+    effect->primPhase++;
+    phase = effect->frameBlend + effect->frameBlendStep;
+    effect->frameBlend = phase;
     if (phase >= 0x100) {
-        effect->value30++;
-        effect->value31++;
-        effect->value30 = effect->value30 % D_80142CD0;
-        effect->value36 = 0;
-        effect->value31 = effect->value31 % D_80142CD0;
+        effect->frame++;
+        effect->nextFrame++;
+        effect->frame = effect->frame % D_80142CD0;
+        effect->frameBlend = 0;
+        effect->nextFrame = effect->nextFrame % D_80142CD0;
     }
 }
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
 void quadCornersKind2D(EffectKind2D *quad, f32 *center, f32 corners[4][3]) {
-    u16 angle = quad->value18;
+    u16 angle = quad->angle;
     f32 cosValue = angleCos(angle);
-    f32 dz = quad->value28 * -angleSin(angle);
-    f32 h = quad->value2C;
-    f32 dx = quad->value28 * cosValue;
+    f32 dz = quad->halfWidth * -angleSin(angle);
+    f32 h = quad->halfHeight;
+    f32 dx = quad->halfWidth * cosValue;
 
     corners[0][2] = corners[3][2] = center[2] + dz;
     corners[0][0] = corners[3][0] = center[0] + dx;
@@ -99,7 +99,7 @@ void quadCornersKind2D(EffectKind2D *quad, f32 *center, f32 corners[4][3]) {
 #ifdef NON_MATCHING
 #include "game/overlay_drawing.h"
 
-void effectKind2DDrawLineTextured(Unknown8010D388 *line, f32 *pos) {
+void effectKind2DDrawLineTextured(EffectKind2D *line, f32 *pos) {
     f32 sp10;
     f32 sp14;
     f32 sp18;
@@ -181,20 +181,20 @@ void effectKind2DDrawLineTextured(Unknown8010D388 *line, f32 *pos) {
     gfxAppendSlotMatrixList1(2);
     var_s7 = 0;
     temp_s5 = gameModeGet();
-    temp_f20_2 = angleCos((u32) line->value18);
+    temp_f20_2 = angleCos((u32) line->angle);
     temp_f28 = temp_f20_2 * D_auto_80075594;
     var_fp = NULL;
     temp_f24 = D_auto_80075598;
     var_s3 = 0;
-    temp_f26 = angleSin((u32) line->value18) * D_auto_80075594;
+    temp_f26 = angleSin((u32) line->angle) * D_auto_80075594;
     do {
         temp_f2 = (f32) var_s3;
         sp50 = (*(f32 *)((u8 *)(pos) + 0)) + (temp_f26 * temp_f2);
         sp58 = (*(f32 *)((u8 *)(pos) + 8)) + (temp_f28 * temp_f2);
         sp54 = (*(f32 *)((u8 *)(pos) + 4));
-        temp_s0 = line->value18;
+        temp_s0 = line->angle;
         temp_f20_3 = angleCos((u32) temp_s0);
-        temp_f8 = line->value28;
+        temp_f8 = line->halfWidth;
         temp_f6 = (*(f32 *)((u8 *)(line) + 0x2C));
         temp_f0 = temp_f8 * -angleSin((u32) temp_s0);
         temp_f12 = sp54 - temp_f6;
@@ -252,9 +252,9 @@ void effectKind2DDrawLineTextured(Unknown8010D388 *line, f32 *pos) {
         sp50 = (*(f32 *)((u8 *)(pos) + 0)) + (temp_f26 * temp_f2_3);
         sp58 = (*(f32 *)((u8 *)(pos) + 8)) + (temp_f28 * temp_f2_3);
         sp54 = (*(f32 *)((u8 *)(pos) + 4));
-        temp_s0_2 = line->value18;
+        temp_s0_2 = line->angle;
         temp_f20_4 = angleCos((u32) temp_s0_2);
-        temp_f8_3 = line->value28;
+        temp_f8_3 = line->halfWidth;
         temp_f6_3 = (*(f32 *)((u8 *)(line) + 0x2C));
         temp_f0_2 = temp_f8_3 * -angleSin((u32) temp_s0_2);
         temp_f12_2 = sp54 - temp_f6_3;
@@ -305,7 +305,7 @@ void effectKind2DDrawLineTextured(Unknown8010D388 *line, f32 *pos) {
 #else
 INCLUDE_ASM("span_1000", effectKind2DDrawLineTextured);
 #endif
-void effectKind2DDrawLine(Unknown8010D388 *line) {
+void effectKind2DDrawLine(EffectKind2D *line) {
     f32 pos[3];
     f32 c;
     f32 step;
@@ -315,15 +315,15 @@ void effectKind2DDrawLine(Unknown8010D388 *line) {
     s32 i;
 
     i = 0;
-    c = angleCos(line->value18);
-    s = angleSin(line->value18);
-    step = line->value28 + line->value28;
+    c = angleCos(line->angle);
+    s = angleSin(line->angle);
+    step = line->halfWidth + line->halfWidth;
     dz = step * -s;
     dx = step * c;
-    pos[2] = line->value14 - dz * line->value20 / D_800755A0;
-    pos[0] = line->value0C - dx * line->value20 / D_800755A0;
-    pos[1] = line->value10;
-    for (; i < line->value20; i++) {
+    pos[2] = line->position.z - dz * line->panelCount / D_800755A0;
+    pos[0] = line->position.x - dx * line->panelCount / D_800755A0;
+    pos[1] = line->position.y;
+    for (; i < line->panelCount; i++) {
         effectKind2DDrawLineTextured(line, pos);
         pos[2] += dz;
         pos[0] += dx;
@@ -340,7 +340,7 @@ typedef struct EffectKind1C {
     u16 angle;
     void *owner;
     s32 serial;
-    u8 value30;
+    u8 variant;
     s8 mode;
 } EffectKind1C;
 
@@ -372,7 +372,7 @@ s32 effectSpawnKind1C(void *owner, s32 packed, f32 x, f32 z, u16 angle, u8 value
     effect->x = x;
     effect->z = z;
     effect->angle = angle;
-    effect->value30 = value;
+    effect->variant = value;
     effect->mode = (bits >> 12) & 3;
     counts = (u8 *)sceneGet() + effect->index;
     counts[0x560]++;

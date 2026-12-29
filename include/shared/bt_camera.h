@@ -24,12 +24,10 @@ void cameraSetEyeOffset(AttachedCamera *camera, Vec3f *offset);
 typedef struct CameraEffect {
     EffectHeader header;
     s8 mode;
-    u8 reserved0D;
     u16 angle;
     f32 z;
     f32 x;
     u8 index;
-    u8 reserved19[3];
     s32 startTick;
 } CameraEffect;
 #endif

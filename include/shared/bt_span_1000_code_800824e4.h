@@ -23,24 +23,21 @@ typedef struct SceneView {
     u32 reserved1C;
     f32 z, x;
     u8 mode;
-    u8 reserved29[3];
 } SceneView;
 
 typedef struct SceneModelRange {
-    u8 count, reserved01;
+    u8 count;
     u16 first;
 } SceneModelRange;
 
 typedef struct SceneObject {
     u8 flags, mode;
-    u16 reserved02;
     u32 kind;
     f32 transform[4][4];
     f32 z, x;
     u16 heading;
     s16 alternateModel;
     u16 model;
-    u16 reserved56;
 } SceneObject;
 
 typedef struct SceneBound {
@@ -59,9 +56,9 @@ typedef struct Scene {
     u8 reserved000[0x564];
     SceneBound *bounds;
     SceneObject *objects;
-    void *reserved56C;
+    SceneModelRange *objectModels;
     void *modelRefs;
-    void *modelGroups;
+    SceneModelRange *modelGroups;
     SceneModelPart *modelParts;
     void *frames;
     void *parts;

@@ -300,7 +300,7 @@ block_22:
         temp_f22_5 = temp_f10 - (*(f32 *)((u8 *)(camera) + 0x9C));
         temp_f20_6 = temp_f6 - (*(f32 *)((u8 *)(camera) + 0xA0));
         if ((D_auto_800710B0 < ((temp_f24_2 * temp_f24_2) + (temp_f22_5 * temp_f22_5) + (temp_f20_6 * temp_f20_6))) || (((*(s32 *)((u8 *)(camera) + 0x94)) - (*(s32 *)((u8 *)(camera) + 0x90))) >= 0x1E)) {
-            effectSpawnKind26((Unknown800ED8C0 *) &local.spF8, value80137908Get());
+            effectSpawnKind26((Vec3f *) &local.spF8, value80137908Get());
             (*(s32 *)((u8 *)(camera) + 0x90)) = (s32) (*(s32 *)((u8 *)(camera) + 0x94));
             (*(f32 *)((u8 *)(camera) + 0x98)) = local.spF8;
             (*(f32 *)((u8 *)(camera) + 0x9C)) = local.spFC;
@@ -419,7 +419,6 @@ void queryObjectUpdateByKind(QueryObject *arg0, s32 *arg1) {
         s32 sp3C;
         f32 sp40;
         u16 sp44;
-        u8 reserved46[2];
         s32 sp48;
         s32 sp4C;
         u8 reserved50[8];

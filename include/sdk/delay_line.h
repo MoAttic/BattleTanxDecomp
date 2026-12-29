@@ -15,7 +15,7 @@ typedef struct DelayResampler {
 
 typedef struct DelayTap {
     s32 input, output;
-    s16 feedForward, feedback, gain, reserved0E;
+    s16 feedForward, feedback, gain;
     f32 rate, phase;
     s32 offset;
     f32 depth;
@@ -31,7 +31,6 @@ typedef struct DelayLine {
     s32 length;
     DelayTap *taps;
     u8 count;
-    u8 reserved25[3];
     s32 (*setParameter)(struct DelayLine *, s32, s32 *);
 } DelayLine;
 

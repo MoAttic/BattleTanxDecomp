@@ -16,13 +16,13 @@ static inline s32 spawnEffectKind08(Vec3f *position, Vec3f *direction, s16 arg2,
     effect->position = *position;
     effect->velocity = *direction;
     effect->scale = scale;
-    effect->value24 = arg2;
-    effect->value26 = arg3;
-    effect->value28 = arg4;
-    effect->value30 = arg6;
-    effect->value34 = arg7;
-    effect->value38 = arg9;
-    effect->value3C = arg8;
+    effect->angleX = arg2;
+    effect->angleY = arg3;
+    effect->angleZ = arg4;
+    effect->modelIndex = arg6;
+    effect->flags = arg7;
+    effect->frame = arg9;
+    effect->modelScale = arg8;
     effect->velocity.x *= scale;
     effect->velocity.y *= scale;
     effect->velocity.z *= scale;
@@ -172,7 +172,6 @@ typedef struct BoundsCommand {
         u32 word;
         struct {
             u8 op;
-            u8 reserved01;
             u16 count;
         } fields;
     } head;
@@ -348,45 +347,45 @@ INCLUDE_ASM("span_1000", effectSpawnKind11);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void effectUpdateEmber(Unknown8008FB1C *d, s32 *state) {
+void effectUpdateEmber(EffectKind11 *d, s32 *state) {
     u8 flags;
 
-    if (d->value40 & 8) {
+    if (d->flags & 8) {
         if (!(randomNext() & 0xF)) {
-            d->value24[0] = -d->value24[0];
-            d->value24[2] = -d->value24[2];
+            d->velocity.x = -d->velocity.x;
+            d->velocity.z = -d->velocity.z;
         }
     } else {
-        d->value24[1] -= D_80071CDC;
+        d->velocity.y -= D_80071CDC;
     }
-    flags = d->value40;
-    d->value0C[0] += d->value24[0];
-    d->value0C[1] += d->value24[1];
-    d->value0C[2] += d->value24[2];
+    flags = d->flags;
+    d->position.x += d->velocity.x;
+    d->position.y += d->velocity.y;
+    d->position.z += d->velocity.z;
     if (flags & 2) {
-        d->value40 = flags ^= 4;
+        d->flags = flags ^= 4;
         if (flags & 4) {
-            effectSpawnKind26(d->value0C, (flags & 0x10) ? 0x19 : 0x15);
+            effectSpawnKind26(&d->position.x, (flags & 0x10) ? 0x19 : 0x15);
         }
     }
-    if ((!(d->value24[1] < 0.0f) || (!(d->value40 & 1) && ((d->value40 & 0xA) || (randomNext() & 7)))) && (d->value0C[1] > 0.0f)) {
-        d->value30[0] += d->value36[0];
-        d->value30[1] += d->value36[1];
-        d->value30[2] += d->value36[2];
+    if ((!(d->velocity.y < 0.0f) || (!(d->flags & 1) && ((d->flags & 0xA) || (randomNext() & 7)))) && (d->position.y > 0.0f)) {
+        d->rotation[0] += d->spin[0];
+        d->rotation[1] += d->spin[1];
+        d->rotation[2] += d->spin[2];
         return;
     }
     *state = 2;
 }
 #include "shared/bt_span_1000_code_8008011c.h"
 
-void objectDrawTransformed(Unknown8008FC9CPart1 *obj) {
+void objectDrawTransformed(EffectKind11 *obj) {
     Unknown8008FC9C xf = D_80071C04;
     s32 session;
 
-    if (obj->value44 != 0) {
+    if (obj->part != 0) {
         session = sceneGet();
-        objectBuildTransformSinCos(&xf, obj->value18, obj->value0C, obj->value34, obj->value32, obj->value30);
-        sceneQueuePointForVisibleViews(session, obj->value44, &xf, obj->value0C, obj->value3C);
+        objectBuildTransformSinCos(&xf, &obj->pivot.x, &obj->position.x, obj->rotation[2], obj->rotation[1], obj->rotation[0]);
+        sceneQueuePointForVisibleViews(session, obj->part, &xf, &obj->position.x, obj->frame);
     }
 }
 #ifdef NON_MATCHING
@@ -422,11 +421,11 @@ void effectKind12Update(QueryObject *object, s32 *state) {
             if (!(*options & 8)) {
                 center.x = pos[0];
                 center.z = pos[2];
-                effectSpawnKind26((Unknown800ED8C0 *)pos, 22);
+                effectSpawnKind26((Vec3f *)pos, 22);
                 effectBroadcastRadius(object, &center, 108.0f, 20.0f, 255);
             }
         } else {
-            effectSpawnKind26((Unknown800ED8C0 *)pos, 5);
+            effectSpawnKind26((Vec3f *)pos, 5);
         }
         spatialQueryBox(&D_803B8254[object->index].box, 0x100, hits, &count);
         for (i = 0; i < count; i++) {
@@ -436,7 +435,7 @@ void effectKind12Update(QueryObject *object, s32 *state) {
         }
     }
     if ((((u32 *)object)[7] & 0xC0000) == 0x40000) {
-        effectSpawnKind26((Unknown800ED8C0 *)pos, 20);
+        effectSpawnKind26((Vec3f *)pos, 20);
         soundSetVolumeByNearestPlayer(4, pos[0], pos[2]);
     }
     *options &= ~8;
@@ -444,7 +443,7 @@ void effectKind12Update(QueryObject *object, s32 *state) {
     item = &scene->objects[((s32 *)object)[5]];
     model = item->model;
     if (item->alternateModel != -1) {
-        model = ((u16 *)scene->reserved56C)[2 * item->alternateModel + 1] + 1;
+        model = scene->objectModels[item->alternateModel].first + 1;
     }
     group = (u8 *)scene->modelGroups + ((u16 *)scene->modelRefs)[6 * model + 1] * 4;
     first = ((u16 *)group)[1];
@@ -587,49 +586,49 @@ s32 effectSpawnKind12(s32 arg0, s32 arg1, s32 arg2, u16 arg3, s32 arg4, s32 arg5
     if (effect == 0) {
         return -1;
     }
-    effect->value14 = arg0;
-    effect->value1D = arg8;
-    effect->value18 = spatialRecordInsert((s32) effect, arg1, arg2, arg4, arg5, arg6, arg7, (arg8 & 1) ? 0x20 : 0xF95F, arg3 & 0xFFFF);
-    effect->value0C = arg1;
-    effect->value10 = arg2;
-    effect->value1C = 0;
+    effect->object = arg0;
+    effect->options = arg8;
+    effect->record = spatialRecordInsert((s32) effect, arg1, arg2, arg4, arg5, arg6, arg7, (arg8 & 1) ? 0x20 : 0xF95F, arg3 & 0xFFFF);
+    effect->x = arg1;
+    effect->z = arg2;
+    effect->aimed = 0;
     return 0;
 }
 
-void effectFillReport(Unknown800908CC *effect, void *unused1, void *unused2, Unknown800A0908Part1 *report)
+void effectFillReport(EffectKind12 *effect, void *unused1, void *unused2, PositionReport *report)
 {
-    report->value00 = 1;
-    report->value08 = effect->value0C;
-    report->value04 = effect->value10;
+    report->valid = 1;
+    report->x = effect->x;
+    report->z = effect->z;
 }
-void effectAimAtTarget(Unknown800908F0 *entity, s32 unused, f32 *target) {
-    f32 dx = target[1] - (f32)entity->value0C;
-    f32 dz = target[0] - (f32)entity->value10;
+void effectAimAtTarget(EffectKind12 *entity, s32 unused, f32 *target) {
+    f32 dx = target[1] - (f32)entity->x;
+    f32 dz = target[0] - (f32)entity->z;
 
     if ((dx != 0.0f) | (dz != 0.0f)) {
-        entity->value1C = 1;
+        entity->aimed = 1;
         if (-dx < 0.0f) {
-            entity->value1E = -angleFromRadiansLookup(-dz / sqrtf(dx * dx + dz * dz));
+            entity->heading = -angleFromRadiansLookup(-dz / sqrtf(dx * dx + dz * dz));
         } else {
-            entity->value1E = angleFromRadiansLookup(-dz / sqrtf(dx * dx + dz * dz));
+            entity->heading = angleFromRadiansLookup(-dz / sqrtf(dx * dx + dz * dz));
         }
     }
-    entity->value1D |= 8;
+    entity->options |= 8;
     effectMoveToFreeList(entity);
 }
-void effectAimAtPoint(Unknown80090A0C *mover, s32 unused, Unknown80090A0CPart1 *point) {
-    f32 dy = point->value04 - (f32)mover->value0C;
-    f32 dx = point->value00 - (f32)mover->value10;
+void effectAimAtPoint(EffectKind12 *mover, s32 unused, PointZX *point) {
+    f32 dy = point->x - (f32)mover->x;
+    f32 dx = point->z - (f32)mover->z;
     s16 heading;
 
     if (dy != 0.0f || dx != 0.0f) {
-        mover->value1C = 1;
+        mover->aimed = 1;
         if (-dy < 0.0f) {
             heading = -angleFromRadiansLookup(-dx / sqrtf(dy * dy + dx * dx));
         } else {
             heading = angleFromRadiansLookup(-dx / sqrtf(dy * dy + dx * dx));
         }
-        mover->value1E = heading;
+        mover->heading = heading;
     }
     effectMoveToFreeList(mover);
 }

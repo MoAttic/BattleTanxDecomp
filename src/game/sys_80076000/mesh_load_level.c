@@ -21,11 +21,11 @@ EffectKind0A *effectSpawnKind0A(f32 *pos, s32 arg)
     if (effect == 0) {
         return 0;
     }
-    effect->value0C = 0;
-    effect->value14 = pos[1];
-    effect->value10 = pos[0];
-    effect->value1C = arg;
-    effect->value18 = D_8007438C;
+    effect->completion = 0;
+    effect->coordinates[1] = pos[1];
+    effect->coordinates[0] = pos[0];
+    effect->payload = arg;
+    effect->coordinates[2] = D_8007438C;
     return effect;
 }
 
@@ -39,7 +39,7 @@ EffectKind0A *effectSpawnKind0A(f32 *pos, s32 arg)
 
 
 
-void stateCompleteResult(struct Func800DD970State *state, s32 *result) {
+void stateCompleteResult(struct EffectKind0A *state, s32 *result) {
     if (state->completion != 0) {
         *result = 2;
     }

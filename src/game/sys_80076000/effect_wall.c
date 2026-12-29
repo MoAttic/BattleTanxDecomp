@@ -17,39 +17,29 @@ INCLUDE_RODATA("span_1000", D_80074ED4);
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 
-void effectKind20Update(EffectKind20 *arg0, s32 *arg1) {
-    if (arg0->value18 <= 0) {
+void effectKind20Update(EffectKind17 *arg0, s32 *arg1) {
+    if (arg0->strength <= 0) {
         *arg1 = 2;
-        spatialRecordRemove(arg0->value1C);
+        spatialRecordRemove(arg0->record);
     }
 }
 
 #include "game/mapped_data.h"
 #include "span_1000/code_8008f4ec.h"
 
-typedef struct Record800F2044A {
-    u8 reserved00[0xC];
-    s32 value0C;
-    f32 value10;
-    f32 value14;
-    s32 value18;
-    s32 value1C;
-    s32 value20;
-} Record800F2044A;
-
 void *effectSpawnKind17(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    Record800F2044A *effect;
+    EffectKind17 *effect;
 
     effect = effectAllocate(1U, 0x17, 0x24);
     if (effect == NULL) {
         return NULL;
     } else {
-        effect->value14 = (f32) arg0;
-        effect->value10 = (f32) arg1;
-        effect->value20 = arg2;
-        effect->value18 = arg3;
-        effect->value0C = arg4;
-        effect->value1C = spatialRecordInsert((s32) effect, arg0, arg1, -0x55, 0x55, -0x55, 0x55, 4, 0);
+        effect->x = (f32) arg0;
+        effect->z = (f32) arg1;
+        effect->owner = arg2;
+        effect->strength = arg3;
+        effect->shieldedEffect = arg4;
+        effect->record = spatialRecordInsert((s32) effect, arg0, arg1, -0x55, 0x55, -0x55, 0x55, 4, 0);
         return effect;
     }
 }
@@ -72,15 +62,14 @@ void effectWallSyncBox(EffectKind17 *effect, void *sender, s32 *index)
     box = D_803B8254[*index].box;
     effect->x = box.values[1];
     effect->z = box.values[2];
-    spatialSampleMotionAt(effect->motion, box.values[1], box.values[2], box.values[8]);
-    spatialRecordSetBounds(&D_803B8254[effect->motion], box.values[3] * D_80074E00, box.values[4] * D_80074E00,
+    spatialSampleMotionAt(effect->record, box.values[1], box.values[2], box.values[8]);
+    spatialRecordSetBounds(&D_803B8254[effect->record], box.values[3] * D_80074E00, box.values[4] * D_80074E00,
         box.values[5] * D_80074E00, box.values[6] * D_80074E00);
 }
 
 typedef struct WallHit {
     Vec3f position;
     u16 angle;
-    u16 reserved;
     s32 damage;
     s32 owner;
 } WallHit;
@@ -105,7 +94,7 @@ s32 effectWallHandleHit(EffectKind17 *wall, void *sender, WallHit *hit, void *ou
     if (hit->owner != wall->owner) {
         point[1] = hit->position.x + angleSin(hit->angle);
         point[0] = hit->position.z + angleCos(hit->angle);
-        spatialIndexGetCorners(wall->motion, corners);
+        spatialIndexGetCorners(wall->record, corners);
         if (quadContainsPoint(corners, &point[0]) == 0) {
             goto ignore;
         }
@@ -125,10 +114,10 @@ s32 effectWallHandleHit(EffectKind17 *wall, void *sender, WallHit *hit, void *ou
         offset.x = hit->position.x - wall->x;
         offset.y = hit->position.y;
         offset.z = hit->position.z - wall->z;
-        effectSpawnKind18((EffectHeader *)wall->value0C, &offset, (halfAngle + 0x4000) & 0xFFFF);
+        effectSpawnKind18((EffectHeader *)wall->shieldedEffect, &offset, (halfAngle + 0x4000) & 0xFFFF);
         soundSetVolumeByNearestPlayer(0x21, hit->position.x, hit->position.z);
-        remaining = wall->active - hit->damage;
-        wall->active = remaining;
+        remaining = wall->strength - hit->damage;
+        wall->strength = remaining;
         return remaining;
     }
 ignore:
@@ -147,12 +136,12 @@ void effectWallHandleEvent(EffectKind17 *effect, void *sender, u32 event, s32 *i
     box = D_803B8254[*index].box;
     effect->x = box.values[1];
     effect->z = box.values[2];
-    spatialSampleMotionAt(effect->motion, box.values[1], box.values[2], box.values[8]);
-    spatialRecordSetBounds(&D_803B8254[effect->motion], box.values[3] * D_80074E04, box.values[4] * D_80074E04,
+    spatialSampleMotionAt(effect->record, box.values[1], box.values[2], box.values[8]);
+    spatialRecordSetBounds(&D_803B8254[effect->record], box.values[3] * D_80074E04, box.values[4] * D_80074E04,
         box.values[5] * D_80074E04, box.values[6] * D_80074E04);
         break;
     case 4:
-        effect->active = 0;
+        effect->strength = 0;
         break;
     }
 }
@@ -308,7 +297,6 @@ typedef struct Record800F29F0A {
     s16 value24;
     s16 value26;
     s8 value28;
-    u8 reserved29[0x3];
     s32 value2C;
     s32 value30;
 } Record800F29F0A;
@@ -370,7 +358,7 @@ void effectKind0EUpdate(BouncingEffect *effect, s32 *state) {
     if (!effect->timer) {
         value802C13F0Set(effect->id);
         soundStopSlot(effect->sound);
-        effectSpawnKind26((Unknown800ED8C0 *)pos, 8);
+        effectSpawnKind26((Vec3f *)pos, 8);
         soundPlayEffectSlot(11, 0);
         *state = 2;
     }
@@ -434,16 +422,16 @@ void effectDrawRotatedModel(void *arg0) {
 
 void effectSpawnKind19(u8 red, u8 green, u8 blue, s32 value10, s32 value18)
 {
-    Unknown800F2E50 *effect;
+    EffectKind19 *effect;
 
-    effect = effectAllocate(1, 0x19, sizeof(Unknown800F2E50));
+    effect = effectAllocate(1, 0x19, sizeof(EffectKind19));
     if (effect != 0) {
-        effect->value0C = red;
-        effect->value0D = green;
-        effect->value0E = blue;
-        effect->value10 = value10;
-        effect->value14 = 0;
-        effect->value18 = value18;
+        effect->red = red;
+        effect->green = green;
+        effect->blue = blue;
+        effect->frameLimit = value10;
+        effect->frame = 0;
+        effect->player = value18;
     }
 }
 #include "game/sys_80076000.h"
@@ -496,122 +484,101 @@ void effectSpawnKind20(s8 arg0, s8 arg1, s8 arg2, s8 arg3, u8 arg4, u8 arg5, s32
 
     effect = effectAllocate(1, 0x20, 0x20);
     if (effect != ((void *)0)) {
-        effect->value0C = arg0;
-        effect->value0D = arg1;
-        effect->value0E = arg2;
-        effect->value0F = arg3;
-        effect->value10 = arg4;
-        effect->value11 = arg5;
-        effect->value14 = arg6;
-        effect->value18 = 0;
-        effect->value1C = arg7;
+        effect->from[0] = arg0;
+        effect->from[1] = arg1;
+        effect->from[2] = arg2;
+        effect->to[0] = arg3;
+        effect->to[1] = arg4;
+        effect->to[2] = arg5;
+        effect->duration = arg6;
+        effect->elapsed = 0;
+        effect->mode = arg7;
     }
 }
 
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void effectUpdateColorFade(Unknown800F30C8 *effect, s32 *state) {
-    Unknown800F30C8 *next;
+void effectUpdateColorFade(EffectKind20 *effect, s32 *state) {
+    EffectKind20 *next;
     s32 mode;
 
-    if (++effect->value18 < effect->value14) {
+    if (++effect->elapsed < effect->duration) {
         return;
     }
     *state = 2;
-    mode = effect->value1C;
+    mode = effect->mode;
     switch (mode) {
     case 0:
         return;
     case 1: {
-        u8 a = effect->value0C[3];
-        u8 b = effect->value0C[4];
-        u8 c = effect->value0C[5];
-        u8 d = effect->value0C[0];
-        u8 e = effect->value0C[1];
-        u8 g = effect->value0C[2];
-        s32 duration = effect->value14;
+        u8 a = effect->to[0];
+        u8 b = effect->to[1];
+        u8 c = effect->to[2];
+        u8 d = effect->from[0];
+        u8 e = effect->from[1];
+        u8 g = effect->from[2];
+        s32 duration = effect->duration;
 
         next = effectAllocate(1, 0x20, 0x20);
         if (next == 0) {
             return;
         }
-        next->value0C[0] = a;
-        next->value0C[1] = b;
-        next->value0C[2] = c;
-        next->value0C[3] = d;
-        next->value0C[4] = e;
-        next->value0C[5] = g;
-        next->value14 = duration;
-        next->value18 = 0;
-        next->value1C = mode;
+        next->from[0] = a;
+        next->from[1] = b;
+        next->from[2] = c;
+        next->to[0] = d;
+        next->to[1] = e;
+        next->to[2] = g;
+        next->duration = duration;
+        next->elapsed = 0;
+        next->mode = mode;
         break;
     }
     case 2: {
         u8 r = randomNext();
         u8 g = randomNext();
         u8 b = randomNext();
-        u8 a = effect->value0C[3];
-        u8 c = effect->value0C[4];
-        u8 d = effect->value0C[5];
-        s32 duration = effect->value14;
-        s32 nextMode = effect->value1C;
+        u8 a = effect->to[0];
+        u8 c = effect->to[1];
+        u8 d = effect->to[2];
+        s32 duration = effect->duration;
+        s32 nextMode = effect->mode;
 
         next = effectAllocate(1, 0x20, 0x20);
         if (next == 0) {
             return;
         }
-        next->value0C[0] = a;
-        next->value0C[1] = c;
-        next->value0C[2] = d;
-        next->value0C[3] = r;
-        next->value0C[4] = g;
-        next->value0C[5] = b;
-        next->value14 = duration;
-        next->value18 = 0;
-        next->value1C = nextMode;
+        next->from[0] = a;
+        next->from[1] = c;
+        next->from[2] = d;
+        next->to[0] = r;
+        next->to[1] = g;
+        next->to[2] = b;
+        next->duration = duration;
+        next->elapsed = 0;
+        next->mode = nextMode;
         break;
     }
     }
 }
-void videoInterpolateFadeColor(Unknown800F3234 *fade) {
-    s32 elapsed = fade->value18;
-    s32 duration = fade->value14;
+void videoInterpolateFadeColor(EffectKind20 *fade) {
+    s32 elapsed = fade->elapsed;
+    s32 duration = fade->duration;
 
-    videoSetFadeColor((u8)(fade->value0C + ((fade->value0F - fade->value0C) * elapsed) / duration),
-                  (u8)(fade->value0D + ((fade->value10 - fade->value0D) * elapsed) / duration),
-                  (u8)(fade->value0E + ((fade->value11 - fade->value0E) * elapsed) / duration));
+    videoSetFadeColor((u8)(fade->from[0] + ((fade->to[0] - fade->from[0]) * elapsed) / duration),
+                  (u8)(fade->from[1] + ((fade->to[1] - fade->from[1]) * elapsed) / duration),
+                  (u8)(fade->from[2] + ((fade->to[2] - fade->from[2]) * elapsed) / duration));
 }
 
-typedef struct Record800F3344A {
-    u8 reserved00[0xC];
-    f32 value0C;
-    f32 value10;
-    f32 value14;
-    f32 value18;
-    f32 value1C;
-    f32 value20;
-    s16 value24;
-    s16 value26;
-    s8 value28;
-    u8 reserved29[0x3];
-    s32 value2C;
-} Record800F3344A;
-
-typedef struct Record800F3344B {
-    f32 value00;
-    f32 value04;
-    f32 value08;
-} Record800F3344B;
-
 s32 effectSpawnKind0F(void *arg0, u16 arg1, s8 arg2, s32 arg3) {
-    Record800F3344B *arg0Record = arg0;
+    Vec3f *arg0Record = arg0;
     f32 temp_f20;
     f32 temp_f20_2;
     f32 temp_f24;
     f32 temp_f26;
     u32 temp_s0;
-    Record800F3344A *temp_v0;
+    GrenadeEffect *temp_v0;
 
     temp_v0 = effectAllocate(1U, 0xF, 0x30);
     if (temp_v0 == NULL) {
@@ -619,18 +586,18 @@ s32 effectSpawnKind0F(void *arg0, u16 arg1, s8 arg2, s32 arg3) {
     }
     temp_s0 = arg1;
     temp_f26 = D_80074ED4;
-    temp_v0->value28 = arg2;
+    temp_v0->owner = arg2;
     temp_f20 = angleSin(temp_s0);
     temp_f24 = ((const f32 *)&D_80074ED4)[1];
-    temp_v0->value18 = temp_f20 * temp_f24 * (randomFloatScaled(temp_f26) + ((const f32 *)&D_80074ED4)[2]);
-    temp_v0->value1C = (randomFloatScaled(((const f32 *)&D_80074ED4)[3]) + ((const f32 *)&D_80074ED4)[4]) * ((const f32 *)&D_80074ED4)[5];
+    temp_v0->vx = temp_f20 * temp_f24 * (randomFloatScaled(temp_f26) + ((const f32 *)&D_80074ED4)[2]);
+    temp_v0->vy = (randomFloatScaled(((const f32 *)&D_80074ED4)[3]) + ((const f32 *)&D_80074ED4)[4]) * ((const f32 *)&D_80074ED4)[5];
     temp_f20_2 = angleCos(temp_s0);
-    temp_v0->value20 = temp_f20_2 * temp_f24 * (randomFloatScaled(temp_f26) + ((const f32 *)&D_80074ED4)[2]);
-    temp_v0->value0C = arg0Record->value00;
-    temp_v0->value10 = arg0Record->value04;
-    temp_v0->value14 = arg0Record->value08;
-    temp_v0->value26 = 0;
-    temp_v0->value24 = 0x50;
-    temp_v0->value2C = arg3;
+    temp_v0->vz = temp_f20_2 * temp_f24 * (randomFloatScaled(temp_f26) + ((const f32 *)&D_80074ED4)[2]);
+    temp_v0->x = arg0Record->x;
+    temp_v0->y = arg0Record->y;
+    temp_v0->z = arg0Record->z;
+    temp_v0->spin = 0;
+    temp_v0->timer = 0x50;
+    temp_v0->ignore = arg3;
     return 0;
 }

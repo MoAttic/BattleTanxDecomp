@@ -18,7 +18,6 @@ typedef struct Scheduler {
     u16 value1F0;
     u16 value1F2;
     u16 flags;
-    u16 reserved1F6;
     s32 pending;
     s32 value1FC;
     s32 value200;

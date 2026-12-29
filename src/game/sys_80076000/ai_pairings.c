@@ -602,9 +602,9 @@ finish:
 #include "shared/bt_ai_team.h"
 #include "span_1000/code_8008f4ec.h"
 
-EffectKind11 *aiSpawnEffectKind0B(u16 id, AiTeam *arg)
+EffectKind0B *aiSpawnEffectKind0B(u16 id, AiTeam *arg)
 {
-    EffectKind11 *effect;
+    EffectKind0B *effect;
 
     if (value80137900Get() != 0) {
         return 0;

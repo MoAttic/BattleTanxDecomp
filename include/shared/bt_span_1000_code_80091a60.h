@@ -132,7 +132,6 @@ typedef struct SpatialRecord {
     u16 mode;
     s16 next;
     s16 prev;
-    u16 reserved06;
     s32 owner;
     QueryBox body;
     s16 cellLinks[4];

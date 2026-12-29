@@ -6,7 +6,6 @@
 typedef struct MenuRepeat {
     u32 up, left, right, down;
     s8 x, y;
-    u8 reserved[2];
 } MenuRepeat;
 
 extern MenuRepeat D_auto_80125E60[];

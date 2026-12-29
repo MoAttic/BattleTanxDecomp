@@ -181,7 +181,7 @@ block_17:
                         if (gameModeGet() == 1) {
                             local.sp4E4 = (*(s32 *)((u8 *)(temp_s0) + 0xC));
                             local.sp4E0 = (*(s32 *)((u8 *)(temp_s0) + 0x10));
-                            effectSpawnKind1DMarker((Unknown80090A0CPart1 *) &local.sp4E0, -1);
+                            effectSpawnKind1DMarker((PointZX *) &local.sp4E0, -1);
                         }
                         break;
                     case 22:

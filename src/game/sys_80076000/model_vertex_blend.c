@@ -71,7 +71,6 @@ void pairArrayCopy(int n, E *src, E *dst) {
 
 typedef struct Record80091814A {
     u8 value00;
-    u8 reserved01[0x1];
     u16 value02;
     void *value04;
 } Record80091814A;
@@ -121,27 +120,27 @@ INCLUDE_ASM("span_1000", displayListCopyVertexTexCoords);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void colorPointLerp(s32 t, Unknown8009189C *start, Unknown8009189C *end, Unknown8009189C *out)
+void colorPointLerp(s32 t, FrameVertex *start, FrameVertex *end, FrameVertex *out)
 {
-    out->value00 = start->value00 + (((end->value00 - start->value00) * t) >> 8);
-    out->value02 = start->value02 + (((end->value02 - start->value02) * t) >> 8);
-    out->value04 = start->value04 + (((end->value04 - start->value04) * t) >> 8);
-    out->value0C = start->value0C + (((s32)(end->value0C - start->value0C) * t) >> 8);
-    out->value0D = start->value0D + (((s32)(end->value0D - start->value0D) * t) >> 8);
-    out->value0E = start->value0E + (((s32)(end->value0E - start->value0E) * t) >> 8);
+    out->ob[0] = start->ob[0] + (((end->ob[0] - start->ob[0]) * t) >> 8);
+    out->ob[1] = start->ob[1] + (((end->ob[1] - start->ob[1]) * t) >> 8);
+    out->ob[2] = start->ob[2] + (((end->ob[2] - start->ob[2]) * t) >> 8);
+    out->cn[0] = start->cn[0] + (((s32)(end->cn[0] - start->cn[0]) * t) >> 8);
+    out->cn[1] = start->cn[1] + (((s32)(end->cn[1] - start->cn[1]) * t) >> 8);
+    out->cn[2] = start->cn[2] + (((s32)(end->cn[2] - start->cn[2]) * t) >> 8);
 }
 
-void colorPointLerpArray(s32 t, s32 count, Unknown8009189C *start, Unknown8009189C *end, Unknown8009189C *out)
+void colorPointLerpArray(s32 t, s32 count, FrameVertex *start, FrameVertex *end, FrameVertex *out)
 {
     s32 i;
 
     for (i = 0; i < count; i++) {
-        out[i].value00 = start[i].value00 + (((end[i].value00 - start[i].value00) * t) >> 8);
-        out[i].value02 = start[i].value02 + (((end[i].value02 - start[i].value02) * t) >> 8);
-        out[i].value04 = start[i].value04 + (((end[i].value04 - start[i].value04) * t) >> 8);
-        out[i].value0C = start[i].value0C + (((s32)(end[i].value0C - start[i].value0C) * t) >> 8);
-        out[i].value0D = start[i].value0D + (((s32)(end[i].value0D - start[i].value0D) * t) >> 8);
-        out[i].value0E = start[i].value0E + (((s32)(end[i].value0E - start[i].value0E) * t) >> 8);
+        out[i].ob[0] = start[i].ob[0] + (((end[i].ob[0] - start[i].ob[0]) * t) >> 8);
+        out[i].ob[1] = start[i].ob[1] + (((end[i].ob[1] - start[i].ob[1]) * t) >> 8);
+        out[i].ob[2] = start[i].ob[2] + (((end[i].ob[2] - start[i].ob[2]) * t) >> 8);
+        out[i].cn[0] = start[i].cn[0] + (((s32)(end[i].cn[0] - start[i].cn[0]) * t) >> 8);
+        out[i].cn[1] = start[i].cn[1] + (((s32)(end[i].cn[1] - start[i].cn[1]) * t) >> 8);
+        out[i].cn[2] = start[i].cn[2] + (((s32)(end[i].cn[2] - start[i].cn[2]) * t) >> 8);
     }
 }
 
@@ -183,17 +182,17 @@ void modelBlendVertices(s32 weight, Gfx *start, Gfx *end, Gfx *output) {
 #else
 INCLUDE_ASM("span_1000", modelBlendVertices);
 #endif
-Unknown80091CA4 *effectKind13Create(s32 value0C, s32 value10, s32 value14)
+EffectKind13 *effectKind13Create(s32 value0C, s32 value10, s32 value14)
 {
-    Unknown80091CA4 *effect;
+    EffectKind13 *effect;
 
-    effect = effectAllocate(0, 0x13, sizeof(Unknown80091CA4));
+    effect = effectAllocate(0, 0x13, sizeof(EffectKind13));
     if (effect == 0) {
         return 0;
     }
-    effect->value0C = value0C;
-    effect->value10 = value10;
-    effect->value14 = value14;
+    effect->model = value0C;
+    effect->transform = value10;
+    effect->point = value14;
     return effect;
 }
 #include "shared/bt_span_1000_code_80091a60.h"
@@ -211,40 +210,40 @@ void sceneStartEffectFromRecord(Data80135834Ptr *arg0) {
     sceneDrawModelIfSphereVisible(sceneGet(), arg0->unkC, 0, arg0->unk10, 6, 0, arg0->unk14, D_80071E90);
 }
 
-Unknown80091D6C *effectSpawnKind09(s32 index, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, u16 flags, u8 value0C)
+EffectKind09 *effectSpawnKind09(s32 index, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, u16 flags, u8 value0C)
 {
-    Unknown80091D6C *effect;
-    Unknown80091D6CPart3 *context;
-    Unknown80091D6CPart2 *slot;
-    Unknown80091D6CPart1 *entry;
+    EffectKind09 *effect;
+    Scene *context;
+    SceneModelRange *slot;
+    SceneObject *entry;
 
     effect = effectAllocate(0, 9, 0x20);
     if (effect == 0) {
         return 0;
     }
-    effect->value0C = value0C;
-    effect->value12 = index;
+    effect->flags = value0C;
+    effect->object = index;
     context = sceneGet();
-    entry = &context->value568[effect->value12];
-    slot = &context->value56C[entry->value52];
-    effect->value14 = spatialRecordInsert(effect, arg1, arg2, arg3, arg4, arg5, arg6, 0x56, flags);
+    entry = &context->objects[effect->object];
+    slot = &context->objectModels[entry->alternateModel];
+    effect->record = spatialRecordInsert(effect, arg1, arg2, arg3, arg4, arg5, arg6, 0x56, flags);
     {
-        Unknown80091D6C *e = effect;
-        u8 v = slot->value00;
-        e->value0E = 0;
-        e->value10 = 0;
-        e->value1C = 0xA;
-        e->value18 = 0;
-        e->value0D = v;
+        EffectKind09 *e = effect;
+        u8 v = slot->count;
+        e->step = 0;
+        e->tick = 0;
+        e->ramsLeft = 0xA;
+        e->contactTick = 0;
+        e->stepCount = v;
         return e;
     }
 }
-Unknown80091E98Part3 *effectSpawnKind05Sprite(s32 group, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, u16 arg7,
+EffectKind05 *effectSpawnKind05Sprite(s32 group, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, u16 arg7,
                                  s32 flags, u8 arg9) {
-    Unknown80091E98Part3 *effect;
-    Unknown80091E98Part2 *tables;
-    Unknown80091E98 *groupInfo;
-    Unknown80091E98Part1 *set;
+    EffectKind05 *effect;
+    Scene *tables;
+    SceneObject *groupInfo;
+    SceneModelRange *set;
     s16 attr;
     u8 mode;
 
@@ -253,25 +252,25 @@ Unknown80091E98Part3 *effectSpawnKind05Sprite(s32 group, s32 arg1, s32 arg2, s32
     if (effect == 0) {
         return 0;
     }
-    effect->value14 = group;
+    effect->object = group;
     tables = sceneGet();
-    groupInfo = &tables->value568[effect->value14];
-    set = &tables->value56C[groupInfo->value52];
-    effect->value18 = spatialRecordInsert(effect, arg1, arg2, arg3, arg4, arg5, arg6, 0xF85F, arg7);
+    groupInfo = &tables->objects[effect->object];
+    set = &tables->objectModels[groupInfo->alternateModel];
+    effect->record = spatialRecordInsert(effect, arg1, arg2, arg3, arg4, arg5, arg6, 0xF85F, arg7);
     if (flags & 8) {
-        effect->value0D = set->value00 - 2;
+        effect->stepCount = set->count - 2;
     } else if (flags & 4) {
-        effect->value0D = set->value00 - 1;
+        effect->stepCount = set->count - 1;
     } else {
-        effect->value0D = set->value00;
+        effect->stepCount = set->count;
     }
     attr = (-((mode & 0x20) == 0) & 0x11) | 1;
-    effect->value0E = 0;
-    effect->value10 = 0;
-    effect->value0C = mode;
-    effect->value12 = attr;
-    effect->value24 = 0;
-    effect->value1C = 0;
+    effect->step = 0;
+    effect->tick = 0;
+    effect->flags = mode;
+    effect->remaining = attr;
+    effect->drawing = 0;
+    effect->smoke = 0;
     effect->value16 = arg9;
     return effect;
 }
@@ -281,7 +280,7 @@ typedef struct SceneModelRef {
     u8 reserved04[8];
 } SceneModelRef;
 
-void effectKind09Update(Unknown80091D6C *effect, s32 *result) {
+void effectKind09Update(EffectKind09 *effect, s32 *result) {
     Scene *scene;
     SceneObject *object;
     SceneModelRef *refs;
@@ -293,45 +292,45 @@ void effectKind09Update(Unknown80091D6C *effect, s32 *result) {
     s32 i, left;
     s16 weight;
 
-    if (effect->value0C & 2) {
+    if (effect->flags & 2) {
         scene = sceneGet();
-        object = &scene->objects[effect->value12];
-        models = (SceneModelRange *)scene->reserved56C + object->alternateModel;
+        object = &scene->objects[effect->object];
+        models = scene->objectModels + object->alternateModel;
         position[0] = object->x;
         position[1] = 0;
         position[2] = object->z;
         model = models->first + (models->count >= 3 ? 2 : 0);
-        if (effect->value0C & 8) {
-            effectSpawnModelDebris(model, position, 0, object->heading, 0, effect->value1E, object->flags & 15);
+        if (effect->flags & 8) {
+            effectSpawnModelDebris(model, position, 0, object->heading, 0, effect->heading, object->flags & 15);
         } else {
             effectSpawnModelDebrisAt(model, position, 0, object->heading, 0, object->flags & 15, 0);
         }
         object->flags &= 15;
-        spatialRecordRemove(effect->value14);
+        spatialRecordRemove(effect->record);
         *result = 2;
         return;
     }
 
-    left = 15 - ++effect->value10;
+    left = 15 - ++effect->tick;
     weight = (225 - left * left) * 256 / 225;
     scene = sceneGet();
-    object = &scene->objects[effect->value12];
-    models = (SceneModelRange *)scene->reserved56C + object->alternateModel;
+    object = &scene->objects[effect->object];
+    models = scene->objectModels + object->alternateModel;
     refs = scene->modelRefs;
     groups = scene->modelGroups;
-    model = models->first + (u8)effect->value0E;
+    model = models->first + (u8)effect->step;
     current = &groups[refs[object->model].group];
     start = &groups[refs[model].group];
     end = &groups[refs[model + 1].group];
     if (current->count != start->count || current->count != end->count) {
         return;
     }
-    if (effect->value10 == 1) {
+    if (effect->tick == 1) {
         soundSetVolumeByNearestPlayer(2, object->x, object->z);
         position[0] = object->x;
         position[1] = 0;
         position[2] = object->z;
-        effectSpawnKind26((Unknown800ED8C0 *)position, 7);
+        effectSpawnKind26((Vec3f *)position, 7);
         parts = scene->modelParts;
         for (i = 0; i < current->count; i++) {
             parts[current->first + i].frame = parts[end->first + i].frame;
@@ -344,10 +343,10 @@ void effectKind09Update(Unknown80091D6C *effect, s32 *result) {
         modelBlendVertices(weight, &lists[parts[start->first + i].part],
                       &lists[parts[end->first + i].part], &lists[parts[current->first + i].part]);
     }
-    if (effect->value10 == 15) {
-        effect->value10 = 0;
-        effect->value0E++;
-        modeFlagsClear(effect->value14, 0x44);
+    if (effect->tick == 15) {
+        effect->tick = 0;
+        effect->step++;
+        modeFlagsClear(effect->record, 0x44);
         *result = 1;
         object->kind = 0x1C;
     }
@@ -371,16 +370,16 @@ void quadScaleAboutCenter(PlayerPoint *point) {
     }
 }
 
-void effectScaleExtents(Unknown8009249C *effect)
+void effectScaleExtents(QueryBox *effect)
 {
     f32 scale;
 
     scale = D_80071E9C;
-    effect->value06 = (s32)(effect->value06 * scale);
-    effect->value08 = (s32)(effect->value08 * scale);
-    effect->value0A = (s32)(effect->value0A * scale);
-    effect->value0C = (s32)(effect->value0C * scale);
-    effect->value0E = (s32)(effect->value0E * scale);
+    effect->values[3] = (s32)(effect->values[3] * scale);
+    effect->values[4] = (s32)(effect->values[4] * scale);
+    effect->values[5] = (s32)(effect->values[5] * scale);
+    effect->values[6] = (s32)(effect->values[6] * scale);
+    effect->values[7] = (s32)(effect->values[7] * scale);
 }
 #include "shared/bt_span_1000_code_80091a60.h"
 #include "shared/bt_span_1000_code_80107168.h"
@@ -452,8 +451,8 @@ void effectKind05Update(QueryObject *arg0, s32 *arg1) {
     SceneModelPart *temp_t0;
     SceneModelPart *temp_t0_3;
     SpatialRecord *temp_v0_8;
-    Unknown8009F34C *temp_a0_3;
-    Unknown8009F34C *temp_v0_10;
+    EffectKind2B *temp_a0_3;
+    EffectKind2B *temp_v0_10;
     f32 temp_f0;
     f32 temp_f0_2;
     f32 temp_f24;
@@ -545,9 +544,9 @@ void effectKind05Update(QueryObject *arg0, s32 *arg1) {
         temp_a1 = temp_v0_5->modelRefs;
         temp_a2 = arg0->prefix[0xE];
         temp_s2 = temp_v0_5->objects + ((*(s16 *)((u8 *)(arg0) + 0x14)) * 0x58);
-        temp_s4_2 = temp_v0_5->reserved56C + ((*(s16 *)((u8 *)(temp_s2) + 0x52)) * 4);
+        temp_s4_2 = (void *)temp_v0_5->objectModels + ((*(s16 *)((u8 *)(temp_s2) + 0x52)) * 4);
         temp_v0_6 = ((*(u16 *)((u8 *)(temp_s4_2) + 2)) + temp_a2) * 0xC;
-        temp_a1_2 = temp_v0_5->modelGroups;
+        temp_a1_2 = (void *)temp_v0_5->modelGroups;
         temp_fp = temp_a1_2 + ((*(u16 *)((u8 *)((temp_a1 + ((*(u16 *)((u8 *)(temp_s2) + 0x54)) * 0xC))) + 2)) * 4);
         temp_s7 = temp_a1_2 + ((*(u16 *)((u8 *)((temp_v0_6 + temp_a1)) + 0xE)) * 4);
         local.sp64 = temp_a1_2 + ((*(u16 *)((u8 *)((temp_a1 + temp_v0_6)) + 2)) * 4);
@@ -577,12 +576,12 @@ block_21:
                 goto block_21;
             }
             (*(s8 *)((u8 *)(temp_s2) + 1)) = 1;
-            temp_a0_3 = (*(Unknown8009F34C **)((u8 *)(arg0) + 0x1C));
+            temp_a0_3 = (*(EffectKind2B **)((u8 *)(arg0) + 0x1C));
             if (temp_a0_3 != NULL) {
                 if ((*(s32 *)((u8 *)(temp_a0_3) + 4)) == (*(s32 *)((u8 *)(arg0) + 0x20))) {
                     unitCancelValue1C(temp_a0_3, 0);
                 }
-                (*(Unknown8009F34C **)((u8 *)(arg0) + 0x1C)) = NULL;
+                (*(EffectKind2B **)((u8 *)(arg0) + 0x1C)) = NULL;
             }
             if (((u8) arg0->prefix[0xE] == ((u8) arg0->prefix[0xD] - 2)) && ((s32) (*(u8 *)((u8 *)(arg0) + 0xC)) & 0x0C000000)) {
                 temp_s0 = ((*(u16 *)((u8 *)(temp_s4_2) + 2)) + (*(u8 *)((u8 *)(temp_s4_2) + 0))) - 1;
@@ -669,7 +668,7 @@ block_21:
                 local.sp40 = temp_s0_2;
                 local.sp50 = 0x3C;
                 temp_v0_10 = effectSpawnKind2B((EffectKind2BParams *) &local.sp28);
-                (*(Unknown8009F34C **)((u8 *)(arg0) + 0x1C)) = temp_v0_10;
+                (*(EffectKind2B **)((u8 *)(arg0) + 0x1C)) = temp_v0_10;
                 if (temp_v0_10 != NULL) {
                     (*(s32 *)((u8 *)(arg0) + 0x20)) = (s32) (*(s32 *)((u8 *)(temp_v0_10) + 4));
                 }
@@ -692,7 +691,7 @@ block_21:
                         temp_v0_12 = sceneGet();
                         temp_s2_2 = temp_v0_12->objects + ((*(s16 *)((u8 *)(arg0) + 0x14)) * 0x58);
                         (*(s32 *)((u8 *)(temp_s2_2) + 4)) = 0x1C;
-                        (*(s16 *)((u8 *)(temp_s2_2) + 0x54)) = (s16) ((*(u16 *)((u8 *)((temp_v0_12->reserved56C + ((*(s16 *)((u8 *)(temp_s2_2) + 0x52)) * 4))) + 2)) + (u8) arg0->prefix[0xE] + 1);
+                        (*(s16 *)((u8 *)(temp_s2_2) + 0x54)) = (s16) ((*(u16 *)((u8 *)(((void *)temp_v0_12->objectModels + ((*(s16 *)((u8 *)(temp_s2_2) + 0x52)) * 4))) + 2)) + (u8) arg0->prefix[0xE] + 1);
                     }
                     spatialRecordRemove(arg0->index);
                     *local.sp5C = 2;
@@ -700,7 +699,7 @@ block_21:
                 }
                 temp_v0_13 = sceneGet();
                 temp_s2_3 = temp_v0_13->objects + ((*(s16 *)((u8 *)(arg0) + 0x14)) * 0x58);
-                (*(u16 *)((u8 *)(temp_s2_3) + 0x54)) = (u16) ((*(u16 *)((u8 *)((temp_v0_13->reserved56C + ((*(s16 *)((u8 *)(temp_s2_3) + 0x52)) * 4))) + 2)) + (u8) arg0->prefix[0xE] + 1);
+                (*(u16 *)((u8 *)(temp_s2_3) + 0x54)) = (u16) ((*(u16 *)((u8 *)(((void *)temp_v0_13->objectModels + ((*(s16 *)((u8 *)(temp_s2_3) + 0x52)) * 4))) + 2)) + (u8) arg0->prefix[0xE] + 1);
                 (*(s32 *)((u8 *)(temp_s2_3) + 4)) = 0x1D;
                 temp_s0_3 = temp_v0_13->modelRefs + ((*(u16 *)((u8 *)(temp_s2_3) + 0x54)) * 0xC);
                 spatialRecordRemove(arg0->index);
@@ -720,7 +719,7 @@ block_66:
             arg0->prefix[0xE] = temp_v1_5 + 1;
             temp_v0_14 = sceneGet();
             temp_s2_4 = temp_v0_14->objects + ((*(s16 *)((u8 *)(arg0) + 0x14)) * 0x58);
-            (*(s16 *)((u8 *)(temp_s2_4) + 0x54)) = (s16) ((*(u16 *)((u8 *)((temp_v0_14->reserved56C + ((*(s16 *)((u8 *)(temp_s2_4) + 0x52)) * 4))) + 2)) + (u8) arg0->prefix[0xE]);
+            (*(s16 *)((u8 *)(temp_s2_4) + 0x54)) = (s16) ((*(u16 *)((u8 *)(((void *)temp_v0_14->objectModels + ((*(s16 *)((u8 *)(temp_s2_4) + 0x52)) * 4))) + 2)) + (u8) arg0->prefix[0xE]);
             if ((u8) arg0->prefix[0xC] & 2) {
                 objectComputeBoundingCorners(temp_v0_14, temp_s2_4, arg0->index);
             }

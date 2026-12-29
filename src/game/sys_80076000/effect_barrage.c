@@ -18,7 +18,7 @@ void effectUpdateBarrage(void *arg, s32 *state) {
             barrage->side.z * ((f32)barrage->column - 2.0f) + randomFloatScaled(60.0f) - 30.0f;
     if (barrage->useEntity) {
         if ((barrage->column + barrage->row) % 3 == 0) {
-            effectSpawnKind1B(barragePlayer(barrage->target)->team, barrage->target, 1, barrage->value30,
+            effectSpawnKind1B(barragePlayer(barrage->target)->team, barrage->target, 1, barrage->angle,
                           &pos, &pos, 0, 0, 0);
         }
     } else if (effectSpawnKind1DMarker(&pos, barrage->target) >= 0) {

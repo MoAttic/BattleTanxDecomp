@@ -123,15 +123,15 @@ INCLUDE_DATA("span_1000", D_80072034);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-s32 pointIsOffLine(Unknown80094704 *a, Unknown80094704 *b, Unknown80094704 *point)
+s32 pointIsOffLine(PointZX *a, PointZX *b, PointZX *point)
 {
     f32 terms[4];
     s32 off;
 
-    terms[3] = point->value04 - a->value04;
-    terms[2] = point->value00 - a->value00;
-    terms[1] = b->value00 - a->value00;
-    terms[0] = a->value04 - b->value04;
+    terms[3] = point->x - a->x;
+    terms[2] = point->z - a->z;
+    terms[1] = b->z - a->z;
+    terms[0] = a->x - b->x;
     off = 1;
     if (terms[3] * terms[1] + terms[2] * terms[0] == 0.0f) {
         off = 0;

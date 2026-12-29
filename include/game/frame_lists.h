@@ -17,7 +17,6 @@ typedef struct FrameLists {
     s32 stride;
     u16 *pixels;
     u16 index;
-    u16 reservedD2;
     s32 count;
     Gfx *lists[3];
 } FrameLists;

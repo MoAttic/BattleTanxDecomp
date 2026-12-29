@@ -22,7 +22,7 @@ s32 effectSpawnShot(u32 kind, f32 *position, u16 volume, s8 player, s32 motion, 
     shot->position[0] = position[0];
     shot->position[1] = position[1];
     shot->position[2] = position[2];
-    shot->volume = volume;
+    shot->heading = volume;
     shot->alternate = alternate;
     shot->state = player;
     shot->soundClass = playerGetRecord((u8)player)->soundClass;
@@ -110,7 +110,7 @@ void effectKind1ADraw(void *arg0) {
 }
 
 static void shotRelease(ShotEffect *shot) {
-    effectSpawnModelDebrisAt((s16)shotEffectSoundForKind(shot), shot->position, 0, shot->volume, 0, shot->soundClass, 0);
+    effectSpawnModelDebrisAt((s16)shotEffectSoundForKind(shot), shot->position, 0, shot->heading, 0, shot->soundClass, 0);
     effectMoveToFreeList(shot);
 }
 
@@ -158,12 +158,12 @@ INCLUDE_ASM("span_1000", effectDetonateByKind);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void objectReportPosition(Unknown800A0908 *object, s32 arg1, s32 arg2, Unknown800A0908Part1 *report)
+void objectReportPosition(ShotEffect *object, s32 arg1, s32 arg2, PositionReport *report)
 {
-    if (object->value25 == 0) {
-        report->value00 = 1;
-        report->value08 = object->value10;
-        report->value04 = object->value18;
+    if (object->alternate == 0) {
+        report->valid = 1;
+        report->x = object->position[0];
+        report->z = object->position[2];
     }
 }
 #ifdef NON_MATCHING
@@ -229,7 +229,7 @@ void effectDetonateSpawnDebris(ShotEffect *arg0, s32 arg1, s32 arg2, s32 arg3) {
         } else {
             var_a0 = D_802D5A76;
         }
-        effectSpawnModelDebris(var_a0, arg0->position, 0, arg0->volume, 0, var_a1 & 0xFFFF, (s32) arg0->soundClass);
+        effectSpawnModelDebris(var_a0, arg0->position, 0, arg0->heading, 0, var_a1 & 0xFFFF, (s32) arg0->soundClass);
     }
 }
 #else
@@ -237,10 +237,10 @@ INCLUDE_ASM("span_1000", effectDetonateSpawnDebris);
 #endif
 #include "span_1000/code_8008f4ec.h"
 
-void effectDetonateObject(Unknown800A0AD4 *object) {
+void effectDetonateObject(ShotEffect *object) {
     s32 value;
 
-    switch (object->value0C) {
+    switch (object->kind) {
     case 0:
         value = D_802D5A5A;
         break;
@@ -248,7 +248,7 @@ void effectDetonateObject(Unknown800A0AD4 *object) {
         value = D_802D5A8E;
         break;
     case 1:
-        if (object->value25) {
+        if (object->alternate) {
             value = D_802D5AC0;
         } else {
             value = D_802D5A76;
@@ -258,7 +258,7 @@ void effectDetonateObject(Unknown800A0AD4 *object) {
         value = 0;
         break;
     }
-    effectSpawnModelDebrisAt(value, object->value10, 0, object->value1C, 0, object->value26, 0);
+    effectSpawnModelDebrisAt(value, object->position, 0, object->heading, 0, object->soundClass, 0);
     effectMoveToFreeList(object);
 }
 #include "game/sys_80076000.h"
@@ -300,7 +300,7 @@ void effectShotReport(ShotEffect *effect, s32 arg1, u32 message, s32 arg3, Posit
             sound = 0;
             break;
         }
-        effectSpawnModelDebrisAt(sound, effect->position, 0, effect->volume, 0, effect->soundClass, 0);
+        effectSpawnModelDebrisAt(sound, effect->position, 0, effect->heading, 0, effect->soundClass, 0);
         effectMoveToFreeList(effect);
         break;
     }

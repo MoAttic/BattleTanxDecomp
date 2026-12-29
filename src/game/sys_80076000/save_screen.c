@@ -965,7 +965,6 @@ done:
 typedef struct Record800D0828A {
     u8 reserved00[0x8];
     s8 value08;
-    u8 reserved09[0x3];
     s32 value0C;
     s32 value10;
     s16 value14;

@@ -160,13 +160,13 @@ s32 effectSpawnKind1B(s32 owner, s32 id, s32 sizeIndex, u16 angle, PointZX *from
     effect->sequence = D_8012607C;
     D_8012607C = (D_8012607C + 1) % 16;
     effect->value32 = 0;
-    base->value0D = owner;
-    base->value10 = (u32)id >> 16;
-    base->value12 = id;
-    base->value14 = sizeIndex;
+    base->team = owner;
+    base->idHigh = (u32)id >> 16;
+    base->player = id;
+    base->sizeIndex = sizeIndex;
     base->point = *from;
-    base->value18 = angle;
-    base->value28 = 0;
+    base->heading = angle;
+    base->respawnTick = 0;
     base->state = 0;
     effect->value33 = variant;
     effect->value30 = -1;
@@ -175,7 +175,7 @@ s32 effectSpawnKind1B(s32 owner, s32 id, s32 sizeIndex, u16 angle, PointZX *from
     size = D_80126038[sizeIndex];
     low = size * D_auto_80072C8C;
     high = size * D_auto_80072C90;
-    base->spatialHandle = spatialRecordInsert((s32)base, base->point.x, base->point.z,
+    base->record = spatialRecordInsert((s32)base, base->point.x, base->point.z,
                                         low, high, low, high, 0xD6, 0);
     if ((u8)flags) base->state |= 4;
     effect->value34 = -1;
@@ -793,8 +793,8 @@ void effectKind1BReportByKind(void *arg0, void *arg1, void *arg2, s32 *arg3) {
             point[1] = 0;
             point[0] = (*(f32 *)((u8 *)(arg0) + 0x20));
             point[2] = (*(f32 *)((u8 *)(arg0) + 0x1C));
-            effectSpawnKind26((Unknown800ED8C0 *) &point[0], 5);
-            effectSpawnKind08(&point[0], &velocity[0], 0, (*(u16 *)((u8 *)(arg0) + 0x18)), 0, D_auto_80072D84, D_80125FB0[((EffectKind1B *)arg0)->value14], 1, D_80126038[(*(s32 *)((u8 *)(arg0) + 0x14))], (s32) playerGetRecord((*(u16 *)((u8 *)(arg0) + 0x12)))->soundClass);
+            effectSpawnKind26((Vec3f *) &point[0], 5);
+            effectSpawnKind08(&point[0], &velocity[0], 0, (*(u16 *)((u8 *)(arg0) + 0x18)), 0, D_auto_80072D84, D_80125FB0[((EffectKind1B *)arg0)->sizeIndex], 1, D_80126038[(*(s32 *)((u8 *)(arg0) + 0x14))], (s32) playerGetRecord((*(u16 *)((u8 *)(arg0) + 0x12)))->soundClass);
             (*(u8 *)((u8 *)(arg0) + 0xC)) = (u8) ((*(u8 *)((u8 *)(arg0) + 0xC)) | 1);
             temp_v0_3 = playerGetRecord((*(u16 *)((u8 *)(arg2) + 0x16)));
             if (temp_v0_3->team != (*(u8 *)((u8 *)(arg0) + 0xD))) {
@@ -851,20 +851,15 @@ INCLUDE_ASM("span_1000", effectSpawnKind1B);
 INCLUDE_ASM("span_1000", effectKind1BUpdate);
 INCLUDE_ASM("span_1000", effectKind1BReportByKind);
 #endif
-void objectReportValues(Unknown800A2A28 *object, s32 arg1, s32 arg2, Unknown800A2A28Part1 *report)
+void objectReportValues(EffectKind1B *object, s32 arg1, s32 arg2, PositionReport *report)
 {
-    report->value00 = 1;
-    report->value08 = object->value20;
-    report->value04 = object->value1C;
+    report->valid = 1;
+    report->x = object->point.x;
+    report->z = object->point.z;
 }
 #ifdef NON_MATCHING
 #include "shared/bt_span_1000_code_800f29f0.h"
 
-
-typedef struct EffectImpact {
-    PointZX point;
-    s32 amount;
-} EffectImpact;
 
 static void effectPlayImpact(EffectKind1B *effect, f32 dx, f32 dz) {
     f32 position[3];
@@ -879,8 +874,8 @@ static void effectPlayImpact(EffectKind1B *effect, f32 dx, f32 dz) {
     position[0] = effect->point.x;
     position[1] = 0.0f;
     position[2] = effect->point.z;
-    effectSpawnModelDebris(D_auto_802D5A30[D_80125FB0[effect->value14]], position, 0,
-                  effect->value18, 0, angle, playerGetRecord(effect->value12)->soundClass);
+    effectSpawnModelDebris(D_auto_802D5A30[D_80125FB0[effect->sizeIndex]], position, 0,
+                  effect->heading, 0, angle, playerGetRecord(effect->player)->soundClass);
 }
 
 void effectKind1BApplyPointDamage(EffectKind1B *effect, s32 unused, s32 input, s32 flags) {
@@ -901,12 +896,12 @@ void effectKind1BApplyPointDamage(EffectKind1B *effect, s32 unused, s32 input, s
 }
 
 void effectKind1BApplyImpact(EffectKind1B *effect, s32 unused, s32 input) {
-    EffectImpact *impact = (EffectImpact *)input;
+    BlastReport *impact = (BlastReport *)input;
 
-    effect->remaining -= impact->amount;
+    effect->remaining -= impact->damage;
     if (effect->remaining <= 0) {
         effect->remaining = 0;
-        effectPlayImpact(effect, impact->point.x - effect->point.x, impact->point.z - effect->point.z);
+        effectPlayImpact(effect, impact->center.x - effect->point.x, impact->center.z - effect->point.z);
     }
 }
 #else
@@ -922,10 +917,10 @@ void effectKind1BExplode(EffectKind1B *effect) {
     position[0] = effect->point.x;
     position[1] = 0.0f;
     position[2] = effect->point.z;
-    effectSpawnKind26((Unknown800ED8C0 *)position, 5);
-    effectSpawnKind08(position, &velocity, 0, effect->value18, 0, D_80072D94,
-                  D_80125FB0[effect->value14], 1, D_80126038[effect->value14],
-                  playerGetRecord(effect->value12)->soundClass);
+    effectSpawnKind26((Vec3f *)position, 5);
+    effectSpawnKind08(position, &velocity, 0, effect->heading, 0, D_80072D94,
+                  D_80125FB0[effect->sizeIndex], 1, D_80126038[effect->sizeIndex],
+                  playerGetRecord(effect->player)->soundClass);
     effect->state |= 0x11;
 }
 

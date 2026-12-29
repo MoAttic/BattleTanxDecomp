@@ -46,17 +46,17 @@ void effectKind04Spawn(void *arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4) {
         (*(s32 *)((u8 *)(temp_v0) + 0x20)) = arg3;
         (*(f32 *)((u8 *)(temp_v0) + 0xC)) = temp_f2;
         (*(f32 *)((u8 *)(temp_v0) + 0x10)) = temp_f0;
-        local.value00 = 0;
+        local.shape = 0;
         *(W3 *)&local.position = *(W3 *)arg0;
         local.lifetime = -1;
-        local.value22 = 100;
-        local.value20 = 100;
-        local.value24 = 30;
-        local.value26 = 150;
-        local.value10 = temp_f2;
-        local.value14 = temp_f0;
-        local.value18 = arg4;
-        local.value28 = 60;
+        local.halfHeight = 100;
+        local.halfWidth = 100;
+        local.growTicks = 30;
+        local.holdTicks = 150;
+        local.facingX = temp_f2;
+        local.facingZ = temp_f0;
+        local.displayList = arg4;
+        local.fadeTicks = 60;
         child = effectSpawnKind2B(&local);
         cnt = (*(s16 *)&D_80125D48);
         (*(EffectKind2B **)((u8 *)(temp_v0) + 0x24)) = child;
@@ -83,7 +83,7 @@ void effectKind04Spawn(void *arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4) {
 int effectReleaseChild(EffectKind04 *arg0, s32 *arg1) {
     s32 temp_a0;
 
-    temp_a0 = arg0->value24;
+    temp_a0 = arg0->child;
     if (temp_a0 != 0) {
         unitCancelValue1C(temp_a0, 0);
     }
@@ -100,26 +100,19 @@ int effectReleaseChild(EffectKind04 *arg0, s32 *arg1) {
 void noopStub80093F34(void) {
 }
 
-typedef struct EffectChildNode {
-    u8 reserved00[0x20];
-    s32 owner;
-    u8 reserved24[4];
-    struct EffectChildNode *next;
-} EffectChildNode;
-
 void effectKind04ReleaseByOwner(void *arg0) {
-    EffectChildNode *var_s0;
-    EffectChildNode *temp_a0;
+    EffectKind04 *var_s0;
+    EffectKind04 *temp_a0;
     s16 var_v0;
 
     var_v0 = D_80125D48;
     if (var_v0 != 0) {
         if (D_80125D40 != 0) {
 loop_2:
-            if (((EffectChildNode *)D_80125D40)->owner == (s32)arg0) {
+            if (((EffectKind04 *)D_80125D40)->owner == (s32)arg0) {
                 effectMoveToFreeList((void *)D_80125D40);
                 D_80125D48 -= 1;
-                D_80125D40 = (s32)((EffectChildNode *)D_80125D40)->next;
+                D_80125D40 = (s32)((EffectKind04 *)D_80125D40)->next;
                 if (D_80125D40 != 0) {
                     goto loop_2;
                 }
@@ -130,7 +123,7 @@ loop_2:
             D_80125D44 = 0;
             return;
         }
-        var_s0 = (EffectChildNode *)D_80125D40;
+        var_s0 = (EffectKind04 *)D_80125D40;
         while (var_s0->next != 0) {
             temp_a0 = var_s0->next;
             if (temp_a0->owner == (s32)arg0) {

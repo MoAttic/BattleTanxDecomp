@@ -2,10 +2,3 @@
 #include <ultra64.h>
 #pragma once
 
-struct Func800DD970State {
-    u8 reserved[12];
-    s32 completion;
-    f32 coordinates[3];
-    void *payload;
-};
-

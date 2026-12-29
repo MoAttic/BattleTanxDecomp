@@ -261,7 +261,6 @@ u32 randomNext(void);
 typedef struct SpawnPoint {
     f32 x, z;
     u16 heading;
-    u16 reserved;
 } SpawnPoint;
 
 s32 playerCameraCycleTarget(s16 *units) {

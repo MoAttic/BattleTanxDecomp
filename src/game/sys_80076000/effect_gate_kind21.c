@@ -98,7 +98,7 @@ void effectKind21Update(void *arg0, s32 *arg1) {
         local.sp34 = 0;
         local.sp30 = (*(f32 *)((u8 *)(arg0) + 0x14));
         local.sp38 = (*(f32 *)((u8 *)(arg0) + 0x10));
-        effectSpawnKind26((Unknown800ED8C0 *) &local.sp30, 7);
+        effectSpawnKind26((Vec3f *) &local.sp30, 7);
     }
     temp_v0 = (u16) (*(s16 *)((u8 *)(arg0) + 0x32)) + 1;
     (*(s16 *)((u8 *)(arg0) + 0x32)) = temp_v0;
@@ -133,24 +133,24 @@ INCLUDE_ASM("span_1000", effectKind21Update);
 #include "shared/bt_externs.h"
 
 s32 effectSpawnKind21Gate(f32 x, f32 y, s32 slot, u16 id, s32 minX, s32 maxX, s32 minY, s32 maxY) {
-    Unknown800F05F4Part2 *effect;
-    Unknown800F05F4Part1 *session;
+    EffectKind21 *effect;
+    Scene *session;
 
     effect = effectAllocate(0, 0x21, 0x38);
     if (effect == 0) {
         return -1;
     }
     session = sceneGet();
-    effect->value20 = slot;
-    effect->value2C = session->value568[slot].value54;
-    effect->value30 = session->value568[slot].value54 + 1;
-    effect->value2E = session->value568[slot].value54 + 2;
-    effect->value14 = x;
-    effect->value10 = y;
-    effect->value32 = 0;
-    effect->value18 = id;
-    effect->value0C = 0;
-    effect->value24 = 10;
-    effect->value1C = spatialRecordInsert(effect, (s32)x, (s32)y, minX, maxX, minY, maxY, 0x56, id);
+    effect->slot = slot;
+    effect->model = session->objects[slot].model;
+    effect->secondaryModel = session->objects[slot].model + 1;
+    effect->brokenModel = session->objects[slot].model + 2;
+    effect->x = x;
+    effect->z = y;
+    effect->count = 0;
+    effect->angle = id;
+    effect->flags = 0;
+    effect->hits = 10;
+    effect->record = spatialRecordInsert(effect, (s32)x, (s32)y, minX, maxX, minY, maxY, 0x56, id);
     return 0;
 }

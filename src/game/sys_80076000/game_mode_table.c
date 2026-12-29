@@ -233,7 +233,7 @@ s32 demoPlaybackTick(void) {
                     local.x = (f32) event->x;
                     local.y = 0;
                     local.z = (f32) event->z;
-                    effectSpawnKind26((Unknown800ED8C0 *) &local.x, (s32) event->value);
+                    effectSpawnKind26((Vec3f *) &local.x, (s32) event->value);
                     if (D_8033B620[D_8033B624].value == 0xD) {
                         soundSetVolumeByNearestPlayer(6, local.x, local.z);
                     }

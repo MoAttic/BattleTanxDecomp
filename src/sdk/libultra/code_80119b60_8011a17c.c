@@ -28,7 +28,6 @@ void sequenceNoteOn(void *arg0, void *player) {
         s8 spA0;
         u8 reservedA1[19];
         s16 spB4;
-        u8 reservedB6[2];
         void * spB8;
         s32 spBC;
         u8 spC0;
@@ -350,7 +349,6 @@ ALMicroTime sequencePlayerUpdate(void *arg0) {
         f32 spA8;
         u8 reservedAC[16];
         s16 spBC;
-        u8 reservedBE[2];
         s32 *spC0;
         s32 spC4;
         u8 spC8;

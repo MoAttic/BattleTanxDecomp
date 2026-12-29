@@ -25,7 +25,6 @@ void gameInitPlayersFromState(void *arg0) {
         s32 *sp1C;
         s8 sp20;
         s8 sp21;
-        u8 reserved22[2];
         void *sp24;
         s32 sp28;
         s8 sp2C;
@@ -34,7 +33,6 @@ void gameInitPlayersFromState(void *arg0) {
         u8 sp2F;
         u8 sp30;
         s8 sp31;
-        u8 reserved32[2];
         s32 sp34;
         s32 sp38;
         u16 sp3C;

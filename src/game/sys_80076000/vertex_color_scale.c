@@ -99,7 +99,6 @@ void vertexColorsScale(s32 arg0, FrameVertex *arg1, f32 arg2) {
 
 typedef struct Record80086DC0A {
     u8 value00;
-    u8 reserved01[0x1];
     u16 value02;
     void *value04;
 } Record80086DC0A;
@@ -645,7 +644,7 @@ s32 tableFindIndexByKeyA378(Unknown8008805CPart2 *handle, s32 key) {
 
 typedef struct ModelList {
     s32 vertices, commands;
-    u16 flags, reserved;
+    u16 flags;
 } ModelList;
 
 s16 modelLoadFromCart(Unknown80088280Part2 *src, Unknown80088280Part3 *dst, s32 index) {

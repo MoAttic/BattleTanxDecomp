@@ -31,45 +31,45 @@ int effectKind10FinishReturn2(void *unused, int *out) {
 
 void effectSpawnKind10(s32 arg0, s32 x, s32 z, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 arg8)
 {
-    Unknown800ECC1C *effect;
+    EffectKind10 *effect;
 
     effect = effectAllocate(0, 0x10, 0x2C);
     if (effect != 0) {
-        effect->value0C = x;
-        effect->value18 = arg0;
-        effect->value14 = z;
-        effect->value10 = D_800749F0;
-        effect->value1A = value80137900Get() == 0 ? 5 : 0;
-        effect->value1C = 0;
-        effect->value24 = arg8;
-        effect->value20 = spatialRecordInsert(effect, x, z, arg3, arg4, arg5, arg6, 0xF85F, (u16)arg7);
+        effect->position.x = x;
+        effect->object = arg0;
+        effect->position.z = z;
+        effect->position.y = D_800749F0;
+        effect->ramsLeft = value80137900Get() == 0 ? 5 : 0;
+        effect->broken = 0;
+        effect->explosive = arg8;
+        effect->record = spatialRecordInsert(effect, x, z, arg3, arg4, arg5, arg6, 0xF85F, (u16)arg7);
     }
 }
-void effectKind10Explode(Unknown800ECC1C *effect) {
-    Unknown800F1DC4 center;
+void effectKind10Explode(EffectKind10 *effect) {
+    Vec3f center;
     Unknown80108E74Part1 corners[4];
-    Unknown800F1DC4 point;
+    Vec3f point;
     f32 spread, radius;
     s32 i;
 
-    spatialIndexGetCorners(effect->value20, corners);
-    center.value00 = (corners[0].value04 + corners[2].value04) / D_800749F4;
-    center.value04 = D_auto_800749F8;
-    center.value08 = (corners[0].value00 + corners[2].value00) / D_800749F4;
-    if (effect->value24) {
+    spatialIndexGetCorners(effect->record, corners);
+    center.x = (corners[0].value04 + corners[2].value04) / D_800749F4;
+    center.y = D_auto_800749F8;
+    center.z = (corners[0].value00 + corners[2].value00) / D_800749F4;
+    if (effect->explosive) {
         effectSpawnKind19(0x84, 0xFF, 0, 12, -1);
         i = 0;
         spread = D_auto_800749FC;
         radius = D_auto_80074A00;
         do {
-            point.value00 = center.value00 + randomFloatScaled(spread) - radius;
-            point.value04 = center.value04;
-            point.value08 = center.value08 + randomFloatScaled(spread) - radius;
+            point.x = center.x + randomFloatScaled(spread) - radius;
+            point.y = center.y;
+            point.z = center.z + randomFloatScaled(spread) - radius;
             effectSpawnColorSparks(&point);
         } while (++i < 4);
-        effectSpawnKind26((Unknown800ED8C0 *)&center, 27);
+        effectSpawnKind26((Vec3f *)&center, 27);
     } else {
-        effectSpawnKind26((Unknown800ED8C0 *)&center, 7);
+        effectSpawnKind26((Vec3f *)&center, 7);
     }
 }
 #ifdef NON_MATCHING
@@ -164,7 +164,7 @@ void effectKind10HandleContact(void *arg0, void *arg1, f32 *arg2, s32 *arg3) {
 block_12:
                 var_a1 = 7;
             }
-            effectSpawnKind26((Unknown800ED8C0 *) var_a0, var_a1);
+            effectSpawnKind26((Vec3f *) var_a0, var_a1);
             soundSetVolumeByNearestPlayer(0x13, (*(f32 *)((u8 *)(arg0) + 0xC)), (*(f32 *)((u8 *)(arg0) + 0x14)));
             (*(s16 *)((u8 *)(arg0) + 0x1A)) = 0;
             return;
@@ -231,7 +231,7 @@ block_12:
                 } else {
                     var_a1_2 = 7;
                 }
-                effectSpawnKind26((Unknown800ED8C0 *) &sp88, var_a1_2);
+                effectSpawnKind26((Vec3f *) &sp88, var_a1_2);
                 soundSetVolumeByNearestPlayer(0x13, (*(f32 *)((u8 *)(arg0) + 0xC)), (*(f32 *)((u8 *)(arg0) + 0x14)));
                 *arg3 = 5;
                 return;
@@ -250,32 +250,32 @@ INCLUDE_ASM("span_1000", effectKind10HandleContact);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void effectReportValues(Unknown800ED358 *effect, s32 arg1, s32 arg2, Unknown800ED358Part1 *report)
+void effectReportValues(EffectKind10 *effect, s32 arg1, s32 arg2, PositionReport *report)
 {
-    if (effect->value1C == 0) {
-        report->value00 = 1;
-        report->value08 = effect->value0C;
-        report->value04 = effect->value14;
+    if (effect->broken == 0) {
+        report->valid = 1;
+        report->x = effect->position.x;
+        report->z = effect->position.z;
     }
 }
 
-void effectKind10OnHitA(Unknown800ECC1C *effect, s32 unused1, Unknown80108E74Part1 *hit, s32 unused3) {
-    Unknown800F1DC4 point;
+void effectKind10OnHitA(EffectKind10 *effect, s32 unused1, Unknown80108E74Part1 *hit, s32 unused3) {
+    Vec3f point;
     Unknown80108E74Part1 corners[4];
     f32 dz, dx, radius, spread;
     s32 i, angle, hasX, hasZ;
     SceneObject *object;
 
-    if (!effect->value1C) {
-        effect->value1C = 1;
-        object = &sceneGet()->objects[effect->value18];
+    if (!effect->broken) {
+        effect->broken = 1;
+        object = &sceneGet()->objects[effect->object];
         object->mode = 1;
         object->kind = 0x1C;
         object->model++;
-        modeFlagsClear(effect->value20, 0x5D);
-        dx = hit->value04 - effect->value0C;
+        modeFlagsClear(effect->record, 0x5D);
+        dx = hit->value04 - effect->position.x;
         hasX = 1;
-        dz = hit->value00 - effect->value14;
+        dz = hit->value00 - effect->position.z;
         if (dx == 0.0f) {
             hasX = 0;
         }
@@ -291,43 +291,43 @@ void effectKind10OnHitA(Unknown800ECC1C *effect, s32 unused1, Unknown80108E74Par
                 angle = angleFromRadiansLookup(-dz / sqrtf(dx * dx + dz * dz));
             }
         }
-        if (effect->value24 != 0) {
+        if (effect->explosive != 0) {
             effectSpawnKind19(0x84, 0xFF, 0, 0xC, -1);
             i = 0;
             spread = D_80074B04;
             radius = D_auto_80074B08;
             do {
-                point.value00 = (effect->value0C + randomFloatScaled(spread)) - radius;
-                point.value04 = effect->value10;
+                point.x = (effect->position.x + randomFloatScaled(spread)) - radius;
+                point.y = effect->position.y;
                 i += 1;
-                point.value08 = (effect->value14 + randomFloatScaled(spread)) - radius;
+                point.z = (effect->position.z + randomFloatScaled(spread)) - radius;
                 effectSpawnColorSparks(&point);
             } while (i < 4);
-            effectSpawnKind26((Unknown800ED8C0 *)&effect->value0C, 0x1B);
+            effectSpawnKind26((Vec3f *)&effect->position.x, 0x1B);
             return;
         }
-        spatialIndexGetCorners(effect->value20, corners);
+        spatialIndexGetCorners(effect->record, corners);
         effectKind10SpawnDebris(corners, 6, angle & 0xFFFF, 15.0f, D_auto_80074B0C, D_auto_80074B10, 0xF);
     }
 }
 
-void effectKind10OnHitB(Unknown800ECC1C *effect, s32 unused1, Unknown80108E74Part1 *hit) {
-    Unknown800F1DC4 point;
+void effectKind10OnHitB(EffectKind10 *effect, s32 unused1, Unknown80108E74Part1 *hit) {
+    Vec3f point;
     Unknown80108E74Part1 corners[4];
     f32 dz, dx, radius, spread;
     s32 i, angle, hasX, hasZ;
     SceneObject *object;
 
-    if (!effect->value1C) {
-        effect->value1C = 1;
-        object = &sceneGet()->objects[effect->value18];
+    if (!effect->broken) {
+        effect->broken = 1;
+        object = &sceneGet()->objects[effect->object];
         object->mode = 1;
         object->kind = 0x1C;
         object->model++;
-        modeFlagsClear(effect->value20, 0x5D);
-        dx = hit->value04 - effect->value0C;
+        modeFlagsClear(effect->record, 0x5D);
+        dx = hit->value04 - effect->position.x;
         hasX = 1;
-        dz = hit->value00 - effect->value14;
+        dz = hit->value00 - effect->position.z;
         if (dx == 0.0f) {
             hasX = 0;
         }
@@ -343,22 +343,22 @@ void effectKind10OnHitB(Unknown800ECC1C *effect, s32 unused1, Unknown80108E74Par
                 angle = angleFromRadiansLookup(-dz / sqrtf(dx * dx + dz * dz));
             }
         }
-        if (effect->value24 != 0) {
+        if (effect->explosive != 0) {
             effectSpawnKind19(0x84, 0xFF, 0, 0xC, -1);
             i = 0;
             spread = D_80074B14;
             radius = D_auto_80074B18;
             do {
-                point.value00 = (effect->value0C + randomFloatScaled(spread)) - radius;
-                point.value04 = effect->value10;
+                point.x = (effect->position.x + randomFloatScaled(spread)) - radius;
+                point.y = effect->position.y;
                 i += 1;
-                point.value08 = (effect->value14 + randomFloatScaled(spread)) - radius;
+                point.z = (effect->position.z + randomFloatScaled(spread)) - radius;
                 effectSpawnColorSparks(&point);
             } while (i < 4);
-            effectSpawnKind26((Unknown800ED8C0 *)&effect->value0C, 0x1B);
+            effectSpawnKind26((Vec3f *)&effect->position.x, 0x1B);
             return;
         }
-        spatialIndexGetCorners(effect->value20, corners);
+        spatialIndexGetCorners(effect->record, corners);
         effectKind10SpawnDebris(corners, 6, angle & 0xFFFF, 15.0f, D_auto_80074B1C, D_auto_80074B20, 0xF);
     }
 }
@@ -396,7 +396,7 @@ void effectKind10Report(EffectKind10 *arg0, s32 arg1, u32 arg2, s32 arg3, Positi
         effectKind10HandleContact(arg0, arg1, arg3, arg4);
         return;
     case 2:
-        if (arg0->hidden == 0) {
+        if (arg0->broken == 0) {
             arg4->valid = 1;
             arg4->x = arg0->position.x;
             arg4->z = arg0->position.z;
@@ -404,17 +404,17 @@ void effectKind10Report(EffectKind10 *arg0, s32 arg1, u32 arg2, s32 arg3, Positi
         }
         return;
     case 3:
-        effectKind10OnHitA((Unknown800ECC1C *)arg0, 0, (Unknown80108E74Part1 *)arg3, 0);
+        effectKind10OnHitA((EffectKind10 *)arg0, 0, (Unknown80108E74Part1 *)arg3, 0);
         return;
     case 7:
-        effectKind10OnHitB((Unknown800ECC1C *)arg0, arg1, (Unknown80108E74Part1 *)arg3);
+        effectKind10OnHitB((EffectKind10 *)arg0, arg1, (Unknown80108E74Part1 *)arg3);
         break;
     }
 }
 
 INCLUDE_ASM("span_1000", func_800ED8BC);
-void effectSpawnKind26(Unknown800ED8C0 *position, s32 variant) {
-    Unknown800ED8C0Part1 *effect;
+void effectSpawnKind26(Vec3f *position, s32 variant) {
+    ScriptedEffect *effect;
     u32 r;
 
     if (variant == 0x1C) {
@@ -423,13 +423,13 @@ void effectSpawnKind26(Unknown800ED8C0 *position, s32 variant) {
     }
     effect = effectAllocate(1, 0x26, 0x24);
     if (effect != 0) {
-        effect->value0C = variant;
-        effect->value14 = 0;
+        effect->script = variant;
+        effect->step = 0;
         r = (u32)value801257A0Get() >> 16;
-        effect->value0E = r;
-        effect->value10 = r;
-        effect->value12 = 0;
-        effect->value18 = *position;
+        effect->startTime = r;
+        effect->now = r;
+        effect->elapsed = 0;
+        effect->position = *position;
     }
 }
 #include "game/sys_80076000.h"

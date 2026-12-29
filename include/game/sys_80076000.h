@@ -544,7 +544,7 @@ void spatialRecordRemove(s32);
 
 f32 rangeFraction(s32 *r, s32 value);
 
-extern void unitCancelValue1C(Unknown8009F34C *record, s32 enabled);
+extern void unitCancelValue1C(EffectKind2B *record, s32 enabled);
 
 void sceneDrawModelIfSphereVisible(Scene *, s32, void *, void *, s32, s32, f32 *, f32);
 extern f32 D_80071E90;
@@ -1215,7 +1215,7 @@ void screenLoadImage2(void);
 extern u8 D_B04AD7E0[];
 void screenLoadImage6(void);
 
-extern void effectSpawnKind26(Unknown800ED8C0 *position, s32 variant);
+extern void effectSpawnKind26(Vec3f *position, s32 variant);
 extern void effectSpawnSpinBurst(f32 *position, s32 arg1);
 extern void effectBroadcastRadius(void *sender, PointZX *center, f32 radius, f32 damage, u8 owner);
 void soundPlayEffectByNearestPlayerDistance(s32, f32, f32, f32);
@@ -1536,7 +1536,7 @@ extern u16 D_801C9050[];
 
 extern s32 effectSpawnKind1B(s32 arg0, s32 arg1, s32 arg2, u16 arg3, PointZX *from, PointZX *to, s32 arg6,
                           s32 arg7, s32 arg8);
-extern s32 effectSpawnKind1DMarker(Unknown80090A0CPart1 *pos, s32 tag);
+extern s32 effectSpawnKind1DMarker(PointZX *pos, s32 tag);
 
 extern f32 D_800745D0;
 extern f32 positionDistanceApprox(void *from, void *to);

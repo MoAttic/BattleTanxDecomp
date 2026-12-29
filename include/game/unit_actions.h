@@ -7,7 +7,7 @@ struct AiTeam;
 struct Block;
 struct ButtonBinding;
 struct CombatUnit;
-struct EffectKind11;
+struct EffectKind0B;
 struct EffectKind1B;
 struct NavigationMesh;
 struct U16HistoryQueue;
@@ -30,7 +30,7 @@ void meshLoadForLevel(u32 size, struct NavigationMesh *mesh, s32 index);
 s32 meshPathBuildStraightRoute(struct U16HistoryQueue *queue, f32 *start, f32 *target);
 void unitSetGoalPoint(struct Unknown800E2058Part1 *unit, f32 *point);
 s32 unitCanReachTargetEffect(struct CombatUnit *unit, void *object, u32 serial);
-struct EffectKind11 *aiSpawnEffectKind0B(u16 id, struct AiTeam *arg);
+struct EffectKind0B *aiSpawnEffectKind0B(u16 id, struct AiTeam *arg);
 f32 aiScoreLinkCountA(struct CombatUnit *unit);
 
 #endif

@@ -10,13 +10,15 @@
 #include "include_asm.h"
 
 typedef struct ModelEffect {
-    u8 reserved00[12];
+    EffectHeader header;
     s32 z, x;
     u16 angle, heading, tilt;
-    u8 reserved1A[6];
+    s32 record;
     s32 object;
-    s16 model;
-    u8 reserved26[7];
+    s16 model, brokenModel;
+    u16 contactId;
+    s16 health;
+    u8 turn;
     u8 flags;
 } ModelEffect;
 
@@ -28,7 +30,7 @@ void effectModelPlaceObject(void *arg0) {
     s32 index = object->alternateModel;
 
     if (index != -1) {
-        SceneModelRange *range = (SceneModelRange *)scene->reserved56C + index;
+        SceneModelRange *range = scene->objectModels + index;
         u16 first = range->first;
         s16 model;
 
@@ -69,17 +71,15 @@ void effectModelDrawTilted(ModelEffect *effect) {
 
 /** The record of a destructible prop effect. */
 typedef struct Kind06Effect {
-    u8 reserved00[12];
+    EffectHeader header;
     f32 z, x;
-    u16 angle, heading;
-    s16 state;
-    u8 reserved1A[2];
+    u16 angle, heading, tilt;
     s32 record;
     s32 object;
     s16 model, brokenModel;
-    u16 range;
+    u16 contactId;
     s16 health;
-    u8 reserved2C;
+    u8 turn; /* 1 or 2: the way it swings when it meets an obstacle, 0 until then */
     u8 flags;
 } Kind06Effect;
 
@@ -269,7 +269,7 @@ block_23:
         temp_s0 = temp_v0_3->objects + ((*(s32 *)((u8 *)(arg0) + 0x20)) * 0x58);
         temp_a0_2 = (*(s16 *)((u8 *)(temp_s0) + 0x52));
         if (temp_a0_2 != -1) {
-            temp_v0_4 = (*(u16 *)((u8 *)((temp_v0_3->reserved56C + (temp_a0_2 * 4))) + 2));
+            temp_v0_4 = (*(u16 *)((u8 *)(((void *)temp_v0_3->objectModels + (temp_a0_2 * 4))) + 2));
             if (!((*(u8 *)((u8 *)(arg0) + 0x2D)) & 1)) {
                 var_v0_4 = temp_v0_4 + 1;
             } else {
@@ -315,10 +315,10 @@ s32 effectSpawnKind06(f32 x, f32 z, s32 object, s16 angle, u16 range, s32 flags)
     }
     effect->x = x;
     effect->z = z;
-    effect->state = 0;
+    effect->tilt = 0;
     effect->heading = 0;
     effect->angle = angle;
-    effect->range = range;
+    effect->contactId = range;
     effect->health = 10;
     effect->flags = kind;
     effect->record = spatialRecordInsert((s32)effect, (s32)x, (s32)z, 10, -10, 10, -10, 0x52, 0);
@@ -363,7 +363,7 @@ void effectKind06EventHit(Kind06Effect *effect, Kind06Hit *hit, Kind06Impact *im
             effectSpawnModelDebrisAt(effect->brokenModel, origin, 0, effect->angle, 0, 0, 8);
             effectSpawnModelDebrisAt(effect->brokenModel, origin, 0, (effect->angle + 0x2000) & 0xFFFF, 0, 0, 8);
         }
-        effect->state = 1;
+        effect->tilt = 1;
         effect->heading = impact->heading;
         scene->objects[effect->object].flags &= 0xF;
         record = effect->record;
@@ -381,86 +381,78 @@ void effectKind06EventHit(Kind06Effect *effect, Kind06Hit *hit, Kind06Impact *im
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void effectReportValuesEFCA8(Unknown800EFCA8 *effect, s32 arg1, s32 arg2, Unknown800EFCA8Part1 *report)
+void effectReportValuesEFCA8(Kind06Effect *effect, s32 arg1, s32 arg2, PositionReport *report)
 {
-    if (effect->value18 == 0) {
-        report->value00 = 1;
-        report->value08 = effect->value10;
-        report->value04 = effect->value0C;
+    if (effect->tilt == 0) {
+        report->valid = 1;
+        report->x = effect->x;
+        report->z = effect->z;
     }
 }
 #include "span_1000/code_8008f4ec.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
 #include "shared/bt_span_1000_code_8008011c.h"
 
-void effectHitFaceSource(Unknown800EFCD0 *effect, s32 arg1, Unknown800EFCD0Part3 *pos) {
-    Unknown800EFCD0Part2 *session;
+void effectHitFaceSource(Kind06Effect *effect, s32 arg1, PointZX *pos) {
+    Scene *session;
     f32 dz;
     f32 dx;
 
-    if (effect->value18 != 0) {
+    if (effect->tilt != 0) {
         return;
     }
     session = sceneGet();
     effectMoveToFreeList(effect);
-    effect->value18 = 1;
-    dz = pos->value04 - effect->value10;
-    dx = pos->value00 - effect->value0C;
+    effect->tilt = 1;
+    dz = pos->x - effect->x;
+    dx = pos->z - effect->z;
     if ((dz != 0.0f) | (dx != 0.0f)) {
         if (-dz < 0.0f) {
-            effect->value16 = -angleFromRadiansLookup(-dx / sqrtf(dz * dz + dx * dx));
+            effect->heading = -angleFromRadiansLookup(-dx / sqrtf(dz * dz + dx * dx));
         } else {
-            effect->value16 = angleFromRadiansLookup(-dx / sqrtf(dz * dz + dx * dx));
+            effect->heading = angleFromRadiansLookup(-dx / sqrtf(dz * dz + dx * dx));
         }
     } else {
-        effect->value16 = 0;
+        effect->heading = 0;
     }
-    session->value568[effect->value20].value00 &= 0xF;
-    if (effect->value1C >= 0) {
-        spatialRecordRemove(effect->value1C);
-        effect->value1C = -1;
+    session->objects[effect->object].flags &= 0xF;
+    if (effect->record >= 0) {
+        spatialRecordRemove(effect->record);
+        effect->record = -1;
     }
 }
-void effectHitFaceSourceAlt(Unknown800EFCD0 *effect, s32 arg1, Unknown800EFCD0Part3 *pos) {
-    Unknown800EFCD0Part2 *session;
+void effectHitFaceSourceAlt(Kind06Effect *effect, s32 arg1, PointZX *pos) {
+    Scene *session;
     f32 dz;
     f32 dx;
 
-    if (effect->value18 != 0) {
+    if (effect->tilt != 0) {
         return;
     }
     session = sceneGet();
     effectMoveToFreeList(effect);
-    effect->value18 = 1;
-    dz = pos->value04 - effect->value10;
-    dx = pos->value00 - effect->value0C;
+    effect->tilt = 1;
+    dz = pos->x - effect->x;
+    dx = pos->z - effect->z;
     if ((dz != 0.0f) | (dx != 0.0f)) {
         if (-dz < 0.0f) {
-            effect->value16 = -angleFromRadiansLookup(-dx / sqrtf(dz * dz + dx * dx));
+            effect->heading = -angleFromRadiansLookup(-dx / sqrtf(dz * dz + dx * dx));
         } else {
-            effect->value16 = angleFromRadiansLookup(-dx / sqrtf(dz * dz + dx * dx));
+            effect->heading = angleFromRadiansLookup(-dx / sqrtf(dz * dz + dx * dx));
         }
     } else {
-        effect->value16 = 0;
+        effect->heading = 0;
     }
-    session->value568[effect->value20].value00 &= 0xF;
-    if (effect->value1C >= 0) {
-        spatialRecordRemove(effect->value1C);
-        effect->value1C = -1;
+    session->objects[effect->object].flags &= 0xF;
+    if (effect->record >= 0) {
+        spatialRecordRemove(effect->record);
+        effect->record = -1;
     }
 }
 #ifdef NON_MATCHING
 #include "shared/bt_span_1000_code_800824e4.h"
 
-typedef struct SceneMarker {
-    u8 prefix[12];
-    f32 z, x;
-    s16 reserved, angle;
-    u16 active;
-    s32 handle, object;
-} SceneMarker;
-
-void effectKind06Event(SceneMarker *marker, s32 sender, u32 event, f32 *point, s32 *reply) {
+void effectKind06Event(Kind06Effect *marker, s32 sender, u32 event, f32 *point, s32 *reply) {
     Scene *scene;
     f32 dx, dz;
     s16 angle;
@@ -470,29 +462,29 @@ void effectKind06Event(SceneMarker *marker, s32 sender, u32 event, f32 *point, s
         effectKind06EventHit((Kind06Effect *)marker, (Kind06Hit *)sender, (Kind06Impact *)point, reply);
         break;
     case 2:
-        if (!marker->active) {
+        if (!marker->tilt) {
             *(u8 *)reply = 1;
             ((f32 *)reply)[2] = marker->x;
             ((f32 *)reply)[1] = marker->z;
         }
         break;
     case 3:
-        if (!marker->active) {
+        if (!marker->tilt) {
             scene = sceneGet();
             effectMoveToFreeList(marker);
-            marker->active = 1;
+            marker->tilt = 1;
             dx = point[1] - marker->x;
             dz = point[0] - marker->z;
             if (dx == 0.0f && dz == 0.0f) {
-                marker->angle = 0;
+                marker->heading = 0;
             } else {
                 angle = angleFromRadiansLookup(-dz / sqrtf(dx * dx + dz * dz));
-                marker->angle = dx > 0.0f ? -angle : angle;
+                marker->heading = dx > 0.0f ? -angle : angle;
             }
             scene->objects[marker->object].flags &= 15;
-            if (marker->handle >= 0) {
-                spatialRecordRemove(marker->handle);
-                marker->handle = -1;
+            if (marker->record >= 0) {
+                spatialRecordRemove(marker->record);
+                marker->record = -1;
             }
         }
         break;

@@ -11,7 +11,6 @@ typedef struct SavedSettings {
     s32 value00;
     s32 value04;
     s8 value08;
-    u8 reserved09[3];
     s32 value0C;
     s32 value10;
     s16 value14;

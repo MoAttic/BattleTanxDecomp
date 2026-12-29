@@ -26,7 +26,6 @@ typedef struct Record8007D850C {
     u8 value1F;
     u8 value20;
     u8 value21;
-    u8 reserved22[0x2];
     s32 value24;
     s32 value28;
     s16 value2C;

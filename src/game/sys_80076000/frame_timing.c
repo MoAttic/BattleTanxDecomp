@@ -161,7 +161,6 @@ s32 gameStartStageFromMode(s32 mode) {
     struct StageRequest {
         u8 reserved00[8];
         u8 stage;
-        u8 reserved09[3];
         s32 value;
         u8 reserved10[4];
         u16 flags;

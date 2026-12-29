@@ -21,7 +21,6 @@ typedef struct PakEntry {
     u16 company;
     PakPage first;
     u8 status;
-    u8 reserved;
     u16 checksum;
     u8 extension[4];
     u8 name[16];

@@ -145,7 +145,7 @@ s32 unitHandleKilled(CombatUnit *unit, u32 attacker, s32 spawn) {
     } else {
         soundPlayEffectByNearestPlayerDistance(13, unit->position[0], unit->position[2], 0.75f);
     }
-    effectSpawnKind26((Unknown800ED8C0 *)unit->position, unit->kind == 1 ? 5 : 14);
+    effectSpawnKind26((Vec3f *)unit->position, unit->kind == 1 ? 5 : 14);
     if (!(unit->flags & 0x100) && !player->isAi) {
         if (unit->flags & 0x800) {
             player->value025 = 0;

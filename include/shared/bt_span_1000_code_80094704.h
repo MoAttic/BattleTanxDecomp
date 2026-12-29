@@ -18,7 +18,6 @@ typedef struct ButtonBinding {
 typedef struct ButtonState {
     u8 mode;
     u8 channel;
-    u8 reserved2[2];
     s32 buttons;
     u32 pressed, released;
 } ButtonState;
