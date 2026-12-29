@@ -3,10 +3,8 @@
 
 #include <ultra64.h>
 
-extern f32 D_80071098;
-extern s32 D_8007108C;
 
-s32 value80137908Get();
-void matrixRotateVectorArray(f32 [4][4], f32 *, f32 *);
+s32 value80137908Get(void);
+void matrixRotateVectorArray(f32 matrix[4][4], f32 *vector, f32 *out);
 
 #endif

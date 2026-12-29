@@ -146,7 +146,7 @@ s32 cartCommandString202(u8 *arg0, s32 arg1) {
     cartRestoreInterrupts(temp_s2);
     return var_s0;
 }
-s32 cartCommandString303(u8 *arg0, s32 arg1) {
+s32 cartCommandString303(u8 *arg0, s32 arg1, s32 unused) {
     s32 temp_s2;
     s32 temp_v0;
     s32 var_s0;

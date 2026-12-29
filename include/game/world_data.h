@@ -3,7 +3,6 @@
 
 #include <ultra64.h>
 
-extern s32 D_auto_80145208[9], D_auto_8014522C[9], D_auto_80145250[9], D_auto_80145274[9];
 extern s32 D_auto_80328408, D_auto_8032840C;
 extern f32 D_80071348;
 extern f32 D_80071CE0, D_auto_80071CE4;

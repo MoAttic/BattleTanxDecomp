@@ -72,32 +72,43 @@ u64 value801257A0Get(void) {
     return D_801257A0;
 }
 
-#ifdef NON_MATCHING
-#include "game/screenshot_data.h"
-#include "game/saved_settings.h"
-struct ScreenshotState;
-struct ScreenshotRequest;
-void gameRunScoreRampStage(StageRecord *, struct ScreenshotRequest *);
+#include "game/cart_boot.h"
+#include "game/effect_calls.h"
+#include "game/mapped_calls.h"
 #include "game/mapped_data.h"
+#include "game/model_calls.h"
+#include "game/object_calls.h"
+#include "game/saved_settings.h"
+#include "game/scene_calls.h"
+#include "game/scene_resources.h"
+#include "game/screenshot_data.h"
+#include "game/vehicle_data.h"
+#include "game/world_calls.h"
+#include "game/world_data.h"
+#include "shared/bt_player.h"
+#include "shared/bt_span_1000_code_800a27d0.h"
+#ifdef NON_MATCHING
+/**
+ * Play the stages of the campaign one after the other, from the asked one until the player loses.
+ * @param stage the first stage
+ * @param level the level to start at instead, or -1
+ * @param score the score the player brings
+ * @param reserves the tanks the player brings
+ */
+void gameRunStageRequest(s32 stage, s32 level, s32 score, s16 reserves) {
+    StageRecord state;
+    StageResult results[4] = {{0, 0, 0}};
+    s32 *running = D_auto_801B4AB0;
+    s32 i;
 
-void gameRunStageRequest(s32 arg0, s32 arg1, s32 arg2, u16 arg3) {
-    u32 state[0x220 / 4];
-    s32 request[12];
-    s32 index;
-    s32 stage = arg0;
-    s32 mode;
-
-    for (index = 0; index < 12; index++) {
-        request[index] = D_80071104[index];
-    }
     D_801B4AE0 = 2;
-    D_801B4ABC = (StageRecord *)state;
+    running[3] = (s32)&state;
     D_80134E68 = 0;
-    if (arg1 != -1) {
+    if (level != -1) {
         stage = -1;
-        for (index = 0; index < 17; index++) {
-            if (*(s32 *)(D_auto_80142DE8 + index * 0x220 + 4) == arg1) {
-                stage = index;
+        for (i = 0; i < 17; i++) {
+            if (D_auto_80142DE8[i].id == level) {
+                stage = i;
             }
         }
     }
@@ -105,374 +116,329 @@ void gameRunStageRequest(s32 arg0, s32 arg1, s32 arg2, u16 arg3) {
         return;
     }
     D_auto_801B4AD0 = stage;
-    request[0] = arg2;
-    *(u16 *)&request[2] = arg3;
+    results[0].reserves = reserves;
+    results[0].score = score;
     do {
-        mode = D_auto_801B4AD0;
-        if (mode == 0 && gameRunStateUntilResolved(15) < 0) {
-            D_801B4AE0 = 2;
-            return;
-        }
-        if (mode == 5 || mode == 9 || mode == 13) {
-            gameRunStateUntilResolved(16 + (mode - 5) / 4);
+        switch (D_auto_801B4AD0) {
+        case 0:
+            if (gameRunStateUntilResolved(15) < 0) {
+                D_801B4AE0 = 2;
+                return;
+            }
+            break;
+        case 5:
+            gameRunStateUntilResolved(16);
+            break;
+        case 9:
+            gameRunStateUntilResolved(17);
+            break;
+        case 13:
+            gameRunStateUntilResolved(18);
+            break;
         }
         D_801B4AE0 = 2;
-        for (index = 0; index < 0x220 / 4; index++) {
-            state[index] = ((u32 *)(D_auto_80142DE8 + mode * 0x220))[index];
-        }
-        D_auto_801B4AB0[2] = state[0x1D0 / 4];
-        *(u16 *)&state[0x20C / 4] += *(u16 *)&request[2];
-        state[0x1E4 / 4] += request[0];
-        ((StageRecord *)state)->group = D_80134E64;
-        if (state[0] != 7) {
-            state[3] = ((s32 *)D_80134E78)[4];
+        state = D_auto_80142DE8[D_auto_801B4AD0];
+        running[2] = state.count;
+        state.reserves += results[0].reserves;
+        state.startScores[0] += results[0].score;
+        state.group = D_80134E64;
+        if (state.mode != 7) {
+            state.selections[0] = ((SavedSettings *)D_80134E78)->lives;
         }
         D_8012578C = 9;
         D_auto_801B4AD4 = 1;
-        gameRunScoreRampStage((StageRecord *)state, (struct ScreenshotRequest *)request);
-        if (D_auto_80125798 || (!request[1] && state[0] != 7)) {
+        gameRunScoreRampStage(&state, results);
+        if (D_auto_80125798) {
+            return;
+        }
+        if (!results[0].won && state.mode != 7) {
             return;
         }
         D_auto_801B4AD0++;
         if (D_auto_8012579B) {
-            gameStageRequestInit(*(s32 *)(D_auto_80142DE8 + D_auto_801B4AD0 * 0x220 + 4),
-                          playerGetRecord(0)->score, ((s32 *)D_80134E78)[4],
-                          *(s16 *)&request[2], *D_803283B8, D_803282A8);
+            gameStageRequestInit(D_auto_80142DE8[D_auto_801B4AD0].id, playerGetRecord(0)->score, ((SavedSettings *)D_80134E78)->lives,
+                                 results[0].reserves, D_803283B8[0], D_803282A8);
         }
     } while (D_auto_801B4AD0 < 17);
-    D_801B4AE0 = 0x13;
+    D_801B4AE0 = 19;
 }
 
-#include "game/mapped_data.h"
-#include "game/mapped_calls.h"
-
-void gameRunStageRequest(s32, s32, s32, u16);
-#include "game/world_data.h"
-
-s32 gameStartStageFromMode(s32 mode) {
-    SavedSettings *saved;
+/**
+ * Start the game the menu asked for: the campaign, or one stage set up from the menu's choices.
+ * @param mode 2 for the demo
+ * @return 0
+ */
+s32 gameStartStageFromMode(u16 mode) {
     StageRecord state;
-    s32 request[3];
-    s32 i, layer, word;
-    s32 *source;
+    StageResult results[4];
+    s32 *running;
+    s32 others; /* the team of the computer's players in a bonus stage */
+    s32 i, layer;
 
     D_8012578C = 10;
     D_auto_801B4AD4 = 1;
-    if ((u16)mode != 2 && D_80134E58 == 1 && D_80134E5C == 0) {
-        saved = D_80134E78;
-        D_80135674 = (u8)saved->level;
-        menuSelectionReset(1);
-        saved = D_80134E78;
-        gameRunStageRequest(0, D_80135674, saved->score, (u16)saved->stage);
-        return 0;
-    }
-
-    state.group = 1;
-    for (i = 0; i < 4; i++) {
-        for (layer = 0; layer < 3; layer++) {
-            source = D_auto_80145208;
-            if (D_80135674) {
-                source = layer == 0 ? D_auto_8014522C : (layer == 1 ? D_auto_80145250 : D_auto_80145274);
-            }
-            for (word = 0; word < 9; word++) {
-                ((s32 *)&state.layers[layer][i])[word] = source[word];
-            }
-        }
-        state.selections[i] = (u16)mode == 2 ? 13 : D_80134020[i];
-    }
-    state.color[0] = 20;
-    state.color[1] = state.color[2] = 51;
-    D_80134E68 = 0;
-    if ((u16)mode == 2) {
-        state.mode = 8;
+    if (mode != 2 && D_80134E58 == 1 && D_80134E5C == 0) {
+        D_80135674 = (u8)((SavedSettings *)D_80134E78)->level;
+        menuSelectionReset();
+        gameRunStageRequest(0, D_80135674, ((SavedSettings *)D_80134E78)->score, ((SavedSettings *)D_80134E78)->stage);
     } else {
-        switch (D_80134E5C) {
-        case 2: state.mode = 0; break;
-        case 4: D_80134E68 = 1; state.mode = 9; break;
-        case 3: state.mode = 9; break;
-        default: state.mode = 2; break;
+        state.group = 1;
+        for (i = 0; i < 4; i++) {
+            if (D_80135674 == 0) {
+                for (layer = 0; layer < 3; layer++) {
+                    state.layers[layer][i] = D_auto_80145208[0];
+                }
+            } else {
+                state.layers[0][i] = D_auto_80145208[1];
+                state.layers[1][i] = D_auto_80145208[2];
+                state.layers[2][i] = D_auto_80145208[3];
+            }
+        }
+        state.color[0] = 20;
+        state.color[1] = 51;
+        state.color[2] = 51;
+        D_80134E68 = 0;
+        if (mode == 2) {
+            state.mode = 8;
+            state.selections[0] = 13;
+            state.selections[1] = 13;
+            state.selections[2] = 13;
+            state.selections[3] = 13;
+        } else {
+            state.selections[0] = D_80134020[0];
+            state.selections[1] = D_80134020[1];
+            state.selections[2] = D_80134020[2];
+            state.selections[3] = D_80134020[3];
+            switch (D_80134E5C) {
+            case 2:
+                state.mode = 0;
+                break;
+            case 3:
+                state.mode = 9;
+                break;
+            case 4:
+                state.mode = 9;
+                D_80134E68 = 1;
+                break;
+            default:
+                state.mode = 2;
+                break;
+            }
+        }
+        running = D_auto_801B4AB0;
+        state.id = D_80135674;
+        state.startScores[0] = 0;
+        state.startScores[1] = 0;
+        state.startScores[2] = 0;
+        state.startScores[3] = 0;
+        state.unitsToSpawn[0] = 3;
+        state.players = D_80134E58;
+        running[2] = state.count = D_803283C4;
+        others = 1;
+        state.uncalledGetterWord = D_803283C0;
+        state.colors[0] = D_80328400[0];
+        state.colors[1] = D_80328404;
+        state.colors[2] = D_auto_80328408;
+        state.colors[3] = D_auto_8032840C;
+        if ((state.id == 9 || state.id == 17 || state.id == 5 || state.id == 13) && state.mode != 8) {
+            state.mode = 7;
+            state.selections[0] = 12;
+            state.selections[1] = 13;
+            state.selections[2] = 13;
+            state.selections[3] = 13;
+            running[2] = state.count = 4;
+            state.players = others;
+            state.colors[0] = 0;
+            state.colors[1] = others;
+            state.colors[2] = others;
+            state.colors[3] = others;
+            state.level = 5;
+        }
+        if (D_80134E68) {
+            state.selections[0] = 0;
+            state.selections[1] = 0;
+            state.selections[2] = 0;
+            state.selections[3] = 0;
+        }
+        running[3] = (s32)&state;
+        gameRunScoreRampStage(&state, results);
+        if (!D_auto_80125798) {
+            D_801B4AE0 = 2;
         }
     }
-    state.startScores[0] = 0;
-    state.startScores[1] = state.startScores[2] = state.startScores[3] = 0;
-    state.unitsToSpawn[0] = 3;
-    state.colors[0] = *D_80328400;
-    state.players = D_80134E58;
-    state.count = D_801B4AB8 = D_803283C4;
-    state.id = D_80135674;
-    state.uncalledGetterWord = D_803283C0;
-    state.colors[1] = D_80328404;
-    state.colors[2] = D_auto_80328408;
-    state.colors[3] = D_auto_8032840C;
-    if (state.mode != 8 && (state.id == 9 || state.id == 17 || state.id == 5 || state.id == 13)) {
-        state.mode = 7;
-        state.selections[0] = 12;
-        state.selections[1] = state.selections[2] = state.selections[3] = 13;
-        state.count = D_801B4AB8 = 4;
-        state.players = 1;
-        state.colors[0] = 0;
-        state.colors[1] = state.colors[2] = state.colors[3] = 1;
-        state.level = 5;
-    }
-    if (D_80134E68) {
-        for (i = 0; i < 4; i++) state.selections[i] = 0;
-    }
-    *(void **)((u8 *)&D_auto_801B4AB0 + 12) = &state;
-    gameRunScoreRampStage((StageRecord *)&state, (struct ScreenshotRequest *)request);
-    if ((u8)D_auto_80125798 == 0) D_801B4AE0 = 2;
     return 0;
 }
 
-#include "shared/bt_player.h"
-#include "game/mapped_data.h"
+/**
+ * Play a stage. A bonus stage starts again with faster and stronger tanks each time the player wins it.
+ * @param state the stage
+ * @param results what each player brings home
+ */
+void gameRunScoreRampStage(StageRecord *state, StageResult *results) {
+    f32 speed[4], rate[4], offense[4], defense[4];
+    f32 base;
+    s32 reserves;
+    s32 group;
+    s32 i;
 
-typedef struct ScreenshotRequest {
-    s32 frame, active;
-    s16 score;
-} ScreenshotRequest;
-
-void debugHandleScreenshot(StageRecord *, ScreenshotRequest *);
-
-void gameRunScoreRampStage(StageRecord *state, ScreenshotRequest *request) {
-    GameSettings *layers;
-    f32 width[3], height[3], x[3], y[3], scale;
-    f64 delta, divisor;
-    s32 i, score;
-
-    if (state->mode != 7) {
-        debugHandleScreenshot(state, request);
-        return;
-    }
-    scale = state->level;
-    layers = &state->layers[state->group][1];
-    D_auto_801B4AE4 = 0;
-    for (i = 0; i < 3; i++) {
-        width[i] = layers[i].aiSpeed;
-        height[i] = layers[i].aiFireRate;
-        x[i] = layers[i].offense;
-        y[i] = layers[i].defense;
-    }
-    D_8012578C = 10;
-    D_auto_801B4AD4 = 1;
-    score = D_auto_801B4AD8 = (s16)state->reserves;
-    debugHandleScreenshot(state, request);
-    cartWaitReady();
-    D_auto_801B4AE4 += playerGetRecord(0)->kills;
-    score += playerGetRecord(0)->kills;
-    while (request->active) {
-        state->level += 3;
-        delta = (f32)state->level - scale;
-        divisor = delta * D_auto_80071148 / scale + D_auto_80071140;
-        for (i = 0; i < 3; i++) {
-            layers[i].aiSpeed = width[i] + delta / scale;
-            layers[i].aiFireRate = height[i] / (delta / scale + D_auto_80071140);
-            layers[i].offense = x[i] / divisor;
-            layers[i].defense = y[i] / divisor;
+    if (state->mode == 7) {
+        base = state->level;
+        group = state->group;
+        D_auto_801B4AE4 = 0;
+        for (i = 1; i < 4; i++) {
+            speed[i] = state->layers[group][i].aiSpeed;
+            rate[i] = state->layers[group][i].aiFireRate;
+            offense[i] = state->layers[group][i].offense;
+            defense[i] = state->layers[group][i].defense;
         }
-        state->startScores[0] = request->frame;
-        cartWaitReady();
+        reserves = (s16)state->reserves;
         D_8012578C = 10;
         D_auto_801B4AD4 = 1;
-        debugHandleScreenshot(state, request);
+        D_auto_801B4AD8 = reserves;
+        debugHandleScreenshot(state, results);
         cartWaitReady();
-        score += playerGetRecord(0)->kills;
         D_auto_801B4AE4 += playerGetRecord(0)->kills;
+        reserves += playerGetRecord(0)->kills;
+        while (results[0].won) {
+            state->level += 3;
+            for (i = 1; i < 4; i++) {
+                state->layers[group][i].aiSpeed = speed[i] + (state->level - base) * 1.0 / base;
+                state->layers[group][i].aiFireRate = rate[i] / ((state->level - base) * 1.0 / base + 1.0);
+                state->layers[group][i].offense = offense[i] / ((state->level - base) * 0.4 / base + 1.0);
+                state->layers[group][i].defense = defense[i] / ((state->level - base) * 0.4 / base + 1.0);
+            }
+            state->startScores[0] = results[0].score;
+            cartWaitReady();
+            D_8012578C = 10;
+            D_auto_801B4AD4 = 1;
+            debugHandleScreenshot(state, results);
+            cartWaitReady();
+            reserves += playerGetRecord(0)->kills;
+            D_auto_801B4AE4 += playerGetRecord(0)->kills;
+        }
+        results[0].reserves = reserves;
+    } else {
+        debugHandleScreenshot(state, results);
     }
-    request->score = score;
 }
 
-s32 cartCommandString202(s32 *, s32);
-s32 cartCommand404(s32);
-void cameraResetForPlayer0();
-s32 gameUpdateByScreenState();
-s32 sceneRenderFrame();
-s32 frameDrawSceneLayers();
-s32 frameResetScratchBuffers();
-s32 scratchPoolReset(void);
-s32 levelSetupForMode(s32, void *);
-s32 effectNotifyAllLists();
-s32 effectTablesInit();
-s32 markerSlotsClear();
-s32 playerIndexTablesInit();
-s32 gameInitPlayersFromState(void *);
-s32 noopStub800B87F4();
-s32 levelHasAlternateStart(s32, s32, s32, s32);
-s32 gameModeTableGet(u32);
-s32 value80137900Doubled();
-s32 gameLoadStageAssets();
-s32 counter803C4D70Clear();
+/**
+ * Load a stage and run it frame by frame until it ends or starts again.
+ * @param state the stage
+ * @param results what each player brings home
+ */
+void debugHandleScreenshot(StageRecord *state, StageResult *results) {
+    StageRecord saved;
+    char name[32];
+    s32 phase = D_8012578C;
+    PlayerRecord *player;
+    u16 *frame;
+    s32 file;
+    s32 score;
+    s32 pixel;
+    u16 i;
 
-void debugHandleScreenshot(StageRecord *state, ScreenshotRequest *request) {
-    u8 *arg0 = (u8 *)state;
-    u8 *arg1 = (u8 *)request;
-    u32 snapshot[0x220 / 4];
-    char filename[36];
-    s32 word;
-    s32 temp_a2;
-    s32 temp_fp;
-    s32 temp_ret;
-    s32 temp_ret_2;
-    s32 temp_s1;
-    s32 temp_s1_2;
-    s32 temp_s7;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
-    s32 var_a0;
-    s32 var_a0_2;
-    s32 var_s3;
-    u16 *temp_s0;
-    u16 *var_v1;
-    u32 temp_a0_2;
-    u32 temp_v1;
-    u32 temp_v1_2;
-    u32 temp_v1_3;
-    void *temp_s0_2;
-    void *temp_s5;
-    void *temp_v0_4;
-
-    temp_fp = D_8012578C;
-    for (word = 0; word < 0x220 / 4; word++) {
-        snapshot[word] = ((u32 *)arg0)[word];
-    }
-    temp_s5 = playerGetRecord(0);
-    temp_s7 = (*(s32 *)((u8 *)(temp_s5) + 0x210));
+    saved = *state;
+    player = playerGetRecord(0);
+    score = player->score;
     counter803C4D70Clear();
-loop_3:
-    D_8012578C = temp_fp;
+restart:
+    D_8012578C = phase;
     D_auto_801B4AE8 = 1;
-    ((StageRecord *)snapshot)->color[0] = ((StageRecord *)arg0)->color[0];
-    ((StageRecord *)snapshot)->color[1] = ((StageRecord *)arg0)->color[1];
-    ((StageRecord *)snapshot)->color[2] = ((StageRecord *)arg0)->color[2];
-    for (word = 0; word < 0x220 / 4; word++) {
-        ((u32 *)arg0)[word] = snapshot[word];
-    }
-    (*(s32 *)((u8 *)(temp_s5) + 0x210)) = temp_s7;
+    saved.color[0] = state->color[0];
+    saved.color[1] = state->color[1];
+    saved.color[2] = state->color[2];
+    *state = saved;
+    player->score = score;
     D_auto_80125799 = 0;
     D_801B4AA0 = 0;
-    D_801B4ABC = arg0;
+    D_801B4ABC = state;
     scratchPoolReset();
     noopStub800B87F4();
     effectTablesInit();
-    temp_v1 = (*(u32 *)((u8 *)(arg0) + 0));
-    if ((temp_v1 < 3U) || (temp_v1 == 9)) {
+    switch (state->mode) {
+    case 0:
+    case 1:
+    case 2:
+    case 9:
         playerOrderShuffle();
-    } else {
+        break;
+    default:
         playerIndexTablesInit();
+        break;
     }
-    levelHasAlternateStart((*(s32 *)((u8 *)(arg0) + 4)), -1, (*(s32 *)((u8 *)(arg0) + 0x1D0)), (*(s32 *)((u8 *)(arg0) + 0x1CC)));
-    if ((*(u32 *)((u8 *)(arg0) + 0)) == 8) {
-        if (modeDataLoadFromRom() >= 0) {
-            temp_v0 = value80137900Doubled();
-            D_801B4AB8 = temp_v0;
-            (*(s32 *)((u8 *)(arg0) + 0x1D0)) = temp_v0;
-            D_801B4AB4 = 1;
-            (*(s32 *)((u8 *)(arg0) + 0x1CC)) = 1;
-            goto block_12;
+    levelHasAlternateStart(state->id, -1, state->count, state->players);
+    if (state->mode == 8) {
+        if (modeDataLoadFromRom() < 0) {
+            return;
         }
+        state->count = D_801B4AB8 = value80137900Doubled();
+        state->players = D_801B4AB4 = 1;
+    }
+    D_801B4AC8 = D_801257A0 = D_801257A8 = osGetTime();
+    D_801B4AA8 = 0;
+    D_801257B0 = 1.0f;
+    levelSetupForMode(state->mode == 8 ? gameModeTableGet() : state->id, state->selections);
+    markerSlotsClear();
+    gameInitPlayersFromState(state);
+    if (value80137900Get()) {
+        cameraResetForPlayer0();
     } else {
-block_12:
-        temp_ret = osGetTime();
-        temp_v0_2 = temp_ret;
-        temp_v1_2 = (u32) (u64) temp_ret;
-        temp_a0_2 = (*(u32 *)((u8 *)(arg0) + 0));
-        D_801257A8 = temp_v0_2;
-        D_auto_801257AC = temp_v1_2;
-        D_801257A0 = temp_v0_2;
-        D_auto_801257A4 = temp_v1_2;
-        D_801B4AC8 = temp_v0_2;
-        D_auto_801B4ACC = temp_v1_2;
-        D_801B4AA8 = 0;
-        D_801257B0 = 1.0f;
-        if (temp_a0_2 == 8) {
-            var_a0 = gameModeTableGet(temp_a0_2);
-        } else {
-            var_a0 = (*(s32 *)((u8 *)(arg0) + 4));
-        }
-        levelSetupForMode(var_a0, arg0 + 0xC);
-        markerSlotsClear();
-        gameInitPlayersFromState(arg0);
-        if (value80137900Get() != 0) {
-            cameraResetForPlayer0();
-        } else {
-            gameSetupHudSizeForMode(arg0);
-        }
-        gameLoadStageAssets();
-        if ((*(u32 *)((u8 *)(arg0) + 0)) != 8) {
-            gameMusicStop();
-        }
-        D_auto_80125798 = 0;
+        gameSetupHudSizeForMode(state);
+    }
+    gameLoadStageAssets();
+    if (state->mode != 8) {
+        gameMusicStop();
+    }
+    D_auto_80125798 = 0;
+    flag802E17D0Set();
+    D_801B4AC8 = D_801257A0 = D_801257A8 = osGetTime();
+    D_801B4AA8 = 0;
+    D_auto_801B4BF9 = 1;
+    D_auto_801B4BF8 = 0;
+    D_801257B0 = 1.0f;
+    fontInitTable(0);
+    while (D_8012578C != 0 && !D_auto_80125798) {
+        colorSet801257F0(0, 0, 0, 0, 0);
+        colorTableSetRgba(0, 0, 0, 0, 0);
+        colorTableSetRgba(0, 0, 0, 0, 1);
+        colorTableSetRgba(0, 0, 0, 0, 2);
+        colorTableSetRgba(0, 0, 0, 0, 3);
+        flag802E17D0WaitClear();
+        frameResetScratchBuffers();
+        audioSlotsEnableAll();
+        gameUpdateByScreenState();
         flag802E17D0Set();
-        temp_ret_2 = osGetTime();
-        temp_v0_3 = temp_ret_2;
-        temp_v1_3 = (u32) (u64) temp_ret_2;
-        D_801257A8 = temp_v0_3;
-        D_auto_801257AC = temp_v1_3;
-        D_801257A0 = temp_v0_3;
-        D_auto_801257A4 = temp_v1_3;
-        D_801B4AC8 = temp_v0_3;
-        D_auto_801B4ACC = temp_v1_3;
-        D_801B4AA8 = 0;
-        D_auto_801B4BF9 = 1;
-        D_auto_801B4BF8 = 0;
-        D_801257B0 = 1.0f;
-        fontInitTable(0);
-        if ((D_8012578C != 0) && (D_auto_80125798 == 0)) {
-loop_23:
-            colorSet801257F0(0, 0, 0, 0, 0);
-            colorTableSetRgba(0, 0, 0, 0, 0);
-            colorTableSetRgba(0, 0, 0, 0, 1);
-            colorTableSetRgba(0, 0, 0, 0, 2);
-            colorTableSetRgba(0, 0, 0, 0, 3);
-            flag802E17D0WaitClear();
-            frameResetScratchBuffers();
-            audioSlotsEnableAll();
-            gameUpdateByScreenState();
-            flag802E17D0Set();
-            frameInitTarget();
-            sceneRenderFrame();
-            frameDrawSceneLayers();
-            temp_s0 = frameSubmitFramebuffer();
-            if (D_80125780 != 0) {
-                do {
+        frameInitTarget();
+        sceneRenderFrame();
+        frameDrawSceneLayers();
+        frame = frameSubmitFramebuffer();
+        if (D_80125780) {
+            while (frame != osViGetCurrentFramebuffer()) {
+            }
+            formatString(name, "d:\\bs64\\screenshot%d.raw", D_auto_80125784++);
+            file = cartCommandString202((u8 *)name, 1);
+            for (pixel = 0; pixel < 0x12C00; pixel++) {
+                frame[pixel] >>= 1;
+            }
+            cartWriteViaCommand(file, (u32)frame, 0x25800);
+            cartCommand404(file);
+            D_80125780 = 0;
+        }
+        D_801B4AA0++;
+        frameTimingUpdate();
+    }
+    effectNotifyAllLists();
+    for (i = 0; i < 4; i++) {
+        PlayerRecord *each = playerGetRecord(i);
 
-                } while (temp_s0 != osViGetCurrentFramebuffer());
-                temp_a2 = D_auto_80125784;
-                D_auto_80125784 = temp_a2 + 1;
-                formatString(filename, &D_80071150, temp_a2);
-                temp_s1 = cartCommandString202(filename, 1);
-                var_a0_2 = 0;
-                var_v1 = temp_s0;
-                do {
-                    var_a0_2 += 1;
-                    *var_v1 = (u16) ((u16) *var_v1 >> 1);
-                    var_v1++;
-                } while (var_a0_2 <= 0x12BFF);
-                cartWriteViaCommand(temp_s1, temp_s0, 0x25800);
-                cartCommand404(temp_s1);
-                D_80125780 = 0;
-            }
-            D_801B4AA0 += 1;
-            frameTimingUpdate();
-            if ((D_8012578C != 0) && (D_auto_80125798 == 0)) {
-                goto loop_23;
-            }
-        }
-        var_s3 = 0;
-        effectNotifyAllLists();
-        do {
-            temp_s1_2 = var_s3 & 0xFFFF;
-            temp_v0_4 = playerGetRecord(temp_s1_2);
-            temp_s0_2 = (temp_s1_2 * 0xC) + arg1;
-            (*(s32 *)((u8 *)(temp_s0_2) + 0)) = (s32) (*(s32 *)((u8 *)(temp_v0_4) + 0x210));
-            (*(s32 *)((u8 *)(temp_s0_2) + 4)) = (s32) (callbackWordValueGet(temp_v0_4) == 2);
-            var_s3 += 1;
-            (*(u16 *)((u8 *)(temp_s0_2) + 8)) = (u16) (*(u16 *)((u8 *)(temp_v0_4) + 0x3A));
-        } while ((u32) (var_s3 & 0xFFFF) < 4U);
-        cartWaitReady();
-        if (D_auto_80125799 != 0) {
-            goto loop_3;
-        }
+        results[i].score = each->score;
+        results[i].won = callbackWordValueGet(each) == 2;
+        results[i].reserves = each->reserves;
+    }
+    cartWaitReady();
+    if (D_auto_80125799) {
+        goto restart;
     }
 }
 #else
@@ -535,7 +501,7 @@ int returnEleven(void) {
  */
 s32 gameRunScreenStateMachine(s32 mode) {
     s32 previous;
-    s32 *state = D_auto_801B4AB0;
+    s32 *running = D_auto_801B4AB0;
 
     D_auto_801B4BF9 = 0;
     D_auto_801B4BF8 = 1;
@@ -603,7 +569,7 @@ s32 gameRunScreenStateMachine(s32 mode) {
     }
     cartWaitReady();
     D_auto_801B4BF8 = 0;
-    state[1] = D_80134E58;
+    running[1] = D_80134E58;
     if (D_801B4AE0 == 11) {
         return 1;
     }

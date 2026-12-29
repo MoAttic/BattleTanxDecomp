@@ -31,12 +31,6 @@ toolchain = "ido-7.1"
 [file."src/game/sys_80076000/member_getter.c"]
 toolchain = "ido-7.1"
 
-[file."src/game/sys_80076000/value_setter.c"]
-toolchain = "ido-7.1"
-
-[file."src/game/sys_80076000/countdown_timer.c"]
-toolchain = "ido-7.1"
-
 [file."src/game/sys_80076000/vec3_copy.c"]
 toolchain = "ido-7.1"
 

@@ -7,7 +7,7 @@
 
 
 
-extern float D_801B4AB4;
+extern s32 D_801B4AB4;
 
 
 extern s32 value80134E5CGet(void);

@@ -2,20 +2,20 @@
 #define GAME_VIEWPORT_DATA_H
 
 #include <ultra64.h>
+#include "game/data_records.h"
 
-extern f32 D_80072DA0;
-extern s16 D_80126114;
-extern s32 D_801260F8;
+/* What the setup of a player needs: the order it fills for each unit, and the calls that start its camera. */
+
+struct AttachedCamera;
+struct EffectHeader;
+struct Vec3f;
+
+extern SpawnOrder D_801260F8;
 extern s32 D_auto_010001E0;
-extern u8 D_auto_80126116;
 extern u8 D_auto_80135772;
 
-s16 offsetForKind(u16, s32);
-s32 queryObjectInit(void *, Vec3f *, s32, s32);
-s32 cameraEffectCreate(s32, s32, s32, s32, s32);
-s32 sceneGet();
-s32 viewObjectIsSelectable(void *, s32);
-s32 unitSpawnDeathEffectSlot(s16, s32 *);
-s32 slotClear(void *);
+s16 offsetForKind(u16 kind, s32 index);
+void queryObjectInit(struct AttachedCamera *camera, struct Vec3f *offset, struct EffectHeader *anchor, s32 mode);
+s32 viewObjectIsSelectable(void *player, s32 scene);
 
 #endif

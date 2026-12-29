@@ -845,7 +845,7 @@ void cartCommandServerLoop(void);
 #include "game/warning_screen_state.h"
 #include "game/credits_screen_state.h"
 extern void value80327E50Clear(void);
-extern s32 gameStartStageFromMode(s32 mode);
+extern s32 gameStartStageFromMode(u16 mode);
 extern u8 D_801B4AE0;
 extern s32 D_80327B4C;
 s32 gameRunStateUntilResolved(s32 state);
@@ -1428,7 +1428,7 @@ void unitSpawnDebrisByType(void *unit);
 void viewConeSet(ViewCone *, f32, f32, f32, f32, f32, s32);
 extern s32 unitTakeDamage(CombatUnit *unit, s32 amount, s32 entityId, s32 arg3);
 
-extern int cameraRebuildViewMatrix(void *camera);
+extern void cameraRebuildViewMatrix(struct AttachedCamera *camera);
 
 extern s16 D_802D5A5A;
 extern s16 D_802D5A76;

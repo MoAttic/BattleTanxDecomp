@@ -6,7 +6,6 @@
 s32 stringSize(u8 *);
 extern void matrixBuildLookAt(f32 mf[4][4], f32 eyeX, f32 eyeY, f32 eyeZ, f32 atX, f32 atY, f32 atZ,
                            f32 upX, f32 upY, f32 upZ);
-extern f32 D_800710B4;
 extern void targetSetRotationBasis(void *target, f32 x, f32 y, f32 z, u16 heading);
 extern void matrixPackFixed(f32 values[4][4], s32 *packed);
 extern s32 sceneLoadGroupSetRefCounted(ResourceBank *bank, s32 set, s32 hold);

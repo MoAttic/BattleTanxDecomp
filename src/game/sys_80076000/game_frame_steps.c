@@ -17,7 +17,7 @@ void gameFrameRunSteps(s32 mode) {
                  /* size 0x0 */
 
 s32 gameModeGet(void) {
-    return (*((s32 *)&(D_801B4AB4)));
+    return D_801B4AB4;
 }
 
 s32 playerGetCount(void) {

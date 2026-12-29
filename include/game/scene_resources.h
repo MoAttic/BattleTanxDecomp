@@ -4,7 +4,7 @@
 #include <ultra64.h>
 
 extern s32 D_801B4AA8;
-extern s8 D_auto_8012579B;
+extern u8 D_auto_8012579B;
 extern s32 D_auto_801B4ADC;
 extern void *D_auto_801C08C0;
 extern void *D_auto_801C0940;

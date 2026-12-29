@@ -1,297 +1,251 @@
 #include "game/unit_actions.h"
 #include "include_asm.h"
 
-#ifdef NON_MATCHING
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "shared/bt_externs.h"
-#include "span_1000/code_80078e30.h"
-void queryObjectInit(QueryObject *arg0, s32 arg1, QueryResult *arg2, s32 arg3) {
-    f32 sp30[16];
-    struct {
-        s32 sp28;
-        s32 sp2C;
-    } local;
-    f32 temp_f20;
-    s32 temp_v1;
-
-    temp_f20 = 1.0f;
-    (*(s32 *)((u8 *)(arg0) + 8)) = 0x25;
-    arg0->prefix[0x14] = 0x40;
-    (*(s32 *)((u8 *)(arg0) + 0xC)) = arg1;
-    (*(s32 *)((u8 *)(arg0) + 0x10)) = arg1;
-    arg0->index = arg2;
-    (*(s32 *)((u8 *)(arg0) + 0x1C)) = arg3;
-    (*(s32 *)((u8 *)(arg0) + 0x90)) = -1;
-    (*(f32 *)((u8 *)(arg0) + 0x20)) = temp_f20;
-    matrixIdentity((f32 (*)[4]) &sp30[0]);
-    local.sp28 = arg3;
-    local.sp2C = 0;
-    temp_v1 = arg2->kind;
-    if (D_802C3804[temp_v1].callback != NULL) {
-        D_802C3804[temp_v1].callback(arg2, arg0, 1, &local.sp28, &sp30[0]);
-    }
-    matrixTransformPoint((f32 (*)[4]) &sp30[0], arg1, arg0 + 0x30);
-    matrixTransformPoint((f32 (*)[4]) &sp30[0], arg1 + 0xC, arg0 + 0x24);
-    (*(s32 *)((u8 *)(arg0) + 0x3C)) = 0;
-    (*(f32 *)((u8 *)(arg0) + 0x40)) = temp_f20;
-    (*(s32 *)((u8 *)(arg0) + 0x44)) = 0;
-    (*(s16 *)((u8 *)(arg0) + 0x8C)) = 0;
-    matrixBuildLookAt(arg0 + 0x48, (*(s32 *)((u8 *)(arg0) + 0x30)), (*(s32 *)((u8 *)(arg0) + 0x34)), (*(s32 *)((u8 *)(arg0) + 0x38)), (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x28)), (*(f32 *)((u8 *)(arg0) + 0x2C)), (*(s32 *)((u8 *)(arg0) + 0x3C)), (*(f32 *)((u8 *)(arg0) + 0x40)), (*(s32 *)((u8 *)(arg0) + 0x44)));
-}
-
-void queryRayBlocked(void *sender, Vec3f *target, Vec3f *result, f32 *start, f32 *fraction) {
-    struct {
-        u32 owner;
-        Vec3f position;
-        f32 normal[2];
-    } hit;
-    f32 end[2], dx, dz;
-    s32 input[8], response[4];
-    EffectHeader *object;
-    EffectKind *kind;
-    s32 i, blocked = 0;
-
-    end[0] = target->z;
-    end[1] = target->x;
-    if (spatialRayCast(start, end, 1, &hit, -1)) {
-        if (hit.owner < 4) {
-            blocked = 1;
-        } else {
-            object = (EffectHeader *)hit.owner;
-            kind = &D_802C3800[object->kind];
-            for (i = 0; i < 4; i++) response[i] = D_80071074[i];
-            if (kind->event) kind->event(object, sender, 0, input, response);
-            blocked = response[0] == 0;
-        }
-    }
-    if (!blocked) {
-        *result = *target;
-        *fraction = D_auto_80071088;
-        return;
-    }
-    result->x = hit.position.x;
-    result->z = hit.position.z;
-    dx = target->x - start[1];
-    dz = target->z - start[0];
-    if ((dz < 0 ? -dz : dz) < (dx < 0 ? -dx : dx)) {
-        *fraction = (result->x - start[1]) / dx;
-    } else {
-        *fraction = (result->z - start[0]) / dz;
-    }
-    result->y = (target->y - D_80071084) * *fraction + D_80071084;
-}
-
 #include "game/camera_tables.h"
+#include "shared/bt_camera.h"
+#include "shared/bt_externs.h"
+#include "shared/bt_unit.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
+#include "shared/bt_span_1000_code_80091a60.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
 
-s32 cameraRebuildViewMatrix(void *camera) {
-    s32 sp108[3];
-    s32 spE8[3];
-    s32 sp80[3];
-    s32 sp28[2];
-    f32 sp30[16], sp120[16];
-    f32 sp70[3];
-    Vec3f sp90;
-    Vec3f spA0;
-    Vec3f spB0;
-    Vec3f spC0;
-    Vec3f spD0;
-    f32 spE0[2];
-    f32 spF8[3];
-    f32 sp118[18];
-    f32 sp160[4];
-    f32 sp170[3];
-    QueryResult *temp_v1_2;
-    f32 *temp_s2;
-    f32 *temp_s4;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f10;
-    f32 temp_f12;
-    f32 temp_f12_2;
-    f32 temp_f20;
-    f32 temp_f20_2;
-    f32 temp_f20_3;
-    f32 temp_f20_4;
-    f32 temp_f20_5;
-    f32 temp_f20_6;
-    f32 temp_f22;
-    f32 temp_f22_2;
-    f32 temp_f22_3;
-    f32 temp_f22_4;
-    f32 temp_f22_5;
-    f32 temp_f24;
-    f32 temp_f24_2;
-    f32 temp_f4;
-    f32 temp_f4_2;
-    f32 temp_f4_3;
-    f32 temp_f6;
-    f32 var_f0;
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s32 temp_v1;
-    s32 temp_v1_3;
-    s32 temp_v1_4;
-    s32 var_s0;
-    s32 var_v0;
-    u8 temp_v0_3;
-    void *temp_s3;
-    void *temp_v0;
-    void *temp_v0_2;
+#define ABS(x) ((x) < 0 ? -(x) : (x))
 
-    spE8[0] = (*(s32 *)((u8 *)(&D_8007108C) + 0));
-    spE8[1] = (*(s32 *)((u8 *)(&D_8007108C) + 4));
-    spE8[2] = (*(s32 *)((u8 *)(&D_8007108C) + 8));
-    temp_f0 = (*(f32 *)((u8 *)(camera) + 0x20)) + 0.05f;
-    temp_s2 = camera + 0x30;
-    temp_s4 = camera + 0x24;
-    temp_s3 = camera + 0x3C;
-    (*(f32 *)((u8 *)(camera) + 0x20)) = temp_f0;
-    if (1.0f < temp_f0) {
-        (*(f32 *)((u8 *)(camera) + 0x20)) = (f32) 1.0f;
+/**
+ * Start a camera behind a thing.
+ * @param camera the camera
+ * @param offset where the eye is from the thing, and behind it where the camera looks
+ * @param anchor the thing
+ * @param mode what the thing is asked for
+ */
+void queryObjectInit(AttachedCamera *camera, Vec3f *offset, EffectHeader *anchor, s32 mode) {
+    AnchorFrame frame;
+    f32 matrix[4][4];
+    Vec3f *eye;
+    Vec3f *at;
+
+    camera->header.kind = 0x25;
+    camera->blend = 64;
+    camera->eyeOffset = offset;
+    camera->previousOffset = offset;
+    camera->anchor = anchor;
+    camera->anchorArg = mode;
+    camera->floor = -1;
+    camera->fraction = 1.0f;
+    matrixIdentity(matrix);
+    eye = &camera->eye;
+    at = &camera->at;
+    frame.request = mode;
+    frame.frame = 0;
+    if (D_802C3804[anchor->kind].callback) {
+        D_802C3804[anchor->kind].callback((QueryResult *)anchor, (QueryObject *)camera, 1, &frame, matrix);
     }
-    sp70[0] = (*(f32 *)((u8 *)((*(void **)((u8 *)(camera) + 0xC))) + 0)) * (*(f32 *)((u8 *)(camera) + 0x20));
-    temp_f20 = 50.0f;
-    sp70[1] = (((*(f32 *)((u8 *)((*(void **)((u8 *)(camera) + 0xC))) + 4)) - temp_f20) * (*(f32 *)((u8 *)(camera) + 0x20))) + temp_f20;
-    sp70[2] = (*(f32 *)((u8 *)((*(void **)((u8 *)(camera) + 0xC))) + 8)) * (*(f32 *)((u8 *)(camera) + 0x20));
-    temp_v0 = (*(void **)((u8 *)(camera) + 0xC));
-    sp80[0] = (*(s32 *)((u8 *)(temp_v0) + 0xC));
-    sp80[1] = (*(s32 *)((u8 *)(temp_v0) + 0x10));
-    sp80[2] = (*(s32 *)((u8 *)(temp_v0) + 0x14));
-    matrixIdentity((f32 (*)[4]) &sp30[0]);
-    sp28[1] = 0;
-    sp28[0] = (*(s32 *)((u8 *)(camera) + 0x1C));
-    temp_v1 = (*(QueryResult **)((u8 *)(camera) + 0x18))->kind;
-    if (D_802C3804[temp_v1].callback != NULL) {
-        D_802C3804[temp_v1].callback((*(QueryResult **)((u8 *)(camera) + 0x18)), (QueryObject *) camera, 1, sp28[0], &sp30[0]);
-    }
-    if ((*(s32 *)((u8 *)(camera) + 0x1C)) == 3) {
-        matrixViewFromModel((f32 (*)[4]) &sp30[0], camera + 0x48, temp_s2, temp_s4);
-    } else {
-        if ((*(u8 *)((u8 *)(camera) + 0x14)) == 0x40) {
-            matrixTransformPoint((f32 (*)[4]) &sp30[0], (Vec3f *) &sp70[0], &spD0);
-            matrixTransformPoint((f32 (*)[4]) &sp30[0], (Vec3f *) sp80[0], (Vec3f *) temp_s4);
-        } else {
-            spF8[0] = (*(f32 *)((u8 *)((*(void **)((u8 *)(camera) + 0x10))) + 0)) * (*(f32 *)((u8 *)(camera) + 0x20));
-            spF8[1] = (((*(f32 *)((u8 *)((*(void **)((u8 *)(camera) + 0x10))) + 4)) - temp_f20) * (*(f32 *)((u8 *)(camera) + 0x20))) + temp_f20;
-            spF8[2] = (*(f32 *)((u8 *)((*(void **)((u8 *)(camera) + 0x10))) + 8)) * (*(f32 *)((u8 *)(camera) + 0x20));
-            temp_v0_2 = (*(void **)((u8 *)(camera) + 0x10));
-            sp108[0] = (*(s32 *)((u8 *)(temp_v0_2) + 0xC));
-            sp108[1] = (*(s32 *)((u8 *)(temp_v0_2) + 0x10));
-            sp108[2] = (*(s32 *)((u8 *)(temp_v0_2) + 0x14));
-            matrixTransformPoint((f32 (*)[4]) &sp30[0], (Vec3f *) &sp70[0], &sp90);
-            matrixTransformPoint((f32 (*)[4]) &sp30[0], (Vec3f *) sp80[0], &spB0);
-            matrixTransformPoint((f32 (*)[4]) &sp30[0], (Vec3f *) &spF8[0], &spA0);
-            matrixTransformPoint((f32 (*)[4]) &sp30[0], (Vec3f *) sp108[0], &spC0);
-            spD0.x = (*(f32 *)&spA0) + ((((*(f32 *)&sp90) - (*(f32 *)&spA0)) * (f32) (*(u8 *)((u8 *)(camera) + 0x14))) / 64.0f);
-            spD0.y = spA0.y + (((sp90.y - spA0.y) * (f32) (*(u8 *)((u8 *)(camera) + 0x14))) / 64.0f);
-            spD0.z = spA0.z + (((sp90.z - spA0.z) * (f32) (*(u8 *)((u8 *)(camera) + 0x14))) / 64.0f);
-            (*(f32 *)((u8 *)(camera) + 0x24)) = (f32) ((*(f32 *)&spC0) + ((((*(f32 *)&spB0) - (*(f32 *)&spC0)) * (f32) (*(u8 *)((u8 *)(camera) + 0x14))) / 64.0f));
-            (*(f32 *)((u8 *)(camera) + 0x28)) = (f32) (spC0.y + (((spB0.y - spC0.y) * (f32) (*(u8 *)((u8 *)(camera) + 0x14))) / 64.0f));
-            temp_v0_3 = (*(u8 *)((u8 *)(camera) + 0x14)) + 4;
-            temp_f4 = spC0.z + (((spB0.z - spC0.z) * (f32) (*(u8 *)((u8 *)(camera) + 0x14))) / 64.0f);
-            (*(u8 *)((u8 *)(camera) + 0x14)) = temp_v0_3;
-            (*(f32 *)((u8 *)(camera) + 0x2C)) = temp_f4;
-            if ((u32) (temp_v0_3 & 0xFF) >= 0x41U) {
-                (*(u8 *)((u8 *)(camera) + 0x14)) = 0x40U;
-            }
-        }
-        spE0[1] = sp30[12];
-        spE0[0] = sp30[14];
-        queryRayBlocked(camera, &spD0, temp_s2, &spE0[0], &sp118[0]);
-        (*(f32 *)((u8 *)(camera) + 0x20)) = (f32) ((*(f32 *)((u8 *)(camera) + 0x20)) * sp118[0]);
-        (*(f32 *)((u8 *)(camera) + 0x30)) = (f32) (spE0[1] + (((*(f32 *)((u8 *)(camera) + 0x30)) - spE0[1]) * 0.8f));
-        temp_f12 = spE0[0] + ((temp_s2[2] - spE0[0]) * 0.8f);
-        temp_s2[2] = temp_f12;
-        if (D_auto_8013576B != 0) {
-            temp_f22 = (*(f32 *)((u8 *)(camera) + 0x24)) - (*(f32 *)((u8 *)(camera) + 0x30));
-            temp_f20_2 = temp_s4[2] - temp_f12;
-            temp_f4_2 = sqrtf((temp_f22 * temp_f22) + (temp_f20_2 * temp_f20_2));
-            temp_f22_2 = temp_f22 / temp_f4_2;
-            temp_f20_3 = temp_f20_2 / temp_f4_2;
-            if (temp_f22_2 < 0.0f) {
-                var_s0 = -angleFromRadiansLookup(temp_f20_3);
-            } else {
-                var_s0 = angleFromRadiansLookup(temp_f20_3);
-            }
-            (*(f32 *)((u8 *)(camera) + 0x3C)) = (f32) (-temp_f20_3 * angleSin(((*(u16 *)((u8 *)(camera) + 0x8C)) + var_s0) & 0xFFFF));
-            (*(f32 *)((u8 *)(temp_s3) + 8)) = (f32) (temp_f22_2 * angleSin(((*(u16 *)((u8 *)(camera) + 0x8C)) + var_s0) & 0xFFFF));
-            (*(f32 *)((u8 *)(temp_s3) + 4)) = angleCos(((*(u16 *)((u8 *)(camera) + 0x8C)) + var_s0) & 0xFFFF);
-            (*(u16 *)((u8 *)(camera) + 0x8C)) = (u16) ((*(u16 *)((u8 *)(camera) + 0x8C)) + 0x400);
-        } else {
-            temp_v1_2 = (*(QueryResult **)((u8 *)(camera) + 0x18));
-            if (temp_v1_2->kind == 0) {
-                temp_v1_3 = (*(s32 *)((u8 *)(temp_v1_2->object) + 0x4F4));
-                if (temp_v1_3 != 0) {
-                    temp_f22_3 = (*(f32 *)((u8 *)(camera) + 0x24)) - (*(f32 *)((u8 *)(camera) + 0x30));
-                    temp_f20_4 = temp_s4[2] - temp_f12;
-                    temp_f12_2 = (temp_f22_3 * temp_f22_3) + (temp_f20_4 * temp_f20_4);
-                    var_f0 = sqrtf(temp_f12_2);
-                    temp_s0 = ((D_801B4AA0 - temp_v1_3) * 0xFFFF) / 30;
-                    if (var_f0 != var_f0) {
-                        var_f0 = sqrtf(temp_f12_2);
-                    }
-                    temp_s0_2 = temp_s0 & 0xFFFF;
-                    (*(f32 *)((u8 *)(camera) + 0x3C)) = (f32) (-(temp_f20_4 / var_f0) * angleSin(temp_s0_2));
-                    (*(f32 *)((u8 *)(temp_s3) + 8)) = (f32) ((temp_f22_3 / var_f0) * angleSin(temp_s0_2));
-                    (*(f32 *)((u8 *)(temp_s3) + 4)) = angleCos(temp_s0_2);
-                } else {
-                    goto block_22;
-                }
-            } else {
-block_22:
-                matrixRotateVectorArray((f32 (*)[4])sp30, (f32 *)spE8[0], temp_s3);
-            }
-        }
-        matrixBuildLookAt(camera + 0x48, (*(f32 *)((u8 *)(camera) + 0x30)), temp_s2[1], temp_s2[2], (*(f32 *)((u8 *)(camera) + 0x24)), temp_s4[1], temp_s4[2], (*(f32 *)((u8 *)(camera) + 0x3C)), (*(f32 *)((u8 *)(temp_s3) + 4)), (*(f32 *)((u8 *)(temp_s3) + 8)));
-    }
-    var_v0 = 0xF;
-    if ((*(s32 *)((u8 *)(camera) + 0x90)) != -1) {
-        sp28[1] = 0xF;
-        sp28[0] = (*(s32 *)((u8 *)(camera) + 0x1C));
-        temp_v1_4 = (*(QueryResult **)((u8 *)(camera) + 0x18))->kind;
-        if (D_802C3804[temp_v1_4].callback != NULL) {
-            D_802C3804[temp_v1_4].callback((*(QueryResult **)((u8 *)(camera) + 0x18)), (QueryObject *) camera, 1, sp28[0], &sp30[0]);
-        }
-        matrixViewFromModel((f32 (*)[4]) &sp30[0], (f32 (*)[4]) &sp120[0], sp160, sp170);
-        temp_f24 = sp170[0] - sp160[0];
-        temp_f22_4 = sp170[1] - sp160[1];
-        temp_f20_5 = sp170[2] - sp160[2];
-        temp_f0_2 = sqrtf((temp_f24 * temp_f24) + (temp_f22_4 * temp_f22_4) + (temp_f20_5 * temp_f20_5));
-        temp_f4_3 = sp160[0] + ((temp_f24 / temp_f0_2) * 40.0f);
-        temp_f10 = sp160[1] + ((temp_f22_4 / temp_f0_2) * 40.0f);
-        temp_f6 = sp160[2] + ((temp_f20_5 / temp_f0_2) * 40.0f);
-        spF8[0] = temp_f4_3;
-        spF8[1] = temp_f10;
-        spF8[2] = temp_f6;
-        temp_f24_2 = temp_f4_3 - (*(f32 *)((u8 *)(camera) + 0x98));
-        temp_f22_5 = temp_f10 - (*(f32 *)((u8 *)(camera) + 0x9C));
-        temp_f20_6 = temp_f6 - (*(f32 *)((u8 *)(camera) + 0xA0));
-        if ((900.0f < ((temp_f24_2 * temp_f24_2) + (temp_f22_5 * temp_f22_5) + (temp_f20_6 * temp_f20_6))) || (((*(s32 *)((u8 *)(camera) + 0x94)) - (*(s32 *)((u8 *)(camera) + 0x90))) >= 0x1E)) {
-            effectSpawnKind26((Vec3f *) &spF8[0], value80137908Get());
-            (*(s32 *)((u8 *)(camera) + 0x90)) = (s32) (*(s32 *)((u8 *)(camera) + 0x94));
-            (*(f32 *)((u8 *)(camera) + 0x98)) = spF8[0];
-            (*(f32 *)((u8 *)(camera) + 0x9C)) = spF8[1];
-            (*(f32 *)((u8 *)(camera) + 0xA0)) = spF8[2];
-        }
-        var_v0 = (*(s32 *)((u8 *)(camera) + 0x94)) + 1;
-        (*(s32 *)((u8 *)(camera) + 0x94)) = var_v0;
-    }
-    return var_v0;
+    matrixTransformPoint(matrix, &offset[0], eye);
+    matrixTransformPoint(matrix, &offset[1], at);
+    camera->up.x = 0.0f;
+    camera->up.y = 1.0f;
+    camera->up.z = 0.0f;
+    camera->roll = 0;
+    matrixBuildLookAt(camera->view.matrix, camera->eye.x, camera->eye.y, camera->eye.z, camera->at.x, camera->at.y, camera->at.z,
+                      camera->up.x, camera->up.y, camera->up.z);
 }
-#else
-INCLUDE_ASM("span_1000", queryObjectInit);
-INCLUDE_ASM("span_1000", queryRayBlocked);
-INCLUDE_ASM("span_1000", cameraRebuildViewMatrix);
-#endif
+
+/* The answer of a thing that does not answer. */
+static const EffectReply noReply = {1, 0, 0, 0};
+
+/**
+ * Pull the eye of a camera in front of a wall that stands between it and what it follows.
+ * @param camera the camera
+ * @param target where the eye should be
+ * @param result where the eye goes
+ * @param start where the thing is
+ * @param fraction where the part of the way that is free goes
+ */
+void queryRayBlocked(AttachedCamera *camera, Vec3f *target, Vec3f *result, f32 *start, f32 *fraction) {
+    SegmentHit hit;
+    f32 end[2];
+    HitReport report;
+    EffectReply reply;
+    s32 blocked = 0;
+
+    end[1] = target->x;
+    end[0] = target->z;
+    if (spatialRayCast(start, end, 1, &hit, -1)) {
+        if ((u32)hit.object < 4) {
+            blocked = 1;
+        } else {
+            reply = noReply;
+            if (D_802C3804[((QueryResult *)hit.object)->kind].callback) {
+                D_802C3804[((QueryResult *)hit.object)->kind].callback((QueryResult *)hit.object, (QueryObject *)camera, 0, &report, &reply);
+            }
+            if (reply.code == 0) {
+                blocked = 1;
+            }
+        }
+    }
+    if (blocked) {
+        result->x = hit.x;
+        result->z = hit.z;
+        if (ABS(target->x - start[1]) > ABS(target->z - start[0])) {
+            *fraction = (hit.x - start[1]) / (target->x - start[1]);
+        } else {
+            *fraction = (hit.z - start[0]) / (target->z - start[0]);
+        }
+        result->y = (target->y - 50.0f) * *fraction + 50.0f;
+    } else {
+        *result = *target;
+        *fraction = 1.0f;
+    }
+}
+
+/**
+ * Move a camera with the thing it follows and build its view: it blends to a new place, stays in front of walls and
+ * spins when its unit teleports.
+ * @param camera the camera
+ */
+void cameraRebuildViewMatrix(AttachedCamera *camera) {
+    AnchorFrame frame;
+    f32 matrix[4][4];
+    Vec3f offset;
+    Vec3f target;
+    Vec3f eyeNow;
+    Vec3f eyeBefore;
+    Vec3f atNow;
+    Vec3f atBefore;
+    Vec3f wanted;
+    f32 from[2];
+    Vec3f upright = {0.0f, 1.0f, 0.0f};
+    Vec3f point;
+    Vec3f previousTarget;
+    f32 fraction;
+    Vec3f *eye = &camera->eye;
+    Vec3f *at = &camera->at;
+    Vec3f *up = &camera->up;
+    s32 tick;
+
+    camera->fraction += 0.05f;
+    if (camera->fraction > 1.0f) {
+        camera->fraction = 1.0f;
+    }
+    offset.x = camera->eyeOffset->x * camera->fraction;
+    offset.y = (camera->eyeOffset->y - 50.0f) * camera->fraction + 50.0f;
+    offset.z = camera->eyeOffset->z * camera->fraction;
+    target = camera->eyeOffset[1];
+    matrixIdentity(matrix);
+    frame.request = camera->anchorArg;
+    frame.frame = 0;
+    if (D_802C3804[camera->anchor->kind].callback) {
+        D_802C3804[camera->anchor->kind].callback((QueryResult *)camera->anchor, (QueryObject *)camera, 1, &frame, matrix);
+    }
+    if (camera->anchorArg == 3) {
+        matrixViewFromModel(matrix, camera->view.matrix, (f32 *)eye, (f32 *)at);
+    } else {
+        if (camera->blend == 64) {
+            matrixTransformPoint(matrix, &offset, &wanted);
+            matrixTransformPoint(matrix, &target, at);
+        } else {
+            point.x = camera->previousOffset->x * camera->fraction;
+            point.y = (camera->previousOffset->y - 50.0f) * camera->fraction + 50.0f;
+            point.z = camera->previousOffset->z * camera->fraction;
+            previousTarget = camera->previousOffset[1];
+            matrixTransformPoint(matrix, &offset, &eyeNow);
+            matrixTransformPoint(matrix, &target, &atNow);
+            matrixTransformPoint(matrix, &point, &eyeBefore);
+            matrixTransformPoint(matrix, &previousTarget, &atBefore);
+            wanted.x = eyeBefore.x + (eyeNow.x - eyeBefore.x) * camera->blend / 64.0f;
+            wanted.y = eyeBefore.y + (eyeNow.y - eyeBefore.y) * camera->blend / 64.0f;
+            wanted.z = eyeBefore.z + (eyeNow.z - eyeBefore.z) * camera->blend / 64.0f;
+            camera->at.x = atBefore.x + (atNow.x - atBefore.x) * camera->blend / 64.0f;
+            camera->at.y = atBefore.y + (atNow.y - atBefore.y) * camera->blend / 64.0f;
+            camera->at.z = atBefore.z + (atNow.z - atBefore.z) * camera->blend / 64.0f;
+            camera->blend += 4;
+            if (camera->blend > 64) {
+                camera->blend = 64;
+            }
+        }
+        from[1] = matrix[3][0];
+        from[0] = matrix[3][2];
+        queryRayBlocked(camera, &wanted, eye, from, &fraction);
+        camera->fraction *= fraction;
+        eye->x = from[1] + (eye->x - from[1]) * 0.8f;
+        eye->z = from[0] + (eye->z - from[0]) * 0.8f;
+        if (D_auto_8013576B) {
+            f32 dx, dz, distance;
+            s32 angle;
+
+            dx = at->x - eye->x;
+            dz = at->z - eye->z;
+            distance = sqrtf(dx * dx + dz * dz);
+            dx /= distance;
+            dz /= distance;
+            if (dx < 0.0f) {
+                angle = -angleFromRadiansLookup(dz);
+            } else {
+                angle = angleFromRadiansLookup(dz);
+            }
+            up->x = -dz * angleSin((u16)(camera->roll + angle));
+            up->z = dx * angleSin((u16)(camera->roll + angle));
+            up->y = angleCos((u16)(camera->roll + angle));
+            camera->roll += 0x400;
+        } else if (camera->anchor->kind == 0 && (tick = ((EffectContact *)camera->anchor)->unit->teleportTick) != 0) {
+            f32 dx, dz, distance;
+            s32 angle;
+
+            dx = at->x - eye->x;
+            dz = at->z - eye->z;
+            angle = (D_801B4AA0 - tick) * 0xFFFF / 30;
+            distance = sqrtf(dx * dx + dz * dz);
+            dz /= distance;
+            dx /= distance;
+            up->x = -dz * angleSin((u16)angle);
+            up->z = dx * angleSin((u16)angle);
+            up->y = angleCos((u16)angle);
+        } else {
+            matrixRotateVectorArray(matrix, (f32 *)&upright, (f32 *)up);
+        }
+        matrixBuildLookAt(camera->view.matrix, eye->x, eye->y, eye->z, at->x, at->y, at->z, up->x, up->y, up->z);
+    }
+    if (camera->floor != -1) {
+        f32 view[4][4];
+        f32 viewEye[3];
+        f32 viewAt[3];
+        f32 dx, dy, dz, distance;
+
+        frame.request = camera->anchorArg;
+        frame.frame = 15;
+        if (D_802C3804[camera->anchor->kind].callback) {
+            D_802C3804[camera->anchor->kind].callback((QueryResult *)camera->anchor, (QueryObject *)camera, 1, &frame, matrix);
+        }
+        matrixViewFromModel(matrix, view, viewEye, viewAt);
+        dx = viewAt[0] - viewEye[0];
+        dy = viewAt[1] - viewEye[1];
+        dz = viewAt[2] - viewEye[2];
+        distance = sqrtf(dx * dx + dy * dy + dz * dz);
+        point.x = viewEye[0] + dx / distance * 40.0f;
+        point.y = viewEye[1] + dy / distance * 40.0f;
+        point.z = viewEye[2] + dz / distance * 40.0f;
+        dx = point.x - camera->motion.x;
+        dy = point.y - camera->motion.y;
+        dz = point.z - camera->motion.z;
+        if (dx * dx + dy * dy + dz * dz > 900.0f || camera->count - camera->floor >= 30) {
+            effectSpawnKind26(&point, value80137908Get());
+            camera->floor = camera->count;
+            camera->motion.x = point.x;
+            camera->motion.y = point.y;
+            camera->motion.z = point.z;
+        }
+        camera->count++;
+    }
+}
 #include "game/sys_80076000.h"
 
-s32 cameraSetAnchor(AttachedCamera *camera, EffectHeader *anchor) {
+void cameraSetAnchor(AttachedCamera *camera, EffectHeader *anchor) {
     camera->anchor = anchor;
-    return cameraRebuildViewMatrix(camera);
+    cameraRebuildViewMatrix(camera);
 }
 #include "game/sys_80076000.h"
 #include "shared/bt_camera.h"
@@ -324,7 +278,7 @@ void planePointFromBasis(AttachedCamera *arg0, Vec3f *arg1, f32 arg2, f32 arg3, 
     (arg4->z) = (f32) ((arg1->z) + (arg2 * (arg0->view.matrix[2][0])) + (arg3 * (arg0->view.matrix[2][1])));
 }
 void cameraSetLookAt(AttachedCamera *camera, f32 eyeX, f32 eyeY, f32 eyeZ, f32 atX, f32 atY, f32 atZ) {
-    matrixBuildLookAt(camera->view.matrix, eyeX, eyeY, eyeZ, atX, atY, atZ, 0.0f, D_800710B4, 0.0f);
+    matrixBuildLookAt(camera->view.matrix, eyeX, eyeY, eyeZ, atX, atY, atZ, 0.0f, 1.0f, 0.0f);
     camera->view.fixed = 0;
     camera->eye.x = eyeX;
     camera->eye.y = eyeY;
@@ -454,7 +408,7 @@ void queryObjectUpdateByKind(QueryObject *arg0, s32 *arg1) {
                 if ((u32)hit.object < 4) {
                     blocked = 1;
                 } else {
-                    reply = *(EffectReply *)D_80071074;
+                    reply = noReply;
                     report.position.y = 0;
                     report.position.x = hit.x;
                     report.position.z = hit.z;
