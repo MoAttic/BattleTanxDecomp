@@ -15,9 +15,6 @@ INCLUDE_DATA("span_1000", D_8010CB5C);
 #include "game/object_calls.h"
 #include "game/overlay_drawing.h"
 
-/* A phase that runs from 0 to 127 and back again. */
-#define PHASE_WAVE(phase) (((phase) ^ ((s8)(phase) >> 31)) & 0x7F)
-
 /* Put one corner of a side at its place around the effect. The point is the corner of a box of size one. */
 #define PLACE_CORNER(corner, point) \
     (corner).x = position->x + width * (point)->x; \

@@ -4,6 +4,9 @@
 #include <ultra64.h>
 #include "game/mapped_calls.h"
 
+/* A phase that runs from 0 to 127 and back again. */
+#define PHASE_WAVE(phase) (((phase) ^ ((s8)(phase) >> 31)) & 0x7F)
+
 extern f32 D_80074F88;
 extern f32 D_80074FCC;
 extern u8 D_80141120[4];
@@ -35,17 +38,11 @@ extern s32 D_auto_80142C68[3][4];
 extern u8 D_auto_80142CB4[4];
 extern u8 D_auto_80142CB8[4];
 extern u8 D_auto_80142CBC[4];
-extern f32 D_80075590;
-extern u8 D_80142CD4;
-extern s32 D_80142CD8;
-extern f32 D_auto_80075594;
-extern f32 D_auto_80075598;
-extern f32 D_auto_8007559C;
-extern u8 D_auto_80142CD5;
-extern u8 D_auto_80142CD6;
-extern s32 D_auto_80142CDC;
-extern s32 D_auto_80142CE0;
-extern s32 D_auto_80142CE4;
+extern u8 D_80142CD4[4];
+extern u8 D_80142CD8[4];
+extern u8 D_auto_80142CDC[4];
+extern u8 D_auto_80142CE0[4];
+extern u8 D_auto_80142CE4[4];
 
 void frameSetVertexColor(const u8 *);
 void planePointFromBasis(void *, void *, f32, f32, void *);

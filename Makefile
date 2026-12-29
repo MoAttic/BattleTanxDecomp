@@ -288,9 +288,6 @@ FILE.src/sdk/libultra/code_8011e3f0_8011e564.c := ido_7_1
 FILE.src/sdk/libultra/code_8011e3f0_8011e60c.c := ido_7_1
 CFLAGS.src/sdk/libultra/code_8011e3f0_8011e60c.c := -O3
 OMIT.src/sdk/libultra/code_8011e3f0_8011e60c.c := -O2
-FILE.src/sdk/libultra/code_8011eb90.c := ido_7_1
-FILE.src/sdk/libultra/code_8011ebb8.c := ido_7_1
-FILE.src/sdk/libultra/code_8011eca4.c := ido_7_1
 FILE.src/sdk/libultra/code_8011f7f0.c := ido_7_1
 FILE.src/sdk/libultra/code_80120360.c := ido_7_1
 FILE.src/sdk/libultra/code_801207b0.c := ido_7_1
@@ -598,6 +595,12 @@ FILE.src/sdk/libultra/voice_allocate.c := ido_5_3
 FILE.src/sdk/libultra/voice_pool.c := ido_5_3
 CFLAGS.src/sdk/libultra/voice_pool.c := -O3
 OMIT.src/sdk/libultra/voice_pool.c := -O2
+FILE.src/sdk/libultra/code_801121e0.c := ido_5_3
+CFLAGS.src/sdk/libultra/code_801121e0.c := -O1
+OMIT.src/sdk/libultra/code_801121e0.c := -O2
+FILE.src/sdk/libultra/code_8011eb90.c := ido_7_1
+FILE.src/sdk/libultra/code_8011ebb8.c := ido_7_1
+FILE.src/sdk/libultra/code_8011eca4.c := ido_7_1
 tools/abumas/.stamp:
 	$(Q)mkdir -p tools/abumas && curl -fsSL https://github.com/MoAttic/AbuMasN64/releases/download/v0.5.0/abumas-v0.5.0-linux-x86_64.tar.gz -o tools/abumas.tar.gz && echo 'ae0b8f048edcb904f58f820522c71d68782d10f5744fcb5f4021d6c8cac95954  tools/abumas.tar.gz' | sha256sum -c - >/dev/null && tar -xzf tools/abumas.tar.gz -C tools/abumas --strip-components=1 abumas-v0.5.0-linux-x86_64/abumas && rm -f tools/abumas.tar.gz && cd tools/abumas && printf '%s\n' '3753bff597e135907429ad7629594ba6729d8d38fedc092857d64aab6d6111ea  abumas' | sha256sum -c - >/dev/null && touch .stamp
 

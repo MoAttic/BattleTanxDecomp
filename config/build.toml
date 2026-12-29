@@ -59,12 +59,6 @@ toolchain = "ido-7.1"
 [file."src/sdk/libultra/code_8011c300.c"]
 toolchain = "ido-7.1"
 
-[file."src/sdk/libultra/code_8011ebb8.c"]
-toolchain = "ido-7.1"
-
-[file."src/sdk/libultra/code_8011eca4.c"]
-toolchain = "ido-7.1"
-
 [file."src/sdk/libultra/code_8011f7f0.c"]
 toolchain = "ido-7.1"
 
@@ -286,9 +280,6 @@ omit = ["-O2"]
 toolchain = "ido-7.1"
 
 [file."src/sdk/libultra/code_8011d0d0_8011d180.c"]
-toolchain = "ido-7.1"
-
-[file."src/sdk/libultra/code_8011eb90.c"]
 toolchain = "ido-7.1"
 
 [file."src/sdk/libultra/audio_save_stereo.c"]
@@ -963,3 +954,17 @@ toolchain = "ido-5.3"
 toolchain = "ido-5.3"
 cflags = ["-O3"]
 omit = ["-O2"]
+
+[file."src/sdk/libultra/code_801121e0.c"]
+toolchain = "ido-5.3"
+cflags = ["-O1"]
+omit = ["-O2"]
+
+[file."src/sdk/libultra/code_8011eb90.c"]
+toolchain = "ido-7.1"
+
+[file."src/sdk/libultra/code_8011ebb8.c"]
+toolchain = "ido-7.1"
+
+[file."src/sdk/libultra/code_8011eca4.c"]
+toolchain = "ido-7.1"

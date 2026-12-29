@@ -44,7 +44,6 @@ extern s32 frameListsIsFull(void);
 extern void effectDrawOverlayDisc(EffectKind2B *obj);
 extern void effectDrawOverlayQuad(EffectKind2B *obj);
 extern void effectKind2DDrawLineTextured(EffectKind2D *line, f32 *pos);
-extern f32 D_800755A0;
 extern s32 sceneLoadGroupRefCounted(ResourceBank *bank, s32 group, s32 hold);
 extern s32 modelCacheAddModel(ResourceBank *bank, s32 index, s32 hold);
 extern s32 unitUpdateSpatialBox(CombatUnit *unit, f32 x, f32 z, u16 heading);

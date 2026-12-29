@@ -77,7 +77,7 @@ void effectUpdateKind2DFrames(EffectKind2D *effect) {
 }
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
-void quadCornersKind2D(EffectKind2D *quad, f32 *center, f32 corners[4][3]) {
+inline void quadCornersKind2D(EffectKind2D *quad, f32 *center, f32 corners[4][3]) {
     u16 angle = quad->angle;
     f32 cosValue = angleCos(angle);
     f32 dz = quad->halfWidth * -angleSin(angle);
@@ -95,215 +95,110 @@ void quadCornersKind2D(EffectKind2D *quad, f32 *center, f32 corners[4][3]) {
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "shared/bt_span_1000_code_8008011c.h"
-#ifdef NON_MATCHING
 #include "game/overlay_drawing.h"
+#include "shared/bt_player.h"
 
-void effectKind2DDrawLineTextured(EffectKind2D *line, f32 *pos) {
-    f32 sp10;
-    f32 sp14;
-    f32 sp18;
-    f32 sp1C;
-    f32 sp20;
-    f32 sp24;
-    f32 sp28;
-    f32 sp2C;
-    f32 sp30;
-    f32 sp34;
-    f32 sp38;
-    f32 sp3C;
-    u8 sp40[4];
-    u8 sp48[4];
-    f32 sp50;
-    f32 sp54;
-    f32 sp58;
-    AttachedCamera *temp_s1;
-    AttachedCamera *temp_s1_2;
-    PlayerRecord *temp_v0_2;
-    PlayerRecord *temp_v0_3;
-    ViewMatrix *var_fp;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f10;
-    f32 temp_f10_2;
-    f32 temp_f12;
-    f32 temp_f12_2;
-    f32 temp_f14;
-    f32 temp_f14_2;
-    f32 temp_f20;
-    f32 temp_f20_2;
-    f32 temp_f20_3;
-    f32 temp_f20_4;
-    f32 temp_f24;
-    f32 temp_f24_2;
-    f32 temp_f26;
-    f32 temp_f28;
-    f32 temp_f2;
-    f32 temp_f2_2;
-    f32 temp_f2_3;
-    f32 temp_f2_4;
-    f32 temp_f4;
-    f32 temp_f4_2;
-    f32 temp_f6;
-    f32 temp_f6_2;
-    f32 temp_f6_3;
-    f32 temp_f6_4;
-    f32 temp_f8;
-    f32 temp_f8_2;
-    f32 temp_f8_3;
-    f32 temp_f8_4;
-    s32 temp_s5;
-    s32 var_s2;
-    s32 var_s2_2;
-    s32 var_s3;
-    s32 var_s3_2;
-    u16 temp_s0;
-    u16 temp_s0_2;
-    u16 var_s7;
-    u8 temp_v0;
-    u8 temp_v1;
-    u8 temp_v1_2;
+/**
+ * Draw a rectangle with the texture that is loaded.
+ * @param corners its four corners
+ * @param low the start of the texture
+ * @param high its end
+ */
+static inline void frameEmitTexturedQuad(f32 corners[4][3], f32 low, f32 high) {
+    frameBeginVertexBatch();
+    frameSetViewportScale(low, high);
+    frameAddVertexXYZ(corners[0][0], corners[0][1], corners[0][2]);
+    frameSetViewportScale(high, high);
+    frameAddVertexXYZ(corners[1][0], corners[1][1], corners[1][2]);
+    frameSetViewportScale(high, low);
+    frameAddVertexXYZ(corners[2][0], corners[2][1], corners[2][2]);
+    frameSetViewportScale(low, low);
+    frameAddVertexXYZ(corners[3][0], corners[3][1], corners[3][2]);
+    frameEmitVertexLoadOverlay();
+    frameEmitTriangleOverlay(0, 1, 2);
+    frameEmitTriangleOverlay(0, 2, 3);
+}
 
-    temp_v1 = (*(u8 *)((u8 *)(line) + 0x34));
-    temp_f20 = D_80075590;
-    colorLerpRgba(sp40, &D_80142CD8, &D_auto_80142CDC, (f32) ((temp_v1 ^ ((s32) (temp_v1 << 0x18) >> 0x1F)) & 0x7F) / temp_f20);
-    temp_v1_2 = (*(u8 *)((u8 *)(line) + 0x35));
-    colorLerpRgba(sp48, &D_auto_80142CE0, &D_auto_80142CE4, (f32) ((temp_v1_2 ^ ((s32) (temp_v1_2 << 0x18) >> 0x1F)) & 0x7F) / temp_f20);
-    frameSetVertexColor(sp48);
-    frameSetOverlayEnvColor(sp40);
-    temp_v0 = (*(u8 *)((u8 *)(line) + 0x33));
-    D_auto_80142CD6 = temp_v0;
-    D_auto_80142CD5 = temp_v0;
-    D_80142CD4 = temp_v0;
-    frameOverlaySetPrimColor(&D_80142CD4);
+/**
+ * Draw one panel of a glowing line for each view: two layers of light, then its picture.
+ * @param line the line
+ * @param center the middle of the panel
+ */
+void effectKind2DDrawLineTextured(EffectKind2D *line, f32 *center) {
+    f32 corners[4][3];
+    u8 envColor[4];
+    u8 primColor[4];
+    f32 point[3];
+    AttachedCamera *camera;
+    PlayerRecord *player;
+    u16 perspNorm;
+    ViewMatrix *projection;
+    f32 cosine;
+    f32 sine;
+    f32 depthX;
+    f32 depthZ;
+    f32 low;
+    f32 high;
+    s32 views;
+    s32 i;
+    s32 pass;
+    u8 phase;
+
+    phase = line->envPhase;
+    colorLerpRgba(envColor, D_80142CD8, D_auto_80142CDC, PHASE_WAVE(phase) / 127.0f);
+    phase = line->primPhase;
+    colorLerpRgba(primColor, D_auto_80142CE0, D_auto_80142CE4, PHASE_WAVE(phase) / 127.0f);
+    frameSetVertexColor(primColor);
+    frameSetOverlayEnvColor(envColor);
+    D_80142CD4[0] = D_80142CD4[1] = D_80142CD4[2] = line->glow;
+    frameOverlaySetPrimColor(D_80142CD4);
     menuAppendBackgroundList(4);
     textureLoadBlockFromTable(1, 0);
     gfxAppendSlotMatrixList1(2);
-    var_s7 = 0;
-    temp_s5 = gameModeGet();
-    temp_f20_2 = angleCos((u32) line->angle);
-    temp_f28 = temp_f20_2 * D_auto_80075594;
-    var_fp = NULL;
-    temp_f24 = D_auto_80075598;
-    var_s3 = 0;
-    temp_f26 = angleSin((u32) line->angle) * D_auto_80075594;
-    do {
-        temp_f2 = (f32) var_s3;
-        sp50 = (*(f32 *)((u8 *)(pos) + 0)) + (temp_f26 * temp_f2);
-        sp58 = (*(f32 *)((u8 *)(pos) + 8)) + (temp_f28 * temp_f2);
-        sp54 = (*(f32 *)((u8 *)(pos) + 4));
-        temp_s0 = line->angle;
-        temp_f20_3 = angleCos((u32) temp_s0);
-        temp_f8 = line->halfWidth;
-        temp_f6 = (*(f32 *)((u8 *)(line) + 0x2C));
-        temp_f0 = temp_f8 * -angleSin((u32) temp_s0);
-        temp_f12 = sp54 - temp_f6;
-        temp_f2_2 = sp54 + temp_f6;
-        temp_f8_2 = temp_f8 * temp_f20_3;
-        temp_f14 = sp58 + temp_f0;
-        temp_f6_2 = sp50 + temp_f8_2;
-        var_s2 = 0;
-        sp20 = temp_f12;
-        temp_f10 = sp58 - temp_f0;
-        sp14 = temp_f12;
-        sp38 = temp_f2_2;
-        sp2C = temp_f2_2;
-        temp_f4 = sp50 - temp_f8_2;
-        sp3C = temp_f14;
-        sp18 = temp_f14;
-        sp34 = temp_f6_2;
-        sp10 = temp_f6_2;
-        sp30 = temp_f10;
-        sp24 = temp_f10;
-        sp28 = temp_f4;
-        sp1C = temp_f4;
-        if (temp_s5 > 0) {
-            do {
-                temp_v0_2 = playerGetRecord(var_s2 & 0xFFFF);
-                temp_s1 = playerGetCamera(temp_v0_2);
-                var_fp = &temp_v0_2->matrix;
-                var_s7 = (*(u16 *)((u8 *)(temp_v0_2) + 0xFC));
-                frameCallList1(playerGetValue0F4(temp_v0_2));
-                frameLoadProjectionOverlay(var_fp, var_s7);
-                matrixAppendCachedList1Alt(&temp_s1->view, 1);
-                var_s2 += 1;
-                frameBeginVertexBatch();
-                frameSetViewportScale(0.0f, temp_f24);
-                frameAddVertexXYZ(sp10, sp14, sp18);
-                frameSetViewportScale(temp_f24, temp_f24);
-                frameAddVertexXYZ(sp1C, sp20, sp24);
-                frameSetViewportScale(temp_f24, 0.0f);
-                frameAddVertexXYZ(sp28, sp2C, sp30);
-                frameSetViewportScale(0.0f, 0.0f);
-                frameAddVertexXYZ(sp34, sp38, sp3C);
-                frameEmitVertexLoadOverlay();
-                frameEmitTriangleOverlay(0, 1, 2);
-                frameEmitTriangleOverlay(0, 2, 3);
-            } while (var_s2 < temp_s5);
+    perspNorm = 0;
+    views = gameModeGet();
+    cosine = angleCos(line->angle);
+    sine = angleSin(line->angle);
+    depthZ = cosine * 4.0f;
+    depthX = sine * 4.0f;
+    projection = NULL;
+    high = 1.0f;
+    low = 0.0f;
+    for (pass = 0; pass < 2; pass++) {
+        point[0] = center[0] + depthX * pass;
+        point[2] = center[2] + depthZ * pass;
+        point[1] = center[1];
+        quadCornersKind2D(line, point, corners);
+        for (i = 0; i < views; i++) {
+            player = playerGetRecord(i);
+            camera = playerGetCamera(player);
+            projection = &player->matrix;
+            perspNorm = player->perspNorm;
+            frameCallList1((void *)playerGetValue0F4(player));
+            frameLoadProjectionOverlay(projection, perspNorm);
+            matrixAppendCachedList1Alt(&camera->view, 1);
+            frameEmitTexturedQuad(corners, low, high);
         }
-        var_s3 += 1;
-    } while (var_s3 < 2);
+    }
     menuAppendBackgroundList(3);
-    temp_f24_2 = D_auto_8007559C;
-    var_s3_2 = 0;
-    textureLoadTileFromTable(0U, (u16) (*(u8 *)((u8 *)(line) + 0x30)), 1);
-    do {
-        temp_f2_3 = (f32) var_s3_2;
-        sp50 = (*(f32 *)((u8 *)(pos) + 0)) + (temp_f26 * temp_f2_3);
-        sp58 = (*(f32 *)((u8 *)(pos) + 8)) + (temp_f28 * temp_f2_3);
-        sp54 = (*(f32 *)((u8 *)(pos) + 4));
-        temp_s0_2 = line->angle;
-        temp_f20_4 = angleCos((u32) temp_s0_2);
-        temp_f8_3 = line->halfWidth;
-        temp_f6_3 = (*(f32 *)((u8 *)(line) + 0x2C));
-        temp_f0_2 = temp_f8_3 * -angleSin((u32) temp_s0_2);
-        temp_f12_2 = sp54 - temp_f6_3;
-        temp_f2_4 = sp54 + temp_f6_3;
-        temp_f8_4 = temp_f8_3 * temp_f20_4;
-        temp_f14_2 = sp58 + temp_f0_2;
-        temp_f6_4 = sp50 + temp_f8_4;
-        var_s2_2 = 0;
-        sp20 = temp_f12_2;
-        temp_f10_2 = sp58 - temp_f0_2;
-        sp14 = temp_f12_2;
-        sp38 = temp_f2_4;
-        sp2C = temp_f2_4;
-        temp_f4_2 = sp50 - temp_f8_4;
-        sp3C = temp_f14_2;
-        sp18 = temp_f14_2;
-        sp34 = temp_f6_4;
-        sp10 = temp_f6_4;
-        sp30 = temp_f10_2;
-        sp24 = temp_f10_2;
-        sp28 = temp_f4_2;
-        sp1C = temp_f4_2;
-        if (temp_s5 > 0) {
-            do {
-                temp_v0_3 = playerGetRecord(var_s2_2 & 0xFFFF);
-                temp_s1_2 = playerGetCamera(temp_v0_3);
-                frameCallList1(playerGetValue0F4(temp_v0_3));
-                frameLoadProjectionOverlay(var_fp, var_s7 & 0xFFFF);
-                matrixAppendCachedList1Alt(&temp_s1_2->view, 1);
-                var_s2_2 += 1;
-                frameBeginVertexBatch();
-                frameSetViewportScale(0.0f, temp_f24_2);
-                frameAddVertexXYZ(sp10, sp14, sp18);
-                frameSetViewportScale(temp_f24_2, temp_f24_2);
-                frameAddVertexXYZ(sp1C, sp20, sp24);
-                frameSetViewportScale(temp_f24_2, 0.0f);
-                frameAddVertexXYZ(sp28, sp2C, sp30);
-                frameSetViewportScale(0.0f, 0.0f);
-                frameAddVertexXYZ(sp34, sp38, sp3C);
-                frameEmitVertexLoadOverlay();
-                frameEmitTriangleOverlay(0, 1, 2);
-                frameEmitTriangleOverlay(0, 2, 3);
-            } while (var_s2_2 < temp_s5);
+    textureLoadTileFromTable(0, line->frame, 1);
+    high = 1.0f;
+    low = 0.0f;
+    for (pass = 0; pass < 2; pass++) {
+        point[0] = center[0] + depthX * pass;
+        point[2] = center[2] + depthZ * pass;
+        point[1] = center[1];
+        quadCornersKind2D(line, point, corners);
+        for (i = 0; i < views; i++) {
+            player = playerGetRecord(i);
+            camera = playerGetCamera(player);
+            frameCallList1((void *)playerGetValue0F4(player));
+            frameLoadProjectionOverlay(projection, perspNorm);
+            matrixAppendCachedList1Alt(&camera->view, 1);
+            frameEmitTexturedQuad(corners, low, high);
         }
-        var_s3_2 += 1;
-    } while (var_s3_2 < 2);
+    }
 }
-#else
-INCLUDE_ASM("span_1000", effectKind2DDrawLineTextured);
-#endif
 void effectKind2DDrawLine(EffectKind2D *line) {
     f32 pos[3];
     f32 c;
@@ -319,8 +214,8 @@ void effectKind2DDrawLine(EffectKind2D *line) {
     step = line->halfWidth + line->halfWidth;
     dz = step * -s;
     dx = step * c;
-    pos[2] = line->position.z - dz * line->panelCount / D_800755A0;
-    pos[0] = line->position.x - dx * line->panelCount / D_800755A0;
+    pos[2] = line->position.z - dz * line->panelCount / 2.0f;
+    pos[0] = line->position.x - dx * line->panelCount / 2.0f;
     pos[1] = line->position.y;
     for (; i < line->panelCount; i++) {
         effectKind2DDrawLineTextured(line, pos);
@@ -328,139 +223,5 @@ void effectKind2DDrawLine(EffectKind2D *line) {
         pos[0] += dx;
     }
 }
-typedef struct EffectKind1C {
-    EffectHeader header;
-    s8 state;
-    u8 index;
-    s32 kind;
-    s16 duration;
-    s32 elapsed;
-    f32 x, z;
-    u16 angle;
-    void *owner;
-    s32 serial;
-    u8 variant;
-    s8 mode;
-} EffectKind1C;
 
-s32 effectSpawnKind1C(void *owner, s32 packed, f32 x, f32 z, u16 angle, u8 value) {
-    s32 scale;
-    u16 flags = packed;
-    u32 bits;
-    u8 *counts;
-    EffectKind1C *effect;
-
-    scale = 30;
-    effect = effectAllocate(1, 0x1C, 0x34);
-    if (!effect) {
-        return -1;
-    }
-    if (D_80134E64 == 0) {
-        scale = 45;
-    }
-    bits = flags;
-    effect->kind = (bits >> 2) & 3;
-    effect->state = 0;
-    effect->index = flags & 3;
-    effect->elapsed = 0;
-    effect->owner = owner;
-    effect->duration = scale * ((bits >> 4) & 0xFF);
-    if (owner) {
-        effect->serial = ((s32 *)owner)[1];
-    }
-    effect->x = x;
-    effect->z = z;
-    effect->angle = angle;
-    effect->variant = value;
-    effect->mode = (bits >> 12) & 3;
-    counts = (u8 *)sceneGet() + effect->index;
-    counts[0x560]++;
-    return 0;
-}
-
-#include "game/vehicle_data.h"
-s32 spatialQueryBox(AreaBox *, s32, u32 *, s32 *);
-
-/**
- * Send a unit out of a spawn point when its delay is over and nothing stands on it.
- * @param effect the spawn point
- * @param state where the new state of the effect goes |
- */
-void effectKind1CUpdate(SpawnPointEffect *effect, s32 *state) {
-    QueryResult *hits[16];
-    AreaBox box;
-    s32 count;
-    PlayerRecord *player = playerGetRecord(effect->player);
-    s32 kind;
-    s32 i;
-
-    if (effect->building != NULL) {
-        if (effect->building->header.serial != effect->buildingSerial) {
-            *state = 2;
-            return;
-        }
-        if (effect->building->step) {
-            playerShowTimedMessage(playerGetRecord(0), 0x22, 3.0f);
-            *state = 2;
-            return;
-        }
-    }
-    if ((effect->role == 0x45 || effect->variant == 1) && !(player->progressFlags & 1)) {
-        return;
-    }
-    if (effect->lastTick + effect->delay < D_801B4AA8 && (randomNext() & 0xF) == 0) {
-        kind = 0;
-        if ((u8)countdownIsActive(player)) {
-            switch ((u32)effect->unitKind) {
-            case 0:
-                kind = 0;
-                break;
-            case 1:
-                kind = 1;
-                break;
-            case 3:
-                switch (randomNext() & 1) {
-                case 1:
-                    kind = 2;
-                    break;
-                case 0:
-                    break;
-                }
-            case 2:
-                kind = 2;
-                break;
-            }
-            areaBoxInitForShape(effect->spot.x, effect->spot.z, effect->spot.heading + 0x200, kind, &box, 1.0f);
-            if ((u8)spatialQueryBox((struct QueryBox *)&box, 16, hits, &count)) {
-                for (i = 0; i < count; i++) {
-                    if ((u32)hits[i] >= 4) {
-                        switch (hits[i]->kind) {
-                        case 26:
-                            if (D_802C3804[hits[i]->kind].callback) {
-                                D_802C3804[hits[i]->kind].callback(hits[i], (QueryObject *)effect, 4, NULL, NULL);
-                            }
-                            break;
-                        case 5:
-                            if (hits[i] != (QueryResult *)effect->building) {
-                                return;
-                            }
-                            break;
-                        default:
-                            return;
-                        }
-                    }
-                }
-            }
-            for (i = 0; i < 5; i++) {
-                if (!((CombatUnit *)unitGetRecord(player->unitIds[i]))->visible) {
-                    unitSpawnDeathEffect(player->unitIds[i], effect->player, &effect->spot, kind, effect->role, 0, 1);
-                    effect->lastTick = D_801B4AA8;
-                    countdownTick(player);
-                    return;
-                }
-            }
-        }
-    }
-}
-INCLUDE_DATA("span_1000", D_800755B4);
-INCLUDE_DATA("span_1000", D_8010D844);
+INCLUDE_DATA("span_1000", D_800755A4);
