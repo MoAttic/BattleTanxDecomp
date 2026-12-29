@@ -1,5 +1,4 @@
 #include "include_asm.h"
-
 #include "game/sys_80076000.h"
 #include <PR/abi.h>
 #include "shared/bt_menu_render.h"
@@ -7,6 +6,17 @@
 #include "shared/bt_span_1000_code_800f29f0.h"
 #include "shared/bt_externs.h"
 #include <ultra64.h>
+
+void gameTimersInit(void)
+{
+    u64 now;
+    now = osGetTime();
+    D_801257A8 = now;
+    D_801257A0 = now;
+    D_801B4AC8 = now;
+    D_801B4AA8 = 0;
+    D_801257B0 = 1.0f;
+}
 
 void frameTimingUpdate(void) {
     u64 now;
@@ -43,27 +53,21 @@ void frameTimingUpdate(void) {
     D_801B4AA8 = (u32) ((D_801257A0 - D_801B4AC8) * 1000000ULL / D_80145DA0 * 30ULL / 1000000ULL);
 }
 
-              /* size 0x0 */
-
-
 s32 gameGetTick(void) {
     return D_801B4AA8;
 }
 
 s32 gameSecondsToTicks(f32 arg0) {
-    return (s32) (arg0 * D_800710FC);
+    return (s32) (arg0 * 30.0f);
 }
 
-INCLUDE_RODATA("span_1000", D_800710FC);
-INCLUDE_RODATA("span_1000", D_80071100);
-INCLUDE_DATA("span_1000", D_80071104);
 #include "game/sys_80076000.h"
 
 f32 rangeFraction(s32 *r, s32 value) {
     s32 len = r[1] - r[0];
     value -= r[0];
-    if (value >= len) return D_80071100;
-    if (len <= 0) return D_80071100;
+    if (value >= len) return 1.0f;
+    if (len <= 0) return 1.0f;
     if (value < 0) return 0.0f;
     return (f32)value / (f32)len;
 }
@@ -87,7 +91,6 @@ u64 value801257A0Get(void) {
 #include "game/world_data.h"
 #include "shared/bt_player.h"
 #include "shared/bt_span_1000_code_800a27d0.h"
-#ifdef NON_MATCHING
 /**
  * Play the stages of the campaign one after the other, from the asked one until the player loses.
  * @param stage the first stage
@@ -278,6 +281,7 @@ void gameRunScoreRampStage(StageRecord *state, StageResult *results) {
     f32 speed[4], rate[4], offense[4], defense[4];
     f32 base;
     s32 reserves;
+    s32 start;
     u8 group;
     s32 i;
 
@@ -291,14 +295,14 @@ void gameRunScoreRampStage(StageRecord *state, StageResult *results) {
             offense[i] = state->layers[group][i].offense;
             defense[i] = state->layers[group][i].defense;
         }
-        reserves = (s16)state->reserves;
+        start = (s16)state->reserves;
         D_8012578C = 10;
         D_auto_801B4AD4 = 1;
-        D_auto_801B4AD8 = reserves;
+        D_auto_801B4AD8 = start;
         debugHandleScreenshot(state, results);
         cartWaitReady();
         D_auto_801B4AE4 += playerGetRecord(0)->kills;
-        reserves += playerGetRecord(0)->kills;
+        reserves = start + playerGetRecord(0)->kills;
         while (results[0].won) {
             state->level += 3;
             for (i = 1; i < 4; i++) {
@@ -441,12 +445,6 @@ restart:
         goto restart;
     }
 }
-#else
-INCLUDE_ASM("span_1000", gameRunStageRequest);
-INCLUDE_ASM("span_1000", gameStartStageFromMode);
-INCLUDE_ASM("span_1000", gameRunScoreRampStage);
-INCLUDE_ASM("span_1000", debugHandleScreenshot);
-#endif
 #include "shared/bt_span_1000_code_8007a470.h"
 /* noopStub8007C298 -- does nothing.
  *
@@ -493,7 +491,6 @@ int returnEleven(void) {
     return 11;
 }
 
-#ifdef NON_MATCHING
 /**
  * Run the menu screens one after the other until a game starts or the player leaves.
  * @param mode not read
@@ -575,6 +572,3 @@ s32 gameRunScreenStateMachine(s32 mode) {
     }
     return D_801B4AE0 != 20 ? 2 : 0;
 }
-#else
-INCLUDE_ASM("span_1000", gameRunScreenStateMachine);
-#endif

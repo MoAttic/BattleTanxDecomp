@@ -29,7 +29,6 @@ typedef struct SearchResult {
 } SearchResult;
 
 extern PlayerRecord D_auto_802DE620[];
-extern const f32 D_800744E8;
 extern const f32 D_80074778;
 extern const f32 D_80074808;
 extern const f32 D_8007480C;

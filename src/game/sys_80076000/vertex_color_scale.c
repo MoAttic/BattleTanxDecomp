@@ -231,7 +231,21 @@ inline s32 sceneLoadGroup(ResourceBank *bank, s32 group) {
     }
     return 0;
 }
-#ifdef NON_MATCHING
+/* Take one placement of an object group, count it and read which model set it wants. */
+#define PLACEMENT_TAKE(placement, set, total, bank, group, number)     \
+    do {                                                               \
+        placement = &(bank)->placements[(group)->first + (number)];    \
+        (total)++;                                                     \
+        set = placement->modelSet;                                     \
+    } while (0)
+
+/**
+ * Count what a level loads: each model set and model its placements use, then give every used resource its place and
+ * size in the scene.
+ * @param bank the resources
+ * @param number the level
+ * @return how many placements it has, -1 when a resource does not fit
+ */
 s32 sceneLoadResourceLayout(ResourceBank *bank, s32 number) {
     SceneLevel *level = &bank->levels[number];
     ResourceLayout *layout = bank->layout;
@@ -244,9 +258,7 @@ s32 sceneLoadResourceLayout(ResourceBank *bank, s32 number) {
     for (k = 0; k < level->objectGroupCount; k++) {
         group = &bank->objectGroups[level->alternateGroup != -1 ? k + 1 : k];
         for (j = 0; j < group->count; j++) {
-            placement = &bank->placements[group->first + j];
-            total++;
-            set = placement->modelSet;
+            PLACEMENT_TAKE(placement, set, total, bank, group, j);
             if (set != -1) {
                 if (sceneLoadGroup(bank, set) < 0) {
                     return -1;
@@ -313,9 +325,6 @@ s32 sceneLoadResourceLayout(ResourceBank *bank, s32 number) {
     layout->savedSize = layout->instanceSize;
     return total;
 }
-#else
-INCLUDE_ASM("span_1000", sceneLoadResourceLayout);
-#endif
 #include "shared/bt_span_1000_code_8007a470.h"
 
 void sceneSwapPlayerTextures(ResourceBank *ctx, s32 player, u32 *slots) {

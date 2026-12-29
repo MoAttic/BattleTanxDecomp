@@ -257,65 +257,68 @@ EffectKind05 *effectSpawnKind05Sprite(s32 group, s32 arg1, s32 arg2, s32 arg3, s
 void effectKind09Update(EffectKind09 *effect, s32 *result) {
     Scene *scene;
     SceneObject *object;
-    SceneModelRef *refs;
-    SceneModelRange *models, *groups, *current, *start, *end;
-    SceneModelPart *parts;
-    Gfx *lists;
-    f32 position[3];
-    u16 model;
-    s32 i, left;
+    SceneModelRange *models;
+    SceneModelRange *current;
+    SceneModelRange *start;
+    SceneModelRange *end;
+    s32 model;
+    s32 i;
+    s32 left;
     s16 weight;
 
     if (effect->flags & 2) {
+        Vec3f position;
+
         scene = sceneGet();
         object = &scene->objects[effect->object];
-        models = scene->objectModels + object->alternateModel;
-        position[0] = object->x;
-        position[1] = 0;
-        position[2] = object->z;
-        model = models->first + (models->count >= 3 ? 2 : 0);
+        models = &scene->objectModels[object->alternateModel];
+        position.x = object->x;
+        position.y = 0.0f;
+        position.z = object->z;
+        model = models->count >= 3 ? models->first + 2 : models->first;
         if (effect->flags & 8) {
-            effectSpawnModelDebris(model, position, 0, object->heading, 0, effect->heading, object->flags & 15);
+            effectSpawnModelDebris(model, &position, 0, object->heading, 0, effect->heading, object->flags & 15);
         } else {
-            effectSpawnModelDebrisAt(model, position, 0, object->heading, 0, object->flags & 15, 0);
+            effectSpawnModelDebrisAt(model, &position, 0, object->heading, 0, object->flags & 15, 0);
         }
         object->flags &= 15;
         spatialRecordRemove(effect->record);
         *result = 2;
         return;
     }
-
-    left = 15 - ++effect->tick;
+    effect->tick++;
+    left = 15 - effect->tick;
     weight = (225 - left * left) * 256 / 225;
     scene = sceneGet();
     object = &scene->objects[effect->object];
-    models = scene->objectModels + object->alternateModel;
-    refs = scene->modelRefs;
-    groups = scene->modelGroups;
-    model = models->first + (u8)effect->step;
-    current = &groups[refs[object->model].first];
-    start = &groups[refs[model].first];
-    end = &groups[refs[model + 1].first];
+    models = &scene->objectModels[object->alternateModel];
+    model = models->first + effect->step;
+    current = &scene->modelGroups[scene->modelRefs[object->model].first];
+    start = &scene->modelGroups[scene->modelRefs[model].first];
+    end = &scene->modelGroups[scene->modelRefs[model + 1].first];
     if (current->count != start->count || current->count != end->count) {
         return;
     }
     if (effect->tick == 1) {
+        Vec3f position;
+
         soundSetVolumeByNearestPlayer(2, object->x, object->z);
-        position[0] = object->x;
-        position[1] = 0;
-        position[2] = object->z;
-        effectSpawnKind26((Vec3f *)position, 7);
-        parts = scene->modelParts;
+        position.x = object->x;
+        position.y = 0.0f;
+        position.z = object->z;
+        effectSpawnKind26(&position, 7);
         for (i = 0; i < current->count; i++) {
-            parts[current->first + i].frame = parts[end->first + i].frame;
-            parts[current->first + i].animation = parts[end->first + i].animation;
+            SceneModelPart *from = &scene->modelParts[end->first + i];
+            SceneModelPart *to = &scene->modelParts[current->first + i];
+
+            to->frame = from->frame;
+            to->animation = from->animation;
         }
     }
-    lists = scene->parts;
-    parts = scene->modelParts;
     for (i = 0; i < current->count; i++) {
-        modelBlendVertices(weight, &lists[parts[start->first + i].part],
-                      &lists[parts[end->first + i].part], &lists[parts[current->first + i].part]);
+        modelBlendVertices(weight, &scene->parts[scene->modelParts[start->first + i].part],
+                           &scene->parts[scene->modelParts[end->first + i].part],
+                           &scene->parts[scene->modelParts[current->first + i].part]);
     }
     if (effect->tick == 15) {
         effect->tick = 0;

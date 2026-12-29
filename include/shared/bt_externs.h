@@ -29,7 +29,6 @@ extern void hudDrawStatusPanelDetails(void);
 extern void passwordFormatForLevel(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, char *out);
 extern char D_80073C80[];
 extern char D_80073D90[];
-extern f32 D_800744F8;
 extern void aiScoreContextInit(AiUnitContext *context, s16 memberId);
 extern void aiQueueRunUntil(AiUnitContext *context, u32 depth);
 extern void callbackStackPush(CallbackStack *stack, s32 play);

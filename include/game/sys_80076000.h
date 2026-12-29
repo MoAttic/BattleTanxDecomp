@@ -38,7 +38,6 @@ extern s32 sequenceGetDivision(s32);
 extern void gameInitSubsystems(void);
 extern void gameStateMachineRun(u16 state);
 
-extern f32 D_800710FC;
 
 extern u8 D_80125780;
 
@@ -118,9 +117,7 @@ extern s32 D_80134FD4;
 extern s32 D_80134FD8;
 extern s32 D_80134FDC;
 
-extern f32 D_800744E4;
 
-extern f32 D_80074500;
 
 extern f32 D_8007471C;
 
@@ -776,7 +773,6 @@ void matrixScaleRotationPart(f32 src[4][4], f32 dst[4][4], f32 scale);
 
 void aiFlagAllPlayers(void);
 
-extern f32 D_800710F0;
 void gameTimersInit(void);
 
 extern s32 D_80134FC0[];
@@ -1166,7 +1162,6 @@ extern void controllerPollReadData(void *arg);
 s32 controllerSystemInit(void);
 
 
-extern f32 D_80071100;
 
 void gameSettingsMerge(GameSettings *src, GameSettings *dst);
 

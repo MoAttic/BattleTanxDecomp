@@ -7,7 +7,6 @@
 
 #include "include_asm.h"
 
-INCLUDE_RODATA("span_1000", D_80071178);
 
 #include <ultra64.h>
 #include "game/sys_80076000.h"
