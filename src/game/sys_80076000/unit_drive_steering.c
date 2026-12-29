@@ -392,20 +392,31 @@ void targetSelectUnitWithPoint(TargetSelection *arg0, s16 arg1, s16 arg2) {
 }
 
 #ifdef NON_MATCHING
-void selectionSetNearestShot(TargetSelection *selection, s32 id) {
-    ShotEffect *shot = unitFindNearestShotKind1A(unitGetRecord((s16)id));
+/* Aim a selection at the shot nearest to a unit, or clear it when there is none. */
+#define SELECTION_AIM_AT_SHOT(selection, seeker)                       \
+    do {                                                               \
+        ShotEffect *shot = unitFindNearestShotKind1A(seeker);          \
+                                                                       \
+        if (shot != NULL) {                                            \
+            selection->unit = (CombatUnit *)shot;                      \
+            selection->link = shot->header.serial;                     \
+            selection->point.x = shot->position[0];                    \
+            selection->point.z = shot->position[2];                    \
+            selection->target = &selection->point.z;                   \
+            selection->mode = 4;                                       \
+        } else {                                                       \
+            selection->mode = 0;                                       \
+            selection->target = NULL;                                  \
+        }                                                              \
+    } while (0)
 
-    if (shot != NULL) {
-        selection->unit = (CombatUnit *)shot;
-        selection->link = shot->header.serial;
-        selection->point.x = shot->position[0];
-        selection->point.z = shot->position[2];
-        selection->target = &selection->point.z;
-        selection->mode = 4;
-    } else {
-        selection->mode = 0;
-        selection->target = NULL;
-    }
+/**
+ * Aim a selection at the shot nearest to a unit.
+ * @param selection the selection
+ * @param id the unit number
+ */
+void selectionSetNearestShot(TargetSelection *selection, s32 id) {
+    SELECTION_AIM_AT_SHOT(selection, unitGetRecord((s16)id));
 }
 #else
 INCLUDE_ASM("span_1000", selectionSetNearestShot);

@@ -74,13 +74,20 @@ inline u16 historyPeekLast(U16HistoryQueue *queue) {
     return result;
 }
 
+/* Look up how many edges a path holds. */
+#define HISTORY_COUNT(count, queue)    \
+    do {                               \
+        count = queue->count;          \
+    } while (0)
+
 inline void historyCheckBlocked(U16HistoryQueue *queue) {
     u16 i;
     u16 count;
     u16 edge;
 
     queue->blocked = 1;
-    for (i = 0; i < (count = queue->count); i++) {
+    for (i = 0; i < queue->count; i++) {
+        HISTORY_COUNT(count, queue);
         if (i >= count) {
             edge = 0;
         } else {
@@ -92,7 +99,13 @@ inline void historyCheckBlocked(U16HistoryQueue *queue) {
     }
 }
 
-#ifdef NON_MATCHING
+/**
+ * Take the oldest edges out of a path, all but the last one at most, and look again whether an edge of it is
+ * blocked.
+ * @param queue the path
+ * @param amount how many
+ * @return 0 when the path has no more than one edge
+ */
 s32 historyQueueDropOldest(U16HistoryQueue *queue, u16 amount) {
     s32 skip;
 
@@ -110,9 +123,6 @@ s32 historyQueueDropOldest(U16HistoryQueue *queue, u16 amount) {
     historyCheckBlocked(queue);
     return 1;
 }
-#else
-INCLUDE_ASM("span_1000", historyQueueDropOldest);
-#endif
 
 
 void u16QueueRemoveLast(U16HistoryQueue *queue) {

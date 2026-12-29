@@ -3439,6 +3439,7 @@ D_8033B628 = 0x8033B628; // absolute:True
 D_8033B62C = 0x8033B62C; // absolute:True
 D_8033B630 = 0x8033B630; // absolute:True
 D_8033B631 = 0x8033B631; // absolute:True
+D_8035BC40 = 0x8035BC40; // absolute:True
 D_8035BC68 = 0x8035BC68; // absolute:True
 D_8035BC6C = 0x8035BC6C; // absolute:True
 D_8035BC70 = 0x8035BC70; // absolute:True

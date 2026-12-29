@@ -1,29 +1,162 @@
 #include "game/render_calls.h"
 #include "include_asm.h"
-
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
+#include "game/mapped_data.h"
+#include "game/ai_commands.h"
+#include "game/effect_drawing.h"
+
+/* The 64 bit words one line of a loaded tile takes, by the bytes of a texel, and for four bit texels. */
+#define TILE_LINE(start, end, bytes) ((((end) - (start) + 1) * (bytes) + 7) >> 3)
+#define TILE_LINE_4B(start, end) (((((end) - (start) + 1) >> 1) + 7) >> 3)
+
+/**
+ * Cover an area of the screen with a texture larger than the texture memory, tile by tile and at a scale.
+ * @param list the display list
+ * @param texture the picture
+ * @param format its format
+ * @param size its texel size
+ * @param width its width
+ * @param height not read
+ * @param tileWidth the width of a tile
+ * @param tileHeight the height of a tile
+ * @param x the left edge on the screen
+ * @param y the top edge
+ * @param drawWidth how wide to draw
+ * @param drawHeight how high to draw
+ * @param offsetX where to start in the picture, along x
+ * @param offsetY where to start along y
+ * @param scaleX texels for each pixel along x
+ * @param scaleY texels for each pixel along y
+ */
+void gfxDrawTextureTileScaled(void *list, void *texture, s32 format, s32 size, s32 width, s32 height,
+                   s32 tileWidth, s32 tileHeight, s32 x, s32 y, s32 drawWidth, s32 drawHeight,
+                   s32 offsetX, s32 offsetY, f32 scaleX, f32 scaleY) {
+    Gfx *cmd = *(Gfx **)list;
+    s32 bytes = size;
+    s32 dsdx, dtdy, stepX, stepY;
+    s32 left, top, right, bottom, s, t, startX, startY;
+
+    switch ((u32)bytes) {
+    case G_IM_SIZ_4b:
+        bytes = G_IM_SIZ_4b_LINE_BYTES;
+        break;
+    case G_IM_SIZ_8b:
+        bytes = G_IM_SIZ_8b_LINE_BYTES;
+        break;
+    case G_IM_SIZ_16b:
+        bytes = G_IM_SIZ_16b_LINE_BYTES;
+        break;
+    case G_IM_SIZ_32b:
+        bytes = G_IM_SIZ_32b_LINE_BYTES;
+        break;
+    }
+    dsdx = (s32)(scaleX * 1024.0f);
+    dtdy = (s32)(scaleY * 1024.0f);
+    stepX = (s32)(tileWidth / scaleX);
+    stepY = (s32)(tileHeight / scaleY);
+    for (top = y, t = offsetY; top < y + drawHeight; top += stepY, t += tileHeight) {
+        for (left = x, s = offsetX; left < x + drawWidth; left += stepX, s += tileWidth) {
+            gDPSetTextureImage(cmd++, format, size, width, texture);
+            gDPSetTile(cmd++, format, size, TILE_LINE(s, s + tileWidth, bytes), 0, G_TX_LOADTILE, 0,
+                       G_TX_CLAMP, 0, 0, G_TX_CLAMP, 0, 0);
+            gDPLoadSync(cmd++);
+            gDPLoadTile(cmd++, G_TX_LOADTILE, s * 4, t * 4, (s + tileWidth) * 4, (t + tileHeight) * 4);
+            gDPPipeSync(cmd++);
+            gDPSetTile(cmd++, format, size, TILE_LINE(s, s + tileWidth, bytes), 0, G_TX_RENDERTILE, 0,
+                       G_TX_CLAMP, 0, 0, G_TX_CLAMP, 0, 0);
+            gDPSetTileSize(cmd++, G_TX_RENDERTILE, 0, 0, tileWidth * 4, tileHeight * 4);
+            right = MIN(left + stepX, x + drawWidth);
+            bottom = MIN(top + stepY, y + drawHeight);
+            right <<= 2;
+            bottom <<= 2;
+            startX = left << 2;
+            startY = top << 2;
+            gSPScisTextureRectangle(cmd++, startX, startY, right, bottom, G_TX_RENDERTILE, 0, 0, dsdx, dtdy);
+        }
+    }
+    *(Gfx **)list = cmd;
+}
+
+/**
+ * The same for a picture of 16 colors.
+ * @param list the display list
+ * @param texture the picture
+ * @param format not read
+ * @param width its width
+ * @param height not read
+ * @param tileWidth the width of a tile
+ * @param tileHeight the height of a tile
+ * @param x the left edge on the screen
+ * @param y the top edge
+ * @param drawWidth how wide to draw
+ * @param drawHeight how high to draw
+ * @param offsetX where to start in the picture, along x
+ * @param offsetY where to start along y
+ * @param scaleX texels for each pixel along x
+ * @param scaleY texels for each pixel along y
+ */
+void gfxDrawTextureTileScaledAlt(void *list, void *texture, s32 format, s32 width, s32 height,
+                   s32 tileWidth, s32 tileHeight, s32 x, s32 y, s32 drawWidth, s32 drawHeight,
+                   s32 offsetX, s32 offsetY, f32 scaleX, f32 scaleY) {
+    Gfx *cmd = *(Gfx **)list;
+    s32 dsdx, dtdy, stepX, stepY;
+    s32 left, top, right, bottom, s, t, startX, startY;
+
+    dsdx = (s32)(scaleX * 1024.0f);
+    dtdy = (s32)(scaleY * 1024.0f);
+    stepX = (s32)(tileWidth / scaleX);
+    stepY = (s32)(tileHeight / scaleY);
+    for (top = y, t = offsetY; top < y + drawHeight; top += stepY, t += tileHeight) {
+        for (left = x, s = offsetX; left < x + drawWidth; left += stepX, s += tileWidth) {
+            gDPSetTextureImage(cmd++, G_IM_FMT_CI, G_IM_SIZ_8b, width >> 1, texture);
+            gDPSetTile(cmd++, G_IM_FMT_CI, G_IM_SIZ_8b, TILE_LINE_4B(s, s + tileWidth), 0, G_TX_LOADTILE, 0,
+                       G_TX_CLAMP, 0, 0, G_TX_CLAMP, 0, 0);
+            gDPLoadSync(cmd++);
+            gDPLoadTile(cmd++, G_TX_LOADTILE, s * 2, t * 4, (s + tileWidth) * 2, (t + tileHeight) * 4);
+            gDPPipeSync(cmd++);
+            gDPSetTile(cmd++, G_IM_FMT_CI, G_IM_SIZ_4b, TILE_LINE_4B(s, s + tileWidth), 0, G_TX_RENDERTILE, 0,
+                       G_TX_CLAMP, 0, 0, G_TX_CLAMP, 0, 0);
+            gDPSetTileSize(cmd++, G_TX_RENDERTILE, 0, 0, tileWidth * 4, tileHeight * 4);
+            right = MIN(left + stepX, x + drawWidth);
+            bottom = MIN(top + stepY, y + drawHeight);
+            right <<= 2;
+            bottom <<= 2;
+            startX = left << 2;
+            startY = top << 2;
+            gSPScisTextureRectangle(cmd++, startX, startY, right, bottom, G_TX_RENDERTILE, 0, 0, dsdx, dtdy);
+        }
+    }
+    *(Gfx **)list = cmd;
+}
+
 void demoCameraInit(void)
 {
     u8 first;
     first = randomNext() % (u32)D_80141050;
-    D_8035BC72 = 0;
-    D_8035BC70 = first;
-    D_8035BC71 = (u32)(first + 1) % (u32)D_80141050;
-    D_8035BC74 = randomNext();
-    D_8035BC75 = randomNext();
-    D_8035BC76 = 0;
-    D_8035BC78 = 0x80;
-    D_8035BC68 = D_80074F78;
-    D_8035BC6C = D_80074F78;
-    perspectiveBuildMatrix(&D_8035BC80, &D_8035BCC4, 37.0f, 4.0f / 3.0f, D_80074F7C, D_80074F80, D_80074F84);
+    D_8035BC40.glow = 0;
+    D_8035BC40.frame = first;
+    D_8035BC40.nextFrame = (u32)(first + 1) % (u32)D_80141050;
+    D_8035BC40.envPhase = randomNext();
+    D_8035BC40.primPhase = randomNext();
+    D_8035BC40.frameBlend = 0;
+    D_8035BC40.frameBlendStep = 0x80;
+    D_8035BC40.halfWidth = 10.0f;
+    D_8035BC40.halfHeight = 10.0f;
+    perspectiveBuildMatrix(&D_8035BC80, &D_8035BCC4, 37.0f, 4.0f / 3.0f, 16.0f, 8000.0f, 1.0f);
 }
 
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void quadCornersFromExtents(EffectKind2D *extents, Vec3f *center, Vec3f *corners) {
+/**
+ * Find the corners of an upright rectangle about a point.
+ * @param extents the line that holds its half width and half height
+ * @param center the middle
+ * @param corners receives the four corners
+ */
+inline void quadCornersFromExtents(EffectKind2D *extents, Vec3f *center, Vec3f *corners) {
     f32 cosine = angleCos(0);
     f32 offsetZ = extents->halfWidth * -angleSin(0);
     f32 halfHeight = extents->halfHeight;
@@ -36,248 +169,149 @@ void quadCornersFromExtents(EffectKind2D *extents, Vec3f *center, Vec3f *corners
     corners[0].y = corners[1].y = center->y - halfHeight;
     corners[2].y = corners[3].y = center->y + halfHeight;
 }
-#ifdef NON_MATCHING
 #include "game/overlay_drawing.h"
-
-void hudDrawRotatingOverlay(s32 arg0) {
-    f32 sp28;
-    f32 sp2C;
-    f32 sp30;
-    f32 sp34;
-    f32 sp38;
-    f32 sp3C;
-    f32 sp40;
-    f32 sp44;
-    f32 sp48;
-    f32 sp4C;
-    f32 sp50;
-    f32 sp54;
-    f32 sp58;
-    f32 sp5C;
-    f32 sp60;
-    u8 sp68[8];
-    u8 sp70[8];
-    f32 sp78[17];
-    f32 *var_a2;
-    f32 *var_a3;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f10;
-    f32 temp_f10_2;
-    f32 temp_f12;
-    f32 temp_f12_2;
-    f32 temp_f14;
-    f32 temp_f14_2;
-    f32 temp_f20;
-    f32 temp_f20_2;
-    f32 temp_f20_3;
-    f32 temp_f20_4;
-    f32 temp_f22;
-    f32 temp_f28;
-    f32 temp_f2;
-    f32 temp_f2_2;
-    f32 temp_f2_3;
-    f32 temp_f2_4;
-    f32 temp_f30;
-    f32 temp_f4;
-    f32 temp_f4_2;
-    f32 temp_f4_3;
-    f32 temp_f4_4;
-    f32 temp_f6;
-    f32 temp_f6_2;
-    f32 temp_f8;
-    f32 temp_f8_2;
-    s16 temp_v0;
-    s32 var_s0;
-    s32 var_s0_2;
-    s32 var_v0;
-    u8 temp_a1;
-    u8 temp_a3;
-    u8 temp_v1;
-
-    var_a3 = &sp78[0];
-    var_a2 = &D_80074F88;
-    do {
-        (*(f32 *)((u8 *)(var_a3) + 0)) = (*(f32 *)((u8 *)(var_a2) + 0));
-        (*(s32 *)((u8 *)(var_a3) + 4)) = (s32) (*(s32 *)((u8 *)(var_a2) + 4));
-        (*(s32 *)((u8 *)(var_a3) + 8)) = (s32) (*(s32 *)((u8 *)(var_a2) + 8));
-        (*(s32 *)((u8 *)(var_a3) + 0xC)) = (s32) (*(s32 *)((u8 *)(var_a2) + 0xC));
-        var_a2 += 4;
-        var_a3 += 4;
-    } while (var_a2 != (void *)((u8 *)&D_80074F88 + 0x40));
-    *var_a3 = *var_a2;
-    D_auto_8035BCC0 = 0;
-    matrixIdentity((f32 (*)[4]) &sp78[0]);
-    temp_f22 = D_auto_80074FD8;
-    matrixBuildLookAt((f32 (*)[4]) &sp78[0], D_80074FCC, D_auto_80074FD0, -1500.0f, D_80074FCC, D_auto_80074FD0, D_auto_80074FD4, 0.0f, temp_f22, 0.0f);
-    temp_a3 = (*(u8 *)((u8 *)(&D_8035BC74) + 0)) + 1;
-    temp_v0 = (u16) D_8035BC76 + (u16) D_8035BC78;
-    (*(u8 *)((u8 *)(&D_8035BC74) + 0)) = temp_a3;
-    (*(u8 *)((u8 *)(&D_8035BC74) + 1)) = (u8) ((*(u8 *)((u8 *)(&D_8035BC74) + 1)) + 1);
-    D_8035BC76 = temp_v0;
-    var_v0 = temp_a3 << 0x18;
-    if ((u32) (temp_v0 & 0xFFFF) >= 0x100U) {
-        temp_a1 = D_8035BC70 + 1;
-        temp_v1 = D_8035BC71 + 1;
-        D_8035BC76 = 0;
-        D_8035BC70 = temp_a1;
-        D_8035BC71 = temp_v1;
-        D_8035BC70 = (u8) ((u32) (temp_a1 & 0xFF) % (u32) D_80141050);
-        D_8035BC71 = (u8) ((u32) (temp_v1 & 0xFF) % (u32) D_80141050);
-        var_v0 = temp_a3 << 0x18;
-    }
-    temp_f20 = D_auto_80074FDC;
-    colorLerpRgba(&sp68[0], &D_80141124, &D_auto_80141128, (f32) ((temp_a3 ^ (var_v0 >> 0x1F)) & 0x7F) / temp_f20);
-    colorLerpRgba(&sp70[0], &D_auto_8014112C, &D_auto_80141130, (f32) (((*(u8 *)((u8 *)(&D_8035BC74) + 1)) ^ ((s32) ((*(u8 *)((u8 *)(&D_8035BC74) + 1)) << 0x18) >> 0x1F)) & 0x7F) / temp_f20);
-    frameSetVertexColor(&sp70[0]);
-    frameSetOverlayEnvColor(&sp68[0]);
-    D_auto_80141122 = (*(u8 *)((u8 *)(&D_8035BC72) + 1));
-    D_auto_80141121 = (*(u8 *)((u8 *)(&D_8035BC72) + 1));
-    D_80141120[0] = (*(u8 *)((u8 *)(&D_8035BC72) + 1));
-    frameOverlaySetPrimColor(D_80141120);
-    var_s0 = 0;
-    frameCallList1(&D_auto_801410B8);
-    textureLoadBlockFromTable(3, arg0 & 0xFFFF);
-    gfxAppendSlotMatrixList1(2);
-    temp_f20_2 = angleCos(0U);
-    temp_f30 = temp_f20_2 * D_auto_80074FE0;
-    temp_f28 = angleSin(0U) * D_auto_80074FE0;
-    do {
-        temp_f2 = (f32) var_s0;
-        temp_f4 = (temp_f28 * temp_f2) + D_auto_80074FE4;
-        sp5C = D_auto_80074FEC;
-        sp58 = temp_f4;
-        sp60 = (temp_f30 * temp_f2) + D_auto_80074FE8;
-        temp_f20_3 = angleCos(0U);
-        temp_f0 = D_8035BC68 * -angleSin(0U);
-        temp_f12 = sp5C - D_8035BC6C;
-        temp_f2_2 = sp5C + D_8035BC6C;
-        temp_f8 = D_8035BC68 * temp_f20_3;
-        temp_f14 = sp60 + temp_f0;
-        temp_f6 = temp_f4 + temp_f8;
-        sp38 = temp_f12;
-        temp_f10 = sp60 - temp_f0;
-        sp2C = temp_f12;
-        sp50 = temp_f2_2;
-        sp44 = temp_f2_2;
-        temp_f4_2 = temp_f4 - temp_f8;
-        sp54 = temp_f14;
-        sp30 = temp_f14;
-        sp4C = temp_f6;
-        sp28 = temp_f6;
-        sp48 = temp_f10;
-        sp3C = temp_f10;
-        sp40 = temp_f4_2;
-        sp34 = temp_f4_2;
-        playerGetCamera(playerGetRecord(0U));
-        var_s0 += 1;
-        frameLoadProjectionOverlay(D_8035BC80, D_8035BCC4);
-        matrixAppendCachedList1Alt(&sp78[0], 1);
-        frameBeginVertexBatch();
-        frameSetViewportScale(0.0f, temp_f22);
-        frameAddVertexXYZ(sp28, sp2C, sp30);
-        frameSetViewportScale(temp_f22, temp_f22);
-        frameAddVertexXYZ(sp34, sp38, sp3C);
-        frameSetViewportScale(temp_f22, 0.0f);
-        frameAddVertexXYZ(sp40, sp44, sp48);
-        frameSetViewportScale(0.0f, 0.0f);
-        frameAddVertexXYZ(sp4C, sp50, sp54);
-        frameEmitVertexLoadOverlay();
-        frameEmitTriangleOverlay(0, 1, 2);
-        frameEmitTriangleOverlay(0, 2, 3);
-    } while (var_s0 < 2);
-    var_s0_2 = 0;
-    frameCallList1(&D_auto_80141058);
-    textureLoadTileFromTable(0U, (u16) D_8035BC70, 1);
-    do {
-        temp_f2_3 = (f32) var_s0_2;
-        temp_f4_3 = (temp_f28 * temp_f2_3) + D_auto_80074FF0;
-        sp5C = D_auto_80074FF8;
-        sp58 = temp_f4_3;
-        sp60 = (temp_f30 * temp_f2_3) + D_auto_80074FF4;
-        temp_f20_4 = angleCos(0U);
-        temp_f0_2 = D_8035BC68 * -angleSin(0U);
-        temp_f12_2 = sp5C - D_8035BC6C;
-        temp_f2_4 = sp5C + D_8035BC6C;
-        temp_f8_2 = D_8035BC68 * temp_f20_4;
-        temp_f14_2 = sp60 + temp_f0_2;
-        temp_f6_2 = temp_f4_3 + temp_f8_2;
-        sp38 = temp_f12_2;
-        temp_f10_2 = sp60 - temp_f0_2;
-        sp2C = temp_f12_2;
-        sp50 = temp_f2_4;
-        sp44 = temp_f2_4;
-        temp_f4_4 = temp_f4_3 - temp_f8_2;
-        sp54 = temp_f14_2;
-        sp30 = temp_f14_2;
-        sp4C = temp_f6_2;
-        sp28 = temp_f6_2;
-        sp48 = temp_f10_2;
-        sp3C = temp_f10_2;
-        sp40 = temp_f4_4;
-        sp34 = temp_f4_4;
-        playerGetCamera(playerGetRecord(0U));
-        var_s0_2 += 1;
-        frameLoadProjectionOverlay(D_8035BC80, D_8035BCC4);
-        matrixAppendCachedList1Alt(&sp78[0], 1);
-        frameBeginVertexBatch();
-        frameSetViewportScale(0.0f, temp_f22);
-        frameAddVertexXYZ(sp28, sp2C, sp30);
-        frameSetViewportScale(temp_f22, temp_f22);
-        frameAddVertexXYZ(sp34, sp38, sp3C);
-        frameSetViewportScale(temp_f22, 0.0f);
-        frameAddVertexXYZ(sp40, sp44, sp48);
-        frameSetViewportScale(0.0f, 0.0f);
-        frameAddVertexXYZ(sp4C, sp50, sp54);
-        frameEmitVertexLoadOverlay();
-        frameEmitTriangleOverlay(0, 1, 2);
-        frameEmitTriangleOverlay(0, 2, 3);
-    } while (var_s0_2 < 2);
-}
-
-void gfxAppendFilledRect(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
-    void *temp_t1;
-    void *temp_t1_2;
-    void *temp_t1_3;
-    void *temp_t1_4;
-    void *temp_t1_5;
-    void *temp_t1_6;
-    void *temp_t1_7;
-
-    temp_t1 = *arg0;
-    temp_t1_2 = temp_t1 + 8;
-    temp_t1_3 = temp_t1_2 + 8;
-    temp_t1_4 = temp_t1_3 + 8;
-    temp_t1_5 = temp_t1_4 + 8;
-    temp_t1_6 = temp_t1_5 + 8;
-    temp_t1_7 = temp_t1_6 + 8;
-    ((Gfx *)temp_t1)->words.w0 = 0xE7000000;
-    ((Gfx *)temp_t1)->words.w1 = 0;
-    ((Gfx *)temp_t1)[1].words.w0 = 0xFCFFFFFF;
-    ((Gfx *)temp_t1_2)->words.w1 = 0xFFFDF6FB;
-    ((Gfx *)temp_t1_2)[1].words.w0 = 0xB900031D;
-    ((Gfx *)temp_t1_3)->words.w1 = 0x504240;
-    ((Gfx *)temp_t1_3)[1].words.w0 = 0xFA000101;
-    ((Gfx *)temp_t1_4)->words.w1 = (s32) ((arg5 << 0x18) | ((arg6 & 0xFF) << 0x10) | ((arg7 & 0xFF) << 8) | (arg8 & 0xFF));
-    ((Gfx *)temp_t1_4)[1].words.w0 = (s32) (((((arg1 + arg3) * 4) & 0xFFF) << 0xC) | ((((arg2 + arg4) * 4) & 0xFFF) | 0xE4000000));
-    ((Gfx *)temp_t1_5)->words.w1 = (s32) ((((arg1 * 4) & 0xFFF) << 0xC) | ((arg2 * 4) & 0xFFF));
-    ((Gfx *)temp_t1_5)[1].words.w0 = 0xB4000000;
-    ((Gfx *)temp_t1_6)->words.w1 = 0;
-    ((Gfx *)temp_t1_6)[1].words.w0 = 0xB3000000;
-    ((Gfx *)temp_t1_7)->words.w1 = 0x04000400;
-    *arg0 = temp_t1_7 + 8;
-}
-
 #include "game/frame_state.h"
-#include "game/mapped_data.h"
 #include "shared/bt_span_1000_code_800f45c8.h"
+#ifdef NON_MATCHING
 
+/**
+ * Draw a rectangle with the texture that is loaded.
+ * @param corners its four corners
+ * @param low the start of the texture
+ * @param high its end
+ */
+static inline void overlayEmitQuad(Vec3f *corners, f32 low, f32 high) {
+    frameBeginVertexBatch();
+    frameSetViewportScale(low, high);
+    frameAddVertexXYZ(corners[0].x, corners[0].y, corners[0].z);
+    frameSetViewportScale(high, high);
+    frameAddVertexXYZ(corners[1].x, corners[1].y, corners[1].z);
+    frameSetViewportScale(high, low);
+    frameAddVertexXYZ(corners[2].x, corners[2].y, corners[2].z);
+    frameSetViewportScale(low, low);
+    frameAddVertexXYZ(corners[3].x, corners[3].y, corners[3].z);
+    frameEmitVertexLoadOverlay();
+    frameEmitTriangleOverlay(0, 1, 2);
+    frameEmitTriangleOverlay(0, 2, 3);
+}
 
+/**
+ * Draw the glowing panel that turns behind a menu, and move its colors and its picture on.
+ * @param arg0 the number of its light texture
+ */
+void hudDrawRotatingOverlay(s32 arg0) {
+    Vec3f corners[4];
+    Vec3f center;
+    u8 envColor[4];
+    u8 primColor[4];
+    ViewMatrix view = {{{1.0f, 0.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 1.0f, 0.0f}, {0.0f, 0.0f, 0.0f, 1.0f}}, NULL};
+    f32 cosine, sine, depthX, depthZ;
+    s32 pass;
+
+    D_auto_8035BCC0 = 0;
+    matrixIdentity(view.matrix);
+    matrixBuildLookAt(view.matrix, 375.0f, 65.0f, -1500.0f, 375.0f, 65.0f, -1300.0f, 0.0f, 1.0f, 0.0f);
+    D_8035BC40.envPhase += 1;
+    D_8035BC40.primPhase += 1;
+    D_8035BC40.frameBlend += D_8035BC40.frameBlendStep;
+    if ((u16)D_8035BC40.frameBlend >= 256) {
+        D_8035BC40.frameBlend = 0;
+        D_8035BC40.frame++;
+        D_8035BC40.nextFrame++;
+        D_8035BC40.frame %= (u32)D_80141050;
+        D_8035BC40.nextFrame %= (u32)D_80141050;
+    }
+    colorLerpRgba(envColor, &D_80141124, &D_auto_80141128, ((u8)(D_8035BC40.envPhase ^ ((s8)D_8035BC40.envPhase >> 7)) & 0x7F) / 127.0f);
+    colorLerpRgba(primColor, &D_auto_8014112C, &D_auto_80141130, ((u8)(D_8035BC40.primPhase ^ ((s8)D_8035BC40.primPhase >> 7)) & 0x7F) / 127.0f);
+    frameSetVertexColor(primColor);
+    frameSetOverlayEnvColor(envColor);
+    D_80141120[0] = D_80141120[1] = D_80141120[2] = D_8035BC40.glow;
+    frameOverlaySetPrimColor(D_80141120);
+    frameCallList1(&D_auto_801410B8);
+    textureLoadBlockFromTable(3, arg0);
+    gfxAppendSlotMatrixList1(2);
+    cosine = angleCos(0);
+    sine = angleSin(0);
+    depthZ = cosine * 4.0f;
+    depthX = sine * 4.0f;
+    for (pass = 0; pass < 2; pass++) {
+        f32 low = 0.0f;
+        f32 high = 1.0f;
+
+        center.x = depthX * pass + 375.0f;
+        center.z = depthZ * pass + -1400.0f;
+        center.y = 50.0f;
+        quadCornersFromExtents(&D_8035BC40, &center, corners);
+        playerGetCamera(playerGetRecord(0));
+        frameLoadProjectionOverlay(D_8035BC80, D_8035BCC4);
+        matrixAppendCachedList1Alt(&view, 1);
+        overlayEmitQuad(corners, low, high);
+    }
+    frameCallList1(&D_auto_80141058);
+    textureLoadTileFromTable(0, D_8035BC40.frame, 1);
+    for (pass = 0; pass < 2; pass++) {
+        f32 low = 0.0f;
+        f32 high = 1.0f;
+
+        center.x = depthX * pass + 375.0f;
+        center.z = depthZ * pass + -1400.0f;
+        center.y = 50.0f;
+        quadCornersFromExtents(&D_8035BC40, &center, corners);
+        playerGetCamera(playerGetRecord(0));
+        frameLoadProjectionOverlay(D_8035BC80, D_8035BCC4);
+        matrixAppendCachedList1Alt(&view, 1);
+        overlayEmitQuad(corners, low, high);
+    }
+}
+#else
+INCLUDE_ASM("span_1000", hudDrawRotatingOverlay);
+#endif
+
+/**
+ * Cover a rectangle of the screen with a color that may be translucent.
+ * @param list the display list
+ * @param x the left edge
+ * @param y the top edge
+ * @param width its width
+ * @param height its height
+ * @param red the red part
+ * @param green the green part
+ * @param blue the blue part
+ * @param alpha how opaque it is
+ */
+void gfxAppendFilledRect(list, x, y, width, height, red, green, blue, alpha)
+    Gfx **list;
+    s32 x, y, width, height;
+    s8 red, green, blue, alpha;
+{
+    Gfx *gfx = *list;
+
+    gDPPipeSync(gfx++);
+    gDPSetCombineMode(gfx++, G_CC_PRIMITIVE, G_CC_PRIMITIVE);
+    gDPSetRenderMode(gfx++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
+    gDPSetPrimColor(gfx++, 1, 1, red, green, blue, alpha);
+    gSPTextureRectangle(gfx++, x * 4, y * 4, (x + width) * 4, (y + height) * 4, 0, 0, 0, 1 << 10, 1 << 10);
+    *list = gfx;
+}
+
+/**
+ * Unpack a block: read its size, then single bytes and runs that repeat what stands in a window of the last 4096
+ * bytes.
+ * @param sourceSize the size of the packed block
+ * @param source the packed block
+ * @param destinationSize how much fits
+ * @param destination receives the bytes
+ * @return 0, or -1 when it is empty or does not fit
+ */
 s32 arithDecompressBlock(u32 sourceSize, u8 *source, u32 destinationSize, u8 *destination) {
-    s32 i, symbol, offset, length;
+    s32 i;
+    u8 *place;
+    u8 blank;
+    s32 symbol;
+    s32 offset;
+    s32 length;
     s32 cursor;
     u32 written;
-    u8 value;
 
     D_auto_8035CD1C = 0;
     D_auto_8035CD20 = 0x20000;
@@ -288,16 +322,16 @@ s32 arithDecompressBlock(u32 sourceSize, u8 *source, u32 destinationSize, u8 *de
     D_803620FC = source;
     D_auto_803620F8 = destinationSize;
     D_auto_80362100 = destination;
-    D_auto_8035BCD0 = ((u32)source[0] << 24) | ((u32)source[1] << 16) |
-                     ((u32)source[2] << 8) | source[3];
+    D_auto_8035BCD0 = *(u32 *)D_803620FC;
     D_803620FC += 4;
     if (D_auto_8035BCD0 == 0 || destinationSize < D_auto_8035BCD0) {
         return -1;
     }
     randomFillState();
     compressInitModel();
-    for (i = 4096 - 60 - 1; i >= 0; i--) {
-        D_auto_8035BCE0[i] = ' ';
+    blank = ' ';
+    for (i = 4096 - 60 - 1, place = &D_auto_8035BCE0[i]; i >= 0; i--) {
+        *place-- = blank;
     }
     cursor = 4096 - 60;
     written = 0;
@@ -305,25 +339,20 @@ s32 arithDecompressBlock(u32 sourceSize, u8 *source, u32 destinationSize, u8 *de
         symbol = arithDecodeSymbol();
         if (symbol < 256) {
             *D_auto_80362100++ = symbol;
-            D_auto_8035BCE0[cursor] = symbol;
-            cursor = (cursor + 1) & 0xFFF;
+            D_auto_8035BCE0[cursor++] = symbol;
+            cursor &= 0xFFF;
             written++;
         } else {
-            offset = (cursor - arithDecodePosition() - 1) & 0xFFF;
+            i = (cursor - arithDecodePosition() - 1) & 0xFFF;
             length = symbol - 253;
-            for (i = 0; i < length; i++) {
-                value = D_auto_8035BCE0[(offset + i) & 0xFFF];
-                *D_auto_80362100++ = value;
-                D_auto_8035BCE0[cursor] = value;
-                cursor = (cursor + 1) & 0xFFF;
+            for (offset = 0; offset < length; offset++) {
+                symbol = D_auto_8035BCE0[(i + offset) & 0xFFF];
+                *D_auto_80362100++ = symbol;
+                D_auto_8035BCE0[cursor++] = symbol;
+                cursor &= 0xFFF;
                 written++;
             }
         }
     }
     return 0;
 }
-#else
-INCLUDE_ASM("span_1000", hudDrawRotatingOverlay);
-INCLUDE_ASM("span_1000", gfxAppendFilledRect);
-INCLUDE_ASM("span_1000", arithDecompressBlock);
-#endif

@@ -885,10 +885,8 @@ void modeSelectDefaultValue(void);
 
 f32 randomFloatAveraged(void);
 
-extern f32 D_80074F50;
 extern f32 D_80139620[];
 
-extern f32 D_80074F54;
 
 extern u8 D_80327C12;
 extern u64 D_80327BC8;
@@ -1071,19 +1069,7 @@ s32 rowSectionForIndex(s32 row, s32 count1, s32 count2, s32 count3, s32 count4, 
 void matrixViewFromModel(f32 src[4][4], f32 view[4][4], f32 eye[3], f32 at[3]);
 
 extern s32 D_80141050;
-extern f32 D_80074F78;
-extern f32 D_80074F7C;
-extern f32 D_80074F80;
-extern f32 D_80074F84;
-extern f32 D_8035BC68;
-extern f32 D_8035BC6C;
-extern u8 D_8035BC70;
-extern u8 D_8035BC71;
-extern s16 D_8035BC72;
-extern u8 D_8035BC74;
-extern u8 D_8035BC75;
-extern s16 D_8035BC76;
-extern s16 D_8035BC78;
+extern EffectKind2D D_8035BC40; /* the line that turns behind the menus */
 extern s32 D_8035BC80[4][4];
 extern u16 D_8035BCC4;
 extern void perspectiveBuildMatrix(f32 matrix[4][4], u16 *perspNorm, f32 fovy, f32 aspect, f32 near, f32 far,

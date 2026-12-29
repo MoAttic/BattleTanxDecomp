@@ -46,7 +46,7 @@ void introScreenDrawState11(void);
 void introScreenDrawState12(void);
 s32 stringLength(const u8 *text);
 #include "game/legal_screen_state.h"
-void gfxAppendFilledRect(Gfx **, int, int, int, int, int, int, int, int);
+void gfxAppendFilledRect(Gfx **list, s32 x, s32 y, s32 width, s32 height, s32 red, s32 green, s32 blue, s32 alpha);
 void tableSelectIndex(s32);
 void textSetPosition(int, int);
 void textSetColor(int, int, int, int);
