@@ -126,7 +126,7 @@ s32 digitScreenDraw(f32 unused);
 s32 menuHandleDigitInput();
 void loadMenuAssetOnce(s32 index);
 s32 settingsScreenDraw(s32 unused);
-s32 controllerSetupScreenDraw(s32 unused);
+void controllerSetupScreenDraw(s32 unused);
 s32 controllerSetupHandleInput();
 void menuSelectionReset();
 void menuSetupPlayerSlotsB(void);

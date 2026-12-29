@@ -23,16 +23,9 @@ extern s32 D_800740C8;
 extern s32 D_800740E8;
 extern s32 D_800740F8;
 extern s32 D_80074110;
-extern s32 D_80134FF0;
-extern s32 D_80135058;
-extern s32 D_801351E4;
 extern s32 D_auto_80074018;
 extern s32 D_auto_800740D4;
 extern s32 D_auto_80074108;
-extern s32 D_auto_80135000;
-extern s32 D_auto_80135010;
-extern s32 D_auto_80135020;
-extern s32 D_auto_80135044;
 extern s32 D_auto_80135210;
 extern s32 D_auto_80135224;
 extern s32 D_auto_8013523B;
@@ -48,5 +41,14 @@ extern s8 D_800740AC;
 extern s8 D_800740B4;
 
 s32 value803B75ACSet(s32);
+
+/* The controller setup screen. The first three are pictures of the frame of each player. */
+extern s32 D_80134FF0[];         /* its title */
+extern s32 D_auto_80135000[];    /* its side */
+extern s32 D_auto_80135010[];    /* its foot */
+extern u8 D_auto_80135020[];     /* the picture of a button, by the number of its bit from 1 on */
+extern s32 D_auto_80135044[];    /* where the frames begin, by the number of players */
+extern char D_80135058[][9][11]; /* what the rows are called, by preset */
+extern char D_801351E4[][9];     /* what the presets are called */
 
 #endif

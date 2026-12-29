@@ -23,17 +23,15 @@ void screenLoadImage3(void) {
 }
 s32 textDrawStringRightAligned(Gfx **, s32 *, s32, s32);
 
-#ifdef NON_MATCHING
 static inline s32 sliderPlace(s32 value, s32 left) {
     return value * 13 + (D_auto_803275F8 + left);
 }
 
 s32 settingsScreenDraw(s32 unused) {
     s32 mode;
-    s32 x;
+    s32 x = D_auto_803275F8 < 0 ? 0 : D_auto_803275F8;
 
-    x = D_auto_803275F8;
-    gfxAppendFilledRect(&D_803276D4, x < 0 ? 0 : x, 70, x + 320, 170, 0, 0, 0, 255);
+    gfxAppendFilledRect(&D_803276D4, x, 70, D_auto_803275F8 + 320, 170, 0, 0, 0, 255);
     mode = tableSelectMode(0);
     gDPPipeSync(D_803276D4++);
     gDPSetCycleType(D_803276D4++, G_CYC_1CYCLE);
@@ -58,21 +56,21 @@ s32 settingsScreenDraw(s32 unused) {
     gfxSetTextRenderState((Gfx **)&D_803276D4);
     tableSelectIndex(2);
     MENU_ROW_COLOR(D_80134E60 == 0)
-    textDrawStringRightAligned(&D_803276D4, &D_800737C0, D_auto_803275F8 + 290, 86);
+    textDrawStringRightAligned(&D_803276D4, "SFX Volume", D_auto_803275F8 + 290, 86);
     MENU_ROW_COLOR(D_80134E60 == 1)
-    textDrawStringRightAligned(&D_803276D4, &D_800737CC, D_auto_803275F8 + 290, 103);
+    textDrawStringRightAligned(&D_803276D4, "Music Volume", D_auto_803275F8 + 290, 103);
     MENU_ROW_COLOR(D_80134E60 == 2)
-    textDrawStringRightAligned(&D_803276D4, &D_800737DC, D_auto_803275F8 + 290, 120);
+    textDrawStringRightAligned(&D_803276D4, "Difficulty", D_auto_803275F8 + 290, 120);
     MENU_ROW_COLOR(D_80134E60 == 3)
-    textDrawStringRightAligned(&D_803276D4, &D_800737E8, D_auto_803275F8 + 290, 137);
+    textDrawStringRightAligned(&D_803276D4, "Powerups", D_auto_803275F8 + 290, 137);
     MENU_ROW_COLOR(D_80134E60 == 4)
-    textDrawStringRightAligned(&D_803276D4, &D_800737F4, D_auto_803275F8 + 290, 154);
+    textDrawStringRightAligned(&D_803276D4, "Powerup Regen", D_auto_803275F8 + 290, 154);
     MENU_ROW_COLOR(D_80134E60 == 5)
-    textDrawStringRightAligned(&D_803276D4, &D_80073804, D_auto_803275F8 + 290, 171);
+    textDrawStringRightAligned(&D_803276D4, "Base Defense", D_auto_803275F8 + 290, 171);
     MENU_ROW_COLOR(D_80134E60 == 6)
-    textDrawStringRightAligned(&D_803276D4, &D_80073814, D_auto_803275F8 + 290, 188);
+    textDrawStringRightAligned(&D_803276D4, "Unlimited Ammo", D_auto_803275F8 + 290, 188);
     MENU_ROW_COLOR(D_80134E60 == 7)
-    textDrawStringRightAligned(&D_803276D4, &D_80073824, D_auto_803275F8 + 290, 205);
+    textDrawStringRightAligned(&D_803276D4, "Controller Config", D_auto_803275F8 + 290, 205);
     gDPSetCombine(D_803276D4++, 0xFFFFFF, 0xFFFCF279);
     gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
     x = sliderPlace(D_80125790, 54);
@@ -91,39 +89,39 @@ s32 settingsScreenDraw(s32 unused) {
     textSetColor(255, 170, 0, 255);
     switch (D_80134E64) {
     case 0:
-        textDrawStringRightAligned(&D_803276D4, &D_80073838, D_auto_803275F8 + 130, 120);
+        textDrawStringRightAligned(&D_803276D4, "Easy", D_auto_803275F8 + 130, 120);
         break;
     case 1:
-        textDrawStringRightAligned(&D_803276D4, &D_80073840, D_auto_803275F8 + 130, 120);
+        textDrawStringRightAligned(&D_803276D4, "Normal", D_auto_803275F8 + 130, 120);
         break;
     case 2:
-        textDrawStringRightAligned(&D_803276D4, &D_80073848, D_auto_803275F8 + 130, 120);
+        textDrawStringRightAligned(&D_803276D4, "Hard", D_auto_803275F8 + 130, 120);
         break;
     }
     if (D_80134E65) {
-        textDrawStringRightAligned(&D_803276D4, &D_80073850, D_auto_803275F8 + 130, 137);
+        textDrawStringRightAligned(&D_803276D4, "On", D_auto_803275F8 + 130, 137);
     } else {
-        textDrawStringRightAligned(&D_803276D4, &D_80073854, D_auto_803275F8 + 130, 137);
+        textDrawStringRightAligned(&D_803276D4, "Off", D_auto_803275F8 + 130, 137);
     }
     if (D_80134E66) {
-        textDrawStringRightAligned(&D_803276D4, &D_80073850, D_auto_803275F8 + 130, 154);
+        textDrawStringRightAligned(&D_803276D4, "On", D_auto_803275F8 + 130, 154);
     } else {
-        textDrawStringRightAligned(&D_803276D4, &D_80073854, D_auto_803275F8 + 130, 154);
+        textDrawStringRightAligned(&D_803276D4, "Off", D_auto_803275F8 + 130, 154);
     }
     if (D_80134E67) {
-        textDrawStringRightAligned(&D_803276D4, &D_80073850, D_auto_803275F8 + 130, 171);
+        textDrawStringRightAligned(&D_803276D4, "On", D_auto_803275F8 + 130, 171);
     } else {
-        textDrawStringRightAligned(&D_803276D4, &D_80073854, D_auto_803275F8 + 130, 171);
+        textDrawStringRightAligned(&D_803276D4, "Off", D_auto_803275F8 + 130, 171);
     }
     if (D_80134E69) {
-        textDrawStringRightAligned(&D_803276D4, &D_80073850, D_auto_803275F8 + 130, 188);
+        textDrawStringRightAligned(&D_803276D4, "On", D_auto_803275F8 + 130, 188);
     } else {
-        textDrawStringRightAligned(&D_803276D4, &D_80073854, D_auto_803275F8 + 130, 188);
+        textDrawStringRightAligned(&D_803276D4, "Off", D_auto_803275F8 + 130, 188);
     }
     textSetColor(200, 200, 200, 255);
     tableSelectIndex(3);
     textSetPosition(D_auto_803275F8 + 49, 206);
-    textDrawString((s32 *)&D_803276D4, &D_auto_80073858);
+    textDrawString((s32 *)&D_803276D4, "HELP");
     mode = tableSelectMode(0);
     if (D_80327614) {
         gfxAppendFilledRect(&D_803276D4, 62, 76, 195, 102, 0, 0, 0, 200);
@@ -141,15 +139,15 @@ s32 settingsScreenDraw(s32 unused) {
         textSetColor(200, 200, 20, 160);
         tableSelectIndex(3);
         textSetPosition(118, 86);
-        textDrawString((s32 *)&D_803276D4, &D_80073860);
+        textDrawString((s32 *)&D_803276D4, "HIGHLIGHT OPTION");
         textSetPosition(118, 101);
-        textDrawString((s32 *)&D_803276D4, &D_80073874);
+        textDrawString((s32 *)&D_803276D4, "CHANGE OPTION");
         textSetPosition(118, 116);
-        textDrawString((s32 *)&D_803276D4, &D_80073884);
+        textDrawString((s32 *)&D_803276D4, "PREVIOUS SCREEN");
         textSetPosition(118, 131);
-        textDrawString((s32 *)&D_803276D4, &D_auto_80073894);
+        textDrawString((s32 *)&D_803276D4, "SELECT");
         textSetPosition(118, 161);
-        textDrawString((s32 *)&D_803276D4, &D_8007389C);
+        textDrawString((s32 *)&D_803276D4, "EXIT HELP");
     }
     gDPSetCombine(D_803276D4++, 0xFFFFFF, 0xFFFCF279);
     gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
@@ -157,9 +155,6 @@ s32 settingsScreenDraw(s32 unused) {
     SCREEN_DRAW_PICTURE(12, D_auto_803275F8 + 36, 206, 9, 9)
     return tableSelectMode(mode);
 }
-#else
-INCLUDE_ASM("span_1000", settingsScreenDraw);
-#endif
 
 /**
  * Run the settings screen until it is left, then draw three more frames. The result is the next screen.
