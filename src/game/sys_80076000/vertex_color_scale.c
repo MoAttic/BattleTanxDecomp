@@ -163,7 +163,7 @@ INCLUDE_ASM("span_1000", displayListScaleVertexColors);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-s32 sceneRegisterKeyA(ResourceBank *owner, s32 key, s32 value, s32 addRef) {
+inline s32 sceneRegisterKeyA(ResourceBank *owner, s32 key, s32 value, s32 addRef) {
     ResourceLayout *table = owner->layout;
     s32 i;
 
@@ -183,7 +183,7 @@ s32 sceneRegisterKeyA(ResourceBank *owner, s32 key, s32 value, s32 addRef) {
     table->shared[table->sharedCount++].size = value;
     return 0;
 }
-s32 sceneRegisterKeyB(ResourceBank *owner, s32 key, s32 value, s32 addRef) {
+inline s32 sceneRegisterKeyB(ResourceBank *owner, s32 key, s32 value, s32 addRef) {
     ResourceLayout *table = owner->layout;
     s32 i;
 
@@ -203,54 +203,38 @@ s32 sceneRegisterKeyB(ResourceBank *owner, s32 key, s32 value, s32 addRef) {
     table->instances[table->instanceCount++].size = value;
     return 0;
 }
-#ifdef NON_MATCHING
-static s32 modelAddRange(ResourceBlock *ranges, s32 *count, s32 limit,
-                         s32 key, s32 size, s32 hold) {
-    s32 i;
-
-    for (i = 0; i < *count; i++) {
-        if (ranges[i].id == key) {
-            if (hold) {
-                ranges[i].copies++;
-            }
-            return 0;
-        }
-    }
-    if (*count == limit) {
-        return -1;
-    }
-    ranges[i].copies = hold ? 2 : 1;
-    ranges[i].id = key;
-    ranges[i].size = size;
-    (*count)++;
-    return 0;
-}
-
+/**
+ * Count one more user of a model part and register its vertices and display list on the first use.
+ * @param bank the resource bank
+ * @param index which model part
+ * @param hold nonzero to keep it loaded
+ * @return 0, or -1 when the part or a table is out of range
+ */
 s32 modelCacheAddModel(ResourceBank *bank, s32 index, s32 hold) {
-    ResourceLayout *cache = (ResourceLayout *)bank->layout;
+    ResourceLayout *cache = bank->layout;
     ModelSource *source;
 
     if (index >= 3600) {
         return -1;
     }
-    source = &bank->parts[index];
-    if (!cache->parts[index].uses) {
+    if (cache->parts[index].uses == 0) {
         cache->parts[index].uses = hold ? 2 : 1;
-        if (modelAddRange(cache->shared, &cache->sharedCount, 256,
-                          source->vertexKey, source->vertexSize, 0) < 0) {
+        source = &bank->parts[index];
+        if (sceneRegisterKeyA(bank, source->vertexKey, source->vertexSize, 0) < 0) {
+            return -1;
+        }
+        if (sceneRegisterKeyB(bank, source->listKey, source->listSize, hold) < 0) {
             return -1;
         }
     } else if (hold) {
         cache->parts[index].uses++;
-    } else {
-        return 0;
+        source = &bank->parts[index];
+        if (sceneRegisterKeyB(bank, source->listKey, source->listSize, hold) < 0) {
+            return -1;
+        }
     }
-    return modelAddRange(cache->instances, &cache->instanceCount, 1800,
-                         source->listKey, source->listSize, hold);
+    return 0;
 }
-#else
-INCLUDE_ASM("span_1000", modelCacheAddModel);
-#endif
 s32 sceneLoadGroupRefCounted(ResourceBank *bank, s32 group, s32 hold)
 {
     ResourceLayout *state = bank->layout;

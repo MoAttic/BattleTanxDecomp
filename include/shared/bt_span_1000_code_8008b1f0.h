@@ -19,6 +19,8 @@ typedef struct Vec3f {
     f32 y;
     f32 z;
 } Vec3f;
+struct SceneModelPart;
+
 typedef struct PointZX {
     f32 z;
     f32 x;
@@ -107,7 +109,7 @@ typedef struct EffectKind11 {
     u16 spin[3];
     s32 frame;
     u8 flags;
-    s32 part;
+    struct SceneModelPart *part;
 } EffectKind11;
 
 /* Kind 0x13: draws a model at a transform another effect owns. */
@@ -356,8 +358,8 @@ typedef struct EffectKind12 {
     s32 z;
     s32 object;
     s32 record;
-    s8 aimed;
-    s8 options;
+    u8 aimed;
+    u8 options;
     s16 heading;
 } EffectKind12;
 typedef struct EffectKind1F {

@@ -369,8 +369,8 @@ void *cameraEffectCreate(f32 x, f32 z, u16 angle, s8 mode, u8 index) {
     return effect;
 }
 
-#ifdef NON_MATCHING
 #include "game/effect_drawing.h"
+#include "game/mapped_data.h"
 s32 pointInsideBounds(f32, f32);
 f32 angleSin(u32);
 f32 angleCos(u32);
@@ -390,6 +390,11 @@ static inline CombatUnit *cameraPickUnit(CameraEffect *camera, s32 mode) {
     return squadSetModesFromVisibility(playerGetRecord(camera->index), mode);
 }
 
+/**
+ * Move the camera of an effect for this frame, by the camera kind.
+ * @param arg0 the camera effect
+ * @param arg1 where the new state of the effect goes |
+ */
 void queryObjectUpdateByKind(QueryObject *arg0, s32 *arg1) {
     CameraEffect *camera = (CameraEffect *)arg0;
     PointZX end;
@@ -411,13 +416,30 @@ void queryObjectUpdateByKind(QueryObject *arg0, s32 *arg1) {
     case 3:
         pad = controllerReadMirrored(camera->index);
         player = playerGetRecord(camera->index);
-        if (((pad->pressed & player->controlFlags[4]) && (unit = cameraPickUnit(camera, 2)) != NULL)
-            || (camera->startTick + 30 < (s32)D_801B4AA8 && (unit = cameraPickUnit(camera, 0)) != NULL)) {
-            if (player->locked == 0 && !(unit->flags & 4)) {
-                unit->turretHeading = unit->hullHeading;
+        if (pad->pressed & player->controlFlags[4]) {
+            unit = cameraPickUnit(camera, 2);
+            if (unit != NULL) {
+                if (player->locked == 0) {
+                    if (!(unit->flags & 4)) {
+                        unit->turretHeading = unit->hullHeading;
+                    }
+                }
+                cameraAttachEffect(playerGetRecord(camera->index), unit->effect);
+                *arg1 = 2;
+                break;
             }
-            cameraAttachEffect(playerGetRecord(camera->index), unit->effect);
-            *arg1 = 2;
+        }
+        if (camera->startTick + 30 < (s32)D_801B4AA8) {
+            unit = cameraPickUnit(camera, 0);
+            if (unit != NULL) {
+                if (player->locked == 0) {
+                    if (!(unit->flags & 4)) {
+                        unit->turretHeading = unit->hullHeading;
+                    }
+                }
+                cameraAttachEffect(playerGetRecord(camera->index), unit->effect);
+                *arg1 = 2;
+            }
         }
         break;
     case 2:
@@ -458,9 +480,6 @@ void queryObjectUpdateByKind(QueryObject *arg0, s32 *arg1) {
         break;
     }
 }
-#else
-INCLUDE_ASM("span_1000", queryObjectUpdateByKind);
-#endif
 void cameraApplyAnchorTarget(CameraEffect *record, s32 unused, AnchorFrame *source, void *target)
 {
     switch ((u8)record->mode) {

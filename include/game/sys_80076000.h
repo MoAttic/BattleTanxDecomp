@@ -1382,10 +1382,8 @@ extern u8 D_B03B9630[];
 extern u8 D_B03C1550[];
 s32 modeDataLoadFromRom(void);
 
-extern void effectSpawnKind11(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 angleX, s32 angleY, s32 angleZ,
-                              s32 arg7, s32 arg8, s32 arg9, f32 arg10, void *part, s32 arg12,
-                              s32 arg13);
-extern f32 D_80071CE8;
+extern s32 effectSpawnKind11(f32 *position, u16 roll, u16 heading, u16 pitch, u16 spinX, u16 spinY, u16 spinZ, u16 direction,
+                             u16 coneMax, u16 coneMin, f32 speed, struct SceneModelPart *part, s32 frame, u8 flags);
 
 extern s16 D_802C13E2;
 extern s16 D_802C13F4;
@@ -1470,7 +1468,7 @@ extern s16 D_802D5A76;
 extern s16 D_802D5A8E;
 extern s16 D_802D5AC0;
 
-extern void effectSpawnModelDebrisAt(s32 sound, f32 *position, s32, s32, s32, s32, s32);
+extern void effectSpawnModelDebrisAt(s32 model, f32 *position, u16 roll, u16 heading, u16 pitch, s32 frame, u8 flags);
 extern void effectDetonateByKind(ShotEffect *, s32, s32, PositionReport *);
 extern void effectDetonateSpawnDebris(ShotEffect *, s32, s32, s32);
 

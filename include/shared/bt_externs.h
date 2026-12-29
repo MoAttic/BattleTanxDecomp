@@ -12,7 +12,6 @@ extern void matrixPackFixed(f32 values[4][4], s32 *packed);
 extern s32 sceneLoadGroupSetRefCounted(ResourceBank *bank, s32 set, s32 hold);
 extern s32 modelLoadFromCart(ResourceBank *src, Scene *dst, s32 index);
 extern void vec3CopyToUnk30(void *target, void *vector);
-extern f32 D_80071CDC;
 extern ViewMatrix D_80071C04;
 extern void objectBuildTransformSinCos(ViewMatrix *out, void *a, void *b, u16 c, s32 d, s32 e);
 extern void sceneQueuePointForVisibleViews(s32 session, s32 model, ViewMatrix *xf, void *b, s32 e);

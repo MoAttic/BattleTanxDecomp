@@ -34,7 +34,7 @@ void effectUpdateFallingDebris(void *arg0, s32 *arg1);
 void effectDrawScaledModel(void *arg0);
 void effectUpdateEmber(EffectKind11 *d, s32 *state);
 void objectDrawTransformed(EffectKind11 *obj);
-extern void effectKind12Update();
+extern void effectKind12Update(struct EffectKind12 *effect, s32 *state);
 extern void impactMarkerHandleEvent();
 void effectDrawTargetModel(void *arg0);
 void effectKind03Update(void *arg0, s32 *arg1);
