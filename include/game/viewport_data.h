@@ -16,6 +16,6 @@ extern u8 D_auto_80135772;
 
 s16 offsetForKind(u16 kind, s32 index);
 void queryObjectInit(struct AttachedCamera *camera, struct Vec3f *offset, struct EffectHeader *anchor, s32 mode);
-s32 viewObjectIsSelectable(void *player, s32 scene);
+s32 viewObjectIsSelectable(PlayerRecord *player, Scene *scene);
 
 #endif

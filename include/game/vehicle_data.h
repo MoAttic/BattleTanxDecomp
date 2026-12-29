@@ -6,26 +6,15 @@
 struct NavigationMesh;
 #include "shared/bt_unit.h"
 
-extern f64 D_80072150;
-extern f64 D_80072190;
-extern f32 D_80125EF0;
-extern f32 D_80125F18;
+/* The tuning of the three kinds of units, in the order small, middle and large. */
+extern f32 D_80125EF0[3]; /* turn rate */
+extern f32 D_auto_80125EFC[3]; /* spawnTuning */
+extern f32 D_auto_80125F08[3]; /* drag */
+extern f32 D_80125F18[3]; /* thrust */
+extern f32 D_auto_80125F24[3]; /* mass */
 extern s32 D_80125FA0;
 extern struct NavigationMesh *D_80135834;
 extern s32 D_801B4AA8;
-extern f32 D_auto_80125EF4;
-extern f32 D_auto_80125EF8;
-extern f32 D_auto_80125EFC;
-extern f32 D_auto_80125F00;
-extern f32 D_auto_80125F04;
-extern f32 D_auto_80125F08;
-extern f32 D_auto_80125F0C;
-extern f32 D_auto_80125F10;
-extern f32 D_auto_80125F1C;
-extern f32 D_auto_80125F20;
-extern f32 D_auto_80125F24;
-extern f32 D_auto_80125F28;
-extern f32 D_auto_80125F2C;
 extern f64 D_800728B0;
 extern f64 D_80072908;
 extern s32 D_auto_801B4AD4;

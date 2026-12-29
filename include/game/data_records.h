@@ -92,6 +92,16 @@ typedef struct SpawnOrder {
     u8 role;
 } SpawnOrder;
 
+s32 unitSpawnDeathEffectSlot(s16 id, SpawnOrder *order);
+
+/** @behavior Where a recorded demo holds one unit in the running frame. */
+typedef struct DemoPose {
+    f32 x;
+    f32 z;
+    u16 heading;
+    u16 turretHeading;
+} DemoPose;
+
 /** @behavior One place unitUpdateDriveControl tries to move a unit to. It tries 5 of them in order. */
 typedef struct PlacementSpot {
     f32 x;

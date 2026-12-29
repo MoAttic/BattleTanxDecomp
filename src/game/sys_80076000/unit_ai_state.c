@@ -167,7 +167,7 @@ void unitClearPairingsFor(s16 unitId) {
     }
 }
 #ifdef NON_MATCHING
-void unitInitAiState(s16 id, s32 engaged, s8 role) {
+void unitInitAiState(s16 id, s32 engaged, u8 role) {
     PointZX point;
     ViewMatrix matrix;
     s32 delta;
@@ -211,7 +211,7 @@ void unitInitAiState(s16 id, s32 engaged, s8 role) {
 
         ai->role = 0;
         driver = playerGetRecord(unit->player);
-        unitComputeHeadingErrors(unit, &unit->railX, NULL, &delta, 0);
+        unitComputeHeadingErrors(unit, &unit->railZ, NULL, &delta, 0);
         driver->facesRailEnd = delta <= 0x7FFF;
     } else {
         ai->role = role;

@@ -172,7 +172,14 @@ typedef struct MissionStart {
     s32 taken;
 } MissionStart;
 
-/* levelLoadAndInit clears a scene and copies the head of its level: nothing reads the two cleared blocks. */
+/* The rail a unit of kind 2 starts on. sceneSpawnStageEffects reads its two ends from the objects of the level. */
+typedef struct SceneRail {
+    u8 present;
+    f32 startZ, startX;
+    f32 endZ, endX;
+} SceneRail;
+
+/* levelLoadAndInit clears a scene and copies the head of its level: nothing reads clearedA. */
 typedef struct Scene {
     s32 words[4];
     f32 gridX;
@@ -180,7 +187,7 @@ typedef struct Scene {
     s32 gridWords[2];
     s32 clearedA[41];
     s32 flags;
-    s32 clearedB[20];
+    SceneRail rails[4]; /* by the start slot of the player */
     StartPoint oneTeamStarts[1][5];
     StartPoint twoTeamStarts[2][5];
     StartPoint threeTeamStarts[3][5];

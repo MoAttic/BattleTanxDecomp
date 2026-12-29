@@ -5,30 +5,52 @@
 #include "game/mapped_data.h"
 #include "include_asm.h"
 #include "shared/bt_unit.h"
-
 #include <ultra64.h>
-#include "game/sys_80076000.h"
+#include "game/vehicle_data.h"
+#include "game/data_records.h"
+#include "game/navigation_calls.h"
+#include "shared/bt_span_1000_code_8008011c.h"
+#include "shared/bt_span_1000_code_800f29f0.h"
+#include "shared/bt_menu_render.h"
+#include "shared/bt_records.h"
+#include "shared/bt_externs.h"
+#include "game/object_calls.h"
+#include "shared/bt_span_1000_code_80091a60.h"
+
+s32 spatialRecordInsert(void *object, s32 x, s32 z, s32 minX, s32 maxX, s32 minZ, s32 maxZ, u16 mask, u16 heading);
+
+/**
+ * Sets the box a unit of one kind covers on the ground.
+ * @param x the place of the box
+ * @param y the place of the box on the other axis
+ * @param flags what the box collides with
+ * @param shape the kind of the unit
+ * @param box the box to set
+ * @param scale 1 for the unit's own size
+ */
 void areaBoxInitForShape(f32 x, f32 y, u16 flags, u32 shape, AreaBox *box, f32 scale)
 {
     switch (shape) {
     case 0:
-        areaBoxInit(box, x, y, scale * D_8007212C, scale * D_80072120, scale * D_80072124, scale * D_80072128, flags);
+        areaBoxInit(box, x, y, scale * -35.0f, scale * 35.0f, scale * -73.0f, scale * 81.0f, flags);
         break;
     case 1:
-        areaBoxInit(box, x, y, scale * D_80072130, scale * D_80072138, scale * D_80072134, scale * D_80072138, flags);
+        areaBoxInit(box, x, y, scale * -26.0f, scale * 26.0f, scale * -38.0f, scale * 26.0f, flags);
         break;
     case 2:
-        areaBoxInit(box, x, y, scale * D_80072148, scale * D_8007213C, scale * D_80072140, scale * D_80072144, flags);
+        areaBoxInit(box, x, y, scale * -60.0f, scale * 60.0f, scale * -75.0f, scale * 81.0f, flags);
         break;
     }
 }
 
-s32 viewObjectIsSelectable(void *arg0, s32 arg1) {
-    PlayerRecord *player = arg0;
-    u8 index = D_801260A0[player->type];
-
-    arg1 += index * 20;
-    if (*(u8 *)(arg1 + 0xC8)) {
+/**
+ * Whether a player's unit of kind 2 can still start on the rail of the scene.
+ * @param player the player that spawns
+ * @param scene the running scene
+ * @return 1 when the player's start has a rail nobody took yet and the game uses rails
+ */
+s32 viewObjectIsSelectable(PlayerRecord *player, Scene *scene) {
+    if (scene->rails[D_801260A0[player->type]].present) {
         if (!(player->progressFlags & 2)) {
             if (gameGetCurrentState()->mode != 9U) {
                 return 1;
@@ -37,338 +59,257 @@ s32 viewObjectIsSelectable(void *arg0, s32 arg1) {
     }
     return 0;
 }
-#ifdef NON_MATCHING
-#include "game/vehicle_data.h"
-s32 sceneGet();
-s32 unitInitAiState(s16, s32, u8);
-s32 angleFromRadiansLookup(f32);
-s32 spatialRecordInsert(void *, s32, s32, s32, s32, s32, s32, u16, u16);
 
-s32 unitSpawnDeathEffectSlot(s32 arg0, void *arg1) {
-    s32 var_a3;
-    PlayerRecord *temp_v0;
-    f32 (*var_s0)[4];
-    f32 *temp_v0_3;
-    f32 *var_a2;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f0_3;
-    f32 temp_f10;
-    f32 temp_f20;
-    f32 temp_f22;
-    f32 temp_f2;
-    f32 temp_f4;
-    s32 temp_a0;
-    s32 temp_s0;
-    s32 temp_v0_5;
-    s32 temp_v1;
-    s32 var_a0_2;
-    s32 var_v0;
-    s32 var_v0_2;
-    u32 temp_v1_2;
-    u8 temp_v1_3;
-    void *temp_s1;
+
+/* The degrees of one binary angle unit, and the way back. */
+#define ANGLE_DEGREES(units) ((units) * 0.0054931640625)
+#define DEGREES_ANGLE(degrees) ((degrees) * 182.04444444)
+
+/**
+ * Puts a unit into the world: its effect, its place, its motion, its weapons and its record in the spatial index.
+ * @param id the unit to start
+ * @param order where it starts, for which player and as what kind
+ * @return 0, or -1 when no effect slot is free
+ */
+s32 unitSpawnDeathEffectSlot(s16 id, SpawnOrder *order) {
+    CombatUnit *unit = unitGetRecord(id);
+    PlayerRecord *player = playerGetRecord(order->request.player);
+    SelectionEntry *entry = tableEntry72Get(player->id);
+    EffectKind00 *effect = effectSlotFree(1, 0, sizeof(EffectKind00));
     u16 heading;
-    void *temp_s5;
-    void *temp_v0_2;
-    void *temp_v0_4;
-    void *var_a0;
-    void *var_v1;
+    s32 i;
 
-    temp_s1 = unitGetRecord(arg0);
-    temp_v0 = playerGetRecord((*(u16 *)((u8 *)(arg1) + 2)));
-    temp_s5 = tableEntry72Get(temp_v0->id);
-    temp_v0_2 = effectSlotFree(1, 0, 0x14);
-    if (temp_v0_2 != NULL) {
-        (*(void **)((u8 *)(temp_s1) + 0x504)) = temp_v0_2;
-        (*(void **)((u8 *)(temp_v0_2) + 0xC)) = temp_s1;
-        (*(u8 *)((u8 *)(temp_v0_2) + 0x11)) = (u8) (*(u8 *)((u8 *)(arg1) + 0x12));
-        (*(u16 *)((u8 *)(temp_v0_2) + 0x12)) = (u16) (*(u16 *)((u8 *)(arg1) + 0x14));
-        (*(s8 *)((u8 *)(temp_s1) + 0x40A)) = 0x80;
-        (*(s8 *)((u8 *)(temp_s1) + 0)) = 1;
-        (*(s8 *)((u8 *)(temp_s1) + 1)) = 1;
-        (*(s8 *)((u8 *)(temp_s1) + 2)) = 1;
-        (*(u8 *)((u8 *)(temp_s1) + 3)) = (u8) (*(u8 *)((u8 *)(arg1) + 0));
-        (*(u8 *)((u8 *)(temp_s1) + 4)) = (u8) (*(u16 *)((u8 *)(arg1) + 2));
-        (*(u8 *)((u8 *)(temp_s1) + 5)) = (u8) temp_v0->team;
-        (*(s32 *)((u8 *)(temp_s1) + 0x18)) = (s32) (*(s32 *)((u8 *)(arg1) + 0x18));
-        (*(s32 *)((u8 *)(temp_s1) + 0x3F0)) = 0;
-        (*(s32 *)((u8 *)(temp_s1) + 0x3F4)) = 0;
-        (*(s8 *)((u8 *)(temp_s1) + 0x370)) = 0;
-        (*(f32 *)((u8 *)(temp_s1) + 0x38)) = 0.0f;
-        (*(f32 *)((u8 *)(temp_s1) + 0x30)) = 0.0f;
-        (*(u16 *)((u8 *)(temp_s1) + 0x14)) = (u16) (*(u16 *)((u8 *)(arg1) + 0x1C));
-        if ((*(u8 *)((u8 *)(temp_v0_2) + 0x11)) != 0) {
-            temp_v0_3 = tableEntryOrNull8033B61C((s32) (*(u16 *)((u8 *)(temp_v0_2) + 0x12)));
-            (*(f32 *)((u8 *)(temp_s1) + 0x24)) = (f32) (*(f32 *)((u8 *)(temp_v0_3) + 0));
-            (*(s32 *)((u8 *)(temp_s1) + 0x28)) = 0;
-            (*(f32 *)((u8 *)(temp_s1) + 0x2C)) = (f32) (*(f32 *)((u8 *)(temp_v0_3) + 4));
-            temp_f0 = (f32) ((f64) (*(u16 *)((u8 *)(temp_v0_3) + 8)) * 0.0054931640625);
-            (*(f32 *)((u8 *)(temp_s1) + 0x34)) = temp_f0;
-            (*(f32 *)((u8 *)(temp_s1) + 0x400)) = temp_f0;
-            (*(f32 *)((u8 *)(temp_s1) + 0x3FC)) = (f32) ((f64) (*(u16 *)((u8 *)(temp_v0_3) + 0xA)) * 0.0054931640625);
-        } else {
-            (*(f32 *)((u8 *)(temp_s1) + 0x24)) = (f32) (*(f32 *)((u8 *)(arg1) + 4));
-            (*(s32 *)((u8 *)(temp_s1) + 0x28)) = (s32) (*(s32 *)((u8 *)(arg1) + 8));
-            (*(f32 *)((u8 *)(temp_s1) + 0x2C)) = (f32) (*(f32 *)((u8 *)(arg1) + 0xC));
-            temp_f0_2 = (f32) ((f64) (*(u16 *)((u8 *)(arg1) + 0x10)) * 0.0054931640625);
-            (*(f32 *)((u8 *)(temp_s1) + 0x34)) = temp_f0_2;
-            (*(f32 *)((u8 *)(temp_s1) + 0x3FC)) = temp_f0_2;
-            (*(f32 *)((u8 *)(temp_s1) + 0x400)) = (f32) (*(f32 *)((u8 *)(temp_s1) + 0x34));
-        }
-        (*(s32 *)((u8 *)(temp_s1) + 0x450)) = 0;
-        (*(f32 *)((u8 *)(temp_s1) + 0x3F8)) = (f32) (*(f32 *)((u8 *)(temp_s1) + 0x34));
-        if ((*(s32 *)((u8 *)(temp_s1) + 0x18)) == 2) {
-            temp_s0 = sceneGet();
-            if (((*(u8 *)((u8 *)(temp_s1) + 3)) == 0) || (temp_v0->isAi != 0) || (var_a0 = temp_s1 + 0x378, (gameGetCurrentState()->mode == 7U))) {
-                var_a0 = temp_s1 + 0x378;
-                if (((*(u8 *)((u8 *)((temp_s0 + (D_801260A0[(*(u8 *)((u8 *)(temp_s1) + 4))] * 0x14))) + 0xC8)) != 0) && !(temp_v0->progressFlags & 2)) {
-                    var_a0 = temp_s1 + 0x378;
-                    if (gameGetCurrentState()->mode != 9U) {
-                        var_a0 = temp_s1 + 0x378;
-                        if (gameGetCurrentState()->mode != 2U) {
-                            (*(u16 *)((u8 *)(temp_s1) + 0x14)) = (u16) ((*(u16 *)((u8 *)(temp_s1) + 0x14)) | 0x804);
-                            temp_v0->progressFlags |= 2;
-                            (*(f32 *)((u8 *)(temp_s1) + 0x4D4)) = (f32) (*(f32 *)((u8 *)((temp_s0 + (D_801260A0[(*(u8 *)((u8 *)(temp_s1) + 4))] * 0x14))) + 0xD0));
-                            (*(f32 *)((u8 *)(temp_s1) + 0x4D0)) = (f32) (*(f32 *)((u8 *)((temp_s0 + (D_801260A0[(*(u8 *)((u8 *)(temp_s1) + 4))] * 0x14))) + 0xCC));
-                            temp_v0_4 = temp_s0 + (D_801260A0[(*(u8 *)((u8 *)(temp_s1) + 4))] * 0x14);
-                            temp_f22 = (*(f32 *)((u8 *)(temp_v0_4) + 0xD8)) - (*(f32 *)((u8 *)(temp_v0_4) + 0xD0));
-                            temp_f20 = (*(f32 *)((u8 *)(temp_v0_4) + 0xD4)) - (*(f32 *)((u8 *)(temp_v0_4) + 0xCC));
-                            temp_f10 = sqrtf((temp_f22 * temp_f22) + (temp_f20 * temp_f20));
-                            (*(f32 *)((u8 *)(temp_s1) + 0x4DC)) = (f32) (temp_f22 / temp_f10);
-                            (*(f32 *)((u8 *)(temp_s1) + 0x4D8)) = (f32) (temp_f20 / temp_f10);
-                            temp_f4 = (((*(f32 *)((u8 *)(temp_s1) + 0x24)) - (*(f32 *)((u8 *)(temp_s1) + 0x4D4))) * (*(f32 *)((u8 *)(temp_s1) + 0x4DC))) + (((*(f32 *)((u8 *)(temp_s1) + 0x2C)) - (*(f32 *)((u8 *)(temp_s1) + 0x4D0))) * (*(f32 *)((u8 *)(temp_s1) + 0x4D8)));
-                            (*(f32 *)((u8 *)(temp_s1) + 0x4E0)) = temp_f10;
-                            (*(f32 *)((u8 *)(temp_s1) + 0x4E4)) = temp_f4;
-                            if (temp_f4 < 0.0f) {
-                                (*(f32 *)((u8 *)(temp_s1) + 0x4E4)) = 0.0f;
-                            }
-                            temp_f2 = (*(f32 *)((u8 *)(temp_s1) + 0x4E0));
-                            if (temp_f2 < (*(f32 *)((u8 *)(temp_s1) + 0x4E4))) {
-                                (*(f32 *)((u8 *)(temp_s1) + 0x4E4)) = temp_f2;
-                            }
-                            (*(f32 *)((u8 *)(temp_s1) + 0x24)) = (f32) ((*(f32 *)((u8 *)(temp_s1) + 0x4D4)) + ((*(f32 *)((u8 *)(temp_s1) + 0x4E4)) * (*(f32 *)((u8 *)(temp_s1) + 0x4DC))));
-                            (*(f32 *)((u8 *)(temp_s1) + 0x2C)) = (f32) ((*(f32 *)((u8 *)(temp_s1) + 0x4D0)) + ((*(f32 *)((u8 *)(temp_s1) + 0x4E4)) * (*(f32 *)((u8 *)(temp_s1) + 0x4D8))));
-                            if ((*(f32 *)((u8 *)(temp_s1) + 0x4DC)) < 0.0f) {
-                                var_v0 = -angleFromRadiansLookup((*(f32 *)((u8 *)(temp_s1) + 0x4D8)));
-                            } else {
-                                var_v0 = angleFromRadiansLookup((*(f32 *)((u8 *)(temp_s1) + 0x4D8)));
-                            }
-                            temp_f0_3 = (f32) ((f64) ((var_v0 & 0xFFFF) + 0xC000) * 0.0054931640625);
-                            (*(f32 *)((u8 *)(temp_s1) + 0x34)) = temp_f0_3;
-                            (*(f32 *)((u8 *)(temp_s1) + 0x3FC)) = temp_f0_3;
-                            (*(s32 *)((u8 *)(temp_s1) + 0x4E8)) = 0;
-                            (*(s32 *)((u8 *)(temp_s1) + 0x4EC)) = 0;
-                            (*(s32 *)((u8 *)(temp_s1) + 0x4F0)) = -1;
-                            (*(f32 *)((u8 *)(temp_s1) + 0x400)) = (f32) (*(f32 *)((u8 *)(temp_s1) + 0x34));
-                            (*(f32 *)((u8 *)(temp_s1) + 0x3F8)) = (f32) (*(f32 *)((u8 *)(temp_s1) + 0x34));
-                            goto block_23;
-                        }
-                    }
-                }
-            }
-        } else {
-block_23:
-            var_a0 = temp_s1 + 0x378;
-        }
-        (*(s32 *)((u8 *)(temp_s1) + 0x3C8)) = 0;
-        (*(s32 *)((u8 *)(temp_s1) + 0x3CC)) = 0;
-        (*(s32 *)((u8 *)(temp_s1) + 0x3D0)) = 0;
-        (*(s32 *)((u8 *)(temp_s1) + 0x3D4)) = 0;
-        (*(s32 *)((u8 *)(temp_s1) + 0x3D8)) = 0;
-        (*(s32 *)((u8 *)(temp_s1) + 0x3DC)) = 0;
-        (*(s32 *)((u8 *)(temp_s1) + 0x3E0)) = 0;
-        (*(s32 *)((u8 *)(temp_s1) + 0x3E4)) = 0;
-        (*(s32 *)((u8 *)(temp_s1) + 0x3E8)) = 0;
-        (*(s32 *)((u8 *)(temp_s1) + 0x3EC)) = 0;
-        (*(s32 *)((u8 *)(temp_s1) + 0x3B4)) = 0;
-        blockClear(var_a0);
-        temp_v1 = (*(s32 *)((u8 *)(temp_s1) + 0x18));
-        switch (temp_v1) {
-        case 1:
-            (*(s32 *)((u8 *)(temp_s1) + 0x20)) = 0x1E;
-            (*(f32 *)((u8 *)(temp_s1) + 0x3B8)) = (f32) D_80125F18;
-            (*(f32 *)((u8 *)(temp_s1) + 0x378)) = (f32) (1.0f / D_auto_80125F24);
-            (*(f32 *)((u8 *)(temp_s1) + 0x380)) = (f32) 1.0f;
-            (*(f32 *)((u8 *)(temp_s1) + 0x37C)) = (f32) (1.0f / ((D_auto_80125F24 / 12.0f) * 6554.0f));
-            (*(f32 *)((u8 *)(temp_s1) + 0x3BC)) = (f32) D_auto_80125EFC;
-            (*(f32 *)((u8 *)(temp_s1) + 0x3C0)) = (f32) D_80125EF0;
-            (*(f32 *)((u8 *)(temp_s1) + 0x3C4)) = (f32) D_auto_80125F08;
-            break;
-        case 0:
-            (*(s32 *)((u8 *)(temp_s1) + 0x20)) = 0x64;
-            (*(f32 *)((u8 *)(temp_s1) + 0x3B8)) = (f32) D_auto_80125F1C;
-            (*(f32 *)((u8 *)(temp_s1) + 0x378)) = (f32) (1.0f / D_auto_80125F28);
-            (*(f32 *)((u8 *)(temp_s1) + 0x380)) = (f32) 1.0f;
-            (*(f32 *)((u8 *)(temp_s1) + 0x37C)) = (f32) (1.0f / ((D_auto_80125F28 / 12.0f) * 6554.0f));
-            (*(f32 *)((u8 *)(temp_s1) + 0x3BC)) = (f32) D_auto_80125F00;
-            (*(f32 *)((u8 *)(temp_s1) + 0x3C0)) = (f32) D_auto_80125EF4;
-            (*(f32 *)((u8 *)(temp_s1) + 0x3C4)) = (f32) D_auto_80125F0C;
-            break;
-        case 2:
-            (*(s32 *)((u8 *)(temp_s1) + 0x20)) = 0xC8;
-            (*(f32 *)((u8 *)(temp_s1) + 0x3B8)) = (f32) D_auto_80125F20;
-            (*(f32 *)((u8 *)(temp_s1) + 0x378)) = (f32) (1.0f / D_auto_80125F2C);
-            (*(f32 *)((u8 *)(temp_s1) + 0x380)) = (f32) 1.0f;
-            (*(f32 *)((u8 *)(temp_s1) + 0x37C)) = (f32) (1.0f / ((D_auto_80125F2C / 12.0f) * 6554.0f));
-            (*(f32 *)((u8 *)(temp_s1) + 0x3BC)) = (f32) D_auto_80125F04;
-            (*(f32 *)((u8 *)(temp_s1) + 0x3C0)) = (f32) D_auto_80125EF8;
-            (*(f32 *)((u8 *)(temp_s1) + 0x3C4)) = (f32) D_auto_80125F10;
-            break;
-        }
-        if ((temp_v0->isAi != 0) && (gameStateModeIs3To6() != 0) && ((*(s32 *)((u8 *)(temp_s1) + 0x18)) == 2)) {
-            if ((*(u16 *)((u8 *)(temp_s1) + 0x14)) & 4) {
-                var_v0_2 = (*(s32 *)((u8 *)(temp_s1) + 0x20)) * 2;
-            } else {
-                temp_v0_5 = (*(s32 *)((u8 *)(temp_s1) + 0x20));
-                var_v0_2 = temp_v0_5 + (temp_v0_5 >> 1);
-            }
-            (*(s32 *)((u8 *)(temp_s1) + 0x20)) = var_v0_2;
-        }
-        var_s0 = temp_s1 + 0x54;
-        (*(s32 *)((u8 *)(temp_s1) + 0x4B0)) = -0x3E8;
-        (*(s32 *)((u8 *)(temp_s1) + 0x4B4)) = -0x3E8;
-        (*(s32 *)((u8 *)(temp_s1) + 0x4B8)) = -0x3E8;
-        (*(s32 *)((u8 *)(temp_s1) + 0x454)) = 0;
-        (*(s32 *)((u8 *)(temp_s1) + 0x460)) = -1;
-        (*(s32 *)((u8 *)(temp_s1) + 0x458)) = -1;
-        (*(s32 *)((u8 *)(temp_s1) + 0x45C)) = -1;
-        (*(s8 *)((u8 *)(temp_s1) + 0x464)) = 0;
-        (*(s8 *)((u8 *)(temp_s1) + 0x406)) = 0;
-        (*(s8 *)((u8 *)(temp_s1) + 0x407)) = 0;
-        (*(s8 *)((u8 *)(temp_s1) + 0x404)) = 0;
-        (*(s8 *)((u8 *)(temp_s1) + 0x405)) = 0;
-        (*(s32 *)((u8 *)(temp_s1) + 0x1C)) = (s32) (*(s32 *)((u8 *)(temp_s1) + 0x20));
-        matrixIdentity(var_s0);
-        matrixFromEulerRadians(var_s0, temp_s1 + 0x30);
-        vec3CopyToUnk30(var_s0, temp_s1 + 0x24);
-        var_a2 = temp_s1 + 0x40C;
-        (*(s32 *)((u8 *)(temp_s1) + 0x94)) = 0;
-        do {
-            (*(f32 *)((u8 *)(var_a2) + 0)) = var_s0[0][0];
-            (*(f32 *)((u8 *)(var_a2) + 4)) = (f32) var_s0[0][1];
-            (*(f32 *)((u8 *)(var_a2) + 8)) = (f32) var_s0[0][2];
-            (*(f32 *)((u8 *)(var_a2) + 0xC)) = (f32) var_s0[0][3];
-            var_s0++;
-            var_a2 += 4;
-        } while (var_s0 != (temp_s1 + 0x94));
-        *var_a2 = var_s0[0][0];
-        var_a0_2 = 0x10;
-        var_v1 = temp_s1 + 0x20;
-        (*(s32 *)((u8 *)(temp_s1) + 0x474)) = 0;
-        (*(s32 *)((u8 *)(temp_s1) + 0x478)) = -0x3E8;
-        (*(f32 *)((u8 *)(temp_s1) + 0x384)) = (f32) (*(f32 *)((u8 *)(temp_s1) + 0x24));
-        (*(f32 *)((u8 *)(temp_s1) + 0x388)) = (f32) (*(f32 *)((u8 *)(temp_s1) + 0x2C));
-        (*(f32 *)((u8 *)(temp_s1) + 0x394)) = (f32) (*(f32 *)((u8 *)(temp_s1) + 0x34));
-        do {
-            (*(s16 *)((u8 *)(var_v1) + 0x480)) = 0;
-            var_a0_2 -= 1;
-            var_v1 -= 2;
-        } while (var_a0_2 >= 0);
-        if (D_auto_80135765 != 0) {
-            (*(s32 *)((u8 *)(temp_s1) + 0x474)) = 5;
-            (*(s16 *)((u8 *)(temp_s1) + 0x48C)) = 1;
-            (*(s16 *)((u8 *)(temp_s1) + 0x498)) = 0x3C;
-            (*(s16 *)((u8 *)(temp_s1) + 0x49A)) = 3;
-            (*(s16 *)((u8 *)(temp_s1) + 0x48A)) = 0x32;
-            (*(s16 *)((u8 *)(temp_s1) + 0x488)) = 0x32;
-            (*(s16 *)((u8 *)(temp_s1) + 0x496)) = 0x32;
-            (*(s16 *)((u8 *)(temp_s1) + 0x48E)) = 0x63;
-        }
-        (*(s32 *)((u8 *)(temp_s1) + 0xC)) = 0;
-        if ((D_auto_8013576A != 0) && ((*(u8 *)((u8 *)(temp_s1) + 3)) != 0) && ((*(u8 *)((u8 *)(temp_s1) + 4)) == 0)) {
-            (*(s32 *)((u8 *)(temp_s1) + 0xC)) = 0xF4240;
-        }
-        (*(s32 *)((u8 *)(temp_s1) + 0x10)) = 0;
-        (*(f32 *)((u8 *)(temp_s1) + 0x4A8)) = (f32) 1.0f;
-        heading = (u16)(u32)(((CombatUnit *)temp_s1)->hullHeading * 182.04444444);
-        temp_a0 = (*(s32 *)((u8 *)(temp_s1) + 0x18));
-        switch (temp_a0) {
-        default:
-            (*(s32 *)((u8 *)(temp_s1) + 0x98)) = 0;
-            break;
-        case 1:
-            (*(s32 *)((u8 *)(temp_s1) + 0x468)) = 2;
-            (*(s32 *)((u8 *)(temp_s1) + 0x46C)) = -0x3E8;
-            (*(s16 *)((u8 *)(temp_s1) + 0x484)) = 0x96;
-            var_a3 = -0x1A;
-block_60:
-            ((CombatUnit *)temp_s1)->record = spatialRecordInsert(
-                ((CombatUnit *)temp_s1)->effect,
-                (s32)((CombatUnit *)temp_s1)->position[0], (s32)((CombatUnit *)temp_s1)->position[2],
-                var_a3, -var_a3, temp_a0 == 1 ? -38 : (temp_a0 == 0 ? -73 : -75),
-                temp_a0 == 1 ? 26 : 81, 0x4D6, heading);
-            (*(s32 *)((u8 *)(temp_s1) + 0x98)) = 0;
-            break;
-        case 0:
-            (*(s32 *)((u8 *)(temp_s1) + 0x468)) = 1;
-            (*(s32 *)((u8 *)(temp_s1) + 0x46C)) = -0x3E8;
-            (*(s16 *)((u8 *)(temp_s1) + 0x482)) = 0x46;
-            var_a3 = -0x23;
-            goto block_60;
-        case 2:
-            (*(s32 *)((u8 *)(temp_s1) + 0x468)) = 3;
-            (*(s32 *)((u8 *)(temp_s1) + 0x46C)) = -0x3E8;
-            (*(s16 *)((u8 *)(temp_s1) + 0x486)) = 0x46;
-            var_a3 = -0x3C;
-            goto block_60;
-        }
-        (*(s32 *)((u8 *)(temp_s1) + 0x4FC)) = 0;
-        if ((*(u8 *)((u8 *)(temp_v0_2) + 0x11)) == 0) {
-            if (D_80135834 != 0) {
-                unitInitAiState(arg0, (*(u8 *)((u8 *)(arg1) + 0x16)) == 0, (*(u8 *)((u8 *)(arg1) + 0x1E)));
-            } else {
-                (*(s8 *)((u8 *)(temp_s1) + 0x350)) = 0;
-                (*(s8 *)((u8 *)(temp_s1) + 0x40A)) = 0x10;
-            }
-        }
-        if (D_80125FA0 == 0) {
-            D_80125FA0 = 1;
-        }
-        if ((*(u16 *)((u8 *)(temp_s1) + 0x14)) & 0x1000) {
-            (*(s32 *)((u8 *)(temp_s1) + 8)) = 0;
-            (*(s32 *)((u8 *)(temp_s1) + 0xC)) = (s32) (D_801B4AA8 + 0x3C);
-        }
-        if (D_auto_80135761 != 0) {
-            (*(u16 *)((u8 *)(temp_s1) + 0x14)) = (u16) ((*(u16 *)((u8 *)(temp_s1) + 0x14)) | 0x80);
-        }
-        (*(s32 *)((u8 *)(temp_s1) + 0x374)) = (s32) (*(s32 *)((u8 *)(temp_s5) + 0x40));
-        temp_v1_2 = gameGetCurrentState()->mode;
-        switch (temp_v1_2) {
-        case 3:
-        case 4:
-        case 5:
-        case 6:
-            if ((temp_v0->type == 0) && (temp_v0->id != 9)) {
-block_79:
-                unitDropRewardByKind(temp_s1, (*(s32 *)((u8 *)(temp_s5) + 0x40)));
-                unitDropRewardByKind(temp_s1, (*(s32 *)((u8 *)(temp_s5) + 0x44)));
-            }
-            break;
-        case 0:
-        case 1:
-        case 2:
-        case 9:
-            temp_v1_3 = temp_v0->progressFlags;
-            if ((temp_v1_3 & 4) && !((*(u16 *)((u8 *)(temp_s1) + 0x14)) & 0x100)) {
-                temp_v0->progressFlags = temp_v1_3 & 0xFB;
-            } else {
-                goto block_79;
-            }
-            break;
-        }
-        (*(s32 *)((u8 *)(temp_s1) + 0x4F4)) = 0;
-        temp_v0->count += 1;
-        return 0;
+    if (effect == NULL) {
+        return -1;
     }
-    return -1;
+    unit->effect = effect;
+    effect->unit = unit;
+    effect->fromPointTable = order->request.fromPointTable;
+    effect->pointIndex = order->request.pointIndex;
+    unit->collisionMask = 0x80;
+    unit->active = 1;
+    unit->visible = 1;
+    unit->enabled = 1;
+    unit->primary = order->request.selected;
+    unit->player = order->request.player;
+    unit->team = player->team;
+    unit->kind = order->request.unitKind;
+    unit->flags = order->flags;
+    unit->driveReset = 0;
+    unit->visibleViews = 0;
+    unit->pitch = unit->roll = 0.0f;
+    if (effect->fromPointTable) {
+        DemoPose *pose = (DemoPose *)tableEntryOrNull8033B61C(effect->pointIndex);
+
+        unit->position[0] = pose->x;
+        unit->position[2] = pose->z;
+        unit->position[1] = 0.0f;
+        unit->hullHeading = unit->heading = ANGLE_DEGREES(pose->heading);
+        unit->turretHeading = ANGLE_DEGREES(pose->turretHeading);
+    } else {
+        *(Vec3f *)unit->position = *(Vec3f *)&order->request.x;
+        unit->turretHeading = unit->heading = ANGLE_DEGREES(order->request.heading);
+        unit->hullHeading = unit->heading;
+    }
+    unit->viewHeading = unit->heading;
+    unit->matrixTick = 0;
+    if (unit->kind == 2) {
+        Scene *scene = sceneGet();
+
+        if ((!unit->primary || player->isAi || gameGetCurrentState()->mode == 7)
+            && scene->rails[D_801260A0[unit->player]].present && !(player->progressFlags & 2)
+            && gameGetCurrentState()->mode != 9 && gameGetCurrentState()->mode != 2) {
+            f32 deltaX, deltaZ, length;
+            s32 angle;
+
+            unit->flags |= 0x804;
+            player->progressFlags |= 2;
+            unit->railX = scene->rails[D_801260A0[unit->player]].startX;
+            unit->railZ = scene->rails[D_801260A0[unit->player]].startZ;
+            deltaX = scene->rails[D_801260A0[unit->player]].endX - scene->rails[D_801260A0[unit->player]].startX;
+            deltaZ = scene->rails[D_801260A0[unit->player]].endZ - scene->rails[D_801260A0[unit->player]].startZ;
+            length = sqrtf(deltaX * deltaX + deltaZ * deltaZ);
+            unit->railDirX = deltaX / length;
+            unit->railDirZ = deltaZ / length;
+            unit->railLength = length;
+            unit->railPos = (unit->position[0] - unit->railX) * unit->railDirX + (unit->position[2] - unit->railZ) * unit->railDirZ;
+            if (unit->railPos < 0.0f) {
+                unit->railPos = 0.0f;
+            }
+            if (unit->railPos > unit->railLength) {
+                unit->railPos = unit->railLength;
+            }
+            unit->position[0] = unit->railX + unit->railPos * unit->railDirX;
+            unit->position[2] = unit->railZ + unit->railPos * unit->railDirZ;
+            unit->turretHeading = unit->heading = ANGLE_DEGREES((u16)(unit->railDirX < 0.0f ? -angleFromRadiansLookup(unit->railDirZ) : angleFromRadiansLookup(unit->railDirZ)) + 0xC000);
+            unit->hullHeading = unit->heading;
+            unit->viewHeading = unit->heading;
+            unit->railVelocity = 0.0f;
+            unit->derailTick = 0;
+            unit->derailSound = -1;
+        }
+    }
+    unit->tiltPitch = 0.0f;
+    unit->tiltRoll = 0.0f;
+    unit->pitchVelocity = 0.0f;
+    unit->rollVelocity = 0.0f;
+    unit->shakePitch = 0.0f;
+    unit->shakeRoll = 0.0f;
+    unit->pitchShock = 0.0f;
+    unit->rollShock = 0.0f;
+    unit->hopSpeed = 0.0f;
+    unit->hopHeight = 0.0f;
+    unit->speed = 0.0f;
+    blockClear(&unit->motion);
+    switch (unit->kind) {
+    case 1:
+        unit->maxHealth = 30;
+        unit->thrust = D_80125F18[0];
+        unit->motion.inverseMass = 1.0f / D_auto_80125F24[0];
+        unit->motion.inverseInertia = 1.0f / (D_auto_80125F24[0] / 12.0f * 6554.0f);
+        unit->motion.height = 1.0f;
+        unit->spawnTuning = D_auto_80125EFC[0];
+        unit->turnRate = D_80125EF0[0];
+        unit->drag = D_auto_80125F08[0];
+        break;
+    case 0:
+        unit->maxHealth = 100;
+        unit->thrust = D_80125F18[1];
+        unit->motion.inverseMass = 1.0f / D_auto_80125F24[1];
+        unit->motion.inverseInertia = 1.0f / (D_auto_80125F24[1] / 12.0f * 6554.0f);
+        unit->motion.height = 1.0f;
+        unit->spawnTuning = D_auto_80125EFC[1];
+        unit->turnRate = D_80125EF0[1];
+        unit->drag = D_auto_80125F08[1];
+        break;
+    case 2:
+        unit->maxHealth = 200;
+        unit->thrust = D_80125F18[2];
+        unit->motion.inverseMass = 1.0f / D_auto_80125F24[2];
+        unit->motion.inverseInertia = 1.0f / (D_auto_80125F24[2] / 12.0f * 6554.0f);
+        unit->motion.height = 1.0f;
+        unit->spawnTuning = D_auto_80125EFC[2];
+        unit->turnRate = D_80125EF0[2];
+        unit->drag = D_auto_80125F08[2];
+        break;
+    }
+    if (player->isAi && gameStateModeIs3To6() && unit->kind == 2) {
+        if (unit->flags & 4) {
+            unit->maxHealth = unit->maxHealth * 2;
+        } else {
+            unit->maxHealth = unit->maxHealth + (unit->maxHealth >> 1);
+        }
+    }
+    unit->health = unit->maxHealth;
+    unit->usedTick = -1000;
+    unit->firedTick = -1000;
+    unit->damagedTick = -1000;
+    unit->spawnReset = 0;
+    unit->thirdSound = -1;
+    unit->engineSound = -1;
+    unit->moveSound = -1;
+    unit->hitSoundTicks = 0;
+    unit->leftTreadOffset = 0;
+    unit->rightTreadOffset = 0;
+    unit->leftTreadSpeed = 0;
+    unit->rightTreadSpeed = 0;
+    matrixIdentity(unit->matrix.matrix);
+    matrixFromEulerRadians(unit->matrix.matrix, &unit->pitch);
+    vec3CopyToUnk30(unit->matrix.matrix, unit->position);
+    unit->matrix.fixed = NULL;
+    unit->savedMatrix = unit->matrix;
+    unit->motion.posX = unit->position[0];
+    unit->motion.posZ = unit->position[2];
+    unit->motion.heading = unit->heading;
+    unit->specialWeapon.kind = 0;
+    unit->specialWeapon.firedTick = -1000;
+    for (i = 0; i < 17; i++) {
+        unit->ammo[i] = 0;
+    }
+    if (D_auto_80135765) {
+        unit->specialWeapon.kind = 5;
+        unit->ammo[5] = 50;
+        unit->ammo[4] = 50;
+        unit->ammo[6] = 1;
+        unit->ammo[12] = 60;
+        unit->ammo[13] = 3;
+        unit->ammo[11] = 50;
+        unit->ammo[7] = 99;
+    }
+    unit->protectedUntil = 0;
+    if (D_auto_8013576A && unit->primary && unit->player == 0) {
+        unit->protectedUntil = 1000000;
+    }
+    unit->protected = 0;
+    unit->spawnOne = 1.0f;
+    heading = DEGREES_ANGLE(unit->hullHeading);
+    switch (unit->kind) {
+    case 1:
+        unit->mainWeapon.kind = 2;
+        unit->mainWeapon.firedTick = -1000;
+        unit->ammo[2] = 150;
+        unit->record = spatialRecordInsert(unit->effect, unit->position[0], unit->position[2], -26, 26, -38, 26, 0x4D6, heading);
+        break;
+    case 0:
+        unit->mainWeapon.kind = 1;
+        unit->mainWeapon.firedTick = -1000;
+        unit->ammo[1] = 70;
+        unit->record = spatialRecordInsert(unit->effect, unit->position[0], unit->position[2], -35, 35, -73, 81, 0x4D6, heading);
+        break;
+    case 2:
+        unit->mainWeapon.kind = 3;
+        unit->mainWeapon.firedTick = -1000;
+        unit->ammo[3] = 70;
+        unit->record = spatialRecordInsert(unit->effect, unit->position[0], unit->position[2], -60, 60, -75, 81, 0x4D6, heading);
+        break;
+    }
+    unit->carriedBoxes = NULL;
+    unit->shield = 0;
+    if (!effect->fromPointTable) {
+        if (D_80135834 != NULL) {
+            unitInitAiState(id, order->request.chosen == 0, order->role);
+        } else {
+            unit->mode = 0;
+            unit->collisionMask = 0x10;
+        }
+    }
+    if (D_80125FA0 == 0) {
+        D_80125FA0 = 1;
+    }
+    if (unit->flags & 0x1000) {
+        unit->hitGlow = 0;
+        unit->protectedUntil = D_801B4AA8 + 60;
+    }
+    if (D_auto_80135761) {
+        unit->flags |= 0x80;
+    }
+    unit->rewardKind = entry->firstDropReward;
+    switch (gameGetCurrentState()->mode) {
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+        if (player->type == 0 && player->id != 9) {
+            unitDropRewardByKind(unit, entry->firstDropReward);
+            unitDropRewardByKind(unit, entry->secondDropReward);
+        }
+        break;
+    case 0:
+    case 1:
+    case 2:
+    case 9:
+        if ((player->progressFlags & 4) && !(unit->flags & 0x100)) {
+            player->progressFlags &= ~4;
+        } else {
+            unitDropRewardByKind(unit, entry->firstDropReward);
+            unitDropRewardByKind(unit, entry->secondDropReward);
+        }
+        break;
+    }
+    unit->teleportTick = 0;
+    player->count++;
+    return 0;
 }
-#else
-INCLUDE_ASM("span_1000", unitSpawnDeathEffectSlot);
-#endif
-#include "shared/bt_menu_render.h"
-#include "shared/bt_records.h"
-#include "shared/bt_externs.h"
 
 void unitStopSounds(CombatUnit *arg0) {
     s32 temp_a0;
@@ -391,23 +332,6 @@ void unitStopSounds(CombatUnit *arg0) {
         (arg0->derailSound) = -1;
     }
 }
-#include "game/object_calls.h"
-
-
-
-
-
-
-
-
-#include "shared/bt_menu_render.h"
-#include "shared/bt_span_1000_code_80091a60.h"
-#include "shared/bt_unit.h"
-
-
-                         /* extern */
-
-
 
 /* Resets the active entries and releases their associated resources. */
 

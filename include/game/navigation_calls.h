@@ -18,7 +18,7 @@ struct DriveCommand;
 void aiComputeUnitInput(struct CombatUnit *unit, struct DriveCommand *command);
 
 /* code_800e3c34 */
-void unitInitAiState(s16 arg0, s32 arg1, s8 arg2);
+void unitInitAiState(s16 id, s32 engaged, u8 role);
 
 /* code_800e4820 */
 void aiResetTeamTables(void);

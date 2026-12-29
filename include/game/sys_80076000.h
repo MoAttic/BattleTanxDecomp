@@ -950,17 +950,6 @@ void warningScreenOverlayDraw(Gfx **list);
 #include "shared/bt_span_1000_code_800e5328.h"
 #include "shared/bt_span_1000_code_800e21e4.h"
 extern void areaBoxInit(AreaBox *box, s32 x, s32 y, s32 minA, s32 maxA, s32 minB, s32 maxB, u16 flags);
-extern f32 D_80072120;
-extern f32 D_80072124;
-extern f32 D_80072128;
-extern f32 D_8007212C;
-extern f32 D_80072130;
-extern f32 D_80072134;
-extern f32 D_80072138;
-extern f32 D_8007213C;
-extern f32 D_80072140;
-extern f32 D_80072144;
-extern f32 D_80072148;
 void areaBoxInitForShape(f32 x, f32 y, u16 flags, u32 shape, AreaBox *box, f32 scale);
 
 f32 pointDistanceApprox(f32 *a, f32 *b);

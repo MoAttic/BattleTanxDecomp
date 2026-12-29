@@ -232,7 +232,7 @@ void playerInitCameraView(PlayerRecord *player, PlayerSetup *setup) {
                     D_801260F8.flags = 0;
                 }
                 if (!player->isAi) {
-                    if (D_801260F8.request.unitKind == 2 && viewObjectIsSelectable(player, (s32)scene)) {
+                    if (D_801260F8.request.unitKind == 2 && viewObjectIsSelectable(player, scene)) {
                         if (!player->extraUnitAlive) {
                             player->extraUnitAlive = 1;
                         } else {

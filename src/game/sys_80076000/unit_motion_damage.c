@@ -1184,9 +1184,9 @@ s32 unitUpdateDriveAuto(void *self, f32 *rawInput) {
 
     savedX = unit->position[0];
     savedZ = unit->position[2];
-    unit->position[0] = unit->railZ + unit->railDirZ * unit->railPos;
+    unit->position[0] = unit->railX + unit->railDirX * unit->railPos;
     unit->position[1] = 0.0f;
-    unit->position[2] = unit->railX + unit->railDirX * unit->railPos;
+    unit->position[2] = unit->railZ + unit->railDirZ * unit->railPos;
     spatialSampleMotionAt(unit->record, (s32)unit->position[0], (s32)unit->position[2], ANGLE_UNITS(unit->hullHeading));
 
     if (spatialBodyCollidesAny(unit->record, (struct SegmentHit *)hits, &hitCount) != 0) {
@@ -1211,8 +1211,8 @@ s32 unitUpdateDriveAuto(void *self, f32 *rawInput) {
                         }
                     }
                 } else {
-                    hitAngle = angleFromRadiansLookup(unit->railDirX);
-                    if (unit->railDirZ < 0.0f) {
+                    hitAngle = angleFromRadiansLookup(unit->railDirZ);
+                    if (unit->railDirX < 0.0f) {
                         hitAngle = -hitAngle;
                     }
                     if (!(0.0f <= unit->railVelocity)) {

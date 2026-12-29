@@ -150,7 +150,7 @@ typedef struct CombatUnit {
     Kinematics motion;
     f32 speed;
     f32 thrust;
-    f32 value3BC;
+    f32 spawnTuning; /* only the spawn writes it, as 200000 for every kind */
     f32 turnRate;
     f32 drag;
     f32 tiltPitch, tiltRoll;
@@ -179,16 +179,16 @@ typedef struct CombatUnit {
     WeaponSlot specialWeapon;
     s16 ammo[17];
     s32 record;
-    f32 value4A8;
+    f32 spawnOne; /* only the spawn writes it, as 1 */
     u8 reserved4AC[0x4];
     s32 usedTick;
     s32 firedTick;
     s32 damagedTick;
     u8 reserved4BC[0x14];
-    f32 railX;
     f32 railZ;
-    f32 railDirX;
+    f32 railX;
     f32 railDirZ;
+    f32 railDirX;
     f32 railLength;
     f32 railPos;
     f32 railVelocity;

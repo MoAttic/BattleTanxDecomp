@@ -37,12 +37,12 @@ s32 unitIsNearRail(CombatUnit *unit, s32 arg1) {
     s32 var_v0;
     float temp_2;
 
-    temp_f4 = unit->railZ;
+    temp_f4 = unit->railX;
     sp10[1] = temp_f4;
-    temp_f6 = unit->railX;
+    temp_f6 = unit->railZ;
     sp10[0] = temp_f6;
-    sp10[3] = temp_f4 + (unit->railDirZ * unit->railLength);
-    sp10[2] = temp_f6 + ((arg0_2 = unit->railDirX) * unit->railLength);
+    sp10[3] = temp_f4 + (unit->railDirX * unit->railLength);
+    sp10[2] = temp_f6 + ((arg0_2 = unit->railDirZ) * unit->railLength);
     temp_f20 = unitDistanceToPoint(arg1, &sp10[0]);
     temp_2 = temp_f20 + unitDistanceToPoint(arg1, &sp10[2]);
     var_v0 = 1;
@@ -69,10 +69,10 @@ static inline s32 unitStandsOnRail(CombatUnit *rail, CombatUnit *unit) {
     f32 start[2];
     f32 end[2];
 
-    start[1] = rail->railZ;
-    start[0] = rail->railX;
-    end[1] = start[1] + rail->railDirZ * rail->railLength;
-    end[0] = start[0] + rail->railDirX * rail->railLength;
+    start[1] = rail->railX;
+    start[0] = rail->railZ;
+    end[1] = start[1] + rail->railDirX * rail->railLength;
+    end[0] = start[0] + rail->railDirZ * rail->railLength;
     return unitDistanceToPoint(unit, start) + unitDistanceToPoint(unit, end) < rail->railLength * D_auto_800746D0;
 }
 

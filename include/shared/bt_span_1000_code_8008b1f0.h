@@ -27,11 +27,14 @@ typedef struct PointZX {
 } PointZX;
 extern PointZX D_auto_802C13E8; /* the middle of the running blast */
 
-/* Kind 0x00: follows a combat unit. blastTaken is set by a radius blast and cleared by the next position query. */
+/* Kind 0x00: follows a combat unit. blastTaken is set by a radius blast and cleared by the next position query.
+ * fromPointTable makes the unit follow the demo pose at pointIndex. */
 typedef struct EffectKind00 {
     EffectHeader header;
     struct CombatUnit *unit;
     u8 blastTaken;
+    u8 fromPointTable;
+    u16 pointIndex;
 } EffectKind00;
 
 /* Kind 0x01: a wandering model that splits in two. */

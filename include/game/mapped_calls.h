@@ -108,7 +108,6 @@ void effectSpawnModelDebris(s32 model, f32 *position, u16 roll, u16 heading, u16
 struct EffectContact;
 void sequenceDamageHandleEvent(void *, struct EffectContact *, void *, s32 *);
 s32 quadContainsPoint(f32 *arg0, f32 *arg1);
-s32 unitSpawnDeathEffectSlot(s32 arg0, void *arg1);
 void unitHandleKilled();
 struct PlacementSpot;
 void unitSpawnDeathEffect(s16 id, u16 player, struct PlacementSpot *spot, s32 kind, u8 role, u8 held, u8 silent);
