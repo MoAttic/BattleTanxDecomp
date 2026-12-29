@@ -24,7 +24,6 @@ s32 value80125854Set(s32);
 s32 displayListScaleVertexColors(s32, s32);
 s32 sceneLoadResourceLayout(void *, s32);
 s32 sceneSwapPlayerTextures(void *, s32, s32);
-s32 effectWalkLists();
 s32 effectSpawnKind12(s32, s32, s32, u16);
 s32 effectSpawnKind09(s32, s32, s32, s16, s32, s32, s32, s32, s32);
 s32 matrixSetYRotationScaled(f32 *, f32, f32, u16);

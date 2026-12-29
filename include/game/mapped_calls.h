@@ -98,7 +98,7 @@ void colorTableSetRgba(u8 arg0, u8 arg1, u8 arg2, u8 arg3, s32 arg4);
 s32 drawGroupAddItem(Gfx *key, Gfx *list, struct ViewMatrix *matrix, void *fixed, Gfx *commands, s32 player, s32 layer);
 s32 billboardGroupAddItem(u32 key, s32 commands, void *position, f32 scaleX, f32 scaleY,
                   u16 angle, s32 player, s32 layer);
-s32 frameBuildViewMatrices();
+void frameBuildViewMatrices(void);
 s32 frameDrawLayer4();
 void frameStoreCameraMatrices();
 void sceneDrawModelIfVisible(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5);

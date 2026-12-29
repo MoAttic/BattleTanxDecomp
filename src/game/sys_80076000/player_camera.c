@@ -487,11 +487,9 @@ void playerCameraAttachToUnit(PlayerRecord *player) {
 void *controllerReadMirrored(u16);
 s32 playerAdvanceSlot474(void *);
 s32 unitResolveTargetRoute(s16 *);
-s32 playerCameraCycleTarget(s16 *);
-s32 playerCameraFindTarget(s16 *);
 
-s32 playerUpdateCameraControl(s16 *arg0) {
-    PlayerRecord *player = (PlayerRecord *)arg0;
+s32 playerUpdateCameraControl(PlayerRecord *player) {
+    s16 *arg0 = (s16 *)player;
     Vec3f *(*var_v1)[3];
     Vec3f *(*var_v1_2)[3];
     f32 temp_f2;
@@ -524,7 +522,7 @@ s32 playerUpdateCameraControl(s16 *arg0) {
     if (player->active != 0) {
         var_s3 = 0;
         if ((gameStateModeIs3To6() != 0) && ((player->roleReserves[0] != 0) || (player->roleReserves[1] != 0)) && ((player->count - player->mainUnitAlive) < (player->maxUnits - 1))) {
-            playerCameraFindTarget(arg0);
+            playerCameraFindTarget(player);
         }
         var_s0 = 0;
         if (((player->reserves != 0) || (player->endlessReserves != 0)) && ((u8) player->count < (u8) player->maxUnits)) {
@@ -536,7 +534,7 @@ s32 playerUpdateCameraControl(s16 *arg0) {
         temp_v1 = player->respawnTick;
         if (temp_v1 != 0) {
             if ((temp_v1 < D_801B4AA8) && (var_s0 != 0)) {
-                if (playerCameraCycleTarget(arg0) >= 0) {
+                if (playerCameraCycleTarget(player) >= 0) {
                     player->respawnTick = 0;
                 }
             }
@@ -662,7 +660,7 @@ s32 playerGetValue0F4(PlayerRecord *player) {
     return player->viewDisplayList;
 }
 
-s32 callbackWordValueGet(s32 arg0) {
-    return ((PlayerRecord *)arg0)->state;
+s32 callbackWordValueGet(PlayerRecord *player) {
+    return player->state;
 }
 

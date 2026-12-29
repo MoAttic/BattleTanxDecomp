@@ -94,7 +94,7 @@ f32 aiPathHistoryTrimByDistance(CombatUnit *unit, FollowSelection *selection, f3
     U16HistoryQueue *history = (U16HistoryQueue *)unit->path;
     RouteProgress *route = &unit->route;
     s32 interrupted, moving, closing;
-    s32 slot;
+    u16 slot;
     f32 result = 0.0f;
 
     if (unit->selection.mode != 0) {
@@ -109,16 +109,16 @@ f32 aiPathHistoryTrimByDistance(CombatUnit *unit, FollowSelection *selection, f3
         closing = route->closing < 0.0f;
         if (moving && !interrupted) {
             if (!closing) {
-                if (route->steering == 0 || route->distance > 40.0f) {
-                    selection->target = (f32 *)route;
-                    goto done;
+                if (route->steering != 0 && !(route->distance > 40.0f)) {
+                    goto arrived;
                 }
             } else {
                 route->approaching = 1;
-                selection->target = (f32 *)route;
-                goto done;
             }
+            selection->target = (f32 *)route;
+            goto done;
         }
+arrived:
         if (interrupted) {
             selection->status = 0;
         }
@@ -131,11 +131,11 @@ f32 aiPathHistoryTrimByDistance(CombatUnit *unit, FollowSelection *selection, f3
         }
         slot = historyAt(history, 0);
         if (slot != 0) {
-            meshEdgeMidpointPoint((u16)slot, (struct PolygonPoint *)route);
+            meshEdgeMidpointPoint(slot, (struct PolygonPoint *)route);
             selection->target = (f32 *)route;
             route->distance = pointDistanceApprox(arg2, (f32 *)route);
             route->stallTicks = slot;
-            route->slot = (u16)slot / 3;
+            route->slot = slot / 3;
         }
     }
 done:

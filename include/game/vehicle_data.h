@@ -2,6 +2,8 @@
 #define GAME_VEHICLE_DATA_H
 
 #include <ultra64.h>
+
+struct NavigationMesh;
 #include "shared/bt_unit.h"
 
 extern f64 D_80072150;
@@ -9,7 +11,7 @@ extern f64 D_80072190;
 extern f32 D_80125EF0;
 extern f32 D_80125F18;
 extern s32 D_80125FA0;
-extern s32 D_80135834;
+extern struct NavigationMesh *D_80135834;
 extern s32 D_801B4AA8;
 extern f32 D_auto_80125EF4;
 extern f32 D_auto_80125EF8;

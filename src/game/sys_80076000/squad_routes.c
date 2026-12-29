@@ -7,7 +7,7 @@
 #include "shared/bt_callback_state.h"
 #include "game/sys_80076000.h"
 #include "shared/bt_player.h"
-u8 callbackWordFlagGet(PlayerRecord *arg0) {
+s32 callbackWordFlagGet(PlayerRecord *arg0) {
     return arg0->paused;
 }
 

@@ -3,13 +3,7 @@
 
 #include <ultra64.h>
 
-extern s8 D_800713D0;
-extern s8 D_800713E0;
-extern s8 D_80071404;
 extern s32 D_801B4AA8;
-extern s8 D_auto_800713EC;
-extern s8 D_auto_800713F8;
-extern s8 D_auto_80071418;
 extern s8 D_auto_8012579B;
 extern s32 D_auto_801B4ADC;
 extern void *D_auto_801C08C0;
@@ -18,10 +12,6 @@ extern void *D_auto_801C09C0;
 extern void *D_auto_801C0AC0;
 extern void *D_auto_801C0B40;
 extern s32 D_auto_801C8F80;
-extern f32 D_80071490;
-extern f32 D_auto_80071494;
-extern f32 D_auto_80071498;
-extern f32 D_auto_8007149C;
 extern s16 D_auto_802D5A32;
 extern s16 D_auto_802D5A34;
 extern s16 D_auto_802D5A38;

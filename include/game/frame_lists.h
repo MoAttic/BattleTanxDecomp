@@ -47,6 +47,7 @@ typedef struct FrameLists {
 
 extern void *activeFrameLists;
 
+FrameSlot *frameCurrentSlot(void);
 void frameSetLists(void *lists);
 u16 *frameBufferPixels(s16 index);
 s16 frameFindPixelBuffer(u16 *pixels);

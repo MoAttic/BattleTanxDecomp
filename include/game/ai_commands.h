@@ -35,8 +35,6 @@ extern const f32 D_80074808;
 extern const f32 D_8007480C;
 extern const f32 D_80074888;
 extern const f32 D_800748E4;
-extern const f32 D_80074948;
-extern const f32 D_8007494C;
 extern const f32 D_80074838;
 extern const f32 D_8007483C;
 extern const f32 D_80074850;

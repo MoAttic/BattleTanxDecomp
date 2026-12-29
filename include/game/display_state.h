@@ -3,7 +3,9 @@
 
 #include <ultra64.h>
 
-extern s32 D_80135834;
+struct NavigationMesh;
+
+extern struct NavigationMesh *D_80135834;
 extern s32 D_auto_01000000;
 extern s32 D_auto_01000010;
 extern s32 D_auto_01000020;
@@ -37,13 +39,11 @@ extern u32 D_auto_801B4AD0;
 extern u8 D_auto_801B4AE8;
 extern s32 D_auto_80362110;
 extern s32 D_auto_80362120;
-extern s32 D_80075520;
-extern f32 D_80075564;
 extern u8 D_80142CAC[4];
-extern s32 D_auto_80142C98;
-extern s32 D_auto_80142C9C;
-extern s32 D_auto_80142CA0;
-extern s32 D_auto_80142CA4;
-extern s32 D_auto_80142CA8;
+extern u8 D_auto_80142C98[4];
+extern u8 D_auto_80142C9C[4];
+extern u8 D_auto_80142CA0[4];
+extern u8 D_auto_80142CA4[4];
+extern u8 D_auto_80142CA8[4];
 
 #endif

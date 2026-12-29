@@ -203,8 +203,8 @@ typedef struct EffectKind2B {
     s32 displayList;
     u8 mode;
     s16 growTicks;
-    u16 holdTicks;
-    u16 fadeTicks;
+    s16 holdTicks;
+    s16 fadeTicks;
     f32 drift;
     u8 currentIndex;
     u8 nextIndex;

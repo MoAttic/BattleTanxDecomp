@@ -205,8 +205,6 @@ extern s32 D_8033B62C;
 extern s32 D_8033B5F0;
 
 extern Gfx *D_803276D4;
-extern char D_800731C0[];
-extern char D_800731CC[];
 extern s32 D_80125794;
 extern char D_801326C4[];
 extern char D_80132704[];
@@ -512,7 +510,6 @@ extern s32 D_80073C8C;
 
 extern s32 D_801499F0;
 
-extern s8 D_800731B0;
 
 void unitAwardKill(struct CombatUnit *unit);
 
@@ -752,7 +749,7 @@ void cartProbeMemorySize(void);
 
 s32 cartWriteViaCommand(s32 port, u32 source, u32 length);
 
-extern void sceneAddModelPartDrawItem(Scene *level, s32 arg1, void *arg2, void *arg3, s32 arg4, s32 arg5, s32 index);
+void sceneAddModelPartDrawItem(Scene *scene, s32 model, ViewMatrix *matrix, s32 (*fixed)[4], s32 layer, s32 frame, s32 player);
 void sceneSpawnForMaskedPlayers(Scene *level, s32 arg1, void *arg2, s32 arg3, s32 arg4, u8 mask);
 
 extern s32 D_802DF580[];
@@ -1023,7 +1020,8 @@ extern void playerDepthTablesReset(void);
 extern s32 sceneCollectUniqueIds(s32 *, s32);
 extern void depthSamplesClipRectWrite(s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 depthSamplesClipRectTestFlipped(s32, s32, s32, s32, s32, s32, s32, s32);
-extern void sceneAddBillboardPartDrawItem(Scene *, s32, void *, void *, s32, s32, s32, s32);
+void sceneAddBillboardPartDrawItem(Scene *scene, s32 model, ViewMatrix *matrix, s32 (*fixed)[4], s32 layer, s32 lastLayer, s32 frame,
+                                   s32 player);
 
 
 s32 sceneViewQuadIsCulled(f32 (*points)[2], s32 count, SceneCamera *view);
@@ -1109,9 +1107,6 @@ typedef struct FrameVertexSource {
 } FrameVertexSource;
 void frameAddVertexArray(u16 count, FrameVertexSource *source);
 
-extern f32 D_800714A0;
-extern f32 D_800714A4;
-extern f32 D_800714A8;
 s32 polygonPointDistanceClass(struct PolygonPoint *a, struct PolygonPoint *b, s32 mode);
 
 s32 segmentIntersectPoint(struct PolygonPoint a, struct PolygonPoint b, struct PolygonPoint c, struct PolygonPoint d, struct PolygonPoint *hit);
@@ -1121,7 +1116,6 @@ s32 polygonCrossIsNegative(struct PolygonPoint *a, struct PolygonPoint *origin, 
 extern void frameEmitVertexLoadOverlay(void);
 extern void frameAddVertexXYZ(f32 x, f32 y, f32 z);
 extern void frameSetViewportScale(f32 scaleX, f32 scaleY);
-extern f32 D_8007558C;
 extern u16 D_80142CC0;
 void frameEmitQuad(s32 unused, f32 (*v)[3]);
 
@@ -1130,8 +1124,8 @@ void frameEmitQuad(s32 unused, f32 (*v)[3]);
  *
  * @behavior Walk the scene views chosen by the mask and queue the model parts of each one for drawing.
  */
-extern void sceneQueueModelPartsForViews(void *table, s32 model, s32 view, s32 fixed, s32 layer, s32 frame,
-                                         s32 source, s32 count, s32 mask);
+void sceneQueueModelPartsForViews(Scene *scene, s32 model, ViewMatrix *matrix, s32 (*fixed)[4], s32 layer, s32 frame, Gfx *source,
+                                  s32 count, s32 mask);
 /**
  * Queue model parts for every view with the default view mask.
  *
@@ -1212,8 +1206,6 @@ extern void matrixRotateZByAngle(EffectMatrix16 *target, EffectMatrix16 *matrix,
 EffectKind16 *effectSpawnKind16(Vec3f *pos, f32 speed, u16 angle, s8 arg3, u8 arg4, u16 arg5, u8 useLocalPoints,
                                    Vec3f *start, Vec3f *end, s32 arg9, s16 arg10);
 
-extern f32 D_80075510;
-extern f32 D_80075518;
 extern u16 D_80142B70[];
 EffectKind2B *effectSpawnKind2B(EffectKind2BParams *params);
 
@@ -1431,9 +1423,6 @@ void aiResetUnitPairings(s32 arg0, s32 arg1);
 
 void aiClearVisibleSlots(u8 *slots, CombatUnit *skip, AiGroup *group);
 
-extern const char D_80072DE8[];
-extern const char D_80072E08[];
-extern const char D_80072E14[];
 
 void unitSpawnDebrisByType(void *unit);
 void viewConeSet(ViewCone *, f32, f32, f32, f32, f32, s32);
@@ -1450,7 +1439,6 @@ extern void effectSpawnModelDebrisAt(s32 model, f32 *position, u16 roll, u16 hea
 extern void effectDetonateByKind(ShotEffect *, s32, s32, PositionReport *);
 extern void effectDetonateSpawnDebris(ShotEffect *, s32, s32, s32);
 
-extern char D_80072DFC[];
 
 extern u8 D_8013589D;
 extern u8 D_8013589E;
@@ -1489,7 +1477,7 @@ extern s32 pakReadReplyStatusA(OSPfs *pfs);
 
 extern u32 D_801B4AA0;
 
-extern void billboardGroupsRender(s32 bucket, void *matrices, u16 *indices);
+extern void billboardGroupsRender(s32 bucket, ViewMatrix *views, u16 *perspNorms);
 extern void *memcpy(void *dest, const void *source, unsigned int size);
 extern ViewMatrix D_auto_801C8F40[];
 extern ViewMatrix D_801C9058[];

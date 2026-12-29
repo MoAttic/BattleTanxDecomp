@@ -294,7 +294,6 @@ s32 effectNotifyAllLists();
 s32 effectTablesInit();
 s32 markerSlotsClear();
 s32 playerIndexTablesInit();
-s32 callbackWordValueGet(void *);
 s32 gameInitPlayersFromState(void *);
 s32 noopStub800B87F4();
 s32 levelHasAlternateStart(s32, s32, s32, s32);

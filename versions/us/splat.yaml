@@ -319,6 +319,7 @@ segments:
       - [0x3180, rodata, span_1000/D_80073180]
       - [0x31AC, data, span_1000/D_800731AC]
       - [0x31B0, rodata, span_1000/D_800731B0]
+      - [0x31BE, data, span_1000/D_800731BE]
       - [0x31C0, rodata, span_1000/D_800731C0]
       - [0x31CC, rodata, span_1000/D_800731CC]
       - [0x31D8, rodata, span_1000/D_800731D8]

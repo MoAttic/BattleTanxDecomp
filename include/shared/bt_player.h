@@ -27,7 +27,7 @@ typedef struct PlayerRecord {
     u8 cameraAttached;
     s32 viewDisplayList;
     FrameViewport *viewport;
-    s32 perspNorm;
+    u16 perspNorm;
     ViewMatrix matrix;
     f32 originZ, originX;
     s32 playIndex;

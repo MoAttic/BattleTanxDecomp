@@ -4815,7 +4815,6 @@ void resultsDrawStats(void) {
 }
 
 #ifdef NON_MATCHING
-s32 callbackWordValueGet(s32);
 
 void hudDrawStatusPanelDetails(void) {
     s32 *var_a1_2;

@@ -7,7 +7,6 @@ extern s32 D_auto_80145208[9], D_auto_8014522C[9], D_auto_80145250[9], D_auto_80
 extern s32 D_auto_80328408, D_auto_8032840C;
 extern f32 D_80071348;
 extern f32 D_80071CE0, D_auto_80071CE4;
-extern f32 D_80072DF0, D_auto_80072DF4;
 extern f32 D_80073050;
 extern u8 D_auto_80328458;
 extern s16 D_auto_80135896;

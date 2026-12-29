@@ -1,19 +1,10 @@
 #include "include_asm.h"
 
-INCLUDE_RODATA("span_1000", D_80075510);
 
 #include "shared/bt_span_1000_code_8008b1f0.h"
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
 #include "span_1000/code_8008f4ec.h"
-
-
-
-
-
-
-
-
 
 EffectKind2B *effectSpawnKind2B(EffectKind2BParams *params)
 {
@@ -31,11 +22,11 @@ EffectKind2B *effectSpawnKind2B(EffectKind2BParams *params)
     effect->displayList = params->displayList;
     effect->lifetime = params->lifetime;
     effect->halfWidth = params->halfWidth;
-    effect->halfHeight = (u32)(params->halfHeight * D_80075510);
+    effect->halfHeight = (u32)(params->halfHeight * 0.6f);
     effect->growTicks = params->growTicks;
     effect->holdTicks = params->holdTicks;
     effect->fadeTicks = params->fadeTicks;
-    effect->drift = D_80075518 / effect->growTicks;
+    effect->drift = 1.0f / effect->growTicks;
     effect->mode = 0;
     index = randomNext() & 7;
     effect->currentIndex = index;
@@ -47,4 +38,27 @@ EffectKind2B *effectSpawnKind2B(EffectKind2BParams *params)
     return effect;
 }
 
-INCLUDE_RODATA("span_1000", D_80075518);
+void effectKind2BTick(EffectKind2B *effect, s32 *result)
+{
+    s32 lifetime = effect->lifetime;
+
+    if (lifetime != -1) {
+        if (lifetime != 0) {
+            effect->lifetime = lifetime - 1;
+        } else {
+            *result = 2;
+            return;
+        }
+    }
+    if (effect->mode == 1) {
+        effect->envPhase += (u32)effect->drift;
+    }
+    if (effect->mode != 3) {
+        effect->blend += effect->blendStep;
+        if (effect->blend >= 0x100) {
+            effect->currentIndex = effect->nextIndex;
+            effect->nextIndex = D_80142B70[effect->nextIndex];
+            effect->blend = 0;
+        }
+    }
+}

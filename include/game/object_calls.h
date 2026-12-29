@@ -27,8 +27,8 @@ s32 unitResolveTargetRoute(void *arg0);
 /* code_800a4d34 */
 void cameraAttachEffectOnce(void *arg0);
 void cameraUpdateEffectMode(void *arg0);
-s32 playerCameraCycleTarget(s16 *units);
-s32 playerCameraFindTarget(s16 *arg0);
+s32 playerCameraCycleTarget(struct PlayerRecord *player);
+s32 playerCameraFindTarget(struct PlayerRecord *player);
 
 /* code_800a5ff0 */
 struct StageRecord;

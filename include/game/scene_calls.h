@@ -13,6 +13,7 @@ s32 levelLoadAndInit(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3, u32 arg4, void *arg
 void effectUpdateAllLists(s32 mode);
 void effectNotifyAllLists(void);
 void effectTablesInit(void);
+void effectWalkLists(void);
 void effectSpawnKind01(f32 x, f32 z, s16 angle);
 
 #endif
