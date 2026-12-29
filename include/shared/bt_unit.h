@@ -92,6 +92,12 @@ typedef struct UnitAi {
 } UnitAi;
 
 /* Shared record in the twenty-entry unit pool. */
+typedef struct WeaponSlot {
+    u32 kind;
+    s32 firedTick;
+    u8 barrel; /* the machine gun fires from the left and the right in turn */
+} WeaponSlot;
+
 typedef struct CombatUnit {
     u8 active;
     u8 visible;
@@ -169,12 +175,8 @@ typedef struct CombatUnit {
     s32 moveSound;
     s32 thirdSound; /* reset with the other two sound handles and never played */
     u8 hitSoundTicks;
-    s32 mainWeapon;
-    s32 mainFiredTick;
-    u8 reserved470[0x4];
-    s32 specialWeapon;
-    s32 specialFiredTick;
-    u8 reserved47C[0x4];
+    WeaponSlot mainWeapon;
+    WeaponSlot specialWeapon;
     s16 ammo[17];
     s32 record;
     f32 value4A8;

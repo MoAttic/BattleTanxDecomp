@@ -346,7 +346,7 @@ void aiProbeObstacleRays(CombatUnit *unit, DriveCommand *out, void *target) {
                         unit->ammo[weapon]++;
                     }
                 }
-                unit->specialWeapon = weapon;
+                unit->specialWeapon.kind = weapon;
                 secondary = 1;
             } else {
                 primary = 1;
@@ -366,7 +366,7 @@ void aiProbeObstacleRays(CombatUnit *unit, DriveCommand *out, void *target) {
                     if (!idle) {
                         if (byChance(share * 0.5f + 0.25f)) {
                             secondary = 1;
-                            unit->specialWeapon = 5;
+                            unit->specialWeapon.kind = 5;
                             unit->ammo[5]++;
                         } else {
                             primary = 1;
@@ -376,7 +376,7 @@ void aiProbeObstacleRays(CombatUnit *unit, DriveCommand *out, void *target) {
                     }
                 } else if (onRail) {
                     if (byChance(share * 0.65f + 0.1f)) {
-                        unit->specialWeapon = 0;
+                        unit->specialWeapon.kind = 0;
                         secondary = 1;
                     } else {
                         primary = 1;

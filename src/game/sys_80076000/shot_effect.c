@@ -11,7 +11,7 @@
 #include "shared/bt_player.h"
 #include "shared/bt_span_1000_code_8008b1f0.h"
 
-s32 effectSpawnShot(u32 kind, f32 *position, u16 volume, s8 player, s32 motion, u8 alternate) {
+s32 effectSpawnShot(u32 kind, f32 *position, u16 volume, u8 player, s32 motion, u8 alternate) {
     ShotEffect *shot = effectAllocate(0, 0x1A, sizeof(ShotEffect));
 
     if (shot == NULL) {

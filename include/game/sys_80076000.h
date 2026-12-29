@@ -1187,11 +1187,11 @@ extern void effectSpawnSpinBurst(f32 *position, s32 arg1);
 extern void effectBroadcastRadius(void *sender, PointZX *center, f32 radius, f32 damage, u8 owner);
 void soundPlayEffectByNearestPlayerDistance(s32, f32, f32, f32);
 s32 pickupEffectSpawn(struct PolygonPoint *position, s32 kind, s32 duration, s32 team);
-s32 effectSpawnShot(u32, f32 *, u16, s8, s32, u8);
+s32 effectSpawnShot(u32, f32 *, u16, u8, s32, u8);
 struct PlayerRecord;
 void playerSetTwoLineMessage(struct PlayerRecord *, char *, char *, f32);
-void playerAddScoreById(u16, s32);
-void playerAdjustTeamCounter(u16, s32);
+void playerAddScoreById(s32, s32);
+void playerAdjustTeamCounter(s32, s32);
 s32 playerSumValues22And208(void);
 void effectNodeCancel(EffectKind15 *, f32, f32, s32);
 struct CombatUnit;
@@ -1203,7 +1203,7 @@ void effectUpdateGrenade(GrenadeEffect *e, s32 *status);
 s32 aiRuleSetModes832(struct AiUnitContext *arg0);
 
 extern void matrixRotateZByAngle(EffectMatrix16 *target, EffectMatrix16 *matrix, u16 angle);
-EffectKind16 *effectSpawnKind16(Vec3f *pos, f32 speed, u16 angle, s8 arg3, u8 arg4, u16 arg5, u8 useLocalPoints,
+EffectKind16 *effectSpawnKind16(Vec3f *pos, f32 speed, u16 angle, u8 player, u8 damage, u16 arg5, u8 useLocalPoints,
                                    Vec3f *start, Vec3f *end, s32 arg9, s16 arg10);
 
 extern u16 D_80142B70[];

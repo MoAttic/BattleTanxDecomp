@@ -278,7 +278,7 @@ void gameRunScoreRampStage(StageRecord *state, StageResult *results) {
     f32 speed[4], rate[4], offense[4], defense[4];
     f32 base;
     s32 reserves;
-    s32 group;
+    u8 group;
     s32 i;
 
     if (state->mode == 7) {

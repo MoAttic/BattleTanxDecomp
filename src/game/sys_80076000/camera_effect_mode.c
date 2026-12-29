@@ -1213,7 +1213,7 @@ void playerRecordAddScore(PlayerRecord *arg0, s32 arg1) {
     arg0->score = temp_s1;
 }
 
-void playerAddScoreById(u16 id, s32 amount)
+void playerAddScoreById(s32 id, s32 amount)
 {
     PlayerRecord *entity;
     s32 progress;
@@ -1242,7 +1242,7 @@ static inline void showEntityMessage(PlayerRecord *entity, char *text0, char *te
         formatString(entity->messageLine1, "%s", text1);
     }
 }
-void playerAdjustTeamCounter(u16 index, s32 delta) {
+void playerAdjustTeamCounter(s32 index, s32 delta) {
     char line0[0x20];
     char line1[0x20];
     PlayerRecord *entity;

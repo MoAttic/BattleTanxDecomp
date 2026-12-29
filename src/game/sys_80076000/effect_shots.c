@@ -375,7 +375,7 @@ static const EffectMatrix16 identityMatrix = {
     {{1.0f, 0.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 1.0f, 0.0f}, {0.0f, 0.0f, 0.0f, 1.0f}}
 };
 
-EffectKind16 *effectSpawnKind16(Vec3f *pos, f32 speed, u16 angle, s8 arg3, u8 arg4, u16 arg5, u8 useLocalPoints,
+EffectKind16 *effectSpawnKind16(Vec3f *pos, f32 speed, u16 angle, u8 player, u8 damage, u16 arg5, u8 useLocalPoints,
                                    Vec3f *start, Vec3f *end, s32 arg9, s16 arg10)
 {
     EffectMatrix16 rotation;
@@ -402,10 +402,10 @@ EffectKind16 *effectSpawnKind16(Vec3f *pos, f32 speed, u16 angle, s8 arg3, u8 ar
     } else {
         e->speed = speed;
     }
-    e->damage = arg4;
+    e->damage = damage;
     e->angle = angle;
     e->ticksLeft = arg10 ? 8000 : 400;
-    e->player = arg3;
+    e->player = player;
     e->steered = 1;
     e->flying = 1;
     e->roll = 0;

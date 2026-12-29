@@ -15,7 +15,6 @@
 
 #include "include_asm.h"
 
-#ifdef NON_MATCHING
 /**
  * The size of a number without its sign.
  * @param value the number
@@ -28,13 +27,13 @@ static inline f32 absFloat(f32 value) {
 /**
  * Move a body on by its forces for a while, and stop it when it hardly moves.
  * @param motion the motion
- * @param time how long |
+ * @param time how long
  */
 void unitIntegrateMotion(Kinematics *motion, f32 time) {
     motion->velX += motion->inverseMass * motion->forceX * time;
     motion->velZ += motion->inverseMass * motion->forceZ * time;
-    motion->velX = absFloat(motion->velX) < 0.001 ? 0.0f : motion->velX;
-    motion->velZ = absFloat(motion->velZ) < 0.001 ? 0.0f : motion->velZ;
+    motion->velX = absFloat(motion->velX) < 0.5 ? 0.0f : motion->velX;
+    motion->velZ = absFloat(motion->velZ) < 0.5 ? 0.0f : motion->velZ;
     motion->spin += motion->inverseInertia * motion->torque * time;
     motion->posX += motion->velX * time;
     motion->posZ += motion->velZ * time;
@@ -53,53 +52,71 @@ void unitIntegrateMotion(Kinematics *motion, f32 time) {
 #include "shared/bt_span_1000_code_800a27d0.h"
 #include "span_1000/code_8008f4ec.h"
 
-static void unitStopSound(s32 *handle) {
+/**
+ * Stop a sound of a unit, when it plays one.
+ * @param handle the sound handle, -1 for none
+ */
+static inline void unitStopSound(s32 *handle) {
     if (*handle != -1) {
         soundStopSlot(*handle);
         *handle = -1;
     }
 }
 
-s32 unitHandleKilled(CombatUnit *unit, u32 attacker, s32 spawn) {
+/**
+ * Blow a unit up: book the loss and the points, show what is left of the enemy, drop its boxes and start its
+ * explosion.
+ * @param unit the unit
+ * @param attacker the player who hit it, 4 or more for nobody
+ * @param spawn whether its wreck flies off as a shot
+ */
+void unitHandleKilled(CombatUnit *unit, u32 attacker, s32 spawn) {
     PlayerRecord *player = playerGetRecord(unit->player);
-    EffectKind15 *node, *next;
-    QueryResult *shield;
+    char text[32];
+    char label[32];
     struct PolygonPoint point;
-    char text[32], label[32];
-    s32 count, i, mode;
-    f32 scale;
+    EffectKind15 *box;
+    EffectKind15 *next;
     void *camera;
+    s32 count;
+    s32 i;
 
     if (!unit->visible) {
-        return (s32)player;
+        return;
     }
-    if (D_8012578C == 6 || D_8012578C == 7) {
+    switch ((u32)D_8012578C) {
+    case 6:
+    case 7:
         unit->health = 1;
-        return 1;
+        return;
     }
     if (!gameStateModeIs3To6() || !(unit->flags & 0x900)) {
         player->losses++;
     }
     if (attacker < 4) {
-        if (player->team == playerGetRecord(attacker)->team) {
-            player->friendlyKills++;
-        } else {
+        if (player->team != playerGetRecord(attacker)->team) {
             playerAdjustTeamCounter(attacker, 1);
             switch (unit->kind) {
             case 1:
                 playerAddScoreById(attacker, 500);
                 break;
             case 0:
-                count = 1;
                 if (gameGetCurrentState()->mode == 7) {
-                    count += (gameGetCurrentState()->level - 5) / 3;
+                    playerAddScoreById(attacker, ((gameGetCurrentState()->level - 5) / 3 + 1) * 1000);
+                } else {
+                    playerAddScoreById(attacker, 1000);
                 }
-                playerAddScoreById(attacker, count * 1000);
                 break;
             case 2:
-                playerAddScoreById(attacker, (unit->flags & 4) ? 5000 : 3000);
+                if (unit->flags & 4) {
+                    playerAddScoreById(attacker, 5000);
+                } else {
+                    playerAddScoreById(attacker, 3000);
+                }
                 break;
             }
+        } else {
+            player->friendlyKills++;
         }
     }
     if (unit->flags & 0x10) {
@@ -119,30 +136,34 @@ s32 unitHandleKilled(CombatUnit *unit, u32 attacker, s32 spawn) {
     if ((gameGetCurrentState()->mode == 5 || gameGetCurrentState()->mode == 7) && unit->player) {
         count = playerSumValues22And208();
         if (count > 0) {
-            formatString(text, count == 1 ? D_800721E0 : D_800721F8, count);
-            formatString(label, count == 1 ? D_auto_800721E8 : D_80072204);
+            if (count == 1) {
+                formatString(text, "1 ENEMY");
+                formatString(label, "TANK REMAINS");
+            } else {
+                formatString(text, "%d ENEMY", count);
+                formatString(label, "TANKS REMAIN");
+            }
             playerSetTwoLineMessage(playerGetRecord(0), text, label, 3.0f);
         }
     }
     if ((unit->flags & 0x800) && player->maxUnits >= 2) {
         player->maxUnits--;
     }
-    if (player->count >= 6) {
-        player->count = 0;
-    }
+    player->count = player->count < 6 ? player->count : 0;
     unitStopSound(&unit->engineSound);
     unitStopSound(&unit->moveSound);
     unitStopSound(&unit->derailSound);
-    shield = (QueryResult *)unit->shield;
-    if (shield && D_802C3804[shield->kind].callback) {
-        D_802C3804[shield->kind].callback(shield, unit->effect, 4, NULL, NULL);
+    if (unit->shield && D_802C3804[((QueryResult *)unit->shield)->kind].callback) {
+        D_802C3804[((QueryResult *)unit->shield)->kind].callback(unit->shield, unit->effect, 4, NULL, NULL);
     }
-    i = 0;
-    while (unit->carriedBoxes) {
-        node = unit->carriedBoxes;
-        next = node->next;
-        effectNodeCancel(node, unit->position[0], unit->position[2], i++);
-        unit->carriedBoxes = next;
+    if (unit->carriedBoxes) {
+        i = 0;
+        do {
+            box = unit->carriedBoxes;
+            next = box->next;
+            effectNodeCancel(box, unit->position[0], unit->position[2], i++);
+            unit->carriedBoxes = next;
+        } while (next);
     }
     unit->visible = 0;
     unitStopAndIdle(unit);
@@ -151,42 +172,52 @@ s32 unitHandleKilled(CombatUnit *unit, u32 attacker, s32 spawn) {
         if (unit->primary) {
             callbackControlSetFF((s32)player);
             if (!player->isAi) {
-                mode = player->count || player->reserves || player->endlessReserves ? 3 : 2;
-                scale = mode == 3 ? D_80072214 : D_auto_8007221C;
-                camera = cameraEffectCreate(unit->position[0], unit->position[2],
-                                       (u16)(u32)(unit->turretHeading * scale), mode, unit->player);
+                if (player->count || player->reserves || player->endlessReserves) {
+                    camera = cameraEffectCreate(unit->position[0], unit->position[2],
+                                                (u32)(unit->turretHeading * 182.04445f), 3, unit->player);
+                } else {
+                    camera = cameraEffectCreate(unit->position[0], unit->position[2],
+                                                (u32)(unit->turretHeading * 182.04445f), 2, unit->player);
+                }
                 if (camera) {
                     cameraAttachEffect(player, camera);
                 }
             }
         }
     }
-    if (!spawn || effectSpawnShot(unit->kind, unit->position, (u16)(u32)(unit->heading * D_auto_80072224),
-                                unit->player, unit->record, unit->flags & 0x10) < 0) {
+    if (!spawn || effectSpawnShot(unit->kind, unit->position, (u32)(unit->heading * 182.04445f), unit->player,
+                                  unit->record, unit->flags & 0x10) < 0) {
         spatialRecordRemove(unit->record);
     }
     point.x = unit->position[0];
     point.y = unit->position[2];
-    return pickupEffectSpawn(&point, 11, 210, unitGetTeam(unit));
+    pickupEffectSpawn(&point, 11, 210, unitGetTeam(unit));
 }
 
 #include "span_1000/code_8008f4ec.h"
 #include "shared/bt_externs.h"
 
-static s32 unitImpactStrength(s32 damage) {
+static inline s32 unitImpactStrength(s32 damage) {
     s32 strength = damage / 3 + 20;
 
-    return strength > 40 ? 40 : strength;
+    if (strength > 40) {
+        strength = 40;
+    }
+    return strength;
 }
 
 s32 unitTakeDamage(CombatUnit *unit, s32 amount, s32 entityId, s32 friendly) {
     PlayerRecord *player;
     EffectKind17 *shield;
     s32 damage;
-    u8 defender;
 
-    if (D_80135762 || (D_80135763 && !unitIsState2(unit)) || !unit->visible ||
-        (unit->flags & 0x8001)) {
+    if (D_80135762) {
+        return 0;
+    }
+    if (D_80135763 && !unitIsState2(unit)) {
+        return 0;
+    }
+    if (!unit->visible || (unit->flags & 0x8001)) {
         return 0;
     }
     if (unit->flags & 2) {
@@ -197,10 +228,14 @@ s32 unitTakeDamage(CombatUnit *unit, s32 amount, s32 entityId, s32 friendly) {
     if (amount == 0) {
         return 0;
     }
-    defender = (unit->flags & 0x100) && gameStateModeIs3To6() ? 1 : unit->player;
-    damage = amount * (playerGetRecord(defender)->defense / D_8007222C);
+    if ((unit->flags & 0x100) && gameStateModeIs3To6()) {
+        player = playerGetRecord(1);
+    } else {
+        player = playerGetRecord(unit->player);
+    }
+    damage = amount * (player->defense / 100.0f);
     if ((u32)entityId < 4) {
-        damage = damage / (playerGetRecord(entityId)->offense / D_8007222C);
+        damage = damage / (playerGetRecord(entityId)->offense / 100.0f);
     }
     player = playerGetRecord(unit->player);
     if (damage == 0) {
@@ -211,12 +246,12 @@ s32 unitTakeDamage(CombatUnit *unit, s32 amount, s32 entityId, s32 friendly) {
     }
     shield = (EffectKind17 *)unit->shield;
     if (shield && unit->shieldSerial == shield->header.serial) {
-        if (shield->strength < damage) {
-            damage -= shield->strength;
-            shield->strength = 0;
-        } else {
+        if (shield->strength >= damage) {
             shield->strength -= damage;
             damage = 0;
+        } else {
+            damage -= shield->strength;
+            shield->strength = 0;
         }
     }
     if (entityId == unit->player && friendly) {
@@ -234,7 +269,9 @@ s32 unitTakeDamage(CombatUnit *unit, s32 amount, s32 entityId, s32 friendly) {
     unit->damagedTick = D_801B4AA8;
     if (unit->health <= 0) {
         if (!unitIsState2(unit)) {
-            rumbleStart(unit->player, (u32)(unitImpactStrength(damage) * D_auto_80072230), 2, 1);
+            s32 strength = unitImpactStrength(damage);
+
+            rumbleStart(unit->player, (u32)(strength * 1.5f), 2, 1);
         }
         unit->health = 0;
         unitHandleKilled(unit, entityId, 1);
@@ -245,11 +282,6 @@ s32 unitTakeDamage(CombatUnit *unit, s32 amount, s32 entityId, s32 friendly) {
     }
     return 0;
 }
-#else
-INCLUDE_ASM("span_1000", unitIntegrateMotion);
-INCLUDE_ASM("span_1000", unitHandleKilled);
-INCLUDE_ASM("span_1000", unitTakeDamage);
-#endif
 
 void playerAdvanceSlot474(void *arg0) {
     s32 temp_v0;
@@ -264,670 +296,500 @@ void playerAdvanceSlot474(void *arg0) {
         } while ((*(s16 *)((u8 *)((((*(s32 *)((u8 *)(arg0) + 0x474)) * 2) + arg0)) + 0x480)) == 0);
     }
 }
-#ifdef NON_MATCHING
 #include "game/collision_tables.h"
 
-void unitFireWeapon(void *arg0, void *arg1, s32 arg2, s32 arg3) {
-    s32 sp190[3];
-    f32 sp30[3];
-    f32 sp40[2];
-    struct {
-        s32 sp48;
-        f32 sp4C;
-        f32 sp50;
-    } words48;
-    f32 sp58[3];
-    f32 sp68[3];
-    f32 sp78[2];
-    struct {
-        s32 sp80;
-        f32 sp84;
-        f32 sp88;
-    } words80;
-    f32 sp90[3];
-    f32 spA0[3];
-    struct {
-        s32 spB0;
-        f32 spB4;
-        f32 spB8;
-    } wordsB0;
-    f32 spC0[3];
-    f32 spD0[3];
-    f32 spE0[2];
-    f32 spE8[2];
-    f32 spF0[2];
-    struct {
-        s32 spF8;
-        f32 spFC;
-        f32 sp100;
-    } wordsF8;
-    f32 sp108[3];
-    f32 sp118[2];
-    f32 sp120[3];
-    struct {
-        s32 sp130;
-        f32 sp134;
-        f32 sp138;
-    } words130;
-    f32 sp140[3];
-    f32 sp150[3];
-    struct {
-        s32 sp160;
-        f32 sp164;
-        f32 sp168;
-    } words160;
-    f32 sp170[3];
-    f32 sp180[2];
-    f32 sp188[2];
-    f32 sp1A0[3];
-    f32 sp1B0[2];
-    f32 sp1B8[2];
-    s32 var_a0_2;
-    s32 var_a0_3;
-    s32 var_a3;
-    s32 var_f0_2;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f0_3;
-    f32 temp_f0_4;
-    f32 temp_f20;
-    f32 temp_f20_2;
-    f32 temp_f20_3;
-    f32 temp_f20_4;
-    f32 temp_f22;
-    f32 temp_f2;
-    f32 temp_f2_2;
-    f32 temp_f2_3;
-    f32 temp_f2_4;
-    f32 temp_f2_5;
-    f32 temp_f2_6;
-    f32 var_f0;
-    f32 var_f0_3;
-    f32 var_f0_4;
-    f32 var_f20;
-    f32 var_f2;
-    f32 var_f2_2;
-    f32 var_f2_3;
-    s32 temp_a1;
-    s32 temp_s1;
-    s32 temp_t0;
-    s32 temp_t0_2;
-    s32 temp_v0;
-    EffectKind16 *temp_v0_2;
-    s32 temp_v0_3;
-    s32 temp_v1_6;
-    s32 var_a1;
-    s32 var_a2;
-    s32 var_a3_2;
-    s32 var_fp;
-    s32 var_s0;
-    s32 var_s0_2;
-    s32 var_s0_3;
-    s32 var_s0_4;
-    s32 var_s1;
-    s32 var_v0;
-    s32 var_v0_2;
-    s32 var_v0_3;
-    s32 var_v0_4;
-    s32 var_v0_5;
-    s32 var_v1;
-    u32 temp_a0;
-    u32 temp_a0_2;
-    u32 temp_v1;
-    u32 temp_v1_2;
-    u32 temp_v1_3;
-    u32 temp_v1_5;
-    u32 var_v1_2;
-    u8 temp_a0_3;
-    u8 var_a0;
-    PlayerRecord *temp_s0;
-    void *temp_s0_2;
-    void *temp_v1_4;
-    void *var_a0_4;
+/**
+ * Set a point in front of a matrix.
+ * @param point receives the point
+ * @param ahead how far ahead
+ * @param height how high
+ */
+static inline void pointSetAhead(Vec3f *point, f32 ahead, f32 height) {
+    point->x = 0.0f;
+    point->z = ahead;
+    point->y = height;
+}
 
-    temp_a0 = (*(u32 *)((u8 *)(arg1) + 0));
-    if (!((*(u8 *)((u8 *)&D_auto_80125ED4 + temp_a0) == 0) & !(arg2 & 0xFF))) {
-        if (D_80134E68 != 0) {
-            if (temp_a0 >= 4U) {
-                var_a0 = 0x14;
-            } else {
-                var_a0 = *(u8 *)((u8 *)&D_80125EC0 + temp_a0);
-            }
-        } else if (((*(u16 *)((u8 *)(arg0) + 0x14)) & 4) && (temp_a0 == 3)) {
-            var_a0 = (D_auto_80125EC3 / 3) & 0xFF;
-        } else {
-            var_a0 = *(u8 *)((u8 *)&D_80125EC0 + (*(u32 *)((u8 *)(arg1) + 0)));
+/**
+ * Find the end of the gun of a unit, seen from its turret.
+ * @param kind the kind of the unit
+ * @param offset receives the point
+ */
+static inline void barrelOffset(u32 kind, Vec3f *offset) {
+    if (kind == 1) {
+        pointSetAhead(offset, 19.0f, 25.0f);
+    } else {
+        pointSetAhead(offset, 45.0f, 36.0f);
+    }
+}
+
+/**
+ * Read the heading out of a matrix.
+ * @param matrix the matrix
+ * @return the heading, 65536 to the full circle
+ */
+static inline s32 headingOfMatrix(f32 (*matrix)[4]) {
+    if (matrix[2][0] < 0.0f) {
+        return -angleFromRadiansLookup(matrix[2][2]);
+    }
+    return angleFromRadiansLookup(matrix[2][2]);
+}
+
+/**
+ * Let a unit glow as it fires, and note the tick.
+ * @param unit the unit
+ */
+static inline void unitMarkFired(CombatUnit *unit) {
+    if (!unit->protected) {
+        unit->hitGlow = 240;
+    }
+    unit->firedTick = D_801B4AA8;
+}
+
+/**
+ * Take the next special weapon a unit has shots for, or none when it has no more.
+ * @param unit the unit
+ * @param weapon the weapon to change
+ */
+static inline void weaponSelectNext(CombatUnit *unit, WeaponSlot *weapon) {
+    u32 next = weapon->kind + 1;
+
+    if (next == 17) {
+        next = 4;
+    }
+    while (unit->ammo[next] == 0 && next != weapon->kind) {
+        next++;
+        if (next == 17) {
+            next = 4;
         }
-        if ((((((*(s32 *)((u8 *)(arg1) + 4)) + var_a0) < D_801B4AA8) | ((arg3 << 0x18) != 0)) != 0) && (temp_v1 = (*(u32 *)((u8 *)(arg1) + 0)), ((*(s16 *)((u8 *)(((temp_v1 * 2) + arg0)) + 0x480)) > 0))) {
-            switch (temp_v1) {
-            case 16:
-                temp_a1 = (*(s32 *)((u8 *)(arg0) + 0x20));
-                temp_v0 = (*(s32 *)((u8 *)(arg0) + 0x1C)) + (s32) ((f32) (*(s32 *)((u8 *)(arg0) + 0x20)) * 0.3f);
-                (*(s32 *)((u8 *)(arg0) + 0x1C)) = temp_v0;
-                if (temp_a1 < temp_v0) {
-                    (*(s32 *)((u8 *)(arg0) + 0x1C)) = temp_a1;
-                }
-            default:
-block_139:
-                (*(s32 *)((u8 *)(arg1) + 4)) = (s32) D_801B4AA8;
-                if (D_80134E68 != 0) {
-                    temp_v1_2 = (*(u32 *)((u8 *)(arg1) + 0));
-                    var_v0 = temp_v1_2 * 2;
-                    if (temp_v1_2 >= 4U) {
-                        var_v1 = temp_v1_2 * 2;
-                        goto block_148;
-                    }
-                } else if (unitIsState2(arg0) == 0) {
-                    temp_v1_3 = (*(u32 *)((u8 *)(arg1) + 0));
-                    if ((temp_v1_3 >= 4U) || ((var_v0 = temp_v1_3 * 2, (D_80135760 == 0)) && (var_v0 = temp_v1_3 * 2, (D_80134E69 == 0)) && (var_v0 = temp_v1_3 * 2, (((*(u16 *)((u8 *)(arg0) + 0x14)) & 0x40) == 0)))) {
-                        var_v1 = temp_v1_3 * 2;
-block_148:
-                        temp_v1_4 = var_v1 + arg0;
-                        (*(u16 *)((u8 *)(temp_v1_4) + 0x480)) = (u16) ((*(u16 *)((u8 *)(temp_v1_4) + 0x480)) - 1);
-                        goto block_149;
-                    }
+    }
+    if (next == weapon->kind) {
+        weapon->kind = 0;
+    } else {
+        weapon->kind = next;
+    }
+}
+
+/**
+ * Fire a weapon of a unit once it has loaded: spawn its shot or effect, take one from its ammunition and go on to
+ * the next weapon when it is empty.
+ * @param unit the unit
+ * @param weapon the weapon
+ * @param pressed whether the button went down just now
+ * @param forced whether to fire without waiting
+ */
+void unitFireWeapon(CombatUnit *unit, WeaponSlot *weapon, u8 pressed, s8 forced) {
+    s32 reload;
+
+    if ((D_auto_80125ED4[weapon->kind] == 0) & (pressed == 0)) {
+        return;
+    }
+    if (D_80134E68) {
+        if (weapon->kind >= 4) {
+            reload = 20;
+        } else {
+            reload = D_80125EC0[weapon->kind];
+        }
+    } else if ((unit->flags & 4) && weapon->kind == 3) {
+        reload = (u8)(D_80125EC0[3] / 3);
+    } else {
+        reload = D_80125EC0[weapon->kind];
+    }
+    if (((weapon->firedTick + reload < D_801B4AA8) | (forced != 0)) && unit->ammo[weapon->kind] > 0) {
+        switch (weapon->kind) {
+        case 16:
+            unit->health += (s32)(unit->maxHealth * 0.3f);
+            if (unit->health > unit->maxHealth) {
+                unit->health = unit->maxHealth;
+            }
+            break;
+        case 1:
+        case 3: {
+            Vec3f origin;
+            PointZX velocity;
+            Vec3f offset;
+            Vec3f point;
+            f32 speed;
+            s32 heading;
+
+            offset.x = 0.0f;
+            offset.z = 45.0f;
+            offset.y = 36.0f;
+            matrixTransformPoint(unit->savedMatrix.matrix, &offset, &point);
+            unit->pitchVelocity += -2.5;
+            speed = 110.0f;
+            origin.x = point.x;
+            origin.y = point.y;
+            origin.z = point.z;
+            velocity.x = unit->savedMatrix.matrix[2][0] * speed;
+            velocity.z = unit->savedMatrix.matrix[2][2] * speed;
+            heading = headingOfMatrix(unit->savedMatrix.matrix);
+            if (effectSpawnRay(&origin, &velocity, speed, heading, unit->player, unit->kind == 2 ? 40 : 17, 0, 15,
+                               unit->effect, unitIsState2(unit) == 0) >= 0) {
+                if (unitIsState2(unit) == 0) {
+                    soundPlayEffectSlot(weapon->kind == 1 ? 1 : 22, 0);
                 } else {
-block_149:
-                    var_v0 = (*(u32 *)((u8 *)(arg1) + 0)) * 2;
+                    soundPlayEffectByNearestPlayerDistance(weapon->kind == 1 ? 1 : 22, unit->position[0],
+                                                           unit->position[2], 1.2f);
                 }
-                if (((*(s16 *)((u8 *)((var_v0 + arg0)) + 0x480)) == 0) && ((*(u32 *)((u8 *)(arg1) + 0)) >= 4U)) {
-                    (*(u16 *)((u8 *)(arg0) + 0x14)) = (u16) ((*(u16 *)((u8 *)(arg0) + 0x14)) & 0xDFFF);
-                    temp_a0_2 = (*(u32 *)((u8 *)(arg1) + 0));
-                    var_v1_2 = temp_a0_2 + 1;
-                    if (var_v1_2 == 0x11) {
-                        var_v1_2 = 4;
+                effectSpawnProfile42Muzzle(unit, 29);
+                unitMarkFired(unit);
+                if (unitIsState2(unit) == 0) {
+                    rumbleStart(unit->player, 5, 5, 0);
+                }
+            }
+            break;
+        }
+        case 11: {
+            PlayerRecord *player = playerGetRecord(unit->player);
+            Vec3f origin;
+            PointZX velocity;
+            Vec3f offset;
+            Vec3f point;
+            EffectKind16 *missile;
+            f32 speed;
+            s32 heading;
+
+            barrelOffset(unit->kind, &offset);
+            matrixTransformPoint(unit->savedMatrix.matrix, &offset, &point);
+            unit->pitchVelocity += -2.5;
+            speed = 40.0f;
+            if (player->skill == 0) {
+                speed = 30.0f;
+            }
+            origin.x = point.x;
+            origin.y = point.y;
+            origin.z = point.z;
+            velocity.x = unit->savedMatrix.matrix[2][0] * speed;
+            velocity.z = unit->savedMatrix.matrix[2][2] * speed;
+            heading = headingOfMatrix(unit->savedMatrix.matrix);
+            if (unitIsState2(unit)) {
+                missile = effectSpawnKind16(&origin, speed, heading, unit->player, 40, 16, 0, NULL, NULL,
+                                            unit->effect, 0);
+            } else {
+                missile = effectSpawnKind16(&origin, speed, heading, unit->player, 40, 16, 1, &player->camera.eye,
+                                            &player->camera.at, unit->effect,
+                                            unit->flags & 0x2000 ? unit->ammo[11] : 0);
+            }
+            if (missile) {
+                soundSetVolumeByNearestPlayer(10, unit->position[0], unit->position[2]);
+                effectSpawnProfile42Muzzle(unit, 29);
+                unitMarkFired(unit);
+                if (unit->flags & 0x2000) {
+                    unit->ammo[11] = 1;
+                }
+                if (unitIsState2(unit) == 0) {
+                    entityResetValueF0SetAnchor(player, missile);
+                    cameraSetEyeOffsetBlended(&player->camera, &D_auto_801256F0);
+                    cameraSetTargetOffset(&player->camera, &missile->localStart);
+                }
+            }
+            break;
+        }
+        case 2: {
+            Vec3f origin;
+            PointZX velocity;
+            Vec3f offset;
+            Vec3f point;
+            f32 speed;
+            s32 heading;
+
+            offset.z = 19.0f;
+            offset.y = 25.0f;
+            offset.x = weapon->barrel & 1 ? 11.1f : -11.1f;
+            weapon->barrel ^= 1;
+            matrixTransformPoint(unit->matrix.matrix, &offset, &point);
+            unit->pitchVelocity += -2.0;
+            speed = 110.0f;
+            origin.x = point.x;
+            origin.y = point.y;
+            origin.z = point.z;
+            velocity.x = unit->matrix.matrix[2][0] * speed;
+            velocity.z = unit->matrix.matrix[2][2] * speed;
+            heading = headingOfMatrix(unit->matrix.matrix);
+            if (effectSpawnRay(&origin, &velocity, speed, heading, unit->player, 2, 1, 0, unit->effect,
+                               unitIsState2(unit) == 0) >= 0) {
+                soundSetVolumeByNearestPlayer(34, unit->position[0], unit->position[2]);
+                unitMarkFired(unit);
+            }
+            break;
+        }
+        case 4: {
+            Vec3f origin;
+            PointZX velocity;
+            PointZX right;
+            PointZX push;
+            Vec3f offset;
+            Vec3f point;
+            f32 speed;
+            s32 heading;
+            s32 i;
+
+            barrelOffset(unit->kind, &offset);
+            matrixTransformPoint(unit->savedMatrix.matrix, &offset, &point);
+            unit->pitchVelocity += 3.0;
+            speed = 50.0f;
+            origin.x = point.x;
+            origin.y = point.y;
+            origin.z = point.z;
+            velocity.x = unit->savedMatrix.matrix[2][0] * speed;
+            velocity.z = unit->savedMatrix.matrix[2][2] * speed;
+            right.z = -velocity.x;
+            right.x = velocity.z;
+            heading = headingOfMatrix(unit->savedMatrix.matrix);
+            if (unit->flags & 0x2000) {
+                for (i = 0; i < 3; i++) {
+                    PointZX spread;
+                    f32 jitter = randomFloatScaled(6.0f) - 3.0f;
+
+                    spread.x = velocity.x + right.x * jitter / 10.0f;
+                    spread.z = velocity.z + right.z * jitter / 10.0f;
+                    push.x = -right.x * jitter / 200.0f;
+                    push.z = -right.z * jitter / 200.0f;
+                    if (effectSpawnKind02(&origin, &spread, &push, heading, unit->player, 14, 0, 16, unit->effect,
+                                          unitIsState2(unit) == 0) >= 0 && i == 0) {
+                        soundSetVolumeByNearestPlayer(10, unit->position[0], unit->position[2]);
+                        weapon->firedTick = D_801B4AA8;
+                        unitMarkFired(unit);
                     }
-                    if ((*(s16 *)((u8 *)(((var_v1_2 * 2) + arg0)) + 0x480)) == 0) {
-loop_156:
-                        var_v1_2 += 1;
-                        if (var_v1_2 != temp_a0_2) {
-                            if (var_v1_2 == 0x11) {
-                                var_v1_2 = 4;
-                            }
-                            if ((*(s16 *)((u8 *)(((var_v1_2 * 2) + arg0)) + 0x480)) != 0) {
-                                goto block_160;
-                            }
-                            goto loop_156;
-                        }
-                        goto block_163;
-                    }
-block_160:
-                    if (var_v1_2 != (*(u32 *)((u8 *)(arg1) + 0))) {
-                        (*(u32 *)((u8 *)(arg1) + 0)) = var_v1_2;
-                        return;
-                    }
-block_163:
-                    (*(u32 *)((u8 *)(arg1) + 0)) = 0U;
+                }
+            } else {
+                push.x = 0.0f;
+                push.z = 0.0f;
+                effectSpawnKind02(&origin, &velocity, &push, heading, unit->player, 14, 0, 16, unit->effect,
+                                  unitIsState2(unit) == 0);
+                velocity.x += right.x / 10.0f;
+                velocity.z += right.z / 10.0f;
+                push.x = -right.x / 200.0f;
+                push.z = -right.z / 200.0f;
+                if (effectSpawnKind02(&origin, &velocity, &push, heading, unit->player, 14, 0, 16, unit->effect,
+                                      unitIsState2(unit) == 0) >= 0) {
+                    soundSetVolumeByNearestPlayer(10, unit->position[0], unit->position[2]);
+                    weapon->firedTick = D_801B4AA8;
+                    unitMarkFired(unit);
+                }
+                velocity.x -= right.x / 5.0f;
+                velocity.z -= right.z / 5.0f;
+                push.x = right.x / 200.0f;
+                push.z = right.z / 200.0f;
+                effectSpawnKind02(&origin, &velocity, &push, heading, unit->player, 14, 0, 16, unit->effect,
+                                  unitIsState2(unit) == 0);
+            }
+            break;
+        }
+        case 5:
+        case 10: {
+            Vec3f origin;
+            Vec3f offset;
+            Vec3f point;
+            s32 heading;
+
+            barrelOffset(unit->kind, &offset);
+            matrixTransformPoint(unit->savedMatrix.matrix, &offset, &point);
+            origin.x = point.x;
+            origin.y = point.y;
+            origin.z = point.z;
+            heading = (u32)(unit->turretHeading * 182.04445f);
+            if (effectKind0CSpawn(&origin, heading, unit->player,
+                                  weapon->kind == 5 ? 18 : 8, 38, unit->flags & 0x2000 ? 22 : 4, unit->effect,
+                                  unitIsState2(unit) == 0) == 0) {
+                soundSetVolumeByNearestPlayer(9, unit->position[0], unit->position[2]);
+                unitMarkFired(unit);
+            }
+            if (unit->flags & 0x2000) {
+                unit->ammo[5] = 1;
+            }
+            break;
+        }
+        case 6:
+        case 7: {
+            Vec3f origin;
+            Vec3f offset;
+            Vec3f point;
+            s32 heading;
+
+            offset.x = 0.0f;
+            offset.z = 45.0f;
+            offset.y = 36.0f;
+            matrixTransformPoint(unit->savedMatrix.matrix, &offset, &point);
+            origin.x = point.x;
+            origin.y = point.y;
+            origin.z = point.z;
+            heading = headingOfMatrix(unit->savedMatrix.matrix);
+            switch (weapon->kind) {
+            case 6:
+                if (effectSpawnKind0E(&origin, heading, unit->player, unit->effect) >= 0) {
+                    soundPlayEffectSlot(45, 0);
+                }
+                break;
+            case 7:
+                effectSpawnKind0F(&origin, heading, unit->player, unit->effect);
+                break;
+            }
+            break;
+        }
+        case 12: {
+            PointZX spot;
+            if (unit->flags & 0x2000) {
+
+                PointZX point;
+                PointZX velocity;
+                PointZX right;
+                velocity.x = -unit->matrix.matrix[2][0] * 100.0f;
+                velocity.z = -unit->matrix.matrix[2][2] * 100.0f;
+                right.z = -velocity.x;
+                right.x = velocity.z;
+                point.x = unit->position[0];
+                point.z = unit->position[2];
+                effectSpawnKind1E(&point, &velocity, &right, unit->player, 0, 0);
+                unit->ammo[12] = 1;
+            } else {
+                spot.x = unit->position[0];
+                spot.z = unit->position[2];
+                if (effectSpawnKind1DMarker(&spot, unit->player) < 0) {
                     return;
                 }
-                break;
-            case 1:
-            case 3:
-                words48.sp48 = 0;
-                words48.sp50 = 45.0f;
-                words48.sp4C = 36.0f;
-                matrixTransformPoint(arg0 + 0x40C, &words48.sp48, &sp58[0]);
-                temp_f20 = 110.0f;
-                (*(f32 *)((u8 *)(arg0) + 0x3D0)) = (f32) ((f64) (*(f32 *)((u8 *)(arg0) + 0x3D0)) + -2.5);
-                sp30[0] = sp58[0];
-                sp30[1] = sp58[1];
-                sp30[2] = sp58[2];
-                sp40[1] = (*(f32 *)((u8 *)(arg0) + 0x42C)) * temp_f20;
-                sp40[0] = (*(f32 *)((u8 *)(arg0) + 0x434)) * temp_f20;
-                if ((*(f32 *)((u8 *)(arg0) + 0x42C)) < 0.0f) {
-                    var_s0 = -angleFromRadiansLookup((*(f32 *)((u8 *)(arg0) + 0x434)));
-                } else {
-                    var_s0 = angleFromRadiansLookup((*(f32 *)((u8 *)(arg0) + 0x434)));
-                }
-                temp_t0 = unitIsState2(arg0) == 0;
-                if ((*(s32 *)((u8 *)(arg0) + 0x18)) == 2) {
-                    var_v0_2 = 0x28;
-                } else {
-                    var_v0_2 = 0x11;
-                }
-                if (effectSpawnRay(&sp30[0], &sp40[0], temp_f20, var_s0 & 0xFFFF, (*(u8 *)((u8 *)(arg0) + 4)), var_v0_2, 0, 0xF, (*(s32 *)((u8 *)(arg0) + 0x504)), temp_t0) >= 0) {
-                    if (unitIsState2(arg0) == 0) {
-                        var_a0_2 = 0x16;
-                        if ((*(u32 *)((u8 *)(arg1) + 0)) == 1) {
-                            var_a0_2 = 1;
-                        }
-                        soundPlayEffectSlot(var_a0_2, 0);
-                    } else {
-                        var_a0_3 = 0x16;
-                        if ((*(u32 *)((u8 *)(arg1) + 0)) == 1) {
-                            var_a0_3 = 1;
-                        }
-                        soundPlayEffectByNearestPlayerDistance(var_a0_3, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)), 0x3F99999A);
-                    }
-                    effectSpawnProfile42Muzzle(arg0, 0x1D);
-                    if ((*(s32 *)((u8 *)(arg0) + 0x10)) == 0) {
-                        (*(s32 *)((u8 *)(arg0) + 8)) = 0xF0;
-                    }
-                    (*(s32 *)((u8 *)(arg0) + 0x4B4)) = (s32) D_801B4AA8;
-                    if (unitIsState2(arg0) == 0) {
-                        rumbleStart((*(u8 *)((u8 *)(arg0) + 4)), 5, 5, 0);
-                    }
-                }
-                goto block_139;
-            case 11:
-                temp_s0 = playerGetRecord((*(u8 *)((u8 *)(arg0) + 4)));
-                words80.sp80 = 0;
-                if ((*(s32 *)((u8 *)(arg0) + 0x18)) == 1) {
-                    var_f0 = 19.0f;
-                    var_f2 = 25.0f;
-                } else {
-                    var_f0 = 45.0f;
-                    var_f2 = 36.0f;
-                }
-                words80.sp88 = var_f0;
-                words80.sp84 = var_f2;
-                matrixTransformPoint(arg0 + 0x40C, &words80.sp80, &sp90[0]);
-                (*(f32 *)((u8 *)(arg0) + 0x3D0)) = (f32) ((f64) (*(f32 *)((u8 *)(arg0) + 0x3D0)) + -2.5);
-                var_f20 = 40.0f;
-                if (temp_s0->skill == 0) {
-                    var_f20 = 30.0f;
-                }
-                sp68[0] = sp90[0];
-                sp68[1] = sp90[1];
-                sp68[2] = sp90[2];
-                sp78[1] = (*(f32 *)((u8 *)(arg0) + 0x42C)) * var_f20;
-                sp78[0] = (*(f32 *)((u8 *)(arg0) + 0x434)) * var_f20;
-                if ((*(f32 *)((u8 *)(arg0) + 0x42C)) < 0.0f) {
-                    var_s1 = -angleFromRadiansLookup((*(f32 *)((u8 *)(arg0) + 0x434)));
-                } else {
-                    var_s1 = angleFromRadiansLookup((*(f32 *)((u8 *)(arg0) + 0x434)));
-                }
-                var_a2 = var_s1 & 0xFFFF;
-                if (unitIsState2(arg0) != 0) {
-                    temp_v0_2 = effectSpawnKind16((Vec3f *)&sp68[0], var_f20, var_a2,
-                        (*(u8 *)((u8 *)(arg0) + 4)), 40, 16, 0, NULL, NULL,
-                        (*(s32 *)((u8 *)(arg0) + 0x504)), 0);
-                } else {
-                    temp_v0_2 = effectSpawnKind16((Vec3f *)&sp68[0], var_f20, var_a2,
-                        (*(u8 *)((u8 *)(arg0) + 4)), 40, 16, 1, &temp_s0->camera.eye,
-                        &temp_s0->camera.at, (*(s32 *)((u8 *)(arg0) + 0x504)),
-                        ((*(u16 *)((u8 *)(arg0) + 0x14)) & 0x2000) ? (*(s16 *)((u8 *)(arg0) + 0x496)) : 0);
-                }
-                if (temp_v0_2 != 0) {
-                    soundSetVolumeByNearestPlayer(0xA, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
-                    effectSpawnProfile42Muzzle(arg0, 0x1D);
-                    if ((*(s32 *)((u8 *)(arg0) + 0x10)) == 0) {
-                        (*(s32 *)((u8 *)(arg0) + 8)) = 0xF0;
-                    }
-                    (*(s32 *)((u8 *)(arg0) + 0x4B4)) = (s32) D_801B4AA8;
-                    if ((*(u16 *)((u8 *)(arg0) + 0x14)) & 0x2000) {
-                        (*(s16 *)((u8 *)(arg0) + 0x496)) = 1;
-                    }
-                    if (unitIsState2(arg0) == 0) {
-                        entityResetValueF0SetAnchor(temp_s0, temp_v0_2);
-                        temp_s0_2 = &temp_s0->camera;
-                        cameraSetEyeOffsetBlended(temp_s0_2, &D_auto_801256F0);
-                        cameraSetTargetOffset(temp_s0_2, temp_v0_2 + 0x28);
-                    }
-                }
-                goto block_139;
-            case 2:
-                wordsB0.spB8 = 19.0f;
-                wordsB0.spB4 = 25.0f;
-                var_f0_2 = D_auto_800722D0;
-                if ((*(u8 *)((u8 *)(arg1) + 8)) & 1) {
-                    var_f0_2 = D_auto_800722D4;
-                }
-                wordsB0.spB0 = var_f0_2;
-                (*(u8 *)((u8 *)(arg1) + 8)) = (u8) ((*(u8 *)((u8 *)(arg1) + 8)) ^ 1);
-                matrixTransformPoint(arg0 + 0x54, &wordsB0.spB0, &spC0[0]);
-                temp_f20_2 = 110.0f;
-                (*(f32 *)((u8 *)(arg0) + 0x3D0)) = (f32) ((f64) (*(f32 *)((u8 *)(arg0) + 0x3D0)) + -2.0);
-                spA0[0] = spC0[0];
-                spA0[1] = spC0[1];
-                spA0[2] = spC0[2];
-                sp78[1] = (*(f32 *)((u8 *)(arg0) + 0x74)) * temp_f20_2;
-                sp78[0] = (*(f32 *)((u8 *)(arg0) + 0x7C)) * temp_f20_2;
-                if ((*(f32 *)((u8 *)(arg0) + 0x74)) < 0.0f) {
-                    var_s0_2 = -angleFromRadiansLookup((*(f32 *)((u8 *)(arg0) + 0x7C)));
-                } else {
-                    var_s0_2 = angleFromRadiansLookup((*(f32 *)((u8 *)(arg0) + 0x7C)));
-                }
-                if (effectSpawnRay(&spA0[0], &sp78[0], temp_f20_2, var_s0_2 & 0xFFFF, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 2, 1, 0, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0) >= 0) {
-                    soundSetVolumeByNearestPlayer(0x22, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
-                    if ((*(s32 *)((u8 *)(arg0) + 0x10)) == 0) {
-                        (*(s32 *)((u8 *)(arg0) + 8)) = 0xF0;
-                    }
-                    (*(s32 *)((u8 *)(arg0) + 0x4B4)) = (s32) D_801B4AA8;
-                }
-                goto block_139;
-            case 4:
-                wordsF8.spF8 = 0;
-                if ((*(s32 *)((u8 *)(arg0) + 0x18)) == 1) {
-                    var_f0_3 = 19.0f;
-                    var_f2_2 = 25.0f;
-                } else {
-                    var_f0_3 = 45.0f;
-                    var_f2_2 = 36.0f;
-                }
-                wordsF8.sp100 = var_f0_3;
-                wordsF8.spFC = var_f2_2;
-                matrixTransformPoint(arg0 + 0x40C, &wordsF8.spF8, &sp108[0]);
-                (*(f32 *)((u8 *)(arg0) + 0x3D0)) = (f32) ((f64) (*(f32 *)((u8 *)(arg0) + 0x3D0)) + 3.0);
-                spD0[2] = sp108[2];
-                spD0[0] = sp108[0];
-                spD0[1] = sp108[1];
-                temp_f0 = (*(f32 *)((u8 *)(arg0) + 0x42C)) * 50.0f;
-                spE0[1] = temp_f0;
-                temp_f2 = (*(f32 *)((u8 *)(arg0) + 0x434)) * 50.0f;
-                spE8[0] = -temp_f0;
-                spE0[0] = temp_f2;
-                spE8[1] = temp_f2;
-                if ((*(f32 *)((u8 *)(arg0) + 0x42C)) < 0.0f) {
-                    var_fp = -angleFromRadiansLookup((*(f32 *)((u8 *)(arg0) + 0x434)));
-                } else {
-                    var_fp = angleFromRadiansLookup((*(f32 *)((u8 *)(arg0) + 0x434)));
-                }
-                var_s0_3 = 0;
-                if ((*(u16 *)((u8 *)(arg0) + 0x14)) & 0x2000) {
-                    temp_f22 = 10.0f;
-                    temp_f20_3 = 200.0f;
-loop_73:
-                    temp_f0_2 = randomFloatScaled(6.0f) - 3.0f;
-                    spF0[1] = (-spE8[1] * temp_f0_2) / temp_f20_3;
-                    spF0[0] = (-spE8[0] * temp_f0_2) / temp_f20_3;
-                    sp118[1] = spE0[1] + ((spE8[1] * temp_f0_2) / temp_f22);
-                    sp118[0] = spE0[0] + ((spE8[0] * temp_f0_2) / temp_f22);
-                    if ((effectSpawnKind02(&spD0[0], &sp118[0], &spF0[0], var_fp & 0xFFFF, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 0xE, 0, 0x10, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0) >= 0) && (var_s0_3 == 0)) {
-                        soundSetVolumeByNearestPlayer(0xA, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
-                        (*(s32 *)((u8 *)(arg1) + 4)) = (s32) D_801B4AA8;
-                        if ((*(s32 *)((u8 *)(arg0) + 0x10)) == 0) {
-                            (*(s32 *)((u8 *)(arg0) + 8)) = 0xF0;
-                        }
-                        (*(s32 *)((u8 *)(arg0) + 0x4B4)) = (s32) D_801B4AA8;
-                    }
-                    var_s0_3 += 1;
-                    if (var_s0_3 < 3) {
-                        goto loop_73;
-                    }
-                } else {
-                    spF0[1] = 0.0f;
-                    spF0[0] = 0.0f;
-                    temp_s1 = var_fp & 0xFFFF;
-                    effectSpawnKind02(&spD0[0], &spE0[0], &spF0[0], temp_s1, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 0xE, 0, 0x10, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0);
-                    spF0[1] = -spE8[1] / 200.0f;
-                    spF0[0] = -spE8[0] / 200.0f;
-                    spE0[1] += spE8[1] / 10.0f;
-                    spE0[0] += spE8[0] / 10.0f;
-                    if (effectSpawnKind02(&spD0[0], &spE0[0], &spF0[0], temp_s1, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 0xE, 0, 0x10, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0) >= 0) {
-                        soundSetVolumeByNearestPlayer(0xA, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
-                        (*(s32 *)((u8 *)(arg1) + 4)) = (s32) D_801B4AA8;
-                        if ((*(s32 *)((u8 *)(arg0) + 0x10)) == 0) {
-                            (*(s32 *)((u8 *)(arg0) + 8)) = 0xF0;
-                        }
-                        (*(s32 *)((u8 *)(arg0) + 0x4B4)) = (s32) D_801B4AA8;
-                    }
-                    spF0[1] = spE8[1] / 200.0f;
-                    spF0[0] = spE8[0] / 200.0f;
-                    spE0[1] -= spE8[1] / 5.0f;
-                    spE0[0] -= spE8[0] / 5.0f;
-                    effectSpawnKind02(&spD0[0], &spE0[0], &spF0[0], var_fp & 0xFFFF, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 0xE, 0, 0x10, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0);
-                }
-                goto block_139;
-            case 5:
-            case 10:
-                words130.sp130 = 0;
-                if ((*(s32 *)((u8 *)(arg0) + 0x18)) == 1) {
-                    var_f0_4 = 19.0f;
-                    var_f2_3 = 25.0f;
-                } else {
-                    var_f0_4 = 45.0f;
-                    var_f2_3 = 36.0f;
-                }
-                words130.sp138 = var_f0_4;
-                words130.sp134 = var_f2_3;
-                matrixTransformPoint(arg0 + 0x40C, &words130.sp130, &sp140[0]);
-                sp120[0] = sp140[0];
-                sp120[1] = sp140[1];
-                sp120[2] = sp140[2];
-                temp_f2_2 = (*(f32 *)((u8 *)(arg0) + 0x3FC)) * (65536.0f / 360.0f);
-                if (2147483600.0f <= temp_f2_2) {
-                    var_s0_4 = (s32) (temp_f2_2 - 2147483600.0f) | 0x80000000;
-                } else {
-                    var_s0_4 = (s32) temp_f2_2;
-                }
-                var_a3 = 8;
-                temp_t0_2 = unitIsState2(arg0) == 0;
-                if ((*(u32 *)((u8 *)(arg1) + 0)) == 5) {
-                    var_a3 = 0x12;
-                }
-                var_v0_3 = 0x16;
-                if (!((*(u16 *)((u8 *)(arg0) + 0x14)) & 0x2000)) {
-                    var_v0_3 = 4;
-                }
-                if (effectKind0CSpawn(&sp120[0], var_s0_4 & 0xFFFF, (*(u8 *)((u8 *)(arg0) + 4)), var_a3, 0x26, var_v0_3, (*(s32 *)((u8 *)(arg0) + 0x504)), temp_t0_2) == 0) {
-                    soundSetVolumeByNearestPlayer(9, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
-                    if ((*(s32 *)((u8 *)(arg0) + 0x10)) == 0) {
-                        (*(s32 *)((u8 *)(arg0) + 8)) = 0xF0;
-                    }
-                    (*(s32 *)((u8 *)(arg0) + 0x4B4)) = (s32) D_801B4AA8;
-                }
-                if ((*(u16 *)((u8 *)(arg0) + 0x14)) & 0x2000) {
-                    (*(s16 *)((u8 *)(arg0) + 0x48A)) = 1;
-                }
-                goto block_139;
-            case 6:
-            case 7:
-                words160.sp160 = 0;
-                words160.sp168 = 45.0f;
-                words160.sp164 = 36.0f;
-                matrixTransformPoint(arg0 + 0x40C, &words160.sp160, &sp170[0]);
-                sp150[0] = sp170[0];
-                sp150[1] = sp170[1];
-                sp150[2] = sp170[2];
-                if ((*(f32 *)((u8 *)(arg0) + 0x42C)) < 0.0f) {
-                    var_a1 = -angleFromRadiansLookup((*(f32 *)((u8 *)(arg0) + 0x434)));
-                } else {
-                    var_a1 = angleFromRadiansLookup((*(f32 *)((u8 *)(arg0) + 0x434)));
-                }
-                temp_v1_5 = (*(u32 *)((u8 *)(arg1) + 0));
-                switch (temp_v1_5) {
-                case 6:
-                    if (effectSpawnKind0E(&sp150[0], var_a1 & 0xFFFF, (*(u8 *)((u8 *)(arg0) + 4)), (*(s32 *)((u8 *)(arg0) + 0x504))) >= 0) {
-                        soundPlayEffectSlot(0x2D, 0);
-                    }
-                    break;
-                case 7:
-                    effectSpawnKind0F(&sp150[0], var_a1 & 0xFFFF, (*(u8 *)((u8 *)(arg0) + 4)), (*(s32 *)((u8 *)(arg0) + 0x504)));
-                    break;
-                }
-                goto block_139;
-            case 12:
-                if ((*(u16 *)((u8 *)(arg0) + 0x14)) & 0x2000) {
-                    temp_f0_3 = -(*(f32 *)((u8 *)(arg0) + 0x74)) * 100.0f;
-                    sp180[1] = temp_f0_3;
-                    temp_f2_3 = -(*(f32 *)((u8 *)(arg0) + 0x7C)) * 100.0f;
-                    sp188[0] = -temp_f0_3;
-                    sp180[0] = temp_f2_3;
-                    sp188[1] = temp_f2_3;
-                    spE8[1] = (*(f32 *)((u8 *)(arg0) + 0x24));
-                    spE8[0] = (*(f32 *)((u8 *)(arg0) + 0x2C));
-                    effectSpawnKind1E(&spE8[0], &sp180[0], &sp188[0], (*(u8 *)((u8 *)(arg0) + 4)), 0, 0);
-                    (*(s16 *)((u8 *)(arg0) + 0x498)) = 1;
-                    goto block_139;
-                }
-                sp118[1] = (*(f32 *)((u8 *)(arg0) + 0x24));
-                sp118[0] = (*(f32 *)((u8 *)(arg0) + 0x2C));
-                if (effectSpawnKind1DMarker(&sp118[0], (*(u8 *)((u8 *)(arg0) + 4))) >= 0) {
-                    soundSetVolumeByNearestPlayer(0x19, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
-                    goto block_139;
-                }
-                break;
-            case 13:
-                sp190[0] = (*(s32 *)((u8 *)(&D_80072238) + 0));
-                sp190[1] = (*(s32 *)((u8 *)(&D_80072238) + 4));
-                sp190[2] = (*(s32 *)((u8 *)(&D_80072238) + 8));
-                if ((*(u16 *)((u8 *)(arg0) + 0x14)) & 0x2000) {
-                    temp_f0_4 = -(*(f32 *)((u8 *)(arg0) + 0x74)) * 100.0f;
-                    sp1B0[1] = temp_f0_4;
-                    temp_f2_4 = -(*(f32 *)((u8 *)(arg0) + 0x7C)) * 100.0f;
-                    sp1B8[0] = -temp_f0_4;
-                    sp1B0[0] = temp_f2_4;
-                    sp1B8[1] = temp_f2_4;
-                    sp188[1] = (*(f32 *)((u8 *)(arg0) + 0x24));
-                    sp188[0] = (*(f32 *)((u8 *)(arg0) + 0x2C));
-                    temp_f2_5 = ((*(f32 *)((u8 *)(arg0) + 0x34)) * (65536.0f / 360.0f)) + 32768.0f;
-                    if (!(2147483600.0f <= temp_f2_5)) {
-                        var_v0_4 = (s32) temp_f2_5 & 0xFFFF;
-                    } else {
-                        var_v0_4 = ((s32) (temp_f2_5 - 2147483600.0f) | 0x80000000) & 0xFFFF;
-                    }
-                    effectSpawnKind1E(&sp188[0], &sp1B0[0], &sp1B8[0], (*(u8 *)((u8 *)(arg0) + 4)), var_v0_4, 1);
-                    (*(s16 *)((u8 *)(arg0) + 0x49A)) = 1;
-                    goto block_139;
-                }
-                temp_v1_6 = (*(s32 *)((u8 *)(arg0) + 0x18));
-                if (temp_v1_6 != 1) {
-                    if ((temp_v1_6 != 0) && (var_a0_4 = arg0 + 0x54, (temp_v1_6 != 2))) {
-
-                    } else {
-                        sp190[2] = D_auto_8007235C;
-                        goto block_127;
-                    }
-                } else {
-                    sp190[2] = D_auto_80072358;
-block_127:
-                    var_a0_4 = arg0 + 0x54;
-                }
-                matrixTransformPoint(var_a0_4, sp190[0], &sp1A0[0]);
-                spE8[1] = sp1A0[0];
-                spE8[0] = sp1A0[2];
-                sp180[1] = (*(f32 *)((u8 *)(arg0) + 0x24));
-                sp180[0] = (*(f32 *)((u8 *)(arg0) + 0x2C));
-                temp_f2_6 = ((*(f32 *)((u8 *)(arg0) + 0x34)) * (65536.0f / 360.0f)) + 32768.0f;
-                temp_a0_3 = (*(u8 *)((u8 *)(playerGetRecord((*(u8 *)((u8 *)(arg0) + 4)))) + 0x1AE));
-                if (2147483600.0f <= temp_f2_6) {
-                    var_a3_2 = (s32) (temp_f2_6 - 2147483600.0f) | 0x80000000;
-                } else {
-                    var_a3_2 = (s32) temp_f2_6;
-                }
-                if (effectSpawnKind1B(temp_a0_3, (*(u8 *)((u8 *)(arg0) + 4)), 0, var_a3_2 & 0xFFFF, &spE8[0], &sp180[0], arg0, 0, 0) >= 0) {
-                    goto block_139;
-                }
-                break;
-            case 14:
-                temp_f20_4 = 90.0f;
-                sp1B0[1] = 50.0f;
-                sp1B0[0] = (*(f32 *)((u8 *)(arg0) + 0x24)) + temp_f20_4;
-                sp1B8[0] = (*(f32 *)((u8 *)(arg0) + 0x2C));
-                effectSpawnKind26(&sp1B0[0], 0x11);
-                sp1B0[0] = (*(f32 *)((u8 *)(arg0) + 0x24)) - temp_f20_4;
-                effectSpawnKind26(&sp1B0[0], 0x11);
-                sp1B8[0] = (*(f32 *)((u8 *)(arg0) + 0x2C)) + temp_f20_4;
-                sp1B0[0] = (*(f32 *)((u8 *)(arg0) + 0x24));
-                effectSpawnKind26(&sp1B0[0], 0x11);
-                sp1B8[0] = (*(f32 *)((u8 *)(arg0) + 0x2C)) - temp_f20_4;
-                effectSpawnKind26(&sp1B0[0], 0x11);
-                (*(s32 *)((u8 *)(arg0) + 0x4B0)) = (s32) D_801B4AA8;
-                goto block_139;
-            case 15:
-                temp_v0_3 = (*(s32 *)((u8 *)(arg0) + 0xC));
-                var_v0_5 = temp_v0_3 + 0x384;
-                if (temp_v0_3 == 0) {
-                    var_v0_5 = D_801B4AA8 + 0x384;
-                }
-                (*(s32 *)((u8 *)(arg0) + 0xC)) = var_v0_5;
-                (*(s32 *)((u8 *)(arg0) + 8)) = 0xF0;
-                goto block_139;
+                soundSetVolumeByNearestPlayer(25, unit->position[0], unit->position[2]);
             }
-        } else if ((((*(s16 *)((u8 *)((((*(u32 *)((u8 *)(arg1) + 0)) * 2) + arg0)) + 0x480)) == 0) & (arg2 & 0xFF)) && (unitIsState2(arg0) == 0)) {
-            soundSetVolumeByNearestPlayer(0x20, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
+            break;
         }
+        case 13: {
+            PointZX from;
+            PointZX to;
+            PointZX point;
+            Vec3f offset = {0.0f, 0.0f, 0.0f};
+            Vec3f place;
+
+            if (unit->flags & 0x2000) {
+
+                PointZX velocity;
+                PointZX right;
+                velocity.x = -unit->matrix.matrix[2][0] * 100.0f;
+                velocity.z = -unit->matrix.matrix[2][2] * 100.0f;
+                right.z = -velocity.x;
+                right.x = velocity.z;
+                point.x = unit->position[0];
+                point.z = unit->position[2];
+                effectSpawnKind1E(&point, &velocity, &right, unit->player,
+                                  (u16)(u32)(unit->heading * 182.04445f + 32768.0f), 1);
+                unit->ammo[13] = 1;
+            } else {
+
+                switch (unit->kind) {
+                case 1:
+                    offset.z = -82.0f;
+                    break;
+                case 0:
+                case 2:
+                    offset.z = -145.0f;
+                    break;
+                }
+                matrixTransformPoint(unit->matrix.matrix, &offset, &place);
+                from.x = place.x;
+                from.z = place.z;
+                to.x = unit->position[0];
+                to.z = unit->position[2];
+                if (effectSpawnKind1B(playerGetRecord(unit->player)->team, unit->player, 0,
+                                      (u32)(unit->heading * 182.04445f + 32768.0f), &from, &to, unit, 0, 0) < 0) {
+                    return;
+                }
+            }
+            break;
+        }
+        case 14: {
+            Vec3f point;
+
+            point.y = 50.0f;
+            point.x = unit->position[0] + 90.0f;
+            point.z = unit->position[2];
+            effectSpawnKind26(&point, 17);
+            point.x = unit->position[0] - 90.0f;
+            effectSpawnKind26(&point, 17);
+            point.z = unit->position[2] + 90.0f;
+            point.x = unit->position[0];
+            effectSpawnKind26(&point, 17);
+            point.z = unit->position[2] - 90.0f;
+            effectSpawnKind26(&point, 17);
+            unit->usedTick = D_801B4AA8;
+            break;
+        }
+        case 15:
+            unit->protectedUntil = unit->protectedUntil ? unit->protectedUntil + 900 : D_801B4AA8 + 900;
+            unit->hitGlow = 240;
+            break;
+        }
+        weapon->firedTick = D_801B4AA8;
+        if (D_80134E68) {
+            if (weapon->kind >= 4) {
+                unit->ammo[weapon->kind]--;
+            }
+        } else if (!unitIsState2(unit)) {
+            if (weapon->kind >= 4 || (!D_80135760 && !D_80134E69 && !(unit->flags & 0x40))) {
+                unit->ammo[weapon->kind]--;
+            }
+        }
+        if (unit->ammo[weapon->kind] == 0 && weapon->kind >= 4) {
+            unit->flags &= ~0x2000;
+            weaponSelectNext(unit, weapon);
+        }
+    } else if (((unit->ammo[weapon->kind] == 0) & (pressed != 0)) && !unitIsState2(unit)) {
+        soundSetVolumeByNearestPlayer(32, unit->position[0], unit->position[2]);
     }
 }
 
-void unitUpdateShake(void *arg0) {
-    f32 temp_f0;
-    f32 temp_f10;
-    f32 temp_f20;
-    f32 temp_f20_2;
-    f32 temp_f22;
-    f32 temp_f22_2;
-    f32 temp_f2;
-    f32 temp_f4;
-    f32 temp_f4_2;
-    f32 temp_f6;
-    f32 temp_f6_2;
-    f32 var_f0;
-    f32 var_f4;
+/**
+ * Rock the body of a unit by its speed, its shots and the hits it took.
+ * @param unit the unit
+ */
+void unitUpdateShake(CombatUnit *unit) {
+    f32 forward;
+    f32 sideways;
+    f32 pitchChange;
+    f32 rollChange;
 
-    temp_f4 = (*(f32 *)((u8 *)(arg0) + 0x3E8));
-    if ((f64) temp_f4 != 0.0) {
-        (*(f32 *)((u8 *)(arg0) + 0x3E8)) = (f32) (temp_f4 - (*(f32 *)((u8 *)(arg0) + 0x3EC)));
-        (*(f32 *)((u8 *)(arg0) + 0x3EC)) = (f32) ((f64) (*(f32 *)((u8 *)(arg0) + 0x3EC)) + 0.75);
-        if ((f64) (*(f32 *)((u8 *)(arg0) + 0x3E8)) < 0.0) {
-            (*(f32 *)((u8 *)(arg0) + 0x3E8)) = 0.0f;
-            (*(f32 *)((u8 *)(arg0) + 0x3EC)) = 0.0f;
+    if (unit->hopSpeed != 0.0) {
+        unit->hopSpeed -= unit->hopHeight;
+        unit->hopHeight += 0.75;
+        if (unit->hopSpeed < 0.0) {
+            unit->hopSpeed = 0.0f;
+            unit->hopHeight = 0.0f;
         }
-        if (8.0 < (f64) (*(f32 *)((u8 *)(arg0) + 0x3E8))) {
-            (*(f32 *)((u8 *)(arg0) + 0x3E8)) = (f32) 8.0f;
+        if (unit->hopSpeed > 8.0) {
+            unit->hopSpeed = 8.0f;
         }
     }
-    temp_f10 = D_auto_802D8150 - (((*(f32 *)((u8 *)(arg0) + 0x38C)) * (*(f32 *)((u8 *)(arg0) + 0x74))) + ((*(f32 *)((u8 *)(arg0) + 0x390)) * (*(f32 *)((u8 *)(arg0) + 0x7C))));
-    temp_f4_2 = D_auto_802D8154 - (((*(f32 *)((u8 *)(arg0) + 0x38C)) * (*(f32 *)((u8 *)(arg0) + 0x7C))) + ((*(f32 *)((u8 *)(arg0) + 0x390)) * -(*(f32 *)((u8 *)(arg0) + 0x74))));
-    D_auto_802D8150 = temp_f10;
-    D_auto_802D8154 = temp_f4_2;
-    (*(f32 *)((u8 *)(arg0) + 0x3D0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x3D0)) + (temp_f10 / 30.0f));
-    (*(f32 *)((u8 *)(arg0) + 0x3D4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x3D4)) + (temp_f4_2 / 30.0f));
-    if ((*(f32 *)((u8 *)(arg0) + 0x3B4)) != 0.0f) {
-        temp_f20 = 0.5f;
-        temp_f22 = 0.25f;
-        (*(f32 *)((u8 *)(arg0) + 0x3C8)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x3C8)) + (randomFloatScaled(temp_f20) - temp_f22));
-        (*(f32 *)((u8 *)(arg0) + 0x3CC)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x3CC)) + (randomFloatScaled(temp_f20) - temp_f22));
+    D_auto_802D8150 -= unit->motion.velX * unit->matrix.matrix[2][0] + unit->motion.velZ * unit->matrix.matrix[2][2];
+    D_auto_802D8154 -= unit->motion.velX * unit->matrix.matrix[2][2] + unit->motion.velZ * -unit->matrix.matrix[2][0];
+    unit->pitchVelocity += D_auto_802D8150 / 30.0f;
+    unit->rollVelocity += D_auto_802D8154 / 30.0f;
+    if (unit->speed != 0.0f) {
+        unit->tiltPitch += randomFloatScaled(0.5f) - 0.25f;
+        unit->tiltRoll += randomFloatScaled(0.5f) - 0.25f;
     }
-    (*(f32 *)((u8 *)(arg0) + 0x3C8)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x3C8)) + (*(f32 *)((u8 *)(arg0) + 0x3D0)));
-    (*(f32 *)((u8 *)(arg0) + 0x3CC)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x3CC)) + (*(f32 *)((u8 *)(arg0) + 0x3D4)));
-    (*(f32 *)((u8 *)(arg0) + 0x3D0)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x3D0)) - ((*(f32 *)((u8 *)(arg0) + 0x3C8)) / 1.3f));
-    temp_f6 = (*(f32 *)((u8 *)(arg0) + 0x3D0));
-    (*(f32 *)((u8 *)(arg0) + 0x3D4)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x3D4)) - ((*(f32 *)((u8 *)(arg0) + 0x3CC)) / 1.3f));
-    temp_f0 = (*(f32 *)((u8 *)(arg0) + 0x3D4));
-    temp_f22_2 = 10.0f;
-    var_f4 = (*(f32 *)((u8 *)(arg0) + 0x3C8));
-    (*(f32 *)((u8 *)(arg0) + 0x3D0)) = (f32) (temp_f6 - (temp_f6 / 2.5f));
-    (*(f32 *)((u8 *)(arg0) + 0x3D4)) = (f32) (temp_f0 - (temp_f0 / 2.5f));
-    if (temp_f22_2 < var_f4) {
-        var_f4 = temp_f22_2;
-    }
-    (*(f32 *)((u8 *)(arg0) + 0x3C8)) = var_f4;
-    if (var_f4 < -10.0f) {
-        var_f4 = -10.0f;
-    }
-    var_f0 = (*(f32 *)((u8 *)(arg0) + 0x3CC));
-    (*(f32 *)((u8 *)(arg0) + 0x3C8)) = var_f4;
-    if (temp_f22_2 < var_f0) {
-        var_f0 = temp_f22_2;
-    }
-    (*(f32 *)((u8 *)(arg0) + 0x3CC)) = var_f0;
-    if (var_f0 < -10.0f) {
-        var_f0 = -10.0f;
-    }
-    (*(f32 *)((u8 *)(arg0) + 0x3CC)) = var_f0;
-    temp_f20_2 = 2.0f;
-    (*(f32 *)((u8 *)(arg0) + 0x3D8)) = (f32) (randomFloatScaled((*(f32 *)((u8 *)(arg0) + 0x3E0))) - ((*(f32 *)((u8 *)(arg0) + 0x3E0)) / temp_f20_2));
-    temp_f6_2 = (*(f32 *)((u8 *)(arg0) + 0x3E0));
-    temp_f2 = (*(f32 *)((u8 *)(arg0) + 0x3E4));
-    (*(f32 *)((u8 *)(arg0) + 0x3DC)) = (f32) (randomFloatScaled((*(f32 *)((u8 *)(arg0) + 0x3E4))) - ((*(f32 *)((u8 *)(arg0) + 0x3E4)) / temp_f20_2));
-    (*(f32 *)((u8 *)(arg0) + 0x3E0)) = (f32) (temp_f6_2 - (temp_f6_2 / temp_f22_2));
-    (*(f32 *)((u8 *)(arg0) + 0x3E4)) = (f32) (temp_f2 - (temp_f2 / temp_f22_2));
+    unit->tiltPitch += unit->pitchVelocity;
+    unit->tiltRoll += unit->rollVelocity;
+    unit->pitchVelocity -= unit->tiltPitch / 1.3f;
+    unit->rollVelocity -= unit->tiltRoll / 1.3f;
+    unit->pitchVelocity -= unit->pitchVelocity / 2.5f;
+    unit->rollVelocity -= unit->rollVelocity / 2.5f;
+    unit->tiltPitch = unit->tiltPitch > 10.0f ? 10.0f : unit->tiltPitch;
+    unit->tiltPitch = unit->tiltPitch < -10.0f ? -10.0f : unit->tiltPitch;
+    unit->tiltRoll = unit->tiltRoll > 10.0f ? 10.0f : unit->tiltRoll;
+    unit->tiltRoll = unit->tiltRoll < -10.0f ? -10.0f : unit->tiltRoll;
+    unit->shakePitch = randomFloatScaled(unit->pitchShock) - unit->pitchShock / 2.0f;
+    unit->shakeRoll = randomFloatScaled(unit->rollShock) - unit->rollShock / 2.0f;
+    unit->pitchShock -= unit->pitchShock / 10.0f;
+    unit->rollShock -= unit->rollShock / 10.0f;
 }
-#else
-INCLUDE_ASM("span_1000", unitFireWeapon);
-INCLUDE_ASM("span_1000", unitUpdateShake);
-#endif
 
 
 void unitPlayHitSound(CombatUnit *unit, s32 sound) {
     s32 handle;
 
-    if (!unit->hitSoundTicks && unit->speed > D_800723B0 && unitIsState1(unit)) {
+    if (!unit->hitSoundTicks && unit->speed > 0.3 && unitIsState1(unit)) {
         handle = soundPlayEffectSlot(sound, 0);
-        if (unit->speed < D_auto_800723B8) {
-            soundSetVolume(handle, (s16)((unit->speed + unit->speed) * D_auto_800723BC));
+        if (unit->speed < 0.5f) {
+            soundSetVolume(handle, (s16)((unit->speed + unit->speed) * 28672.0f));
         }
         unit->hitSoundTicks = 32;
     }
@@ -938,8 +800,8 @@ s32 playerAddKill(s32, s32);
 #define UNIT_ADD_SPECIAL(unit, weapon, count)  \
     {                                          \
         (unit)->ammo[weapon] += (count);       \
-        if ((unit)->specialWeapon == 0) {      \
-            (unit)->specialWeapon = (weapon);  \
+        if ((unit)->specialWeapon.kind == 0) {      \
+            (unit)->specialWeapon.kind = (weapon);  \
         }                                      \
     }
 
@@ -1022,25 +884,25 @@ void unitAwardKillPoints(void *arg0, s32 arg1, s32 arg2) {
         UNIT_ADD_SPECIAL(unit, 13, 1);
         break;
     case 5:
-        switch ((u32)unit->mainWeapon) {
+        switch ((u32)unit->mainWeapon.kind) {
         case 1:
         case 3:
-            unit->ammo[unit->mainWeapon] += 30;
-            unit->ammo[unit->mainWeapon] = unit->ammo[unit->mainWeapon];
+            unit->ammo[unit->mainWeapon.kind] += 30;
+            unit->ammo[unit->mainWeapon.kind] = unit->ammo[unit->mainWeapon.kind];
             break;
         case 2:
             unit->ammo[2] += 70;
-            unit->ammo[unit->mainWeapon] = unit->ammo[unit->mainWeapon];
+            unit->ammo[unit->mainWeapon.kind] = unit->ammo[unit->mainWeapon.kind];
             break;
         }
         break;
     case 11:
         unitMend(unit, 0.2f);
         if (D_80134E69 == 0) {
-            switch ((u32)unit->mainWeapon) {
+            switch ((u32)unit->mainWeapon.kind) {
             case 1:
             case 3:
-                unit->ammo[unit->mainWeapon] += 15;
+                unit->ammo[unit->mainWeapon.kind] += 15;
                 break;
             case 2:
                 unit->ammo[2] += 35;
@@ -1265,11 +1127,11 @@ s32 unitUpdateDriveAuto(void *self, f32 *rawInput) {
     }
 
     unit->weaponReady[0] = 0;
-    if (unit->mainFiredTick + ((u8 *)&D_80125EC0)[unit->mainWeapon] < D_801B4AA8) {
+    if (unit->mainWeapon.firedTick + D_80125EC0[unit->mainWeapon.kind] < D_801B4AA8) {
         unit->weaponReady[0] = 1;
     }
     unit->weaponReady[1] = 0;
-    if (unit->specialFiredTick + ((u8 *)&D_80125EC0)[unit->specialWeapon] < D_801B4AA8) {
+    if (unit->specialWeapon.firedTick + D_80125EC0[unit->specialWeapon.kind] < D_801B4AA8) {
         unit->weaponReady[1] = 1;
     }
 
@@ -1579,10 +1441,10 @@ s32 unitUpdateDriveControl(void *self, f32 *rawInput, u8 mode) {
 
     unit->weaponReady[0] = 0;
     unit->weaponReady[1] = 0;
-    if (unit->mainFiredTick + ((u8 *)&D_80125EC0)[unit->mainWeapon] < D_801B4AA8) {
+    if (unit->mainWeapon.firedTick + D_80125EC0[unit->mainWeapon.kind] < D_801B4AA8) {
         unit->weaponReady[0] = 1;
     }
-    if (unit->specialFiredTick + ((u8 *)&D_80125EC0)[unit->specialWeapon] < D_801B4AA8) {
+    if (unit->specialWeapon.firedTick + D_80125EC0[unit->specialWeapon.kind] < D_801B4AA8) {
         unit->weaponReady[1] = 1;
     }
 
@@ -1946,7 +1808,7 @@ settle:
     UNIT_S32(unit, 0x3A4) = 0;
     if (D_80134E68 != 0) {
         if (input->fireMain != 0) {
-            if (unit->specialWeapon != 0) {
+            if (unit->specialWeapon.kind != 0) {
                 unitFireWeapon(unit, &unit->specialWeapon, input->mainPressed, 0);
             } else {
                 unitFireWeapon(unit, &unit->mainWeapon, input->mainPressed, 0);
@@ -1964,17 +1826,17 @@ settle:
                 buttons = controllerReadMirrored(unit->player);
                 record = playerGetRecord(unit->player);
                 if ((buttons->pressed & record->controlFlags[2]) != 0) {
-                    switch (unit->specialWeapon) {
+                    switch (unit->specialWeapon.kind) {
                     case 4:
                     case 5:
                     case 11:
                     case 12:
-                        if (unit->ammo[unit->specialWeapon] >= 15) {
+                        if (unit->ammo[unit->specialWeapon.kind] >= 15) {
                             unit->flags |= 0x2000;
                         }
                         break;
                     case 13:
-                        if (unit->ammo[unit->specialWeapon] >= 6) {
+                        if (unit->ammo[unit->specialWeapon.kind] >= 6) {
                             unit->flags |= 0x2000;
                         }
                         break;
@@ -2112,11 +1974,11 @@ void unitUpdateDriveDemo(CombatUnit *arg0, void *arg1) {
 
     if (arg0->visible != 0) {
         arg0->weaponReady[0] = 0;
-        if ((arg0->mainFiredTick + *(u8 *)((u8 *)&D_80125EC0 + arg0->mainWeapon)) < D_801B4AA8) {
+        if ((arg0->mainWeapon.firedTick + D_80125EC0[arg0->mainWeapon.kind]) < D_801B4AA8) {
             arg0->weaponReady[0] = 1;
         }
         arg0->weaponReady[1] = 0;
-        if ((arg0->specialFiredTick + ((u8 *)&D_80125EC0)[arg0->specialWeapon]) < D_801B4AA8) {
+        if ((arg0->specialWeapon.firedTick + D_80125EC0[arg0->specialWeapon.kind]) < D_801B4AA8) {
             arg0->weaponReady[1] = 1;
         }
         temp_f2 = arg0->heading;
@@ -2210,7 +2072,7 @@ block_43:
                         case 3:
                             unitAwardKillPoints(arg0, reply[1], 1);
                             if (arg0->ammo[6] != 0) {
-                                arg0->specialWeapon = 0xA;
+                                arg0->specialWeapon.kind = 0xA;
                                 arg0->ammo[0xA] = 1;
                             }
                             break;
@@ -2285,7 +2147,7 @@ block_43:
         if (temp_v0 & 0x80) {
             unitAwardKillPoints(arg0, temp_v0 & ~0x80, 0);
             if (arg0->ammo[6] != 0) {
-                arg0->specialWeapon = 0xA;
+                arg0->specialWeapon.kind = 0xA;
                 arg0->ammo[0xA] = 1;
             }
         } else {
@@ -2314,12 +2176,12 @@ block_87:
                     break;
                 case 5:
                     arg0->kind = 2;
-                    arg0->mainWeapon = 3;
+                    arg0->mainWeapon.kind = 3;
                     arg0->ammo[3] = 0x64;
                     break;
                 case 7:
                     arg0->kind = 1;
-                    arg0->mainWeapon = 2;
+                    arg0->mainWeapon.kind = 2;
                     arg0->ammo[2] = 0x1F4;
                     break;
                 case 8:
@@ -2547,7 +2409,7 @@ block_29:
                 sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A66, var_s1, var_s4, (u8) (*(u8 *)((u8 *)(member) + 0x407)) >> 4, var_s0_2, var_s5, var_s6, var_s7);
                 sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A62, var_s1, var_s4, spFC, var_s0_2, var_s5, var_s6, var_s7);
                 temp_t1 = (*(s32 *)((u8 *)(member) + 0x46C));
-                temp_t0 = *(&D_80125EC0 + (*(s32 *)((u8 *)(member) + 0x468)));
+                temp_t0 = D_80125EC0[(*(s32 *)((u8 *)(member) + 0x468))];
                 var_a3_2 = &transform[0];
                 if (D_801B4AA8 < (temp_t1 + temp_t0)) {
                     var_a2_2 = &D_auto_80072844;

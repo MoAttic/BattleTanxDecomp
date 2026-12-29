@@ -99,7 +99,7 @@ void aiOpSpawnModeEffect(struct AiUnitContext *context, s32 action) {
             switch (action) {
             default:
                 context->unit->ammo[action] += 4;
-                context->unit->specialWeapon = action;
+                context->unit->specialWeapon.kind = action;
                 break;
             case 8:
                 if (context->unit->shield == 0) {

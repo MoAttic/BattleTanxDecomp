@@ -83,7 +83,7 @@ extern s16 D_auto_802D5B98;
 extern s16 D_auto_802D5B9A;
 extern f32 D_80072800;
 extern f32 D_80072884;
-extern s32 D_80125EC0;
+extern u8 D_80125EC0[];
 extern s32 D_auto_80072844;
 extern f32 D_auto_80072888;
 extern f32 D_auto_8007288C;
