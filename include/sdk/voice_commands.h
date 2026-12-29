@@ -11,7 +11,5 @@ void audioVoicePostType12(AlSynth *clock, AlVoice *voice, u8 value);
 void audioVoicePostPitch(AlSynth *clock, AlVoice *voice, f32 value);
 void audioVoicePostType14(AlSynth *clock, AlVoice *voice, s32 value);
 void audioVoicePostType15(AlSynth *clock, AlVoice *voice);
-void seqPlayerInitChannels(ALSeqPlayer *player, ALBank *bank);
-void heapBlockFree(ALSeqPlayer *heap, void *payload);
 
 #endif

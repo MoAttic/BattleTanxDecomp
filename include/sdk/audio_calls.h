@@ -2,7 +2,6 @@
 #define SDK_AUDIO_CALLS_H
 
 #include <ultra64.h>
-void sequenceHandleTempoEvent(void *message, void *client);
 #include "sdk/voice_start.h"
 #include "sdk/voice_pool.h"
 

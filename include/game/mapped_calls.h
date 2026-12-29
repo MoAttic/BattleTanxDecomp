@@ -74,9 +74,6 @@ void randomSetSeed(s32 arg0);
 void gfxDrawTextureTileScaled(void *list, void *texture, s32 format, s32 size, s32 width, s32 height,
                    s32 tileWidth, s32 tileHeight, s32 x, s32 y, s32 drawWidth, s32 drawHeight,
                    s32 offsetX, s32 offsetY, f32 scaleX, f32 scaleY);
-void voiceNodeInit();
-void voiceEntryReset();
-void channelsResetAll(void *player);
 #include "sdk/audio_utility.h"
 int callbackSourceCommand();
 int audioVoiceUpdateEnvelope();

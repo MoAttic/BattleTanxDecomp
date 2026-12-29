@@ -88,18 +88,6 @@ omit = ["-O2"]
 [file."src/sdk/libultra/code_80119530_8011954c.c"]
 toolchain = "ido-7.1"
 
-[file."src/sdk/libultra/code_80119b60.c"]
-toolchain = "ido-7.1"
-
-[file."src/sdk/libultra/code_80119b60_80119ce8.c"]
-toolchain = "ido-7.1"
-
-[file."src/sdk/libultra/code_80119b60_80119f70.c"]
-toolchain = "ido-7.1"
-
-[file."src/sdk/libultra/code_80119b60_8011a134.c"]
-toolchain = "ido-7.1"
-
 [file."src/sdk/libultra/code_8011b4a0_8011b7bc.c"]
 toolchain = "ido-7.1"
 
@@ -503,9 +491,6 @@ omit = ["-O2"]
 [file."src/sdk/libultra/code_801207b0.c"]
 toolchain = "ido-7.1"
 
-[file."src/sdk/libultra/channel_reset.c"]
-toolchain = "ido-7.1"
-
 [file."src/sdk/libultra/event_flush.c"]
 toolchain = "ido-7.1"
 
@@ -805,33 +790,6 @@ toolchain = "ido-5.3"
 cflags = ["-O1"]
 omit = ["-O2"]
 
-[file."src/sdk/libultra/code_80119b60_80119c34.c"]
-toolchain = "ido-5.3"
-
-[file."src/sdk/libultra/sequence_find_voice.c"]
-toolchain = "ido-5.3"
-
-[file."src/sdk/libultra/sequence_allocate_voice.c"]
-toolchain = "ido-5.3"
-
-[file."src/sdk/libultra/sequence_stop_oscillator.c"]
-toolchain = "ido-5.3"
-
-[file."src/sdk/libultra/sequence_release_check.c"]
-toolchain = "ido-5.3"
-cflags = ["-O3"]
-omit = ["-O2"]
-
-[file."src/sdk/libultra/sequence_release.c"]
-toolchain = "ido-5.3"
-cflags = ["-O3"]
-omit = ["-O2"]
-
-[file."src/sdk/libultra/sequence_next_event.c"]
-toolchain = "ido-5.3"
-cflags = ["-O3"]
-omit = ["-O2"]
-
 [file."src/sdk/libm/code_801113a0.c"]
 toolchain = "ido-5.3"
 
@@ -850,14 +808,6 @@ omit = ["-O2"]
 toolchain = "ido-5.3"
 cflags = ["-O3"]
 omit = ["-O2"]
-
-[file."src/sdk/libultra/sequence_find_sound.c"]
-toolchain = "ido-5.3"
-cflags = ["-O3"]
-omit = ["-O2"]
-
-[file."src/sdk/libultra/code_80119b60_80119d14.c"]
-toolchain = "ido-5.3"
 
 [file."src/sdk/libultra/code_80112140.c"]
 toolchain = "ido-5.3"
@@ -910,6 +860,11 @@ toolchain = "gcc-2.8.1-sn64"
 cflags = ["-msplit-addresses", "-mfp32"]
 omit = ["-mfp64"]
 
+[file."src/sdk/libultra/sequence_player.c"]
+toolchain = "ido-5.3"
+cflags = ["-O3"]
+omit = ["-O2"]
+
 [file."src/sdk/libultra/sequence_reader.c"]
 toolchain = "ido-5.3"
 cflags = ["-O3"]
@@ -944,9 +899,6 @@ omit = ["-O2"]
 toolchain = "ido-7.1"
 cflags = ["-O1"]
 omit = ["-O2"]
-
-[file."src/sdk/libultra/sequence_player_init.c"]
-toolchain = "ido-5.3"
 
 [file."src/sdk/libultra/mix_sources.c"]
 toolchain = "ido-5.3"

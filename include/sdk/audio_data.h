@@ -3,7 +3,6 @@
 
 #include <ultra64.h>
 
-extern f32 D_80075C78;
 extern f64 D_80075D60;
 extern f64 D_80075D90;
 extern f32 D_auto_80075D98;
