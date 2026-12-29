@@ -6,10 +6,9 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "span_1000/code_8007a470.h"
 void *sceneGet();
-s32 playerInitCameraView(PlayerRecord *, s16 *);
+s32 playerInitCameraView(PlayerRecord *, PlayerSetup *);
 s32 aiResetTeamTables();
 s32 gameModeIsActive();
 s32 scoreSplitGet(s32);
@@ -17,41 +16,12 @@ s32 playerDecayVelocityScale();
 #include "game/display_state.h"
 
 void gameInitPlayersFromState(void *arg0) {
-    struct {
-        s16 sp10;
-        s16 sp12;
-        void *sp14;
-        void *sp18;
-        s32 *sp1C;
-        s8 sp20;
-        s8 sp21;
-        void *sp24;
-        s32 sp28;
-        s8 sp2C;
-        u8 sp2D;
-        u8 sp2E;
-        u8 sp2F;
-        u8 sp30;
-        s8 sp31;
-        s32 sp34;
-        s32 sp38;
-        u16 sp3C;
-        u16 sp3E;
-        u16 sp40;
-        u16 sp42;
-        s32 sp44;
-        u8 reserved48[4];
-        void *sp4C;
-        u8 reserved50[4];
-        void *sp54;
-        u8 reserved58[4];
-        void *sp5C;
-        u8 reserved60[4];
-        void *sp64;
-        u8 reserved68[4];
-        void *sp6C;
-        u8 tail[32];
-    } local;
+    PlayerSetup setup;
+    void *sp4C;
+    void *sp54;
+    void *sp5C;
+    void *sp64;
+    void *sp6C;
     s16 var_s0_2;
     s16 var_s1;
     s32 *var_v1;
@@ -70,7 +40,7 @@ void gameInitPlayersFromState(void *arg0) {
     void *var_v0;
 
     D_auto_801262D0 = 0;
-    local.sp4C = sceneGet();
+    sp4C = sceneGet();
     D_auto_802DF348 = (*(s32 *)((u8 *)(arg0) + 0x1D0));
     var_s2 = 0;
     if (value80137900Get() != 0) {
@@ -78,36 +48,36 @@ void gameInitPlayersFromState(void *arg0) {
         if ((*(s32 *)((u8 *)(arg0) + 0x1D0)) > 0) {
             var_s0 = 0 & 0xFFFF;
             do {
-                local.sp28 = scoreSplitGet(var_s0);
-                local.sp10 = var_s1;
-                local.sp31 = (s8) var_s1;
-                local.sp12 = var_s0 * 5;
-                local.sp14 = NULL;
-                local.sp20 = (s8) var_s1;
-                local.sp24 = tableEntryOrNull8033B610(var_s0);
+                setup.maxUnits = scoreSplitGet(var_s0);
+                setup.type = var_s1;
+                setup.presetIndex = (s8) var_s1;
+                setup.firstUnit = var_s0 * 5;
+                setup.starts = NULL;
+                setup.team = (s8) var_s1;
+                setup.id = tableEntryOrNull8033B610(var_s0);
                 if (var_s0 == 0) {
                     var_v1 = &D_auto_01000138;
                     if (gameModeIsActive() != 0) {
                         var_v1 = &D_auto_010001E0;
                     }
-                    local.sp1C = var_v1;
+                    setup.viewDisplayList = var_v1;
                     var_v0 = ((s32) &D_auto_01000070 & 0xFFFFFF) + &D_auto_803C8880;
                     if (gameModeIsActive() == 0) {
                         var_v0 = ((s32) &D_auto_01000000 & 0xFFFFFF) + &D_auto_803C8880;
                     }
-                    local.sp18 = var_v0;
+                    setup.viewport = var_v0;
                 } else {
-                    local.sp1C = NULL;
-                    local.sp18 = NULL;
+                    setup.viewDisplayList = NULL;
+                    setup.viewport = NULL;
                 }
-                local.sp21 = 0;
-                temp_v1 = (*(u8 *)((u8 *)(tableEntry72Get((s32) local.sp24)) + 0x3C));
-                local.sp30 = temp_v1;
+                setup.isAi = 0;
+                temp_v1 = (*(u8 *)((u8 *)(tableEntry72Get((s32) setup.id)) + 0x3C));
+                setup.soundClass = temp_v1;
                 temp_v1_2 = temp_v1 * 4;
-                local.sp2D = *(&D_auto_80126290 + temp_v1_2);
-                local.sp2E = *(&D_auto_80126291 + temp_v1_2);
-                local.sp2F = *(&D_auto_80126292 + temp_v1_2);
-                playerInitCameraView(playerGetRecord(var_s1 & 0xFFFF), &local.sp10);
+                setup.red = *(&D_auto_80126290 + temp_v1_2);
+                setup.green = *(&D_auto_80126291 + temp_v1_2);
+                setup.blue = *(&D_auto_80126292 + temp_v1_2);
+                playerInitCameraView(playerGetRecord(var_s1 & 0xFFFF), &setup);
                 var_s1 += 1;
                 var_s0 = var_s1 & 0xFFFF;
             } while ((var_s1 & 0xFFFF) < (*(s32 *)((u8 *)(arg0) + 0x1D0)));
@@ -115,21 +85,21 @@ void gameInitPlayersFromState(void *arg0) {
     } else {
         var_s0_2 = 0;
         if ((*(s32 *)((u8 *)(arg0) + 0x1D0)) > 0) {
-            local.sp54 = ((s32) &D_auto_01000000 & 0xFFFFFF) + &D_auto_803C8880;
-            local.sp5C = ((s32) &D_auto_01000010 & 0xFFFFFF) + &D_auto_803C8880;
-            local.sp64 = ((s32) &D_auto_01000050 & 0xFFFFFF) + &D_auto_803C8880;
+            sp54 = ((s32) &D_auto_01000000 & 0xFFFFFF) + &D_auto_803C8880;
+            sp5C = ((s32) &D_auto_01000010 & 0xFFFFFF) + &D_auto_803C8880;
+            sp64 = ((s32) &D_auto_01000050 & 0xFFFFFF) + &D_auto_803C8880;
             var_s4 = arg0;
             var_s6 = 0;
-            local.sp6C = ((s32) &D_auto_01000060 & 0xFFFFFF) + &D_auto_803C8880;
+            sp6C = ((s32) &D_auto_01000060 & 0xFFFFFF) + &D_auto_803C8880;
             do {
-                local.sp10 = var_s0_2;
-                local.sp31 = (s8) var_s0_2;
-                local.sp12 = var_s6 + var_s0_2;
-                local.sp20 = (s8) (*(s32 *)((u8 *)(var_s4) + 0x1D4));
-                var_a2 = local.sp4C;
-                local.sp14 = var_a2 + ((D_801260A0[var_s0_2] * 0x3C) + 0x280);
-                local.sp38 = (*(s32 *)((u8 *)(var_s4) + 0x1E4));
-                local.sp44 = *(D_801262C0 + var_s6);
+                setup.type = var_s0_2;
+                setup.presetIndex = (s8) var_s0_2;
+                setup.firstUnit = var_s6 + var_s0_2;
+                setup.team = (s8) (*(s32 *)((u8 *)(var_s4) + 0x1D4));
+                var_a2 = sp4C;
+                setup.starts = var_a2 + ((D_801260A0[var_s0_2] * 0x3C) + 0x280);
+                setup.score = (*(s32 *)((u8 *)(var_s4) + 0x1E4));
+                setup.skill = *(D_801262C0 + var_s6);
                 temp_v1_3 = (*(s32 *)((u8 *)(arg0) + 0x1CC));
                 switch (temp_v1_3) {
                 default:
@@ -139,107 +109,107 @@ void gameInitPlayersFromState(void *arg0) {
                         if (var_s0_2 != 1) {
                             if (var_s0_2 < 2) {
                                 if (var_s0_2 != 0) {
-                                    local.sp1C = NULL;
+                                    setup.viewDisplayList = NULL;
                                     goto block_41;
                                 }
-                                var_a2 = local.sp5C;
-                                local.sp1C = &D_auto_01000150;
+                                var_a2 = sp5C;
+                                setup.viewDisplayList = &D_auto_01000150;
                                 goto block_54;
                             }
                             if (var_s0_2 != 2) {
-                                local.sp1C = NULL;
+                                setup.viewDisplayList = NULL;
 block_41:
-                                local.sp21 = 1;
-                                local.sp18 = NULL;
+                                setup.isAi = 1;
+                                setup.viewport = NULL;
                             } else {
 block_53:
-                                var_a2 = local.sp6C;
-                                local.sp1C = &D_auto_010001C8;
+                                var_a2 = sp6C;
+                                setup.viewDisplayList = &D_auto_010001C8;
                                 goto block_54;
                             }
                         } else {
-                            var_a2 = local.sp64;
-                            local.sp1C = &D_auto_010001B0;
+                            var_a2 = sp64;
+                            setup.viewDisplayList = &D_auto_010001B0;
 block_54:
-                            local.sp21 = 0;
-                            local.sp18 = var_a2;
+                            setup.isAi = 0;
+                            setup.viewport = var_a2;
                         }
                         break;
                     case 4:
                         if (var_s0_2 != 1) {
                             if (var_s0_2 < 2) {
                                 if (var_s0_2 != 0) {
-                                    local.sp18 = NULL;
+                                    setup.viewport = NULL;
                                     goto block_55;
                                 }
-                                local.sp1C = &D_auto_01000180;
+                                setup.viewDisplayList = &D_auto_01000180;
                                 var_v0_2 = 0xFFFFFF & (s32) &D_auto_01000030;
 block_50:
-                                local.sp18 = var_v0_2 + &D_auto_803C8880;
-                                local.sp21 = 0;
+                                setup.viewport = var_v0_2 + &D_auto_803C8880;
+                                setup.isAi = 0;
                             } else {
                                 var_a2 = (void *)3;
                                 if (var_s0_2 != 2) {
                                     if (var_s0_2 != 3) {
-                                        local.sp18 = NULL;
+                                        setup.viewport = NULL;
 block_55:
-                                        local.sp1C = NULL;
+                                        setup.viewDisplayList = NULL;
 block_56:
-                                        local.sp21 = 1;
+                                        setup.isAi = 1;
                                     } else {
                                         goto block_53;
                                     }
                                 } else {
-                                    var_a2 = local.sp64;
-                                    local.sp1C = &D_auto_010001B0;
+                                    var_a2 = sp64;
+                                    setup.viewDisplayList = &D_auto_010001B0;
                                     goto block_54;
                                 }
                             }
                         } else {
-                            local.sp18 = (0xFFFFFF & (s32) &D_auto_01000040) + &D_auto_803C8880;
-                            local.sp1C = &D_auto_01000198;
-                            local.sp21 = 0;
+                            setup.viewport = (0xFFFFFF & (s32) &D_auto_01000040) + &D_auto_803C8880;
+                            setup.viewDisplayList = &D_auto_01000198;
+                            setup.isAi = 0;
                         }
                         break;
                     }
                     break;
                 case 1:
                     if (var_s0_2 != 0) {
-                        local.sp1C = NULL;
-                        local.sp18 = NULL;
+                        setup.viewDisplayList = NULL;
+                        setup.viewport = NULL;
                         goto block_56;
                     }
-                    var_a2 = local.sp54;
-                    local.sp1C = &D_auto_01000138;
+                    var_a2 = sp54;
+                    setup.viewDisplayList = &D_auto_01000138;
                     goto block_54;
                 case 2:
                     if (var_s0_2 != 0) {
                         if (var_s0_2 != 1) {
-                            local.sp1C = NULL;
+                            setup.viewDisplayList = NULL;
                             goto block_41;
                         }
-                        local.sp1C = &D_auto_01000168;
+                        setup.viewDisplayList = &D_auto_01000168;
                         var_v0_2 = 0xFFFFFF & (s32) &D_auto_01000020;
                         goto block_50;
                     }
-                    var_a2 = local.sp5C;
-                    local.sp1C = &D_auto_01000150;
+                    var_a2 = sp5C;
+                    setup.viewDisplayList = &D_auto_01000150;
                     goto block_54;
                 }
-                local.sp28 = 5;
-                local.sp24 = (*(void **)((u8 *)(var_s4) + 0xC));
-                temp_v0 = settingsGetSelectionValue(arg0, (u16) local.sp10);
-                local.sp30 = temp_v0;
+                setup.maxUnits = 5;
+                setup.id = (*(void **)((u8 *)(var_s4) + 0xC));
+                temp_v0 = settingsGetSelectionValue(arg0, (u16) setup.type);
+                setup.soundClass = temp_v0;
                 temp_v0_2 = (temp_v0 & 0xFF) * 4;
-                local.sp2D = *(&D_auto_80126290 + temp_v0_2);
-                local.sp2E = *(&D_auto_80126291 + temp_v0_2);
-                local.sp2F = *(&D_auto_80126292 + temp_v0_2);
-                local.sp2C = 0;
-                local.sp3C = 0;
-                local.sp3E = 0;
-                local.sp40 = 0;
-                local.sp42 = 0;
-                local.sp34 = (*(s32 *)((u8 *)(var_s4) + 0x1F4));
+                setup.red = *(&D_auto_80126290 + temp_v0_2);
+                setup.green = *(&D_auto_80126291 + temp_v0_2);
+                setup.blue = *(&D_auto_80126292 + temp_v0_2);
+                setup.endlessReserves = 0;
+                setup.reserves = 0;
+                setup.roleReserves[0] = 0;
+                setup.roleReserves[1] = 0;
+                setup.roleReserves[2] = 0;
+                setup.unitsToSpawn = (*(s32 *)((u8 *)(var_s4) + 0x1F4));
                 temp_v1_4 = (*(u32 *)((u8 *)(arg0) + 0));
                 switch (temp_v1_4) {
                 case 7:
@@ -256,40 +226,40 @@ block_56:
                     }
                     if (var_s0_2 != 0) {
                         if (var_s2 < 4) {
-                            local.sp28 = var_s2;
-                            local.sp34 = 0;
+                            setup.maxUnits = var_s2;
+                            setup.unitsToSpawn = 0;
                         } else {
-                            local.sp28 = 3;
-                            local.sp34 = var_s2 - 3;
+                            setup.maxUnits = 3;
+                            setup.unitsToSpawn = var_s2 - 3;
                         }
                     }
                     break;
                 case 0:
-                    local.sp28 = 2;
-                    local.sp2C = 1;
+                    setup.maxUnits = 2;
+                    setup.endlessReserves = 1;
                     break;
                 case 9:
-                    local.sp28 = 1;
-                    local.sp2C = 1;
+                    setup.maxUnits = 1;
+                    setup.endlessReserves = 1;
                     break;
                 case 3:
                 case 4:
                 case 5:
                 case 6:
                     if (var_s0_2 == 0) {
-                        local.sp28 = 1;
-                        local.sp2C = 0;
-                        local.sp3C = (*(u16 *)((u8 *)(arg0) + 0x20C));
-                        local.sp3E = (*(u16 *)((u8 *)(arg0) + 0x20E));
-                        local.sp40 = (*(u16 *)((u8 *)(arg0) + 0x210));
-                        local.sp42 = (*(u16 *)((u8 *)(arg0) + 0x212));
+                        setup.maxUnits = 1;
+                        setup.endlessReserves = 0;
+                        setup.reserves = (*(u16 *)((u8 *)(arg0) + 0x20C));
+                        setup.roleReserves[0] = (*(u16 *)((u8 *)(arg0) + 0x20E));
+                        setup.roleReserves[1] = (*(u16 *)((u8 *)(arg0) + 0x210));
+                        setup.roleReserves[2] = (*(u16 *)((u8 *)(arg0) + 0x212));
                     } else {
-                        local.sp28 = 5;
-                        local.sp2C = 0;
+                        setup.maxUnits = 5;
+                        setup.endlessReserves = 0;
                     }
                     break;
                 }
-                playerInitCameraView(playerGetRecord(var_s0_2 & 0xFFFF), &local.sp10);
+                playerInitCameraView(playerGetRecord(var_s0_2 & 0xFFFF), &setup);
                 var_s4 += 4;
                 var_s0_2 += 1;
                 var_s6 += 4;

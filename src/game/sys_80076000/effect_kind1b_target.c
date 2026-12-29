@@ -11,7 +11,8 @@ extern Vec3f D_80072CCC;
 
 #ifdef NON_MATCHING
 #include "shared/bt_span_1000_code_8007a470.h"
-#include "span_1000/code_80097038.h"
+#include "shared/bt_span_1000_code_80091a60.h"
+#include "shared/bt_unit.h"
 
 void effectKind1BFindIdleTarget(void *arg0) {
     EffectKind1B *arg0Record = arg0;
@@ -110,8 +111,8 @@ s32 areaIsClearAtSized(f32 x, f32 y, s32 unused2, s32 unused3, s32 sizeIndex)
 typedef struct PlacedEffect {
     EffectKind1B base;
     s8 fadeIn;
-    u8 fireDelay, value32, variant;
-    s32 value34;
+    u8 fireDelay, hasTarget, variant;
+    s32 hitTick;
 } PlacedEffect;
 
 s32 effectSpawnKind1B(s32 owner, s32 id, s32 sizeIndex, u16 angle, PointZX *from,
@@ -135,7 +136,7 @@ s32 effectSpawnKind1B(s32 owner, s32 id, s32 sizeIndex, u16 angle, PointZX *from
     base = &effect->base;
     effect->fireDelay = D_8012607C;
     D_8012607C = (D_8012607C + 1) % 16;
-    effect->value32 = 0;
+    effect->hasTarget = 0;
     base->team = owner;
     base->idHigh = (u32)id >> 16;
     base->player = id;
@@ -154,8 +155,8 @@ s32 effectSpawnKind1B(s32 owner, s32 id, s32 sizeIndex, u16 angle, PointZX *from
     base->record = spatialRecordInsert((s32)base, base->point.x, base->point.z,
                                         low, high, low, high, 0xD6, 0);
     if ((u8)flags) base->state |= 4;
-    effect->value34 = -1;
-    base->value0E = 0;
+    effect->hitTick = -1;
+    base->shotIndex = 0;
     return 0;
 }
 
@@ -163,36 +164,21 @@ s32 effectSpawnKind1B(s32 owner, s32 id, s32 sizeIndex, u16 angle, PointZX *from
 #include "shared/bt_span_1000_code_800f29f0.h"
 
 void effectKind1BUpdate(void *arg0, s32 *arg1) {
-    struct {
-        QueryResult * sp28;
-        u8 reserved2C[60];
-        AreaBox sp68;
-        u8 reserved6C[16];
-        f32 sp7C;
-        s32 sp80;
-        u8 reserved84[4];
-        f32 sp88;
-        f32 sp8C;
-        f32 sp90;
-        u8 reserved94[4];
-        f32 sp98;
-        f32 sp9C;
-        f32 spA0;
-        f32 spA4;
-        u32 spA8;
-        u8 reservedAC[20];
-        Vec3f spC0;
-        u8 reservedC4[12];
-        f32 spD0;
-        f32 spD4;
-        f32 spD8;
-        f32 spDC;
-        f32 spE0;
-        u8 reservedE4[4];
-        f32 spE8;
-        f32 spEC;
-        u8 tail[32];
-    } local;
+    QueryResult *sp28[16];
+    AreaBox sp68;
+    f32 facing[4][4];
+    Vec3f muzzle;
+    PointZX aim;
+    s32 sp80;
+    f32 sp88[3];
+    f32 sp98[2];
+    f32 spA0[2];
+    u32 spA8[6];
+    Vec3f spC0;
+    f32 spD0[2];
+    f32 spD8[3];
+    f32 spE8;
+    f32 spEC;
     s32 *var_a2;
     s32 *var_a2_2;
     PlayerRecord *temp_s7;
@@ -303,8 +289,8 @@ void effectKind1BUpdate(void *arg0, s32 *arg1) {
             temp_f0 = temp_f26 * D_80072C94;
             temp_f2 = (s32) temp_f0;
             temp_f2_2 = (s32) -temp_f0;
-            areaBoxInit(&local.sp68, (s32) (*(f32 *)((u8 *)(arg0) + 0x20)), (s32) (*(f32 *)((u8 *)(arg0) + 0x1C)), temp_f2_2, temp_f2, temp_f2_2, temp_f2, 0U);
-            if (!(spatialQueryBox(&local.sp68, 0x10, &local.sp28, &local.sp80) & 0xFF)) {
+            areaBoxInit(&sp68, (s32) (*(f32 *)((u8 *)(arg0) + 0x20)), (s32) (*(f32 *)((u8 *)(arg0) + 0x1C)), temp_f2_2, temp_f2, temp_f2_2, temp_f2, 0U);
+            if (!(spatialQueryBox(&sp68, 0x10, &sp28[0], &sp80) & 0xFF)) {
                 (*(s32 *)((u8 *)(arg0) + 0x28)) = 0;
                 (*(u8 *)((u8 *)(arg0) + 0xC)) = (u8) ((*(u8 *)((u8 *)(arg0) + 0xC)) & 0xF6);
                 (*(u8 *)((u8 *)(arg0) + 0x30)) = 0xFFU;
@@ -429,13 +415,13 @@ void effectKind1BUpdate(void *arg0, s32 *arg1) {
                     temp_f24 = (f64) D_801B4AA8;
                     temp_f22 = (f64) var_f0_2;
                     if ((*(u8 *)((u8 *)(arg0) + 0xC)) & 4) {
-                        var_a3 = &local.sp28;
+                        var_a3 = (QueryResult **)facing;
                         if (!((temp_f20_3 + (temp_f22 * (f64) *(f32 *)((u8 *)&D_80126080 + (refCountGet((*(u8 *)((u8 *)(arg0) + 0xD))) * 4)))) < temp_f24)) {
                             return;
                         }
                         goto block_61;
                     }
-                    var_a3 = &local.sp28;
+                    var_a3 = (QueryResult **)facing;
                     if ((temp_f20_3 + temp_f22) < temp_f24) {
 block_61:
                         var_a2 = &D_auto_80072C24;
@@ -449,34 +435,34 @@ block_61:
                         } while (var_a2 != (&D_auto_80072C24 + 0x40));
                         if ((*(u8 *)((u8 *)(arg0) + 0x31)) == 0) {
                             (*(u8 *)((u8 *)(arg0) + 0x31)) = 0x10U;
-                            targetSetRotationBasis(&local.sp28, (*(s32 *)((u8 *)(arg0) + 0x20)), 0, (*(s32 *)((u8 *)(arg0) + 0x1C)), (u16) (s32) (*(u16 *)((u8 *)(arg0) + 0x18)));
+                            targetSetRotationBasis(facing, (*(s32 *)((u8 *)(arg0) + 0x20)), 0, (*(s32 *)((u8 *)(arg0) + 0x1C)), (u16) (s32) (*(u16 *)((u8 *)(arg0) + 0x18)));
                             temp_v0_5 = temp_s4 * 0xC;
-                            local.sp88 = *(s32 *)((u8 *)&D_auto_80125FD0 + temp_v0_5);
-                            local.sp8C = *(s32 *)((u8 *)&D_auto_80125FD4 + temp_v0_5);
-                            local.sp90 = *(s32 *)((u8 *)&D_80125FD8 + temp_v0_5);
-                            temp_f4 = local.sp88 * temp_f26;
-                            local.sp88 = temp_f4;
-                            local.sp8C *= temp_f26;
-                            local.sp90 *= temp_f26;
+                            sp88[0] = *(s32 *)((u8 *)&D_auto_80125FD0 + temp_v0_5);
+                            sp88[1] = *(s32 *)((u8 *)&D_auto_80125FD4 + temp_v0_5);
+                            sp88[2] = *(s32 *)((u8 *)&D_80125FD8 + temp_v0_5);
+                            temp_f4 = sp88[0] * temp_f26;
+                            sp88[0] = temp_f4;
+                            sp88[1] *= temp_f26;
+                            sp88[2] *= temp_f26;
                             if ((*(u8 *)((u8 *)(arg0) + 0xC)) & 2) {
-                                local.sp88 = -temp_f4;
+                                sp88[0] = -temp_f4;
                             }
                             (*(u8 *)((u8 *)(arg0) + 0xC)) = (u8) ((*(u8 *)((u8 *)(arg0) + 0xC)) ^ 2);
-                            matrixTransformPoint((f32 (*)[4]) &local.sp28, (Vec3f *) &local.sp88, (Vec3f *) &local.sp68);
-                            local.sp9C = *(f32 *)&local.sp68;
-                            local.sp98 = (f32) local.sp68.maxX;
-                            local.spA4 = (*(f32 *)((u8 *)(temp_v0_3) + 0x24));
-                            local.spA0 = (*(f32 *)((u8 *)(temp_v0_3) + 0x2C));
-                            if (spatialRayCast(&local.sp98, &local.spA0, 4, &local.spA8, -1) == 0) {
+                            matrixTransformPoint(facing, (Vec3f *) &sp88[0], &muzzle);
+                            sp98[1] = muzzle.x;
+                            sp98[0] = muzzle.z;
+                            spA0[1] = (*(f32 *)((u8 *)(temp_v0_3) + 0x24));
+                            spA0[0] = (*(f32 *)((u8 *)(temp_v0_3) + 0x2C));
+                            if (spatialRayCast(&sp98[0], &spA0[0], 4, &spA8[0], -1) == 0) {
                                 (*(u8 *)((u8 *)(arg0) + 0x32)) = 0U;
-                            } else if (local.spA8 < 3U) {
+                            } else if (spA8[0] < 3U) {
                                 (*(u8 *)((u8 *)(arg0) + 0x32)) = 0U;
                             } else {
-                                temp_a0_3 = (*(s32 *)((u8 *)(local.spA8) + 8));
-                                if ((temp_a0_3 != 0) || ((*(void **)((u8 *)(local.spA8) + 0xC)) != temp_v0_3)) {
+                                temp_a0_3 = (*(s32 *)((u8 *)(spA8[0]) + 8));
+                                if ((temp_a0_3 != 0) || ((*(void **)((u8 *)(spA8[0]) + 0xC)) != temp_v0_3)) {
                                     if (temp_a0_3 != 0x17) {
                                         (*(u8 *)((u8 *)(arg0) + 0x32)) = 0U;
-                                    } else if ((*(s32 *)((u8 *)((*(void **)((u8 *)(local.spA8) + 0xC))) + 0xC)) != temp_v0_3) {
+                                    } else if ((*(s32 *)((u8 *)((*(void **)((u8 *)(spA8[0]) + 0xC))) + 0xC)) != temp_v0_3) {
                                         (*(u8 *)((u8 *)(arg0) + 0x32)) = 0U;
                                     } else {
                                         goto block_80;
@@ -489,31 +475,31 @@ block_80:
                             goto block_85;
                         }
                         if ((*(u8 *)((u8 *)(arg0) + 0x32)) != 0) {
-                            targetSetRotationBasis(&local.sp28, (*(s32 *)((u8 *)(arg0) + 0x20)), 0, (*(s32 *)((u8 *)(arg0) + 0x1C)), (u16) (s32) (*(u16 *)((u8 *)(arg0) + 0x18)));
+                            targetSetRotationBasis(facing, (*(s32 *)((u8 *)(arg0) + 0x20)), 0, (*(s32 *)((u8 *)(arg0) + 0x1C)), (u16) (s32) (*(u16 *)((u8 *)(arg0) + 0x18)));
                             temp_v0_6 = temp_s4 * 0xC;
-                            local.sp88 = *(s32 *)((u8 *)&D_auto_80125FD0 + temp_v0_6);
-                            local.sp8C = *(s32 *)((u8 *)&D_auto_80125FD4 + temp_v0_6);
-                            local.sp90 = *(s32 *)((u8 *)&D_80125FD8 + temp_v0_6);
-                            temp_f4_2 = local.sp88 * temp_f26;
-                            local.sp88 = temp_f4_2;
-                            local.sp8C *= temp_f26;
-                            local.sp90 *= temp_f26;
+                            sp88[0] = *(s32 *)((u8 *)&D_auto_80125FD0 + temp_v0_6);
+                            sp88[1] = *(s32 *)((u8 *)&D_auto_80125FD4 + temp_v0_6);
+                            sp88[2] = *(s32 *)((u8 *)&D_80125FD8 + temp_v0_6);
+                            temp_f4_2 = sp88[0] * temp_f26;
+                            sp88[0] = temp_f4_2;
+                            sp88[1] *= temp_f26;
+                            sp88[2] *= temp_f26;
                             if ((*(u8 *)((u8 *)(arg0) + 0xC)) & 2) {
-                                local.sp88 = -temp_f4_2;
+                                sp88[0] = -temp_f4_2;
                             }
                             (*(u8 *)((u8 *)(arg0) + 0xC)) = (u8) ((*(u8 *)((u8 *)(arg0) + 0xC)) ^ 2);
-                            matrixTransformPoint((f32 (*)[4]) &local.sp28, (Vec3f *) &local.sp88, (Vec3f *) &local.sp68);
-                            local.sp9C = *(f32 *)&local.sp68;
-                            local.sp98 = (f32) local.sp68.maxX;
-                            local.spA4 = (*(f32 *)((u8 *)(temp_v0_3) + 0x24));
-                            local.spA0 = (*(f32 *)((u8 *)(temp_v0_3) + 0x2C));
+                            matrixTransformPoint(facing, (Vec3f *) &sp88[0], &muzzle);
+                            sp98[1] = muzzle.x;
+                            sp98[0] = muzzle.z;
+                            spA0[1] = (*(f32 *)((u8 *)(temp_v0_3) + 0x24));
+                            spA0[0] = (*(f32 *)((u8 *)(temp_v0_3) + 0x2C));
 block_85:
                             if ((*(u8 *)((u8 *)(arg0) + 0x32)) != 0) {
                                 objectSetLinkIfEmpty(temp_v0_3, arg0);
                                 var_v0_7 = 1;
                                 if ((u32) (temp_s2 & 0xFFFF) < 0x200U) {
-                                    temp_f6_2 = (*(f32 *)((u8 *)(temp_v0_3) + 0x24)) - (*(f32 *)&local.sp68);
-                                    temp_f20_4 = (*(f32 *)((u8 *)(temp_v0_3) + 0x2C)) - (*(f32 *)&local.sp68.maxX);
+                                    temp_f6_2 = (*(f32 *)((u8 *)(temp_v0_3) + 0x24)) - muzzle.x;
+                                    temp_f20_4 = (*(f32 *)((u8 *)(temp_v0_3) + 0x2C)) - (muzzle.z);
                                     if (temp_f6_2 == 0.0f) {
                                         var_v0_7 = 0;
                                     }
@@ -537,20 +523,20 @@ block_98:
                                     var_s3 = var_v0_8 & 0xFFFF;
                                 }
                                 temp_s1 = (temp_s4 * 2) + &D_auto_80125FC0;
-                                local.sp7C = angleSin(var_s3) * (f32) *temp_s1;
+                                aim.x = angleSin(var_s3) * (f32) *temp_s1;
                                 temp_a0_4 = (temp_s4 * 4) + &D_auto_80126028;
-                                local.sp68.heading = angleCos(var_s3) * (f32) *temp_s1;
+                                aim.z = angleCos(var_s3) * (f32) *temp_s1;
                                 switch ((*(s32 *)((u8 *)(temp_a0_4) + 0))) {
                                 case 3:
-                                    effectKind0CSpawn(&local.sp68, var_s3, (*(u8 *)((u8 *)(arg0) + 0x13)), 0x12, (s32) (*(s16 *)((u8 *)(&temp_s7->unitIds[temp_s4]) + 0x338)), 5, (s32) arg0, 0);
+                                    effectKind0CSpawn(&muzzle, var_s3, (*(u8 *)((u8 *)(arg0) + 0x13)), 0x12, (s32) (*(s16 *)((u8 *)(&temp_s7->unitIds[temp_s4]) + 0x338)), 5, (s32) arg0, 0);
                                     var_a0_3 = 9;
 block_111:
-                                    soundSetVolumeByNearestPlayer(var_a0_3, (*(f32 *)&local.sp68), (*(f32 *)&local.sp68.maxX));
+                                    soundSetVolumeByNearestPlayer(var_a0_3, muzzle.x, (muzzle.z));
                                     break;
                                 case 0:
 
                                 default:
-                                    effectSpawnRay(&local.sp68, &local.sp68.heading, (f32) *temp_s1, var_s3, arg0, 0);
+                                    effectSpawnRay(&muzzle, &aim, (f32) *temp_s1, var_s3, arg0, 0);
                                     if (temp_s4 != 1) {
                                         if (temp_s4 != 0) {
                                             var_a0_3 = 0x16;
@@ -648,12 +634,12 @@ block_111:
                     temp_f20_5 = (f64) (*(s32 *)((u8 *)(arg0) + 0x28));
                     temp_f24_2 = (f64) D_801B4AA8;
                     if (!((*(u8 *)((u8 *)(arg0) + 0xC)) & 4)) {
-                        var_a3_2 = &local.sp68.heading;
+                        var_a3_2 = (s16 *)facing;
                         if ((temp_f20_5 + temp_f22_2) < temp_f24_2) {
                             goto block_151;
                         }
                     } else {
-                        var_a3_2 = &local.sp68.heading;
+                        var_a3_2 = (s16 *)facing;
                         if (!((temp_f20_5 + (temp_f22_2 * (f64) *(f32 *)((u8 *)&D_80126080 + (refCountGet((*(u8 *)((u8 *)(arg0) + 0xD))) * 4)))) < temp_f24_2)) {
                             return;
                         }
@@ -667,39 +653,39 @@ block_151:
                             var_a2_2 += 0x10;
                             var_a3_2 += 0x10;
                         } while (var_a2_2 != (&D_auto_80072C24 + 0x40));
-                        targetSetRotationBasis(&local.sp68.heading, (*(s32 *)((u8 *)(arg0) + 0x20)), 0, (*(s32 *)((u8 *)(arg0) + 0x1C)), (u16) (s32) (*(u16 *)((u8 *)(arg0) + 0x18)));
+                        targetSetRotationBasis(facing, (*(s32 *)((u8 *)(arg0) + 0x20)), 0, (*(s32 *)((u8 *)(arg0) + 0x1C)), (u16) (s32) (*(u16 *)((u8 *)(arg0) + 0x18)));
                         temp_v0_10 = temp_s4 * 0xC;
-                        local.spD8 = *(s32 *)((u8 *)&D_auto_80125FD0 + temp_v0_10);
-                        local.spDC = *(s32 *)((u8 *)&D_auto_80125FD4 + temp_v0_10);
-                        local.spE0 = *(s32 *)((u8 *)&D_80125FD8 + temp_v0_10);
-                        temp_f4_3 = local.spD8 * temp_f26;
-                        local.spD8 = temp_f4_3;
-                        local.spDC *= temp_f26;
-                        local.spE0 *= temp_f26;
+                        spD8[0] = *(s32 *)((u8 *)&D_auto_80125FD0 + temp_v0_10);
+                        spD8[1] = *(s32 *)((u8 *)&D_auto_80125FD4 + temp_v0_10);
+                        spD8[2] = *(s32 *)((u8 *)&D_80125FD8 + temp_v0_10);
+                        temp_f4_3 = spD8[0] * temp_f26;
+                        spD8[0] = temp_f4_3;
+                        spD8[1] *= temp_f26;
+                        spD8[2] *= temp_f26;
                         if ((*(u8 *)((u8 *)(arg0) + 0xC)) & 2) {
-                            local.spD8 = -temp_f4_3;
+                            spD8[0] = -temp_f4_3;
                         }
                         (*(u8 *)((u8 *)(arg0) + 0xC)) = (u8) ((*(u8 *)((u8 *)(arg0) + 0xC)) ^ 2);
-                        matrixTransformPoint((f32 (*)[4]) &local.sp68.heading, (Vec3f *) &local.spD8, &local.spC0);
-                        local.spEC = local.spC0.x;
-                        local.spE8 = local.spC0.z;
+                        matrixTransformPoint(facing, (Vec3f *) &spD8[0], &spC0);
+                        spEC = spC0.x;
+                        spE8 = spC0.z;
                         temp_s2_2 = (*(u16 *)((u8 *)(arg0) + 0x18));
                         temp_s1_3 = (temp_s4 * 2) + &D_auto_80125FC0;
-                        local.spD4 = angleSin(temp_s2_2) * (f32) *temp_s1_3;
+                        spD0[1] = angleSin(temp_s2_2) * (f32) *temp_s1_3;
                         temp_s6 = temp_s4 * 4;
                         temp_a0_6 = temp_s6 + &D_auto_80126028;
-                        local.spD0 = angleCos(temp_s2_2) * (f32) *temp_s1_3;
+                        spD0[0] = angleCos(temp_s2_2) * (f32) *temp_s1_3;
                         switch ((*(s32 *)((u8 *)(temp_a0_6) + 0))) {
                         case 3:
-                            effectKind0CSpawn(&local.spC0, temp_s2_2, (*(u8 *)((u8 *)(arg0) + 0x13)), 0x12, (s32) (*(s16 *)((u8 *)(&temp_s7->unitIds[temp_s4]) + 0x338)), 5, (s32) arg0, 0);
-                            soundSetVolumeByNearestPlayer(9, (*(f32 *)&local.spC0), local.spC0.z);
+                            effectKind0CSpawn(&spC0, temp_s2_2, (*(u8 *)((u8 *)(arg0) + 0x13)), 0x12, (s32) (*(s16 *)((u8 *)(&temp_s7->unitIds[temp_s4]) + 0x338)), 5, (s32) arg0, 0);
+                            soundSetVolumeByNearestPlayer(9, (*(f32 *)&spC0), spC0.z);
                             var_v0_12 = randomNext();
                             var_v1_9 = *(s32 *)((u8 *)&D_auto_80126048 + temp_s6);
                             break;
                         case 0:
 
                         default:
-                            effectSpawnRay((AreaBox *) &local.spC0, (s16 *) &local.spD0, (f32) *temp_s1_3, temp_s2_2, arg0, 0);
+                            effectSpawnRay((AreaBox *) &spC0, (s16 *) &spD0[0], (f32) *temp_s1_3, temp_s2_2, arg0, 0);
                             if (temp_s4 != 1) {
                                 if (temp_s4 != 0) {
                                     var_a0_8 = 0x16;
@@ -715,7 +701,7 @@ block_151:
                             } else {
                                 var_a0_8 = 1;
 block_167:
-                                soundSetVolumeByNearestPlayer(var_a0_8, (*(f32 *)&local.spC0), local.spC0.z);
+                                soundSetVolumeByNearestPlayer(var_a0_8, (*(f32 *)&spC0), spC0.z);
                             }
                             var_v0_12 = randomNext();
                             var_v1_9 = *(s32 *)((u8 *)&D_auto_80126048 + (temp_s4 * 4));

@@ -6,7 +6,6 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "shared/bt_externs.h"
 #include "span_1000/code_80078e30.h"
 void queryObjectInit(QueryObject *arg0, s32 arg1, QueryResult *arg2, s32 arg3) {
@@ -89,50 +88,22 @@ void queryRayBlocked(void *sender, Vec3f *target, Vec3f *result, f32 *start, f32
 #include "shared/bt_span_1000_code_800f29f0.h"
 
 s32 cameraRebuildViewMatrix(void *camera) {
+    s32 sp108[3];
+    s32 spE8[3];
+    s32 sp80[3];
+    s32 sp28[2];
     f32 sp30[16], sp120[16];
-    struct {
-        s32 sp28;
-        s32 sp2C;
-        u8 reserved30[64];
-        f32 sp70;
-        f32 sp74;
-        f32 sp78;
-        u8 reserved7C[4];
-        s32 sp80;
-        s32 sp84;
-        s32 sp88;
-        u8 reserved8C[4];
-        Vec3f sp90;
-        u8 reserved94[12];
-        Vec3f spA0;
-        u8 reservedA4[12];
-        Vec3f spB0;
-        u8 reservedB4[12];
-        Vec3f spC0;
-        u8 reservedC4[12];
-        Vec3f spD0;
-        u8 reservedD4[12];
-        f32 spE0;
-        f32 spE4;
-        s32 spE8;
-        s32 spEC;
-        s32 spF0;
-        u8 reservedF4[4];
-        f32 spF8;
-        f32 spFC;
-        f32 sp100;
-        u8 reserved104[4];
-        s32 sp108;
-        s32 sp10C;
-        s32 sp110;
-        u8 reserved114[4];
-        f32 sp118;
-        u8 reserved11C[68];
-        f32 sp160;
-        u8 reserved164[12];
-        f32 sp170;
-        u8 tail[32];
-    } local;
+    f32 sp70[3];
+    Vec3f sp90;
+    Vec3f spA0;
+    Vec3f spB0;
+    Vec3f spC0;
+    Vec3f spD0;
+    f32 spE0[2];
+    f32 spF8[3];
+    f32 sp118[18];
+    f32 sp160[4];
+    f32 sp170[3];
     QueryResult *temp_v1_2;
     f32 *temp_s2;
     f32 *temp_s4;
@@ -171,9 +142,9 @@ s32 cameraRebuildViewMatrix(void *camera) {
     void *temp_v0;
     void *temp_v0_2;
 
-    local.spE8 = (*(s32 *)((u8 *)(&D_8007108C) + 0));
-    local.spEC = (*(s32 *)((u8 *)(&D_8007108C) + 4));
-    local.spF0 = (*(s32 *)((u8 *)(&D_8007108C) + 8));
+    spE8[0] = (*(s32 *)((u8 *)(&D_8007108C) + 0));
+    spE8[1] = (*(s32 *)((u8 *)(&D_8007108C) + 4));
+    spE8[2] = (*(s32 *)((u8 *)(&D_8007108C) + 8));
     temp_f0 = (*(f32 *)((u8 *)(camera) + 0x20)) + D_80071098;
     temp_s2 = camera + 0x30;
     temp_s4 = camera + 0x24;
@@ -182,58 +153,58 @@ s32 cameraRebuildViewMatrix(void *camera) {
     if (D_auto_8007109C < temp_f0) {
         (*(f32 *)((u8 *)(camera) + 0x20)) = (f32) D_auto_8007109C;
     }
-    local.sp70 = (*(f32 *)((u8 *)((*(void **)((u8 *)(camera) + 0xC))) + 0)) * (*(f32 *)((u8 *)(camera) + 0x20));
+    sp70[0] = (*(f32 *)((u8 *)((*(void **)((u8 *)(camera) + 0xC))) + 0)) * (*(f32 *)((u8 *)(camera) + 0x20));
     temp_f20 = D_auto_800710A0;
-    local.sp74 = (((*(f32 *)((u8 *)((*(void **)((u8 *)(camera) + 0xC))) + 4)) - temp_f20) * (*(f32 *)((u8 *)(camera) + 0x20))) + temp_f20;
-    local.sp78 = (*(f32 *)((u8 *)((*(void **)((u8 *)(camera) + 0xC))) + 8)) * (*(f32 *)((u8 *)(camera) + 0x20));
+    sp70[1] = (((*(f32 *)((u8 *)((*(void **)((u8 *)(camera) + 0xC))) + 4)) - temp_f20) * (*(f32 *)((u8 *)(camera) + 0x20))) + temp_f20;
+    sp70[2] = (*(f32 *)((u8 *)((*(void **)((u8 *)(camera) + 0xC))) + 8)) * (*(f32 *)((u8 *)(camera) + 0x20));
     temp_v0 = (*(void **)((u8 *)(camera) + 0xC));
-    local.sp80 = (*(s32 *)((u8 *)(temp_v0) + 0xC));
-    local.sp84 = (*(s32 *)((u8 *)(temp_v0) + 0x10));
-    local.sp88 = (*(s32 *)((u8 *)(temp_v0) + 0x14));
+    sp80[0] = (*(s32 *)((u8 *)(temp_v0) + 0xC));
+    sp80[1] = (*(s32 *)((u8 *)(temp_v0) + 0x10));
+    sp80[2] = (*(s32 *)((u8 *)(temp_v0) + 0x14));
     matrixIdentity((f32 (*)[4]) &sp30[0]);
-    local.sp2C = 0;
-    local.sp28 = (*(s32 *)((u8 *)(camera) + 0x1C));
+    sp28[1] = 0;
+    sp28[0] = (*(s32 *)((u8 *)(camera) + 0x1C));
     temp_v1 = (*(QueryResult **)((u8 *)(camera) + 0x18))->kind;
     if (D_802C3804[temp_v1].callback != NULL) {
-        D_802C3804[temp_v1].callback((*(QueryResult **)((u8 *)(camera) + 0x18)), (QueryObject *) camera, 1, &local.sp28, &sp30[0]);
+        D_802C3804[temp_v1].callback((*(QueryResult **)((u8 *)(camera) + 0x18)), (QueryObject *) camera, 1, sp28[0], &sp30[0]);
     }
     if ((*(s32 *)((u8 *)(camera) + 0x1C)) == 3) {
         matrixViewFromModel((f32 (*)[4]) &sp30[0], camera + 0x48, temp_s2, temp_s4);
     } else {
         if ((*(u8 *)((u8 *)(camera) + 0x14)) == 0x40) {
-            matrixTransformPoint((f32 (*)[4]) &sp30[0], (Vec3f *) &local.sp70, &local.spD0);
-            matrixTransformPoint((f32 (*)[4]) &sp30[0], (Vec3f *) &local.sp80, (Vec3f *) temp_s4);
+            matrixTransformPoint((f32 (*)[4]) &sp30[0], (Vec3f *) &sp70[0], &spD0);
+            matrixTransformPoint((f32 (*)[4]) &sp30[0], (Vec3f *) sp80[0], (Vec3f *) temp_s4);
         } else {
-            local.spF8 = (*(f32 *)((u8 *)((*(void **)((u8 *)(camera) + 0x10))) + 0)) * (*(f32 *)((u8 *)(camera) + 0x20));
-            local.spFC = (((*(f32 *)((u8 *)((*(void **)((u8 *)(camera) + 0x10))) + 4)) - temp_f20) * (*(f32 *)((u8 *)(camera) + 0x20))) + temp_f20;
-            local.sp100 = (*(f32 *)((u8 *)((*(void **)((u8 *)(camera) + 0x10))) + 8)) * (*(f32 *)((u8 *)(camera) + 0x20));
+            spF8[0] = (*(f32 *)((u8 *)((*(void **)((u8 *)(camera) + 0x10))) + 0)) * (*(f32 *)((u8 *)(camera) + 0x20));
+            spF8[1] = (((*(f32 *)((u8 *)((*(void **)((u8 *)(camera) + 0x10))) + 4)) - temp_f20) * (*(f32 *)((u8 *)(camera) + 0x20))) + temp_f20;
+            spF8[2] = (*(f32 *)((u8 *)((*(void **)((u8 *)(camera) + 0x10))) + 8)) * (*(f32 *)((u8 *)(camera) + 0x20));
             temp_v0_2 = (*(void **)((u8 *)(camera) + 0x10));
-            local.sp108 = (*(s32 *)((u8 *)(temp_v0_2) + 0xC));
-            local.sp10C = (*(s32 *)((u8 *)(temp_v0_2) + 0x10));
-            local.sp110 = (*(s32 *)((u8 *)(temp_v0_2) + 0x14));
-            matrixTransformPoint((f32 (*)[4]) &sp30[0], (Vec3f *) &local.sp70, &local.sp90);
-            matrixTransformPoint((f32 (*)[4]) &sp30[0], (Vec3f *) &local.sp80, &local.spB0);
-            matrixTransformPoint((f32 (*)[4]) &sp30[0], (Vec3f *) &local.spF8, &local.spA0);
-            matrixTransformPoint((f32 (*)[4]) &sp30[0], (Vec3f *) &local.sp108, &local.spC0);
-            local.spD0.x = (*(f32 *)&local.spA0) + ((((*(f32 *)&local.sp90) - (*(f32 *)&local.spA0)) * (f32) (*(u8 *)((u8 *)(camera) + 0x14))) / D_auto_800710A4);
-            local.spD0.y = local.spA0.y + (((local.sp90.y - local.spA0.y) * (f32) (*(u8 *)((u8 *)(camera) + 0x14))) / D_auto_800710A4);
-            local.spD0.z = local.spA0.z + (((local.sp90.z - local.spA0.z) * (f32) (*(u8 *)((u8 *)(camera) + 0x14))) / D_auto_800710A4);
-            (*(f32 *)((u8 *)(camera) + 0x24)) = (f32) ((*(f32 *)&local.spC0) + ((((*(f32 *)&local.spB0) - (*(f32 *)&local.spC0)) * (f32) (*(u8 *)((u8 *)(camera) + 0x14))) / D_auto_800710A4));
-            (*(f32 *)((u8 *)(camera) + 0x28)) = (f32) (local.spC0.y + (((local.spB0.y - local.spC0.y) * (f32) (*(u8 *)((u8 *)(camera) + 0x14))) / D_auto_800710A4));
+            sp108[0] = (*(s32 *)((u8 *)(temp_v0_2) + 0xC));
+            sp108[1] = (*(s32 *)((u8 *)(temp_v0_2) + 0x10));
+            sp108[2] = (*(s32 *)((u8 *)(temp_v0_2) + 0x14));
+            matrixTransformPoint((f32 (*)[4]) &sp30[0], (Vec3f *) &sp70[0], &sp90);
+            matrixTransformPoint((f32 (*)[4]) &sp30[0], (Vec3f *) sp80[0], &spB0);
+            matrixTransformPoint((f32 (*)[4]) &sp30[0], (Vec3f *) &spF8[0], &spA0);
+            matrixTransformPoint((f32 (*)[4]) &sp30[0], (Vec3f *) sp108[0], &spC0);
+            spD0.x = (*(f32 *)&spA0) + ((((*(f32 *)&sp90) - (*(f32 *)&spA0)) * (f32) (*(u8 *)((u8 *)(camera) + 0x14))) / D_auto_800710A4);
+            spD0.y = spA0.y + (((sp90.y - spA0.y) * (f32) (*(u8 *)((u8 *)(camera) + 0x14))) / D_auto_800710A4);
+            spD0.z = spA0.z + (((sp90.z - spA0.z) * (f32) (*(u8 *)((u8 *)(camera) + 0x14))) / D_auto_800710A4);
+            (*(f32 *)((u8 *)(camera) + 0x24)) = (f32) ((*(f32 *)&spC0) + ((((*(f32 *)&spB0) - (*(f32 *)&spC0)) * (f32) (*(u8 *)((u8 *)(camera) + 0x14))) / D_auto_800710A4));
+            (*(f32 *)((u8 *)(camera) + 0x28)) = (f32) (spC0.y + (((spB0.y - spC0.y) * (f32) (*(u8 *)((u8 *)(camera) + 0x14))) / D_auto_800710A4));
             temp_v0_3 = (*(u8 *)((u8 *)(camera) + 0x14)) + 4;
-            temp_f4 = local.spC0.z + (((local.spB0.z - local.spC0.z) * (f32) (*(u8 *)((u8 *)(camera) + 0x14))) / D_auto_800710A4);
+            temp_f4 = spC0.z + (((spB0.z - spC0.z) * (f32) (*(u8 *)((u8 *)(camera) + 0x14))) / D_auto_800710A4);
             (*(u8 *)((u8 *)(camera) + 0x14)) = temp_v0_3;
             (*(f32 *)((u8 *)(camera) + 0x2C)) = temp_f4;
             if ((u32) (temp_v0_3 & 0xFF) >= 0x41U) {
                 (*(u8 *)((u8 *)(camera) + 0x14)) = 0x40U;
             }
         }
-        local.spE4 = sp30[12];
-        local.spE0 = sp30[14];
-        queryRayBlocked(camera, &local.spD0, temp_s2, &local.spE0, &local.sp118);
-        (*(f32 *)((u8 *)(camera) + 0x20)) = (f32) ((*(f32 *)((u8 *)(camera) + 0x20)) * local.sp118);
-        (*(f32 *)((u8 *)(camera) + 0x30)) = (f32) (local.spE4 + (((*(f32 *)((u8 *)(camera) + 0x30)) - local.spE4) * D_auto_800710A8));
-        temp_f12 = local.spE0 + ((temp_s2[2] - local.spE0) * D_auto_800710A8);
+        spE0[1] = sp30[12];
+        spE0[0] = sp30[14];
+        queryRayBlocked(camera, &spD0, temp_s2, &spE0[0], &sp118[0]);
+        (*(f32 *)((u8 *)(camera) + 0x20)) = (f32) ((*(f32 *)((u8 *)(camera) + 0x20)) * sp118[0]);
+        (*(f32 *)((u8 *)(camera) + 0x30)) = (f32) (spE0[1] + (((*(f32 *)((u8 *)(camera) + 0x30)) - spE0[1]) * D_auto_800710A8));
+        temp_f12 = spE0[0] + ((temp_s2[2] - spE0[0]) * D_auto_800710A8);
         temp_s2[2] = temp_f12;
         if (D_auto_8013576B != 0) {
             temp_f22 = (*(f32 *)((u8 *)(camera) + 0x24)) - (*(f32 *)((u8 *)(camera) + 0x30));
@@ -272,39 +243,39 @@ s32 cameraRebuildViewMatrix(void *camera) {
                 }
             } else {
 block_22:
-                matrixRotateVectorArray((f32 (*)[4])sp30, (f32 *)&local.spE8, temp_s3);
+                matrixRotateVectorArray((f32 (*)[4])sp30, (f32 *)spE8[0], temp_s3);
             }
         }
         matrixBuildLookAt(camera + 0x48, (*(f32 *)((u8 *)(camera) + 0x30)), temp_s2[1], temp_s2[2], (*(f32 *)((u8 *)(camera) + 0x24)), temp_s4[1], temp_s4[2], (*(f32 *)((u8 *)(camera) + 0x3C)), (*(f32 *)((u8 *)(temp_s3) + 4)), (*(f32 *)((u8 *)(temp_s3) + 8)));
     }
     var_v0 = 0xF;
     if ((*(s32 *)((u8 *)(camera) + 0x90)) != -1) {
-        local.sp2C = 0xF;
-        local.sp28 = (*(s32 *)((u8 *)(camera) + 0x1C));
+        sp28[1] = 0xF;
+        sp28[0] = (*(s32 *)((u8 *)(camera) + 0x1C));
         temp_v1_4 = (*(QueryResult **)((u8 *)(camera) + 0x18))->kind;
         if (D_802C3804[temp_v1_4].callback != NULL) {
-            D_802C3804[temp_v1_4].callback((*(QueryResult **)((u8 *)(camera) + 0x18)), (QueryObject *) camera, 1, &local.sp28, &sp30[0]);
+            D_802C3804[temp_v1_4].callback((*(QueryResult **)((u8 *)(camera) + 0x18)), (QueryObject *) camera, 1, sp28[0], &sp30[0]);
         }
-        matrixViewFromModel((f32 (*)[4]) &sp30[0], (f32 (*)[4]) &sp120[0], &local.sp160, &local.sp170);
-        temp_f24 = local.sp170 - local.sp160;
-        temp_f22_4 = ((f32 *)&local.sp170)[1] - ((f32 *)&local.sp160)[1];
-        temp_f20_5 = ((f32 *)&local.sp170)[2] - ((f32 *)&local.sp160)[2];
+        matrixViewFromModel((f32 (*)[4]) &sp30[0], (f32 (*)[4]) &sp120[0], sp160, sp170);
+        temp_f24 = sp170[0] - sp160[0];
+        temp_f22_4 = sp170[1] - sp160[1];
+        temp_f20_5 = sp170[2] - sp160[2];
         temp_f0_2 = sqrtf((temp_f24 * temp_f24) + (temp_f22_4 * temp_f22_4) + (temp_f20_5 * temp_f20_5));
-        temp_f4_3 = local.sp160 + ((temp_f24 / temp_f0_2) * D_auto_800710AC);
-        temp_f10 = ((f32 *)&local.sp160)[1] + ((temp_f22_4 / temp_f0_2) * D_auto_800710AC);
-        temp_f6 = ((f32 *)&local.sp160)[2] + ((temp_f20_5 / temp_f0_2) * D_auto_800710AC);
-        local.spF8 = temp_f4_3;
-        local.spFC = temp_f10;
-        local.sp100 = temp_f6;
+        temp_f4_3 = sp160[0] + ((temp_f24 / temp_f0_2) * D_auto_800710AC);
+        temp_f10 = sp160[1] + ((temp_f22_4 / temp_f0_2) * D_auto_800710AC);
+        temp_f6 = sp160[2] + ((temp_f20_5 / temp_f0_2) * D_auto_800710AC);
+        spF8[0] = temp_f4_3;
+        spF8[1] = temp_f10;
+        spF8[2] = temp_f6;
         temp_f24_2 = temp_f4_3 - (*(f32 *)((u8 *)(camera) + 0x98));
         temp_f22_5 = temp_f10 - (*(f32 *)((u8 *)(camera) + 0x9C));
         temp_f20_6 = temp_f6 - (*(f32 *)((u8 *)(camera) + 0xA0));
         if ((D_auto_800710B0 < ((temp_f24_2 * temp_f24_2) + (temp_f22_5 * temp_f22_5) + (temp_f20_6 * temp_f20_6))) || (((*(s32 *)((u8 *)(camera) + 0x94)) - (*(s32 *)((u8 *)(camera) + 0x90))) >= 0x1E)) {
-            effectSpawnKind26((Vec3f *) &local.spF8, value80137908Get());
+            effectSpawnKind26((Vec3f *) &spF8[0], value80137908Get());
             (*(s32 *)((u8 *)(camera) + 0x90)) = (s32) (*(s32 *)((u8 *)(camera) + 0x94));
-            (*(f32 *)((u8 *)(camera) + 0x98)) = local.spF8;
-            (*(f32 *)((u8 *)(camera) + 0x9C)) = local.spFC;
-            (*(f32 *)((u8 *)(camera) + 0xA0)) = local.sp100;
+            (*(f32 *)((u8 *)(camera) + 0x98)) = spF8[0];
+            (*(f32 *)((u8 *)(camera) + 0x9C)) = spF8[1];
+            (*(f32 *)((u8 *)(camera) + 0xA0)) = spF8[2];
         }
         var_v0 = (*(s32 *)((u8 *)(camera) + 0x94)) + 1;
         (*(s32 *)((u8 *)(camera) + 0x94)) = var_v0;
@@ -407,27 +378,10 @@ f32 angleSin(u32);
 f32 angleCos(u32);
 
 void queryObjectUpdateByKind(QueryObject *arg0, s32 *arg1) {
-    struct {
-        f32 sp18;
-        f32 sp1C;
-        u32 sp20;
-        f32 sp24;
-        u8 reserved28[4];
-        f32 sp2C;
-        u8 reserved30[8];
-        f32 sp38;
-        s32 sp3C;
-        f32 sp40;
-        u16 sp44;
-        s32 sp48;
-        s32 sp4C;
-        u8 reserved50[8];
-        s32 sp58;
-        s32 sp5C;
-        s32 sp60;
-        s32 sp64;
-        u8 tail[32];
-    } local;
+    s32 reply[4];
+    HitReport report;
+    f32 sp18[2];
+    SegmentHit hit;
     PlayerRecord *temp_v0;
     f32 temp_f0;
     f32 temp_f14;
@@ -496,27 +450,27 @@ block_20:
         temp_a0 = (*(u16 *)((u8 *)(arg0) + 0xE)) - var_v1;
         (*(u16 *)((u8 *)(arg0) + 0xE)) = temp_a0;
         temp_f20 = (f32) (*(s8 *)((u8 *)(temp_v0_2) + 1)) * D_auto_800710BC * D_801257B0;
-        local.sp1C = (*(f32 *)((u8 *)(arg0) + 0x14)) + (temp_f20 * angleSin(temp_a0 & 0xFFFF));
+        sp18[1] = (*(f32 *)((u8 *)(arg0) + 0x14)) + (temp_f20 * angleSin(temp_a0 & 0xFFFF));
         temp_f14 = (*(f32 *)((u8 *)(arg0) + 0x10)) + (temp_f20 * angleCos((*(u16 *)((u8 *)(arg0) + 0xE))));
-        local.sp18 = temp_f14;
-        if (pointInsideBounds(local.sp1C, temp_f14) != 0) {
-            if (spatialRayCast(arg0 + 0x10, &local.sp18, 1, &local.sp20, -1) != 0) {
-                if (local.sp20 >= 4U) {
-                    local.sp58 = (*(s32 *)((u8 *)(&D_80071074) + 0));
-                    local.sp5C = (*(s32 *)((u8 *)(&D_80071074) + 4));
-                    local.sp60 = (*(s32 *)((u8 *)(&D_80071074) + 8));
-                    local.sp64 = (*(s32 *)((u8 *)(&D_80071074) + 0xC));
-                    local.sp3C = 0;
-                    local.sp38 = local.sp24;
-                    local.sp40 = local.sp2C;
-                    local.sp48 = 0;
-                    local.sp44 = (*(u16 *)((u8 *)(arg0) + 0xE));
-                    local.sp4C = (s32) (*(u8 *)((u8 *)(arg0) + 0x18));
-                    temp_v1_2 = (*(s32 *)((u8 *)(local.sp20) + 8));
+        sp18[0] = temp_f14;
+        if (pointInsideBounds(sp18[1], temp_f14) != 0) {
+            if (spatialRayCast(arg0 + 0x10, &sp18[0], 1, &hit.object, -1) != 0) {
+                if (hit.object >= 4U) {
+                    reply[0] = (*(s32 *)((u8 *)(&D_80071074) + 0));
+                    reply[1] = (*(s32 *)((u8 *)(&D_80071074) + 4));
+                    reply[2] = (*(s32 *)((u8 *)(&D_80071074) + 8));
+                    reply[3] = (*(s32 *)((u8 *)(&D_80071074) + 0xC));
+                    report.position.y = 0;
+                    report.position.x = hit.x;
+                    report.position.z = hit.z;
+                    report.damage = 0;
+                    report.heading = (*(u16 *)((u8 *)(arg0) + 0xE));
+                    report.player = (s32) (*(u8 *)((u8 *)(arg0) + 0x18));
+                    temp_v1_2 = (*(s32 *)((u8 *)(hit.object) + 8));
                     if (D_802C3804[temp_v1_2].callback != NULL) {
-                        D_802C3804[temp_v1_2].callback((QueryResult *) local.sp20, arg0, 0, &local.sp38, &local.sp58);
+                        D_802C3804[temp_v1_2].callback((QueryResult *) hit.object, arg0, 0, &report, reply);
                     }
-                    if (local.sp58 == 0) {
+                    if (reply[0] == 0) {
                         goto block_35;
                     }
                 } else {
@@ -529,16 +483,16 @@ block_35:
                 if (temp_f20 > 0.0f) {
                     var_f0 = -var_f0;
                 }
-                (*(f32 *)((u8 *)(arg0) + 0x14)) = (f32) (local.sp24 + var_f0);
+                (*(f32 *)((u8 *)(arg0) + 0x14)) = (f32) (hit.x + var_f0);
                 temp_f0 = angleCos((*(u16 *)((u8 *)(arg0) + 0xE)));
                 if (!(temp_f20 > 0.0f)) {
-                    var_f0_2 = local.sp2C + temp_f0;
+                    var_f0_2 = hit.z + temp_f0;
                 } else {
-                    var_f0_2 = local.sp2C + -temp_f0;
+                    var_f0_2 = hit.z + -temp_f0;
                 }
             } else {
-                (*(f32 *)((u8 *)(arg0) + 0x14)) = local.sp1C;
-                var_f0_2 = local.sp18;
+                (*(f32 *)((u8 *)(arg0) + 0x14)) = sp18[1];
+                var_f0_2 = sp18[0];
             }
             (*(f32 *)((u8 *)(arg0) + 0x10)) = var_f0_2;
         }

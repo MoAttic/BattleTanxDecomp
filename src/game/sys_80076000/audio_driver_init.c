@@ -11,17 +11,7 @@ s16 musicGetDivision(void) {
 }
 
 void audioInitDriver(s32 input) {
-    struct {
-        s32 maxVVoices;
-        s32 maxPVoices;
-        s32 maxUpdates;
-        s32 reserved1C;
-        void *(*dma)(u8 **);
-        s32 *heap;
-        s32 outputRate;
-        s8 mode;
-        u8 reserved2D[0xB];
-    } config;
+    AlSynConfig config;
     f32 samples;
     f64 rounded;
     s32 whole;
@@ -30,10 +20,10 @@ void audioInitDriver(s32 input) {
     config.maxVVoices = 0x30;
     config.maxPVoices = 0x30;
     config.maxUpdates = 0xC4;
-    config.dma = audioDriverStateInit;
-    config.mode = (s8)input;
+    config.dmaproc = audioDriverStateInit;
+    config.fxType = input;
     config.outputRate = osAiSetFrequency(22050);
-    config.heap = &D_80150340;
+    config.heap = (AlHeap *)&D_80150340;
     audioSynthDriverAttach((s32)D_801502F0, (s32)&config);
     samples = (2.0f * (f32) config.outputRate) / D_800710E0;
     whole = (s32) samples;

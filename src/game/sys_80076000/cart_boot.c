@@ -2,10 +2,9 @@
 #include "game/cart_boot.h"
 
 
-#include "shared/bt_span_1000_code_80077930.h"
+#include "game/cart_boot.h"
 #include <ultra64.h>
 
-struct InitArgs;
 
 
 
@@ -16,14 +15,14 @@ struct InitArgs;
 
 /* Wait for PI DMA completion before returning the buffer to the caller. */
 void cartDmaRead(s32 arg0, s32 arg1, s32 arg2) {
-    InitArgs args;
+    OSIoMesg request;
     s32 temp;
 
     if (arg2 != 0) {
-        bzero(&args, 0x18);
+        bzero(&request, sizeof(request));
         bzero(&temp, 4);
         osInvalDCache(arg1, arg2);
-        osPiStartDma(&args, 0, 0, arg0, arg1, arg2, &D_8014C0B0);
+        osPiStartDma(&request, 0, 0, arg0, arg1, arg2, &D_8014C0B0);
         osRecvMesg(&D_8014C0B0, 0, 1);
     }
 }
@@ -34,7 +33,7 @@ void bootStartIdleThread(s32 arg0) {
     osStartThread(&D_8014B9F0);
 }
 
-#include "shared/bt_span_1000_code_80077930.h"
+#include "game/cart_boot.h"
 #include "span_1000/code_80077930.h"
 
 

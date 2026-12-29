@@ -1,6 +1,7 @@
 #include "sdk/voice_commands.h"
 #include "sdk/audio_filters.h"
 #include "sdk/voice_lists.h"
+#include "sdk/voice_pool.h"
 
 void audioVoicePostType14(AlSynth *clock, AlVoice *voice, s32 value) {
     AudioUpdate *update;

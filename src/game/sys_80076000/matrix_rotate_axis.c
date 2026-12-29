@@ -88,7 +88,6 @@ void matrixRotateXByAngle(f32 source[4][4], f32 output[4][4], u16 angle) {
 #ifdef NON_MATCHING
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 void objectBuildTransformSinCos(void *arg0, void *arg1, void *arg2, s32 arg3, u16 arg4, u16 arg5) {
     f32 sp14;
     f32 sp18;

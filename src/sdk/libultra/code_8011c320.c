@@ -6,7 +6,6 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "span_1000/code_8007963c.h"
 #include "game/sys_8011c210.h"
 typedef struct SoundEvent {
@@ -63,22 +62,12 @@ void slotHandlerEmptyB(void) {
  * event type with the envelope and pitch of the sound, and repost the repeating events.
  */
 void audioProcessSoundEvents(void *arg0) {
-    struct {
-        u8 reserved48[4];
-        void *sp4C;
-        u8 reserved50[106];
-        s16 spBA;
-        u8 reservedBC[4];
-        s16 spC0;
-        void *spC4;
-        u8 reservedC8[8];
-        f32 spD0;
-        u8 reservedD4[3];
-        u8 spD7;
-        u8 reservedD8[23];
-        s16 spF4;
-        u8 tail[32];
-    } local;
+    AlEvent event;
+    AlEvent update;
+    void *sp4C;
+    s16 spBA;
+    f32 spD0;
+    u8 spD7;
     ALVoiceConfig config;
     f32 temp_f0_3;
     f64 temp_f0;
@@ -111,8 +100,8 @@ void audioProcessSoundEvents(void *arg0) {
     do {
         temp_v0_2 = (*(s16 *)((u8 *)(arg0) + 0x28));
         if (temp_v0_2 == 5) {
-            local.spF4 = 5;
-            audioPostEvent(temp_s7, &local.spF4, (*(s32 *)((u8 *)(arg0) + 0x48)));
+            update.type = 5;
+            audioPostEvent(temp_s7, &update, (*(s32 *)((u8 *)(arg0) + 0x48)));
         } else {
             temp_s5 = (*(void **)((u8 *)(arg0) + 0x2C));
             sound = ((Slot *)temp_s5)->sound;
@@ -125,7 +114,7 @@ void audioProcessSoundEvents(void *arg0) {
                     audioAllocateVoice(((ALSndPlayer *)arg0)->drvr, temp_s5, &config);
                     attack = sound->envelope;
                     var_t0 = 0x7F;
-                    local.spBA = (s16) ((s32) (attack->attackVolume * (*(s16 *)((u8 *)(temp_s5) + 0x2C))) / 127);
+                    spBA = (s16) ((s32) (attack->attackVolume * (*(s16 *)((u8 *)(temp_s5) + 0x2C))) / 127);
                     var_v1 = ((*(u8 *)((u8 *)(temp_s5) + 0x2E)) + sound->samplePan) - 0x40;
                     if (var_v1 <= 0) {
                         var_v1 = 0;
@@ -133,24 +122,24 @@ void audioProcessSoundEvents(void *arg0) {
                     if (var_v1 < 0x7F) {
                         var_t0 = var_v1 & 0xFF;
                     }
-                    local.spD0 = (*(f32 *)((u8 *)(temp_s5) + 0x24));
+                    spD0 = (*(f32 *)((u8 *)(temp_s5) + 0x24));
                     temp_s0 = attack->attackTime;
-                    local.spD7 = var_t0;
+                    spD7 = var_t0;
                     audioVoicePostType14(((ALSndPlayer *)arg0)->drvr, temp_s5, (s32)sound->wavetable);
                     (*(s32 *)((u8 *)(temp_s5) + 0x28)) = 1;
-                    audioVoicePostType12(((ALSndPlayer *)arg0)->drvr, temp_s5, local.spD7);
-                    audioScheduleVolume(((ALSndPlayer *)arg0)->drvr, temp_s5, local.spBA, temp_s0);
-                    audioVoicePostPitch(((ALSndPlayer *)arg0)->drvr, temp_s5, local.spD0);
+                    audioVoicePostType12(((ALSndPlayer *)arg0)->drvr, temp_s5, spD7);
+                    audioScheduleVolume(((ALSndPlayer *)arg0)->drvr, temp_s5, spBA, temp_s0);
+                    audioVoicePostPitch(((ALSndPlayer *)arg0)->drvr, temp_s5, spD0);
                     audioVoicePostType16(((ALSndPlayer *)arg0)->drvr, temp_s5, (*(u8 *)((u8 *)(temp_s5) + 0x2F)));
-                    local.spC0 = 6;
-                    local.spC4 = temp_s5;
+                    event.type = 6;
+                    event.msg.note.voice = temp_s5;
                     temp_f0 = (f64) ((f32) sound->envelope->attackTime / (*(f32 *)((u8 *)(temp_s5) + 0x24)));
                     if (temp_f20 < temp_f0) {
                         var_a2 = 0x7FFFFFFF;
                     } else {
                         var_a2 = (s32) temp_f0;
                     }
-                    audioPostEvent(temp_s7, &local.spC0, var_a2);
+                    audioPostEvent(temp_s7, &event, var_a2);
                 }
                 break;
             case 1:
@@ -163,14 +152,14 @@ void audioProcessSoundEvents(void *arg0) {
                     }
                     audioScheduleVolume(((ALSndPlayer *)arg0)->drvr, temp_s5, 0, var_a3);
                     if (var_a3 != 0) {
-                        local.spC0 = 7;
-                        local.spC4 = temp_s5;
-                        audioPostEvent(temp_s7, &local.spC0, var_a3);
+                        event.type = 7;
+                        event.msg.note.voice = temp_s5;
+                        audioPostEvent(temp_s7, &event, var_a3);
                         (*(s32 *)((u8 *)(temp_s5) + 0x28)) = 2;
                     } else {
                         audioVoicePostType15(((ALSndPlayer *)arg0)->drvr, temp_s5);
                         audioVoiceRelease(((ALSndPlayer *)arg0)->drvr, temp_s5);
-                        local.sp4C = var_s4;
+                        sp4C = var_s4;
                         audioRemoveSoundEvents((ListNode *)temp_s7, temp_s5);
 block_45:
                         (*(s32 *)((u8 *)(temp_s5) + 0x28)) = 0;
@@ -226,15 +215,15 @@ block_45:
                         var_a3_2 = (s32) temp_f0_4;
                     }
                     audioScheduleVolume(((ALSndPlayer *)arg0)->drvr, temp_s5, (s16) ((s32) (decay->decayVolume * (*(s16 *)((u8 *)(temp_s5) + 0x2C))) / 127), var_a3_2);
-                    local.spC0 = 1;
-                    local.spC4 = temp_s5;
-                    audioPostEvent(temp_s7, &local.spC0, var_a3_2);
+                    event.type = 1;
+                    event.msg.note.voice = temp_s5;
+                    audioPostEvent(temp_s7, &event, var_a3_2);
                 }
                 break;
             case 7:
                 audioVoicePostType15(((ALSndPlayer *)arg0)->drvr, temp_s5);
                 audioVoiceRelease(((ALSndPlayer *)arg0)->drvr, temp_s5);
-                local.sp4C = var_s4;
+                sp4C = var_s4;
                 audioRemoveSoundEvents((ListNode *)temp_s7, temp_s5);
                 goto block_45;
             }

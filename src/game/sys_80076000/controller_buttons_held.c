@@ -10,8 +10,8 @@ int controllerButtonsAllHeld(s32 arg0) {
 
 ButtonState *controllerReadRaw(s32 player) {
     s32 index = D_802E17A8[player];
-    volatile ButtonBinding *current = &D_802E17D8[index];
-    volatile ButtonBinding *previous = &D_802E17B8[index];
+    volatile PadSample *current = &D_802E17D8[index];
+    volatile PadSample *previous = &D_802E17B8[index];
     s32 *held = &D_802D8140.buttons;
     ButtonState *state;
 
@@ -19,8 +19,8 @@ ButtonState *controllerReadRaw(s32 player) {
     D_802D8148 = ~previous->buttons & current->buttons;
     D_802D814C = ~current->buttons & previous->buttons;
     state = &D_802D8140;
-    state->mode = current->mode;
-    D_802D8141 = current->channel;
+    state->stickX = current->stickX;
+    D_802D8141 = current->stickY;
     return state;
 }
 #include "shared/bt_span_1000_code_80094704.h"
@@ -35,18 +35,17 @@ void audioPlayerCallForwardA8EF8(int a, int b) {
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "game/view_input.h"
 
 s32 menuRepeatUpdate(s32 player, s32 ignoreCButtons) {
     s32 index = D_802E17A8[player];
-    ButtonBinding *current = &D_802E17D8[index];
-    ButtonBinding *previous = &D_802E17B8[index];
+    PadSample *current = &D_802E17D8[index];
+    PadSample *previous = &D_802E17B8[index];
     MenuRepeat *repeat = &D_auto_80125E60[player];
     u16 held = current->buttons;
     u16 pressed = held & ~previous->buttons;
-    s8 x = current->mode;
-    s8 y = current->channel;
+    s8 x = current->stickX;
+    s8 y = current->stickY;
     s32 result = 0;
     u32 tick;
 
@@ -60,8 +59,8 @@ s32 menuRepeatUpdate(s32 player, s32 ignoreCButtons) {
 
     if (x > -40 && x < 40) x = 0;
     if (y > -40 && y < 40) y = 0;
-    D_802D8140.mode = x;
-    D_802D8140.channel = y;
+    D_802D8140.stickX = x;
+    D_802D8140.stickY = y;
     if (x < 0) {
         if (repeat->x >= 0) pressed |= 0x202;
         else held |= 0x202;

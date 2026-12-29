@@ -11,7 +11,7 @@ struct QueryResult { int next; int serial; int kind; void *object; };
 struct CommandQueue;
 
 struct CommandQueue {
-    int field_0;
+    int count;
 };
 
 

@@ -5,7 +5,6 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "shared/bt_externs.h"
 #include "game/frame_lists.h"
 #include "shared/bt_span_1000_code_8008011c.h"
@@ -513,20 +512,12 @@ s32 timerReset8033B628();
 #include "game/scene_resources.h"
 
 s32 gameUpdateByScreenState(void) {
-    struct {
-        u8 sp10;
-        u8 reserved11[7];
-        s8 sp18;
-        u8 reserved19[31];
-        s8 sp38;
-        u8 reserved39[31];
-        s8 sp58;
-        u8 reserved59[31];
-        s8 sp78;
-        u8 reserved79[31];
-        s32 sp98;
-        u8 tail[32];
-    } local;
+    u8 sp10[8];
+    s8 sp18[32];
+    s8 sp38[32];
+    s8 sp58[32];
+    s8 sp78[32];
+    s32 sp98;
     s32 var_a1;
     s32 var_a1_2;
     PlayerRecord *temp_a0_2;
@@ -689,9 +680,9 @@ loop_20:
         D_auto_801B4AD4 = temp_v0_2;
         if (temp_v0_2 <= 0) {
             if (gameGetCurrentState()->mode == 7U) {
-                formatString(&local.sp18, &D_800713D0, (*(s32 *)((u8 *)(gameGetCurrentState()) + 0x208)));
-                formatString(&local.sp38, &D_800713E0, (((*(s32 *)((u8 *)(gameGetCurrentState()) + 0x208)) - 5) / 3) + 1);
-                playerSetTwoLineMessage(playerGetRecord(0U), &local.sp18, &local.sp38, 0x40400000);
+                formatString(&sp18[0], &D_800713D0, (*(s32 *)((u8 *)(gameGetCurrentState()) + 0x208)));
+                formatString(&sp38[0], &D_800713E0, (((*(s32 *)((u8 *)(gameGetCurrentState()) + 0x208)) - 5) / 3) + 1);
+                playerSetTwoLineMessage(playerGetRecord(0U), &sp18[0], &sp38[0], 0x40400000);
             }
             if (value80137900Get() == 0) {
                 musicSelectForScreen(gameGetCurrentState()->id);
@@ -727,7 +718,7 @@ block_134:
         noopStub800A66C0();
         effectUpdateAllLists(0);
         do {
-            (&local.sp10)[var_s1_7 & 0xFFFF] = 0;
+            (&sp10[0])[var_s1_7 & 0xFFFF] = 0;
             var_s1_7 += 1;
         } while ((u32) (var_s1_7 & 0xFFFF) < 4U);
         var_s4 = 0;
@@ -737,7 +728,7 @@ block_134:
             do {
                 temp_v0_3 = playerGetRecord(var_s1_8 & 0xFFFF);
                 if (playerUpdateCameraControl(temp_v0_3) != 0) {
-                    temp_a0 = &(&local.sp10)[temp_v0_3->team];
+                    temp_a0 = &(&sp10[0])[temp_v0_3->team];
                     var_s4 += temp_v0_3->isAi == 0;
                     if (*temp_a0 == 0) {
                         *temp_a0 = 1;
@@ -803,7 +794,7 @@ block_120:
                 D_8012578C = 6;
                 D_auto_801B4AD4 = 0x5A;
             }
-            if (local.sp10 == 0) {
+            if (sp10[0] == 0) {
                 D_8012578C = 5;
                 temp_v0_4->state = 0;
                 D_auto_801B4AD4 = 0x5A;
@@ -907,14 +898,14 @@ block_107:
                         temp_v0_6 = callbackWordValueGet(temp_s0_2);
                         if ((temp_v0_6 != 0) && (temp_v0_6 == 2)) {
                             if ((*(s32 *)((u8 *)(gameGetCurrentState()) + 0x208)) >= 0xB) {
-                                formatString(&local.sp58, &D_auto_800713EC);
+                                formatString(&sp58[0], &D_auto_800713EC);
                                 var_a1_3 = &D_auto_800713F8;
                             } else {
-                                formatString(&local.sp58, &D_80071404, (*(s32 *)((u8 *)(gameGetCurrentState()) + 0x208)));
+                                formatString(&sp58[0], &D_80071404, (*(s32 *)((u8 *)(gameGetCurrentState()) + 0x208)));
                                 var_a1_3 = &D_auto_80071418;
                             }
-                            formatString(&local.sp78, var_a1_3);
-                            playerSetTwoLineMessage(playerGetRecord(0U), &local.sp58, &local.sp78, 0x40400000);
+                            formatString(&sp78[0], var_a1_3);
+                            playerSetTwoLineMessage(playerGetRecord(0U), &sp58[0], &sp78[0], 0x40400000);
                         }
                     }
                     var_s1_16 += 1;
@@ -939,7 +930,7 @@ block_107:
             D_auto_801B4AAC = D_801B4AA8 - D_auto_801B4ADC;
             if ((gameGetCurrentState()->mode != 7U) || (playerGetRecord(0U)->state != 2)) {
                 if ((gameStateModeIs3To6() != 0) && (playerGetRecord(0U)->state == 2)) {
-                    playerAddScoreById(0, timeBonusCompute(&local.sp98));
+                    playerAddScoreById(0, timeBonusCompute(&sp98));
                 }
                 D_8012578C = 7;
                 D_auto_801B4AD4 = 0x7D0;

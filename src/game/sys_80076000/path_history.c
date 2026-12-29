@@ -4,7 +4,6 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include <ultra64.h>
 #include "game/mapped_calls.h"
 #include "shared/bt_span_1000_code_800d1ad0.h"
@@ -134,15 +133,10 @@ s32 meshCornerNeighbor(u16);
 
 s32 meshPathStepCell(void *arg0, struct PolygonPoint *arg1, struct PolygonPoint *arg2, s32 arg3, s32 arg4) {
     s32 sp10[3];
-    struct {
-        struct PolygonPoint * sp20;
-        struct PolygonPoint * sp24;
-        u8 reserved28[7];
-        u8 sp2F;
-        u8 reserved30[6];
-        u16 sp36;
-        u8 tail[32];
-    } local;
+    struct PolygonPoint *sp20;
+    struct PolygonPoint *sp24;
+    u8 sp2F[7];
+    u16 sp36;
     s16 var_s0_4;
     s16 var_s5;
     s32 temp_s0_2;
@@ -178,10 +172,10 @@ s32 meshPathStepCell(void *arg0, struct PolygonPoint *arg1, struct PolygonPoint 
     u32 var_s1;
     u8 temp_v0_6;
 
-    local.sp36 = 0;
+    sp36 = 0;
     temp_v0 = (*(u16 *)((u8 *)(arg0) + 8));
     temp_v1 = temp_v0 & 0xFFFF;
-    local.sp2F = arg3;
+    sp2F[0] = arg3;
     if (temp_v1 == 0) {
         var_v1 = 0;
     } else {
@@ -268,8 +262,8 @@ loop_34:
             (*(u16 *)((u8 *)(arg0) + 8)) = (u16) ((*(u16 *)((u8 *)(arg0) + 8)) + 1);
         }
         temp_s0 = var_s0_4 & 0xFFFF;
-        meshCornerEdgeVertices(temp_s0, &local.sp20, &local.sp24);
-        if (polygonCrossIsNegative(local.sp20, local.sp24, arg2) == 0) {
+        meshCornerEdgeVertices(temp_s0, &sp20, &sp24);
+        if (polygonCrossIsNegative(sp20, sp24, arg2) == 0) {
             temp_v0_5 = meshCornerNeighbor(temp_s0);
             temp_v1_3 = temp_v0_5 & 0xFFFF;
             if (temp_v1_3 != 0) {
@@ -281,7 +275,7 @@ loop_34:
                 } else if (var_s5_2 != 0) {
                     (*(s8 *)((u8 *)(arg0) + 0xE)) = 0;
                 }
-                if (!(temp_v0_6 & local.sp2F & 0xFF)) {
+                if (!(temp_v0_6 & sp2F[0] & 0xFF)) {
                     temp_s0_3 = temp_s0_2 & 0xFFFF;
                     temp_s1 = temp_s3 & 0xFFFF;
                     temp_s0_4 = temp_s0_3 * 3;
@@ -297,10 +291,10 @@ loop_34:
                 }
             }
         } else {
-            local.sp36 = (var_s0_4 & 0xFFFF) / 3;
+            sp36 = (var_s0_4 & 0xFFFF) / 3;
         }
     }
-    return (s32) local.sp36;
+    return (s32) sp36;
 }
 #else
 INCLUDE_ASM("span_1000", meshPathHistoryRebuild);

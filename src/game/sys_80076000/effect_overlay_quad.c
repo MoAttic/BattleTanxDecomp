@@ -43,20 +43,10 @@ s32 matrixSetYRotationTranslation(s32 *, f32, s32, s32, f32, f32);
 #include "game/display_state.h"
 
 void effectDrawOverlayDisc(EffectKind2B *obj) {
-    struct {
-        u8 sp18;
-        u8 reserved19[2];
-        s8 sp1B;
-        u8 reserved1C[4];
-        u8 sp20;
-        u8 reserved21[2];
-        s8 sp23;
-        u8 reserved24[4];
-        s32 sp28;
-        u8 reserved2C[72];
-        s32 *sp74;
-        u8 tail[32];
-    } local;
+    u8 envColor[4];
+    u8 primColor[4];
+    s32 sp28[19];
+    s32 *sp74;
     AttachedCamera *temp_s2;
     s32 *var_s2;
     s32 *var_s3;
@@ -91,9 +81,9 @@ void effectDrawOverlayDisc(EffectKind2B *obj) {
     var_s2 = &D_auto_80142C98;
     var_s3 = &D_auto_80142C9C;
     var_s5 = &D_auto_80142CA0;
-    var_a3 = &local.sp28;
+    var_a3 = &sp28[0];
     var_a2 = &D_80075520;
-    local.sp74 = &D_auto_80142CA4;
+    sp74 = &D_auto_80142CA4;
     do {
         temp_a0 = (*(s32 *)((u8 *)(var_a2) + 8));
         temp_a1 = (*(s32 *)((u8 *)(var_a2) + 0xC));
@@ -127,8 +117,8 @@ void effectDrawOverlayDisc(EffectKind2B *obj) {
         }
     case 3:
 block_25:
-        matrixSetYRotationTranslation(&local.sp28, (*(f32 *)((u8 *)(obj) + 0x10)), (*(s32 *)((u8 *)(obj) + 0x14)), (*(s32 *)((u8 *)(obj) + 0x18)), (*(f32 *)((u8 *)(obj) + 0x28)), (*(f32 *)((u8 *)(obj) + 0x24)));
-        matrixAppendCachedList1(&local.sp28, 2);
+        matrixSetYRotationTranslation(&sp28[0], (*(f32 *)((u8 *)(obj) + 0x10)), (*(s32 *)((u8 *)(obj) + 0x14)), (*(s32 *)((u8 *)(obj) + 0x18)), (*(f32 *)((u8 *)(obj) + 0x28)), (*(f32 *)((u8 *)(obj) + 0x24)));
+        matrixAppendCachedList1(&sp28[0], 2);
         temp_s6 = &obj->position;
         temp_s7 = gameModeGet();
         if ((*(u8 *)((u8 *)(obj) + 0x30)) != 3) {
@@ -143,13 +133,13 @@ block_25:
                 var_a0_2 = 2;
             }
             textureLoadTileFromTable(var_a0_2, (u16) (*(u8 *)((u8 *)(obj) + 0x3D)), 1);
-            colorLerpRgba(&local.sp18, var_s2, var_s3, var_f20);
-            local.sp1B = (s8) var_s1;
-            colorLerpRgba(&local.sp20, var_s5, local.sp74, var_f20);
+            colorLerpRgba(envColor, var_s2, var_s3, var_f20);
+            envColor[3] = (u8) var_s1;
+            colorLerpRgba(primColor, var_s5, sp74, var_f20);
             var_s3_2 = 0;
-            local.sp23 = (s8) (*(u16 *)((u8 *)(obj) + 0x40));
-            frameSetOverlayEnvColor(&local.sp18);
-            frameOverlaySetPrimColor(&local.sp20);
+            primColor[3] = (u8) (*(u16 *)((u8 *)(obj) + 0x40));
+            frameSetOverlayEnvColor(envColor);
+            frameOverlaySetPrimColor(primColor);
             var_s5_2 = 0x584;
             if (temp_s7 > 0) {
                 do {
@@ -188,7 +178,7 @@ block_25:
         var_s3 = &D_auto_80142CA8;
         temp_v0_5 = (*(u16 *)((u8 *)(obj) + 0x36));
         var_s5 = &D_auto_80142CA4;
-        local.sp74 = &D_80142CAC;
+        sp74 = &D_80142CAC;
         temp_v1_4 = temp_v0_5 - 1;
         (*(u16 *)((u8 *)(obj) + 0x36)) = temp_v1_4;
         if ((temp_v0_5 << 0x10) > 0) {
@@ -211,20 +201,10 @@ block_25:
 #include "game/overlay_drawing.h"
 
 void effectDrawOverlayQuad(void *obj) {
-    struct {
-        f32 sp18[3];
-        f32 sp24[3];
-        f32 sp30[3];
-        f32 sp3C[3];
-        u8 sp48;
-        u8 reserved49[7];
-        u8 sp50;
-        u8 reserved51[2];
-        s8 sp53;
-        u8 reserved54[8];
-        s32 sp5C;
-        u8 tail[32];
-    } local;
+    f32 corners[4][3];
+    u8 envColor[4];
+    u8 primColor[4];
+    s32 modeCount;
     AttachedCamera *temp_s3;
     PlayerRecord *temp_v0;
     f32 temp_f20;
@@ -260,17 +240,17 @@ void effectDrawOverlayQuad(void *obj) {
     var_s5 = 0;
     temp_a0 = (*(u8 *)((u8 *)(obj) + 0x3E));
     temp_f20 = D_80075588;
-    local.sp5C = gameModeGet();
-    colorLerpRgba(&local.sp48, &D_80142CB0, &D_auto_80142CB4, (f32) ((temp_a0 ^ ((s32) (temp_a0 << 0x18) >> 0x1F)) & 0x7F) / temp_f20);
+    modeCount = gameModeGet();
+    colorLerpRgba(envColor, &D_80142CB0, &D_auto_80142CB4, (f32) ((temp_a0 ^ ((s32) (temp_a0 << 0x18) >> 0x1F)) & 0x7F) / temp_f20);
     temp_a0_2 = (*(u8 *)((u8 *)(obj) + 0x3F));
-    colorLerpRgba(&local.sp50, &D_auto_80142CB8, &D_auto_80142CBC, (f32) ((temp_a0_2 ^ ((s32) (temp_a0_2 << 0x18) >> 0x1F)) & 0x7F) / temp_f20);
-    local.sp53 = (s8) (*(u16 *)((u8 *)(obj) + 0x40));
-    frameSetOverlayEnvColor(&local.sp48);
-    frameOverlaySetPrimColor(&local.sp50);
+    colorLerpRgba(primColor, &D_auto_80142CB8, &D_auto_80142CBC, (f32) ((temp_a0_2 ^ ((s32) (temp_a0_2 << 0x18) >> 0x1F)) & 0x7F) / temp_f20);
+    primColor[3] = (u8) (*(u16 *)((u8 *)(obj) + 0x40));
+    frameSetOverlayEnvColor(envColor);
+    frameOverlaySetPrimColor(primColor);
     temp_f24 = (f32) (*(u16 *)((u8 *)(obj) + 0x20));
     temp_f26 = (f32) (*(u16 *)((u8 *)(obj) + 0x22));
     temp_s2 = obj + 0x10;
-    if (local.sp5C > 0) {
+    if (modeCount > 0) {
         do {
             temp_v0 = playerGetRecord(var_s5 & 0xFFFF);
             temp_s1 = (*(u16 *)((u8 *)(temp_v0) + 0xFC));
@@ -283,11 +263,11 @@ void effectDrawOverlayQuad(void *obj) {
             case 2:
                 temp_f22 = -temp_f24;
                 temp_f20_2 = -temp_f26;
-                planePointFromBasis(temp_s3, temp_s2, temp_f22, temp_f20_2, (f32 (*)[3]) &local.sp18[0]);
-                planePointFromBasis(temp_s3, temp_s2, temp_f24, temp_f20_2, (f32 (*)[3]) &local.sp24[0]);
-                planePointFromBasis(temp_s3, temp_s2, temp_f24, temp_f26, (f32 (*)[3]) &local.sp30[0]);
-                planePointFromBasis(temp_s3, temp_s2, temp_f22, temp_f26, (f32 (*)[3]) &local.sp3C[0]);
-                frameEmitQuad((s32) obj, (f32 (*)[3]) &local.sp18[0]);
+                planePointFromBasis(temp_s3, temp_s2, temp_f22, temp_f20_2, &corners[0]);
+                planePointFromBasis(temp_s3, temp_s2, temp_f24, temp_f20_2, &corners[1]);
+                planePointFromBasis(temp_s3, temp_s2, temp_f24, temp_f26, &corners[2]);
+                planePointFromBasis(temp_s3, temp_s2, temp_f22, temp_f26, &corners[3]);
+                frameEmitQuad((s32) obj, &corners[0]);
                 break;
             default:
                 var_s0 = 0;
@@ -298,23 +278,23 @@ void effectDrawOverlayQuad(void *obj) {
                     do {
                         temp_a0_3 = var_a0 + &D_auto_80142BE0;
                         temp_v0_2 = ((*(s32 *)((u8 *)(temp_a0_3) + 0)) * 0xC) + &D_auto_80142B80;
-                        local.sp18[0] = (*(f32 *)((u8 *)(obj) + 0x10)) + (temp_f24 * (*(f32 *)((u8 *)(temp_v0_2) + 0)));
-                        local.sp18[1] = (*(f32 *)((u8 *)(temp_s2) + 4)) + (temp_f26 * (*(f32 *)((u8 *)(temp_v0_2) + 4)));
-                        local.sp18[2] = (*(f32 *)((u8 *)(temp_s2) + 8)) + (temp_f24 * (*(f32 *)((u8 *)(temp_v0_2) + 8)));
+                        corners[0][0] = (*(f32 *)((u8 *)(obj) + 0x10)) + (temp_f24 * (*(f32 *)((u8 *)(temp_v0_2) + 0)));
+                        corners[0][1] = (*(f32 *)((u8 *)(temp_s2) + 4)) + (temp_f26 * (*(f32 *)((u8 *)(temp_v0_2) + 4)));
+                        corners[0][2] = (*(f32 *)((u8 *)(temp_s2) + 8)) + (temp_f24 * (*(f32 *)((u8 *)(temp_v0_2) + 8)));
                         temp_v0_3 = ((*(s32 *)((u8 *)(temp_a0_3) + 4)) * 0xC) + &D_auto_80142B80;
-                        local.sp24[0] = (*(f32 *)((u8 *)(obj) + 0x10)) + (temp_f24 * (*(f32 *)((u8 *)(temp_v0_3) + 0)));
-                        local.sp24[1] = (*(f32 *)((u8 *)(temp_s2) + 4)) + (temp_f26 * (*(f32 *)((u8 *)(temp_v0_3) + 4)));
-                        local.sp24[2] = (*(f32 *)((u8 *)(temp_s2) + 8)) + (temp_f24 * (*(f32 *)((u8 *)(temp_v0_3) + 8)));
+                        corners[1][0] = (*(f32 *)((u8 *)(obj) + 0x10)) + (temp_f24 * (*(f32 *)((u8 *)(temp_v0_3) + 0)));
+                        corners[1][1] = (*(f32 *)((u8 *)(temp_s2) + 4)) + (temp_f26 * (*(f32 *)((u8 *)(temp_v0_3) + 4)));
+                        corners[1][2] = (*(f32 *)((u8 *)(temp_s2) + 8)) + (temp_f24 * (*(f32 *)((u8 *)(temp_v0_3) + 8)));
                         temp_v0_4 = ((*(s32 *)((u8 *)(temp_a0_3) + 8)) * 0xC) + &D_auto_80142B80;
-                        local.sp30[0] = (*(f32 *)((u8 *)(obj) + 0x10)) + (temp_f24 * (*(f32 *)((u8 *)(temp_v0_4) + 0)));
-                        local.sp30[1] = (*(f32 *)((u8 *)(temp_s2) + 4)) + (temp_f26 * (*(f32 *)((u8 *)(temp_v0_4) + 4)));
-                        local.sp30[2] = (*(f32 *)((u8 *)(temp_s2) + 8)) + (temp_f24 * (*(f32 *)((u8 *)(temp_v0_4) + 8)));
+                        corners[2][0] = (*(f32 *)((u8 *)(obj) + 0x10)) + (temp_f24 * (*(f32 *)((u8 *)(temp_v0_4) + 0)));
+                        corners[2][1] = (*(f32 *)((u8 *)(temp_s2) + 4)) + (temp_f26 * (*(f32 *)((u8 *)(temp_v0_4) + 4)));
+                        corners[2][2] = (*(f32 *)((u8 *)(temp_s2) + 8)) + (temp_f24 * (*(f32 *)((u8 *)(temp_v0_4) + 8)));
                         temp_v0_5 = ((*(s32 *)((u8 *)(temp_a0_3) + 0xC)) * 0xC) + &D_auto_80142B80;
-                        local.sp3C[0] = (*(f32 *)((u8 *)(obj) + 0x10)) + (temp_f24 * (*(f32 *)((u8 *)(temp_v0_5) + 0)));
-                        local.sp3C[1] = (*(f32 *)((u8 *)(temp_s2) + 4)) + (temp_f26 * (*(f32 *)((u8 *)(temp_v0_5) + 4)));
+                        corners[3][0] = (*(f32 *)((u8 *)(obj) + 0x10)) + (temp_f24 * (*(f32 *)((u8 *)(temp_v0_5) + 0)));
+                        corners[3][1] = (*(f32 *)((u8 *)(temp_s2) + 4)) + (temp_f26 * (*(f32 *)((u8 *)(temp_v0_5) + 4)));
                         var_s0 += 1;
-                        local.sp3C[2] = (*(f32 *)((u8 *)(temp_s2) + 8)) + (temp_f24 * (*(f32 *)((u8 *)(temp_v0_5) + 8)));
-                        frameEmitQuad((s32) obj, (f32 (*)[3]) &local.sp18[0]);
+                        corners[3][2] = (*(f32 *)((u8 *)(temp_s2) + 8)) + (temp_f24 * (*(f32 *)((u8 *)(temp_v0_5) + 8)));
+                        frameEmitQuad((s32) obj, &corners[0]);
                         var_a0 = var_s0 * 0x10;
                     } while (var_s0 < 4);
                 }
@@ -325,29 +305,29 @@ void effectDrawOverlayQuad(void *obj) {
                 do {
                     temp_a0_4 = var_a0_2 + &D_auto_80142C68;
                     temp_v0_6 = ((*(s32 *)((u8 *)(temp_a0_4) + 0)) * 0xC) + &D_auto_80142C20;
-                    local.sp18[0] = (*(f32 *)((u8 *)(obj) + 0x10)) + (temp_f24 * (*(f32 *)((u8 *)(temp_v0_6) + 0)));
-                    local.sp18[1] = (*(f32 *)((u8 *)(temp_s2) + 4)) + (temp_f26 * (*(f32 *)((u8 *)(temp_v0_6) + 4)));
-                    local.sp18[2] = (*(f32 *)((u8 *)(temp_s2) + 8)) + (temp_f24 * (*(f32 *)((u8 *)(temp_v0_6) + 8)));
+                    corners[0][0] = (*(f32 *)((u8 *)(obj) + 0x10)) + (temp_f24 * (*(f32 *)((u8 *)(temp_v0_6) + 0)));
+                    corners[0][1] = (*(f32 *)((u8 *)(temp_s2) + 4)) + (temp_f26 * (*(f32 *)((u8 *)(temp_v0_6) + 4)));
+                    corners[0][2] = (*(f32 *)((u8 *)(temp_s2) + 8)) + (temp_f24 * (*(f32 *)((u8 *)(temp_v0_6) + 8)));
                     temp_v0_7 = ((*(s32 *)((u8 *)(temp_a0_4) + 4)) * 0xC) + &D_auto_80142C20;
-                    local.sp24[0] = (*(f32 *)((u8 *)(obj) + 0x10)) + (temp_f24 * (*(f32 *)((u8 *)(temp_v0_7) + 0)));
-                    local.sp24[1] = (*(f32 *)((u8 *)(temp_s2) + 4)) + (temp_f26 * (*(f32 *)((u8 *)(temp_v0_7) + 4)));
-                    local.sp24[2] = (*(f32 *)((u8 *)(temp_s2) + 8)) + (temp_f24 * (*(f32 *)((u8 *)(temp_v0_7) + 8)));
+                    corners[1][0] = (*(f32 *)((u8 *)(obj) + 0x10)) + (temp_f24 * (*(f32 *)((u8 *)(temp_v0_7) + 0)));
+                    corners[1][1] = (*(f32 *)((u8 *)(temp_s2) + 4)) + (temp_f26 * (*(f32 *)((u8 *)(temp_v0_7) + 4)));
+                    corners[1][2] = (*(f32 *)((u8 *)(temp_s2) + 8)) + (temp_f24 * (*(f32 *)((u8 *)(temp_v0_7) + 8)));
                     temp_v0_8 = ((*(s32 *)((u8 *)(temp_a0_4) + 8)) * 0xC) + &D_auto_80142C20;
-                    local.sp30[0] = (*(f32 *)((u8 *)(obj) + 0x10)) + (temp_f24 * (*(f32 *)((u8 *)(temp_v0_8) + 0)));
-                    local.sp30[1] = (*(f32 *)((u8 *)(temp_s2) + 4)) + (temp_f26 * (*(f32 *)((u8 *)(temp_v0_8) + 4)));
-                    local.sp30[2] = (*(f32 *)((u8 *)(temp_s2) + 8)) + (temp_f24 * (*(f32 *)((u8 *)(temp_v0_8) + 8)));
+                    corners[2][0] = (*(f32 *)((u8 *)(obj) + 0x10)) + (temp_f24 * (*(f32 *)((u8 *)(temp_v0_8) + 0)));
+                    corners[2][1] = (*(f32 *)((u8 *)(temp_s2) + 4)) + (temp_f26 * (*(f32 *)((u8 *)(temp_v0_8) + 4)));
+                    corners[2][2] = (*(f32 *)((u8 *)(temp_s2) + 8)) + (temp_f24 * (*(f32 *)((u8 *)(temp_v0_8) + 8)));
                     temp_v0_9 = ((*(s32 *)((u8 *)(temp_a0_4) + 0xC)) * 0xC) + &D_auto_80142C20;
-                    local.sp3C[0] = (*(f32 *)((u8 *)(obj) + 0x10)) + (temp_f24 * (*(f32 *)((u8 *)(temp_v0_9) + 0)));
-                    local.sp3C[1] = (*(f32 *)((u8 *)(temp_s2) + 4)) + (temp_f26 * (*(f32 *)((u8 *)(temp_v0_9) + 4)));
+                    corners[3][0] = (*(f32 *)((u8 *)(obj) + 0x10)) + (temp_f24 * (*(f32 *)((u8 *)(temp_v0_9) + 0)));
+                    corners[3][1] = (*(f32 *)((u8 *)(temp_s2) + 4)) + (temp_f26 * (*(f32 *)((u8 *)(temp_v0_9) + 4)));
                     var_s0_2 += 1;
-                    local.sp3C[2] = (*(f32 *)((u8 *)(temp_s2) + 8)) + (temp_f24 * (*(f32 *)((u8 *)(temp_v0_9) + 8)));
-                    frameEmitQuad((s32) obj, (f32 (*)[3]) &local.sp18[0]);
+                    corners[3][2] = (*(f32 *)((u8 *)(temp_s2) + 8)) + (temp_f24 * (*(f32 *)((u8 *)(temp_v0_9) + 8)));
+                    frameEmitQuad((s32) obj, &corners[0]);
                     var_a0_2 = var_s0_2 * 0x10;
                 } while (var_s0_2 < 3);
                 break;
             }
             var_s5 += 1;
-        } while (var_s5 < local.sp5C);
+        } while (var_s5 < modeCount);
     }
 }
 #else

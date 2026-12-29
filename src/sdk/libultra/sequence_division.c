@@ -1,5 +1,6 @@
 #include "sdk/audio_filters.h"
 
-s32 sequenceGetDivision(SequenceCursor *sequence) {
-    return sequence->division;
+/** The volume of the sequence player. */
+s32 sequenceGetDivision(ALSeqPlayer *player) {
+    return player->vol;
 }

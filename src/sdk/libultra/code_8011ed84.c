@@ -47,40 +47,7 @@ s16 audioVolumeRampRate(s32 samples, f64 target, f64 current, u16 *fraction) {
 }
 
 #include "sdk/audio_data.h"
-
-typedef struct {
-    void *input;
-    u8 filter[16];
-    void *memory;
-    s16 pan, volume;
-    s16 left, right;
-    s16 dry, wet;
-    u16 leftFraction;
-    s16 leftRate, leftTarget;
-    u16 rightFraction;
-    s16 rightRate, rightTarget;
-    s32 elapsed, duration, dirty;
-    u8 reserved[12];
-    s32 active;
-} MixerVoice;
-
-/* The source a mixer voice pulls from: its own input and the pull callback at word 1. */
-typedef struct MixerInput {
-    void *input;
-    u32 *(*pull)(void *, s16 *, s32, s32, s32);
-} MixerInput;
-
-/* A voice filter reaches its command handler at word 2. */
-typedef struct VoiceCommandTable {
-    u8 reserved00[8];
-    s32 (*command)();
-} VoiceCommandTable;
-
-/* A queued voice event holds the driver voice node at 0xC. */
-typedef struct VoiceEventNode {
-    u8 reserved00[0xC];
-    struct ListNode *voice;
-} VoiceEventNode;
+#include "sdk/audio_filters.h"
 
 /**
  * Apply the volume ramp of a mixer voice to the command list.
@@ -89,7 +56,7 @@ typedef struct VoiceEventNode {
  * samples, advance the left and right ramps by the elapsed time and return the new command cursor. The pull callback
  * takes the command cursor as its fifth argument.
  */
-s32 audioVolumeRampApply(MixerVoice *voice, s16 *offset, s16 *input, s32 samples,
+s32 audioVolumeRampApply(EnvelopeFilter *voice, s16 *offset, s16 *input, s32 samples,
                   s32 time, s32 cursor) {
     u32 *(*pull)(void *, s16 *, s32, s32, s32);
     s16 *audioPan = (s16 *)&D_auto_80145FB0;
@@ -97,40 +64,40 @@ s32 audioVolumeRampApply(MixerVoice *voice, s16 *offset, s16 *input, s32 samples
     s32 bytes = samples * 2;
     u32 start = *offset;
 
-    if (voice->active != 1 || samples == 0) {
+    if (voice->motion != 1 || samples == 0) {
         return cursor;
     }
-    pull = ((MixerInput *)voice->input)->pull;
-    cmd = pull(voice->input, input, samples, time, cursor);
+    pull = (u32 *(*)(void *, s16 *, s32, s32, s32))((AudioSource *)voice->filter.input)->pull;
+    cmd = pull(voice->filter.input, input, samples, time, cursor);
     *cmd++ = 0x08000000 | (u16)*input;
     *cmd++ = ((start + 0x440) << 16) | (u16)bytes;
     *cmd++ = 0x08080000 | (u16)(start + 0x580);
     *cmd++ = ((start + 0x6C0) << 16) | (u16)(start + 0x800);
-    if (voice->dirty) {
-        voice->dirty = 0;
+    if (voice->first) {
+        voice->first = 0;
         voice->leftTarget = (audioPan[voice->pan] * voice->volume) >> 15;
-        voice->leftRate = audioVolumeRampRate(voice->duration, voice->leftTarget, voice->left,
-                                       &voice->leftFraction);
+        voice->leftRate = audioVolumeRampRate(voice->segmentEnd, voice->leftTarget, voice->leftGain,
+                                       &voice->leftRateLow);
         voice->rightTarget = (audioPan[127 - voice->pan] * voice->volume) >> 15;
-        voice->rightRate = audioVolumeRampRate(voice->duration, voice->rightTarget, voice->right,
-                                        &voice->rightFraction);
-        *cmd++ = 0x09060000 | (u16)voice->left;
+        voice->rightRate = audioVolumeRampRate(voice->segmentEnd, voice->rightTarget, voice->rightGain,
+                                        &voice->rightRateLow);
+        *cmd++ = 0x09060000 | (u16)voice->leftGain;
         *cmd++ = 0;
-        *cmd++ = 0x09040000 | (u16)voice->right;
+        *cmd++ = 0x09040000 | (u16)voice->rightGain;
         *cmd++ = 0;
         *cmd++ = 0x09020000 | (u16)voice->leftTarget;
-        *cmd++ = ((u32)voice->leftRate << 16) | voice->leftFraction;
+        *cmd++ = ((u32)voice->leftRate << 16) | voice->leftRateLow;
         *cmd++ = 0x09000000 | (u16)voice->rightTarget;
-        *cmd++ = ((u32)voice->rightRate << 16) | voice->rightFraction;
-        *cmd++ = 0x09080000 | (u16)voice->dry;
-        *cmd++ = (u16)voice->wet;
+        *cmd++ = ((u32)voice->rightRate << 16) | voice->rightRateLow;
+        *cmd++ = 0x09080000 | (u16)voice->dryAmount;
+        *cmd++ = (u16)voice->wetAmount;
         *cmd++ = 0x03090000;
     } else {
         *cmd++ = 0x03080000;
     }
-    *cmd++ = osVirtualToPhysical(voice->memory);
+    *cmd++ = osVirtualToPhysical((void *)voice->state);
     *input += bytes;
-    voice->elapsed += samples;
+    voice->delta += samples;
     return (s32)cmd;
 }
 
@@ -213,10 +180,10 @@ loop_1:
             switch (temp_t9_2) {
             case 13:
                 if ((*(s16 *)((u8 *)(temp_v1) + 0xA)) != 0) {
-                    ((VoiceCommandTable *)arg0)->command(arg0, 8, 0);
+                    ((AudioFilter *)arg0)->setParameter(arg0, 8, 0);
                 }
-                ((VoiceCommandTable *)arg0)->command(arg0, 5, (*(s32 *)((u8 *)(temp_v1) + 0x18)));
-                ((VoiceCommandTable *)arg0)->command(arg0, 9, 0);
+                ((AudioFilter *)arg0)->setParameter(arg0, 5, (*(s32 *)((u8 *)(temp_v1) + 0x18)));
+                ((AudioFilter *)arg0)->setParameter(arg0, 9, 0);
                 (*(s32 *)((u8 *)(arg0) + 0x38)) = 1;
                 (*(s32 *)((u8 *)(arg0) + 0x30)) = 0;
                 (*(s32 *)((u8 *)(arg0) + 0x34)) = (s32) (*(s32 *)((u8 *)(temp_v1) + 0x14));
@@ -237,7 +204,7 @@ loop_1:
                 if ((*(void **)((u8 *)(arg0) + 0)) != NULL) {
                     sp74 = (*(s32 *)((u8 *)(temp_v1) + 0xC));
                     temp_a0 = (*(void **)((u8 *)(arg0) + 0));
-                    ((VoiceCommandTable *)temp_a0)->command(temp_a0, 7, sp74);
+                    ((AudioFilter *)temp_a0)->setParameter(temp_a0, 7, sp74);
                 }
                 break;
             case 11:
@@ -282,23 +249,23 @@ loop_1:
                 break;
             case 14:
                 if ((*(s16 *)((u8 *)(temp_v1) + 0xA)) != 0) {
-                    ((VoiceCommandTable *)arg0)->command(arg0, 8, 0);
+                    ((AudioFilter *)arg0)->setParameter(arg0, 8, 0);
                 }
-                ((VoiceCommandTable *)arg0)->command(arg0, 5, (*(s32 *)((u8 *)(temp_v1) + 0xC)));
-                ((VoiceCommandTable *)arg0)->command(arg0, 9, 0);
+                ((AudioFilter *)arg0)->setParameter(arg0, 5, (*(s32 *)((u8 *)(temp_v1) + 0xC)));
+                ((AudioFilter *)arg0)->setParameter(arg0, 9, 0);
                 break;
             case 15:
                 spA4 = audioVolumeRampApply(arg0, &sp8E, &sp9E, sp60, arg3, spA4);
-                ((VoiceCommandTable *)arg0)->command(arg0, 4, 0);
+                ((AudioFilter *)arg0)->setParameter(arg0, 4, 0);
                 break;
             case 0:
                 (*(s32 *)((u8 *)((*(s32 *)((u8 *)(temp_v1) + 0xC))) + 0xD8)) = 0;
-                audioVoiceMoveToLameList(audioSynthDriver, ((VoiceEventNode *)temp_v1)->voice);
+                audioVoiceMoveToLameList(audioSynthDriver, (struct ListNode *)((AudioUpdate *)temp_v1)->data.value);
                 break;
             default:
                 spA4 = audioVolumeRampApply(arg0, &sp8E, &sp9E, sp60, arg3, spA4);
                 temp_v1_6 = (*(void **)((u8 *)(arg0) + 0x3C));
-                ((VoiceCommandTable *)arg0)->command(arg0, (s16) (*(u16 *)((u8 *)(temp_v1_6) + 8)), (*(s32 *)((u8 *)(temp_v1_6) + 0xC)));
+                ((AudioFilter *)arg0)->setParameter(arg0, (s16) (*(u16 *)((u8 *)(temp_v1_6) + 8)), (*(s32 *)((u8 *)(temp_v1_6) + 0xC)));
                 break;
             }
             sp8E += sp60 * 2;

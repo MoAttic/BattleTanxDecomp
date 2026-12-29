@@ -1,14 +1,12 @@
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
-#include "span_1000/code_800e9538.h"
 #include "game/ai_commands.h"
 #include "shared/bt_span_1000_code_800a6864.h"
 #include "include_asm.h"
 #include "game/mapped_data.h"
 
 #include "game/sys_80076000.h"
-#include "span_1000/code_800e9538.h"
 f32 aiScoreInvertEval2001(struct AiUnitContext *context)
 {
     return 1.0f - aiEvaluateScore(context, 0x2001);
@@ -37,7 +35,8 @@ void aiRangeFractionAtTick(DmaRegion *arg0) {
 
 #include "game/mapped_data.h"
 #include "shared/bt_player.h"
-#include "span_1000/code_80097038.h"
+#include "shared/bt_span_1000_code_80091a60.h"
+#include "shared/bt_unit.h"
 
 static inline f32 visibleScore(AiUnitContext *context, const f32 *weight) {
     PlayerRecord *player;

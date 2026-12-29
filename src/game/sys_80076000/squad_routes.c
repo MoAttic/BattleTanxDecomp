@@ -24,7 +24,7 @@ void playerCameraSetUnitOffset(PlayerRecord *player, s32 unused, CombatUnit *uni
 }
 
 #include "shared/bt_span_1000_code_800a27d0.h"
-#include "shared/bt_callback_control.h"
+#include "shared/bt_span_1000_code_800a27d0.h"
 void callbackControlSetFF(s32 arg0) {
     ((PlayerRecord *)arg0)->selectedUnit = 0xFF;
 }
@@ -32,7 +32,6 @@ void callbackControlSetFF(s32 arg0) {
 #ifdef NON_MATCHING
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "shared/bt_navigation_mesh.h"
 #include "shared/bt_span_1000_code_8008011c.h"
 void *squadSetModesFromVisibility(s16 *arg0, s32 arg1) {
@@ -118,7 +117,8 @@ INCLUDE_ASM("span_1000", squadSetModesFromVisibility);
 #endif
 
 #include "shared/bt_navigation_mesh.h"
-#include "span_1000/code_80097038.h"
+#include "shared/bt_span_1000_code_80091a60.h"
+#include "shared/bt_unit.h"
 #include "shared/bt_unit.h"
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"

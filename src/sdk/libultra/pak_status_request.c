@@ -11,7 +11,7 @@ void pakPackStatusRequest(u8 command) {
     }
     D_auto_803C62CC = 1;
     packet = (u8 *)D_auto_803C6290;
-    request.dummy = 0xFF;
+    request.skip = 0xFF;
     request.tx = 1;
     request.rx = 3;
     request.command = command;

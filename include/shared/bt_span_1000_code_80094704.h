@@ -7,17 +7,17 @@ extern int returnZero80096760();
 extern void audioPlayerCallForwardA8EF8(int a, int b);
 
 
-/* A six-byte button binding: a controller button mask (D-pad and C buttons mirrored on use), a mode and a channel. */
-typedef struct ButtonBinding {
+/* One controller sample: the button mask (D-pad and C buttons mirrored on use), the stick and the error of the read. */
+typedef struct PadSample {
     u16 buttons;
-    u8 mode;
-    u8 channel;
-    u8 reserved4[2];
-} ButtonBinding;
-/* The resolved binding at D_802D8140: mode, channel, the held mask and what only one of the two tables holds. */
+    u8 stickX;
+    u8 stickY;
+    u8 error;
+} PadSample;
+/* The resolved sample at D_802D8140: the stick, the held mask and what only one of the two samples holds. */
 typedef struct ButtonState {
-    u8 mode;
-    u8 channel;
+    u8 stickX;
+    u8 stickY;
     s32 buttons;
     u32 pressed, released;
 } ButtonState;

@@ -4,7 +4,6 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "shared/bt_externs.h"
 #include "include_asm.h"
 
@@ -16,20 +15,14 @@ s32 aiComputeUnitInput(void *, f32 *);
 s32 unitIsState2(void *);
 
 void effectKind00Update(void *arg0, s32 *arg1) {
-    struct {
-        s32 sp10;
-        u8 reserved14[12];
-        f32 sp20;
-        f32 sp24;
-        f32 sp28;
-        s8 sp2C;
-        s8 sp2D;
-        s8 sp2E;
-        s8 sp2F;
-        s8 sp30;
-        s8 sp31;
-        u8 tail[32];
-    } local;
+    s32 sp10[4];
+    f32 sp20[3];
+    s8 sp2C;
+    s8 sp2D;
+    s8 sp2E;
+    s8 sp2F;
+    s8 sp30;
+    s8 sp31;
     s32 *temp_v0;
     s32 *var_s0;
     PlayerRecord *temp_v0_2;
@@ -76,12 +69,12 @@ void effectKind00Update(void *arg0, s32 *arg1) {
     void *temp_s1;
 
     temp_a0 = (*(void **)((u8 *)(arg0) + 0xC));
-    var_s0 = &local.sp10;
+    var_s0 = &sp10[0];
     if ((*(u8 *)((u8 *)(temp_a0) + 1)) != 0) {
         if ((*(u8 *)((u8 *)(arg0) + 0x11)) != 0) {
             unitUpdateDriveDemo((*(void **)((u8 *)(arg0) + 0xC)), tableEntryOrNull8033B61C((s32) (*(u16 *)((u8 *)(arg0) + 0x12))));
         } else if (unitIsState2(temp_a0) != 0) {
-            aiComputeUnitInput((*(void **)((u8 *)(arg0) + 0xC)), &local.sp20);
+            aiComputeUnitInput((*(void **)((u8 *)(arg0) + 0xC)), &sp20[0]);
             temp_a0_2 = (*(void **)((u8 *)(arg0) + 0xC));
             if ((*(s32 *)((u8 *)(temp_a0_2) + 0x18)) == 1) {
                 var_a2 = 1;
@@ -89,7 +82,7 @@ void effectKind00Update(void *arg0, s32 *arg1) {
             }
             var_a2 = 0;
             if ((*(u16 *)((u8 *)(temp_a0_2) + 0x14)) & 4) {
-                unitUpdateDriveAuto(temp_a0_2, &local.sp20);
+                unitUpdateDriveAuto(temp_a0_2, &sp20[0]);
             } else {
                 goto block_173;
             }
@@ -123,24 +116,24 @@ block_18:
                 if ((temp_v1 & 0x2000) || (temp_v1 & (*(s32 *)((u8 *)(temp_s1) + 4))) || (temp_v1 & (*(s32 *)((u8 *)(temp_s1) + 8)))) {
                     var_a0 = 1;
                 }
-                local.sp2C = var_a0;
+                sp2C = var_a0;
                 temp_v1_2 = (*(s32 *)((u8 *)(var_s0) + 8));
                 if (!(temp_v1_2 & 0x2000) && !(temp_v1_2 & (*(s32 *)((u8 *)(temp_s1) + 4)))) {
                     if (!(temp_v1_2 & (*(s32 *)((u8 *)(temp_s1) + 8)))) {
-                        local.sp2D = 0;
+                        sp2D = 0;
                     } else {
                         goto block_29;
                     }
                 } else {
 block_29:
-                    local.sp2D = 1;
+                    sp2D = 1;
                 }
             } else {
-                local.sp2C = ((*(s32 *)((u8 *)(var_s0) + 4)) & (*(s32 *)((u8 *)(temp_s1) + 0))) != 0;
-                local.sp2D = ((*(s32 *)((u8 *)(var_s0) + 8)) & (*(s32 *)((u8 *)(temp_s1) + 0))) != 0;
+                sp2C = ((*(s32 *)((u8 *)(var_s0) + 4)) & (*(s32 *)((u8 *)(temp_s1) + 0))) != 0;
+                sp2D = ((*(s32 *)((u8 *)(var_s0) + 8)) & (*(s32 *)((u8 *)(temp_s1) + 0))) != 0;
             }
-            local.sp2E = ((*(s32 *)((u8 *)(var_s0) + 4)) & (*(s32 *)((u8 *)(temp_s1) + 4))) != 0;
-            local.sp2F = ((*(s32 *)((u8 *)(var_s0) + 8)) & (*(s32 *)((u8 *)(temp_s1) + 4))) != 0;
+            sp2E = ((*(s32 *)((u8 *)(var_s0) + 4)) & (*(s32 *)((u8 *)(temp_s1) + 4))) != 0;
+            sp2F = ((*(s32 *)((u8 *)(var_s0) + 8)) & (*(s32 *)((u8 *)(temp_s1) + 4))) != 0;
             if ((*(u16 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xC))) + 0x14)) & 4) {
                 temp_v1_3 = (*(u32 *)((u8 *)(temp_s1) + 0x30));
                 switch (temp_v1_3) {
@@ -154,11 +147,11 @@ block_29:
                     }
                     if (D_800728B0 < (f64) temp_v0_3) {
 block_45:
-                        local.sp24 = (f32) (*(s8 *)((u8 *)(var_s0) + 0));
+                        sp20[1] = (f32) (*(s8 *)((u8 *)(var_s0) + 0));
                     } else {
                     case 0x100000:
 block_54:
-                        local.sp24 = 0.0f;
+                        sp20[1] = 0.0f;
                     }
                     break;
                 case 0x400000:
@@ -171,7 +164,7 @@ block_54:
                     }
                     if (D_auto_800728C0 < (f64) temp_v0_4) {
 block_53:
-                        local.sp24 = (f32) (*(s8 *)((u8 *)(var_s0) + 1));
+                        sp20[1] = (f32) (*(s8 *)((u8 *)(var_s0) + 1));
                     } else {
                         goto block_54;
                     }
@@ -186,7 +179,7 @@ block_53:
                     if (temp_a0_5 & (*(s32 *)((u8 *)(temp_s1) + 0x34))) {
                         var_f0 = var_f2 - D_auto_800728D4;
                     }
-                    local.sp24 = var_f0;
+                    sp20[1] = var_f0;
                     break;
                 }
                 temp_v1_4 = (*(u32 *)((u8 *)(temp_s1) + 0x38));
@@ -235,9 +228,9 @@ block_81:
                     }
                     break;
                 }
-                local.sp28 = -var_f0_2 / D_auto_80072900;
-                local.sp30 = ((*(s32 *)((u8 *)(var_s0) + 4)) & (*(s32 *)((u8 *)(temp_s1) + 0x14))) != 0;
-                unitUpdateDriveAuto((*(void **)((u8 *)(arg0) + 0xC)), &local.sp20);
+                sp20[2] = -var_f0_2 / D_auto_80072900;
+                sp30 = ((*(s32 *)((u8 *)(var_s0) + 4)) & (*(s32 *)((u8 *)(temp_s1) + 0x14))) != 0;
+                unitUpdateDriveAuto((*(void **)((u8 *)(arg0) + 0xC)), &sp20[0]);
             } else {
                 temp_v1_5 = (*(u32 *)((u8 *)(temp_s1) + 0x20));
                 switch (temp_v1_5) {
@@ -251,11 +244,11 @@ block_81:
                     }
                     if (D_80072908 < (f64) temp_v0_7) {
 block_101:
-                        local.sp20 = (f32) (*(s8 *)((u8 *)(var_s0) + 0));
+                        sp20[0] = (f32) (*(s8 *)((u8 *)(var_s0) + 0));
                     } else {
                     case 0x100000:
 block_110:
-                        local.sp20 = 0.0f;
+                        sp20[0] = 0.0f;
                     }
                     break;
                 case 0x400000:
@@ -268,7 +261,7 @@ block_110:
                     }
                     if (D_auto_80072918 < (f64) temp_v0_8) {
 block_109:
-                        local.sp20 = (f32) (*(s8 *)((u8 *)(var_s0) + 1));
+                        sp20[0] = (f32) (*(s8 *)((u8 *)(var_s0) + 1));
                     } else {
                         goto block_110;
                     }
@@ -283,7 +276,7 @@ block_109:
                     if (temp_a0_7 & (*(s32 *)((u8 *)(temp_s1) + 0x24))) {
                         var_f0_3 = var_f2_3 - D_auto_8007292C;
                     }
-                    local.sp20 = var_f0_3;
+                    sp20[0] = var_f0_3;
                     break;
                 }
                 temp_v1_6 = (*(u32 *)((u8 *)(temp_s1) + 0x28));
@@ -298,11 +291,11 @@ block_109:
                     }
                     if (D_auto_80072930 < (f64) temp_v0_9) {
 block_129:
-                        local.sp24 = (f32) (*(s8 *)((u8 *)(var_s0) + 0));
+                        sp20[1] = (f32) (*(s8 *)((u8 *)(var_s0) + 0));
                     } else {
                     case 0x100000:
 block_138:
-                        local.sp24 = 0.0f;
+                        sp20[1] = 0.0f;
                     }
                     break;
                 case 0x400000:
@@ -315,7 +308,7 @@ block_138:
                     }
                     if (D_auto_80072940 < (f64) temp_v0_10) {
 block_137:
-                        local.sp24 = (f32) (*(s8 *)((u8 *)(var_s0) + 1));
+                        sp20[1] = (f32) (*(s8 *)((u8 *)(var_s0) + 1));
                     } else {
                         goto block_138;
                     }
@@ -330,7 +323,7 @@ block_137:
                     if (temp_a0_8 & (*(s32 *)((u8 *)(temp_s1) + 0x2C))) {
                         var_f0_4 = var_f2_4 - D_auto_80072954;
                     }
-                    local.sp24 = var_f0_4;
+                    sp20[1] = var_f0_4;
                     break;
                 }
                 temp_v1_7 = (*(u32 *)((u8 *)(temp_s1) + 0x18));
@@ -380,11 +373,11 @@ block_165:
                     var_f0_5 = -var_f0_6;
                     break;
                 }
-                local.sp28 = var_f0_5;
-                local.sp31 = ((*(s32 *)((u8 *)(var_s0) + 4)) & (*(s32 *)((u8 *)(temp_s1) + 0x40))) != 0;
+                sp20[2] = var_f0_5;
+                sp31 = ((*(s32 *)((u8 *)(var_s0) + 4)) & (*(s32 *)((u8 *)(temp_s1) + 0x40))) != 0;
                 var_a2 = temp_s3;
 block_173:
-                unitUpdateDriveControl((*(void **)((u8 *)(arg0) + 0xC)), &local.sp20, var_a2);
+                unitUpdateDriveControl((*(void **)((u8 *)(arg0) + 0xC)), &sp20[0], var_a2);
             }
         }
         if ((*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xC))) + 1)) == 0) {
@@ -532,15 +525,11 @@ void unitApplyDamageEvent(EffectKind00 *context, void *unused, BlastReport *even
 }
 #ifdef NON_MATCHING
 void unitBuildAttachMatrix(void *arg0, s32 unused1, s32 *arg2, f32 (*arg3)[4]) {
-    struct {
-        f32 sp10;
-        f32 sp14;
-        s32 sp18;
-        u8 reserved1C[0x4];
-        f32 sp20;
-        f32 sp24;
-        s32 sp28;
-    } local;
+    f32 sp10[2];
+    s32 sp18;
+    f32 sp20;
+    f32 sp24;
+    s32 sp28;
     f32 (*var_a3)[4];
     f32 *var_a1;
     f32 var_f0_3;
@@ -573,12 +562,12 @@ block_20:
         } while (var_a2 != (temp_s0 + 0x44C));
         return;
     case 2:
-        local.sp24 = 0.0f;
-        local.sp20 = (*(f32 *)((u8 *)(temp_s0) + 0x3D8));
-        local.sp28 = (*(s32 *)((u8 *)(temp_s0) + 0x3DC));
-        local.sp10 = local.sp20;
-        local.sp14 = local.sp24;
-        local.sp18 = local.sp28;
+        sp24 = 0.0f;
+        sp20 = (*(f32 *)((u8 *)(temp_s0) + 0x3D8));
+        sp28 = (*(s32 *)((u8 *)(temp_s0) + 0x3DC));
+        sp10[0] = sp20;
+        sp10[1] = sp24;
+        sp18 = sp28;
         var_f2 = (*(f32 *)((u8 *)(temp_s0) + 0x3FC)) - (*(f32 *)((u8 *)(temp_s0) + 0x3F8));
         var_f0 = (f64) var_f2;
         if (D_80072A48 < var_f0) {
@@ -603,8 +592,8 @@ block_20:
 block_18:
             (*(f32 *)((u8 *)(temp_s0) + 0x3F8)) = var_f0_3;
         }
-        var_a1 = &local.sp10;
-        local.sp14 = (*(f32 *)((u8 *)(temp_s0) + 0x3F8));
+        var_a1 = &sp10[0];
+        sp10[1] = (*(f32 *)((u8 *)(temp_s0) + 0x3F8));
         goto block_20;
     }
 }
@@ -869,45 +858,41 @@ void unitClampValues3E0And3E4(CombatUnit *t, f32 x, f32 y)
 }
 #include "shared/bt_span_1000_code_80091a60.h"
 
+#include "shared/bt_span_1000_code_8008f248.h"
+
 void effectBroadcastRadius(void *sender, PointZX *center, f32 radius, f32 damage, u8 owner) {
-    struct {
-        u32 hits[64];
-        f32 z;
-        f32 x;
-        s32 damage;
-        s32 owner;
-        s32 radius;
-        u8 reserved12C[0x4];
-        s32 count;
-        u8 reserved134[0xC];
-    } local;
+    u32 hits[64];
+    BlastReport report;
+    s32 count;
     s32 range;
     s32 kind;
     s32 i;
     u32 *hit;
     u32 object;
 
-    local.damage = (s32) damage;
-    local.owner = (s32) owner;
-    local.x = center->x;
-    local.z = center->z;
+    report.damage = (s32) damage;
+    report.owner = (s32) owner;
+    report.center.x = center->x;
+    report.center.z = center->z;
     range = (s32) radius;
-    local.radius = range;
-    hit = local.hits;
-    if (spatialCollectInRadius((s32) center->x, (s32) center->z, range, 0x40, hit, &local.count) & 0xFF) {
+    report.radius = range;
+    hit = hits;
+    if (spatialCollectInRadius((s32) center->x, (s32) center->z, range, 0x40, hit, &count) & 0xFF) {
+        HandlerReply reply; /* a blast asks for no answer */
+
         i = 0;
-        if (local.count > 0) {
+        if (count > 0) {
             do {
                 object = *hit;
                 if (object >= 4U) {
                     kind = (*(s32 *)((u8 *)(object) + 8));
                     if (D_802C3804[kind].callback != NULL) {
-                        D_802C3804[kind].callback((QueryResult *) *hit, (QueryObject *) sender, 7, &local.z, NULL);
+                        D_802C3804[kind].callback((QueryResult *) *hit, (QueryObject *) sender, 7, &report, NULL);
                     }
                 }
                 i += 1;
                 hit += 2;
-            } while (i < local.count);
+            } while (i < count);
         }
     }
 }

@@ -22,7 +22,7 @@ s32 screenCallbackTablesInit(void) {
     D_803275F0.mode = 1;
     D_auto_80327610 = 0;
     D_803276D8 = 0;
-    D_803275F0.pad = 0;
+    D_803275F0.drawn = 0;
     D_80327614 = 0;
     D_auto_8032761C = base;
     D_auto_80327618 = base + 0xF8240;

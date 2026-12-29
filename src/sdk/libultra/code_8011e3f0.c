@@ -1,7 +1,7 @@
 #include "sdk/audio_calls.h"
 #include "include_asm.h"
 
-#include "shared/bt_span_1000_code_8011e3f0.h"
+#include "sdk/audio_filters.h"
 #include <ultra64.h>
 #include "sdk/libultra.h"
 #include "shared/bt_span_1000_code_8011dc00.h"

@@ -4,7 +4,8 @@
 
 #include <ultra64.h>
 #include "game/sys_80076000.h"
-#include "span_1000/code_80097038.h"
+#include "shared/bt_span_1000_code_80091a60.h"
+#include "shared/bt_unit.h"
 #include "shared/bt_player.h"
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
@@ -73,7 +74,6 @@ void aiFlagAllPlayers(void) {
 }
 
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 
 #include "game/world_data.h"
 

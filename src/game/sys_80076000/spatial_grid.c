@@ -3,7 +3,6 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
 #include "include_asm.h"
 
@@ -962,7 +961,6 @@ void areaBoxInit(AreaBox *box, s32 x, s32 y, s32 minA, s32 maxA, s32 minB, s32 m
     box->flags &= 0xFFF0;
 }
 #include "shared/bt_span_1000_code_80107168.h"
-#include "span_1000/code_80107b44.h"
 #include "shared/bt_span_1000_code_80091a60.h"
 #include "game/sys_80076000.h"
 

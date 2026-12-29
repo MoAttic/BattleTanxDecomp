@@ -3,12 +3,10 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "include_asm.h"
 
 #include "game/sys_80076000.h"
 #include <ultra64.h>
-#include "span_1000/code_800e9538.h"
 
 
 
@@ -39,7 +37,6 @@ void aiOpSelectRule135DB4(s32 arg0) {
 }
 
 #include "game/sys_80076000.h"
-#include "span_1000/code_800e9538.h"
 
 
 s32 aiOpSetRailSpeedDefault(s32 arg0) {
@@ -62,7 +59,6 @@ s32 aiOpPushParam4(struct AiUnitContext *context)
 }
 
 #include "game/sys_80076000.h"
-#include "span_1000/code_800e9538.h"
 
 
 s32 aiRuleRunContextRoutineA(struct AiUnitContext *context) {
@@ -121,7 +117,6 @@ s32 aiRuleMaxHealthThresholdZero(AiUnitContext *context)
     aiResetParamStack(context);
     return -1;
 }
-#include "span_1000/code_800e9538.h"
 #include "game/sys_80076000.h"
 
 
@@ -158,7 +153,6 @@ void aiSelectRule80136078(s32 context) {
 }
 
 #include "game/sys_80076000.h"
-#include "span_1000/code_800e9538.h"
 
 
 s32 aiRuleCall6B3CA(s32 arg0) {
@@ -253,7 +247,6 @@ void aiRuleSelectObjective(struct AiUnitContext *arg0) {
     aiSelectRuleAction(arg0, &D_auto_80136390);
 }
 #include "game/sys_80076000.h"
-#include "span_1000/code_800e9538.h"
 
 void aiSelectRule801363E0(s32 context) {
     aiSelectRuleAction(context, &D_801363E0);
@@ -331,7 +324,6 @@ s32 aiOpPushParam5(void *context)
 
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_80091a60.h"
-#include "span_1000/code_800e9538.h"
 
 
 s32 aiOpRunContextRoutineB4E4(struct AiUnitContext *context) {
@@ -436,7 +428,6 @@ s32 aiRuleSetObjective255(AiUnitContext *context)
     return -1;
 }
 #include "game/sys_80076000.h"
-#include "span_1000/code_800e9538.h"
 
 void aiSelectRule80136930(s32 context) {
     aiSelectRuleAction(context, &D_80136930);
@@ -473,7 +464,6 @@ void aiSelectRule80136B00(s32 context) {
 
 #include "shared/bt_span_1000_code_80091a60.h"
 #include "game/sys_80076000.h"
-#include "span_1000/code_800e9538.h"
 
 
 s32 aiOpSetObjective0(s32 arg0) {
@@ -498,7 +488,6 @@ s32 aiOpSetObjective1(struct AiUnitContext *context)
 }
 
 #include "game/sys_80076000.h"
-#include "span_1000/code_800e9538.h"
 
 void aiSelectRule80136D78(s32 context) {
     aiSelectRuleAction(context, &D_80136D78);
@@ -528,7 +517,6 @@ s32 aiOpSetObjective3(AiUnitContext *context)
     return -1;
 }
 #include "game/sys_80076000.h"
-#include "span_1000/code_800e9538.h"
 
 void aiSelectRule80137038(struct AiUnitContext *arg0) {
     aiSelectRuleAction(arg0, &D_80137038);
@@ -556,7 +544,6 @@ void aiSelectRule801370E8(s32 context) {
 
 #include "game/sys_80076000.h"
 #include "game/ai_commands.h"
-#include "span_1000/code_800e9538.h"
 
 s32 aiOpClearDeadlineAndRun(s32 arg0) {
     aiClearDeadline(arg0);
@@ -632,7 +619,6 @@ void aiSelectRule80137398(s32 context) {
 
 #include "shared/bt_span_1000_code_80091a60.h"
 #include "game/sys_80076000.h"
-#include "span_1000/code_800e9538.h"
 
 
 s32 aiOpSetRailSpeedZeroBD74(s32 arg0) {
@@ -672,7 +658,6 @@ void aiSelectRule801374A4(s32 context) {
 
 #include "shared/bt_span_1000_code_80091a60.h"
 #include "game/sys_80076000.h"
-#include "span_1000/code_800e9538.h"
 
 
 s32 aiOpSetRailSpeedZeroBE6C(s32 arg0) {
@@ -747,7 +732,6 @@ void aiSelectRule80137670(s32 context) {
 
 #include "shared/bt_span_1000_code_80091a60.h"
 #include "game/sys_80076000.h"
-#include "span_1000/code_800e9538.h"
 
 
 s32 aiOpClearStatusTicksAndSelectionC084(s32 arg0) {
@@ -768,7 +752,6 @@ void aiRuleRoutine8A(s32 arg0) {
 }
 
 #include "game/sys_80076000.h"
-#include "span_1000/code_800e9538.h"
 
 
 
@@ -807,7 +790,6 @@ void aiRuleRoutine8B(s32 arg0) {
 }
 
 #include "game/sys_80076000.h"
-#include "span_1000/code_800e9538.h"
 
 
 
@@ -828,7 +810,6 @@ void aiRuleRoutine10B(s32 arg0) {
     aiSelectRuleAction(arg0, &D_auto_80137820);
 }
 
-#include "span_1000/code_800e9538.h"
 #include "game/sys_80076000.h"
 
 

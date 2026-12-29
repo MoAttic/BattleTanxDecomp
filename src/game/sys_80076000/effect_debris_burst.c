@@ -61,7 +61,6 @@ INCLUDE_DATA("span_1000", D_80071C70);
 #include "ultra64.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "shared/bt_span_1000_code_8008011c.h"
 void effectKind10SpawnDebris(void *arg0, s32 arg1, u16 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6) {
     f32 sp10;
@@ -179,25 +178,22 @@ typedef struct BoundsCommand {
 } BoundsCommand;
 
 void effectKind11ComputeBounds(void *arg0, void *arg1, f32 *arg2) {
-    struct {
-        Vec3f min;
-        u8 reserved0C[0x4];
-        Vec3f max;
-    } local;
+    Vec3f min;
+    Vec3f max;
     BoundsCommand *start;
     s32 i;
 
-    local.min = *(Vec3f *)&D_80071C64;
-    local.max = *(Vec3f *)&D_80071C70;
+    min = *(Vec3f *)&D_80071C64;
+    max = *(Vec3f *)&D_80071C70;
     start = (BoundsCommand *)((u8 *)((Scene *)arg0)->parts + ((s32 *)arg1)[1] * 8);
     for (i = 0; start[i].head.word != 0xB8000000; i++) {
         if (start[i].head.fields.op == 4) {
-            vertexBoundsExtend(&local.max, &local.min, start[i].vertices, start[i].head.fields.count >> 0xA);
+            vertexBoundsExtend(&max, &min, start[i].vertices, start[i].head.fields.count >> 0xA);
         }
     }
-    arg2[0] = (local.min.x + local.max.x) / *(const f32 *)&D_80071C7C;
-    arg2[1] = (local.min.y + local.max.y) / *(const f32 *)&D_80071C7C;
-    arg2[2] = (local.min.z + local.max.z) / *(const f32 *)&D_80071C7C;
+    arg2[0] = (min.x + max.x) / *(const f32 *)&D_80071C7C;
+    arg2[1] = (min.y + max.y) / *(const f32 *)&D_80071C7C;
+    arg2[2] = (min.z + max.z) / *(const f32 *)&D_80071C7C;
 }
 
 #ifdef NON_MATCHING
@@ -205,29 +201,15 @@ void effectKind11ComputeBounds(void *arg0, void *arg1, f32 *arg2) {
 #include "game/effect_drawing.h"
 
 void effectSpawnKind11(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 angleX, s32 angleY, s32 angleZ, s32 arg7, s32 arg8, s32 arg9, f32 arg10, void *part, s32 arg12, s32 arg13) {
-    struct {
-        Vec3f sp10;
-        u8 reserved1C[4];
-        f32 sp20[16];
-        f32 sp60;
-        f32 sp64;
-        f32 sp68;
-        u8 reserved6C[4];
-        f32 sp70;
-        f32 sp74;
-        f32 sp78;
-        u8 reserved7C[10];
-        u16 sp86;
-        u8 reserved88[6];
-        u16 sp8E;
-        u8 reserved90[6];
-        u16 sp96;
-        u8 reserved98[6];
-        u16 sp9E;
-        u8 reservedA0[6];
-        u16 spA6;
-        u8 tail[32];
-    } local;
+    Vec3f sp10;
+    f32 sp20[16];
+    f32 sp60[3];
+    f32 sp70[3];
+    u16 sp86;
+    u16 sp8E;
+    u16 sp96;
+    u16 sp9E;
+    u16 spA6;
     s32 *var_a2;
     Scene *temp_v0_2;
     f32 *var_a3;
@@ -249,13 +231,13 @@ void effectSpawnKind11(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 angleX, s32 
     void *temp_s2;
     void *temp_v0;
 
-    local.sp96 = (u16) arg3;
-    var_a3 = &local.sp20[0];
-    local.sp8E = (u16) arg2;
-    local.sp9E = (u16) arg7;
+    sp96 = (u16) arg3;
+    var_a3 = &sp20[0];
+    sp8E = (u16) arg2;
+    sp9E = (u16) arg7;
     var_a2 = &D_80071C80;
-    local.sp86 = (u16) arg1;
-    local.spA6 = (u16) arg8;
+    sp86 = (u16) arg1;
+    spA6 = (u16) arg8;
     do {
         (*(f32 *)((u8 *)(var_a3) + 0)) = (*(f32 *)((u8 *)(var_a2) + 0));
         (*(s32 *)((u8 *)(var_a3) + 4)) = (s32) (*(s32 *)((u8 *)(var_a2) + 4));
@@ -278,32 +260,32 @@ void effectSpawnKind11(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 angleX, s32 
         if (part != NULL) {
             temp_s2 = temp_v0 + 0x18;
             temp_v0_2 = sceneGet();
-            local.sp60 = (*(f32 *)((u8 *)(&D_80071C64) + 0));
-            local.sp64 = (*(f32 *)((u8 *)(&D_80071C64) + 4));
-            local.sp68 = (*(f32 *)((u8 *)(&D_80071C64) + 8));
-            local.sp70 = (*(f32 *)((u8 *)(&D_80071C70) + 0));
-            local.sp74 = (*(f32 *)((u8 *)(&D_80071C70) + 4));
-            local.sp78 = (*(f32 *)((u8 *)(&D_80071C70) + 8));
+            sp60[0] = (*(f32 *)((u8 *)(&D_80071C64) + 0));
+            sp60[1] = (*(f32 *)((u8 *)(&D_80071C64) + 4));
+            sp60[2] = (*(f32 *)((u8 *)(&D_80071C64) + 8));
+            sp70[0] = (*(f32 *)((u8 *)(&D_80071C70) + 0));
+            sp70[1] = (*(f32 *)((u8 *)(&D_80071C70) + 4));
+            sp70[2] = (*(f32 *)((u8 *)(&D_80071C70) + 8));
             temp_a0 = temp_v0_2->parts + ((*(s32 *)((u8 *)(part) + 4)) * 8);
             if (*temp_a0 != 0xB8000000) {
                 var_s0 = temp_a0;
                 do {
                     if ((*(u8 *)((u8 *)(var_s0) + 0)) == 4) {
-                        vertexBoundsExtend(&local.sp70, &local.sp60, (*(FrameVertex **)((u8 *)(var_s0) + 4)), (s32) ((u16) (*(u16 *)((u8 *)(var_s0) + 2)) >> 0xA));
+                        vertexBoundsExtend(&sp70[0], &sp60[0], (*(FrameVertex **)((u8 *)(var_s0) + 4)), (s32) ((u16) (*(u16 *)((u8 *)(var_s0) + 2)) >> 0xA));
                     }
                     var_s0 += 2;
                 } while (*var_s0 != 0xB8000000);
             }
-            (*(f32 *)((u8 *)(temp_v0) + 0x18)) = (f32) ((local.sp60 + local.sp70) / D_80071CC0);
-            (*(f32 *)((u8 *)(temp_s2) + 4)) = (f32) ((local.sp64 + local.sp74) / D_80071CC0);
-            (*(f32 *)((u8 *)(temp_s2) + 8)) = (f32) ((local.sp68 + local.sp78) / D_80071CC0);
+            (*(f32 *)((u8 *)(temp_v0) + 0x18)) = (f32) ((sp60[0] + sp70[0]) / D_80071CC0);
+            (*(f32 *)((u8 *)(temp_s2) + 4)) = (f32) ((sp60[1] + sp70[1]) / D_80071CC0);
+            (*(f32 *)((u8 *)(temp_s2) + 8)) = (f32) ((sp60[2] + sp70[2]) / D_80071CC0);
         } else {
             (*(f32 *)((u8 *)(temp_v0) + 0x18)) = 0.0f;
             (*(f32 *)((u8 *)(temp_v0) + 0x1C)) = 0.0f;
             (*(f32 *)((u8 *)(temp_v0) + 0x20)) = 0.0f;
         }
-        temp_s0 = (local.sp9E + (randomNext() & 0x1FFF)) - 0x1000;
-        temp_s2_2 = ((u16) arg9 + (randomNext() % (u32) (local.spA6 - (u16) arg9))) & 0xFFFF;
+        temp_s0 = (sp9E + (randomNext() & 0x1FFF)) - 0x1000;
+        temp_s2_2 = ((u16) arg9 + (randomNext() % (u32) (spA6 - (u16) arg9))) & 0xFFFF;
         temp_f20 = angleSin(temp_s2_2);
         if ((u8) arg13 & 8) {
             temp_f22 = D_auto_80071CC4;
@@ -324,17 +306,17 @@ void effectSpawnKind11(f32 *arg0, s32 arg1, s32 arg2, s32 arg3, s32 angleX, s32 
             var_f20 = temp_f20_4 * angleCos(temp_s0_3) * arg10;
         }
         (*(f32 *)((u8 *)(temp_v0) + 0x2C)) = var_f20;
-        matrixFromEulerAngles16((f32 (*)[4]) &local.sp20[0], local.sp96, local.sp8E, local.sp86);
-        matrixTransformPoint((f32 (*)[4]) &local.sp20[0], temp_v0 + 0x18, &local.sp10);
-        (*(f32 *)((u8 *)(temp_v0) + 0xC)) = (f32) ((*(f32 *)((u8 *)(temp_v0) + 0xC)) + (*(f32 *)&local.sp10));
-        (*(f32 *)((u8 *)(temp_v0) + 0x10)) = (f32) ((*(f32 *)((u8 *)(temp_v0) + 0x10)) + local.sp10.y);
+        matrixFromEulerAngles16((f32 (*)[4]) &sp20[0], sp96, sp8E, sp86);
+        matrixTransformPoint((f32 (*)[4]) &sp20[0], temp_v0 + 0x18, &sp10);
+        (*(f32 *)((u8 *)(temp_v0) + 0xC)) = (f32) ((*(f32 *)((u8 *)(temp_v0) + 0xC)) + (*(f32 *)&sp10));
+        (*(f32 *)((u8 *)(temp_v0) + 0x10)) = (f32) ((*(f32 *)((u8 *)(temp_v0) + 0x10)) + sp10.y);
         (*(f32 *)((u8 *)(temp_v0) + 0x1C)) = (f32) -(*(f32 *)((u8 *)(temp_v0) + 0x1C));
         (*(f32 *)((u8 *)(temp_v0) + 0x20)) = (f32) -(*(f32 *)((u8 *)(temp_v0) + 0x20));
         (*(f32 *)((u8 *)(temp_v0) + 0x18)) = (f32) -(*(f32 *)((u8 *)(temp_v0) + 0x18));
-        (*(u16 *)((u8 *)(temp_v0) + 0x30)) = local.sp86;
-        (*(u16 *)((u8 *)(temp_v0) + 0x32)) = local.sp8E;
-        (*(u16 *)((u8 *)(temp_v0) + 0x34)) = local.sp96;
-        (*(f32 *)((u8 *)(temp_v0) + 0x14)) = (f32) ((*(f32 *)((u8 *)(temp_v0) + 0x14)) + local.sp10.z);
+        (*(u16 *)((u8 *)(temp_v0) + 0x30)) = sp86;
+        (*(u16 *)((u8 *)(temp_v0) + 0x32)) = sp8E;
+        (*(u16 *)((u8 *)(temp_v0) + 0x34)) = sp96;
+        (*(f32 *)((u8 *)(temp_v0) + 0x14)) = (f32) ((*(f32 *)((u8 *)(temp_v0) + 0x14)) + sp10.z);
         if ((u8) arg13 & 8) {
             (*(f32 *)((u8 *)(temp_v0) + 0x10)) = (f32) ((*(f32 *)((u8 *)(temp_v0) + 0x10)) - randomFloatScaled(D_auto_80071CD8));
         }

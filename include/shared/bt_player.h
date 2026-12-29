@@ -11,16 +11,15 @@ typedef struct PlayerRecord {
     s16 unitIds[5];
     s32 id;
     s32 state;
-    u8 paused, value015;
+    u8 paused, presetIndex;
     u16 type;
-    s32 active, value01C;
+    s32 active, activeAtStart;
     s16 selectedUnit;
     u8 count, progressFlags, mainUnitAlive, extraUnitAlive;
-    u16 value026;
     s32 counter, friendlyKills, losses, kills;
     u8 maxUnits;
-    u16 reserves, value03C;
-    s16 value03E, value040, value042;
+    u16 reserves, startReserves;
+    s16 roleReserves[3]; /* by the role of a mission start */
     u16 soundMode;
     AttachedCamera camera;
     s32 cameraEffect;
@@ -43,20 +42,40 @@ typedef struct PlayerRecord {
     PlayerPoint points[1];
     s32 pointId;
     u8 red, green, blue, soundClass;
-    u32 controlFlags[5];
-    u8 reserved1D4[0x30];
+    u32 controlFlags[17]; /* the words of the saved control preset at presetIndex */
     u8 locked;
-    s32 unitsToSpawn, spawning, score, value214;
+    s32 unitsToSpawn, spawning, score, startScore;
     s32 messageColor, messageExpireTick;
     char messageLine0[32], messageLine1[32];
     s32 messageTicks[40];
     s32 respawnTick, respawnDelay;
-    u8 endlessReserves, value309;
-    s32 value30C;
+    u8 endlessReserves, rosterIndex;
+    s32 skill; /* 0 to 2: picks the offense, defense and resurrection of a human player */
     f32 offense, defense, resurrection, aiSpeed, aiFireRate;
     f32 railFireRate, offRailFireRate, railSpeedTuning, aggressivenessTuning, intelligenceTuning;
     s16 gunDamage[4], gunFireRate[4];
 } PlayerRecord;
+
+/* What gameInitPlayersFromState asks playerInitCameraView to set up. */
+typedef struct PlayerSetup {
+    u16 type;
+    u16 firstUnit;
+    void *starts;
+    void *viewport;
+    void *viewDisplayList;
+    u8 team;
+    u8 isAi;
+    s32 id;
+    s32 maxUnits;
+    u8 endlessReserves;
+    u8 red, green, blue, soundClass;
+    u8 presetIndex;
+    s32 unitsToSpawn;
+    s32 score;
+    u16 reserves;
+    s16 roleReserves[3];
+    s32 skill;
+} PlayerSetup;
 extern PlayerRecord *playerGetRecord(u16 index);
 extern AttachedCamera *playerGetCamera(PlayerRecord *player);
 extern s32 playerGetValue0F4(PlayerRecord *player);

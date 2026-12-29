@@ -3,7 +3,6 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "include_asm.h"
 #include "shared/bt_unit.h"
 
@@ -25,17 +24,12 @@ void areaBoxInitForShape(f32 x, f32 y, u16 flags, u32 shape, AreaBox *box, f32 s
 }
 
 s32 viewObjectIsSelectable(void *arg0, s32 arg1) {
-    struct ViewObject {
-        u8 reserved00[0x16];
-        u16 kind;
-        u8 reserved18[0xB];
-        u8 flags;
-    } *object = arg0;
-    u8 index = D_801260A0[object->kind];
+    PlayerRecord *player = arg0;
+    u8 index = D_801260A0[player->type];
 
     arg1 += index * 20;
     if (*(u8 *)(arg1 + 0xC8)) {
-        if (!(object->flags & 2)) {
+        if (!(player->progressFlags & 2)) {
             if (gameGetCurrentState()->mode != 9U) {
                 return 1;
             }
@@ -407,7 +401,8 @@ void unitStopSounds(CombatUnit *arg0) {
 
 
 #include "shared/bt_menu_render.h"
-#include "span_1000/code_80097038.h"
+#include "shared/bt_span_1000_code_80091a60.h"
+#include "shared/bt_unit.h"
 
 
                          /* extern */

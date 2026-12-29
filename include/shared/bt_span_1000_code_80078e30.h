@@ -11,7 +11,9 @@ typedef struct SchedulerTask {
 } SchedulerTask;
 /* The scheduler thread's state; messages 0x29A..0x29E drive it (schedulerMessageLoop), recordResetState1E8 clears it. */
 typedef struct Scheduler {
-    u8 reserved000[0x1E8];
+    OSMesgQueue queue;
+    OSMesg messages[8];
+    OSThread thread;
     s32 retraceCount;
     u16 audioInterval; /* retraces between two audio tasks */
     u16 audioRetraces;

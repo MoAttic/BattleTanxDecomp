@@ -4,7 +4,6 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
 #include "shared/bt_span_1000_code_800e0b00.h"
 #include "span_1000/code_8008f4ec.h"
@@ -88,7 +87,8 @@ INCLUDE_ASM("span_1000", func_800E1D34);
 #include "game/mapped_data.h"
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_800e0b00.h"
-#include "span_1000/code_80097038.h"
+#include "shared/bt_span_1000_code_80091a60.h"
+#include "shared/bt_unit.h"
 
 f32 aiPathHistoryTrimByDistance(void *arg0, void *arg1, f32 *arg2) {
     CombatUnit *arg0Record = arg0;
@@ -248,11 +248,7 @@ void unitSetGoalPoint(CombatUnit *unit, f32 *point)
 s32 unitLineOfFireBlocked(CombatUnit *unit, f32 *target) {
     struct {
         f32 start[2];
-        struct {
-            u8 reserved[8];
-            s32 kind;
-            CombatUnit *unit;
-        } *object;
+        QueryResult *hit;
         f32 contact[5];
     } query;
 
@@ -262,9 +258,9 @@ s32 unitLineOfFireBlocked(CombatUnit *unit, f32 *target) {
     if (unit != NULL) {
         query.start[0] = unit->position[2];
         query.start[1] = unit->position[0];
-        if (!spatialRayCast(query.start, target, 4, &query.object, unit->effect)
-            || (u32)query.object < 4 || query.object->kind != 0
-            || unitGetTeam(query.object->unit) != unitGetTeam(unit)) {
+        if (!spatialRayCast(query.start, target, 4, &query.hit, unit->effect)
+            || (u32)query.hit < 4 || query.hit->kind != 0
+            || unitGetTeam(query.hit->object) != unitGetTeam(unit)) {
             return 1;
         }
     }
@@ -342,7 +338,7 @@ void aiProbeObstacleRays(CombatUnit *unit, DriveCommand *out, void *target) {
         if (var_v0 != 0) {
             primary = 0;
             if (gameStateModeIs3To6() == 0) {
-                temp_s2 = unit->value374;
+                temp_s2 = unit->rewardKind;
                 var_f20 = D_auto_8007450C;
                 var_s0 = 0;
                 switch (temp_s2) {
@@ -482,7 +478,8 @@ s32 memberFlagBit5Clear(CombatUnit *member)
 {
     return ((member->flags >> 5) ^ 1) & 1;
 }
-#include "span_1000/code_80097038.h"
+#include "shared/bt_span_1000_code_80091a60.h"
+#include "shared/bt_unit.h"
 
 s32 unitFindIndexInGroup(CombatUnit *unit) {
     s16 i;

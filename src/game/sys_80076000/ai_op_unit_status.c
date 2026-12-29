@@ -3,7 +3,8 @@
 #include "game/mapped_data.h"
 #include "shared/bt_player.h"
 #include "shared/bt_span_1000_code_8007a470.h"
-#include "span_1000/code_80097038.h"
+#include "shared/bt_span_1000_code_80091a60.h"
+#include "shared/bt_unit.h"
 
 #include "include_asm.h"
 

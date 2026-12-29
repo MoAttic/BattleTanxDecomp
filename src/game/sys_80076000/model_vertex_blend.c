@@ -3,7 +3,6 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "span_1000/code_8008f4ec.h"
 #include "shared/bt_span_1000_code_8008011c.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
@@ -185,7 +184,8 @@ EffectKind13 *effectKind13Create(s32 model, s32 transform, s32 point)
 }
 #include "shared/bt_span_1000_code_80091a60.h"
 #include "shared/bt_span_1000_code_8008011c.h"
-#include "span_1000/code_800e0b00.h"
+#include "shared/bt_span_1000_code_80091a60.h"
+#include "shared/bt_navigation_mesh.h"
 #include "game/sys_80076000.h"
 /* effectFinishReturn2 -- stores 2 through its second argument and returns 2. */
 
@@ -259,7 +259,7 @@ EffectKind05 *effectSpawnKind05Sprite(s32 group, s32 arg1, s32 arg2, s32 arg3, s
     effect->remaining = attr;
     effect->drawing = 0;
     effect->smoke = 0;
-    effect->value16 = arg9;
+    effect->explosive = arg9;
     return effect;
 }
 #ifdef NON_MATCHING
@@ -401,28 +401,10 @@ s32 meshDisableKind(u8);
 #include "game/contact_data.h"
 
 void effectKind05Update(QueryObject *arg0, s32 *arg1) {
-    struct {
-        s32 sp28;
-        f32 sp2C;
-        s32 sp30;
-        f32 sp34;
-        f32 sp38;
-        f32 sp3C;
-        void *sp40;
-        s32 sp44;
-        s16 sp48;
-        s16 sp4A;
-        s16 sp4C;
-        s16 sp4E;
-        s16 sp50;
-        u8 reserved52[10];
-        s32 *sp5C;
-        u8 reserved60[4];
-        void *sp64;
-        u8 reserved68[6];
-        u16 sp6E;
-        u8 tail[32];
-    } local;
+    EffectKind2BParams params;
+    s32 *sp5C;
+    void *sp64;
+    u16 sp6E;
     Scene *temp_v0_12;
     Scene *temp_v0_13;
     Scene *temp_v0_14;
@@ -492,7 +474,7 @@ void effectKind05Update(QueryObject *arg0, s32 *arg1) {
     void *var_a1;
     void *var_v0;
 
-    local.sp5C = arg1;
+    sp5C = arg1;
     if (arg0->prefix[0xC] & 1) {
         temp_v0 = arg0->index * 0x28;
         var_s0 = 0;
@@ -522,7 +504,7 @@ void effectKind05Update(QueryObject *arg0, s32 *arg1) {
         temp_a0_2 = (*(u16 *)((u8 *)(arg0) + 0x10)) + 1;
         temp_v0_4 = 0x3C - temp_a0_2;
         (*(u16 *)((u8 *)(arg0) + 0x10)) = (u16) temp_a0_2;
-        local.sp6E = (u16) ((s32) ((0xE10 - (temp_v0_4 * temp_v0_4)) << 8) / 3600);
+        sp6E = (u16) ((s32) ((0xE10 - (temp_v0_4 * temp_v0_4)) << 8) / 3600);
         temp_v0_5 = sceneGet();
         temp_a1 = (void *)temp_v0_5->modelRefs;
         temp_a2 = arg0->prefix[0xE];
@@ -532,7 +514,7 @@ void effectKind05Update(QueryObject *arg0, s32 *arg1) {
         temp_a1_2 = (void *)temp_v0_5->modelGroups;
         temp_fp = temp_a1_2 + ((*(u16 *)((u8 *)((temp_a1 + ((*(u16 *)((u8 *)(temp_s2) + 0x54)) * 0xC))) + 2)) * 4);
         temp_s7 = temp_a1_2 + ((*(u16 *)((u8 *)((temp_v0_6 + temp_a1)) + 0xE)) * 4);
-        local.sp64 = temp_a1_2 + ((*(u16 *)((u8 *)((temp_a1 + temp_v0_6)) + 2)) * 4);
+        sp64 = temp_a1_2 + ((*(u16 *)((u8 *)((temp_a1 + temp_v0_6)) + 2)) * 4);
         temp_s6 = (*(u8 *)((u8 *)(temp_fp) + 0));
         if ((s16) (*(u16 *)((u8 *)(arg0) + 0x10)) == 1) {
             if (temp_a2 == 0) {
@@ -625,32 +607,32 @@ block_21:
                 temp_a2_2 = temp_v0_5->modelParts;
                 temp_t0_3 = &temp_a2_2[(*(u16 *)((u8 *)(temp_fp) + 2)) + var_s0_3];
                 temp_a3_2 = &temp_a2_2[(*(u16 *)((u8 *)(temp_s7) + 2)) + var_s0_3];
-                temp_a1_4 = temp_a2_2[(*(u16 *)((u8 *)(local.sp64) + 2)) + var_s0_3].part;
+                temp_a1_4 = temp_a2_2[(*(u16 *)((u8 *)(sp64) + 2)) + var_s0_3].part;
                 var_s0_3 += 1;
                 temp_v0_9 = temp_v0_5->parts;
-                modelBlendVertices((s16) local.sp6E, temp_v0_9 + (temp_a1_4 * 8), temp_v0_9 + (temp_a3_2->part * 8), temp_v0_9 + (temp_t0_3->part * 8));
+                modelBlendVertices((s16) sp6E, temp_v0_9 + (temp_a1_4 * 8), temp_v0_9 + (temp_a3_2->part * 8), temp_v0_9 + (temp_t0_3->part * 8));
             } while (var_s0_3 < (s32) temp_s6);
         }
         if ((s16) (*(u16 *)((u8 *)(arg0) + 0x10)) == 0xF) {
             temp_a0_5 = (*(u8 *)((u8 *)(temp_s7) + 0));
             if (((s32) temp_s6 < (s32) temp_a0_5) && ((u8) arg0->prefix[0xC] & 0x40) && ((*(s16 *)((u8 *)(arg0) + 0x12)) > 0)) {
-                local.sp28 = 1;
-                local.sp34 = (*(f32 *)((u8 *)(temp_s2) + 0x48));
-                local.sp30 = 0;
-                local.sp2C = (*(f32 *)((u8 *)(temp_s2) + 0x4C));
-                local.sp34 = (*(f32 *)((u8 *)(temp_s2) + 0x48));
+                params.shape = 1;
+                params.position.z = (*(f32 *)((u8 *)(temp_s2) + 0x48));
+                params.position.y = 0;
+                params.position.x = (*(f32 *)((u8 *)(temp_s2) + 0x4C));
+                params.position.z = (*(f32 *)((u8 *)(temp_s2) + 0x48));
                 temp_s0_2 = temp_v0_5->parts + ((*(s32 *)((u8 *)(&temp_v0_5->modelParts[(*(u16 *)((u8 *)(temp_s7) + 2)) + temp_a0_5]) + -8)) * 8);
-                local.sp38 = angleSin((u32) (*(u16 *)((u8 *)(temp_s2) + 0x50)));
+                params.facingX = angleSin((u32) (*(u16 *)((u8 *)(temp_s2) + 0x50)));
                 temp_f0_2 = angleCos((u32) (*(u16 *)((u8 *)(temp_s2) + 0x50)));
-                local.sp44 = -1;
-                local.sp4A = 0x64;
-                local.sp48 = 0x64;
-                local.sp4C = 0x1E;
-                local.sp4E = 0x3E80;
-                local.sp3C = temp_f0_2;
-                local.sp40 = temp_s0_2;
-                local.sp50 = 0x3C;
-                temp_v0_10 = effectSpawnKind2B((EffectKind2BParams *) &local.sp28);
+                params.lifetime = -1;
+                params.halfHeight = 0x64;
+                params.halfWidth = 0x64;
+                params.growTicks = 0x1E;
+                params.holdTicks = 0x3E80;
+                params.facingZ = temp_f0_2;
+                params.displayList = temp_s0_2;
+                params.fadeTicks = 0x3C;
+                temp_v0_10 = effectSpawnKind2B(&params);
                 (*(EffectKind2B **)((u8 *)(arg0) + 0x1C)) = temp_v0_10;
                 if (temp_v0_10 != NULL) {
                     (*(s32 *)((u8 *)(arg0) + 0x20)) = (s32) (*(s32 *)((u8 *)(temp_v0_10) + 4));
@@ -677,7 +659,7 @@ block_21:
                         (*(s16 *)((u8 *)(temp_s2_2) + 0x54)) = (s16) ((*(u16 *)((u8 *)(((void *)temp_v0_12->objectModels + ((*(s16 *)((u8 *)(temp_s2_2) + 0x52)) * 4))) + 2)) + (u8) arg0->prefix[0xE] + 1);
                     }
                     spatialRecordRemove(arg0->index);
-                    *local.sp5C = 2;
+                    *sp5C = 2;
                     goto block_66;
                 }
                 temp_v0_13 = sceneGet();
@@ -710,7 +692,7 @@ block_66:
 block_71:
         var_v0_2 = 1;
 block_72:
-        *local.sp5C = var_v0_2;
+        *sp5C = var_v0_2;
     }
 }
 

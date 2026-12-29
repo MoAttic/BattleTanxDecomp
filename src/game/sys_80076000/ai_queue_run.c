@@ -3,7 +3,6 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "include_asm.h"
 
 INCLUDE_DATA("span_1000", D_800EABA8);
@@ -320,67 +319,41 @@ void aiRunQueuedActions(void *data) {
 INCLUDE_ASM("span_1000", aiRunQueuedActions);
 #endif
 void aiRunOpWithTargetMode2(s32 arg0, void *arg1, u16 arg2, s32 arg3) {
-    struct {
-        s32 sp10;
-        PlayerRecord *sp14;
-        void *sp18;
-        void *sp1C;
-        void *sp20;
-        s32 sp24;
-        s16 sp28;
-        s16 sp2A;
-        s8 sp2C;
-        u8 reserved2D[0x23];
-        s32 sp50;
-        s32 sp54;
-    } local;
+    AiUnitContext context;
     u8 temp_v0;
 
-    local.sp24 = 2;
-    local.sp28 = arg3 & 0xFF;
+    context.mode = 2;
+    context.unitId = arg3 & 0xFF;
     temp_v0 = (*(u8 *)((u8 *)(arg1) + 4));
-    local.sp2C = arg2;
-    local.sp10 = arg0;
-    local.sp2A = (s16) temp_v0;
-    local.sp14 = playerGetRecord((u16) temp_v0);
-    local.sp18 = arg1;
-    local.sp1C = arg1 + 0x9C;
-    local.sp20 = arg1 + 0xCC;
-    local.sp50 = 0;
-    local.sp54 = 0;
-    aiRunQueuedActions(&local.sp10);
+    context.teamId = arg2;
+    context.team = arg0;
+    context.playerId = (s16) temp_v0;
+    context.player = playerGetRecord((u16) temp_v0);
+    context.unit = arg1;
+    context.selection = arg1 + 0x9C;
+    context.queue = arg1 + 0xCC;
+    context.paramCount = 0;
+    context.intParamCount = 0;
+    aiRunQueuedActions(&context);
 }
 void aiRunOpForPlayer(u16 arg0) {
-    struct {
-        AiTeam *sp10;
-        PlayerRecord *sp14;
-        s32 sp18;
-        s32 sp1C;
-        f32 *sp20;
-        s32 sp24;
-        s16 sp28;
-        s16 sp2A;
-        u8 sp2C;
-        u8 reserved2D[0x23];
-        s32 sp50;
-        s32 sp54;
-    } local;
+    AiUnitContext context;
     PlayerRecord *temp_v0;
 
     temp_v0 = playerGetRecord(arg0 & 0xFFFF);
-    local.sp14 = temp_v0;
+    context.player = temp_v0;
     if (temp_v0->active != 0) {
-        local.sp24 = 1;
-        local.sp2A = arg0;
-        local.sp2C = temp_v0->team;
-        local.sp10 = &D_8033A980[temp_v0->team];
-        local.sp20 = temp_v0->transform[0];
-        local.sp28 = 0xFF;
-        local.sp18 = 0;
-        local.sp1C = 0;
-        local.sp50 = 0;
-        local.sp54 = 0;
-        aiRunQueuedActions(&local.sp10);
+        context.mode = 1;
+        context.playerId = arg0;
+        context.teamId = temp_v0->team;
+        context.team = &D_8033A980[temp_v0->team];
+        context.queue = temp_v0->transform[0];
+        context.unitId = 0xFF;
+        context.unit = 0;
+        context.selection = 0;
+        context.paramCount = 0;
+        context.intParamCount = 0;
+        aiRunQueuedActions(&context);
     }
 }
 #ifdef NON_MATCHING

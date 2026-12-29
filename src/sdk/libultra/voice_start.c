@@ -1,5 +1,6 @@
 #include "sdk/voice_start.h"
 #include "sdk/voice_lists.h"
+#include "sdk/voice_pool.h"
 #include "game/mapped_calls.h"
 
 void audioStartVoice(AlSynth *clock, AlVoice *voice, ALWaveTable *wave,

@@ -12,7 +12,6 @@ void menuValuesReset800BD1F0(void) {
 #ifdef NON_MATCHING
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "shared/bt_menu_render.h"
 #include "game/menu_timing.h"
 #include "game/cart_boot.h"

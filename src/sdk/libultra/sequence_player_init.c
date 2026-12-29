@@ -3,7 +3,6 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 
 #include "sdk/audio_data.h"
 #include "shared/bt_span_1000_code_80119b60.h"

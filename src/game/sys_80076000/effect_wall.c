@@ -2,7 +2,6 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "shared/bt_externs.h"
 #include "shared/bt_span_1000_code_8008011c.h"
 #include "span_1000/code_8008f4ec.h"
@@ -139,7 +138,7 @@ void effectWallHandleEvent(EffectKind17 *effect, void *sender, u32 event, s32 *i
     }
 }
 
-#include "span_1000/code_800a6864.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 #include "game/sys_80076000.h"
 #include "span_1000/code_8008f4ec.h"
 int effectKind18Update(EffectKind18 *arg0, s32 *arg1) {
@@ -164,37 +163,15 @@ void effectSpawnKind18(EffectHeader *owner, Vec3f *position, u16 angle)
 #include "game/effect_drawing.h"
 
 void effectKind18Draw(QueryObject *arg0) {
-    struct {
-        f32 sp28;
-        f32 sp2C;
-        f32 sp30;
-        f32 sp34;
-        f32 sp38;
-        u8 reserved3C[4];
-        u8 sp40;
-        u8 sp41;
-        u8 sp42;
-        u8 sp43;
-        u8 reserved44[4];
-        u8 sp48;
-        u8 sp49;
-        u8 sp4A;
-        u8 sp4B;
-        u8 reserved4C[4];
-        f32 sp50;
-        f32 sp54;
-        f32 sp58;
-        u8 reserved5C[4];
-        EffectMatrix16 sp60;
-        s32 spA0;
-        u8 reservedA4[4];
-        EffectMatrix16 spA8;
-        s32 spE8;
-        s32 spEC;
-        s32 spF0;
-        s32 spF4;
-        u8 tail[32];
-    } local;
+    s32 spE8[4];
+    u8 sp48[4];
+    u8 sp40[4];
+    f32 sp28[2];
+    f32 sp30[3];
+    f32 sp50[3];
+    EffectMatrix16 sp60;
+    s32 spA0;
+    EffectMatrix16 spA8;
     f32 (*var_a3)[4];
     s32 *var_a1;
     s32 *var_a2_2;
@@ -211,7 +188,7 @@ void effectKind18Draw(QueryObject *arg0) {
     s32 var_a2_3;
     s32 var_v0;
 
-    var_a3 = local.sp60.m;
+    var_a3 = sp60.m;
     var_a2 = &D_80074E08;
     do {
         var_a3[0][0] = (*(f32 *)((u8 *)(var_a2) + 0));
@@ -221,17 +198,17 @@ void effectKind18Draw(QueryObject *arg0) {
         var_a2 += 4;
         var_a3++;
     } while (var_a2 != (void *)((u8 *)&D_80074E08 + 0x40));
-    local.spA0 = *(s32 *)var_a2;
+    spA0 = *(s32 *)var_a2;
     var_v0 = 0x10;
     if ((*(s32 *)((u8 *)(arg0) + 0x20)) == (*(QueryResult **)((u8 *)(arg0) + 0x1C))->serial) {
-        local.spA0 = 0;
+        spA0 = 0;
         temp_v1 = (*(QueryResult **)((u8 *)(arg0) + 0x1C))->kind;
         if (D_802C3804[temp_v1].callback != NULL) {
-            D_802C3804[temp_v1].callback((*(QueryResult **)((u8 *)(arg0) + 0x1C)), arg0, 6, NULL, &local.sp50);
+            D_802C3804[temp_v1].callback((*(QueryResult **)((u8 *)(arg0) + 0x1C)), arg0, 6, NULL, &sp50[0]);
         }
-        local.sp30 = local.sp50 + (*(f32 *)((u8 *)(arg0) + 0xC));
-        local.sp34 = local.sp54 + (*(f32 *)((u8 *)(arg0) + 0x10));
-        local.sp38 = local.sp58 + (*(f32 *)((u8 *)(arg0) + 0x14));
+        sp30[0] = sp50[0] + (*(f32 *)((u8 *)(arg0) + 0xC));
+        sp30[1] = sp50[1] + (*(f32 *)((u8 *)(arg0) + 0x10));
+        sp30[2] = sp50[2] + (*(f32 *)((u8 *)(arg0) + 0x14));
         temp_v1_2 = (*(s32 *)((u8 *)(arg0) + 0x24));
         if (temp_v1_2 >= 7) {
             var_f20 = (f32) (temp_v1_2 - 6) / D_80074E4C;
@@ -250,26 +227,26 @@ void effectKind18Draw(QueryObject *arg0) {
             var_a3_2 = var_f20;
             var_f22 = var_f20 * D_auto_80074E5C;
         }
-        colorLerpRgba(&local.sp40, var_a1, var_a2_2, var_a3_2);
-        colorLerpRgba(&local.sp48, var_s1, var_s0, var_f20);
-        vec3CopyToUnk30(&local.sp60, &local.sp30);
+        colorLerpRgba(sp40[0], var_a1, var_a2_2, var_a3_2);
+        colorLerpRgba(sp48[0], var_s1, var_s0, var_f20);
+        vec3CopyToUnk30(&sp60, &sp30[0]);
         temp_f2 = (f32) (*(s32 *)((u8 *)(arg0) + 0x24)) * D_auto_80074E60;
         if (!(D_auto_80074E64 <= temp_f2)) {
             var_a2_3 = (s32) temp_f2;
         } else {
             var_a2_3 = (s32) (temp_f2 - D_auto_80074E64) | 0x80000000;
         }
-        matrixRotateZByAngle(&local.sp60, &local.spA8, var_a2_3 & 0xFFFF);
-        matrixRotateYByAngle((f32 (*)[4]) &local.spA8, (f32 (*)[4]) &local.sp60, (*(u16 *)((u8 *)(arg0) + 0x18)));
-        matrixScaleRows((f32 (*)[4]) &local.sp60, var_f22, var_f22, var_f22);
+        matrixRotateZByAngle(&sp60, &spA8, var_a2_3 & 0xFFFF);
+        matrixRotateYByAngle((f32 (*)[4]) &spA8, (f32 (*)[4]) &sp60, (*(u16 *)((u8 *)(arg0) + 0x18)));
+        matrixScaleRows((f32 (*)[4]) &sp60, var_f22, var_f22, var_f22);
         temp_a0 = sceneGet();
-        local.spE8 = 0xFA000000;
-        local.spF0 = 0xFB000000;
-        local.spEC = (local.sp48 << 0x18) | (local.sp49 << 0x10) | (local.sp4A << 8) | local.sp4B;
-        local.sp2C = local.sp30;
-        local.sp28 = local.sp38;
-        local.spF4 = (local.sp40 << 0x18) | (local.sp41 << 0x10) | (local.sp42 << 8) | local.sp43;
-        sceneQueueDrawForVisibleViews(temp_a0, D_auto_802D5AB6, &local.sp60, 0, 4, 0, &local.spE8, 2, &local.sp28, var_f22);
+        spE8[0] = 0xFA000000;
+        spE8[2] = 0xFB000000;
+        spE8[1] = (sp48[0] << 0x18) | (sp48[1] << 0x10) | (sp48[2] << 8) | sp48[3];
+        sp28[1] = sp30[0];
+        sp28[0] = sp30[2];
+        spE8[3] = (sp40[0] << 0x18) | (sp40[1] << 0x10) | (sp40[2] << 8) | sp40[3];
+        sceneQueueDrawForVisibleViews(temp_a0, D_auto_802D5AB6, &sp60, 0, 4, 0, spE8[0], 2, &sp28[0], var_f22);
         var_v0 = (*(s32 *)((u8 *)(arg0) + 0x24)) + 1;
     }
     (*(s32 *)((u8 *)(arg0) + 0x24)) = var_v0;

@@ -254,7 +254,6 @@ typedef struct {
 typedef struct ALBank_s {
     s16                 instCount;      /* number of programs in this bank */
     u8                  flags;
-    u8                  pad;
     s32                 sampleRate;     /* e.g. 44100, 22050, etc...       */
     ALInstrument        *percussion;    /* default percussion for GM       */
     ALInstrument        *instArray[1];  /* ARRAY of instruments            */

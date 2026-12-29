@@ -61,11 +61,27 @@ typedef struct ObjectPlacement {
     s16 model;
 } ObjectPlacement;
 
+/* A place a unit starts at. */
+typedef struct StartPoint {
+    s32 x;
+    s32 z;
+    u16 heading;
+} StartPoint;
+
+/* A level on the cartridge: the grid origin, the start points by the number of teams and its object groups. */
 typedef struct SceneLevel {
-    u8 reserved000[0x27C];
+    s32 words[4];
+    f32 gridX;
+    f32 gridZ;
+    s32 gridWords[2];
+    s32 flags;
+    StartPoint oneTeamStarts[1][5];
+    StartPoint twoTeamStarts[2][5];
+    StartPoint threeTeamStarts[3][5];
+    StartPoint starts[4][5];
     s32 objectGroupCount;
     s32 alternateGroup;
-    u8 reserved284[0x58];
+    s32 pickupCounts[22]; /* by pickup kind */
     s32 firstModel;
 } SceneLevel;
 
@@ -102,6 +118,11 @@ typedef struct ResourceLayout {
     s32 savedModels, savedGroups, savedParts, savedSize;
 } ResourceLayout;
 
+/* A 16 byte entry after the model parts. levelLoadAndInit counts them and reads none. */
+typedef struct ModelList {
+    s32 words[4];
+} ModelList;
+
 /* The resource tables of the cartridge and the layout of the level that is loading. */
 typedef struct ResourceBank {
     SceneLevel *levels;
@@ -111,7 +132,9 @@ typedef struct ResourceBank {
     SceneModelRange *sets;
     SceneModelRange *groups;
     ModelSource *parts;
-    u8 reserved1C[0xC];
+    ModelList *lists;
+    u32 listCount;
+    u8 *file;
     ResourceLayout *layout;
 } ResourceBank;
 
@@ -137,17 +160,33 @@ typedef struct SceneModelPart {
     u16 animation;
 } SceneModelPart;
 
-/* A place a unit starts at. */
-typedef struct StartPoint {
-    s32 x;
-    s32 z;
+/* A place a unit starts at in a mission. sceneSpawnStageEffects reads them from the objects of kind 25. */
+typedef struct MissionStart {
+    f32 x;
+    f32 z;
     u16 heading;
-} StartPoint;
+    s32 role;
+    u8 variant;
+    u8 route;
+    s32 taken;
+} MissionStart;
 
+/* levelLoadAndInit clears a scene and copies the head of its level: nothing reads the two cleared blocks. */
 typedef struct Scene {
-    u8 reserved000[0x280];
+    s32 words[4];
+    f32 gridX;
+    f32 gridZ;
+    s32 gridWords[2];
+    s32 clearedA[41];
+    s32 flags;
+    s32 clearedB[20];
+    StartPoint oneTeamStarts[1][5];
+    StartPoint twoTeamStarts[2][5];
+    StartPoint threeTeamStarts[3][5];
     StartPoint starts[4][5]; /* by player */
-    u8 reserved370[0x1F4];
+    s32 missionStartCounts[4];
+    MissionStart missionStarts[4][5]; /* by player */
+    u8 spawning[4]; /* by player */
     SceneBound *bounds;
     SceneObject *objects;
     SceneModelRange *objectModels;

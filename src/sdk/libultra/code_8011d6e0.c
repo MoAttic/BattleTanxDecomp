@@ -3,13 +3,6 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
-
-/* The filter of a driver voice reaches its update handler at word 2. */
-typedef struct VoiceFilterHandler {
-    u8 reserved00[8];
-    void (*update)();
-} VoiceFilterHandler;
 
 /**
  * Release the driver voice of a voice.
@@ -31,7 +24,7 @@ void audioVoiceRelease(void *arg0, void *arg1) {
                 (*(s16 *)((u8 *)(temp_v0) + 8)) = 0;
                 (*(void **)((u8 *)(temp_v0) + 0xC)) = (void *) (*(void **)((u8 *)(arg1) + 8));
                 temp_a0 = (*(void **)((u8 *)((*(void **)((u8 *)(arg1) + 8))) + 0xC));
-                ((VoiceFilterHandler *)temp_a0)->update(temp_a0, 3, temp_v0, arg1);
+                ((AudioFilter *)temp_a0)->setParameter(temp_a0, 3, temp_v0, arg1);
                 goto block_5;
             }
         } else {

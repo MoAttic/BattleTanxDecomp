@@ -2,7 +2,6 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "include_asm.h"
 
 #include "shared/bt_span_1000_code_8008b1f0.h"
@@ -14,7 +13,7 @@
 typedef struct PulseEffect {
     EffectHeader header;
     u8 index;
-    u8 reserved[3];
+    u8 state[2];
     u16 start, timer, elapsed;
     s32 size;
     Vec3f position;
@@ -33,8 +32,8 @@ s32 effectSpawnProfile41Pulse(void *source, u32 indexX, u32 yz) {
         return 1;
     }
     effect->index = indexX >> 16;
-    effect->reserved[0] = 0;
-    effect->reserved[1] = 0;
+    effect->state[0] = 0;
+    effect->state[1] = 0;
     effect->size = D_auto_80137940[effect->index]->initialSize;
     effect->timer = effect->start = gameGetTick();
     effect->elapsed = 0;

@@ -46,13 +46,6 @@ typedef struct EnvelopeFilter {
     s32 motion;
 } EnvelopeFilter;
 
-typedef struct AudioVoice {
-    AlLink node;
-    AlVoice *owner;
-    AudioSource *filter;
-    u8 reserved10[0xC8];
-    s32 offset;
-} AudioVoice;
 
 typedef struct AudioUpdate {
     struct AudioUpdate *next;
@@ -98,8 +91,6 @@ typedef struct SequenceCursor {
     f32 quartersPerTick;
     s16 ticksPerQuarter;
     s16 status;
-    u8 reserved1C[22];
-    s16 division;
 } SequenceCursor;
 
 typedef struct SequenceMark {

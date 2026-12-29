@@ -2,7 +2,6 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "game/cart_boot.h"
 #include "include_asm.h"
 
@@ -91,27 +90,18 @@ s32 rowSectionForIndex(s32 row, s32 count1, s32 count2, s32 count3, s32 count4, 
 #include "game/score_display.h"
 
 void hudDrawLevelResults(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, s32 arg11) {
-    struct {
-        s32 sp20;
-        s32 sp24;
-        s8 sp28;
-        u8 sp29;
-        u8 reserved2A[6];
-        s8 sp30;
-        u8 reserved31[7];
-        s8 sp38;
-        u8 reserved39[15];
-        s8 sp48;
-        u8 sp49;
-        u8 reserved4A[6];
-        s8 sp50;
-        u8 reserved51[7];
-        s8 sp58;
-        u8 sp59;
-        u8 reserved5A[6];
-        s8 sp60;
-        u8 tail[32];
-    } local;
+    s32 sp20;
+    s32 sp24;
+    s8 sp28;
+    u8 sp29[7];
+    s8 sp30[8];
+    s8 sp38[16];
+    s8 sp48;
+    u8 sp49[7];
+    s8 sp50[8];
+    s8 sp58;
+    u8 sp59[7];
+    s8 sp60;
     s32 temp_fp;
     s32 temp_s0;
     s32 temp_s0_2;
@@ -127,7 +117,7 @@ void hudDrawLevelResults(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
     s32 var_s0_3;
     s32 var_s2;
 
-    temp_fp = rowSectionForIndex(arg0, arg6, arg7, arg5, arg8, &local.sp20, &local.sp24);
+    temp_fp = rowSectionForIndex(arg0, arg6, arg7, arg5, arg8, &sp20, &sp24);
     textSetColor(0xFA, 0x1E, 0x1E, 0xFF);
     hudDrawStatusPanelTitled(0x1C, 0x17, 1, 1);
     hudDrawStatusPanelDetails();
@@ -137,20 +127,20 @@ void hudDrawLevelResults(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
     textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
     tableSelectIndex(4);
     if (arg9 != 0) {
-        passwordFormatForLevel(arg10, (arg6 + arg7) - 1, arg1 + arg5, arg11, (s32) D_80134E64, &local.sp28);
-        formatString(&local.sp38, D_80073C80, &local.sp28);
+        passwordFormatForLevel(arg10, (arg6 + arg7) - 1, arg1 + arg5, arg11, (s32) D_80134E64, &sp28);
+        formatString(&sp38[0], D_80073C80, &sp28);
         textSetPosition(0, 0xBE);
-        textDrawStringCentered(&D_8037A174, &local.sp38, 0, 0x140);
+        textDrawStringCentered(&D_8037A174, &sp38[0], 0, 0x140);
     }
     switch (temp_fp) {
     case 1:
-        if (local.sp20 != 0) {
+        if (sp20 != 0) {
             soundPlayEffectSlot(0x26, 0);
         }
         textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         textSetPosition(0x2E, 0x3A);
         textDrawString((s32 *) &D_8037A174, &D_80073C8C);
-        if (local.sp24 >= 0x10) {
+        if (sp24 >= 0x10) {
             textSetColor(0xFF, 0xFF, 0, 0xFF);
             textSetPosition(0x10C, 0x3A);
             var_a3 = arg1;
@@ -162,7 +152,7 @@ block_12:
     default:
         return;
     case 2:
-        if (local.sp20 != 0) {
+        if (sp20 != 0) {
             soundPlayEffectSlot(0x26, 0);
         }
         textSetColor(0xFF, 0xFF, 0, 0xFF);
@@ -174,7 +164,7 @@ block_12:
         textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         textSetPosition(0x2E, 0x46);
         textDrawString((s32 *) &D_8037A174, &D_80073C94);
-        if (local.sp24 >= 0x10) {
+        if (sp24 >= 0x10) {
             textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
             textSetPosition(0x10C, 0x46);
             var_a3 = arg2;
@@ -183,7 +173,7 @@ block_12:
         }
         break;
     case 3:
-        if (local.sp20 != 0) {
+        if (sp20 != 0) {
             soundPlayEffectSlot(0x26, 0);
         }
         textSetColor(0xFF, 0xFF, 0, 0xFF);
@@ -201,19 +191,19 @@ block_12:
         textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         textSetPosition(0x2E, 0x52);
         textDrawString((s32 *) &D_8037A174, &D_80073C9C);
-        if (local.sp24 >= 0x10) {
-            formatString(&local.sp28, D_80073D14, ((arg4 / 30) % 60) + 0x64);
-            formatString(&local.sp30, D_80073D18, (arg4 / 30) / 60, &local.sp29);
+        if (sp24 >= 0x10) {
+            formatString(&sp28, D_80073D14, ((arg4 / 30) % 60) + 0x64);
+            formatString(&sp30[0], D_80073D18, (arg4 / 30) / 60, &sp29[0]);
             textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
             var_a1 = 0x52;
 block_21:
             textSetPosition(0xEC, var_a1);
-            textDrawDigitAware((void **) &D_8037A174, &local.sp30);
+            textDrawDigitAware((void **) &D_8037A174, &sp30[0]);
             return;
         }
         break;
     case 4:
-        if (local.sp20 != 0) {
+        if (sp20 != 0) {
             soundPlayEffectSlot(0x26, 0);
         }
         textSetColor(0xFF, 0xFF, 0, 0xFF);
@@ -228,32 +218,32 @@ block_21:
         textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         textSetPosition(0x2E, 0x46);
         textDrawString((s32 *) &D_8037A174, &D_80073C94);
-        formatString(&local.sp28, D_80073D14, ((arg4 / 30) % 60) + 0x64);
-        formatString(&local.sp30, D_80073D18, (arg4 / 30) / 60, &local.sp29);
+        formatString(&sp28, D_80073D14, ((arg4 / 30) % 60) + 0x64);
+        formatString(&sp30[0], D_80073D18, (arg4 / 30) / 60, &sp29[0]);
         textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         textSetPosition(0xEC, 0x52);
-        textDrawDigitAware((void **) &D_8037A174, &local.sp30);
+        textDrawDigitAware((void **) &D_8037A174, &sp30[0]);
         textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         textSetPosition(0x2E, 0x52);
         textDrawString((s32 *) &D_8037A174, &D_80073C9C);
         textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         textSetPosition(0x2E, 0x5E);
         textDrawString((s32 *) &D_8037A174, &D_80073D08);
-        if (local.sp24 >= 0x10) {
-            formatString(&local.sp28, D_80073D14, ((arg3 / 30) % 60) + 0x64);
-            formatString(&local.sp30, D_80073D18, (arg3 / 30) / 60, &local.sp29);
+        if (sp24 >= 0x10) {
+            formatString(&sp28, D_80073D14, ((arg3 / 30) % 60) + 0x64);
+            formatString(&sp30[0], D_80073D18, (arg3 / 30) / 60, &sp29[0]);
             textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
             var_a1 = 0x5E;
             goto block_21;
         }
         break;
     case 5:
-        var_s2 = arg1 + ((local.sp24 / 2) * 0xC8);
+        var_s2 = arg1 + ((sp24 / 2) * 0xC8);
         temp_v1 = arg1 + arg5;
         if (temp_v1 < var_s2) {
             var_s2 = temp_v1;
-        } else if (local.sp24 != 0) {
-            if (!(local.sp24 & 1)) {
+        } else if (sp24 != 0) {
+            if (!(sp24 & 1)) {
                 soundPlayEffectSlot(0x1C, 0);
             }
         }
@@ -269,26 +259,26 @@ block_21:
         textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         textSetPosition(0x2E, 0x46);
         textDrawString((s32 *) &D_8037A174, &D_80073C94);
-        formatString(&local.sp58, D_80073D14, ((arg4 / 30) % 60) + 0x64);
-        formatString(&local.sp60, D_80073D18, (arg4 / 30) / 60, &local.sp59);
+        formatString(&sp58, D_80073D14, ((arg4 / 30) % 60) + 0x64);
+        formatString(&sp60, D_80073D18, (arg4 / 30) / 60, &sp59[0]);
         textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         textSetPosition(0xEC, 0x52);
-        textDrawDigitAware((void **) &D_8037A174, &local.sp60);
+        textDrawDigitAware((void **) &D_8037A174, &sp60);
         textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         textSetPosition(0x2E, 0x52);
         textDrawString((s32 *) &D_8037A174, &D_80073C9C);
-        formatString(&local.sp48, D_80073D14, ((arg3 / 30) % 60) + 0x64);
-        formatString(&local.sp50, D_80073D18, (arg3 / 30) / 60, &local.sp49);
+        formatString(&sp48, D_80073D14, ((arg3 / 30) % 60) + 0x64);
+        formatString(&sp50[0], D_80073D18, (arg3 / 30) / 60, &sp49[0]);
         textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         textSetPosition(0xEC, 0x5E);
-        textDrawDigitAware((void **) &D_8037A174, &local.sp50);
+        textDrawDigitAware((void **) &D_8037A174, &sp50[0]);
         textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         textSetPosition(0x2E, 0x5E);
         textDrawString((s32 *) &D_8037A174, &D_80073D08);
-        formatString(&local.sp28, &D_80073D34, arg5 - (var_s2 - arg1));
+        formatString(&sp28, &D_80073D34, arg5 - (var_s2 - arg1));
         textSetColor(0, 0xFF, 0, 0xFF);
         textSetPosition(0x2E, 0x76);
-        textDrawString((s32 *) &D_8037A174, &local.sp28);
+        textDrawString((s32 *) &D_8037A174, &sp28);
         return;
     case 6:
         temp_s0 = arg1 + arg5;
@@ -304,19 +294,19 @@ block_21:
         textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         textSetPosition(0x2E, 0x46);
         textDrawString((s32 *) &D_8037A174, &D_80073C94);
-        formatString(&local.sp48, D_80073D14, ((arg4 / 30) % 60) + 0x64);
-        formatString(&local.sp50, D_80073D18, (arg4 / 30) / 60, &local.sp49);
+        formatString(&sp48, D_80073D14, ((arg4 / 30) % 60) + 0x64);
+        formatString(&sp50[0], D_80073D18, (arg4 / 30) / 60, &sp49[0]);
         textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         textSetPosition(0xEC, 0x52);
-        textDrawDigitAware((void **) &D_8037A174, &local.sp50);
+        textDrawDigitAware((void **) &D_8037A174, &sp50[0]);
         textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         textSetPosition(0x2E, 0x52);
         textDrawString((s32 *) &D_8037A174, &D_80073C9C);
-        formatString(&local.sp48, D_80073D14, ((arg3 / 30) % 60) + 0x64);
-        formatString(&local.sp50, D_80073D18, (arg3 / 30) / 60, &local.sp49);
+        formatString(&sp48, D_80073D14, ((arg3 / 30) % 60) + 0x64);
+        formatString(&sp50[0], D_80073D18, (arg3 / 30) / 60, &sp49[0]);
         textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         textSetPosition(0xEC, 0x5E);
-        textDrawDigitAware((void **) &D_8037A174, &local.sp50);
+        textDrawDigitAware((void **) &D_8037A174, &sp50[0]);
         textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         textSetPosition(0x2E, 0x5E);
         textDrawString((s32 *) &D_8037A174, &D_80073D08);
@@ -326,12 +316,12 @@ block_21:
         textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         textSetPosition(0x10C, 0x6A);
         textDrawNumberDigits((void **) &D_8037A174, (s64)(((u64)(u32)((arg6 >> 0x1F)) << 32) | (u32)(arg6)));
-        var_s0 = local.sp24 / 6;
+        var_s0 = sp24 / 6;
         if (arg6 < var_s0) {
             var_a0 = arg6;
-        } else if (local.sp24 != 0) {
+        } else if (sp24 != 0) {
             var_a0 = var_s0;
-            if (local.sp24 == (var_s0 * 6)) {
+            if (sp24 == (var_s0 * 6)) {
                 soundPlayEffectSlot(1, 0);
                 var_a0 = var_s0;
             }
@@ -356,19 +346,19 @@ block_54:
         textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         textSetPosition(0x2E, 0x46);
         textDrawString((s32 *) &D_8037A174, &D_80073C94);
-        formatString(&local.sp48, D_80073D14, ((arg4 / 30) % 60) + 0x64);
-        formatString(&local.sp50, D_80073D18, (arg4 / 30) / 60, &local.sp49);
+        formatString(&sp48, D_80073D14, ((arg4 / 30) % 60) + 0x64);
+        formatString(&sp50[0], D_80073D18, (arg4 / 30) / 60, &sp49[0]);
         textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         textSetPosition(0xEC, 0x52);
-        textDrawDigitAware((void **) &D_8037A174, &local.sp50);
+        textDrawDigitAware((void **) &D_8037A174, &sp50[0]);
         textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         textSetPosition(0x2E, 0x52);
         textDrawString((s32 *) &D_8037A174, &D_80073C9C);
-        formatString(&local.sp48, D_80073D14, ((arg3 / 30) % 60) + 0x64);
-        formatString(&local.sp50, D_80073D18, (arg3 / 30) / 60, &local.sp49);
+        formatString(&sp48, D_80073D14, ((arg3 / 30) % 60) + 0x64);
+        formatString(&sp50[0], D_80073D18, (arg3 / 30) / 60, &sp49[0]);
         textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         textSetPosition(0xEC, 0x5E);
-        textDrawDigitAware((void **) &D_8037A174, &local.sp50);
+        textDrawDigitAware((void **) &D_8037A174, &sp50[0]);
         textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         textSetPosition(0x2E, 0x5E);
         textDrawString((s32 *) &D_8037A174, &D_80073D08);
@@ -384,10 +374,10 @@ block_54:
             textSetPosition(0x2E, 0x6A);
             textDrawString((s32 *) &D_8037A174, &D_80073CDC);
         }
-        var_s0_2 = local.sp24 / 40;
+        var_s0_2 = sp24 / 40;
         if (arg7 < var_s0_2) {
             var_s0_2 = arg7;
-        } else if ((local.sp24 != 0) && (local.sp24 == (var_s0_2 * 0x28))) {
+        } else if ((sp24 != 0) && (sp24 == (var_s0_2 * 0x28))) {
             soundPlayEffectSlot(3, 0);
         }
         var_a0 = arg6 + var_s0_2;
@@ -406,19 +396,19 @@ block_54:
         textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         textSetPosition(0x2E, 0x46);
         textDrawString((s32 *) &D_8037A174, &D_80073C94);
-        formatString(&local.sp48, D_80073D14, ((arg4 / 30) % 60) + 0x64);
-        formatString(&local.sp50, D_80073D18, (arg4 / 30) / 60, &local.sp49);
+        formatString(&sp48, D_80073D14, ((arg4 / 30) % 60) + 0x64);
+        formatString(&sp50[0], D_80073D18, (arg4 / 30) / 60, &sp49[0]);
         textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         textSetPosition(0xEC, 0x52);
-        textDrawDigitAware((void **) &D_8037A174, &local.sp50);
+        textDrawDigitAware((void **) &D_8037A174, &sp50[0]);
         textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         textSetPosition(0x2E, 0x52);
         textDrawString((s32 *) &D_8037A174, &D_80073C9C);
-        formatString(&local.sp48, D_80073D14, ((arg3 / 30) % 60) + 0x64);
-        formatString(&local.sp50, D_80073D18, (arg3 / 30) / 60, &local.sp49);
+        formatString(&sp48, D_80073D14, ((arg3 / 30) % 60) + 0x64);
+        formatString(&sp50[0], D_80073D18, (arg3 / 30) / 60, &sp49[0]);
         textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         textSetPosition(0xEC, 0x5E);
-        textDrawDigitAware((void **) &D_8037A174, &local.sp50);
+        textDrawDigitAware((void **) &D_8037A174, &sp50[0]);
         textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         textSetPosition(0x2E, 0x5E);
         textDrawString((s32 *) &D_8037A174, &D_80073D08);
@@ -434,10 +424,10 @@ block_54:
             textSetPosition(0x2E, 0x6A);
             textDrawString((s32 *) &D_8037A174, &D_80073CF8);
         }
-        var_s0_3 = local.sp24 / 40;
+        var_s0_3 = sp24 / 40;
         if (arg8 < var_s0_3) {
             var_s0_3 = arg8;
-        } else if ((local.sp24 != 0) && (local.sp24 == (var_s0_3 * 0x28))) {
+        } else if ((sp24 != 0) && (sp24 == (var_s0_3 * 0x28))) {
             soundPlayEffectSlot(0xD, 0);
         }
         var_a0 = (arg6 + arg7) - var_s0_3;
@@ -456,19 +446,19 @@ block_54:
         textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         textSetPosition(0x2E, 0x46);
         textDrawString((s32 *) &D_8037A174, &D_80073C94);
-        formatString(&local.sp48, D_80073D14, ((arg4 / 30) % 60) + 0x64);
-        formatString(&local.sp50, D_80073D18, (arg4 / 30) / 60, &local.sp49);
+        formatString(&sp48, D_80073D14, ((arg4 / 30) % 60) + 0x64);
+        formatString(&sp50[0], D_80073D18, (arg4 / 30) / 60, &sp49[0]);
         textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         textSetPosition(0xEC, 0x52);
-        textDrawDigitAware((void **) &D_8037A174, &local.sp50);
+        textDrawDigitAware((void **) &D_8037A174, &sp50[0]);
         textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         textSetPosition(0x2E, 0x52);
         textDrawString((s32 *) &D_8037A174, &D_80073C9C);
-        formatString(&local.sp48, D_80073D14, ((arg3 / 30) % 60) + 0x64);
-        formatString(&local.sp50, D_80073D18, (arg3 / 30) / 60, &local.sp49);
+        formatString(&sp48, D_80073D14, ((arg3 / 30) % 60) + 0x64);
+        formatString(&sp50[0], D_80073D18, (arg3 / 30) / 60, &sp49[0]);
         textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         textSetPosition(0xEC, 0x5E);
-        textDrawDigitAware((void **) &D_8037A174, &local.sp50);
+        textDrawDigitAware((void **) &D_8037A174, &sp50[0]);
         textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
         textSetPosition(0x2E, 0x5E);
         textDrawString((s32 *) &D_8037A174, &D_80073D08);

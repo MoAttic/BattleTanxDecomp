@@ -2,7 +2,6 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "shared/bt_externs.h"
 #include "span_1000/code_8008f4ec.h"
 #include "shared/bt_span_1000_code_8008011c.h"
@@ -89,31 +88,17 @@ s32 spatialQueryBox(AreaBox *, s32, s32 *, s32 *);
 #include "game/contact_data.h"
 
 void effectKind06Update(QueryObject *arg0, s32 *arg1) {
-    struct {
-        f32 sp38;
-        f32 sp3C;
-        u8 reserved40[24];
-        s32 sp58;
-        u8 reserved5C[4];
-        s32 sp60;
-        s32 sp64;
-        s32 sp68;
-        s32 sp6C;
-        s32 sp70;
-        u8 reserved74[28];
-        s32 sp90;
-        s32 sp94;
-        s32 sp98;
-        s32 sp9C;
-        f32 spA0;
-        f32 spA4;
-        s32 spA8;
-        s32 spAC;
-        s32 spB0;
-        u8 reservedB4[4];
-        s32 spB8;
-        u8 tail[32];
-    } local;
+    HitReport edgeReport;
+    s32 edgeReply[4];
+    s32 reply[4];
+    f32 sp38[2];
+    s32 sp58;
+    s32 sp6C;
+    f32 spA0[2];
+    s32 spA8;
+    s32 spAC;
+    s32 spB0;
+    s32 spB8;
     f32 spC0[4][4];
     struct { u32 object; f32 z, y, x, angle, facing; } hit;
     AreaBox sp40;
@@ -146,21 +131,21 @@ void effectKind06Update(QueryObject *arg0, s32 *arg1) {
     temp_v0 = (*(u16 *)((u8 *)(arg0) + 0x18)) + 0x800;
     (*(u16 *)((u8 *)(arg0) + 0x18)) = temp_v0;
     temp_f20 = angleSin(temp_v0 & 0xFFFF) * (f32) (*(s16 *)((u8 *)(arg0) + 0x28));
-    local.sp3C = (*(f32 *)((u8 *)(arg0) + 0x10)) + (temp_f20 * angleSin((u32) (*(u16 *)((u8 *)(arg0) + 0x16))));
+    sp38[1] = (*(f32 *)((u8 *)(arg0) + 0x10)) + (temp_f20 * angleSin((u32) (*(u16 *)((u8 *)(arg0) + 0x16))));
     var_s0 = 0;
     var_s1 = 0;
-    local.sp38 = (*(f32 *)((u8 *)(arg0) + 0xC)) + (temp_f20 * angleCos((u32) (*(u16 *)((u8 *)(arg0) + 0x16))));
-    if (spatialRayCast(arg0 + 0xC, &local.sp38, 8, &hit.object, -1) != 0) {
+    sp38[0] = (*(f32 *)((u8 *)(arg0) + 0xC)) + (temp_f20 * angleCos((u32) (*(u16 *)((u8 *)(arg0) + 0x16))));
+    if (spatialRayCast(arg0 + 0xC, &sp38[0], 8, &hit.object, -1) != 0) {
         if (hit.object >= 4U) {
-            local.sp60 = (*(s32 *)((u8 *)(&D_auto_80074C10) + 0));
-            local.sp64 = (*(s32 *)((u8 *)(&D_auto_80074C10) + 4));
-            local.sp68 = (*(s32 *)((u8 *)(&D_auto_80074C10) + 8));
-            local.sp6C = (*(s32 *)((u8 *)(&D_auto_80074C10) + 0xC));
+            reply[0] = (*(s32 *)((u8 *)(&D_auto_80074C10) + 0));
+            reply[1] = (*(s32 *)((u8 *)(&D_auto_80074C10) + 4));
+            reply[2] = (*(s32 *)((u8 *)(&D_auto_80074C10) + 8));
+            sp6C = (*(s32 *)((u8 *)(&D_auto_80074C10) + 0xC));
             temp_v1 = (*(s32 *)((u8 *)(hit.object) + 8));
             if (D_802C3804[temp_v1].callback != NULL) {
-                D_802C3804[temp_v1].callback((QueryResult *) hit.object, arg0, 0, &sp40, &local.sp60);
+                D_802C3804[temp_v1].callback((QueryResult *) hit.object, arg0, 0, &sp40, reply);
             }
-            if (local.sp60 == 0) {
+            if (reply[0] == 0) {
                 goto block_5;
             }
         } else {
@@ -191,19 +176,19 @@ block_5:
                 var_v0_3 = temp_a0 + 0x400;
             }
             (*(u16 *)((u8 *)(arg0) + 0x16)) = var_v0_3;
-            local.sp3C = (*(f32 *)((u8 *)(arg0) + 0x10)) + (temp_f20 * angleSin(var_v0_3 & 0xFFFF));
-            local.sp38 = (*(f32 *)((u8 *)(arg0) + 0xC)) + (temp_f20 * angleCos((u32) (*(u16 *)((u8 *)(arg0) + 0x16))));
-            if (spatialRayCast(&arg0->prefix[0xC], &local.sp38, 8, &hit.object, -1) != 0) {
+            sp38[1] = (*(f32 *)((u8 *)(arg0) + 0x10)) + (temp_f20 * angleSin(var_v0_3 & 0xFFFF));
+            sp38[0] = (*(f32 *)((u8 *)(arg0) + 0xC)) + (temp_f20 * angleCos((u32) (*(u16 *)((u8 *)(arg0) + 0x16))));
+            if (spatialRayCast(&arg0->prefix[0xC], &sp38[0], 8, &hit.object, -1) != 0) {
                 if (hit.object >= 4U) {
-                    local.sp90 = (*(s32 *)((u8 *)(&D_auto_80074C10) + 0));
-                    local.sp94 = (*(s32 *)((u8 *)(&D_auto_80074C10) + 4));
-                    local.sp98 = (*(s32 *)((u8 *)(&D_auto_80074C10) + 8));
-                    local.sp9C = (*(s32 *)((u8 *)(&D_auto_80074C10) + 0xC));
+                    edgeReply[0] = (*(s32 *)((u8 *)(&D_auto_80074C10) + 0));
+                    edgeReply[1] = (*(s32 *)((u8 *)(&D_auto_80074C10) + 4));
+                    edgeReply[2] = (*(s32 *)((u8 *)(&D_auto_80074C10) + 8));
+                    edgeReply[3] = (*(s32 *)((u8 *)(&D_auto_80074C10) + 0xC));
                     temp_v1_3 = (*(s32 *)((u8 *)(hit.object) + 8));
                     if (D_802C3804[temp_v1_3].callback != NULL) {
-                        D_802C3804[temp_v1_3].callback((QueryResult *) hit.object, arg0, 0, &local.sp70, &local.sp90);
+                        D_802C3804[temp_v1_3].callback((QueryResult *) hit.object, arg0, 0, &edgeReport, edgeReply);
                     }
-                    if (local.sp90 == 0) {
+                    if (edgeReply[0] == 0) {
                         goto block_23;
                     }
                 } else {
@@ -220,26 +205,26 @@ block_23:
     }
     if ((u16) (*(u16 *)((u8 *)(arg0) + 0x18)) >= 0x4000U) {
         areaBoxInit(&sp40, (s32) (*(f32 *)((u8 *)(arg0) + 0x10)), (s32) (*(f32 *)((u8 *)(arg0) + 0xC)), -0x14, 0x14, 0, (s32) (*(s16 *)((u8 *)(arg0) + 0x28)), (u16) (s32) (*(u16 *)((u8 *)(arg0) + 0x16)));
-        spatialQueryBox(&sp40, 0x200, &local.sp58, &local.spB8);
-        local.spA8 = 1;
-        local.spAC = -1;
-        local.spA4 = (*(f32 *)((u8 *)(arg0) + 0x10));
-        local.spA0 = (*(f32 *)((u8 *)(arg0) + 0xC));
+        spatialQueryBox(&sp40, 0x200, &sp58, &spB8);
+        spA8 = 1;
+        spAC = -1;
+        spA0[1] = (*(f32 *)((u8 *)(arg0) + 0x10));
+        spA0[0] = (*(f32 *)((u8 *)(arg0) + 0xC));
         var_s1_2 = 0;
-        local.spB0 = (s32) (*(s16 *)((u8 *)(arg0) + 0x28));
-        if (local.spB8 > 0) {
+        spB0 = (s32) (*(s16 *)((u8 *)(arg0) + 0x28));
+        if (spB8 > 0) {
             var_s0_2 = &hit.object;
             do {
                 temp_v1_4 = (*(u32 *)((u8 *)(var_s0_2) + 0x38));
                 if (temp_v1_4 >= 4U) {
                     temp_v0_2 = (*(s32 *)((u8 *)(temp_v1_4) + 8));
                     if (D_802C3804[temp_v0_2].callback != NULL) {
-                        D_802C3804[temp_v0_2].callback((QueryResult *) (*(u32 *)((u8 *)(var_s0_2) + 0x38)), arg0, 7, &local.spA0, NULL);
+                        D_802C3804[temp_v0_2].callback((QueryResult *) (*(u32 *)((u8 *)(var_s0_2) + 0x38)), arg0, 7, &spA0[0], NULL);
                     }
                 }
                 var_s1_2 += 1;
                 var_s0_2 += 4;
-            } while (var_s1_2 < local.spB8);
+            } while (var_s1_2 < spB8);
         }
         var_a0_2 = 8;
         if ((*(u8 *)((u8 *)(arg0) + 0x2D)) & 1) {

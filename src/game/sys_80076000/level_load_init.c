@@ -51,25 +51,14 @@ s32 effectSpawnKind1F(s32, s32, s16);
 s32 effectSpawnKind1C(s32, u16, s32, s32, s32, s32);
 
 void sceneSpawnStageEffects(void *arg0, s32 arg1, s32 arg2) {
-    struct {
-        s32 sp28;
-        s32 sp2C;
-        u8 sp30;
-        u8 reserved31[1187];
-        u8 sp4D4;
-        u8 reserved4D5[11];
-        s32 sp4E0;
-        s32 sp4E4;
-        s32 sp4E8;
-        s32 sp4EC;
-        u8 reserved4F0[4];
-        void * sp4F4;
-        u8 reserved4F8[4];
-        s32 sp4FC;
-        u8 reserved500[4];
-        void * sp504;
-        u8 tail[32];
-    } local;
+    s32 sp4E8[2];
+    s32 sp4E0[2];
+    s32 sp28[2];
+    u8 sp30[1188];
+    u8 sp4D4[12];
+    void *sp4F4;
+    s32 sp4FC;
+    void *sp504;
     u8 *var_v0;
     s32 temp_a0;
     s32 temp_a0_2;
@@ -106,26 +95,26 @@ void sceneSpawnStageEffects(void *arg0, s32 arg1, s32 arg2) {
 
     var_s5 = 0;
     var_fp = 0;
-    local.sp4F4 = arg0;
-    local.sp4FC = arg2;
+    sp4F4 = arg0;
+    sp4FC = arg2;
     stringBuffer802D5BA0Clear();
     var_s4 = 0x63;
-    var_v0 = &local.sp4D4;
+    var_v0 = &sp4D4[0];
     do {
         (*(s32 *)((u8 *)(var_v0) + 8)) = 0x17;
         var_s4 -= 1;
         var_v0 -= 0xC;
     } while (var_s4 >= 0);
-    temp_v1 = (*(s32 *)((u8 *)(local.sp4F4) + 0)) + (arg1 * 0x2E0);
-    local.sp504 = temp_v1;
+    temp_v1 = (*(s32 *)((u8 *)(sp4F4) + 0)) + (arg1 * 0x2E0);
+    sp504 = temp_v1;
     temp_a0 = (*(s32 *)((u8 *)(temp_v1) + 0x280));
     if (temp_a0 >= 0) {
-        temp_s7 = (*(s32 *)((u8 *)(local.sp4F4) + 4)) + (temp_a0 * 0x14);
+        temp_s7 = (*(s32 *)((u8 *)(sp4F4) + 4)) + (temp_a0 * 0x14);
         var_s4_2 = 0;
         if ((s32) (*(u16 *)((u8 *)(temp_s7) + 0)) > 0) {
             var_s6 = 0;
             do {
-                temp_s0 = (*(s32 *)((u8 *)(local.sp4F4) + 8)) + (((*(u16 *)((u8 *)(temp_s7) + 2)) + var_s4_2) * 0x1C);
+                temp_s0 = (*(s32 *)((u8 *)(sp4F4) + 8)) + (((*(u16 *)((u8 *)(temp_s7) + 2)) + var_s4_2) * 0x1C);
                 if ((!((*(u8 *)((u8 *)(temp_s0) + 0)) & 0x10) || (gameStateModeIs3To6() != 0)) && (!((*(u8 *)((u8 *)(temp_s0) + 0)) & 0x40) || (gameStateModeIs3To6() == 0))) {
                     temp_v0 = (*(s32 *)((u8 *)(temp_s0) + 8));
                     switch (temp_v0) {
@@ -133,11 +122,11 @@ void sceneSpawnStageEffects(void *arg0, s32 arg1, s32 arg2) {
                         temp_v0_2 = (*(u8 *)((u8 *)(temp_s0) + 2));
                         temp_v1_2 = (*(u16 *)((u8 *)(temp_s0) + 4));
                         temp_a1 = temp_v0_2 >> 4;
-                        temp_a2 = (temp_a1 * 4) + local.sp4FC;
+                        temp_a2 = (temp_a1 * 4) + sp4FC;
                         temp_a0_2 = (*(s32 *)((u8 *)(temp_a2) + 0x370));
                         if (temp_a0_2 != 5) {
                             (*(s32 *)((u8 *)(temp_a2) + 0x370)) = (s32) (temp_a0_2 + 1);
-                            temp_v0_3 = local.sp4FC + ((temp_a1 * 0x78) + 0x380) + (temp_a0_2 * 0x18);
+                            temp_v0_3 = sp4FC + ((temp_a1 * 0x78) + 0x380) + (temp_a0_2 * 0x18);
                             (*(s32 *)((u8 *)(temp_v0_3) + 0)) = (s32) (*(s32 *)((u8 *)(temp_s0) + 0xC));
                             (*(s32 *)((u8 *)(temp_v0_3) + 4)) = (s32) (*(s32 *)((u8 *)(temp_s0) + 0x10));
                             (*(s32 *)((u8 *)(temp_v0_3) + 0xC)) = (s32) (temp_v0_2 & 0xF);
@@ -161,42 +150,42 @@ block_16:
 block_17:
                                 if ((*(u8 *)((u8 *)(temp_s0) + 2)) == 0x16) {
                                     if (var_s5 < 0x64) {
-                                        temp_v0_4 = &local.sp30 + var_s6;
+                                        temp_v0_4 = &sp30[0] + var_s6;
                                         (*(s32 *)((u8 *)(temp_v0_4) + 4)) = (s32) (*(s32 *)((u8 *)(temp_s0) + 0xC));
                                         var_s6 += 0xC;
                                         var_s5 += 1;
                                         (*(s32 *)((u8 *)(temp_v0_4) + 0)) = (s32) (*(s32 *)((u8 *)(temp_s0) + 0x10));
                                     }
                                 } else {
-                                    local.sp2C = (*(s32 *)((u8 *)(temp_s0) + 0xC));
-                                    local.sp28 = (*(s32 *)((u8 *)(temp_s0) + 0x10));
+                                    sp28[1] = (*(s32 *)((u8 *)(temp_s0) + 0xC));
+                                    sp28[0] = (*(s32 *)((u8 *)(temp_s0) + 0x10));
                                     temp_s0_2 = (*(u8 *)((u8 *)(temp_s0) + 2));
                                     var_a1 = effectKindRandomize(temp_s0_2);
-                                pickupEffectSpawn(&local.sp28, var_a1, 0, -1);
+                                pickupEffectSpawn(sp28[0], var_a1, 0, -1);
                                 }
                             }
                         }
                         break;
                     case 23:
                         if (gameModeGet() == 1) {
-                            local.sp4E4 = (*(s32 *)((u8 *)(temp_s0) + 0xC));
-                            local.sp4E0 = (*(s32 *)((u8 *)(temp_s0) + 0x10));
-                            effectSpawnKind1DMarker((PointZX *) &local.sp4E0, -1);
+                            sp4E0[1] = (*(s32 *)((u8 *)(temp_s0) + 0xC));
+                            sp4E0[0] = (*(s32 *)((u8 *)(temp_s0) + 0x10));
+                            effectSpawnKind1DMarker((PointZX *) sp4E0[0], -1);
                         }
                         break;
                     case 22:
                         if (!((*(u16 *)((u8 *)(temp_s0) + 4)) & 1) || ((gameStateModeIsInGroup() != 0) && (D_80134E67 != 0))) {
                             temp_s1 = D_801260A4[((u16) (*(u16 *)((u8 *)(temp_s0) + 4)) >> 1) & 3];
                             if ((s32) temp_s1 < playerGetCount()) {
-                                local.sp4EC = (*(s32 *)((u8 *)(temp_s0) + 0xC));
-                                local.sp4E8 = (*(s32 *)((u8 *)(temp_s0) + 0x10));
+                                sp4E8[1] = (*(s32 *)((u8 *)(temp_s0) + 0xC));
+                                sp4E8[0] = (*(s32 *)((u8 *)(temp_s0) + 0x10));
                                 temp_s2 = (*(s32 *)((u8 *)(((temp_s1 * 4) + gameGetCurrentState())) + 0x1D4));
                                 temp_s3 = ((u16) (*(u16 *)((u8 *)(temp_s0) + 4)) >> 3) & 3;
                                 var_v1 = 0;
                                 if (gameStateModeIs3To6() == 0) {
                                     var_v1 = (*(u8 *)((u8 *)(temp_s0) + 5)) & 1;
                                 }
-                                effectSpawnKind1B(temp_s2 & 0xFF, (s32) temp_s1, temp_s3, (*(u16 *)((u8 *)(temp_s0) + 0x14)), (PointZX *) &local.sp4E8, (PointZX *) &local.sp4E8, 0, var_v1, 0);
+                                effectSpawnKind1B(temp_s2 & 0xFF, (s32) temp_s1, temp_s3, (*(u16 *)((u8 *)(temp_s0) + 0x14)), (PointZX *) sp4E8[0], (PointZX *) sp4E8[0], 0, var_v1, 0);
                             }
                         }
                         break;
@@ -217,7 +206,7 @@ block_17:
         }
         var_s4_3 = 0;
         if (gameStateModeIs3To6() == 0) {
-            var_v1_2 = local.sp504;
+            var_v1_2 = sp504;
             do {
                 var_s4_3 += 1;
                 var_fp += (*(s32 *)((u8 *)(var_v1_2) + 0x284));
@@ -225,21 +214,21 @@ block_17:
             } while (var_s4_3 < 0x16);
             var_s4_4 = 0;
             if (var_s5 >= var_fp) {
-                var_s2 = local.sp504;
+                var_s2 = sp504;
                 do {
                     var_s1 = 0;
                     if ((*(s32 *)((u8 *)(var_s2) + 0x284)) > 0) {
                         do {
 loop_55:
-                            temp_v1_4 = &local.sp30 + ((randomNext() % (u32) var_s5) * 0xC);
+                            temp_v1_4 = &sp30[0] + ((randomNext() % (u32) var_s5) * 0xC);
                             if ((*(s32 *)((u8 *)(temp_v1_4) + 8)) != 0x17) {
                                 goto loop_55;
                             }
-                            local.sp2C = (*(s32 *)((u8 *)(temp_v1_4) + 4));
-                            local.sp28 = (*(s32 *)((u8 *)(temp_v1_4) + 0));
+                            sp28[1] = (*(s32 *)((u8 *)(temp_v1_4) + 4));
+                            sp28[0] = (*(s32 *)((u8 *)(temp_v1_4) + 0));
                             (*(s32 *)((u8 *)(temp_v1_4) + 8)) = var_s4_4;
                             var_a1_2 = effectKindRandomize(var_s4_4);
-                            pickupEffectSpawn(&local.sp28, (u8) var_a1_2, 0, -1);
+                            pickupEffectSpawn(sp28[0], (u8) var_a1_2, 0, -1);
                             var_s1 += 1;
                         } while (var_s1 < (*(s32 *)((u8 *)(var_s2) + 0x284)));
                     }
@@ -260,44 +249,25 @@ s32 videoSetFadeColor(u8, u8, u8);
 
 s32 levelLoadAndInit(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3, u32 arg4, void *arg5, u32 arg6, s32 arg7) {
     f32 sp28[16];
-    struct {
-        f32 sp68;
-        u8 reserved6C[4];
-        f32 sp70;
-        f32 sp74;
-        u8 reserved78[4];
-        f32 sp7C;
-        f32 sp80;
-        u8 reserved84[4];
-        f32 sp88;
-        f32 sp8C;
-        u8 reserved90[4];
-        f32 sp94;
-        u8 sp98;
-        u8 reserved99[47];
-        u8 spC8;
-        u8 reservedC9[31];
-        u8 spE8;
-        u8 spE9;
-        u8 spEA;
-        u8 reservedEB[9];
-        s32 spF4;
-        u8 reservedF8[4];
-        void * spFC;
-        u8 reserved100[4];
-        s32 sp104;
-        u8 reserved108[4];
-        s32 sp10C;
-        u8 reserved110[4];
-        s32 sp114;
-        u8 reserved118[4];
-        StageRecord * sp11C;
-        u8 reserved120[4];
-        void * sp124;
-        u8 reserved128[60];
-        s32 sp164;
-        u8 tail[32];
-    } local;
+    f32 sp68[4];
+    f32 sp7C;
+    f32 sp80;
+    f32 sp88;
+    f32 sp8C;
+    f32 sp94;
+    u8 sp98[48];
+    u8 spC8[32];
+    u8 spE8;
+    u8 spE9;
+    u8 spEA[10];
+    s32 spF4;
+    void *spFC;
+    s32 sp104;
+    s32 sp10C;
+    s32 sp114;
+    StageRecord *sp11C;
+    void *sp124;
+    s32 sp164;
     s32 *var_a2_6;
     s32 *var_s0;
     s32 *var_s2;
@@ -424,21 +394,21 @@ s32 levelLoadAndInit(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3, u32 arg4, void *arg
     void *var_v1_4;
     void *var_v1_5;
 
-    local.spF4 = arg0;
-    local.sp11C = gameGetCurrentState();
+    spF4 = arg0;
+    sp11C = gameGetCurrentState();
     osGetTime();
     D_80135820 = 0;
-    temp_v0 = local.spF4 * 3;
-    D_auto_80125C30 = *(f32 *)((u8 *)&D_auto_8012596C + (local.spF4 * 4));
-    local.sp114 = 0;
+    temp_v0 = spF4 * 3;
+    D_auto_80125C30 = *(f32 *)((u8 *)&D_auto_8012596C + (spF4 * 4));
+    sp114 = 0;
     videoSetFadeColor(*(u8 *)((u8 *)&D_auto_801259DC + temp_v0), *(u8 *)((u8 *)&D_auto_801259DD + temp_v0), *(u8 *)((u8 *)&D_auto_801259DE + temp_v0));
     if (arg6 > 0x1143BU) {
         bzero(arg5, 0x1143C);
         temp_v1 = arg5 + 0x2C;
         (*(void **)((u8 *)(arg5) + 0x28)) = temp_v1;
-        temp_s0 = local.spF4 * 4;
+        temp_s0 = spF4 * 4;
         temp_a0 = ((u8 **)&D_80125A68)[temp_s0];
-        local.spFC = temp_v1;
+        spFC = temp_v1;
         cartDmaRead(temp_a0, arg1, ((((u8 **)&D_auto_80125A6C)[temp_s0] - temp_a0) + 7) & ~7);
         var_v0 = -1;
         if (arithDecompressBlock(((u8 **)&D_auto_80125A6C)[temp_s0] - ((u8 **)&D_80125A68)[temp_s0], arg1, arg4, arg3) >= 0) {
@@ -453,9 +423,9 @@ s32 levelLoadAndInit(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3, u32 arg4, void *arg
             (*(u8 **)((u8 *)(arg5) + 0x1C)) = &arg3[(*(s32 *)((u8 *)(arg3) + 0x1C))];
             (*(u32 *)((u8 *)(arg5) + 0x20)) = (u32) ((u32) ((*(s32 *)((u8 *)(arg3) + 0x20)) - (*(s32 *)((u8 *)(arg3) + 0x1C))) >> 4);
             if (gameStateModeIs3To6() != 0) {
-                if (local.spF4 != 0xC) {
+                if (spF4 != 0xC) {
                     var_a0 = 1;
-                    if (local.spF4 >= 0xD) {
+                    if (spF4 >= 0xD) {
 
                     }
                 } else {
@@ -475,12 +445,12 @@ block_7:
             var_v0 = -1;
             if (temp_v0_2 >= 0) {
                 osGetTime();
-                temp_v1_2 = ((*(s32 *)((u8 *)((*(u8 **)((u8 *)(arg5) + 0))) + 0x27C)) * 0x18) + ((temp_v0_2 * 0x58) + 0x63C) + ((*(s32 *)((u8 *)(local.spFC) + 4)) * 0xC) + ((*(s32 *)((u8 *)(local.spFC) + 0xE18)) * 4) + ((*(s32 *)((u8 *)(local.spFC) + 0x1020)) * 4) + ((*(s32 *)((u8 *)(local.spFC) + 0x22E8)) * 0xC) + (*(s32 *)((u8 *)(local.spFC) + 0xA370)) + (*(s32 *)((u8 *)(local.spFC) + 0x113FC)) + 0x40;
-                local.sp104 = temp_v1_2;
+                temp_v1_2 = ((*(s32 *)((u8 *)((*(u8 **)((u8 *)(arg5) + 0))) + 0x27C)) * 0x18) + ((temp_v0_2 * 0x58) + 0x63C) + ((*(s32 *)((u8 *)(spFC) + 4)) * 0xC) + ((*(s32 *)((u8 *)(spFC) + 0xE18)) * 4) + ((*(s32 *)((u8 *)(spFC) + 0x1020)) * 4) + ((*(s32 *)((u8 *)(spFC) + 0x22E8)) * 0xC) + (*(s32 *)((u8 *)(spFC) + 0xA370)) + (*(s32 *)((u8 *)(spFC) + 0x113FC)) + 0x40;
+                sp104 = temp_v1_2;
                 if (arg2 < temp_v1_2) {
                     goto block_10;
                 }
-                bzero(arg1, local.sp104);
+                bzero(arg1, sp104);
                 temp_v0_3 = (*(u8 **)((u8 *)(arg5) + 0));
                 (*(s32 *)((u8 *)(arg1) + 0)) = (s32) (*(s32 *)((u8 *)(temp_v0_3) + 0));
                 (*(s32 *)((u8 *)(arg1) + 4)) = (s32) (*(s32 *)((u8 *)(temp_v0_3) + 4));
@@ -558,31 +528,31 @@ block_7:
                 (*(s32 *)((u8 *)(arg1) + 0x568)) = temp_v1_4;
                 temp_v1_5 = (temp_v1_4 + (temp_v0_2 * 0x58) + 7) & ~7;
                 (*(s32 *)((u8 *)(arg1) + 0x570)) = temp_v1_5;
-                temp_v1_6 = (temp_v1_5 + ((*(s32 *)((u8 *)(local.spFC) + 4)) * 0xC) + 7) & ~7;
+                temp_v1_6 = (temp_v1_5 + ((*(s32 *)((u8 *)(spFC) + 4)) * 0xC) + 7) & ~7;
                 (*(s32 *)((u8 *)(arg1) + 0x56C)) = temp_v1_6;
-                temp_v1_7 = (temp_v1_6 + ((*(s32 *)((u8 *)(local.spFC) + 0xE18)) * 4) + 7) & ~7;
+                temp_v1_7 = (temp_v1_6 + ((*(s32 *)((u8 *)(spFC) + 0xE18)) * 4) + 7) & ~7;
                 (*(s32 *)((u8 *)(arg1) + 0x574)) = temp_v1_7;
-                temp_v1_8 = (temp_v1_7 + ((*(s32 *)((u8 *)(local.spFC) + 0x1020)) * 4) + 7) & ~7;
+                temp_v1_8 = (temp_v1_7 + ((*(s32 *)((u8 *)(spFC) + 0x1020)) * 4) + 7) & ~7;
                 (*(s32 *)((u8 *)(arg1) + 0x578)) = temp_v1_8;
                 var_fp = 0;
-                temp_v1_9 = (temp_v1_8 + ((*(s32 *)((u8 *)(local.spFC) + 0x22E8)) * 0xC) + 7) & ~7;
+                temp_v1_9 = (temp_v1_8 + ((*(s32 *)((u8 *)(spFC) + 0x22E8)) * 0xC) + 7) & ~7;
                 (*(s32 *)((u8 *)(arg1) + 0x57C)) = temp_v1_9;
                 var_a0_2 = &D_auto_802D5A30;
-                (*(s32 *)((u8 *)(arg1) + 0x580)) = (s32) ((temp_v1_9 + (*(s32 *)((u8 *)(local.spFC) + 0xA370)) + 7) & ~7);
+                (*(s32 *)((u8 *)(arg1) + 0x580)) = (s32) ((temp_v1_9 + (*(s32 *)((u8 *)(spFC) + 0xA370)) + 7) & ~7);
                 do {
                     if (*var_a0_2 != -1) {
-                        *var_a0_2 = (s16) (*(s32 *)((u8 *)((local.spFC + ((var_fp + (*(s32 *)((u8 *)((*(u8 **)((u8 *)(arg5) + 0))) + 0x2DC))) * 8))) + 8));
+                        *var_a0_2 = (s16) (*(s32 *)((u8 *)((spFC + ((var_fp + (*(s32 *)((u8 *)((*(u8 **)((u8 *)(arg5) + 0))) + 0x2DC))) * 8))) + 8));
                     }
                     var_fp += 1;
                     var_a0_2 += 2;
                 } while (var_fp < 0xB6);
                 var_fp_2 = 0;
-                var_a2_5 = local.spFC;
+                var_a2_5 = spFC;
                 do {
                     if ((*(s32 *)((u8 *)(var_a2_5) + 0xE20)) != 0) {
                         temp_v1_10 = (*(u8 **)((u8 *)(arg5) + 0x10)) + (var_fp_2 * 4);
                         *(u8 *)(((*(s32 *)((u8 *)(var_a2_5) + 0xE1C)) * 4) + (*(s32 *)((u8 *)(arg1) + 0x56C))) = (*(u8 *)((u8 *)(temp_v1_10) + 0));
-                        (*(s16 *)((u8 *)((((*(s32 *)((u8 *)(var_a2_5) + 0xE1C)) * 4) + (*(s32 *)((u8 *)(arg1) + 0x56C)))) + 2)) = (s16) (*(s32 *)((u8 *)((local.spFC + ((*(u16 *)((u8 *)(temp_v1_10) + 2)) * 8))) + 8));
+                        (*(s16 *)((u8 *)((((*(s32 *)((u8 *)(var_a2_5) + 0xE1C)) * 4) + (*(s32 *)((u8 *)(arg1) + 0x56C)))) + 2)) = (s16) (*(s32 *)((u8 *)((spFC + ((*(u16 *)((u8 *)(temp_v1_10) + 2)) * 8))) + 8));
                     }
                     var_fp_2 += 1;
                     var_a2_5 += 8;
@@ -590,27 +560,27 @@ block_7:
                 var_fp_3 = 0;
                 if ((*(s32 *)((u8 *)(arg1) + 0x634)) > 0) {
                     temp_f24 = D_80071894;
-                    local.sp164 = 0;
+                    sp164 = 0;
                     do {
                         if ((*(s32 *)((u8 *)((*(u8 **)((u8 *)(arg5) + 0))) + 0x280)) != -1) {
                             var_v0_2 = (var_fp_3 + 1) * 5;
                         } else {
                             var_v0_2 = var_fp_3 * 5;
                         }
-                        local.sp124 = (*(u8 **)((u8 *)(arg5) + 4)) + (var_v0_2 * 4);
-                        *(u8 *)(local.sp164 + (*(s32 *)((u8 *)(arg1) + 0x564))) = (s8) (*(u16 *)((u8 *)(local.sp124) + 0));
-                        (*(u16 *)((u8 *)((local.sp164 + (*(s32 *)((u8 *)(arg1) + 0x564)))) + 2)) = (u16)local.sp114;
-                        temp_v0_9 = local.sp164 + (*(s32 *)((u8 *)(arg1) + 0x564));
-                        (*(f32 *)((u8 *)(temp_v0_9) + 4)) = (f32) (*(f32 *)((u8 *)(local.sp124) + 4));
-                        (*(s32 *)((u8 *)(temp_v0_9) + 8)) = (s32) (*(s32 *)((u8 *)(local.sp124) + 8));
-                        (*(f32 *)((u8 *)(temp_v0_9) + 0xC)) = (f32) (*(f32 *)((u8 *)(local.sp124) + 0xC));
-                        (*(s32 *)((u8 *)(temp_v0_9) + 0x10)) = (s32) (*(s32 *)((u8 *)(local.sp124) + 0x10));
-                        (*(s32 *)((u8 *)((local.sp164 + (*(s32 *)((u8 *)(arg1) + 0x564)))) + 0x14)) = (s32) ((s32) ((*(f32 *)((u8 *)(local.sp124) + 4)) + (*(f32 *)((u8 *)(local.sp124) + 0xC))) / 2);
-                        local.sp10C = 0;
-                        if ((s32) *(u8 *)(local.sp164 + (*(s32 *)((u8 *)(arg1) + 0x564))) > 0) {
-                            var_s7 = local.sp114 * 0x58;
+                        sp124 = (*(u8 **)((u8 *)(arg5) + 4)) + (var_v0_2 * 4);
+                        *(u8 *)(sp164 + (*(s32 *)((u8 *)(arg1) + 0x564))) = (s8) (*(u16 *)((u8 *)(sp124) + 0));
+                        (*(u16 *)((u8 *)((sp164 + (*(s32 *)((u8 *)(arg1) + 0x564)))) + 2)) = (u16)sp114;
+                        temp_v0_9 = sp164 + (*(s32 *)((u8 *)(arg1) + 0x564));
+                        (*(f32 *)((u8 *)(temp_v0_9) + 4)) = (f32) (*(f32 *)((u8 *)(sp124) + 4));
+                        (*(s32 *)((u8 *)(temp_v0_9) + 8)) = (s32) (*(s32 *)((u8 *)(sp124) + 8));
+                        (*(f32 *)((u8 *)(temp_v0_9) + 0xC)) = (f32) (*(f32 *)((u8 *)(sp124) + 0xC));
+                        (*(s32 *)((u8 *)(temp_v0_9) + 0x10)) = (s32) (*(s32 *)((u8 *)(sp124) + 0x10));
+                        (*(s32 *)((u8 *)((sp164 + (*(s32 *)((u8 *)(arg1) + 0x564)))) + 0x14)) = (s32) ((s32) ((*(f32 *)((u8 *)(sp124) + 4)) + (*(f32 *)((u8 *)(sp124) + 0xC))) / 2);
+                        sp10C = 0;
+                        if ((s32) *(u8 *)(sp164 + (*(s32 *)((u8 *)(arg1) + 0x564))) > 0) {
+                            var_s7 = sp114 * 0x58;
                             do {
-                                temp_s1 = (*(u8 **)((u8 *)(arg5) + 8)) + (((*(u16 *)((u8 *)(local.sp124) + 2)) + local.sp10C) * 0x1C);
+                                temp_s1 = (*(u8 **)((u8 *)(arg5) + 8)) + (((*(u16 *)((u8 *)(sp124) + 2)) + sp10C) * 0x1C);
                                 *(u8 *)(var_s7 + (*(s32 *)((u8 *)(arg1) + 0x568))) = (*(u8 *)((u8 *)(temp_s1) + 1));
                                 (*(u8 *)((u8 *)((var_s7 + (*(s32 *)((u8 *)(arg1) + 0x568)))) + 1)) = (u8) (*(u8 *)((u8 *)(temp_s1) + 3));
                                 (*(s32 *)((u8 *)((var_s7 + (*(s32 *)((u8 *)(arg1) + 0x568)))) + 4)) = (s32) (*(s32 *)((u8 *)(temp_s1) + 8));
@@ -627,18 +597,18 @@ block_7:
                                 if (temp_v1_11 == -1) {
                                     var_v1_2 = -1;
                                 } else {
-                                    var_v1_2 = (*(s32 *)((u8 *)((local.spFC + (temp_v1_11 * 8))) + 0xE1C));
+                                    var_v1_2 = (*(s32 *)((u8 *)((spFC + (temp_v1_11 * 8))) + 0xE1C));
                                 }
                                 (*(s16 *)((u8 *)((var_s7 + (*(s32 *)((u8 *)(arg1) + 0x568)))) + 0x52)) = (s16) var_v1_2;
                                 if ((*(u8 *)((u8 *)(temp_s1) + 0)) & 1) {
                                     var_v0_3 = sceneCopyGroupSet(arg5, arg1, (*(s16 *)((u8 *)(temp_s1) + 0x18)));
                                     var_v1_3 = var_s7 + (*(s32 *)((u8 *)(arg1) + 0x568));
                                 } else {
-                                    var_v0_3 = (s16) (*(s32 *)((u8 *)((local.spFC + ((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 8))) + 8));
+                                    var_v0_3 = (s16) (*(s32 *)((u8 *)((spFC + ((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 8))) + 8));
                                     var_v1_3 = var_s7 + (*(s32 *)((u8 *)(arg1) + 0x568));
                                 }
                                 (*(s16 *)((u8 *)(var_v1_3) + 0x54)) = var_v0_3;
-                                var_a3_5 = &local.sp68;
+                                var_a3_5 = &sp68[0];
                                 var_a2_6 = &D_80071864;
 loop_47:
                                 (*(f32 *)((u8 *)(var_a3_5) + 0)) = (*(f32 *)((u8 *)(var_a2_6) + 0));
@@ -650,18 +620,18 @@ loop_47:
                                 if (var_a2_6 != (&D_80071864 + 0x30)) {
                                     goto loop_47;
                                 }
-                                local.sp68 = (f32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 4));
-                                local.sp70 = (f32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 6));
-                                local.sp74 = (f32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 8));
-                                local.sp7C = (f32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 6));
-                                local.sp80 = (f32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 8));
-                                local.sp88 = (f32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 0xA));
+                                sp68[0] = (f32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 4));
+                                sp68[2] = (f32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 6));
+                                sp68[3] = (f32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 8));
+                                sp7C = (f32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 6));
+                                sp80 = (f32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 8));
+                                sp88 = (f32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 0xA));
                                 var_s4 = 0;
-                                local.sp8C = (f32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 4));
-                                var_s2 = &local.spC8;
-                                var_s0 = &local.sp98;
-                                var_s3 = &local.sp68;
-                                local.sp94 = (f32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 0xA));
+                                sp8C = (f32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 4));
+                                var_s2 = &spC8[0];
+                                var_s0 = &sp98[0];
+                                var_s3 = &sp68[0];
+                                sp94 = (f32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 0xA));
 loop_49:
                                 matrixTransformPoint(&sp28[0], var_s3, var_s0);
                                 var_s3 += 0xC;
@@ -674,28 +644,28 @@ loop_49:
                                 if (var_s4 < 4) {
                                     goto loop_49;
                                 }
-                                if (sqrtf((local.sp74 * local.sp74) + (local.sp7C * local.sp7C)) < sqrtf((local.sp68 * local.sp68) + (local.sp70 * local.sp70))) {
-                                    var_f0 = local.sp70;
-                                    var_f2 = local.sp68 * local.sp68;
+                                if (sqrtf((sp68[3] * sp68[3]) + (sp7C * sp7C)) < sqrtf((sp68[0] * sp68[0]) + (sp68[2] * sp68[2]))) {
+                                    var_f0 = sp68[2];
+                                    var_f2 = sp68[0] * sp68[0];
                                 } else {
-                                    var_f2 = local.sp74 * local.sp74;
-                                    var_f0 = local.sp7C;
+                                    var_f2 = sp68[3] * sp68[3];
+                                    var_f0 = sp7C;
                                 }
                                 temp_f22 = sqrtf(var_f2 + (var_f0 * var_f0));
-                                if (sqrtf((local.sp8C * local.sp8C) + (local.sp94 * local.sp94)) < sqrtf((local.sp80 * local.sp80) + (local.sp88 * local.sp88))) {
-                                    if (sqrtf((local.sp80 * local.sp80) + (local.sp88 * local.sp88)) < temp_f22) {
+                                if (sqrtf((sp8C * sp8C) + (sp94 * sp94)) < sqrtf((sp80 * sp80) + (sp88 * sp88))) {
+                                    if (sqrtf((sp80 * sp80) + (sp88 * sp88)) < temp_f22) {
                                         goto block_57;
                                     }
                                     goto block_60;
                                 }
-                                if (sqrtf((local.sp8C * local.sp8C) + (local.sp94 * local.sp94)) < temp_f22) {
+                                if (sqrtf((sp8C * sp8C) + (sp94 * sp94)) < temp_f22) {
 block_57:
-                                    if (sqrtf((local.sp74 * local.sp74) + (local.sp7C * local.sp7C)) < sqrtf((local.sp68 * local.sp68) + (local.sp70 * local.sp70))) {
+                                    if (sqrtf((sp68[3] * sp68[3]) + (sp7C * sp7C)) < sqrtf((sp68[0] * sp68[0]) + (sp68[2] * sp68[2]))) {
 
                                     }
                                 } else {
 block_60:
-                                    if (sqrtf((local.sp8C * local.sp8C) + (local.sp94 * local.sp94)) < sqrtf((local.sp80 * local.sp80) + (local.sp88 * local.sp88))) {
+                                    if (sqrtf((sp8C * sp8C) + (sp94 * sp94)) < sqrtf((sp80 * sp80) + (sp88 * sp88))) {
 
                                     }
                                 }
@@ -718,7 +688,7 @@ block_77:
                                         temp_v1_14 = var_s7 + (*(s32 *)((u8 *)(arg1) + 0x568));
                                         *temp_v1_14 &= 0xF0;
                                         temp_a0_3 = var_s7 + (*(s32 *)((u8 *)(arg1) + 0x568));
-                                        *temp_a0_3 |= settingsGetSelectionValue(local.sp11C, D_801260A4[(u32) ((*(u8 *)((u8 *)(temp_s1) + 0)) & 0xC) >> 2]);
+                                        *temp_a0_3 |= settingsGetSelectionValue(sp11C, D_801260A4[(u32) ((*(u8 *)((u8 *)(temp_s1) + 0)) & 0xC) >> 2]);
                                     }
                                     if (gameModeGet() >= 3) {
                                         temp_v0_10 = (*(s32 *)((u8 *)((var_s7 + (*(s32 *)((u8 *)(arg1) + 0x568)))) + 4));
@@ -746,7 +716,7 @@ block_77:
                                         (*(f32 *)((u8 *)((arg1 + ((*(u8 *)((u8 *)(temp_s1) + 2)) * 0x14))) + 0xD4)) = (f32) (*(f32 *)((u8 *)(temp_s1) + 0x10));
                                         break;
                                     case 3:
-                                        effectSpawnKind06((*(f32 *)((u8 *)(temp_s1) + 0xC)), (*(f32 *)((u8 *)(temp_s1) + 0x10)), local.sp114, (*(u16 *)((u8 *)(temp_s1) + 0x14)), 0xEA, (s32) (*(u8 *)((u8 *)(temp_s1) + 2)));
+                                        effectSpawnKind06((*(f32 *)((u8 *)(temp_s1) + 0xC)), (*(f32 *)((u8 *)(temp_s1) + 0x10)), sp114, (*(u16 *)((u8 *)(temp_s1) + 0x14)), 0xEA, (s32) (*(u8 *)((u8 *)(temp_s1) + 2)));
                                         break;
                                     case 1:
                                         var_a1 = (s32) (*(f32 *)((u8 *)(temp_s1) + 0xC));
@@ -778,7 +748,7 @@ block_94:
                                         goto block_93;
                                     case 8:
                                         temp_v0_12 = ((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC));
-                                        effectSpawnKind10(local.sp114, (s32) (*(f32 *)((u8 *)(temp_s1) + 0xC)), (s32) (*(f32 *)((u8 *)(temp_s1) + 0x10)), (s32) ((f32) (*(s16 *)((u8 *)(temp_v0_12) + 4)) - temp_f24), (s32) ((f32) (*(s16 *)((u8 *)(temp_v0_12) + 8)) + temp_f24), (s32) ((f32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 6)) - temp_f24), (s32) ((f32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 0xA)) + temp_f24), (s32) (*(u16 *)((u8 *)(temp_s1) + 0x14)), 0);
+                                        effectSpawnKind10(sp114, (s32) (*(f32 *)((u8 *)(temp_s1) + 0xC)), (s32) (*(f32 *)((u8 *)(temp_s1) + 0x10)), (s32) ((f32) (*(s16 *)((u8 *)(temp_v0_12) + 4)) - temp_f24), (s32) ((f32) (*(s16 *)((u8 *)(temp_v0_12) + 8)) + temp_f24), (s32) ((f32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 6)) - temp_f24), (s32) ((f32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 0xA)) + temp_f24), (s32) (*(u16 *)((u8 *)(temp_s1) + 0x14)), 0);
                                         break;
                                     case 21:
                                         *(u8 *)(var_s7 + (*(s32 *)((u8 *)(arg1) + 0x568))) = 0;
@@ -788,7 +758,7 @@ block_94:
                                         break;
                                     case 20:
                                         temp_v0_13 = ((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC));
-                                        temp_s0_3 = effectSpawnKind05Sprite(local.sp114, (s32) (*(f32 *)((u8 *)(temp_s1) + 0xC)), (s32) (*(f32 *)((u8 *)(temp_s1) + 0x10)), (*(s16 *)((u8 *)(temp_v0_13) + 4)), (s32) (*(s16 *)((u8 *)(temp_v0_13) + 8)), (s32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 6)), (s32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 0xA)), (s32) (*(u16 *)((u8 *)(temp_s1) + 0x14)), 1, 0);
+                                        temp_s0_3 = effectSpawnKind05Sprite(sp114, (s32) (*(f32 *)((u8 *)(temp_s1) + 0xC)), (s32) (*(f32 *)((u8 *)(temp_s1) + 0x10)), (*(s16 *)((u8 *)(temp_v0_13) + 4)), (s32) (*(s16 *)((u8 *)(temp_v0_13) + 8)), (s32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 6)), (s32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 0xA)), (s32) (*(u16 *)((u8 *)(temp_s1) + 0x14)), 1, 0);
                                         temp_v0_14 = counterNextId();
                                         (*(s8 *)((u8 *)(temp_s0_3) + 0xF)) = temp_v0_14;
                                         meshDisableKind(temp_v0_14 & 0xFF);
@@ -807,7 +777,7 @@ block_94:
                                             meshDisableKind(temp_s2 & 0xFF);
                                         } else {
                                             temp_v0_15 = ((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC));
-                                            (*(s8 *)((u8 *)(effectSpawnKind05Sprite(local.sp114, (s32) (*(f32 *)((u8 *)(temp_s1) + 0xC)), (s32) (*(f32 *)((u8 *)(temp_s1) + 0x10)), (*(s16 *)((u8 *)(temp_v0_15) + 4)), (s32) (*(s16 *)((u8 *)(temp_v0_15) + 8)), (s32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 6)), (s32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 0xA)), (s32) (*(u16 *)((u8 *)(temp_s1) + 0x14)), (s32) (*(u8 *)((u8 *)(temp_s1) + 2)), 0)) + 0xF)) = (s8) temp_s2;
+                                            (*(s8 *)((u8 *)(effectSpawnKind05Sprite(sp114, (s32) (*(f32 *)((u8 *)(temp_s1) + 0xC)), (s32) (*(f32 *)((u8 *)(temp_s1) + 0x10)), (*(s16 *)((u8 *)(temp_v0_15) + 4)), (s32) (*(s16 *)((u8 *)(temp_v0_15) + 8)), (s32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 6)), (s32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 0xA)), (s32) (*(u16 *)((u8 *)(temp_s1) + 0x14)), (s32) (*(u8 *)((u8 *)(temp_s1) + 2)), 0)) + 0xF)) = (s8) temp_s2;
                                         }
                                         break;
                                     case 5:
@@ -816,7 +786,7 @@ block_94:
                                         var_a1_2 = (s32) (*(f32 *)((u8 *)(temp_s1) + 0xC));
                                         var_a2_8 = (s32) (*(f32 *)((u8 *)(temp_s1) + 0x10));
 block_106:
-                                        temp_s0_5 = effectSpawnKind05Sprite(local.sp114, var_a1_2, var_a2_8, var_a3_7,
+                                        temp_s0_5 = effectSpawnKind05Sprite(sp114, var_a1_2, var_a2_8, var_a3_7,
                                             (*(s16 *)((u8 *)(temp_v0_15) + 8)), (*(s16 *)((u8 *)(temp_v0_15) + 6)),
                                             (*(s16 *)((u8 *)(temp_v0_15) + 10)), (*(u16 *)((u8 *)(temp_s1) + 0x14)),
                                             (*(u8 *)((u8 *)(temp_s1) + 2)), 1);
@@ -831,17 +801,17 @@ block_106:
                                     case 6:
                                         if ((*(u8 *)((u8 *)(temp_s1) + 2)) & 0x10) {
                                             temp_a0_4 = (*(u8 **)((u8 *)(arg5) + 0xC));
-                                            effectSpawnKind21Gate((*(f32 *)((u8 *)(temp_s1) + 0xC)), (*(f32 *)((u8 *)(temp_s1) + 0x10)), temp_a0_4, local.sp114, (*(u16 *)((u8 *)(temp_s1) + 0x14)), (s32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 4)), (s32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 8)), (s32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 6)), (s32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + temp_a0_4)) + 0xA)));
+                                            effectSpawnKind21Gate((*(f32 *)((u8 *)(temp_s1) + 0xC)), (*(f32 *)((u8 *)(temp_s1) + 0x10)), temp_a0_4, sp114, (*(u16 *)((u8 *)(temp_s1) + 0x14)), (s32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 4)), (s32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 8)), (s32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 6)), (s32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + temp_a0_4)) + 0xA)));
                                         } else {
                                             temp_v0_16 = ((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC));
-                                            effectSpawnKind09(local.sp114, (s32) (*(f32 *)((u8 *)(temp_s1) + 0xC)), (s32) (*(f32 *)((u8 *)(temp_s1) + 0x10)), (*(s16 *)((u8 *)(temp_v0_16) + 4)), (s32) (*(s16 *)((u8 *)(temp_v0_16) + 8)), (s32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 6)), (s32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 0xA)), (s32) (*(u16 *)((u8 *)(temp_s1) + 0x14)), (s32) (*(u8 *)((u8 *)(temp_s1) + 2)));
+                                            effectSpawnKind09(sp114, (s32) (*(f32 *)((u8 *)(temp_s1) + 0xC)), (s32) (*(f32 *)((u8 *)(temp_s1) + 0x10)), (*(s16 *)((u8 *)(temp_v0_16) + 4)), (s32) (*(s16 *)((u8 *)(temp_v0_16) + 8)), (s32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 6)), (s32) (*(s16 *)((u8 *)((((*(s16 *)((u8 *)(temp_s1) + 0x18)) * 0xC) + (*(u8 **)((u8 *)(arg5) + 0xC)))) + 0xA)), (s32) (*(u16 *)((u8 *)(temp_s1) + 0x14)), (s32) (*(u8 *)((u8 *)(temp_s1) + 2)));
                                         }
                                         break;
                                     case 15:
                                         var_a1_3 = (s32) (*(f32 *)((u8 *)(temp_s1) + 0xC));
                                         var_a2_9 = (s32) (*(f32 *)((u8 *)(temp_s1) + 0x10));
 block_112:
-                                        effectSpawnKind12(local.sp114, var_a1_3, var_a2_9, (*(u16 *)((u8 *)(temp_s1) + 0x14)));
+                                        effectSpawnKind12(sp114, var_a1_3, var_a2_9, (*(u16 *)((u8 *)(temp_s1) + 0x14)));
                                         break;
                                     case 9:
                                         var_a1_3 = (s32) (*(f32 *)((u8 *)(temp_s1) + 0xC));
@@ -849,25 +819,25 @@ block_112:
                                         goto block_112;
                                     }
                                 }
-                                local.sp114 += 1;
+                                sp114 += 1;
                                 var_s7 += 0x58;
-                                temp_t3 = local.sp10C + 1;
-                                local.sp10C = temp_t3;
-                            } while (temp_t3 < (s32) *(u8 *)(local.sp164 + (*(s32 *)((u8 *)(arg1) + 0x564))));
+                                temp_t3 = sp10C + 1;
+                                sp10C = temp_t3;
+                            } while (temp_t3 < (s32) *(u8 *)(sp164 + (*(s32 *)((u8 *)(arg1) + 0x564))));
                         }
                         var_fp_3 += 1;
-                        local.sp164 += 0x18;
+                        sp164 += 0x18;
                     } while (var_fp_3 < (*(s32 *)((u8 *)(arg1) + 0x634)));
                 }
                 var_fp_4 = 0;
                 var_a3_8 = 0;
-                var_a2_10 = local.spFC;
+                var_a2_10 = spFC;
                 do {
                     if ((*(s32 *)((u8 *)(var_a2_10) + 0xC)) != 0) {
                         temp_a1 = &(*(u8 **)((u8 *)(arg5) + 0xC))[var_a3_8];
                         temp_a0_5 = (*(s32 *)((u8 *)(var_a2_10) + 8)) * 0xC;
                         *(u8 *)(temp_a0_5 + (*(s32 *)((u8 *)(arg1) + 0x570))) = (*(u8 *)((u8 *)(temp_a1) + 0));
-                        (*(s16 *)((u8 *)((temp_a0_5 + (*(s32 *)((u8 *)(arg1) + 0x570)))) + 2)) = (s16) (*(s32 *)((u8 *)((local.spFC + ((*(u16 *)((u8 *)(temp_a1) + 2)) * 8))) + 0x1024));
+                        (*(s16 *)((u8 *)((temp_a0_5 + (*(s32 *)((u8 *)(arg1) + 0x570)))) + 2)) = (s16) (*(s32 *)((u8 *)((spFC + ((*(u16 *)((u8 *)(temp_a1) + 2)) * 8))) + 0x1024));
                         (*(u16 *)((u8 *)((temp_a0_5 + (*(s32 *)((u8 *)(arg1) + 0x570)))) + 4)) = (u16) (*(u16 *)((u8 *)(temp_a1) + 4));
                         (*(u16 *)((u8 *)((temp_a0_5 + (*(s32 *)((u8 *)(arg1) + 0x570)))) + 6)) = (u16) (*(u16 *)((u8 *)(temp_a1) + 6));
                         (*(u16 *)((u8 *)((temp_a0_5 + (*(s32 *)((u8 *)(arg1) + 0x570)))) + 8)) = (u16) (*(u16 *)((u8 *)(temp_a1) + 8));
@@ -878,19 +848,19 @@ block_112:
                     var_a2_10 += 8;
                 } while (var_fp_4 < 0x1C2);
                 var_fp_5 = 0;
-                var_a2_11 = local.spFC;
+                var_a2_11 = spFC;
                 do {
                     if ((*(s32 *)((u8 *)(var_a2_11) + 0x1028)) != 0) {
                         temp_v1_16 = (*(u8 **)((u8 *)(arg5) + 0x14)) + (var_fp_5 * 4);
                         temp_a0_6 = (*(s32 *)((u8 *)(var_a2_11) + 0x1024)) * 4;
                         *(u8 *)(temp_a0_6 + (*(s32 *)((u8 *)(arg1) + 0x574))) = (*(u8 *)((u8 *)(temp_v1_16) + 0));
-                        (*(s16 *)((u8 *)((temp_a0_6 + (*(s32 *)((u8 *)(arg1) + 0x574)))) + 2)) = (s16) (*(s32 *)((u8 *)((local.spFC + ((*(u16 *)((u8 *)(temp_v1_16) + 2)) * 8))) + 0x22EC));
+                        (*(s16 *)((u8 *)((temp_a0_6 + (*(s32 *)((u8 *)(arg1) + 0x574)))) + 2)) = (s16) (*(s32 *)((u8 *)((spFC + ((*(u16 *)((u8 *)(temp_v1_16) + 2)) * 8))) + 0x22EC));
                     }
                     var_fp_5 += 1;
                     var_a2_11 += 8;
                 } while (var_fp_5 < 0x258);
                 var_fp_6 = 0;
-                var_t1 = local.spFC;
+                var_t1 = spFC;
                 do {
                     if ((*(s32 *)((u8 *)(var_t1) + 0x22F0)) != 0) {
                         temp_a3 = (*(void **)((u8 *)(arg5) + 0x28));
@@ -935,12 +905,12 @@ block_138:
                         }
                         temp_a1_2 = (*(s32 *)((u8 *)(var_t1) + 0x22EC)) * 0xC;
                         *(s32 *)(temp_a1_2 + (*(s32 *)((u8 *)(arg1) + 0x578))) = 0;
-                        var_v0_4 = (*(s32 *)((u8 *)((local.spFC + (var_t0 * 0x10))) + 0x9378));
+                        var_v0_4 = (*(s32 *)((u8 *)((spFC + (var_t0 * 0x10))) + 0x9378));
                         if (var_v0_4 < 0) {
                             var_v0_4 += 7;
                         }
                         *(s32 *)(temp_a1_2 + (*(s32 *)((u8 *)(arg1) + 0x578))) = var_v0_4 >> 3;
-                        var_v0_5 = (*(s32 *)((u8 *)((local.spFC + (var_a2_12 * 0x10))) + 0xA380));
+                        var_v0_5 = (*(s32 *)((u8 *)((spFC + (var_a2_12 * 0x10))) + 0xA380));
                         if (var_v0_5 < 0) {
                             var_v0_5 += 7;
                         }
@@ -956,8 +926,8 @@ block_138:
                     var_t1 += 8;
                 } while (var_fp_6 < 0xE10);
                 var_fp_7 = 0;
-                if ((*(s32 *)((u8 *)(local.spFC) + 0x936C)) > 0) {
-                    var_s0_2 = local.spFC;
+                if ((*(s32 *)((u8 *)(spFC) + 0x936C)) > 0) {
+                    var_s0_2 = spFC;
                     do {
                         cartDmaRead(&D_B05A1110[(*(s32 *)((u8 *)(var_s0_2) + 0x9370))], (*(s32 *)((u8 *)(arg1) + 0x57C)) + (*(s32 *)((u8 *)(var_s0_2) + 0x9378)), (*(s32 *)((u8 *)(var_s0_2) + 0x9374)));
                         temp_v1_17 = (*(s32 *)((u8 *)(var_s0_2) + 0x9378));
@@ -984,11 +954,11 @@ block_138:
                         }
                         var_fp_7 += 1;
                         var_s0_2 += 0x10;
-                    } while (var_fp_7 < (*(s32 *)((u8 *)(local.spFC) + 0x936C)));
+                    } while (var_fp_7 < (*(s32 *)((u8 *)(spFC) + 0x936C)));
                 }
                 var_fp_8 = 0;
-                if ((*(s32 *)((u8 *)(local.spFC) + 0xA374)) > 0) {
-                    var_s0_3 = local.spFC;
+                if ((*(s32 *)((u8 *)(spFC) + 0xA374)) > 0) {
+                    var_s0_3 = spFC;
                     do {
                         cartDmaRead((*(s32 *)((u8 *)(var_s0_3) + 0xA378)) + &D_auto_B03EA970, (*(s32 *)((u8 *)(arg1) + 0x580)) + (*(s32 *)((u8 *)(var_s0_3) + 0xA380)), (*(s32 *)((u8 *)(var_s0_3) + 0xA37C)));
                         temp_v1_18 = (*(s32 *)((u8 *)(var_s0_3) + 0xA380));
@@ -1009,7 +979,7 @@ block_138:
                         displayListScaleVertexColors((*(s32 *)((u8 *)(arg1) + 0x580)) + ((var_a0_4 >> 3) * 8), D_auto_80125C30);
                         var_fp_8 += 1;
                         var_s0_3 += 0x10;
-                    } while (var_fp_8 < (*(s32 *)((u8 *)(local.spFC) + 0xA374)));
+                    } while (var_fp_8 < (*(s32 *)((u8 *)(spFC) + 0xA374)));
                 }
                 if (gameStateModeIs3To6() == 0) {
                     meshDisableKinds9To14();
@@ -1018,12 +988,12 @@ block_138:
                 effectWalkLists();
                 if (D_auto_8013576B || D_auto_80135771) {
                     effectSpawnKind20(0, 0, 0, 0, 0, 0, 60, 2);
-                } else if (local.spF4 == 1 && value80137900Get() == 0) {
-                    videoGetFadeColor(&local.spE8, &local.spE9, &local.spEA);
-                    effectSpawnKind20((s8)0x94, 33, 0, (s8)local.spE8, local.spE9, local.spEA, 1200, 0);
+                } else if (spF4 == 1 && value80137900Get() == 0) {
+                    videoGetFadeColor(&spE8, &spE9, &spEA[0]);
+                    effectSpawnKind20((s8)0x94, 33, 0, (s8)spE8, spE9, spEA[0], 1200, 0);
                 }
                 osGetTime();
-                var_v0 = local.sp104;
+                var_v0 = sp104;
 
                 return var_v0;
             }

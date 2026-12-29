@@ -3,7 +3,6 @@
 #include "ultra64.h"
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
-#include "span_1000/code_800e9538.h"
 #include "shared/bt_navigation_mesh.h"
 #include "include_asm.h"
 #include "game/mapped_data.h"
@@ -478,7 +477,6 @@ typedef struct PathEdge {
     s32 open;
     struct PolygonPoint point;
     f32 distance;
-    u8 reserved[4];
 } PathEdge;
 
 
@@ -655,7 +653,8 @@ u8 *meshArenaAllocate(u32 size) {
     D_80135834->section04 = cursor + ((size & 7) + size);
     return cursor;
 }
-#include "span_1000/code_800e0b00.h"
+#include "shared/bt_span_1000_code_80091a60.h"
+#include "shared/bt_navigation_mesh.h"
 #include "game/sys_80076000.h"
 void meshSetField20(s32 arg0) {
     D_80135834->loadStage = arg0;

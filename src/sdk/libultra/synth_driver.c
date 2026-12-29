@@ -14,62 +14,44 @@ void noopStub8011DD40(void) {
 #include "sdk/audio_data.h"
 #include "sdk/voice_lists.h"
 
-typedef struct SynthClient {
-    struct SynthClient *next;
-    void *previous;
-    s32 (*handler)(struct SynthClient *);
-    void *data;
-    s32 deadline;
-} SynthClient;
-
-typedef struct SynthDriver {
-    SynthClient *clients;
-    u8 reserved04[0x18];
-    s32 deadline, current;
-    s32 (*sourceInit)(void *);
-    u8 reserved28[0x10];
-    AudioSource *output;
-    s32 voices, channels, rate, blockSize;
-} SynthDriver;
-
 u64 *synthDriverBuildFrame(u64 *commandList, s32 *commandCount, u32 outputBuffer, s16 samples) {
-    SynthDriver *driver = (SynthDriver *)audioSynthDriver;
-    SynthClient *client, *next;
+    AlSynth *driver = (AlSynth *)audioSynthDriver;
+    AlPlayer *client, *next;
     AudioSource *output;
     Acmd *cmd = (Acmd *)commandList;
     s32 remaining = samples;
     s32 delta, duration, count;
     s16 offset = 0;
 
-    if (!driver->clients) {
+    if (!driver->head) {
         *commandCount = 0;
         return commandList;
     }
     for (;;) {
         delta = 0x7FFFFFFF;
-        next = driver->clients;
-        for (client = driver->clients; client; client = client->next) {
-            if (client->deadline - driver->current < delta) {
+        next = driver->head;
+        for (client = driver->head; client; client = client->next) {
+            if (client->samplesLeft - driver->curSamples < delta) {
                 next = client;
-                delta = client->deadline - driver->current;
+                delta = client->samplesLeft - driver->curSamples;
             }
         }
-        driver->deadline = next->deadline & ~15;
+        driver->paramSamples = next->samplesLeft & ~15;
         if (delta >= remaining) {
             break;
         }
         duration = next->handler(next);
-        next->deadline += (s32)(f32)(((f32)duration * driver->rate) / D_80075DA8 + 0.5);
+        next->samplesLeft += (s32)(f32)(((f32)duration * driver->outputRate) / D_80075DA8 + 0.5);
     }
     while (remaining > 0) {
-        count = remaining < driver->blockSize ? remaining : driver->blockSize;
+        count = remaining < driver->maxOutSamples ? remaining : driver->maxOutSamples;
         aSegment(cmd++, 0, 0);
-        output = driver->output;
+        output = (AudioSource *)driver->outputFilter;
         output->setParameter(output, 6, (void *)outputBuffer);
-        cmd = output->pull(output, (s32)&offset, count, driver->current, cmd);
+        cmd = output->pull(output, (s32)&offset, count, driver->curSamples, cmd);
         remaining -= count;
         outputBuffer += count * 4;
-        driver->current += count;
+        driver->curSamples += count;
     }
     *commandCount = (u64 *)cmd - commandList;
     audioReclaimLameList(driver);
@@ -142,7 +124,7 @@ void synthDriverInitClient(void *arg0, void *arg1) {
         do {
             audioLinkNode(var_s0, sp48);
             (*(s32 *)((u8 *)(var_s0) + 8)) = 0;
-            callbackSetupSource0((void *)var_s3, ((SynthDriver *)arg0)->sourceInit, temp_s7);
+            callbackSetupSource0((void *)var_s3, ((AlSynth *)arg0)->dma, temp_s7);
             adpcmDecoderSetParameter(var_s3, 1, 0);
             callbackSetupResampler((void *)var_s2, temp_s7);
             resamplerSetParameter(var_s2, 1, var_s3);

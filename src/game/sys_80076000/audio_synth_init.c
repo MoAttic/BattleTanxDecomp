@@ -42,7 +42,6 @@ void audioInitSoundPlayer(void) {
     D_80150380 = audioHeapAllocate(0, 0, &D_80150340, 1, sizeof(ALSndPlayer));
     soundPlayerInit((void *)D_80150380, &config);
 }
-#include "span_1000/code_800e9538.h"
 #include "game/cart_boot.h"
 
 s32 audioLoadBanksAndSequenceBuffer(void) {

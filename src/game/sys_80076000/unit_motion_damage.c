@@ -5,7 +5,6 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "shared/bt_externs.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
 #include <ultra64.h>
@@ -73,7 +72,7 @@ void unitIntegrateMotion(void *arg0, f32 arg1) {
 #include "shared/bt_unit.h"
 #include "shared/bt_player.h"
 #include "shared/bt_menu_render.h"
-#include "shared/bt_callback_control.h"
+#include "shared/bt_span_1000_code_800a27d0.h"
 #include "span_1000/code_8008f4ec.h"
 
 static void unitStopSound(s32 *handle) {
@@ -291,109 +290,60 @@ void playerAdvanceSlot474(void *arg0) {
 #include "game/collision_tables.h"
 
 void unitFireWeapon(void *arg0, void *arg1, s32 arg2, s32 arg3) {
+    s32 sp190[3];
+    f32 sp30[3];
+    f32 sp40[2];
     struct {
-        f32 sp30;
-        f32 sp34;
-        f32 sp38;
-        u8 reserved3C[4];
-        f32 sp40;
-        f32 sp44;
         s32 sp48;
         f32 sp4C;
         f32 sp50;
-        u8 reserved54[4];
-        f32 sp58;
-        f32 sp5C;
-        f32 sp60;
-        u8 reserved64[4];
-        f32 sp68;
-        f32 sp6C;
-        f32 sp70;
-        u8 reserved74[4];
-        f32 sp78;
-        f32 sp7C;
+    } words48;
+    f32 sp58[3];
+    f32 sp68[3];
+    f32 sp78[2];
+    struct {
         s32 sp80;
         f32 sp84;
         f32 sp88;
-        u8 reserved8C[4];
-        f32 sp90;
-        f32 sp94;
-        f32 sp98;
-        u8 reserved9C[4];
-        f32 spA0;
-        f32 spA4;
-        f32 spA8;
-        u8 reservedAC[4];
+    } words80;
+    f32 sp90[3];
+    f32 spA0[3];
+    struct {
         s32 spB0;
         f32 spB4;
         f32 spB8;
-        u8 reservedBC[4];
-        f32 spC0;
-        f32 spC4;
-        f32 spC8;
-        u8 reservedCC[4];
-        f32 spD0;
-        f32 spD4;
-        f32 spD8;
-        u8 reservedDC[4];
-        f32 spE0;
-        f32 spE4;
-        f32 spE8;
-        f32 spEC;
-        f32 spF0;
-        f32 spF4;
+    } wordsB0;
+    f32 spC0[3];
+    f32 spD0[3];
+    f32 spE0[2];
+    f32 spE8[2];
+    f32 spF0[2];
+    struct {
         s32 spF8;
         f32 spFC;
         f32 sp100;
-        u8 reserved104[4];
-        f32 sp108;
-        f32 sp10C;
-        f32 sp110;
-        u8 reserved114[4];
-        f32 sp118;
-        f32 sp11C;
-        f32 sp120;
-        f32 sp124;
-        f32 sp128;
-        u8 reserved12C[4];
+    } wordsF8;
+    f32 sp108[3];
+    f32 sp118[2];
+    f32 sp120[3];
+    struct {
         s32 sp130;
         f32 sp134;
         f32 sp138;
-        u8 reserved13C[4];
-        f32 sp140;
-        f32 sp144;
-        f32 sp148;
-        u8 reserved14C[4];
-        f32 sp150;
-        f32 sp154;
-        f32 sp158;
-        u8 reserved15C[4];
+    } words130;
+    f32 sp140[3];
+    f32 sp150[3];
+    struct {
         s32 sp160;
         f32 sp164;
         f32 sp168;
-        u8 reserved16C[4];
-        f32 sp170;
-        f32 sp174;
-        f32 sp178;
-        u8 reserved17C[4];
-        f32 sp180;
-        f32 sp184;
-        f32 sp188;
-        f32 sp18C;
-        s32 sp190;
-        s32 sp194;
-        s32 sp198;
-        u8 reserved19C[4];
-        f32 sp1A0;
-        f32 sp1A4;
-        f32 sp1A8;
-        u8 reserved1AC[4];
-        f32 sp1B0;
-        f32 sp1B4;
-        f32 sp1B8;
-        f32 sp1BC;
-        u8 tail[32];
-    } local;
+    } words160;
+    f32 sp170[3];
+    f32 sp180[2];
+    f32 sp188[2];
+    f32 sp1A0[3];
+    f32 sp1B0[2];
+    f32 sp1B8[2];
     s32 var_a0_2;
     s32 var_a0_3;
     s32 var_a3;
@@ -535,17 +485,17 @@ block_163:
                 break;
             case 1:
             case 3:
-                local.sp48 = 0;
-                local.sp50 = D_auto_8007228C;
-                local.sp4C = D_auto_80072290;
-                matrixTransformPoint(arg0 + 0x40C, &local.sp48, &local.sp58);
+                words48.sp48 = 0;
+                words48.sp50 = D_auto_8007228C;
+                words48.sp4C = D_auto_80072290;
+                matrixTransformPoint(arg0 + 0x40C, &words48.sp48, &sp58[0]);
                 temp_f20 = D_auto_800722A0;
                 (*(f32 *)((u8 *)(arg0) + 0x3D0)) = (f32) ((f64) (*(f32 *)((u8 *)(arg0) + 0x3D0)) + D_80072298);
-                local.sp30 = local.sp58;
-                local.sp34 = local.sp5C;
-                local.sp38 = local.sp60;
-                local.sp44 = (*(f32 *)((u8 *)(arg0) + 0x42C)) * temp_f20;
-                local.sp40 = (*(f32 *)((u8 *)(arg0) + 0x434)) * temp_f20;
+                sp30[0] = sp58[0];
+                sp30[1] = sp58[1];
+                sp30[2] = sp58[2];
+                sp40[1] = (*(f32 *)((u8 *)(arg0) + 0x42C)) * temp_f20;
+                sp40[0] = (*(f32 *)((u8 *)(arg0) + 0x434)) * temp_f20;
                 if ((*(f32 *)((u8 *)(arg0) + 0x42C)) < 0.0f) {
                     var_s0 = -angleFromRadiansLookup((*(f32 *)((u8 *)(arg0) + 0x434)));
                 } else {
@@ -557,7 +507,7 @@ block_163:
                 } else {
                     var_v0_2 = 0x11;
                 }
-                if (effectSpawnRay(&local.sp30, &local.sp40, temp_f20, var_s0 & 0xFFFF, (*(u8 *)((u8 *)(arg0) + 4)), var_v0_2, 0, 0xF, (*(s32 *)((u8 *)(arg0) + 0x504)), temp_t0) >= 0) {
+                if (effectSpawnRay(&sp30[0], &sp40[0], temp_f20, var_s0 & 0xFFFF, (*(u8 *)((u8 *)(arg0) + 4)), var_v0_2, 0, 0xF, (*(s32 *)((u8 *)(arg0) + 0x504)), temp_t0) >= 0) {
                     if (unitIsState2(arg0) == 0) {
                         var_a0_2 = 0x16;
                         if ((*(u32 *)((u8 *)(arg1) + 0)) == 1) {
@@ -583,7 +533,7 @@ block_163:
                 goto block_139;
             case 11:
                 temp_s0 = playerGetRecord((*(u8 *)((u8 *)(arg0) + 4)));
-                local.sp80 = 0;
+                words80.sp80 = 0;
                 if ((*(s32 *)((u8 *)(arg0) + 0x18)) == 1) {
                     var_f0 = D_auto_800722A4;
                     var_f2 = D_auto_800722A8;
@@ -591,19 +541,19 @@ block_163:
                     var_f0 = D_auto_800722AC;
                     var_f2 = D_auto_800722B0;
                 }
-                local.sp88 = var_f0;
-                local.sp84 = var_f2;
-                matrixTransformPoint(arg0 + 0x40C, &local.sp80, &local.sp90);
+                words80.sp88 = var_f0;
+                words80.sp84 = var_f2;
+                matrixTransformPoint(arg0 + 0x40C, &words80.sp80, &sp90[0]);
                 (*(f32 *)((u8 *)(arg0) + 0x3D0)) = (f32) ((f64) (*(f32 *)((u8 *)(arg0) + 0x3D0)) + D_800722B8);
                 var_f20 = D_auto_800722C0;
-                if (temp_s0->value30C == 0) {
+                if (temp_s0->skill == 0) {
                     var_f20 = D_auto_800722C4;
                 }
-                local.sp68 = local.sp90;
-                local.sp6C = local.sp94;
-                local.sp70 = local.sp98;
-                local.sp7C = (*(f32 *)((u8 *)(arg0) + 0x42C)) * var_f20;
-                local.sp78 = (*(f32 *)((u8 *)(arg0) + 0x434)) * var_f20;
+                sp68[0] = sp90[0];
+                sp68[1] = sp90[1];
+                sp68[2] = sp90[2];
+                sp78[1] = (*(f32 *)((u8 *)(arg0) + 0x42C)) * var_f20;
+                sp78[0] = (*(f32 *)((u8 *)(arg0) + 0x434)) * var_f20;
                 if ((*(f32 *)((u8 *)(arg0) + 0x42C)) < 0.0f) {
                     var_s1 = -angleFromRadiansLookup((*(f32 *)((u8 *)(arg0) + 0x434)));
                 } else {
@@ -611,11 +561,11 @@ block_163:
                 }
                 var_a2 = var_s1 & 0xFFFF;
                 if (unitIsState2(arg0) != 0) {
-                    temp_v0_2 = effectSpawnKind16((Vec3f *)&local.sp68, var_f20, var_a2,
+                    temp_v0_2 = effectSpawnKind16((Vec3f *)&sp68[0], var_f20, var_a2,
                         (*(u8 *)((u8 *)(arg0) + 4)), 40, 16, 0, NULL, NULL,
                         (*(s32 *)((u8 *)(arg0) + 0x504)), 0);
                 } else {
-                    temp_v0_2 = effectSpawnKind16((Vec3f *)&local.sp68, var_f20, var_a2,
+                    temp_v0_2 = effectSpawnKind16((Vec3f *)&sp68[0], var_f20, var_a2,
                         (*(u8 *)((u8 *)(arg0) + 4)), 40, 16, 1, &temp_s0->camera.eye,
                         &temp_s0->camera.at, (*(s32 *)((u8 *)(arg0) + 0x504)),
                         ((*(u16 *)((u8 *)(arg0) + 0x14)) & 0x2000) ? (*(s16 *)((u8 *)(arg0) + 0x496)) : 0);
@@ -639,28 +589,28 @@ block_163:
                 }
                 goto block_139;
             case 2:
-                local.spB8 = D_auto_800722C8;
-                local.spB4 = D_auto_800722CC;
+                wordsB0.spB8 = D_auto_800722C8;
+                wordsB0.spB4 = D_auto_800722CC;
                 var_f0_2 = D_auto_800722D0;
                 if ((*(u8 *)((u8 *)(arg1) + 8)) & 1) {
                     var_f0_2 = D_auto_800722D4;
                 }
-                local.spB0 = var_f0_2;
+                wordsB0.spB0 = var_f0_2;
                 (*(u8 *)((u8 *)(arg1) + 8)) = (u8) ((*(u8 *)((u8 *)(arg1) + 8)) ^ 1);
-                matrixTransformPoint(arg0 + 0x54, &local.spB0, &local.spC0);
+                matrixTransformPoint(arg0 + 0x54, &wordsB0.spB0, &spC0[0]);
                 temp_f20_2 = D_auto_800722E0;
                 (*(f32 *)((u8 *)(arg0) + 0x3D0)) = (f32) ((f64) (*(f32 *)((u8 *)(arg0) + 0x3D0)) + D_auto_800722D8);
-                local.spA0 = local.spC0;
-                local.spA4 = local.spC4;
-                local.spA8 = local.spC8;
-                local.sp7C = (*(f32 *)((u8 *)(arg0) + 0x74)) * temp_f20_2;
-                local.sp78 = (*(f32 *)((u8 *)(arg0) + 0x7C)) * temp_f20_2;
+                spA0[0] = spC0[0];
+                spA0[1] = spC0[1];
+                spA0[2] = spC0[2];
+                sp78[1] = (*(f32 *)((u8 *)(arg0) + 0x74)) * temp_f20_2;
+                sp78[0] = (*(f32 *)((u8 *)(arg0) + 0x7C)) * temp_f20_2;
                 if ((*(f32 *)((u8 *)(arg0) + 0x74)) < 0.0f) {
                     var_s0_2 = -angleFromRadiansLookup((*(f32 *)((u8 *)(arg0) + 0x7C)));
                 } else {
                     var_s0_2 = angleFromRadiansLookup((*(f32 *)((u8 *)(arg0) + 0x7C)));
                 }
-                if (effectSpawnRay(&local.spA0, &local.sp78, temp_f20_2, var_s0_2 & 0xFFFF, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 2, 1, 0, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0) >= 0) {
+                if (effectSpawnRay(&spA0[0], &sp78[0], temp_f20_2, var_s0_2 & 0xFFFF, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 2, 1, 0, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0) >= 0) {
                     soundSetVolumeByNearestPlayer(0x22, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
                     if ((*(s32 *)((u8 *)(arg0) + 0x10)) == 0) {
                         (*(s32 *)((u8 *)(arg0) + 8)) = 0xF0;
@@ -669,7 +619,7 @@ block_163:
                 }
                 goto block_139;
             case 4:
-                local.spF8 = 0;
+                wordsF8.spF8 = 0;
                 if ((*(s32 *)((u8 *)(arg0) + 0x18)) == 1) {
                     var_f0_3 = D_auto_800722E4;
                     var_f2_2 = D_auto_800722E8;
@@ -677,19 +627,19 @@ block_163:
                     var_f0_3 = D_auto_800722EC;
                     var_f2_2 = D_auto_800722F0;
                 }
-                local.sp100 = var_f0_3;
-                local.spFC = var_f2_2;
-                matrixTransformPoint(arg0 + 0x40C, &local.spF8, &local.sp108);
+                wordsF8.sp100 = var_f0_3;
+                wordsF8.spFC = var_f2_2;
+                matrixTransformPoint(arg0 + 0x40C, &wordsF8.spF8, &sp108[0]);
                 (*(f32 *)((u8 *)(arg0) + 0x3D0)) = (f32) ((f64) (*(f32 *)((u8 *)(arg0) + 0x3D0)) + D_800722F8);
-                local.spD8 = local.sp110;
-                local.spD0 = local.sp108;
-                local.spD4 = local.sp10C;
+                spD0[2] = sp108[2];
+                spD0[0] = sp108[0];
+                spD0[1] = sp108[1];
                 temp_f0 = (*(f32 *)((u8 *)(arg0) + 0x42C)) * D_auto_80072300;
-                local.spE4 = temp_f0;
+                spE0[1] = temp_f0;
                 temp_f2 = (*(f32 *)((u8 *)(arg0) + 0x434)) * D_auto_80072300;
-                local.spE8 = -temp_f0;
-                local.spE0 = temp_f2;
-                local.spEC = temp_f2;
+                spE8[0] = -temp_f0;
+                spE0[0] = temp_f2;
+                spE8[1] = temp_f2;
                 if ((*(f32 *)((u8 *)(arg0) + 0x42C)) < 0.0f) {
                     var_fp = -angleFromRadiansLookup((*(f32 *)((u8 *)(arg0) + 0x434)));
                 } else {
@@ -701,11 +651,11 @@ block_163:
                     temp_f20_3 = D_auto_80072308;
 loop_73:
                     temp_f0_2 = randomFloatScaled(D_auto_8007230C) - D_auto_80072310;
-                    local.spF4 = (-local.spEC * temp_f0_2) / temp_f20_3;
-                    local.spF0 = (-local.spE8 * temp_f0_2) / temp_f20_3;
-                    local.sp11C = local.spE4 + ((local.spEC * temp_f0_2) / temp_f22);
-                    local.sp118 = local.spE0 + ((local.spE8 * temp_f0_2) / temp_f22);
-                    if ((effectSpawnKind02(&local.spD0, &local.sp118, &local.spF0, var_fp & 0xFFFF, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 0xE, 0, 0x10, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0) >= 0) && (var_s0_3 == 0)) {
+                    spF0[1] = (-spE8[1] * temp_f0_2) / temp_f20_3;
+                    spF0[0] = (-spE8[0] * temp_f0_2) / temp_f20_3;
+                    sp118[1] = spE0[1] + ((spE8[1] * temp_f0_2) / temp_f22);
+                    sp118[0] = spE0[0] + ((spE8[0] * temp_f0_2) / temp_f22);
+                    if ((effectSpawnKind02(&spD0[0], &sp118[0], &spF0[0], var_fp & 0xFFFF, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 0xE, 0, 0x10, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0) >= 0) && (var_s0_3 == 0)) {
                         soundSetVolumeByNearestPlayer(0xA, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
                         (*(s32 *)((u8 *)(arg1) + 4)) = (s32) D_801B4AA8;
                         if ((*(s32 *)((u8 *)(arg0) + 0x10)) == 0) {
@@ -718,15 +668,15 @@ loop_73:
                         goto loop_73;
                     }
                 } else {
-                    local.spF4 = 0.0f;
-                    local.spF0 = 0.0f;
+                    spF0[1] = 0.0f;
+                    spF0[0] = 0.0f;
                     temp_s1 = var_fp & 0xFFFF;
-                    effectSpawnKind02(&local.spD0, &local.spE0, &local.spF0, temp_s1, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 0xE, 0, 0x10, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0);
-                    local.spF4 = -local.spEC / D_auto_80072318;
-                    local.spF0 = -local.spE8 / D_auto_80072318;
-                    local.spE4 += local.spEC / D_auto_80072314;
-                    local.spE0 += local.spE8 / D_auto_80072314;
-                    if (effectSpawnKind02(&local.spD0, &local.spE0, &local.spF0, temp_s1, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 0xE, 0, 0x10, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0) >= 0) {
+                    effectSpawnKind02(&spD0[0], &spE0[0], &spF0[0], temp_s1, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 0xE, 0, 0x10, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0);
+                    spF0[1] = -spE8[1] / D_auto_80072318;
+                    spF0[0] = -spE8[0] / D_auto_80072318;
+                    spE0[1] += spE8[1] / D_auto_80072314;
+                    spE0[0] += spE8[0] / D_auto_80072314;
+                    if (effectSpawnKind02(&spD0[0], &spE0[0], &spF0[0], temp_s1, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 0xE, 0, 0x10, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0) >= 0) {
                         soundSetVolumeByNearestPlayer(0xA, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
                         (*(s32 *)((u8 *)(arg1) + 4)) = (s32) D_801B4AA8;
                         if ((*(s32 *)((u8 *)(arg0) + 0x10)) == 0) {
@@ -734,16 +684,16 @@ loop_73:
                         }
                         (*(s32 *)((u8 *)(arg0) + 0x4B4)) = (s32) D_801B4AA8;
                     }
-                    local.spF4 = local.spEC / D_auto_80072320;
-                    local.spF0 = local.spE8 / D_auto_80072320;
-                    local.spE4 -= local.spEC / D_auto_8007231C;
-                    local.spE0 -= local.spE8 / D_auto_8007231C;
-                    effectSpawnKind02(&local.spD0, &local.spE0, &local.spF0, var_fp & 0xFFFF, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 0xE, 0, 0x10, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0);
+                    spF0[1] = spE8[1] / D_auto_80072320;
+                    spF0[0] = spE8[0] / D_auto_80072320;
+                    spE0[1] -= spE8[1] / D_auto_8007231C;
+                    spE0[0] -= spE8[0] / D_auto_8007231C;
+                    effectSpawnKind02(&spD0[0], &spE0[0], &spF0[0], var_fp & 0xFFFF, (s32) (*(u8 *)((u8 *)(arg0) + 4)), 0xE, 0, 0x10, (*(s32 *)((u8 *)(arg0) + 0x504)), unitIsState2(arg0) == 0);
                 }
                 goto block_139;
             case 5:
             case 10:
-                local.sp130 = 0;
+                words130.sp130 = 0;
                 if ((*(s32 *)((u8 *)(arg0) + 0x18)) == 1) {
                     var_f0_4 = D_auto_80072324;
                     var_f2_3 = D_auto_80072328;
@@ -751,12 +701,12 @@ loop_73:
                     var_f0_4 = D_auto_8007232C;
                     var_f2_3 = D_auto_80072330;
                 }
-                local.sp138 = var_f0_4;
-                local.sp134 = var_f2_3;
-                matrixTransformPoint(arg0 + 0x40C, &local.sp130, &local.sp140);
-                local.sp120 = local.sp140;
-                local.sp124 = local.sp144;
-                local.sp128 = local.sp148;
+                words130.sp138 = var_f0_4;
+                words130.sp134 = var_f2_3;
+                matrixTransformPoint(arg0 + 0x40C, &words130.sp130, &sp140[0]);
+                sp120[0] = sp140[0];
+                sp120[1] = sp140[1];
+                sp120[2] = sp140[2];
                 temp_f2_2 = (*(f32 *)((u8 *)(arg0) + 0x3FC)) * D_auto_80072334;
                 if (D_auto_80072338 <= temp_f2_2) {
                     var_s0_4 = (s32) (temp_f2_2 - D_auto_80072338) | 0x80000000;
@@ -772,7 +722,7 @@ loop_73:
                 if (!((*(u16 *)((u8 *)(arg0) + 0x14)) & 0x2000)) {
                     var_v0_3 = 4;
                 }
-                if (effectKind0CSpawn(&local.sp120, var_s0_4 & 0xFFFF, (*(u8 *)((u8 *)(arg0) + 4)), var_a3, 0x26, var_v0_3, (*(s32 *)((u8 *)(arg0) + 0x504)), temp_t0_2) == 0) {
+                if (effectKind0CSpawn(&sp120[0], var_s0_4 & 0xFFFF, (*(u8 *)((u8 *)(arg0) + 4)), var_a3, 0x26, var_v0_3, (*(s32 *)((u8 *)(arg0) + 0x504)), temp_t0_2) == 0) {
                     soundSetVolumeByNearestPlayer(9, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
                     if ((*(s32 *)((u8 *)(arg0) + 0x10)) == 0) {
                         (*(s32 *)((u8 *)(arg0) + 8)) = 0xF0;
@@ -785,13 +735,13 @@ loop_73:
                 goto block_139;
             case 6:
             case 7:
-                local.sp160 = 0;
-                local.sp168 = D_auto_8007233C;
-                local.sp164 = D_auto_80072340;
-                matrixTransformPoint(arg0 + 0x40C, &local.sp160, &local.sp170);
-                local.sp150 = local.sp170;
-                local.sp154 = local.sp174;
-                local.sp158 = local.sp178;
+                words160.sp160 = 0;
+                words160.sp168 = D_auto_8007233C;
+                words160.sp164 = D_auto_80072340;
+                matrixTransformPoint(arg0 + 0x40C, &words160.sp160, &sp170[0]);
+                sp150[0] = sp170[0];
+                sp150[1] = sp170[1];
+                sp150[2] = sp170[2];
                 if ((*(f32 *)((u8 *)(arg0) + 0x42C)) < 0.0f) {
                     var_a1 = -angleFromRadiansLookup((*(f32 *)((u8 *)(arg0) + 0x434)));
                 } else {
@@ -800,56 +750,56 @@ loop_73:
                 temp_v1_5 = (*(u32 *)((u8 *)(arg1) + 0));
                 switch (temp_v1_5) {
                 case 6:
-                    if (effectSpawnKind0E(&local.sp150, var_a1 & 0xFFFF, (*(u8 *)((u8 *)(arg0) + 4)), (*(s32 *)((u8 *)(arg0) + 0x504))) >= 0) {
+                    if (effectSpawnKind0E(&sp150[0], var_a1 & 0xFFFF, (*(u8 *)((u8 *)(arg0) + 4)), (*(s32 *)((u8 *)(arg0) + 0x504))) >= 0) {
                         soundPlayEffectSlot(0x2D, 0);
                     }
                     break;
                 case 7:
-                    effectSpawnKind0F(&local.sp150, var_a1 & 0xFFFF, (*(u8 *)((u8 *)(arg0) + 4)), (*(s32 *)((u8 *)(arg0) + 0x504)));
+                    effectSpawnKind0F(&sp150[0], var_a1 & 0xFFFF, (*(u8 *)((u8 *)(arg0) + 4)), (*(s32 *)((u8 *)(arg0) + 0x504)));
                     break;
                 }
                 goto block_139;
             case 12:
                 if ((*(u16 *)((u8 *)(arg0) + 0x14)) & 0x2000) {
                     temp_f0_3 = -(*(f32 *)((u8 *)(arg0) + 0x74)) * D_auto_80072344;
-                    local.sp184 = temp_f0_3;
+                    sp180[1] = temp_f0_3;
                     temp_f2_3 = -(*(f32 *)((u8 *)(arg0) + 0x7C)) * D_auto_80072344;
-                    local.sp188 = -temp_f0_3;
-                    local.sp180 = temp_f2_3;
-                    local.sp18C = temp_f2_3;
-                    local.spEC = (*(f32 *)((u8 *)(arg0) + 0x24));
-                    local.spE8 = (*(f32 *)((u8 *)(arg0) + 0x2C));
-                    effectSpawnKind1E(&local.spE8, &local.sp180, &local.sp188, (*(u8 *)((u8 *)(arg0) + 4)), 0, 0);
+                    sp188[0] = -temp_f0_3;
+                    sp180[0] = temp_f2_3;
+                    sp188[1] = temp_f2_3;
+                    spE8[1] = (*(f32 *)((u8 *)(arg0) + 0x24));
+                    spE8[0] = (*(f32 *)((u8 *)(arg0) + 0x2C));
+                    effectSpawnKind1E(&spE8[0], &sp180[0], &sp188[0], (*(u8 *)((u8 *)(arg0) + 4)), 0, 0);
                     (*(s16 *)((u8 *)(arg0) + 0x498)) = 1;
                     goto block_139;
                 }
-                local.sp11C = (*(f32 *)((u8 *)(arg0) + 0x24));
-                local.sp118 = (*(f32 *)((u8 *)(arg0) + 0x2C));
-                if (effectSpawnKind1DMarker(&local.sp118, (*(u8 *)((u8 *)(arg0) + 4))) >= 0) {
+                sp118[1] = (*(f32 *)((u8 *)(arg0) + 0x24));
+                sp118[0] = (*(f32 *)((u8 *)(arg0) + 0x2C));
+                if (effectSpawnKind1DMarker(&sp118[0], (*(u8 *)((u8 *)(arg0) + 4))) >= 0) {
                     soundSetVolumeByNearestPlayer(0x19, (*(f32 *)((u8 *)(arg0) + 0x24)), (*(f32 *)((u8 *)(arg0) + 0x2C)));
                     goto block_139;
                 }
                 break;
             case 13:
-                local.sp190 = (*(s32 *)((u8 *)(&D_80072238) + 0));
-                local.sp194 = (*(s32 *)((u8 *)(&D_80072238) + 4));
-                local.sp198 = (*(s32 *)((u8 *)(&D_80072238) + 8));
+                sp190[0] = (*(s32 *)((u8 *)(&D_80072238) + 0));
+                sp190[1] = (*(s32 *)((u8 *)(&D_80072238) + 4));
+                sp190[2] = (*(s32 *)((u8 *)(&D_80072238) + 8));
                 if ((*(u16 *)((u8 *)(arg0) + 0x14)) & 0x2000) {
                     temp_f0_4 = -(*(f32 *)((u8 *)(arg0) + 0x74)) * D_auto_80072348;
-                    local.sp1B4 = temp_f0_4;
+                    sp1B0[1] = temp_f0_4;
                     temp_f2_4 = -(*(f32 *)((u8 *)(arg0) + 0x7C)) * D_auto_80072348;
-                    local.sp1B8 = -temp_f0_4;
-                    local.sp1B0 = temp_f2_4;
-                    local.sp1BC = temp_f2_4;
-                    local.sp18C = (*(f32 *)((u8 *)(arg0) + 0x24));
-                    local.sp188 = (*(f32 *)((u8 *)(arg0) + 0x2C));
+                    sp1B8[0] = -temp_f0_4;
+                    sp1B0[0] = temp_f2_4;
+                    sp1B8[1] = temp_f2_4;
+                    sp188[1] = (*(f32 *)((u8 *)(arg0) + 0x24));
+                    sp188[0] = (*(f32 *)((u8 *)(arg0) + 0x2C));
                     temp_f2_5 = ((*(f32 *)((u8 *)(arg0) + 0x34)) * D_auto_8007234C) + D_auto_80072350;
                     if (!(D_auto_80072354 <= temp_f2_5)) {
                         var_v0_4 = (s32) temp_f2_5 & 0xFFFF;
                     } else {
                         var_v0_4 = ((s32) (temp_f2_5 - D_auto_80072354) | 0x80000000) & 0xFFFF;
                     }
-                    effectSpawnKind1E(&local.sp188, &local.sp1B0, &local.sp1B8, (*(u8 *)((u8 *)(arg0) + 4)), var_v0_4, 1);
+                    effectSpawnKind1E(&sp188[0], &sp1B0[0], &sp1B8[0], (*(u8 *)((u8 *)(arg0) + 4)), var_v0_4, 1);
                     (*(s16 *)((u8 *)(arg0) + 0x49A)) = 1;
                     goto block_139;
                 }
@@ -858,19 +808,19 @@ loop_73:
                     if ((temp_v1_6 != 0) && (var_a0_4 = arg0 + 0x54, (temp_v1_6 != 2))) {
 
                     } else {
-                        local.sp198 = D_auto_8007235C;
+                        sp190[2] = D_auto_8007235C;
                         goto block_127;
                     }
                 } else {
-                    local.sp198 = D_auto_80072358;
+                    sp190[2] = D_auto_80072358;
 block_127:
                     var_a0_4 = arg0 + 0x54;
                 }
-                matrixTransformPoint(var_a0_4, &local.sp190, &local.sp1A0);
-                local.spEC = local.sp1A0;
-                local.spE8 = local.sp1A8;
-                local.sp184 = (*(f32 *)((u8 *)(arg0) + 0x24));
-                local.sp180 = (*(f32 *)((u8 *)(arg0) + 0x2C));
+                matrixTransformPoint(var_a0_4, sp190[0], &sp1A0[0]);
+                spE8[1] = sp1A0[0];
+                spE8[0] = sp1A0[2];
+                sp180[1] = (*(f32 *)((u8 *)(arg0) + 0x24));
+                sp180[0] = (*(f32 *)((u8 *)(arg0) + 0x2C));
                 temp_f2_6 = ((*(f32 *)((u8 *)(arg0) + 0x34)) * D_auto_80072360) + D_auto_80072364;
                 temp_a0_3 = (*(u8 *)((u8 *)(playerGetRecord((*(u8 *)((u8 *)(arg0) + 4)))) + 0x1AE));
                 if (D_auto_80072368 <= temp_f2_6) {
@@ -878,23 +828,23 @@ block_127:
                 } else {
                     var_a3_2 = (s32) temp_f2_6;
                 }
-                if (effectSpawnKind1B(temp_a0_3, (*(u8 *)((u8 *)(arg0) + 4)), 0, var_a3_2 & 0xFFFF, &local.spE8, &local.sp180, arg0, 0, 0) >= 0) {
+                if (effectSpawnKind1B(temp_a0_3, (*(u8 *)((u8 *)(arg0) + 4)), 0, var_a3_2 & 0xFFFF, &spE8[0], &sp180[0], arg0, 0, 0) >= 0) {
                     goto block_139;
                 }
                 break;
             case 14:
                 temp_f20_4 = D_auto_80072370;
-                local.sp1B4 = D_auto_8007236C;
-                local.sp1B0 = (*(f32 *)((u8 *)(arg0) + 0x24)) + temp_f20_4;
-                local.sp1B8 = (*(f32 *)((u8 *)(arg0) + 0x2C));
-                effectSpawnKind26(&local.sp1B0, 0x11);
-                local.sp1B0 = (*(f32 *)((u8 *)(arg0) + 0x24)) - temp_f20_4;
-                effectSpawnKind26(&local.sp1B0, 0x11);
-                local.sp1B8 = (*(f32 *)((u8 *)(arg0) + 0x2C)) + temp_f20_4;
-                local.sp1B0 = (*(f32 *)((u8 *)(arg0) + 0x24));
-                effectSpawnKind26(&local.sp1B0, 0x11);
-                local.sp1B8 = (*(f32 *)((u8 *)(arg0) + 0x2C)) - temp_f20_4;
-                effectSpawnKind26(&local.sp1B0, 0x11);
+                sp1B0[1] = D_auto_8007236C;
+                sp1B0[0] = (*(f32 *)((u8 *)(arg0) + 0x24)) + temp_f20_4;
+                sp1B8[0] = (*(f32 *)((u8 *)(arg0) + 0x2C));
+                effectSpawnKind26(&sp1B0[0], 0x11);
+                sp1B0[0] = (*(f32 *)((u8 *)(arg0) + 0x24)) - temp_f20_4;
+                effectSpawnKind26(&sp1B0[0], 0x11);
+                sp1B8[0] = (*(f32 *)((u8 *)(arg0) + 0x2C)) + temp_f20_4;
+                sp1B0[0] = (*(f32 *)((u8 *)(arg0) + 0x24));
+                effectSpawnKind26(&sp1B0[0], 0x11);
+                sp1B8[0] = (*(f32 *)((u8 *)(arg0) + 0x2C)) - temp_f20_4;
+                effectSpawnKind26(&sp1B0[0], 0x11);
                 (*(s32 *)((u8 *)(arg0) + 0x4B0)) = (s32) D_801B4AA8;
                 goto block_139;
             case 15:
@@ -1241,14 +1191,14 @@ INCLUDE_ASM("span_1000", unitAwardKillPoints);
 #include <ultra64.h>
 #include "shared/bt_span_1000_code_80094704.h"
 
-void unitDropRewardByKind(ButtonBinding *arg0, u32 arg1) {
-    switch (arg1) {
+void unitDropRewardByKind(CombatUnit *unit, u32 kind) {
+    switch (kind) {
     case 23:
         break;
     case 22:
         switch (randomNext() & 0x1F) {
         case 0:
-            unitAwardKillPoints(arg0, 1, 0);
+            unitAwardKillPoints(unit, 1, 0);
             break;
         case 1:
         case 2:
@@ -1256,7 +1206,7 @@ void unitDropRewardByKind(ButtonBinding *arg0, u32 arg1) {
         case 4:
         case 5:
         case 6:
-            unitAwardKillPoints(arg0, 2, 0);
+            unitAwardKillPoints(unit, 2, 0);
             break;
         case 7:
         case 8:
@@ -1264,50 +1214,50 @@ void unitDropRewardByKind(ButtonBinding *arg0, u32 arg1) {
         case 10:
         case 11:
         case 12:
-            unitAwardKillPoints(arg0, 3, 0);
+            unitAwardKillPoints(unit, 3, 0);
             break;
         case 13:
         case 14:
-            unitAwardKillPoints(arg0, 4, 0);
+            unitAwardKillPoints(unit, 4, 0);
             break;
         case 15:
         case 16:
         case 17:
         case 18:
         case 19:
-            unitAwardKillPoints(arg0, 7, 0);
+            unitAwardKillPoints(unit, 7, 0);
             break;
         case 20:
         case 21:
-            unitAwardKillPoints(arg0, 9, 0);
+            unitAwardKillPoints(unit, 9, 0);
             break;
         case 22:
         case 23:
-            unitAwardKillPoints(arg0, 0xF, 0);
+            unitAwardKillPoints(unit, 0xF, 0);
             break;
         case 24:
         case 25:
-            unitAwardKillPoints(arg0, 0xC, 0);
+            unitAwardKillPoints(unit, 0xC, 0);
             break;
         case 26:
         case 27:
         case 28:
         case 29:
-            unitAwardKillPoints(arg0, 0x12, 0);
+            unitAwardKillPoints(unit, 0x12, 0);
             break;
         case 30:
         case 31:
-            unitAwardKillPoints(arg0, 0x13, 0);
+            unitAwardKillPoints(unit, 0x13, 0);
             break;
         }
         break;
     case 1:
-        if ((arg0->channel != 0) && (D_801B4AA8 <= 0)) {
-            unitAwardKillPoints(arg0, 1, 0);
+        if ((unit->primary != 0) && (D_801B4AA8 <= 0)) {
+            unitAwardKillPoints(unit, 1, 0);
         }
         break;
     default:
-        unitAwardKillPoints(arg0, arg1, 0);
+        unitAwardKillPoints(unit, kind, 0);
         break;
     }
 }
@@ -1435,7 +1385,7 @@ s32 unitUpdateDriveAuto(void *self, f32 *rawInput) {
         maxSpeed = 0.1f;
     }
     unit->turretHeading -= (-input->turretTurn * 100.0f) * unit->turnRate * maxSpeed * 1.98f;
-    unit->value3F0 = 0;
+    unit->driveReset = 0;
 
     speedCap = 1.0f;
     if (*(s32 *)gameGetCurrentState() == 7) {
@@ -1748,7 +1698,7 @@ s32 unitUpdateDriveControl(void *self, f32 *rawInput, u8 mode) {
         maxSpeed = 0.1f;
     }
 
-    unit->value3F0 = 0;
+    unit->driveReset = 0;
     unit->leftTreadOffset += unit->leftTreadSpeed;
     unit->rightTreadOffset += unit->rightTreadSpeed;
     UNIT_F32(unit, 0x3A4) = UNIT_F32(unit, 0x3A8);
@@ -2218,22 +2168,11 @@ s32 soundSetPitch(s32, f32);
 s32 demoEventValueForKind(u16);
 
 void unitUpdateDriveDemo(CombatUnit *arg0, void *arg1) {
+    s32 reply[4];
+    HitReport report;
     f32 sp18[16], sp58[16], sp98[16];
-    struct {
-        u8 spD8;
-        u8 reservedD9[383];
-        s32 sp258;
-        u8 reserved25C[4];
-        u32 sp260;
-        s32 sp264;
-        s32 sp268;
-        s32 sp26C;
-        f32 sp270;
-        u8 reserved274[4];
-        f32 sp278;
-        s16 sp27C;
-        u8 tail[32];
-    } local;
+    u8 spD8[384];
+    s32 sp258;
     s32 *var_s0;
     f32 temp_f0;
     f32 temp_f0_2;
@@ -2326,14 +2265,14 @@ void unitUpdateDriveDemo(CombatUnit *arg0, void *arg1) {
             var_a3 = (s32) temp_f8;
         }
         spatialSampleMotionAt(arg0->record, (s32) arg0->position[0], (s32) arg0->position[2], var_a3 & 0xFFFF);
-        var_s0 = &local.spD8;
-        if (spatialBodyCollidesAny(arg0->record, var_s0, &local.sp258) & 0xFF) {
-            local.sp260 = (*(u32 *)((u8 *)(&D_80072498) + 0));
-            local.sp264 = (*(s32 *)((u8 *)(&D_80072498) + 4));
-            local.sp268 = (*(s32 *)((u8 *)(&D_80072498) + 8));
-            local.sp26C = (*(s32 *)((u8 *)(&D_80072498) + 0xC));
+        var_s0 = &spD8[0];
+        if (spatialBodyCollidesAny(arg0->record, var_s0, &sp258) & 0xFF) {
+            reply[0] = (*(u32 *)((u8 *)(&D_80072498) + 0));
+            reply[1] = (*(s32 *)((u8 *)(&D_80072498) + 4));
+            reply[2] = (*(s32 *)((u8 *)(&D_80072498) + 8));
+            reply[3] = (*(s32 *)((u8 *)(&D_80072498) + 0xC));
             var_s2 = 0;
-            if (local.sp258 > 0) {
+            if (sp258 > 0) {
                 temp_f20 = D_auto_80072774;
                 do {
                     if ((u32) (*(u32 *)((u8 *)(var_s0) + 0)) >= 4U) {
@@ -2342,14 +2281,14 @@ void unitUpdateDriveDemo(CombatUnit *arg0, void *arg1) {
                         } else {
                             var_v0 = angleFromRadiansLookup(arg0->matrix.matrix[2][2]);
                         }
-                        local.sp27C = var_v0;
-                        local.sp270 = (*(f32 *)((u8 *)(var_s0) + 4));
-                        local.sp278 = (*(f32 *)((u8 *)(var_s0) + 0xC));
+                        report.heading = var_v0;
+                        report.position.x = (*(f32 *)((u8 *)(var_s0) + 4));
+                        report.position.z = (*(f32 *)((u8 *)(var_s0) + 0xC));
                         temp_v1 = (*(s32 *)((u8 *)((*(u32 *)((u8 *)(var_s0) + 0))) + 8));
                         if (D_802C3804[temp_v1].callback != NULL) {
-                            D_802C3804[temp_v1].callback((QueryResult *) (*(u32 *)((u8 *)(var_s0) + 0)), arg0->effect, 0, &local.sp270, &local.sp260);
+                            D_802C3804[temp_v1].callback((QueryResult *) (*(u32 *)((u8 *)(var_s0) + 0)), arg0->effect, 0, &report, reply);
                         }
-                        switch (local.sp260) {
+                        switch (reply[0]) {
                         case 4:
                             var_f0 = (*(f32 *)((u8 *)(arg0) + 0x38C));
                             if (var_f0 < 0.0f) {
@@ -2373,7 +2312,7 @@ block_43:
                             arg0->pitchVelocity = (f32) ((f64) arg0->pitchVelocity - D_80072780);
                             break;
                         case 3:
-                            unitAwardKillPoints(arg0, local.sp264, 1);
+                            unitAwardKillPoints(arg0, reply[1], 1);
                             if (arg0->ammo[6] != 0) {
                                 arg0->specialWeapon = 0xA;
                                 arg0->ammo[0xA] = 1;
@@ -2390,7 +2329,7 @@ block_43:
                     }
                     var_s2 += 1;
                     var_s0 += 0x18;
-                } while (var_s2 < local.sp258);
+                } while (var_s2 < sp258);
             }
         }
         unitUpdateShake(arg0);
@@ -2540,36 +2479,16 @@ s32 sceneQueueBillboardParts(Scene *, s16, s32 *, f32, f32, s32, s32, s32, s32, 
 #include "game/scene_resources.h"
 
 void unitQueueDrawParts(void *member) {
-    struct {
-        f32 sp28;
-        f32 sp2C;
-        f32 sp30;
-        f32 sp34;
-        f32 sp38;
-        f32 sp3C;
-        f32 sp40;
-        f32 sp44;
-        s32 sp48;
-        s32 sp4C;
-        s32 sp50;
-        f32 sp54;
-        f32 sp58;
-        u8 reserved5C[140];
-        s32 spE8;
-        u8 reservedEC[8];
-        void *spF4;
-        u8 reservedF8[4];
-        u32 spFC;
-        u8 reserved100[4];
-        s32 sp104;
-        u8 reserved108[4];
-        f32 *sp10C;
-        u8 reserved110[4];
-        s32 sp114;
-        u8 reserved118[4];
-        s32 sp11C;
-        u8 tail[32];
-    } local;
+    s32 sp48[2];
+    f32 sp28[8];
+    f32 sp50[3];
+    s32 spE8;
+    void *spF4;
+    u32 spFC;
+    s32 sp104;
+    f32 *sp10C;
+    s32 sp114;
+    s32 sp11C;
     f32 transform[17];
     f32 spA8[4][4];
     s32 *var_a2_2;
@@ -2620,30 +2539,30 @@ void unitQueueDrawParts(void *member) {
     var_s4 = 1;
     temp_s1 = playerGetRecord((u16) (*(u8 *)((u8 *)(member) + 4)));
     temp_a0 = temp_s1->id;
-    local.sp104 = 0;
+    sp104 = 0;
     var_s5 = NULL;
-    local.spF4 = tableEntry72Get(temp_a0);
+    spF4 = tableEntry72Get(temp_a0);
     var_s6 = 0;
     var_s7 = NULL;
-    local.spFC = (u32) temp_s1->soundClass;
+    spFC = (u32) temp_s1->soundClass;
     if ((*(u32 *)((u8 *)(member) + 0x450)) != D_801B4AA0) {
         (*(s32 *)((u8 *)(member) + 0x94)) = 0;
         (*(s32 *)((u8 *)(member) + 0x44C)) = 0;
         (*(u32 *)((u8 *)(member) + 0x450)) = (u32) D_801B4AA0;
     }
-    local.sp2C = (*(f32 *)((u8 *)(member) + 0x24)) - D_80072884;
-    local.sp28 = (*(f32 *)((u8 *)(member) + 0x2C)) - D_80072884;
-    local.sp34 = (*(f32 *)((u8 *)(member) + 0x24)) - D_80072884;
-    local.sp30 = (*(f32 *)((u8 *)(member) + 0x2C)) + D_80072884;
-    local.sp3C = (*(f32 *)((u8 *)(member) + 0x24)) + D_80072884;
-    local.sp38 = (*(f32 *)((u8 *)(member) + 0x2C)) + D_80072884;
-    local.sp44 = (*(f32 *)((u8 *)(member) + 0x24)) + D_80072884;
-    local.sp40 = (*(f32 *)((u8 *)(member) + 0x2C)) - D_80072884;
+    sp28[1] = (*(f32 *)((u8 *)(member) + 0x24)) - D_80072884;
+    sp28[0] = (*(f32 *)((u8 *)(member) + 0x2C)) - D_80072884;
+    sp28[3] = (*(f32 *)((u8 *)(member) + 0x24)) - D_80072884;
+    sp28[2] = (*(f32 *)((u8 *)(member) + 0x2C)) + D_80072884;
+    sp28[5] = (*(f32 *)((u8 *)(member) + 0x24)) + D_80072884;
+    sp28[4] = (*(f32 *)((u8 *)(member) + 0x2C)) + D_80072884;
+    sp28[7] = (*(f32 *)((u8 *)(member) + 0x24)) + D_80072884;
+    sp28[6] = (*(f32 *)((u8 *)(member) + 0x2C)) - D_80072884;
     temp_v0 = sceneGet(D_801B4AA0);
-    var_fp = sceneQuadVisibleMask(temp_v0, &local.sp28);
+    var_fp = sceneQuadVisibleMask(temp_v0, &sp28[0]);
     (*(s8 *)((u8 *)(member) + 0x370)) = var_fp;
     if (((*(s32 *)((u8 *)(member) + 0xC)) != 0) && (((*(void **)((u8 *)(member) + 0x98)) == NULL) || ((*(s32 *)((u8 *)(member) + 0x10)) != 0))) {
-        local.sp104 = 1;
+        sp104 = 1;
     }
     temp_v1 = (*(void **)((u8 *)(member) + 0x98));
     if (temp_v1 != NULL) {
@@ -2654,9 +2573,9 @@ void unitQueueDrawParts(void *member) {
             var_f2 = D_auto_80072888;
             var_f0 = (*(f32 *)((u8 *)(member) + 0x24)) + 0.0f;
 block_14:
-            local.sp50 = (*(s32 *)&var_f0);
-            local.sp54 = (*(f32 *)((u8 *)(member) + 0x28)) + var_f2;
-            local.sp58 = (*(f32 *)((u8 *)(member) + 0x2C)) + 0.0f;
+            sp50[0] = var_f0;
+            sp50[1] = (*(f32 *)((u8 *)(member) + 0x28)) + var_f2;
+            sp50[2] = (*(f32 *)((u8 *)(member) + 0x2C)) + 0.0f;
             break;
         case 0:
             var_f2 = D_auto_8007288C;
@@ -2669,8 +2588,8 @@ block_14:
         }
         if (var_s0 != NULL) {
             temp_f20 = D_auto_80072894;
-            local.sp10C = &transform[0];
-            local.sp114 = var_fp & ~(1 << (*(u8 *)((u8 *)(member) + 4))) & 0xFF;
+            sp10C = &transform[0];
+            sp114 = var_fp & ~(1 << (*(u8 *)((u8 *)(member) + 4))) & 0xFF;
             do {
                 var_a3 = &transform[0];
                 if (D_auto_80135776 != 0) {
@@ -2684,29 +2603,29 @@ block_14:
                         var_a3 += 4;
                     } while (var_a2 != &D_80072800 + 16);
                     *var_a3 = *var_a2;
-                    targetSetRotationBasis(local.sp10C, local.sp50, local.sp54, (*(s32 *)&local.sp58), (u16) (((D_801B4AA0 % 30) * 0x888) & 0xFFFF));
-                    sceneSpawnForMaskedPlayers(temp_v0, (s32) D_auto_802D5A60, local.sp10C, 0, 0, (u8) local.sp114);
+                    targetSetRotationBasis(sp10C, (*(s32 *)&sp50[0]), sp50[1], (*(s32 *)&sp50[2]), (u16) (((D_801B4AA0 % 30) * 0x888) & 0xFFFF));
+                    sceneSpawnForMaskedPlayers(temp_v0, (s32) D_auto_802D5A60, sp10C, 0, 0, (u8) sp114);
                 } else {
-                    sceneQueueBillboardParts(temp_v0, D_auto_802D5AAC, &local.sp50, temp_f20, temp_f20, 0, 0, 0, 0, local.sp114);
+                    sceneQueueBillboardParts(temp_v0, D_auto_802D5AAC, sp50, temp_f20, temp_f20, 0, 0, 0, 0, sp114);
                 }
-                local.sp58 = (f32) ((f64) local.sp58 + D_auto_80072898);
+                sp50[2] = (f32) ((f64) sp50[2] + D_auto_80072898);
                 var_s0 = (*(void **)((u8 *)(var_s0) + 0x2C));
             } while (var_s0 != NULL);
         }
     }
-    if (local.sp104 != 0) {
+    if (sp104 != 0) {
         if ((*(s32 *)((u8 *)(member) + 8)) != 0) {
-            local.sp48 = 0xFA000000;
-            local.sp4C = (temp_s1->red << 0x18) | (temp_s1->green << 0x10) | (temp_s1->blue << 8) | (*(u8 *)((u8 *)(member) + 0xB));
+            sp48[0] = 0xFA000000;
+            sp48[1] = (temp_s1->red << 0x18) | (temp_s1->green << 0x10) | (temp_s1->blue << 8) | (*(u8 *)((u8 *)(member) + 0xB));
             goto block_28;
         }
         temp_s0 = (*(u8 *)((u8 *)(member) + 4));
         if ((s32) temp_s0 < gameModeGet()) {
-            local.sp48 = 0xFA000000;
-            local.sp4C = (temp_s1->red << 0x18) | (temp_s1->green << 0x10) | (temp_s1->blue << 8) | 0x18;
+            sp48[0] = 0xFA000000;
+            sp48[1] = (temp_s1->red << 0x18) | (temp_s1->green << 0x10) | (temp_s1->blue << 8) | 0x18;
             var_fp = 1 << (*(u8 *)((u8 *)(member) + 4));
 block_28:
-            var_s5 = &local.sp48;
+            var_s5 = sp48[0];
             var_s6 = 1;
             var_s7 = &D_80125808;
             var_s4 = 4;
@@ -2717,20 +2636,20 @@ block_29:
         temp_v1_2 = (*(s32 *)((u8 *)(member) + 0x18));
         switch (temp_v1_2) {
         case 1:
-            if (local.sp104 == 0) {
+            if (sp104 == 0) {
                 sceneSpawnForMaskedPlayers(temp_v0, (s32) D_auto_802D5AD6, member + 0x54, 5, 0, (u8) (var_fp & 0xFF));
             }
             temp_a0_3 = (*(s32 *)((u8 *)(member) + 0x1C));
             if (((s32) (*(s32 *)((u8 *)(member) + 0x20)) / 2) < temp_a0_3) {
-                temp_a1 = (*(u8 *)((u8 *)(local.spF4) + 0x3D));
-                if ((temp_a1 != 0xFF) & (local.sp104 == 0)) {
+                temp_a1 = (*(u8 *)((u8 *)(spF4) + 0x3D));
+                if ((temp_a1 != 0xFF) & (sp104 == 0)) {
                     sceneSpawnForMaskedPlayers(temp_v0, (s32) *(&D_auto_802D5B0A + temp_a1), member + 0x54, 2, 0, (u8) (var_fp & 0xFF));
                 }
                 var_s1 = member + 0x54;
                 var_s0_2 = var_fp & 0xFF;
                 sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A64, var_s1, var_s4, (u8) (*(u8 *)((u8 *)(member) + 0x406)) >> 4, var_s0_2, var_s5, var_s6, var_s7);
                 sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A66, var_s1, var_s4, (u8) (*(u8 *)((u8 *)(member) + 0x407)) >> 4, var_s0_2, var_s5, var_s6, var_s7);
-                sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A62, var_s1, var_s4, local.spFC, var_s0_2, var_s5, var_s6, var_s7);
+                sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A62, var_s1, var_s4, spFC, var_s0_2, var_s5, var_s6, var_s7);
                 temp_t1 = (*(s32 *)((u8 *)(member) + 0x46C));
                 temp_t0 = *(&D_80125EC0 + (*(s32 *)((u8 *)(member) + 0x468)));
                 var_a3_2 = &transform[0];
@@ -2746,62 +2665,62 @@ block_29:
                     } while (var_a2_2 != (&D_auto_80072844 + 16));
                     temp_s0_2 = member + 0x54;
                     var_s1 = (f32 (*)[4]) &spA8[0];
-                    local.spE8 = 0;
+                    spE8 = 0;
                     transform[14] = ((f32) ((temp_t1 + temp_t0) - D_801B4AA8) * D_auto_800728A0) / (f32) temp_t0;
                     matrixMultiply4x4((f32 (*)[4]) &transform[0], temp_s0_2, var_s1);
                     if ((*(u8 *)((u8 *)(member) + 0x470)) & 1) {
                         var_s0_2 = var_fp & 0xFF;
-                        sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A68, temp_s0_2, var_s4, local.spFC, var_s0_2, var_s5, var_s6, var_s7);
+                        sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A68, temp_s0_2, var_s4, spFC, var_s0_2, var_s5, var_s6, var_s7);
                         var_a1 = D_auto_802D5A6A;
                     } else {
                         var_s0_2 = var_fp & 0xFF;
-                        sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A6A, temp_s0_2, var_s4, local.spFC, var_s0_2, var_s5, var_s6, var_s7);
+                        sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A6A, temp_s0_2, var_s4, spFC, var_s0_2, var_s5, var_s6, var_s7);
                         var_a1 = D_auto_802D5A68;
                     }
                 } else {
-                    sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A68, var_s1, var_s4, local.spFC, var_s0_2, var_s5, var_s6, var_s7);
+                    sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A68, var_s1, var_s4, spFC, var_s0_2, var_s5, var_s6, var_s7);
                     var_a1 = D_auto_802D5A6A;
                 }
                 goto block_69;
             }
             if (temp_a0_3 > 0) {
-                temp_a1_2 = (*(u8 *)((u8 *)(local.spF4) + 0x3D));
-                if ((temp_a1_2 != 0xFF) & (local.sp104 == 0)) {
+                temp_a1_2 = (*(u8 *)((u8 *)(spF4) + 0x3D));
+                if ((temp_a1_2 != 0xFF) & (sp104 == 0)) {
                     sceneSpawnForMaskedPlayers(temp_v0, (s32) *(&D_auto_802D5B5A + temp_a1_2), member + 0x54, 2, 0, (u8) (var_fp & 0xFF));
                 }
                 var_s1 = member + 0x54;
                 var_s0_2 = var_fp & 0xFF;
                 sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A64, var_s1, var_s4, (u8) (*(u8 *)((u8 *)(member) + 0x406)) >> 4, var_s0_2, var_s5, var_s6, var_s7);
                 sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A66, var_s1, var_s4, (u8) (*(u8 *)((u8 *)(member) + 0x407)) >> 4, var_s0_2, var_s5, var_s6, var_s7);
-                sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A72, var_s1, var_s4, local.spFC, var_s0_2, var_s5, var_s6, var_s7);
-                sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A74, var_s1, var_s4, local.spFC, var_s0_2, var_s5, var_s6, var_s7);
+                sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A72, var_s1, var_s4, spFC, var_s0_2, var_s5, var_s6, var_s7);
+                sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A74, var_s1, var_s4, spFC, var_s0_2, var_s5, var_s6, var_s7);
                 var_a1 = D_auto_802D5A6C;
 block_69:
-                sceneQueueModelPartsMasked(temp_v0, var_a1, var_s1, var_s4, local.spFC, var_s0_2, var_s5, var_s6, var_s7);
+                sceneQueueModelPartsMasked(temp_v0, var_a1, var_s1, var_s4, spFC, var_s0_2, var_s5, var_s6, var_s7);
                 return;
             }
             return;
         case 2:
-            if (local.sp104 == 0) {
+            if (sp104 == 0) {
                 temp_t3 = var_fp & 0xFF;
-                local.sp11C = temp_t3;
+                sp11C = temp_t3;
                 sceneSpawnForMaskedPlayers(temp_v0, (s32) D_auto_802D5AD8, member + 0x54, 5, 0, (u8) temp_t3);
                 transform[0] = (*(f32 *)((u8 *)(member) + 0x24)) + 0.0f;
                 transform[1] = (*(f32 *)((u8 *)(member) + 0x28)) + D_auto_800728A4;
                 transform[2] = (*(f32 *)((u8 *)(member) + 0x2C)) + 0.0f;
                 if ((gameStateModeIs3To6() != 0) && ((*(u8 *)((u8 *)(member) + 4)) != 0) && ((*(u16 *)((u8 *)(member) + 0x14)) & 4)) {
                     temp_f20_2 = D_auto_800728A8;
-                    sceneQueueBillboardParts(temp_v0, D_auto_802D5AF2, (s32 *) &transform[0], temp_f20_2, temp_f20_2, 0, 0, 0, 0, local.sp11C);
-                    sceneQueueBillboardParts(temp_v0, D_auto_802D5AF4, (s32 *) &transform[0], (f32) (*(s32 *)((u8 *)(member) + 0x1C)) / (f32) (*(s32 *)((u8 *)(member) + 0x20)), temp_f20_2, 0, 0, 0, 0, local.sp11C);
+                    sceneQueueBillboardParts(temp_v0, D_auto_802D5AF2, (s32 *) &transform[0], temp_f20_2, temp_f20_2, 0, 0, 0, 0, sp11C);
+                    sceneQueueBillboardParts(temp_v0, D_auto_802D5AF4, (s32 *) &transform[0], (f32) (*(s32 *)((u8 *)(member) + 0x1C)) / (f32) (*(s32 *)((u8 *)(member) + 0x20)), temp_f20_2, 0, 0, 0, 0, sp11C);
                 }
             }
             temp_a0_4 = (*(s32 *)((u8 *)(member) + 0x1C));
             if (((s32) (*(s32 *)((u8 *)(member) + 0x20)) / 2) < temp_a0_4) {
-                temp_a1_3 = (*(u8 *)((u8 *)(local.spF4) + 0x3D));
-                if ((temp_a1_3 != 0xFF) & (local.sp104 == 0)) {
+                temp_a1_3 = (*(u8 *)((u8 *)(spF4) + 0x3D));
+                if ((temp_a1_3 != 0xFF) & (sp104 == 0)) {
                     sceneSpawnForMaskedPlayers(temp_v0, (s32) *(&D_auto_802D5B1E + temp_a1_3), member + 0x40C, 2, 0, (u8) (var_fp & 0xFF));
                 }
-                sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A82, member + 0x40C, var_s4, local.spFC, var_fp & 0xFF, var_s5, var_s6, var_s7);
+                sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A82, member + 0x40C, var_s4, spFC, var_fp & 0xFF, var_s5, var_s6, var_s7);
                 var_s0_3 = var_fp;
                 if (temp_s1->cameraEffect == (*(s32 *)((u8 *)(member) + 0x504))) {
                     if ((temp_s1->cameraAttached != 0) && (temp_s1->soundMode == 0)) {
@@ -2816,7 +2735,7 @@ block_69:
                 goto block_69;
             }
             if (temp_a0_4 > 0) {
-                sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A8A, member + 0x40C, var_s4, local.spFC, var_fp & 0xFF, var_s5, var_s6, var_s7);
+                sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A8A, member + 0x40C, var_s4, spFC, var_fp & 0xFF, var_s5, var_s6, var_s7);
                 var_s0_4 = var_fp;
                 if (temp_s1->cameraEffect == (*(s32 *)((u8 *)(member) + 0x504))) {
                     if ((temp_s1->cameraAttached != 0) && (temp_s1->soundMode == 0)) {
@@ -2832,40 +2751,40 @@ block_69:
             }
             break;
         default:
-            if (local.sp104 == 0) {
+            if (sp104 == 0) {
                 sceneSpawnForMaskedPlayers(temp_v0, (s32) D_auto_802D5AD4, member + 0x54, 5, 0, (u8) (var_fp & 0xFF));
             }
             temp_a0_5 = (*(s32 *)((u8 *)(member) + 0x1C));
             if (((s32) (*(s32 *)((u8 *)(member) + 0x20)) / 2) < temp_a0_5) {
-                temp_a1_4 = (*(u8 *)((u8 *)(local.spF4) + 0x3D));
-                if ((temp_a1_4 != 0xFF) & (local.sp104 == 0)) {
+                temp_a1_4 = (*(u8 *)((u8 *)(spF4) + 0x3D));
+                if ((temp_a1_4 != 0xFF) & (sp104 == 0)) {
                     temp_s0_3 = var_fp & 0xFF;
                     sceneSpawnForMaskedPlayers(temp_v0, (s32) *(&D_auto_802D5B32 + temp_a1_4), member + 0x40C, 2, 0, (u8) temp_s0_3);
-                    sceneSpawnForMaskedPlayers(temp_v0, (s32) *(&D_auto_802D5AF6 + ((*(u8 *)((u8 *)(local.spF4) + 0x3D)) * 2)), member + 0x54, 2, 0, (u8) temp_s0_3);
+                    sceneSpawnForMaskedPlayers(temp_v0, (s32) *(&D_auto_802D5AF6 + ((*(u8 *)((u8 *)(spF4) + 0x3D)) * 2)), member + 0x54, 2, 0, (u8) temp_s0_3);
                 }
                 var_s1_2 = member + 0x54;
                 var_s0_5 = var_fp & 0xFF;
                 sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A46, var_s1_2, var_s4, (u8) (*(u8 *)((u8 *)(member) + 0x406)) >> 4, var_s0_5, var_s5, var_s6, var_s7);
                 sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A48, var_s1_2, var_s4, (u8) (*(u8 *)((u8 *)(member) + 0x407)) >> 4, var_s0_5, var_s5, var_s6, var_s7);
-                sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A4A, member + 0x40C, var_s4, local.spFC, var_s0_5, var_s5, var_s6, var_s7);
+                sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A4A, member + 0x40C, var_s4, spFC, var_s0_5, var_s5, var_s6, var_s7);
                 var_a1_2 = D_auto_802D5A4C;
                 goto block_80;
             }
             if (temp_a0_5 > 0) {
-                temp_a1_5 = (*(u8 *)((u8 *)(local.spF4) + 0x3D));
-                if ((temp_a1_5 != 0xFF) & (local.sp104 == 0)) {
+                temp_a1_5 = (*(u8 *)((u8 *)(spF4) + 0x3D));
+                if ((temp_a1_5 != 0xFF) & (sp104 == 0)) {
                     temp_s0_4 = var_fp & 0xFF;
                     sceneSpawnForMaskedPlayers(temp_v0, (s32) *(&D_auto_802D5B82 + temp_a1_5), member + 0x40C, 2, 0, (u8) temp_s0_4);
-                    sceneSpawnForMaskedPlayers(temp_v0, (s32) *(&D_auto_802D5B46 + ((*(u8 *)((u8 *)(local.spF4) + 0x3D)) * 2)), member + 0x54, 2, 0, (u8) temp_s0_4);
+                    sceneSpawnForMaskedPlayers(temp_v0, (s32) *(&D_auto_802D5B46 + ((*(u8 *)((u8 *)(spF4) + 0x3D)) * 2)), member + 0x54, 2, 0, (u8) temp_s0_4);
                 }
                 var_s1_2 = member + 0x54;
                 var_s0_5 = var_fp & 0xFF;
                 sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A46, var_s1_2, var_s4, (u8) (*(u8 *)((u8 *)(member) + 0x406)) >> 4, var_s0_5, var_s5, var_s6, var_s7);
                 sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A48, var_s1_2, var_s4, (u8) (*(u8 *)((u8 *)(member) + 0x407)) >> 4, var_s0_5, var_s5, var_s6, var_s7);
-                sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A56, member + 0x40C, var_s4, local.spFC, var_s0_5, var_s5, var_s6, var_s7);
+                sceneQueueModelPartsMasked(temp_v0, D_auto_802D5A56, member + 0x40C, var_s4, spFC, var_s0_5, var_s5, var_s6, var_s7);
                 var_a1_2 = D_auto_802D5A58;
 block_80:
-                sceneQueueModelPartsMasked(temp_v0, var_a1_2, var_s1_2, var_s4, local.spFC, var_s0_5, var_s5, var_s6, var_s7);
+                sceneQueueModelPartsMasked(temp_v0, var_a1_2, var_s1_2, var_s4, spFC, var_s0_5, var_s5, var_s6, var_s7);
             }
             if (value80137900Get() != 0) {
                 temp_s0_5 = var_fp & 0xFF;

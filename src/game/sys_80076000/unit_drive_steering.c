@@ -3,7 +3,6 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "game/ai_commands.h"
 #include "shared/bt_span_1000_code_800e0b00.h"
 #include "span_1000/code_800e21e4.h"
@@ -338,7 +337,8 @@ INCLUDE_ASM("span_1000", aiComputeUnitInput);
 #include "shared/bt_span_1000_code_800e21e4.h"
 #include "shared/bt_unit.h"
 #include "span_1000/code_800e21e4.h"
-#include "span_1000/code_80097038.h"
+#include "shared/bt_span_1000_code_80091a60.h"
+#include "shared/bt_unit.h"
 
               /* size 0x0 */
 
@@ -679,7 +679,8 @@ void targetFillFromObject(TargetSelection *out, CombatUnit *owner)
     }
 }
 #include "shared/bt_span_1000_code_800e21e4.h"
-#include "span_1000/code_80097038.h"
+#include "shared/bt_span_1000_code_80091a60.h"
+#include "shared/bt_unit.h"
 #include "span_1000/code_800e21e4.h"
 
 void targetSelectUnitMode5(TargetSelection *selection, s16 sourceId, s16 targetId) {

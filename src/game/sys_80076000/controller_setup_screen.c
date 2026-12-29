@@ -2,7 +2,6 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "game/cart_boot.h"
 #include "include_asm.h"
 
@@ -893,38 +892,21 @@ void menuSetupPlayerSlotsB(void) {
 #ifdef NON_MATCHING
 
 s32 menuDrawPlayerSelectFrame(s32 unused) {
-    struct {
-        s32 sp44;
-        u8 reserved48[7];
-        u8 sp4F;
-        u8 reserved50[7];
-        u8 sp57;
-        u8 reserved58[4];
-        s32 sp5C;
-        u8 reserved60[4];
-        s32 sp64;
-        u8 reserved68[4];
-        s32 sp6C;
-        u8 reserved70[76];
-        u32 spBC;
-        u8 reservedC0[4];
-        u32 spC4;
-        u8 reservedC8[4];
-        s32 spCC;
-        u8 reservedD0[4];
-        s32 spD4;
-        u8 reservedD8[4];
-        s32 spDC;
-        u8 reservedE0[4];
-        s32 * spE4;
-        u8 reservedE8[4];
-        s32 * spEC;
-        u8 reservedF0[4];
-        s32 * spF4;
-        u8 reservedF8[4];
-        s32 * spFC;
-        u8 tail[32];
-    } local;
+    s32 sp44;
+    u8 sp4F;
+    u8 sp57;
+    s32 sp5C;
+    s32 sp64;
+    s32 sp6C;
+    u32 spBC;
+    u32 spC4;
+    s32 spCC;
+    s32 spD4;
+    s32 spDC;
+    s32 *spE4;
+    s32 *spEC;
+    s32 *spF4;
+    s32 *spFC;
     Gfx *temp_t0;
     Gfx *temp_t0_2;
     Gfx *temp_t0_3;
@@ -1034,8 +1016,8 @@ loop_2:
     } while (var_fp < 4);
     temp_v1 = D_803276D4;
     temp_f20_2 = D_auto_80074120;
-    local.sp5C = 0xF5000100;
-    local.sp64 = 0x073FC000;
+    sp5C = 0xF5000100;
+    sp64 = 0x073FC000;
     temp_v1->words.w0 = 0xFD100000;
     (*(s32 *)((u8 *)(temp_v1) + 8)) = 0xE8000000;
     (*(s32 *)((u8 *)(temp_v1) + 0xC)) = 0;
@@ -1098,7 +1080,7 @@ loop_2:
     D_803276D4 = temp_v0_5 + 6;
     gfxDrawTextureTileScaled(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x18))] + 0x200, 2, 1, 8, 0xC3, 0x20, 0x20, 0x16, 0x16, 8, 0xC3, 0, 0, temp_f20_2, temp_f20_2);
     temp_v0_6 = D_803276D4;
-    local.sp6C = 0xFA000000;
+    sp6C = 0xFA000000;
     temp_v0_6->words.w0 = 0xFD100000;
     (*(s32 *)((u8 *)(temp_v0_6) + 8)) = 0xE8000000;
     (*(s32 *)((u8 *)(temp_v0_6) + 0xC)) = 0;
@@ -1118,7 +1100,7 @@ loop_2:
     temp_t0->words.w1 = 0xFF2FFFFF;
     D_803276D4 = temp_t0 + 2;
     temp_v1_2 = *D_80328400 * 4;
-    local.sp6C = 0xFA000101;
+    sp6C = 0xFA000101;
     (*(s32 *)((u8 *)(temp_t0) + 8)) = 0xFA000101;
     (*(s32 *)((u8 *)(temp_t0) + 0x10)) = 0xFD100000;
     (*(s32 *)((u8 *)(temp_t0) + 0xC)) = (s32) ((*(u8 *)((u8 *)&D_auto_8013523B + temp_v1_2) << 0x18) | (*(u8 *)((u8 *)&D_auto_8013524F + temp_v1_2) << 0x10) | (*(u8 *)((u8 *)&D_auto_80135263 + temp_v1_2) << 8) | 0xFF);
@@ -1155,11 +1137,11 @@ loop_2:
     D_803276D4 = temp_t0_2 + 7;
     gfxDrawTextureTileScaled(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 8))] + 0x200, 2, 1, 0x71, 0x3F, 0x20, 0x20, 0xA0, 0x41, 0x71, 0x3F, 0, 0, temp_f20_2, temp_f20_2);
     temp_t0_3 = D_803276D4;
-    local.spE4 = &D_auto_80135284;
+    spE4 = &D_auto_80135284;
     D_803276D4 = temp_t0_3 + 1;
     temp_v0_7 = D_auto_80328408 * 4;
     temp_t0_3->words.w0 = 0xFA000101;
-    local.spEC = &D_auto_80135274;
+    spEC = &D_auto_80135274;
     (*(s32 *)((u8 *)(temp_t0_3) + 8)) = 0xFD100000;
     temp_t0_3->words.w1 = (*(u8 *)((u8 *)&D_auto_8013523B + temp_v0_7) << 0x18) | (*(u8 *)((u8 *)&D_auto_8013524F + temp_v0_7) << 0x10) | (*(u8 *)((u8 *)&D_auto_80135263 + temp_v0_7) << 8) | 0xFF;
     (*(s32 *)((u8 *)(temp_t0_3) + 0x10)) = 0xE8000000;
@@ -1176,11 +1158,11 @@ loop_2:
     D_803276D4 = temp_t0_3 + 7;
     gfxDrawTextureTileScaled(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x10))] + 0x200, 2, 1, 0x71, 0x3F, 0x20, 0x20, 0x2F, 0x80, 0x71, 0x3F, 0, 0, temp_f20_2, temp_f20_2);
     temp_t0_4 = D_803276D4;
-    local.spF4 = D_803283F0;
+    spF4 = D_803283F0;
     D_803276D4 = temp_t0_4 + 1;
     temp_v0_8 = D_auto_8032840C * 4;
     temp_t0_4->words.w0 = 0xFA000101;
-    local.spFC = &D_auto_80135294;
+    spFC = &D_auto_80135294;
     (*(s32 *)((u8 *)(temp_t0_4) + 8)) = 0xFD100000;
     temp_t0_4->words.w1 = (*(u8 *)((u8 *)&D_auto_8013523B + temp_v0_8) << 0x18) | (*(u8 *)((u8 *)&D_auto_8013524F + temp_v0_8) << 0x10) | (*(u8 *)((u8 *)&D_auto_80135263 + temp_v0_8) << 8) | 0xFF;
     var_s7 = 0;
@@ -1201,7 +1183,7 @@ loop_2:
     gfxSetTextRenderState((Gfx **) &D_803276D4);
     tableSelectIndex(3);
     do {
-        local.sp4F = 0xFF;
+        sp4F = 0xFF;
         var_s6 = 0;
         var_s5 = 0x96;
         var_s4 = 0xA;
@@ -1209,7 +1191,7 @@ loop_2:
         var_s2 = 0xC8;
         var_s1 = 0xC8;
         var_s0_2 = 0xC8;
-        local.sp57 = 0x50;
+        sp57 = 0x50;
         if (var_fp_2 == 0) {
             if (D_803283E8 != -2) {
                 goto block_14;
@@ -1225,7 +1207,7 @@ block_9:
             }
         } else if ((*D_803283C8 != 0) || (var_fp_2 != D_803283E8)) {
 block_14:
-            local.sp4F = 0x64;
+            sp4F = 0x64;
             var_s6 = 0x64;
             var_s5 = 0x64;
             var_s4 = 0x64;
@@ -1233,9 +1215,9 @@ block_14:
             var_s2 = 0x64;
             var_s1 = 0x64;
             var_s0_2 = 0x64;
-            local.sp57 = 0x64;
+            sp57 = 0x64;
         }
-        textSetPosition(0, *local.spFC);
+        textSetPosition(0, *spFC);
         textSetColor(var_s2, var_s1, var_s0_2, 0xFF);
         if (var_fp_2 < D_80134E58) {
             var_a2 = *(var_s7 + &D_auto_80135274);
@@ -1247,46 +1229,46 @@ block_14:
             var_a1 = &D_800740B4;
         }
         textDrawStringCentered(&D_803276D4, var_a1, var_a2, var_a3);
-        textSetPosition(0, *local.spFC + 0x11);
+        textSetPosition(0, *spFC + 0x11);
         var_a0 = var_s5;
-        if (*local.spF4 == 0) {
-            var_a0 = local.sp4F;
+        if (*spF4 == 0) {
+            var_a0 = sp4F;
             var_a2_2 = var_s6;
-            var_a1_2 = local.sp57;
+            var_a1_2 = sp57;
         } else {
             var_a1_2 = var_s4;
             var_a2_2 = var_s3;
         }
         textSetColor((s32) var_a0, (s32) var_a1_2, var_a2_2, 0xFF);
-        textDrawStringCentered(&D_803276D4, *(s32 *)((u8 *)&D_auto_80135210 + (*(D_801262C0 + var_s7) * 4)), *local.spEC, *local.spE4);
-        textSetPosition(0, *local.spFC + 0x1E);
+        textDrawStringCentered(&D_803276D4, *(s32 *)((u8 *)&D_auto_80135210 + (*(D_801262C0 + var_s7) * 4)), *spEC, *spE4);
+        textSetPosition(0, *spFC + 0x1E);
         var_a0_2 = var_s5;
-        if (*local.spF4 == 1) {
-            var_a0_2 = local.sp4F;
+        if (*spF4 == 1) {
+            var_a0_2 = sp4F;
             var_a2_3 = var_s6;
-            var_a1_3 = local.sp57;
+            var_a1_3 = sp57;
         } else {
             var_a1_3 = var_s4;
             var_a2_3 = var_s3;
         }
         var_fp_2 += 1;
         textSetColor((s32) var_a0_2, (s32) var_a1_3, var_a2_3, 0xFF);
-        temp_a2 = *local.spEC;
-        temp_a3 = *local.spE4;
-        local.spE4 += 4;
-        local.spEC += 4;
-        local.spF4 = &local.spF4[1];
+        temp_a2 = *spEC;
+        temp_a3 = *spE4;
+        spE4 += 4;
+        spEC += 4;
+        spF4 = &spF4[1];
         temp_a1 = *(s32 *)((u8 *)&D_auto_80135224 + (*(D_80328400 + var_s7) * 4));
         var_s7 += 4;
-        local.spFC += 4;
+        spFC += 4;
         textDrawStringCentered(&D_803276D4, temp_a1, temp_a2, temp_a3);
     } while (var_fp_2 < 4);
     temp_v0_9 = D_803276D4;
-    local.spBC = 0xFCFFFFFF;
-    local.spC4 = 0xFFFCF279;
-    local.spCC = 0xBA000E02;
-    local.spD4 = 0xB900031D;
-    local.spDC = 0x504240;
+    spBC = 0xFCFFFFFF;
+    spC4 = 0xFFFCF279;
+    spCC = 0xBA000E02;
+    spD4 = 0xB900031D;
+    spDC = 0x504240;
     temp_f20_3 = D_auto_80074124;
     temp_v0_9->words.w0 = 0xFCFFFFFF;
     temp_v0_9->words.w1 = 0xFFFCF279;
@@ -1313,16 +1295,16 @@ block_14:
     tableSelectIndex(3);
     textSetPosition(0x31, 0xCE);
     textDrawString((s32 *) &D_803276D4, &D_800740C0);
-    local.sp44 = tableSelectMode(0U);
+    sp44 = tableSelectMode(0U);
     if (D_80327614 != 0) {
         gfxAppendFilledRect(&D_803276D4, 0x3E, 0x4C, 0xC3, 0x69, 0, 0, 0, 0xC8);
         temp_v0_10 = D_803276D4;
-        temp_v0_10->words.w0 = local.spBC;
-        temp_v0_10->words.w1 = local.spC4;
-        (*(s32 *)((u8 *)(temp_v0_10) + 8)) = local.spCC;
+        temp_v0_10->words.w0 = spBC;
+        temp_v0_10->words.w1 = spC4;
+        (*(s32 *)((u8 *)(temp_v0_10) + 8)) = spCC;
         (*(s32 *)((u8 *)(temp_v0_10) + 0xC)) = 0x8000;
-        (*(s32 *)((u8 *)(temp_v0_10) + 0x10)) = local.spD4;
-        (*(s32 *)((u8 *)(temp_v0_10) + 0x14)) = local.spDC;
+        (*(s32 *)((u8 *)(temp_v0_10) + 0x10)) = spD4;
+        (*(s32 *)((u8 *)(temp_v0_10) + 0x14)) = spDC;
         (*(s32 *)((u8 *)(temp_v0_10) + 0x18)) = 0xFD100000;
         (*(s32 *)((u8 *)(temp_v0_10) + 0x20)) = 0xE8000000;
         (*(s32 *)((u8 *)(temp_v0_10) + 0x2C)) = 0x07000000;
@@ -1474,12 +1456,12 @@ block_14:
         textDrawString((s32 *) &D_803276D4, &D_80074110);
     }
     temp_v0_19 = D_803276D4;
-    temp_v0_19->words.w0 = local.spBC;
-    temp_v0_19->words.w1 = local.spC4;
-    (*(s32 *)((u8 *)(temp_v0_19) + 8)) = local.spCC;
+    temp_v0_19->words.w0 = spBC;
+    temp_v0_19->words.w1 = spC4;
+    (*(s32 *)((u8 *)(temp_v0_19) + 8)) = spCC;
     (*(s32 *)((u8 *)(temp_v0_19) + 0xC)) = 0x8000;
-    (*(s32 *)((u8 *)(temp_v0_19) + 0x10)) = local.spD4;
-    (*(s32 *)((u8 *)(temp_v0_19) + 0x14)) = local.spDC;
+    (*(s32 *)((u8 *)(temp_v0_19) + 0x10)) = spD4;
+    (*(s32 *)((u8 *)(temp_v0_19) + 0x14)) = spDC;
     (*(s32 *)((u8 *)(temp_v0_19) + 0x18)) = 0xFD100000;
     (*(s32 *)((u8 *)(temp_v0_19) + 0x20)) = 0xE8000000;
     (*(s32 *)((u8 *)(temp_v0_19) + 0x2C)) = 0x07000000;
@@ -1494,7 +1476,7 @@ block_14:
     (*(u8 **)((u8 *)(temp_v0_19) + 0x1C)) = &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))];
     D_803276D4 = temp_v0_19 + 9;
     gfxDrawTextureTileScaled(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))] + 0x200, 2, 1, 9, 9, 0x20, 0x20, 0x24, 0xCE, 9, 9, 0, 0, temp_f20_3, temp_f20_3);
-    return tableSelectMode((u32) local.sp44);
+    return tableSelectMode((u32) sp44);
 }
 #else
 INCLUDE_ASM("span_1000", menuDrawPlayerSelectFrame);

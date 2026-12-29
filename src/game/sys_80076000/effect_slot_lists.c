@@ -3,7 +3,6 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "shared/bt_externs.h"
 #include "span_1000/code_8008f4ec.h"
 #include "shared/bt_span_1000_code_8008011c.h"
@@ -737,35 +736,12 @@ s32 pointInsideBounds(f32, f32);
 void effectKind04Spawn(void *, f32, f32, s32, s32);
 
 void effectKind02Update(QueryObject *arg0, s32 *arg1) {
-    struct {
-        u32 sp18;
-        f32 sp1C;
-        f32 sp20;
-        f32 sp24;
-        f32 sp28;
-        f32 sp2C;
-        f32 sp30;
-        f32 sp34;
-        f32 sp38;
-        u8 reserved3C[4];
-        f32 sp40;
-        f32 sp44;
-        f32 sp48;
-        f32 sp4C;
-        f32 sp50;
-        f32 sp54;
-        f32 sp58;
-        u16 sp5C;
-        s32 sp60;
-        s32 sp64;
-        u8 sp68;
-        u8 reserved69[7];
-        u32 sp70;
-        s32 sp74;
-        s32 sp78;
-        s32 sp7C;
-        u8 tail[32];
-    } local;
+    s32 reply[4];
+    HitReport report;
+    SegmentHit hit;
+    f32 sp30[3];
+    f32 sp40[2];
+    f32 sp48[2];
     Scene *temp_v0_2;
     Scene *temp_v0_3;
     f32 temp_f0;
@@ -792,41 +768,41 @@ void effectKind02Update(QueryObject *arg0, s32 *arg1) {
     (*(u16 *)((u8 *)(arg0) + 0x2A)) = temp_v0;
     var_s2 = 1;
     if ((temp_v0 << 0x10) > 0) {
-        local.sp4C = (*(f32 *)((u8 *)(arg0) + 0xC));
-        local.sp48 = (*(f32 *)((u8 *)(arg0) + 0x14));
-        local.sp44 = (*(f32 *)((u8 *)(arg0) + 0xC)) + ((*(f32 *)((u8 *)(arg0) + 0x1C)) * D_801257B0);
-        local.sp40 = (*(f32 *)((u8 *)(arg0) + 0x14)) + (arg0->index * D_801257B0);
+        sp48[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
+        sp48[0] = (*(f32 *)((u8 *)(arg0) + 0x14));
+        sp40[1] = (*(f32 *)((u8 *)(arg0) + 0xC)) + ((*(f32 *)((u8 *)(arg0) + 0x1C)) * D_801257B0);
+        sp40[0] = (*(f32 *)((u8 *)(arg0) + 0x14)) + (arg0->index * D_801257B0);
         (*(f32 *)((u8 *)(arg0) + 0x1C)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x1C)) + ((*(f32 *)((u8 *)(arg0) + 0x24)) * D_801257B0));
         arg0->index += (*(f32 *)((u8 *)(arg0) + 0x20)) * D_801257B0;
         if ((*(s16 *)((u8 *)(arg0) + 0x2E)) != 1) {
-            local.sp30 = local.sp44;
-            local.sp38 = local.sp40;
-            local.sp34 = (*(f32 *)((u8 *)(arg0) + 0x10));
+            sp30[0] = sp40[1];
+            sp30[2] = sp40[0];
+            sp30[1] = (*(f32 *)((u8 *)(arg0) + 0x10));
             temp_a1 = (*(s16 *)((u8 *)(arg0) + 0x30));
             if (temp_a1 != 0) {
-                effectSpawnKind26((Vec3f *) &local.sp30, (s32) temp_a1);
+                effectSpawnKind26((Vec3f *) &sp30[0], (s32) temp_a1);
             }
         }
-        if (spatialRayCast(&local.sp48, &local.sp40, 4, &local.sp18, (*(u32 *)((u8 *)(arg0) + 0x34))) != 0) {
-            local.sp20 = ((*(f32 *)((u8 *)(arg0) + 0x10)) - D_auto_80071B04) + randomFloatScaled(D_80071B00);
-            if (local.sp18 >= 4U) {
-                if (local.sp18 != (*(u32 *)((u8 *)(arg0) + 0x34))) {
-                    local.sp70 = (*(u32 *)((u8 *)(&D_auto_80071AF0) + 0));
-                    local.sp74 = (*(s32 *)((u8 *)(&D_auto_80071AF0) + 4));
-                    local.sp78 = (*(s32 *)((u8 *)(&D_auto_80071AF0) + 8));
-                    local.sp7C = (*(s32 *)((u8 *)(&D_auto_80071AF0) + 0xC));
-                    local.sp50 = local.sp1C;
-                    local.sp54 = local.sp20;
-                    local.sp58 = local.sp24;
-                    local.sp5C = (*(u16 *)((u8 *)(arg0) + 0x28));
-                    local.sp60 = (s32) (*(u8 *)((u8 *)(arg0) + 0x2C));
-                    local.sp64 = (s32) (*(u8 *)((u8 *)(arg0) + 0x2D));
-                    local.sp68 = (*(u8 *)((u8 *)(arg0) + 0x32));
-                    temp_v1 = (*(s32 *)((u8 *)(local.sp18) + 8));
+        if (spatialRayCast(&sp48[0], &sp40[0], 4, &hit.object, (*(u32 *)((u8 *)(arg0) + 0x34))) != 0) {
+            hit.y = ((*(f32 *)((u8 *)(arg0) + 0x10)) - D_auto_80071B04) + randomFloatScaled(D_80071B00);
+            if (hit.object >= 4U) {
+                if (hit.object != (*(u32 *)((u8 *)(arg0) + 0x34))) {
+                    reply[0] = (*(u32 *)((u8 *)(&D_auto_80071AF0) + 0));
+                    reply[1] = (*(s32 *)((u8 *)(&D_auto_80071AF0) + 4));
+                    reply[2] = (*(s32 *)((u8 *)(&D_auto_80071AF0) + 8));
+                    reply[3] = (*(s32 *)((u8 *)(&D_auto_80071AF0) + 0xC));
+                    report.position.x = hit.x;
+                    report.position.y = hit.y;
+                    report.position.z = hit.z;
+                    report.heading = (*(u16 *)((u8 *)(arg0) + 0x28));
+                    report.damage = (s32) (*(u8 *)((u8 *)(arg0) + 0x2C));
+                    report.player = (s32) (*(u8 *)((u8 *)(arg0) + 0x2D));
+                    report.direct = (*(u8 *)((u8 *)(arg0) + 0x32));
+                    temp_v1 = (*(s32 *)((u8 *)(hit.object) + 8));
                     if (D_802C3804[temp_v1].callback != NULL) {
-                        D_802C3804[temp_v1].callback((QueryResult *) local.sp18, arg0, 0, &local.sp50, &local.sp70);
+                        D_802C3804[temp_v1].callback((QueryResult *) hit.object, arg0, 0, &report, reply);
                     }
-                    switch (local.sp70) {
+                    switch (reply[0]) {
                     case 0:
                         var_s1 = 1;
                         break;
@@ -838,7 +814,7 @@ void effectKind02Update(QueryObject *arg0, s32 *arg1) {
                         var_s1 = 1;
                         if ((*(s16 *)((u8 *)(arg0) + 0x2E)) != 1) {
                             temp_v0_2 = sceneGet();
-                            effectKind04Spawn(&local.sp1C, local.sp2C, local.sp28, local.sp18, temp_v0_2->parts + ((*(s32 *)((u8 *)((temp_v0_2->modelParts + ((*(u16 *)((u8 *)(((void *)temp_v0_2->modelGroups + ((*(u16 *)((u8 *)(((void *)temp_v0_2->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
+                            effectKind04Spawn(&hit.x, hit.normalX, hit.normalZ, hit.object, temp_v0_2->parts + ((*(s32 *)((u8 *)((temp_v0_2->modelParts + ((*(u16 *)((u8 *)(((void *)temp_v0_2->modelGroups + ((*(u16 *)((u8 *)(((void *)temp_v0_2->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
                         }
                         break;
                     case 7:
@@ -846,7 +822,7 @@ void effectKind02Update(QueryObject *arg0, s32 *arg1) {
                         temp_f2 = arg0->index;
                         temp_f12 = (temp_f0 * temp_f0) + ((*(f32 *)&temp_f2) * (*(f32 *)&temp_f2));
                         var_f20 = sqrtf(temp_f12);
-                        (*(u16 *)((u8 *)(arg0) + 0x28)) = (u16) local.sp7C;
+                        (*(u16 *)((u8 *)(arg0) + 0x28)) = (u16) reply[3];
                         if (var_f20 != var_f20) {
                             var_f20 = sqrtf(temp_f12);
                         }
@@ -856,19 +832,19 @@ void effectKind02Update(QueryObject *arg0, s32 *arg1) {
                         (*(f32 *)((u8 *)(arg0) + 0x20)) = 0.0f;
                         (*(u8 *)((u8 *)(arg0) + 0x2D)) = 0xFFU;
                         arg0->index = (*(s32 *)&temp_f0_2);
-                        local.sp44 = (*(f32 *)((u8 *)(arg0) + 0xC));
-                        local.sp40 = (*(f32 *)((u8 *)(arg0) + 0x14));
-                        (*(u32 *)((u8 *)(arg0) + 0x34)) = local.sp18;
+                        sp40[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
+                        sp40[0] = (*(f32 *)((u8 *)(arg0) + 0x14));
+                        (*(u32 *)((u8 *)(arg0) + 0x34)) = hit.object;
                         break;
                     }
                 }
             } else {
                 var_s1 = 1;
-                if (((*(s16 *)((u8 *)(arg0) + 0x2E)) != 1) && (local.sp18 != 1)) {
+                if (((*(s16 *)((u8 *)(arg0) + 0x2E)) != 1) && (hit.object != 1)) {
                     temp_v0_3 = sceneGet();
-                    effectKind04Spawn(&local.sp1C, local.sp2C, local.sp28, 0U, temp_v0_3->parts + ((*(s32 *)((u8 *)((temp_v0_3->modelParts + ((*(u16 *)((u8 *)(((void *)temp_v0_3->modelGroups + ((*(u16 *)((u8 *)(((void *)temp_v0_3->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
+                    effectKind04Spawn(&hit.x, hit.normalX, hit.normalZ, 0U, temp_v0_3->parts + ((*(s32 *)((u8 *)((temp_v0_3->modelParts + ((*(u16 *)((u8 *)(((void *)temp_v0_3->modelGroups + ((*(u16 *)((u8 *)(((void *)temp_v0_3->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
                 }
-                if (local.sp18 == 2) {
+                if (hit.object == 2) {
                     playerShowTimedMessage(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x2D))), 0x25, 3.0f);
                 }
             }
@@ -878,41 +854,41 @@ void effectKind02Update(QueryObject *arg0, s32 *arg1) {
             if (var_s2 != 0) {
                 if ((*(s16 *)((u8 *)(arg0) + 0x2E)) == 1) {
                     var_a0 = *(&D_auto_80125CD0 + (randomNext() & 3));
-                } else if ((local.sp18 >= 4U) && (var_a0 = 0xE, ((*(s32 *)((u8 *)(local.sp18) + 8)) == 0))) {
+                } else if ((hit.object >= 4U) && (var_a0 = 0xE, ((*(s32 *)((u8 *)(hit.object) + 8)) == 0))) {
 
                 } else {
                     var_a0 = 3;
                 }
-                soundSetVolumeByNearestPlayer(var_a0, local.sp1C, local.sp24);
+                soundSetVolumeByNearestPlayer(var_a0, hit.x, hit.z);
                 temp_v1_2 = (*(s16 *)((u8 *)(arg0) + 0x2E));
                 switch (temp_v1_2) {
                 case 0:
                     temp_f2_2 = (*(f32 *)((u8 *)(arg0) + 0x1C));
                     temp_f0_3 = arg0->index;
                     temp_f6 = sqrtf((temp_f2_2 * temp_f2_2) + ((*(f32 *)&temp_f0_3) * (*(f32 *)&temp_f0_3)));
-                    local.sp1C -= ((*(f32 *)((u8 *)(arg0) + 0x1C)) * D_auto_80071B08) / temp_f6;
-                    local.sp24 -= ((*(f32 *)&arg0->index) * D_auto_80071B08) / temp_f6;
-                    effectSpawnKind26((Vec3f *) &local.sp1C, 0xB);
+                    hit.x -= ((*(f32 *)((u8 *)(arg0) + 0x1C)) * D_auto_80071B08) / temp_f6;
+                    hit.z -= ((*(f32 *)&arg0->index) * D_auto_80071B08) / temp_f6;
+                    effectSpawnKind26((Vec3f *) &hit.x, 0xB);
                     return;
                 case 2:
-                    effectSpawnKind26((Vec3f *) &local.sp1C, 9);
+                    effectSpawnKind26((Vec3f *) &hit.x, 9);
                     return;
                 case 1:
-                    if ((local.sp18 < 3U) || ((*(s32 *)((u8 *)(local.sp18) + 8)) != 0)) {
+                    if ((hit.object < 3U) || ((*(s32 *)((u8 *)(hit.object) + 8)) != 0)) {
                         temp_f2_3 = (*(f32 *)((u8 *)(arg0) + 0x1C));
                         temp_f0_4 = arg0->index;
                         temp_f6_2 = sqrtf((temp_f2_3 * temp_f2_3) + ((*(f32 *)&temp_f0_4) * (*(f32 *)&temp_f0_4)));
-                        local.sp1C -= ((*(f32 *)((u8 *)(arg0) + 0x1C)) * D_auto_80071B0C) / temp_f6_2;
-                        local.sp24 -= ((*(f32 *)&arg0->index) * D_auto_80071B0C) / temp_f6_2;
+                        hit.x -= ((*(f32 *)((u8 *)(arg0) + 0x1C)) * D_auto_80071B0C) / temp_f6_2;
+                        hit.z -= ((*(f32 *)&arg0->index) * D_auto_80071B0C) / temp_f6_2;
                     }
-                    effectSpawnKind26((Vec3f *) &local.sp1C, 0x17);
+                    effectSpawnKind26((Vec3f *) &hit.x, 0x17);
                     return;
                 }
             }
         } else {
-            (*(f32 *)((u8 *)(arg0) + 0xC)) = local.sp44;
-            (*(f32 *)((u8 *)(arg0) + 0x14)) = local.sp40;
-            if (pointInsideBounds(local.sp44, local.sp40) == 0) {
+            (*(f32 *)((u8 *)(arg0) + 0xC)) = sp40[1];
+            (*(f32 *)((u8 *)(arg0) + 0x14)) = sp40[0];
+            if (pointInsideBounds(sp40[1], sp40[0]) == 0) {
                 goto block_55;
             }
         }
@@ -974,35 +950,12 @@ void *controllerReadMirrored(u8);
 s32 cameraAttachEffectOnce(PlayerRecord *);
 
 void effectKind16Update(QueryObject *arg0, s32 *arg1) {
-    struct {
-        u32 sp20;
-        f32 sp24;
-        f32 sp28;
-        f32 sp2C;
-        f32 sp30;
-        f32 sp34;
-        f32 sp38;
-        f32 sp3C;
-        f32 sp40;
-        u8 reserved44[4];
-        f32 sp48;
-        f32 sp4C;
-        f32 sp50;
-        f32 sp54;
-        f32 sp58;
-        f32 sp5C;
-        f32 sp60;
-        u16 sp64;
-        s32 sp68;
-        s32 sp6C;
-        s8 sp70;
-        u8 reserved71[7];
-        u32 sp78;
-        s32 sp7C;
-        s32 sp80;
-        s32 sp84;
-        u8 tail[32];
-    } local;
+    s32 reply[4];
+    HitReport report;
+    SegmentHit hit;
+    f32 sp38[3];
+    f32 sp48[2];
+    f32 sp50[2];
     PlayerRecord *temp_v0;
     Scene *temp_v0_2;
     Scene *temp_v0_3;
@@ -1050,42 +1003,42 @@ void effectKind16Update(QueryObject *arg0, s32 *arg1) {
                     }
                 }
             }
-            local.sp54 = (*(f32 *)((u8 *)(arg0) + 0xC));
-            local.sp50 = (*(f32 *)((u8 *)(arg0) + 0x14));
-            local.sp4C = (*(f32 *)((u8 *)(arg0) + 0xC)) + (arg0->index * angleSin((u32) (*(u16 *)((u8 *)(arg0) + 0x1C))) * D_801257B0);
+            sp50[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
+            sp50[0] = (*(f32 *)((u8 *)(arg0) + 0x14));
+            sp48[1] = (*(f32 *)((u8 *)(arg0) + 0xC)) + (arg0->index * angleSin((u32) (*(u16 *)((u8 *)(arg0) + 0x1C))) * D_801257B0);
             temp_f0 = (*(f32 *)((u8 *)(arg0) + 0x14)) + (arg0->index * angleCos((u32) (*(u16 *)((u8 *)(arg0) + 0x1C))) * D_801257B0);
-            local.sp38 = local.sp4C;
-            local.sp48 = temp_f0;
-            local.sp40 = temp_f0;
-            local.sp3C = (*(f32 *)((u8 *)(arg0) + 0x10));
+            sp38[0] = sp48[1];
+            sp48[0] = temp_f0;
+            sp38[2] = temp_f0;
+            sp38[1] = (*(f32 *)((u8 *)(arg0) + 0x10));
             if ((*(u8 *)((u8 *)(arg0) + 0x46)) != 0) {
                 temp_f20 = D_auto_80071B5C;
-                local.sp38 += angleSin((u32) (*(u16 *)((u8 *)(arg0) + 0x1C))) * temp_f20;
-                local.sp40 += angleCos((u32) (*(u16 *)((u8 *)(arg0) + 0x1C))) * temp_f20;
+                sp38[0] += angleSin((u32) (*(u16 *)((u8 *)(arg0) + 0x1C))) * temp_f20;
+                sp38[2] += angleCos((u32) (*(u16 *)((u8 *)(arg0) + 0x1C))) * temp_f20;
             }
             temp_a1 = (*(s16 *)((u8 *)(arg0) + 0x20));
             if (temp_a1 != 0) {
-                effectSpawnKind26((Vec3f *) &local.sp38, (s32) temp_a1);
+                effectSpawnKind26((Vec3f *) &sp38[0], (s32) temp_a1);
             }
-            if (spatialRayCast(&local.sp50, &local.sp48, 4, &local.sp20, (*(s32 *)((u8 *)(arg0) + 0x40))) != 0) {
-                local.sp28 = ((*(f32 *)((u8 *)(arg0) + 0x10)) - D_auto_80071B64) + randomFloatScaled(D_auto_80071B60);
-                if (local.sp20 >= 4U) {
-                    local.sp78 = (*(u32 *)((u8 *)(&D_auto_80071AF0) + 0));
-                    local.sp7C = (*(s32 *)((u8 *)(&D_auto_80071AF0) + 4));
-                    local.sp80 = (*(s32 *)((u8 *)(&D_auto_80071AF0) + 8));
-                    local.sp84 = (*(s32 *)((u8 *)(&D_auto_80071AF0) + 0xC));
-                    local.sp58 = local.sp24;
-                    local.sp5C = local.sp28;
-                    local.sp60 = local.sp2C;
-                    local.sp64 = (*(u16 *)((u8 *)(arg0) + 0x1C));
-                    local.sp68 = (s32) (*(u8 *)((u8 *)(arg0) + 0x25));
-                    local.sp70 = 1;
-                    local.sp6C = (s32) (*(u8 *)((u8 *)(arg0) + 0x26));
-                    temp_v1_2 = (*(s32 *)((u8 *)(local.sp20) + 8));
+            if (spatialRayCast(&sp50[0], &sp48[0], 4, &hit.object, (*(s32 *)((u8 *)(arg0) + 0x40))) != 0) {
+                hit.y = ((*(f32 *)((u8 *)(arg0) + 0x10)) - D_auto_80071B64) + randomFloatScaled(D_auto_80071B60);
+                if (hit.object >= 4U) {
+                    reply[0] = (*(u32 *)((u8 *)(&D_auto_80071AF0) + 0));
+                    reply[1] = (*(s32 *)((u8 *)(&D_auto_80071AF0) + 4));
+                    reply[2] = (*(s32 *)((u8 *)(&D_auto_80071AF0) + 8));
+                    reply[3] = (*(s32 *)((u8 *)(&D_auto_80071AF0) + 0xC));
+                    report.position.x = hit.x;
+                    report.position.y = hit.y;
+                    report.position.z = hit.z;
+                    report.heading = (*(u16 *)((u8 *)(arg0) + 0x1C));
+                    report.damage = (s32) (*(u8 *)((u8 *)(arg0) + 0x25));
+                    report.direct = 1;
+                    report.player = (s32) (*(u8 *)((u8 *)(arg0) + 0x26));
+                    temp_v1_2 = (*(s32 *)((u8 *)(hit.object) + 8));
                     if (D_802C3804[temp_v1_2].callback != NULL) {
-                        D_802C3804[temp_v1_2].callback((QueryResult *) local.sp20, arg0, 0, &local.sp58, &local.sp78);
+                        D_802C3804[temp_v1_2].callback((QueryResult *) hit.object, arg0, 0, &report, reply);
                     }
-                    switch (local.sp78) {
+                    switch (reply[0]) {
                     case 0:
                         var_s2 = 1;
                         break;
@@ -1099,16 +1052,16 @@ void effectKind16Update(QueryObject *arg0, s32 *arg1) {
                     case 2:
                         var_s2 = 1;
                         temp_v0_2 = sceneGet();
-                        effectKind04Spawn(&local.sp24, local.sp34, local.sp30, local.sp20, temp_v0_2->parts + ((*(s32 *)((u8 *)((temp_v0_2->modelParts + ((*(u16 *)((u8 *)(((void *)temp_v0_2->modelGroups + ((*(u16 *)((u8 *)(((void *)temp_v0_2->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
+                        effectKind04Spawn(&hit.x, hit.normalX, hit.normalZ, hit.object, temp_v0_2->parts + ((*(s32 *)((u8 *)((temp_v0_2->modelParts + ((*(u16 *)((u8 *)(((void *)temp_v0_2->modelGroups + ((*(u16 *)((u8 *)(((void *)temp_v0_2->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
                         break;
                     }
                 } else {
                     var_s2 = 1;
-                    if (local.sp20 != 1) {
+                    if (hit.object != 1) {
                         temp_v0_3 = sceneGet();
-                        effectKind04Spawn(&local.sp24, local.sp34, local.sp30, 0U, temp_v0_3->parts + ((*(s32 *)((u8 *)((temp_v0_3->modelParts + ((*(u16 *)((u8 *)(((void *)temp_v0_3->modelGroups + ((*(u16 *)((u8 *)(((void *)temp_v0_3->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
+                        effectKind04Spawn(&hit.x, hit.normalX, hit.normalZ, 0U, temp_v0_3->parts + ((*(s32 *)((u8 *)((temp_v0_3->modelParts + ((*(u16 *)((u8 *)(((void *)temp_v0_3->modelGroups + ((*(u16 *)((u8 *)(((void *)temp_v0_3->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
                     }
-                    if (local.sp20 == 2) {
+                    if (hit.object == 2) {
                         playerShowTimedMessage(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x26))), 0x25, 3.0f);
                     }
                 }
@@ -1117,20 +1070,20 @@ void effectKind16Update(QueryObject *arg0, s32 *arg1) {
                 (*(u16 *)((u8 *)(arg0) + 0x22)) = 0xFU;
                 (*(u8 *)((u8 *)(arg0) + 0x24)) = 0U;
                 if (var_s5 != 0) {
-                    if ((local.sp20 >= 4U) && (var_a0 = 0xE, ((*(s32 *)((u8 *)(local.sp20) + 8)) == 0))) {
+                    if ((hit.object >= 4U) && (var_a0 = 0xE, ((*(s32 *)((u8 *)(hit.object) + 8)) == 0))) {
 
                     } else {
                         var_a0 = 3;
                     }
-                    soundSetVolumeByNearestPlayer(var_a0, local.sp24, local.sp2C);
-                    effectSpawnKind26((Vec3f *) &local.sp24, 0xB);
+                    soundSetVolumeByNearestPlayer(var_a0, hit.x, hit.z);
+                    effectSpawnKind26((Vec3f *) &hit.x, 0xB);
                 }
-            } else if (pointInsideBounds(local.sp4C, local.sp48) == 0) {
+            } else if (pointInsideBounds(sp48[1], sp48[0]) == 0) {
                 effectSpawnKind26((Vec3f *) &arg0->prefix[0xC], 0xB);
                 *arg1 = 2;
             } else {
-                (*(f32 *)((u8 *)(arg0) + 0xC)) = local.sp4C;
-                (*(f32 *)((u8 *)(arg0) + 0x14)) = local.sp48;
+                (*(f32 *)((u8 *)(arg0) + 0xC)) = sp48[1];
+                (*(f32 *)((u8 *)(arg0) + 0x14)) = sp48[0];
             }
             if (((*(u8 *)((u8 *)(arg0) + 0x27)) != 0) && ((*(s16 *)((u8 *)(arg0) + 0x44)) > 0) && ((*(s32 *)((u8 *)(var_s3) + 8)) & temp_v0->controlFlags[0])) {
                 if (effectKind0CSpawn(&arg0->prefix[0xC], (*(u16 *)((u8 *)(arg0) + 0x1C)), (*(u8 *)((u8 *)(arg0) + 0x26)), 0x12, (s32) (*(u8 *)((u8 *)(arg0) + 0x25)), 5, (s32) arg0, 1) >= 0) {
@@ -1308,39 +1261,18 @@ s32 effectSpawnRay(f32 *origin, f32 *velocity, f32 speed, s16 angle, u8 player,
 #include "game/contact_data.h"
 
 void effectKind22Update(QueryObject *arg0, s32 *arg1) {
-    struct {
-        f32 sp30;
-        f32 sp34;
-        f32 sp38;
-        u8 reserved3C[4];
-        f32 sp40;
-        f32 sp44;
-        f32 sp48;
-        f32 sp4C;
-        f32 sp50;
-        f32 sp54;
-        f32 sp58;
-        u16 sp5C;
-        s32 sp60;
-        s32 sp64;
-        s8 sp68;
-        u8 reserved69[7];
-        u32 sp70;
-        s32 sp74;
-        s32 sp78;
-        s32 sp7C;
-        f32 sp80;
-        f32 sp84;
-        f32 sp88;
-        u8 reserved8C[4];
-        f32 sp90;
-        f32 sp94;
-        f32 sp98;
-        f32 sp9C;
-        f32 spA0;
-        f32 spA4;
-        u8 tail[32];
-    } local;
+    s32 reply[4];
+    HitReport report;
+    f32 sp30[3];
+    f32 sp40[2];
+    f32 sp48[2];
+    f32 sp80;
+    f32 sp84;
+    f32 sp88;
+    f32 sp90;
+    f32 sp94;
+    f32 sp98[2];
+    f32 spA0[2];
     struct { u32 object; f32 x, y, z, normalX, normalZ; } hit, otherHit;
     s32 var_a2;
     Scene *temp_v0_2;
@@ -1369,43 +1301,43 @@ void effectKind22Update(QueryObject *arg0, s32 *arg1) {
     (*(u16 *)((u8 *)(arg0) + 0x32)) = temp_v0;
     var_s2 = 1;
     if ((temp_v0 << 0x10) > 0) {
-        local.sp4C = (*(f32 *)((u8 *)(arg0) + 0xC));
-        local.sp48 = (*(f32 *)((u8 *)(arg0) + 0x14));
-        local.sp44 = (*(f32 *)((u8 *)(arg0) + 0xC)) + ((*(f32 *)((u8 *)(arg0) + 0x1C)) * D_801257B0);
-        local.sp40 = (*(f32 *)((u8 *)(arg0) + 0x14)) + (arg0->index * D_801257B0);
+        sp48[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
+        sp48[0] = (*(f32 *)((u8 *)(arg0) + 0x14));
+        sp40[1] = (*(f32 *)((u8 *)(arg0) + 0xC)) + ((*(f32 *)((u8 *)(arg0) + 0x1C)) * D_801257B0);
+        sp40[0] = (*(f32 *)((u8 *)(arg0) + 0x14)) + (arg0->index * D_801257B0);
         (*(f32 *)((u8 *)(arg0) + 0x24)) = (f32) ((*(f32 *)((u8 *)(arg0) + 0x24)) + ((*(f32 *)((u8 *)(arg0) + 0x20)) * D_801257B0));
         if ((*(u8 *)((u8 *)(arg0) + 0x34)) != 1) {
-            local.sp30 = local.sp44;
-            local.sp38 = local.sp40;
-            local.sp34 = (*(f32 *)((u8 *)(arg0) + 0x10));
+            sp30[0] = sp40[1];
+            sp30[2] = sp40[0];
+            sp30[1] = (*(f32 *)((u8 *)(arg0) + 0x10));
             temp_a1 = (*(u8 *)((u8 *)(arg0) + 0x35));
             if (temp_a1 != 0) {
-                effectSpawnKind26((Vec3f *) &local.sp30, (s32) temp_a1);
+                effectSpawnKind26((Vec3f *) &sp30[0], (s32) temp_a1);
             }
         }
         var_a2 = 0x400;
         if ((*(f32 *)((u8 *)(arg0) + 0x28)) < (*(f32 *)((u8 *)(arg0) + 0x24))) {
             var_a2 = 4;
         }
-        if (spatialRayCast(&local.sp48, &local.sp40, var_a2, &hit.object, (*(u32 *)((u8 *)(arg0) + 0x2C))) != 0) {
+        if (spatialRayCast(&sp48[0], &sp40[0], var_a2, &hit.object, (*(u32 *)((u8 *)(arg0) + 0x2C))) != 0) {
             hit.y = ((*(f32 *)((u8 *)(arg0) + 0x10)) - D_auto_80071BC4) + randomFloatScaled(D_80071BC0);
             if (hit.object >= 4U) {
-                local.sp70 = (*(u32 *)((u8 *)(&D_auto_80071AF0) + 0));
-                local.sp74 = (*(s32 *)((u8 *)(&D_auto_80071AF0) + 4));
-                local.sp78 = (*(s32 *)((u8 *)(&D_auto_80071AF0) + 8));
-                local.sp7C = (*(s32 *)((u8 *)(&D_auto_80071AF0) + 0xC));
-                local.sp50 = hit.x;
-                local.sp54 = hit.y;
-                local.sp58 = hit.z;
-                local.sp5C = (*(u16 *)((u8 *)(arg0) + 0x30));
-                local.sp60 = (s32) (*(u8 *)((u8 *)(arg0) + 0x37));
-                local.sp64 = (s32) (*(u8 *)((u8 *)(arg0) + 0x38));
-                local.sp68 = (*(u8 *)((u8 *)(arg0) + 0x36)) & 1;
+                reply[0] = (*(u32 *)((u8 *)(&D_auto_80071AF0) + 0));
+                reply[1] = (*(s32 *)((u8 *)(&D_auto_80071AF0) + 4));
+                reply[2] = (*(s32 *)((u8 *)(&D_auto_80071AF0) + 8));
+                reply[3] = (*(s32 *)((u8 *)(&D_auto_80071AF0) + 0xC));
+                report.position.x = hit.x;
+                report.position.y = hit.y;
+                report.position.z = hit.z;
+                report.heading = (*(u16 *)((u8 *)(arg0) + 0x30));
+                report.damage = (s32) (*(u8 *)((u8 *)(arg0) + 0x37));
+                report.player = (s32) (*(u8 *)((u8 *)(arg0) + 0x38));
+                report.direct = (*(u8 *)((u8 *)(arg0) + 0x36)) & 1;
                 temp_v1 = (*(s32 *)((u8 *)(hit.object) + 8));
                 if (D_802C3804[temp_v1].callback != NULL) {
-                    D_802C3804[temp_v1].callback((QueryResult *) hit.object, arg0, 0, &local.sp50, &local.sp70);
+                    D_802C3804[temp_v1].callback((QueryResult *) hit.object, arg0, 0, &report, reply);
                 }
-                switch (local.sp70) {
+                switch (reply[0]) {
                 case 0:
                     var_s1 = 1;
                     goto block_35;
@@ -1421,11 +1353,11 @@ void effectKind22Update(QueryObject *arg0, s32 *arg1) {
                     }
                     goto block_35;
                 case 7:
-                    local.sp80 = hit.x;
-                    local.sp88 = hit.z;
-                    local.sp84 = (*(f32 *)((u8 *)(arg0) + 0x10));
-                    local.sp94 = (*(f32 *)((u8 *)(arg0) + 0x20)) * angleSin((u32) (u16) local.sp7C);
-                    local.sp90 = (*(f32 *)((u8 *)(arg0) + 0x20)) * angleCos((u32) (u16) local.sp7C);
+                    sp80 = hit.x;
+                    sp88 = hit.z;
+                    sp84 = (*(f32 *)((u8 *)(arg0) + 0x10));
+                    sp94 = (*(f32 *)((u8 *)(arg0) + 0x20)) * angleSin((u32) (u16) reply[3]);
+                    sp90 = (*(f32 *)((u8 *)(arg0) + 0x20)) * angleCos((u32) (u16) reply[3]);
                     temp_s2 = (*(u8 *)((u8 *)(arg0) + 0x34));
                     temp_s3 = (*(u8 *)((u8 *)(arg0) + 0x35));
                     temp_f20 = (*(f32 *)((u8 *)(arg0) + 0x20));
@@ -1435,28 +1367,28 @@ void effectKind22Update(QueryObject *arg0, s32 *arg1) {
                         (*(s8 *)((u8 *)(temp_v0_3) + 0x36)) = 0;
                         (*(u8 *)((u8 *)(temp_v0_3) + 0x34)) = temp_s2;
                         (*(u8 *)((u8 *)(temp_v0_3) + 0x35)) = temp_s3;
-                        (*(f32 *)((u8 *)(temp_v0_3) + 0xC)) = local.sp80;
-                        (*(f32 *)((u8 *)(temp_v0_3) + 0x10)) = local.sp84;
-                        (*(f32 *)((u8 *)(temp_v0_3) + 0x14)) = local.sp88;
-                        (*(f32 *)((u8 *)(temp_v0_3) + 0x1C)) = local.sp94;
+                        (*(f32 *)((u8 *)(temp_v0_3) + 0xC)) = sp80;
+                        (*(f32 *)((u8 *)(temp_v0_3) + 0x10)) = sp84;
+                        (*(f32 *)((u8 *)(temp_v0_3) + 0x14)) = sp88;
+                        (*(f32 *)((u8 *)(temp_v0_3) + 0x1C)) = sp94;
                         (*(f32 *)((u8 *)(temp_v0_3) + 0x20)) = temp_f20;
                         temp_f20_2 = D_80071BD0;
                         (*(u8 *)((u8 *)(temp_v0_3) + 0x37)) = temp_s0;
-                        (*(u16 *)((u8 *)(temp_v0_3) + 0x30)) = (u16) local.sp7C;
+                        (*(u16 *)((u8 *)(temp_v0_3) + 0x30)) = (u16) reply[3];
                         (*(s16 *)((u8 *)(temp_v0_3) + 0x32)) = 0x70;
                         (*(s8 *)((u8 *)(temp_v0_3) + 0x38)) = 0xFF;
                         (*(u32 *)((u8 *)(temp_v0_3) + 0x2C)) = hit.object;
                         (*(s32 *)((u8 *)(temp_v0_3) + 0x24)) = 0;
                         (*(f32 *)((u8 *)(temp_v0_3) + 0x28)) = (f32) D_auto_80071BC8;
-                        (*(f32 *)((u8 *)(temp_v0_3) + 0x18)) = local.sp90;
-                        temp_s0_2 = (u16) local.sp7C & 0xFFFF;
-                        local.sp9C = local.sp80;
-                        local.sp98 = local.sp88;
-                        local.spA4 = (f32) ((f64) local.sp80 + ((f64) angleSin(temp_s0_2) * temp_f20_2));
-                        local.spA0 = (f32) ((f64) local.sp88 + ((f64) angleCos(temp_s0_2) * temp_f20_2));
-                        if (spatialRayCast(&local.sp98, &local.spA0, 4, &otherHit.object, (*(u32 *)((u8 *)(temp_v0_3) + 0x2C))) != 0) {
-                            temp_f2 = otherHit.x - local.sp9C;
-                            temp_f0 = otherHit.z - local.sp98;
+                        (*(f32 *)((u8 *)(temp_v0_3) + 0x18)) = sp90;
+                        temp_s0_2 = (u16) reply[3] & 0xFFFF;
+                        sp98[1] = sp80;
+                        sp98[0] = sp88;
+                        spA0[1] = (f32) ((f64) sp80 + ((f64) angleSin(temp_s0_2) * temp_f20_2));
+                        spA0[0] = (f32) ((f64) sp88 + ((f64) angleCos(temp_s0_2) * temp_f20_2));
+                        if (spatialRayCast(&sp98[0], &spA0[0], 4, &otherHit.object, (*(u32 *)((u8 *)(temp_v0_3) + 0x2C))) != 0) {
+                            temp_f2 = otherHit.x - sp98[1];
+                            temp_f0 = otherHit.z - sp98[0];
                             temp_f12 = (temp_f2 * temp_f2) + (temp_f0 * temp_f0);
                             temp_f0_2 = sqrtf(temp_f12);
                             if (temp_f0_2 == temp_f0_2) {
@@ -1512,9 +1444,9 @@ block_35:
                     }
                 }
             } else {
-                (*(f32 *)((u8 *)(arg0) + 0xC)) = local.sp44;
-                (*(f32 *)((u8 *)(arg0) + 0x14)) = local.sp40;
-                if (pointInsideBounds(local.sp44, local.sp40) == 0) {
+                (*(f32 *)((u8 *)(arg0) + 0xC)) = sp40[1];
+                (*(f32 *)((u8 *)(arg0) + 0x14)) = sp40[0];
+                if (pointInsideBounds(sp40[1], sp40[0]) == 0) {
                     goto block_58;
                 }
             }

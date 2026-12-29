@@ -1,5 +1,4 @@
 #include "game/sys_80076000.h"
-#include "span_1000/code_800e9538.h"
 #include "shared/bt_unit.h"
 #include "game/ai_commands.h"
 

@@ -15,18 +15,18 @@ extern s32 D_auto_803C4DBC;
 extern s32 D_auto_803C62CC;
 
 typedef struct {
-    u8 dummy, tx, rx, command;
+    u8 skip, tx, rx, command;
     u16 buttons;
     s8 x, y;
 } ReadPacket;
 
 typedef struct {
-    u8 dummy, tx, rx, command;
+    u8 skip, tx, rx, command;
     u8 typeLow, typeHigh, status, end;
 } StatusPacket;
 
 typedef struct {
-    u8 dummy, tx, rx, command;
+    u8 skip, tx, rx, command;
     u16 address;
     u8 data[32], crc;
 } PakPacket;

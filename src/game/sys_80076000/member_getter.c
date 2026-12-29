@@ -2,7 +2,8 @@
 
 #include "game/object_calls.h"
 #include <ultra64.h>
-#include "span_1000/code_80097038.h"
+#include "shared/bt_span_1000_code_80091a60.h"
+#include "shared/bt_unit.h"
 #include "shared/bt_unit.h"
 
 struct Unknown8009E39C;

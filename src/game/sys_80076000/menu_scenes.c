@@ -23,7 +23,6 @@ void menuDrawTitleText(void) {
 #ifdef NON_MATCHING
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
 s32 titleScreenRun(void) {
     u64 next = 0;

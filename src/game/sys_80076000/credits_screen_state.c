@@ -11,7 +11,6 @@ void menuValuesReset800C0880(void) {
 
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
 #include "game/menu_timing.h"
 #include "game/cart_boot.h"

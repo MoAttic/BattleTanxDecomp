@@ -40,11 +40,12 @@ typedef struct StageRecord {
     s32 players;
     s32 count;
     s32 colors[4];
-    s32 values1E4[4];
-    s32 values1F4[4];
+    s32 startScores[4]; /* by player */
+    s32 unitsToSpawn[4]; /* by player */
     s32 uncalledGetterWord; /* only gameStateValue204Get reads it, and nothing calls that */
     s32 level;
-    u16 values20C[4];
+    u16 reserves; /* of every player */
+    s16 roleReserves[3];
     u8 color[3];
     u8 group;
     s32 timeBonusSeconds;

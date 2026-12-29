@@ -15,7 +15,7 @@ struct U16HistoryQueue;
 struct PlayerRecord;
 
 void blockClear(struct Kinematics *motion);
-void unitDropRewardByKind(struct ButtonBinding *arg0, u32 arg1);
+void unitDropRewardByKind(struct CombatUnit *unit, u32 kind);
 void unitUpdateDriveDemo(struct CombatUnit *arg0, void *arg1);
 void effectKind1BExplode(struct EffectKind1B *effect);
 void valueSetter800A42BC(struct PlayerRecord *self, int value);

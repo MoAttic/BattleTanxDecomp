@@ -62,7 +62,7 @@ void pakPackWriteRequest(s32 channel, u16 page, const u8 *data, s32 *buffer) {
         buffer[i] = 0;
     }
     buffer[15] = 1;
-    request.dummy = 0xFF;
+    request.skip = 0xFF;
     request.tx = 35;
     request.rx = 1;
     request.command = 3;

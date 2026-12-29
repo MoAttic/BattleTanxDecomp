@@ -1105,11 +1105,7 @@ typedef struct {
   char  SourceImageBitSize;
   short SourceImageOffsetS;
   short SourceImageOffsetT;
-  /* 20 bytes for above */
-
-  /* padding to bring structure size to 64 bit allignment */
-  char dummy[4]; 
-
+  /* 20 bytes for above, SpriteDescriptor aligns them to 64 bits */
 } SpriteData;
 
 typedef union {	
@@ -1341,18 +1337,18 @@ typedef union {
 
 typedef struct {
   unsigned char	col[3];		/* diffuse light value (rgba) */
-  char 		pad1;
+  char 		cola;
   unsigned char	colc[3];	/* copy of diffuse light value (rgba) */
-  char 		pad2;
+  char 		colca;
   signed char	dir[3];		/* direction of light (normalized) */
-  char 		pad3;
+  char 		dirw;
 } LightData;
 
 typedef struct {
   unsigned char	col[3];		/* ambient light value (rgba) */
-  char 		pad1;
+  char 		cola;
   unsigned char	colc[3];	/* copy of ambient light value (rgba) */
-  char 		pad2;
+  char 		colca;
 } AmbientData;
 
 typedef struct {
@@ -1493,14 +1489,14 @@ typedef struct {
  */
 typedef struct {
 		int		cmd:8;
-		int		pad:24;
+		int		:24;
 		Tri		tri;
 } Gtri;
 
 typedef struct {
 		int		cmd:8;
-		int		pad1:24;
-		int             pad2:24;
+		int		:24;
+		int             :24;
 		unsigned char	param:8;
 } Gpopmtx;
 
@@ -1515,16 +1511,16 @@ typedef struct {
  */
 typedef struct {
 		int		cmd:8;
-		int		pad0:8;
+		int		:8;
 		int		mw_index:8;
 		int		number:8;
-		int		pad1:8;
+		int		:8;
 		int		base:24;
 } Gsegment;
 
 typedef struct {
 		int		cmd:8;
-		int		pad0:8;
+		int		:8;
 		int		sft:8;
 		int		len:8;
 		unsigned int	data:32;
@@ -1532,7 +1528,7 @@ typedef struct {
 
 typedef struct {
 		int		cmd:8;
-		int		pad0:8;
+		int		:8;
 		int		sft:8;
 		int		len:8;
 		unsigned int	data:32;
@@ -1549,14 +1545,14 @@ typedef struct {
 
 typedef struct {
 		int		cmd:8;
-		int		pad:24;
+		int		:24;
 		Tri		line;
 } Gline3D;
 
 typedef struct {
 		int		cmd:8;
-		int		pad1:24;
-		short int	pad2;
+		int		:24;
+		int		:16;
 		short int       scale;
 } Gperspnorm;
 
@@ -1568,7 +1564,7 @@ typedef struct {
                 int             cmd:8;
                 unsigned int    fmt:3;
                 unsigned int    siz:2;
-                unsigned int    pad:7;
+                unsigned int    :7;
                 unsigned int    wd:12;	/* really only 10 bits, extra	*/
                 unsigned int    dram;	/* to account for 1024		*/
 } Gsetimg;
@@ -1581,7 +1577,7 @@ typedef struct {
 
 typedef struct {
 		int		cmd:8;
-		unsigned char	pad;
+		int		:8;
 		unsigned char	prim_min_level;
 		unsigned char	prim_level;
 		unsigned long	color;
@@ -1593,7 +1589,7 @@ typedef struct {
 		int		x0frac:2;
 		int		y0:10;
 		int		y0frac:2;
-		unsigned int	pad:8;
+		unsigned int	:8;
 		int		x1:10;
 		int		x1frac:2;
 		int		y1:10;
@@ -1604,10 +1600,10 @@ typedef struct {
 		int		cmd:8;
 		unsigned int	fmt:3;
 		unsigned int	siz:2;
-		unsigned int	pad0:1;
+		unsigned int	:1;
 		unsigned int	line:9;
 		unsigned int	tmem:9;
-		unsigned int	pad1:5;
+		unsigned int	:5;
 		unsigned int	tile:3;
 		unsigned int	palette:4;
 		unsigned int	ct:1;
@@ -1624,7 +1620,7 @@ typedef struct {
 		int		cmd:8;
 		unsigned int	sl:12;
 		unsigned int	tl:12;
-		int		pad:5;
+		int		:5;
 		unsigned int	tile:3;
 		unsigned int	sh:12;
 		unsigned int	th:12;
@@ -1640,7 +1636,7 @@ typedef struct {
 		unsigned int	cmd:8;	/* command			*/
 		unsigned int	xl:12;	/* X coordinate of upper left	*/
 		unsigned int	yl:12;	/* Y coordinate of upper left	*/
-		unsigned int	pad1:5;	/* Padding			*/
+		unsigned int	:5;	/* Padding			*/
 		unsigned int	tile:3;	/* Tile descriptor index	*/
 		unsigned int	xh:12;	/* X coordinate of lower right	*/
 		unsigned int	yh:12;	/* Y coordinate of lower right	*/

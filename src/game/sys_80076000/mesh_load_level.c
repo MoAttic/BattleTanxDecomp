@@ -108,7 +108,8 @@ void meshLoadForLevel(u32 size, NavigationMesh *mesh, s32 index) {
 INCLUDE_ASM("span_1000", meshLoadForLevel);
 #endif
 #include "game/sys_80076000.h"
-#include "span_1000/code_800e0b00.h"
+#include "shared/bt_span_1000_code_80091a60.h"
+#include "shared/bt_navigation_mesh.h"
 u32 counterNextId(void)
 {
     u8 previous = D_80135820;

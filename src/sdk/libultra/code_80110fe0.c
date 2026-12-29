@@ -29,7 +29,7 @@ void __osPackRequestData(u8 command) {
     }
     D_auto_803C4DBC = 1;
     packet = (u8 *)D_803C4D80;
-    request.dummy = 0xFF;
+    request.skip = 0xFF;
     request.tx = 1;
     request.rx = 3;
     request.command = command;

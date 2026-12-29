@@ -2,7 +2,7 @@
 #define BT_UNIT_H
 #include <ultra64.h>
 #include "shared/bt_gfx.h"
-#include "span_1000/code_80097038.h"
+#include "shared/bt_span_1000_code_80091a60.h"
 #include "shared/bt_span_1000_code_8008b1f0.h"
 #include "shared/bt_callback_queue.h"
 
@@ -103,15 +103,16 @@ typedef struct CombatUnit {
     u8 role;
     u8 tracking;
     u8 nearestMember;
-    u16 reserved35A;
+    u8 startsFromGoal;
+    u8 pathFound;
     u16 threshold;
     u16 status;
     s32 deadline;
     s32 startTick;
     s32 obstacleTick;
     s32 strandedUntil;
-    u8 value370;
-    s32 value374;
+    u8 visibleViews;
+    s32 rewardKind;
     Kinematics motion;
     f32 speed;
     f32 thrust;
@@ -123,7 +124,7 @@ typedef struct CombatUnit {
     f32 shakePitch, shakeRoll;
     f32 pitchShock, rollShock;
     f32 hopSpeed, hopHeight;
-    signed long long value3F0;
+    signed long long driveReset; /* both drive updates clear it */
     f32 viewHeading;
     f32 turretHeading;
     f32 hullHeading;
@@ -135,10 +136,10 @@ typedef struct CombatUnit {
     u8 collisionMask;
     ViewMatrix savedMatrix;
     s32 matrixTick;
-    s32 value454;
+    s32 spawnReset; /* only the spawn writes it, as 0 */
     s32 engineSound;
     s32 moveSound;
-    s32 value460;
+    s32 thirdSound; /* reset with the other two sound handles and never played */
     u8 hitSoundTicks;
     s32 mainWeapon;
     s32 mainFiredTick;
@@ -164,11 +165,12 @@ typedef struct CombatUnit {
     s32 derailTick;
     s32 derailSound;
     s32 teleportTick;
-    u8 reserved4F8[0x4];
+    void *teleportSource;
     s32 shield;
     u32 shieldSerial;
     void *effect;
 } CombatUnit;
 extern CombatUnit D_802D8180[20];
+void *unitGetRecord();
 extern f32 *aiParameterAddress(CombatUnit *unit, s32 parameter);
 #endif

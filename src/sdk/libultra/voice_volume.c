@@ -1,5 +1,6 @@
 #include "sdk/voice_volume.h"
 #include "sdk/voice_lists.h"
+#include "sdk/voice_pool.h"
 #include "game/mapped_calls.h"
 
 void audioSetPriority(void *context, AlVoice *voice, u16 value) {

@@ -3,7 +3,6 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "span_1000/code_8008f4ec.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
 #include "shared/bt_externs.h"
@@ -104,18 +103,8 @@ s32 pickupEffectSpawn(struct PolygonPoint *position, s32 kind, s32 duration, s32
 }
 
 void effectKind03Update(void *arg0, s32 *arg1) {
-    struct {
-        s32 sp28;
-        u8 reserved2C[0x1C];
-        f32 sp48;
-        f32 sp4C;
-        f32 sp50;
-        f32 sp54;
-        f32 sp58;
-        f32 sp5C;
-        f32 sp60;
-        f32 sp64;
-    } local;
+    s32 sp28[8];
+    f32 sp48[8];
     s32 *var_a0_2;
     f32 *var_v1;
     f32 temp_f2;
@@ -153,17 +142,17 @@ void effectKind03Update(void *arg0, s32 *arg1) {
                     } while ((s32) var_a0 >= (s32) D_802D5BA0[var_s0]);
                 }
                 (*(s32 *)((u8 *)(arg0) + 0x18)) = var_s0;
-                local.sp48 = D_80071E64.points[0].y;
-                local.sp4C = D_80071E64.points[0].x;
-                local.sp50 = D_80071E64.points[1].y;
-                local.sp54 = D_80071E64.points[1].x;
-                local.sp58 = D_80071E64.points[2].y;
-                local.sp5C = D_80071E64.points[2].x;
-                local.sp60 = D_80071E64.points[3].y;
-                local.sp64 = D_80071E64.points[3].x;
+                sp48[0] = D_80071E64.points[0].y;
+                sp48[1] = D_80071E64.points[0].x;
+                sp48[2] = D_80071E64.points[1].y;
+                sp48[3] = D_80071E64.points[1].x;
+                sp48[4] = D_80071E64.points[2].y;
+                sp48[5] = D_80071E64.points[2].x;
+                sp48[6] = D_80071E64.points[3].y;
+                sp48[7] = D_80071E64.points[3].x;
                 var_a1_2 = 0;
-                var_a0_2 = &local.sp28;
-                var_v1 = &local.sp48;
+                var_a0_2 = &sp28[0];
+                var_v1 = &sp48[0];
                 do {
                     (*(f32 *)((u8 *)(var_a0_2) + 4)) = (f32) ((*(f32 *)((u8 *)(var_v1) + 4)) + (*(f32 *)((u8 *)((arg0 + 0xC)) + 4)));
                     temp_f2 = (*(f32 *)((u8 *)(var_v1) + 0)) + (*(f32 *)((u8 *)(arg0) + 0xC));

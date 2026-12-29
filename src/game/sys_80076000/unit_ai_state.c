@@ -4,11 +4,11 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
 #include "game/ai_commands.h"
 #include "shared/bt_span_1000_code_800e5328.h"
-#include "span_1000/code_80097038.h"
+#include "shared/bt_span_1000_code_80091a60.h"
+#include "shared/bt_unit.h"
 #include "span_1000/code_800e21e4.h"
 #include "game/ai_commands.h"
 #include "include_asm.h"
@@ -142,13 +142,8 @@ void unitClearPairingsFor(s16 unitId) {
 }
 #ifdef NON_MATCHING
 void unitInitAiState(s16 arg0, s32 arg1, s8 arg2) {
-    struct {
-        f32 sp18;
-        f32 sp1C;
-        u8 reserved20[0x48];
-        s32 sp68;
-        u8 reserved6C[0x4];
-    } local;
+    f32 sp18[20];
+    s32 sp68;
     CombatUnit *temp_v0;
     PlayerRecord *temp_s0_3;
     PlayerRecord *temp_s3;
@@ -193,9 +188,9 @@ void unitInitAiState(s16 arg0, s32 arg1, s8 arg2) {
     (*(f32 *)((u8 *)(temp_s1) + 0x74)) = (f32) ((temp_f24_2 * temp_f20) + (randomFloatAveraged() * temp_f22));
     historyInitBuffer(temp_s0_2);
     searchResultReset(temp_s1 + 0x298);
-    local.sp1C = temp_v0->position[0];
-    local.sp18 = temp_v0->position[0];
-    (*(s16 *)((u8 *)(temp_s1) + 0x2AA)) = meshPathHistoryRebuild(temp_s0_2, &local.sp18);
+    sp18[1] = temp_v0->position[0];
+    sp18[0] = temp_v0->position[0];
+    (*(s16 *)((u8 *)(temp_s1) + 0x2AA)) = meshPathHistoryRebuild(temp_s0_2, &sp18[0]);
     historyTruncate(temp_s0_2, 0U);
     (*(s32 *)((u8 *)(temp_s1) + 0x2B0)) = 0;
     (*(s8 *)((u8 *)(temp_s1) + 0x2B5)) = 0;
@@ -207,8 +202,8 @@ void unitInitAiState(s16 arg0, s32 arg1, s8 arg2) {
     } else {
         (*(s8 *)((u8 *)(temp_s1) + 0x2BB)) = 0;
         temp_s0_3 = playerGetRecord((u16) temp_v0->player);
-        unitComputeHeadingErrors(temp_v0, temp_v0 + 0x4D0, NULL, &local.sp68, 0);
-        temp_s0_3->facesRailEnd = local.sp68 <= 0x7FFF;
+        unitComputeHeadingErrors(temp_v0, temp_v0 + 0x4D0, NULL, &sp68, 0);
+        temp_s0_3->facesRailEnd = sp68 <= 0x7FFF;
     }
     (*(s8 *)((u8 *)(temp_s1) + 0x2BD)) = 0xFF;
     (*(s8 *)((u8 *)(temp_s1) + 0x2BE)) = 1;
@@ -227,7 +222,8 @@ void unitInitAiState(s16 arg0, s32 arg1, s8 arg2) {
 #else
 INCLUDE_ASM("span_1000", unitInitAiState);
 #endif
-#include "span_1000/code_80097038.h"
+#include "shared/bt_span_1000_code_80091a60.h"
+#include "shared/bt_unit.h"
 #include "shared/bt_unit.h"
 static inline s16 findUnitMemberId(CombatUnit *unit) {
     s16 i;
@@ -350,11 +346,7 @@ void unitAwardKillPair(CombatUnit *first, CombatUnit *second)
  * the effect to the unit.
  */
 void unitHandleContactWithEffect(CombatUnit *unit, void *effect, s32 unused, f32 *point) {
-    struct Contact {
-        u8 reserved[8];
-        s32 kind;
-        CombatUnit *unit;
-    } *contact = effect;
+    QueryResult *contact = effect;
     CombatUnit *other;
     CombatUnit *victim;
     PlayerRecord *player;
@@ -368,7 +360,7 @@ void unitHandleContactWithEffect(CombatUnit *unit, void *effect, s32 unused, f32
     if (kind == 0x1B) {
         effectKind1BExplode(effect);
     } else if (kind == 0) {
-        other = contact->unit;
+        other = contact->object;
         if (unit->mode == 2) {
             if (other->mode != 2) {
                 unit->contactPause[0] = 60;

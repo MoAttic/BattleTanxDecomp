@@ -3,7 +3,6 @@
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "game/saved_settings.h"
-#include "span_1000/code_800e9538.h"
 #include "sdk/format_calls.h"
 #include "game/cart_boot.h"
 #include "include_asm.h"

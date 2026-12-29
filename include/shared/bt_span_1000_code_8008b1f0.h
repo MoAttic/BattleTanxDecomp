@@ -67,7 +67,7 @@ typedef struct EffectKind05 {
     s16 tick;
     s16 remaining;
     s16 object;
-    u8 value16;
+    u8 explosive; /* passed on to the kind 0x10 prop that takes its place */
     s32 record;
     struct EffectKind2B *smoke;
     u32 smokeSerial;
@@ -438,7 +438,7 @@ typedef struct EffectKind1B {
     EffectHeader header;
     u8 state;
     u8 team;
-    u8 value0E;
+    u8 shotIndex;
     u16 idHigh;
     u16 player;
     s32 sizeIndex;

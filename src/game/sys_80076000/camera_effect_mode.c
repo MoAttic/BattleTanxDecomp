@@ -11,7 +11,6 @@ void entityResetValueF0SetAnchor(PlayerRecord *entity, s32 value) { entity->came
 
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "shared/bt_span_1000_code_8008011c.h"
 #include "shared/bt_span_1000_code_80107168.h"
 #include "game/mapped_calls.h"
@@ -292,24 +291,15 @@ s32 playerCameraCycleTarget(s16 *units) {
 }
 
 s32 playerCameraFindTarget(s16 *arg0) {
-    struct {
-        AreaBox sp20;
-        u8 reserved24[0x14];
-        s32 sp38;
-        u8 reserved3C[0x3C];
-        f32 sp78;
-        f32 sp7C;
-        u16 sp80;
-        u8 reserved82[0x6];
-        s32 sp88;
-        u8 reserved8C[0x8];
-        u32 sp94;
-        u8 reserved98[0x4];
-        s32 sp9C;
-        u8 reservedA0[0x7];
-        u8 spA7;
-    } local;
-    AreaBox *var_s0;
+    AreaBox sp20;
+    s32 sp38[16];
+    f32 sp78[2];
+    u16 sp80;
+    s32 sp88[3];
+    u32 sp94;
+    s32 sp9C;
+    u8 spA7;
+    s32 *hit;
     s16 *var_s0_2;
     s16 temp_v0;
     s32 var_s1;
@@ -322,43 +312,43 @@ s32 playerCameraFindTarget(s16 *arg0) {
     void *temp_s2;
     void *temp_s3;
 
-    local.sp9C = sceneGet();
+    sp9C = sceneGet();
     var_s4 = 1;
-    local.sp94 = (*(s16 *)((u8 *)(arg0) + 0x3E)) == 0;
-    if ((*(s32 *)((u8 *)((((*(u16 *)((u8 *)(arg0) + 0x16)) * 4) + local.sp9C)) + 0x370)) > 1) {
+    sp94 = (*(s16 *)((u8 *)(arg0) + 0x3E)) == 0;
+    if ((*(s32 *)((u8 *)((((*(u16 *)((u8 *)(arg0) + 0x16)) * 4) + sp9C)) + 0x370)) > 1) {
         var_s6 = 0x18;
 loop_2:
-        temp_s2 = local.sp9C + (((*(u16 *)((u8 *)(arg0) + 0x16)) * 0x78) + 0x380) + var_s6;
+        temp_s2 = sp9C + (((*(u16 *)((u8 *)(arg0) + 0x16)) * 0x78) + 0x380) + var_s6;
         var_s3 = 1;
         if ((D_801B4AA8 - 0x168) >= (*(s32 *)((u8 *)(temp_s2) + 0x14))) {
-            local.sp78 = (*(f32 *)((u8 *)(temp_s2) + 0));
-            local.sp7C = (*(f32 *)((u8 *)(temp_s2) + 4));
+            sp78[0] = (*(f32 *)((u8 *)(temp_s2) + 0));
+            sp78[1] = (*(f32 *)((u8 *)(temp_s2) + 4));
             temp_a2 = (*(u16 *)((u8 *)(temp_s2) + 8));
-            local.sp80 = temp_a2;
-            local.spA7 = (*(u8 *)((u8 *)(temp_s2) + 0x10));
-            areaBoxInitForShape(local.sp78, local.sp7C, temp_a2, local.sp94, &local.sp20, D_80072DF8);
-            if (spatialQueryBox(&local.sp20, 0x10, &local.sp38, &local.sp88) & 0xFF) {
+            sp80 = temp_a2;
+            spA7 = (*(u8 *)((u8 *)(temp_s2) + 0x10));
+            areaBoxInitForShape(sp78[0], sp78[1], temp_a2, sp94, &sp20, D_80072DF8);
+            if (spatialQueryBox(&sp20, 0x10, &sp38[0], &sp88[0]) & 0xFF) {
                 var_s1 = 0;
-                if (local.sp88 > 0) {
-                    var_s0 = &local.sp20;
+                if (sp88[0] > 0) {
+                    hit = sp38;
                     do {
-                        temp_v1 = (*(u32 *)((u8 *)(var_s0) + 0x18));
+                        temp_v1 = *(u32 *)hit;
                         if (temp_v1 >= 4U) {
                             if ((*(s32 *)((u8 *)(temp_v1) + 8)) != 0x1A) {
                                 var_s3 = 0;
                             } else if (D_auto_802C393C != NULL) {
-                                D_auto_802C393C((*(u32 *)((u8 *)(var_s0) + 0x18)), 0, 4, 0, 0);
+                                D_auto_802C393C(*(u32 *)hit, 0, 4, 0, 0);
                             }
                         }
                         var_s1 += 1;
-                        var_s0 += 4;
-                    } while (var_s1 < local.sp88);
+                        hit += 1;
+                    } while (var_s1 < sp88[0]);
                 }
             }
             if (var_s3 & 0xFF) {
                 var_s1_2 = 0;
                 var_s0_2 = arg0;
-                temp_s3 = (local.sp94 * 2) + arg0;
+                temp_s3 = (sp94 * 2) + arg0;
 loop_19:
                 if ((*(u8 *)((u8 *)(unitGetRecord(*var_s0_2)) + 1)) != 0) {
                     var_s1_2 += 1;
@@ -368,7 +358,7 @@ loop_19:
                     }
                     goto loop_19;
                 }
-                unitSpawnDeathEffect(*var_s0_2, (*(u16 *)((u8 *)(arg0) + 0x16)), &local.sp78, local.sp94, (s32) local.spA7, 1, 1);
+                unitSpawnDeathEffect(*var_s0_2, (*(u16 *)((u8 *)(arg0) + 0x16)), &sp78[0], sp94, (s32) spA7, 1, 1);
                 (*(s32 *)((u8 *)(temp_s2) + 0x14)) = (s32) D_801B4AA8;
                 temp_v0 = (*(s16 *)((u8 *)(temp_s3) + 0x3E));
                 if (temp_v0 > 0) {
@@ -381,7 +371,7 @@ loop_19:
 block_16:
         var_s4 += 1;
         var_s6 += 0x18;
-        if (var_s4 >= (*(s32 *)((u8 *)((((*(u16 *)((u8 *)(arg0) + 0x16)) * 4) + local.sp9C)) + 0x370))) {
+        if (var_s4 >= (*(s32 *)((u8 *)((((*(u16 *)((u8 *)(arg0) + 0x16)) * 4) + sp9C)) + 0x370))) {
             return -1;
         }
         goto loop_2;
@@ -500,7 +490,8 @@ void playerAdjustTeamCounter(u16 index, s32 delta) {
     showEntityMessage(entity, line0, line1);
 }
 
-#include "span_1000/code_80097038.h"
+#include "shared/bt_span_1000_code_80091a60.h"
+#include "shared/bt_unit.h"
 
 void squadCountActiveUnits(PlayerRecord *squad) {
     s32 i;

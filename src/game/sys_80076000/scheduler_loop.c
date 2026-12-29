@@ -63,20 +63,11 @@ void recordResetState1E8(Scheduler *record)
     D_801502E0 = 0;
 }
 void cartWaitReady(void) {
-    typedef struct {
-        u8 prefix[496];
-        u16 state;
-        u16 reserved;
-        u16 busy;
-        u8 padding[6];
-        u32 pending;
-        u8 tail[8];
-    } Snapshot;
-    Snapshot current;
+    Scheduler current;
 
     do {
-        current = *(Snapshot *)D_8014E0D0;
-    } while (current.busy || current.pending || current.state < 5);
+        current = *(Scheduler *)D_8014E0D0;
+    } while (current.flags || current.graphicsRequested || current.frameRetraces < 5);
 }
 
 void schedulerHandleRetrace(void *state) {

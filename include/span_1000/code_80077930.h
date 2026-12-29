@@ -2,10 +2,6 @@
 #include <ultra64.h>
 #pragma once
 
-typedef struct InitArgs InitArgs;
-struct InitArgs {
-    s32 pad[6];
-};
 extern OSMesg D_auto_8014C090[8];
 extern OSMesgQueue D_8014C0B0;
 

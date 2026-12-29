@@ -73,7 +73,6 @@ void textDrawStringRightAligned(void *context, u8 *text, s32 right, s32 y) {
 #ifdef NON_MATCHING
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "game/world_data.h"
 
 static void emitFontTile(void **list, u8 *glyph, f64 scaleS, f64 scaleT, f32 stepS, f32 stepT) {

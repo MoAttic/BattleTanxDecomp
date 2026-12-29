@@ -92,36 +92,36 @@ typedef struct {
 typedef struct {
   	unsigned int	cmd:8;
 	unsigned int	flags:8;
-	unsigned int	pad1:16;
+	unsigned int	:16;
 	unsigned int	addr;
 } Aenvelope;
 
 typedef struct {
   	unsigned int	cmd:8;
-	unsigned int	pad1:8;
+	unsigned int	:8;
 	unsigned int	dmem:16;
-	unsigned int	pad2:16;
+	unsigned int	:16;
 	unsigned int	count:16;
 } Aclearbuff;
 
 typedef struct {
   	unsigned int	cmd:8;
-	unsigned int	pad1:8;
-	unsigned int	pad2:16;
+	unsigned int	:8;
+	unsigned int	:16;
 	unsigned int	inL:16;
         unsigned int    inR:16;
 } Ainterleave;
 
 typedef struct {
   	unsigned int	cmd:8;
-	unsigned int	pad1:24;
+	unsigned int	:24;
 	unsigned int	addr;
 } Aloadbuff;
 
 typedef struct {
   	unsigned int	cmd:8;
 	unsigned int	flags:8;
-	unsigned int	pad1:16;
+	unsigned int	:16;
 	unsigned int	addr;
 } Aenvmixer;
 
@@ -150,20 +150,20 @@ typedef struct {
 typedef struct {
   	unsigned int	cmd:8;
 	unsigned int	flags:8;
-	unsigned int	pad1:16;
+	unsigned int	:16;
 	unsigned int	addr;
 } Areverb;
 
 typedef struct {
   	unsigned int	cmd:8;
-	unsigned int	pad1:24;
+	unsigned int	:24;
 	unsigned int	addr;
 } Asavebuff;
 
 typedef struct {
   	unsigned int	cmd:8;
-	unsigned int	pad1:24;
-	unsigned int    pad2:2;
+	unsigned int	:24;
+	unsigned int    :2;
 	unsigned int    number:4;
 	unsigned int	base:24;
 } Asegment;
@@ -186,7 +186,7 @@ typedef struct {
 
 typedef struct {
     unsigned int        cmd:8;
-    unsigned int        pad1:8;
+    unsigned int        :8;
     unsigned int        dmemin:16;
     unsigned int        dmemout:16;
     unsigned int        count:16;
@@ -194,15 +194,15 @@ typedef struct {
 
 typedef struct {
     unsigned int        cmd:8;
-    unsigned int        pad1:8;
+    unsigned int        :8;
     unsigned int        count:16;
     unsigned int        addr;
 } Aloadadpcm;
 
 typedef struct {
     unsigned int        cmd:8;
-    unsigned int        pad1:8;
-    unsigned int        pad2:16;
+    unsigned int        :8;
+    unsigned int        :16;
     unsigned int        addr;
 } Asetloop;
         

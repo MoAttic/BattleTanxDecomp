@@ -14,7 +14,8 @@ typedef struct PathWork {
     f32 target[2];
     U16HistoryQueue *queue;
     u8 *weights;
-    u8 reserved11950[6];
+    struct AiTeam *team;
+    u16 startCell;
     u16 goal;
     u16 root;
 } PathWork;

@@ -6,8 +6,10 @@
 typedef struct DelayFilter {
     s16 cutoff;
     s16 gain;
-    s16 reserved04[2];
-    s16 coefficients[16];
+    union {
+        s16 coefficients[16];
+        s64 alignment;
+    } vector;
     void *state;
     s32 flags;
 } DelayFilter;

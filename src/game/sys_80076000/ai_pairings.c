@@ -3,7 +3,6 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "span_1000/code_8008f4ec.h"
 #include "game/ai_commands.h"
 #include "span_1000/code_800e21e4.h"
@@ -13,7 +12,8 @@
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_8007a470.h"
 #include "shared/bt_span_1000_code_800e21e4.h"
-#include "span_1000/code_80097038.h"
+#include "shared/bt_span_1000_code_80091a60.h"
+#include "shared/bt_unit.h"
 
 #include "include_asm.h"
 
@@ -82,7 +82,6 @@ INCLUDE_ASM("span_1000", aiBuildUnitPairings);
 #endif
 #include "shared/bt_span_1000_code_800e5328.h"
 #include <ultra64.h>
-#include "span_1000/code_800e5328.h"
 #include "game/sys_80076000.h"
 
 
@@ -596,10 +595,7 @@ EffectKind0B *aiSpawnEffectKind0B(u16 id, AiTeam *arg)
 
 #ifdef NON_MATCHING
 void aiUpdateFrame(void *arg0, s32 *arg1) {
-    struct {
-        s32 sp10;
-        u8 reserved14[0x14];
-    } local;
+    s32 sp10[6];
     s16 temp_v0;
     s16 var_s1;
     s16 var_v0_2;
@@ -667,13 +663,13 @@ block_29:
     case 3:
         if (D_8033B44C > 0) {
             var_v0_2 = D_8033B44C - 1;
-            local.sp10 = 0;
+            sp10[0] = 0;
         } else {
             var_v0_2 = 3;
-            local.sp10 = 1;
+            sp10[0] = 1;
         }
         D_8033B44C = var_v0_2;
-        aiUpdateUnitStates(D_auto_80135894, D_8033A980, &local.sp10);
+        aiUpdateUnitStates(D_auto_80135894, D_8033A980, &sp10[0]);
         D_auto_8033B5E0 = 0;
         return;
     }
@@ -683,7 +679,6 @@ INCLUDE_ASM("span_1000", aiUpdateFrame);
 #endif
 #include "game/sys_80076000.h"
 #include "shared/bt_player.h"
-#include "span_1000/code_800e9538.h"
 s32 aiOpSelectObjectiveForOwner(struct AiUnitContext *context)
 {
     PlayerRecord *player = context->player;
@@ -692,7 +687,6 @@ s32 aiOpSelectObjectiveForOwner(struct AiUnitContext *context)
 }
 
 #include "game/sys_80076000.h"
-#include "span_1000/code_800e9538.h"
 
 s32 aiOpSelectObjectiveFromContext(struct AiUnitContext *arg0) {
     unitSelectionInit(arg0->selection, arg0->unitId, arg0->playerId, 1);
@@ -739,7 +733,6 @@ s32 aiOpResetSelectionPath(struct AiUnitContext *context) {
 }
 
 #include "game/sys_80076000.h"
-#include "span_1000/code_800e9538.h"
 
 s32 aiOpUpdateSelectionOffset18(struct AiUnitContext *arg0) {
     selectionSetNearestShot(&arg0->selection[1], arg0->unitId);
@@ -747,15 +740,12 @@ s32 aiOpUpdateSelectionOffset18(struct AiUnitContext *arg0) {
 }
 
 s32 aiOpApplyLookupAlt(s32 arg0) {
-    struct {
-        s32 sp10;
-        u8 reserved14[0x4];
-    } local;
+    s32 sp10;
     s16 temp_v0;
 
-    temp_v0 = aiResolveUnitTracking(arg0, &D_80135878, &local.sp10);
+    temp_v0 = aiResolveUnitTracking(arg0, &D_80135878, &sp10);
     if (temp_v0 == 0xFF) {
-        if (local.sp10 != 0) {
+        if (sp10 != 0) {
             targetFillFromObject((*(s32 *)((u8 *)(arg0) + 0xC)) + 0x18, (*(s32 *)((u8 *)(arg0) + 8)));
             return -1;
         }

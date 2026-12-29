@@ -13,7 +13,6 @@ s32 soundPlayerSelectAndCheck(s16 value)
 #ifdef NON_MATCHING
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 s32 soundPlayEffectSlot(s32 arg0, s32 arg1) {
     s16 *var_s2;
     s16 var_s0;

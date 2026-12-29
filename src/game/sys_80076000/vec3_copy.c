@@ -2,7 +2,7 @@
 
 #include "shared/bt_span_1000_code_800a6864.h"
 #include <ultra64.h>
-#include "span_1000/code_800a6864.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 #include "shared/bt_gfx.h"
 
 

@@ -54,7 +54,7 @@ void pakPackWrite(s32 channel, u16 page, const u8 *source) {
         D_auto_803C6290[i] = 0;
     }
     D_auto_803C62CC = 1;
-    request.dummy = 0xFF;
+    request.skip = 0xFF;
     request.tx = 35;
     request.rx = 1;
     request.command = 3;
@@ -137,7 +137,7 @@ void pakPackRead(s32 channel, u16 page) {
         D_auto_803C6290[i] = 0;
     }
     D_auto_803C62CC = 1;
-    request.dummy = 0xFF;
+    request.skip = 0xFF;
     request.tx = 3;
     request.rx = 33;
     request.command = 2;

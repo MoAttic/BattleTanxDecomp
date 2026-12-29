@@ -14,7 +14,6 @@ void values80125D40Clear(void) {
 
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "span_1000/code_8008f4ec.h"
 /**
  * Spawn the trail child of an effect and chain it into the child list.
@@ -73,7 +72,7 @@ void effectKind04Spawn(void *arg0, f32 arg1, f32 arg2, s32 arg3, s32 arg4) {
         }
     }
 }
-#include "span_1000/code_800a6864.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 #include "game/sys_80076000.h"
 
 int effectReleaseChild(EffectKind04 *arg0, s32 *arg1) {

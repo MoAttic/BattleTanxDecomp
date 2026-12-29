@@ -94,7 +94,6 @@ void quadCornersKind2D(EffectKind2D *quad, f32 *center, f32 corners[4][3]) {
 
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "shared/bt_span_1000_code_8008011c.h"
 #ifdef NON_MATCHING
 #include "game/overlay_drawing.h"

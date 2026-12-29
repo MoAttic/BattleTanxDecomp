@@ -3,7 +3,6 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "shared/bt_externs.h"
 #include "span_1000/code_8008f4ec.h"
 #include "game/ai_commands.h"
@@ -62,7 +61,7 @@ INCLUDE_ASM("span_1000", func_800A68DC);
 #include "shared/bt_player.h"
 #include "shared/bt_span_1000_code_8008b1f0.h"
 #include "shared/bt_externs.h"
-#include "span_1000/code_800a6864.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 #include "game/sys_80076000.h"
 
               /* size 0x0 */
@@ -209,7 +208,7 @@ INCLUDE_ASM("span_1000", effectKind15Draw);
 #endif
 
 #include "shared/bt_span_1000_code_800a6864.h"
-#include "span_1000/code_800a6864.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 
 
 
@@ -277,7 +276,7 @@ void effectNodeCancel(EffectKind15 *node, f32 x, f32 z, s32 index) {
 }
 
 #include "game/sys_80076000.h"
-#include "span_1000/code_800a6864.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 int effectKind15Update(EffectKind15 *arg0) {
     effectNodeRelease(arg0, arg0->player);
 }
@@ -363,7 +362,7 @@ INCLUDE_ASM("span_1000", effectNodeAwardAndRelease);
 #endif
 #include "shared/bt_span_1000_code_800a6864.h"
 #include "shared/bt_span_1000_code_80091a60.h"
-#include "span_1000/code_800a6864.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 #include "sdk/libultra.h"
 #include "game/sys_80076000.h"
 

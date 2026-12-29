@@ -5,3 +5,6 @@ Source of include/PR/*.h and include/ultra64.h
 Deviation from the ultralib text
   ultratypes.h: u32 is unsigned int and s32 is int (ultralib: unsigned long / long). The matched BattleTanx
   objects (code_80083394) only compile to the shipped code with int-sized s32; vu32/vs32 stay long.
+  abi.h, gbi.h, libaudio.h: the bits and bytes the formats leave unused carry no name. Bits are unnamed bit fields,
+  and the byte before ALBank.sampleRate and the four after SpriteData are left to the alignment. LightData and
+  AmbientData name the fourth byte of each color and of the direction.

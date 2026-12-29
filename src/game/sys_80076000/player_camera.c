@@ -447,7 +447,8 @@ INCLUDE_ASM("span_1000", playerInitCameraView);
 
 
 #include "shared/bt_span_1000_code_8007a470.h"
-#include "span_1000/code_80097038.h"
+#include "shared/bt_span_1000_code_80091a60.h"
+#include "shared/bt_unit.h"
 #include "span_1000/code_800a27d0.h"
 
 
@@ -522,7 +523,7 @@ s32 playerUpdateCameraControl(s16 *arg0) {
     }
     if (player->active != 0) {
         var_s3 = 0;
-        if ((gameStateModeIs3To6() != 0) && ((player->value03E != 0) || (player->value040 != 0)) && ((player->count - player->mainUnitAlive) < (player->maxUnits - 1))) {
+        if ((gameStateModeIs3To6() != 0) && ((player->roleReserves[0] != 0) || (player->roleReserves[1] != 0)) && ((player->count - player->mainUnitAlive) < (player->maxUnits - 1))) {
             playerCameraFindTarget(arg0);
         }
         var_s0 = 0;

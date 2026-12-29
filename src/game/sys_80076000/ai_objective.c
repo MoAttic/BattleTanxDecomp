@@ -3,7 +3,6 @@
 #include "game/ai_objective.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
 #include "game/ai_commands.h"
 #include "shared/bt_span_1000_code_800e0b00.h"
@@ -135,7 +134,6 @@ s32 aiOpSpawnModeEffect(struct AiUnitContext *context, s32 action) {
 INCLUDE_ASM("span_1000", aiOpSpawnModeEffect);
 #endif
 #include "game/sys_80076000.h"
-#include "span_1000/code_800e9538.h"
 
 s32 aiOpUnitCall99D90(struct AiUnitContext *arg0) {
     unitAwardKillPoints(arg0->unit, 0);
@@ -143,7 +141,6 @@ s32 aiOpUnitCall99D90(struct AiUnitContext *arg0) {
 }
 
 #include "game/sys_80076000.h"
-#include "span_1000/code_800e9538.h"
 
 s32 aiOpSetMode8(struct AiUnitContext *arg0) {
     aiOpSpawnModeEffect(arg0, 8);
@@ -184,7 +181,6 @@ s32 aiOpClearUnitChildValue18(struct AiUnitContext *arg0) {
     return -1;
 }
 #include "game/sys_80076000.h"
-#include "span_1000/code_800e9538.h"
 #include "shared/bt_unit.h"
 #include "shared/bt_span_1000_code_8007a470.h"
 

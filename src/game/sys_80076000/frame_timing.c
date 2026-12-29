@@ -74,9 +74,10 @@ u64 value801257A0Get(void) {
 
 #ifdef NON_MATCHING
 #include "game/screenshot_data.h"
+#include "game/saved_settings.h"
 struct ScreenshotState;
 struct ScreenshotRequest;
-void gameRunScoreRampStage(struct ScreenshotState *, struct ScreenshotRequest *);
+void gameRunScoreRampStage(StageRecord *, struct ScreenshotRequest *);
 #include "game/mapped_data.h"
 
 void gameRunStageRequest(s32 arg0, s32 arg1, s32 arg2, u16 arg3) {
@@ -128,7 +129,7 @@ void gameRunStageRequest(s32 arg0, s32 arg1, s32 arg2, u16 arg3) {
         }
         D_8012578C = 9;
         D_auto_801B4AD4 = 1;
-        gameRunScoreRampStage((struct ScreenshotState *)state, (struct ScreenshotRequest *)request);
+        gameRunScoreRampStage((StageRecord *)state, (struct ScreenshotRequest *)request);
         if (D_auto_80125798 || (!request[1] && state[0] != 7)) {
             return;
         }
@@ -149,23 +150,8 @@ void gameRunStageRequest(s32, s32, s32, u16);
 #include "game/world_data.h"
 
 s32 gameStartStageFromMode(s32 mode) {
-    struct StageRequest {
-        u8 reserved00[8];
-        u8 stage;
-        s32 value;
-        u8 reserved10[4];
-        u16 flags;
-    } *stage;
-    struct {
-        s32 mode, stage, reserved08, selections[4];
-        s32 layers[3][4][9];
-        s32 players, count, settings[4], frame, values[3], limit;
-        u8 reserved1F8[12];
-        s32 scale, score;
-        u8 reserved20C[8];
-        u8 color[3], group;
-        u8 reserved218[8];
-    } state;
+    SavedSettings *saved;
+    StageRecord state;
     s32 request[3];
     s32 i, layer, word;
     s32 *source;
@@ -173,11 +159,11 @@ s32 gameStartStageFromMode(s32 mode) {
     D_8012578C = 10;
     D_auto_801B4AD4 = 1;
     if ((u16)mode != 2 && D_80134E58 == 1 && D_80134E5C == 0) {
-        stage = D_80134E78;
-        D_80135674 = stage->stage;
+        saved = D_80134E78;
+        D_80135674 = (u8)saved->level;
         menuSelectionReset(1);
-        stage = D_80134E78;
-        gameRunStageRequest(0, D_80135674, stage->value, stage->flags);
+        saved = D_80134E78;
+        gameRunStageRequest(0, D_80135674, saved->score, (u16)saved->stage);
         return 0;
     }
 
@@ -189,7 +175,7 @@ s32 gameStartStageFromMode(s32 mode) {
                 source = layer == 0 ? D_auto_8014522C : (layer == 1 ? D_auto_80145250 : D_auto_80145274);
             }
             for (word = 0; word < 9; word++) {
-                state.layers[layer][i][word] = source[word];
+                ((s32 *)&state.layers[layer][i])[word] = source[word];
             }
         }
         state.selections[i] = (u16)mode == 2 ? 13 : D_80134020[i];
@@ -207,32 +193,32 @@ s32 gameStartStageFromMode(s32 mode) {
         default: state.mode = 2; break;
         }
     }
-    state.frame = 0;
-    state.values[0] = state.values[1] = state.values[2] = 0;
-    state.limit = 3;
-    state.settings[0] = *D_80328400;
+    state.startScores[0] = 0;
+    state.startScores[1] = state.startScores[2] = state.startScores[3] = 0;
+    state.unitsToSpawn[0] = 3;
+    state.colors[0] = *D_80328400;
     state.players = D_80134E58;
     state.count = D_801B4AB8 = D_803283C4;
-    state.stage = D_80135674;
-    state.scale = D_803283C0;
-    state.settings[1] = D_80328404;
-    state.settings[2] = D_auto_80328408;
-    state.settings[3] = D_auto_8032840C;
-    if (state.mode != 8 && (state.stage == 9 || state.stage == 17 || state.stage == 5 || state.stage == 13)) {
+    state.id = D_80135674;
+    state.uncalledGetterWord = D_803283C0;
+    state.colors[1] = D_80328404;
+    state.colors[2] = D_auto_80328408;
+    state.colors[3] = D_auto_8032840C;
+    if (state.mode != 8 && (state.id == 9 || state.id == 17 || state.id == 5 || state.id == 13)) {
         state.mode = 7;
         state.selections[0] = 12;
         state.selections[1] = state.selections[2] = state.selections[3] = 13;
         state.count = D_801B4AB8 = 4;
         state.players = 1;
-        state.settings[0] = 0;
-        state.settings[1] = state.settings[2] = state.settings[3] = 1;
-        state.score = 5;
+        state.colors[0] = 0;
+        state.colors[1] = state.colors[2] = state.colors[3] = 1;
+        state.level = 5;
     }
     if (D_80134E68) {
         for (i = 0; i < 4; i++) state.selections[i] = 0;
     }
     *(void **)((u8 *)&D_auto_801B4AB0 + 12) = &state;
-    gameRunScoreRampStage((struct ScreenshotState *)&state, (struct ScreenshotRequest *)request);
+    gameRunScoreRampStage((StageRecord *)&state, (struct ScreenshotRequest *)request);
     if ((u8)D_auto_80125798 == 0) D_801B4AE0 = 2;
     return 0;
 }
@@ -240,35 +226,15 @@ s32 gameStartStageFromMode(s32 mode) {
 #include "shared/bt_player.h"
 #include "game/mapped_data.h"
 
-typedef struct ScreenshotLayer {
-    s32 x, y;
-    u8 reserved08[12];
-    u8 width, height;
-    u8 reserved16[14];
-} ScreenshotLayer;
-
-typedef struct ScreenshotState {
-    s32 mode;
-    u8 reserved04[0x20];
-    ScreenshotLayer layers[3][4];
-    u8 reserved1D4[16];
-    s32 frame;
-    u8 reserved1E8[32];
-    s32 scale;
-    s16 score;
-    u8 reserved20E[9];
-    u8 group;
-} ScreenshotState;
-
 typedef struct ScreenshotRequest {
     s32 frame, active;
     s16 score;
 } ScreenshotRequest;
 
-void debugHandleScreenshot(ScreenshotState *, ScreenshotRequest *);
+void debugHandleScreenshot(StageRecord *, ScreenshotRequest *);
 
-void gameRunScoreRampStage(ScreenshotState *state, ScreenshotRequest *request) {
-    ScreenshotLayer *layers;
+void gameRunScoreRampStage(StageRecord *state, ScreenshotRequest *request) {
+    GameSettings *layers;
     f32 width[3], height[3], x[3], y[3], scale;
     f64 delta, divisor;
     s32 i, score;
@@ -277,33 +243,33 @@ void gameRunScoreRampStage(ScreenshotState *state, ScreenshotRequest *request) {
         debugHandleScreenshot(state, request);
         return;
     }
-    scale = state->scale;
+    scale = state->level;
     layers = &state->layers[state->group][1];
     D_auto_801B4AE4 = 0;
     for (i = 0; i < 3; i++) {
-        width[i] = layers[i].width;
-        height[i] = layers[i].height;
-        x[i] = layers[i].x;
-        y[i] = layers[i].y;
+        width[i] = layers[i].aiSpeed;
+        height[i] = layers[i].aiFireRate;
+        x[i] = layers[i].offense;
+        y[i] = layers[i].defense;
     }
     D_8012578C = 10;
     D_auto_801B4AD4 = 1;
-    score = D_auto_801B4AD8 = state->score;
+    score = D_auto_801B4AD8 = (s16)state->reserves;
     debugHandleScreenshot(state, request);
     cartWaitReady();
     D_auto_801B4AE4 += playerGetRecord(0)->kills;
     score += playerGetRecord(0)->kills;
     while (request->active) {
-        state->scale += 3;
-        delta = (f32)state->scale - scale;
+        state->level += 3;
+        delta = (f32)state->level - scale;
         divisor = delta * D_auto_80071148 / scale + D_auto_80071140;
         for (i = 0; i < 3; i++) {
-            layers[i].width = width[i] + delta / scale;
-            layers[i].height = height[i] / (delta / scale + D_auto_80071140);
-            layers[i].x = x[i] / divisor;
-            layers[i].y = y[i] / divisor;
+            layers[i].aiSpeed = width[i] + delta / scale;
+            layers[i].aiFireRate = height[i] / (delta / scale + D_auto_80071140);
+            layers[i].offense = x[i] / divisor;
+            layers[i].defense = y[i] / divisor;
         }
-        state->frame = request->frame;
+        state->startScores[0] = request->frame;
         cartWaitReady();
         D_8012578C = 10;
         D_auto_801B4AD4 = 1;
@@ -337,7 +303,7 @@ s32 value80137900Doubled();
 s32 gameLoadStageAssets();
 s32 counter803C4D70Clear();
 
-void debugHandleScreenshot(ScreenshotState *state, ScreenshotRequest *request) {
+void debugHandleScreenshot(StageRecord *state, ScreenshotRequest *request) {
     u8 *arg0 = (u8 *)state;
     u8 *arg1 = (u8 *)request;
     u32 snapshot[0x220 / 4];

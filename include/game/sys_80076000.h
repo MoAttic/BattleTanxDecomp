@@ -80,14 +80,13 @@ extern u64 D_801257A0;
 extern f32 D_801257B0;
 extern u64 D_801B4AC8;
 
-#include "span_1000/code_800a6864.h"
+#include "shared/bt_span_1000_code_8008b1f0.h"
 
 extern u8 D_802DF344[];
 
 extern void effectNodeRelease(EffectKind15 *node, u16 player);
 
 #include "shared/bt_gfx.h"
-#include "span_1000/code_800e9538.h"
 extern s32 screenCallbackTablesInit(void);
 extern s32 controllerFirstConnectedIndex(void);
 extern s32 controllerPakProbe(s32);

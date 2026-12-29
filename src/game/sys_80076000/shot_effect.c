@@ -2,7 +2,6 @@
 #include "game/sys_80076000.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
-#include "span_1000/code_800e9538.h"
 #include "shared/bt_externs.h"
 #include "span_1000/code_8008f4ec.h"
 #include "shared/bt_span_1000_code_8008011c.h"
@@ -64,18 +63,15 @@ s32 shotEffectSoundForKind(ShotEffect *object)
 
 #ifdef NON_MATCHING
 void effectKind1ADraw(void *arg0) {
-    struct {
-        f32 sp20;
-        s32 sp24;
-        s32 sp28;
-        u8 reserved2C[0x44];
-    } local;
+    f32 sp20;
+    s32 sp24;
+    s32 sp28[18];
     s16 var_s2;
     s32 *var_a2;
     s32 *var_a3;
     s32 temp_v1;
 
-    var_a3 = &local.sp28;
+    var_a3 = &sp28[0];
     var_a2 = &D_auto_80072AE0;
     do {
         (*(s32 *)((u8 *)(var_a3) + 0)) = (*(s32 *)((u8 *)(var_a2) + 0));
@@ -86,8 +82,8 @@ void effectKind1ADraw(void *arg0) {
         var_a3 += 4;
     } while (var_a2 != (&D_auto_80072AE0 + 0x40));
     *var_a3 = *var_a2;
-    local.sp24 = (*(s32 *)((u8 *)(arg0) + 0x10));
-    local.sp20 = (*(f32 *)((u8 *)(arg0) + 0x18));
+    sp24 = (*(s32 *)((u8 *)(arg0) + 0x10));
+    sp20 = (*(f32 *)((u8 *)(arg0) + 0x18));
     temp_v1 = (*(s32 *)((u8 *)(arg0) + 0xC));
     if (temp_v1 != 1) {
         if (temp_v1 != 0) {
@@ -105,8 +101,8 @@ void effectKind1ADraw(void *arg0) {
     } else {
         var_s2 = D_802D5A76;
     }
-    targetSetRotationBasis(&local.sp28, (*(s32 *)((u8 *)(arg0) + 0x10)), (*(f32 *)((u8 *)(arg0) + 0x14)), (*(f32 *)((u8 *)(arg0) + 0x18)), (s32) (*(u16 *)((u8 *)(arg0) + 0x1C)));
-    sceneDrawModelIfSphereVisible(sceneGet(), (s32) var_s2, &local.sp28, NULL, 3, (s32) (*(u8 *)((u8 *)(arg0) + 0x26)), &local.sp20, D_80072B24);
+    targetSetRotationBasis(&sp28[0], (*(s32 *)((u8 *)(arg0) + 0x10)), (*(f32 *)((u8 *)(arg0) + 0x14)), (*(f32 *)((u8 *)(arg0) + 0x18)), (s32) (*(u16 *)((u8 *)(arg0) + 0x1C)));
+    sceneDrawModelIfSphereVisible(sceneGet(), (s32) var_s2, &sp28[0], NULL, 3, (s32) (*(u8 *)((u8 *)(arg0) + 0x26)), &sp20, D_80072B24);
 }
 
 static void shotRelease(ShotEffect *shot) {
