@@ -8,15 +8,86 @@
 #include "span_1000/code_800e21e4.h"
 #include "game/mapped_calls.h"
 #include "include_asm.h"
-
 #include "shared/bt_span_1000_code_800e21e4.h"
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_8007a470.h"
 #include "shared/bt_unit.h"
+#include "game/drive_command.h"
 
-INCLUDE_RODATA("span_1000", D_800745D0);
-INCLUDE_RODATA("span_1000", D_800745D4);
-INCLUDE_RODATA("span_1000", D_800745F4);
+/**
+ * Clear a drive command.
+ * @param unused not read
+ * @param command the command |
+ */
+inline void driveCommandClear(s32 unused, DriveCommand *command)
+{
+    command->drive = 0.0f;
+    command->turn = 0.0f;
+    command->turretTurn = 0.0f;
+    command->buttons[0] = 0;
+    command->buttons[1] = 0;
+    command->buttons[2] = 0;
+    command->buttons[3] = 0;
+    command->buttons[4] = 0;
+}
+
+void unitComputeDriveSteering(CombatUnit *unit, DriveCommand *out, void *target) {
+    s32 hasTarget = 1;
+    s32 angle;
+    s32 magnitude;
+    f32 rate;
+
+    if (target == 0) {
+        s32 diff = (u16)(u32)(unit->hullHeading * 182.04445f) - (u16)(u32)(unit->turretHeading * 182.04445f);
+
+        if (diff > 0) {
+            if (diff > 0x8000) {
+                angle = diff - 0xFFFF;
+            } else {
+                angle = diff;
+            }
+        } else if (diff < -0x8000) {
+            angle = diff + 0xFFFF;
+        } else {
+            angle = diff;
+        }
+        hasTarget = 0;
+    } else {
+        unitComputeHeadingErrors(unit, target, &angle, 0, 0);
+    }
+
+    magnitude = (angle >= 0) ? angle : -angle;
+    if (magnitude < 600) {
+        rate = magnitude / 600.0f;
+    } else {
+        rate = 1.0f;
+    }
+
+    if (hasTarget) {
+        if (magnitude < 400) {
+            aiProbeObstacleRays(unit, out, target);
+        }
+    }
+
+    if (unit->kind == 1) {
+        rate *= 40.0f;
+        if (angle < 0) {
+            out->turn = rate;
+        } else {
+            out->turn = -rate;
+        }
+    } else {
+        if (!(unit->flags & 4)) {
+            rate *= 135.0f;
+        }
+        if (angle < 0) {
+            out->turretTurn = -rate;
+        } else {
+            out->turretTurn = rate;
+        }
+    }
+}
+
 INCLUDE_RODATA("span_1000", D_80074628);
 INCLUDE_RODATA("span_1000", D_80074638);
 INCLUDE_RODATA("span_1000", D_8007463C);
@@ -25,28 +96,37 @@ INCLUDE_DATA("span_1000", D_80074644);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void unitApplyModeValue(CombatUnit *obj, s32 arg1)
+/**
+ * Turn the turret to what the unit aims at, or straight ahead when it aims at nothing.
+ * @param obj the unit
+ * @param arg1 the drive command to fill |
+ */
+inline void unitApplyModeValue(CombatUnit *obj, DriveCommand *arg1)
 {
-    s32 value;
-
-    if (obj->secondary.mode != 0) {
-        if ((u32)obj->secondary.mode >= 5) {
-            return;
-        }
-        value = obj->secondary.target;
-    } else {
-        value = 0;
+    switch ((u32)obj->secondary.mode) {
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+        unitComputeDriveSteering(obj, arg1, obj->secondary.target);
+        break;
+    case 0:
+        unitComputeDriveSteering(obj, arg1, NULL);
+        break;
     }
-    unitComputeDriveSteering(obj, arg1, value);
 }
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_800e0b00.h"
 
 
 
-s32 unitIsWithinStatusRange(void *arg)
+/**
+ * Whether a unit is as near to its goal as it wants to be.
+ * @param member the unit
+ * @return 1 when it is near enough
+ */
+inline s32 unitIsWithinStatusRange(CombatUnit *member)
 {
-    CombatUnit *member = arg;
     f32 distance;
 
     switch ((u32)member->selection.mode) {
@@ -60,278 +140,165 @@ s32 unitIsWithinStatusRange(void *arg)
         distance = positionDistanceApprox(member->position, member->selection.unit->position);
         break;
     default:
-        distance = D_800745D0;
+        distance = 16000.0f;
         break;
     }
     return distance < member->status;
 }
 
-#ifdef NON_MATCHING
-void aiComputeDriveParams(void *arg0, void *arg1) {
-    f32 point[2];
-    s32 sp20;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f0_3;
-    f32 temp_f26;
-    f32 temp_f2;
-    f32 var_f20;
-    f32 var_f20_2;
-    f32 var_f22;
-    f32 var_f2;
-    s32 temp_s2;
-    s32 var_a0;
-    s32 var_a1;
-    s32 var_v0;
-    u32 temp_v1;
-    u32 temp_v1_2;
-    u8 temp_v0;
-    void *temp_s1;
+/**
+ * How straight ahead a goal lies: 1 for straight ahead, falling to 0 at the angle from which the unit turns on the spot.
+ * @param unit the unit
+ * @param error the angle to the goal
+ * @return the straightness
+ */
+static inline f32 driveStraightness(s32 kind, s32 error) {
+    s32 size = error >= 0 ? error : -error;
+    s32 limit = kind == 1 ? 0x1000 : 0x2000;
+    f32 left, whole;
 
-    var_f22 = 0.0f;
-    temp_f26 = (*(f32 *)((u8 *)(playerGetRecord((*(u8 *)((u8 *)(arg0) + 4)))) + 0x31C));
-    var_f20 = 0.0f;
-    if (((*(u8 *)((u8 *)(arg0) + 0x35B)) != 0) || ((u16) (*(u16 *)((u8 *)(arg0) + 0x13C)) >= 2U)) {
-        temp_v0 = (*(u8 *)((u8 *)(arg0) + 0x351));
-        if (temp_v0 != 0) {
-            (*(u8 *)((u8 *)(arg0) + 0x351)) = (u8) (temp_v0 - 1);
+    if (size >= limit) {
+        return 0.0f;
+    }
+    left = limit - size;
+    left *= left * left;
+    whole = limit;
+    whole *= whole * whole;
+    return left / whole;
+}
+
+/**
+ * Decide how fast a computer unit drives and turns to reach its goal.
+ * @param unit the unit
+ * @param command the drive command to fill |
+ */
+void aiComputeDriveParams(CombatUnit *unit, DriveCommand *command) {
+    PointZX point;
+    s32 error;
+    f32 *goal;
+    f32 straight, length;
+    f32 throttle = 0.0f;
+    f32 turn = 0.0f;
+    f32 speed = ((PlayerRecord *)playerGetRecord(unit->player))->aiSpeed;
+    RouteProgress *route;
+
+    if (unit->pathFound || ((U16HistoryQueue *)unit->path)->count >= 2) {
+        if (unit->contactPause[0]) {
+            unit->contactPause[0]--;
             return;
         }
-        temp_v1 = (*(u32 *)((u8 *)(arg0) + 0x9C));
-        if (temp_v1 != 0) {
-            if (temp_v1 < 0xBU) {
-                if (temp_v1 < 5U) {
-
-                } else {
-                    goto block_9;
-                }
+        switch ((u32)unit->selection.mode) {
+        case 0:
+            if (unit->selection.target == NULL) {
+                break;
             }
-        } else if ((*(s32 *)((u8 *)(arg0) + 0xA0)) != 0) {
-block_9:
-            temp_s2 = (*(s32 *)((u8 *)(arg0) + 0xA0));
-            if ((temp_s2 != 0) && !(aiStoreFloatGet(arg0, 3) > 0.0f)) {
-                point[1] = (*(f32 *)((u8 *)(arg0) + 0x24));
-                point[0] = (*(f32 *)((u8 *)(arg0) + 0x2C));
-                unitComputeHeadingErrors(arg0, temp_s2, 0, &sp20, 0);
-                var_a1 = sp20;
-                if (sp20 < 0) {
-                    var_a1 = -var_a1;
-                }
-                var_a0 = 0x2000;
-                if ((*(s32 *)((u8 *)(arg0) + 0x18)) == 1) {
-                    var_a0 = 0x1000;
-                }
-                if (var_a1 >= var_a0) {
-                    var_f20_2 = 0.0f;
-                } else {
-                    temp_f2 = (f32) (var_a0 - var_a1);
-                    temp_f0 = (f32) var_a0;
-                    var_f20_2 = (temp_f2 * (temp_f2 * temp_f2)) / (temp_f0 * (temp_f0 * temp_f0));
-                }
-                temp_v1_2 = (*(u32 *)((u8 *)(arg0) + 0x9C));
-                switch (temp_v1_2) {
-                case 6:
-                case 7:
-                    var_f2 = unitDistanceToPoint(arg0, arg0 + 0xA4);
-                    break;
-                case 5:
-                    var_f2 = positionDistanceApprox(arg0 + 0x24, (*(s32 *)((u8 *)(arg0) + 0xAC)) + 0x24);
-                    break;
-                default:
-                    var_f2 = 16000.0f;
-                    break;
-                }
-                var_v0 = 1;
-                if (!(var_f2 < (f32) (*(u16 *)((u8 *)(arg0) + 0x35E)))) {
-                    var_v0 = 0;
-                }
-                if ((var_v0 == 0) || ((*(s32 *)((u8 *)(arg0) + 0xB4)) == 0)) {
-                    temp_s1 = arg0 + 0x334;
-                    if ((*(u8 *)((u8 *)(arg0) + 0x349)) != 0) {
-                        temp_f0_2 = (*(f32 *)((u8 *)(arg0) + 0x33C));
-                        var_f22 = var_f20_2;
-                        if (temp_f0_2 < 40.0f) {
-                            var_f22 = (var_f20_2 + (1.0f - (temp_f0_2 / 40.0f))) / 2.0f;
-                        }
+        case 5:
+        case 6:
+        case 7:
+        case 8:
+        case 9:
+        case 10:
+            goal = unit->selection.target;
+            if (goal == NULL || aiStoreFloatGet(unit, 0x1003) > 0.0f) {
+                break;
+            }
+            point.x = unit->position[0];
+            point.z = unit->position[2];
+            unitComputeHeadingErrors(unit, goal, NULL, &error, NULL);
+            straight = driveStraightness(unit->kind, error);
+            if (!unitIsWithinStatusRange(unit) || unit->secondary.mode == 0) {
+                route = &unit->route;
+                if (route->approaching) {
+                    if (route->distance < 40.0f) {
+                        throttle = (straight + (1.0f - route->distance / 40.0f)) / 2.0f;
                     } else {
-                        var_f22 = var_f20_2;
+                        throttle = straight;
                     }
-                    temp_f0_3 = pointDistanceApprox(point, temp_s2);
-                    (*(f32 *)((u8 *)(temp_s1) + 0xC)) = (f32) (temp_f0_3 - (*(f32 *)((u8 *)(temp_s1) + 8)));
-                    (*(f32 *)((u8 *)(temp_s1) + 8)) = temp_f0_3;
-                    if ((*(f32 *)((u8 *)(temp_s1) + 0xC)) < 0.0f) {
-                        (*(s8 *)((u8 *)(temp_s1) + 0x15)) = 1;
-                    }
+                } else {
+                    throttle = straight;
                 }
-                var_f20 = (1.0f - var_f20_2) * 200.0f;
-                if (sp20 > 0) {
-                    var_f20 = -var_f20;
+                length = pointDistanceApprox(&point.z, goal);
+                route->closing = length - route->distance;
+                route->distance = length;
+                if (route->closing < 0.0f) {
+                    route->approaching = 1;
                 }
             }
+            turn = (1.0f - straight) * 200.0f;
+            if (error > 0) {
+                turn = -turn;
+            }
+            break;
         }
-        (*(f32 *)((u8 *)(arg1) + 4)) = var_f20;
-        (*(f32 *)((u8 *)(arg1) + 0)) = (f32) ((var_f22 * 80.0f * temp_f26) / 16.0f);
-        aiSetParameter(arg0, 0x1008, var_f22);
-        aiSetParameter(arg0, 0x1009, 0.0f);
+        command->turn = turn;
+        command->drive = throttle * 80.0f * speed / 16.0f;
+        aiSetParameter(unit, 0x1008, throttle);
+        aiSetParameter(unit, 0x1009, 0.0f);
     }
 }
 
+/**
+ * Decide what a computer unit does this frame: drive, turn, aim and fire.
+ * @param unit the unit
+ * @param command the drive command to fill |
+ */
+void aiComputeUnitInput(CombatUnit *unit, DriveCommand *command) {
+    PlayerRecord *player;
+    PointZX point;
+    s32 error;
+    s32 near;
+    f32 *aim;
 
-void aiComputeUnitInput(void *arg0, void *arg1) {
-    f32 point[2];
-    s32 sp20;
-    f32 var_f0;
-    f32 var_f2;
-    s32 var_s2;
-    s32 var_s3;
-    s32 var_v0;
-    s32 var_v0_2;
-    u32 temp_v0;
-    u32 temp_v0_3;
-    u32 temp_v0_4;
-    u32 temp_v0_5;
-    u32 temp_v1;
-    void *temp_a1;
-    void *temp_s2;
-    void *temp_v0_2;
-    void *var_a2;
-    void *var_a2_2;
-
-    playerGetRecord((*(u8 *)((u8 *)(arg0) + 4)));
-    (*(s32 *)((u8 *)(arg1) + 0)) = 0;
-    (*(f32 *)((u8 *)(arg1) + 4)) = 0.0f;
-    (*(s32 *)((u8 *)(arg1) + 8)) = 0;
-    (*(s8 *)((u8 *)(arg1) + 0xC)) = 0;
-    (*(s8 *)((u8 *)(arg1) + 0xD)) = 0;
-    (*(s8 *)((u8 *)(arg1) + 0xE)) = 0;
-    (*(s8 *)((u8 *)(arg1) + 0xF)) = 0;
-    (*(s8 *)((u8 *)(arg1) + 0x10)) = 0;
-    if ((*(u8 *)((u8 *)(arg0) + 1)) != 0) {
-        point[1] = (*(f32 *)((u8 *)(arg0) + 0x24));
-        point[0] = (*(f32 *)((u8 *)(arg0) + 0x2C));
-        aiPathHistoryTrimByDistance(arg0, arg0 + 0x9C, point);
-        if ((*(u16 *)((u8 *)(arg0) + 0x14)) & 4) {
-            aiScoreElapsedSince((*(s32 *)((u8 *)(arg0) + 0x368)));
-            temp_v0 = (*(u32 *)((u8 *)(arg0) + 0xB4));
-            if (temp_v0 != 0) {
-                if (temp_v0 < 5U) {
-                    var_a2 = (*(void **)((u8 *)(arg0) + 0xB8));
-                    goto block_6;
-                }
-            } else {
-                var_a2 = 0;
-block_6:
-                unitComputeDriveSteering(arg0, arg1, var_a2);
-            }
-            temp_v0_2 = playerGetRecord((*(u8 *)((u8 *)(arg0) + 4)));
-            var_f0 = (*(f32 *)((u8 *)(temp_v0_2) + 0x1A0));
-            if ((*(u8 *)((u8 *)(temp_v0_2) + 0x1A4)) != 0) {
-                var_f0 = -var_f0;
-            }
-            (*(f32 *)((u8 *)(arg1) + 4)) = var_f0;
-            return;
+    playerGetRecord(unit->player);
+    driveCommandClear(0, command);
+    if (!unit->visible) {
+        return;
+    }
+    point.x = unit->position[0];
+    point.z = unit->position[2];
+    aiPathHistoryTrimByDistance(unit, (FollowSelection *)&unit->selection, &point.z);
+    if (unit->flags & 4) {
+        aiScoreElapsedSince(unit->obstacleTick);
+        unitApplyModeValue(unit, command);
+        player = playerGetRecord(unit->player);
+        command->turn = player->reverseRail ? -player->railSpeed : player->railSpeed;
+        return;
+    }
+    if (unit->kind == 1) {
+        aim = unit->secondary.target;
+        near = 0;
+        if (aim != NULL && unitDistanceToPoint(unit, aim) <= 500.0f) {
+            near = 1;
         }
-        if ((*(s32 *)((u8 *)(arg0) + 0x18)) == 1) {
-            temp_s2 = (*(void **)((u8 *)(arg0) + 0xB8));
-            var_s3 = 0;
-            if ((temp_s2 != 0) && (unitDistanceToPoint(arg0, temp_s2) <= 500.0f)) {
-                var_s3 = 1;
-            }
-            if ((*(s32 *)((u8 *)(arg0) + 0x98)) == 0) {
-                if (((*(u8 *)((u8 *)(arg0) + 0x34A)) != 0) && ((*(s32 *)((u8 *)(arg0) + 0xA0)) != 0)) {
-                    temp_v1 = (*(u32 *)((u8 *)(arg0) + 0x9C));
-                    switch (temp_v1) {
-                    case 6:
-                    case 7:
-                        var_f2 = unitDistanceToPoint(arg0, arg0 + 0xA4);
-                        break;
-                    case 5:
-                        var_f2 = positionDistanceApprox(arg0 + 0x24, (*(s32 *)((u8 *)(arg0) + 0xAC)) + 0x24);
-                        break;
-                    default:
-                        var_f2 = 16000.0f;
-                        break;
-                    }
-                    var_v0 = 1;
-                    if (!(var_f2 < (f32) (*(u16 *)((u8 *)(arg0) + 0x35E)))) {
-                        var_v0 = 0;
-                    }
-                    if (var_v0 == 0) {
-                        if (var_s3 != 0) {
-                            if (unitSecondaryMatchesMode(arg0) == 0) {
-                                goto block_36;
-                            }
-                            goto block_32;
-                        }
-                        goto block_36;
-                    }
-                    goto block_32;
-                }
-block_32:
-                temp_v0_3 = (*(u32 *)((u8 *)(arg0) + 0xB4));
-                if (temp_v0_3 != 0) {
-                    if (temp_v0_3 < 5U) {
-                        unitComputeDriveSteering(arg0, arg1, (*(void **)((u8 *)(arg0) + 0xB8)));
-                    }
-                } else {
-                    unitComputeDriveSteering(arg0, arg1, 0);
-                }
-            } else {
-block_36:
-                aiComputeDriveParams(arg0, arg1);
-                if (temp_s2 != 0) {
-                    unitComputeHeadingErrors(arg0, temp_s2, &sp20, 0, 0);
-                    var_v0_2 = sp20;
-                    if (var_v0_2 < 0) {
-                        var_v0_2 = -var_v0_2;
-                    }
-                    if (var_v0_2 < 0x190) {
-                        aiProbeObstacleRays(arg0, arg1, temp_s2);
-                    }
-                }
-            }
+        if (unit->carriedBoxes == NULL && (!unit->route.steering || unit->selection.target == NULL || unitIsWithinStatusRange(unit) || (near && unitSecondaryMatchesMode(unit)))) {
+            unitApplyModeValue(unit, command);
         } else {
-            temp_a1 = (*(void **)((u8 *)(arg0) + 0xB8));
-            var_s2 = 0;
-            if ((temp_a1 != 0) && (unitDistanceToPoint(arg0, temp_a1) <= 500.0f)) {
-                var_s2 = 1;
-            }
-            if ((*(s32 *)((u8 *)(arg0) + 0x18)) == 2) {
-                aiScoreElapsedSince((*(s32 *)((u8 *)(arg0) + 0x368)));
-                temp_v0_4 = (*(u32 *)((u8 *)(arg0) + 0xB4));
-                if (temp_v0_4 != 0) {
-                    if (temp_v0_4 < 5U) {
-                        var_a2_2 = (*(void **)((u8 *)(arg0) + 0xB8));
-                        goto block_52;
-                    }
-                } else {
-                    goto block_51;
-                }
-            } else {
-                aiScoreElapsedSince((*(s32 *)((u8 *)(arg0) + 0x368)));
-                temp_v0_5 = (*(u32 *)((u8 *)(arg0) + 0xB4));
-                if (temp_v0_5 != 0) {
-                    if (temp_v0_5 < 5U) {
-                        var_a2_2 = (*(void **)((u8 *)(arg0) + 0xB8));
-                        goto block_52;
-                    }
-                } else {
-block_51:
-                    var_a2_2 = 0;
-block_52:
-                    unitComputeDriveSteering(arg0, arg1, var_a2_2);
+            aiComputeDriveParams(unit, command);
+            if (aim != NULL) {
+                unitComputeHeadingErrors(unit, aim, &error, NULL, NULL);
+                if ((error < 0 ? -error : error) < 400) {
+                    aiProbeObstacleRays(unit, command, aim);
                 }
             }
-            if (((*(u8 *)((u8 *)(arg0) + 0x34A)) != 0) && ((var_s2 == 0) || (unitSecondaryMatchesMode(arg0) == 0))) {
-                aiComputeDriveParams(arg0, arg1);
-            }
+        }
+    } else {
+        s32 near = 0;
+
+        if (unit->secondary.target != NULL && unitDistanceToPoint(unit, unit->secondary.target) <= 500.0f) {
+            near = 1;
+        }
+        if (unit->kind == 2) {
+            aiScoreElapsedSince(unit->obstacleTick);
+            unitApplyModeValue(unit, command);
+        } else {
+            aiScoreElapsedSince(unit->obstacleTick);
+            unitApplyModeValue(unit, command);
+        }
+        if (unit->route.steering && (!near || !unitSecondaryMatchesMode(unit))) {
+            aiComputeDriveParams(unit, command);
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", aiComputeDriveParams);
-INCLUDE_ASM("span_1000", aiComputeUnitInput);
-#endif
 
 #include "shared/bt_span_1000_code_800e21e4.h"
 #include "shared/bt_unit.h"
@@ -426,8 +393,8 @@ void targetSelectUnitWithPoint(TargetSelection *arg0, s16 arg1, s16 arg2) {
 }
 
 #ifdef NON_MATCHING
-void selectionSetNearestShot(TargetSelection *selection, s16 id) {
-    ShotEffect *shot = unitFindNearestShotKind1A(unitGetRecord(id));
+void selectionSetNearestShot(TargetSelection *selection, s32 id) {
+    ShotEffect *shot = unitFindNearestShotKind1A(unitGetRecord((s16)id));
 
     if (shot != NULL) {
         selection->unit = (CombatUnit *)shot;
@@ -517,11 +484,11 @@ void followSelectionUpdate(void *data) {
 
 #ifdef NON_MATCHING
 
-void followSelectionInit(void *data, s16 index, s16 sourceId) {
+void followSelectionInit(void *data, s32 index, s32 sourceId) {
     FollowSelection *selection = data;
-    CombatUnit *unit = unitGetRecord(index);
+    CombatUnit *unit = unitGetRecord((s16)index);
 
-    selection->source = unitGetRecord(sourceId);
+    selection->source = unitGetRecord((s16)sourceId);
     selection->index = index;
     selection->status = 0;
     selection->target = NULL;
@@ -554,16 +521,19 @@ void *aiFindNearestPlayerUnit(s32 arg0, PointZX *out, s32 arg2) {
         }
     }
     if (station == NULL) {
-        if (out != NULL) {
-            out->x = out->z = 0.0f;
+        if (out == NULL) {
+            return station;
         }
+        out->x = out->z = 0.0f;
         return station;
     }
     if (out != NULL) {
         if (station->wallsBroken >= 2 || arg2 == 0) {
-            if (station->head != NULL) {
-                out->x = station->head->point.x;
-                out->z = station->head->point.z;
+            EffectKind15 *head = station->head;
+
+            if (head != NULL) {
+                out->x = head->point.x;
+                out->z = head->point.z;
             } else {
                 out->x = player->points[0].x;
                 out->z = player->points[0].z;

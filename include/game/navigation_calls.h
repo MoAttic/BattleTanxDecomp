@@ -13,7 +13,9 @@ f32 floatGetConstant4E4(void);
 void unitResolveEncounter(s16 firstId, s16 secondId, f32 distance);
 
 /* code_800e2acc */
-void aiComputeUnitInput(void *arg0, void *arg1);
+struct CombatUnit;
+struct DriveCommand;
+void aiComputeUnitInput(struct CombatUnit *unit, struct DriveCommand *command);
 
 /* code_800e3c34 */
 void unitInitAiState(s16 arg0, s32 arg1, s8 arg2);

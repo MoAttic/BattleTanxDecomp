@@ -21,9 +21,15 @@ f32 *aiUnitParameterAddress(struct AiUnitContext *context, s32 parameter)
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-f32 aiStoreFloatGet(CombatUnit *store, u8 index)
+/**
+ * One number of a unit's AI parameters.
+ * @param store the unit
+ * @param key the parameter, its low byte counts
+ * @return the number
+ */
+f32 aiStoreFloatGet(CombatUnit *store, s32 key)
 {
-    return store->aiParams[index];
+    return store->aiParams[(u8)key];
 }
 
 void aiSetParameter(void *store, u32 key, f32 value) {

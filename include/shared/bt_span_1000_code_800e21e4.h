@@ -28,6 +28,12 @@ extern void selectionClear(int *p);
 
 
 
-typedef struct DriveCommand { s32 mode; f32 turn, drive; s8 buttons[5]; } DriveCommand;
+/* What a unit does next: how fast it drives, how fast the hull turns and the turret turns, and its buttons. */
+typedef struct DriveCommand {
+    f32 drive;
+    f32 turn;
+    f32 turretTurn;
+    s8 buttons[5];
+} DriveCommand;
 #include "shared/bt_unit.h"
 #endif

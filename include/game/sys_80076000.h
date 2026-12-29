@@ -525,7 +525,7 @@ void aiFlagPlayer(s32 arg0);
 void aiSetParameter(void *store, u32 key, f32 value);
 
 struct TargetSelection;
-void selectionSetNearestShot(struct TargetSelection *selection, s16 id);
+void selectionSetNearestShot(struct TargetSelection *selection, s32 id);
 
 void frameCallList0(Gfx *displayList);
 
@@ -1312,7 +1312,7 @@ s32 aiOpPushParam1AndRunB840(struct AiUnitContext *context);
 
 s32 aiOpPushParam1AndRunC314(struct AiUnitContext *context);
 
-void unitPairingInit(UnitPairing *pair, u8 first, u8 second, u8 connected);
+void unitPairingInit(UnitPairing *pair, s32 first, s32 second, s32 connected);
 
 
 void menuDrawValueYellow3A(s32 value);
@@ -1398,7 +1398,7 @@ void effectListsRecycle(void);
 extern s16 D_802C13E0;
 void effectFreeListPush(EffectSlot *node);
 
-extern s32 unitIsWithinStatusRange(void *member);
+extern s32 unitIsWithinStatusRange(struct CombatUnit *member);
 
 extern f32 aiEvaluateScore(struct AiUnitContext *context, s32 key);
 
@@ -1445,7 +1445,7 @@ void meshLoadQuadVertices(u16 *indices, struct PolygonPoint *out);
 
 extern void aiProbeObstacleRays(CombatUnit *unit, DriveCommand *out, void *target);
 
-extern void aiPairingEvaluate(void *pairing);
+extern void aiPairingEvaluate(UnitPairing *pair);
 extern UnitPairing D_8033AAE8[];
 extern u16 D_8033B448;
 void aiResetUnitPairings(s32 arg0, s32 arg1);
@@ -1483,7 +1483,7 @@ extern void effectGateHandleHitB(EffectKind21 *effect, void *sender, void *input
 
 extern void modeFlagsClear(s32 index, s32 flags);
 
-extern void aiUnitSelectGoal(CombatUnit *unit, void *command, f32 *point, s32 *flags, f32 *a, f32 *b);
+extern void aiUnitSelectGoal(CombatUnit *unit, TargetSelection *selection, f32 *point, s32 *repath, f32 *urgency, f32 *distance);
 
 extern f32 D_80074848;
 extern f32 D_8007484C;
@@ -1500,7 +1500,7 @@ struct HitReport;
 extern int effectWallHandleHit(struct EffectKind17 *wall, void *sender, struct HitReport *hit, void *output);
 
 extern s16 D_8033AAE0;
-extern s8 D_8033B44A;
+extern u8 D_8033B44A;
 extern s16 D_8033B44C;
 
 extern AudioFrameInfo *D_801B4A48[3];
@@ -1520,7 +1520,6 @@ extern s32 effectSpawnKind1B(s32 arg0, s32 arg1, s32 arg2, u16 arg3, PointZX *fr
                           s32 arg7, s32 arg8);
 extern s32 effectSpawnKind1DMarker(PointZX *pos, s32 tag);
 
-extern f32 D_800745D0;
 extern f32 positionDistanceApprox(void *from, void *to);
 
 extern void matrixMultiply4x4(f32 first[4][4], f32 second[4][4], f32 output[4][4]);

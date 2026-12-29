@@ -5,7 +5,6 @@
 
 extern f32 D_80074480;
 extern f32 D_80074504;
-extern f32 D_8007465C;
 extern f32 D_800754B0;
 
 #endif
