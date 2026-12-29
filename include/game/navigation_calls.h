@@ -20,7 +20,7 @@ void unitInitAiState(s16 arg0, s32 arg1, s8 arg2);
 
 /* code_800e4820 */
 void aiResetTeamTables(void);
-s32 levelHasAlternateStart(s32 index);
+s32 levelHasAlternateStart(s32 index, s32 unused, s32 players, s32 mode);
 
 /* code_800e9da4 */
 struct AiUnitContext;

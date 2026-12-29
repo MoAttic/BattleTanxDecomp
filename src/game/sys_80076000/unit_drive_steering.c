@@ -532,94 +532,60 @@ void followSelectionInit(void *data, s16 index, s16 sourceId) {
 }
 
 void *aiFindNearestPlayerUnit(s32 arg0, void *arg1, s32 arg2) {
-    struct {
-        f32 sp18;
-        f32 sp1C;
-        f32 sp20;
-        f32 sp24;
-    } local;
-    AiTeam *temp_s1;
-    PlayerRecord *var_a1;
-    f32 temp_f0;
-    f32 temp_f10;
-    f32 temp_f2;
-    f32 temp_f4;
-    f32 temp_f4_2;
-    f32 temp_f6;
-    s32 var_s0;
-    s32 var_s2;
-    s32 var_v0;
-    u16 temp_a0;
-    void *temp_v0;
+    PointZX *out = arg1;
+    PointZX from, center, delta;
+    AiTeam *team;
+    PlayerRecord *player = NULL;
+    PlayerStation *station = NULL;
+    f32 scale;
+    s32 i;
 
-    var_a1 = NULL;
-    var_s2 = 0;
-    temp_a0 = arg0 & 0xFFFF;
-    if (temp_a0 != 0xFF) {
-        var_a1 = playerGetRecord(temp_a0);
-        if (var_a1->pointCount == 0) {
-            temp_s1 = &D_8033A980[var_a1->team];
-            var_s0 = 0;
-            if ((u16) temp_s1->own.entityCount > 0U) {
-                var_v0 = 0 & 0xFFFF;
-loop_4:
-                var_a1 = playerGetRecord((u16) temp_s1->own.entityIds[var_v0]);
-                if (var_a1->pointCount == 0) {
-                    var_s0 += 1;
-                    var_v0 = var_s0 & 0xFFFF;
-                    if ((u32) (var_s0 & 0xFFFF) >= (u16) temp_s1->own.entityCount) {
-                        goto block_6;
-                    }
-                    goto loop_4;
+    if ((u16)arg0 != 0xFF) {
+        player = playerGetRecord((u16)arg0);
+        if (player->pointCount == 0) {
+            team = &D_8033A980[player->team];
+            for (i = 0; (u16)i < team->own.entityCount; i++) {
+                player = playerGetRecord((u16)team->own.entityIds[(u16)i]);
+                if (player->pointCount != 0) {
+                    break;
                 }
-                goto block_7;
             }
-block_6:
-            if (var_a1->pointCount != 0) {
-                goto block_7;
-            }
-        } else {
-block_7:
-            var_s2 = var_a1->pointId;
+        }
+        if (player->pointCount != 0) {
+            station = (PlayerStation *)player->pointId;
         }
     }
-    if (var_s2 == 0) {
-        if (arg1 != NULL) {
-            (*(f32 *)((u8 *)(arg1) + 0)) = 0.0f;
-            (*(f32 *)((u8 *)(arg1) + 4)) = 0.0f;
-            return (void *) var_s2;
+    if (station == NULL) {
+        if (out != NULL) {
+            out->z = 0.0f;
+            out->x = 0.0f;
         }
-
-        return (void *) var_s2;
+        return station;
     }
-    if (arg1 != NULL) {
-        if ((((*(s32 *)((u8 *)(var_s2) + 0x18)) >= 2) | (arg2 == 0)) != 0) {
-            temp_v0 = (*(void **)((u8 *)(var_s2) + 0x10));
-            if (temp_v0 != NULL) {
-                (*(f32 *)((u8 *)(arg1) + 4)) = (f32) (*(f32 *)((u8 *)(temp_v0) + 0x20));
-                (*(f32 *)((u8 *)(arg1) + 0)) = (f32) (*(f32 *)((u8 *)(temp_v0) + 0x1C));
+    if (out != NULL) {
+        if (station->wallsBroken >= 2 || arg2 == 0) {
+            if (station->head != NULL) {
+                out->x = station->head->point.x;
+                out->z = station->head->point.z;
             } else {
-                (*(f32 *)((u8 *)(arg1) + 4)) = (f32) var_a1->points[0].x;
-                (*(f32 *)((u8 *)(arg1) + 0)) = (f32) var_a1->points[0].z;
+                out->x = player->points[0].x;
+                out->z = player->points[0].z;
             }
         } else {
-            temp_f10 = var_a1->points[0].x;
-            temp_f6 = var_a1->points[0].z;
-            temp_f0 = ((*(f32 *)((u8 *)(var_s2) + 0x20)) + (*(f32 *)((u8 *)(var_s2) + 0x28))) / D_80074628;
-            local.sp1C = temp_f0;
-            temp_f4 = ((*(f32 *)((u8 *)(var_s2) + 0x1C)) + (*(f32 *)((u8 *)(var_s2) + 0x24))) / D_80074628;
-            local.sp24 = temp_f0 - temp_f10;
-            local.sp18 = temp_f4;
-            local.sp20 = temp_f4 - temp_f6;
-            temp_f2 = D_auto_8007462C / vectorLengthApprox(&local.sp20);
-            temp_f4_2 = local.sp24 * temp_f2;
-            local.sp24 = temp_f4_2;
-            local.sp20 *= temp_f2;
-            (*(f32 *)((u8 *)(arg1) + 4)) = (f32) (local.sp1C + temp_f4_2);
-            (*(f32 *)((u8 *)(arg1) + 0)) = (f32) (local.sp18 + local.sp20);
+            from.x = player->points[0].x;
+            from.z = player->points[0].z;
+            center.x = (station->corners[0].x + station->corners[1].x) / D_80074628;
+            center.z = (station->corners[0].z + station->corners[1].z) / D_80074628;
+            delta.x = center.x - from.x;
+            delta.z = center.z - from.z;
+            scale = D_auto_8007462C / vectorLengthApprox(&delta.z);
+            delta.x *= scale;
+            delta.z *= scale;
+            out->x = center.x + delta.x;
+            out->z = center.z + delta.z;
         }
     }
-    return (void *) var_s2;
+    return station;
 }
 #else
 INCLUDE_ASM("span_1000", followSelectionInit);

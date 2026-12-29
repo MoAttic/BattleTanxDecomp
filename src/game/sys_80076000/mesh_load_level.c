@@ -50,29 +50,41 @@ void noopStub800DDA00(void) {
 
 }
 
-#ifdef NON_MATCHING
 #include "game/cart_boot.h"
 #include "shared/bt_navigation_mesh.h"
 #include "shared/bt_rom_assets.h"
 
-s32 levelHasAlternateStart(s32);
+s32 levelHasAlternateStart(s32, s32, s32, s32);
 s32 gameModeGet(void);
 void meshSetField20(s32);
 void noopStub800E5198(void);
 void unitHandlerEmptyB(void);
-void meshSelectCell(s16);
+void meshSelectCell(u16);
 s32 meshFindNearestCell(f32 *);
 void bufferClearBB8(void);
 
+/** Turn the offsets of a loaded navigation mesh into pointers and set where its memory ends. */
+static inline void meshRelocate(u32 size) {
+    NavigationMesh *mesh = D_80135834;
+
+    D_80135820 = 0;
+    mesh->end = (u8 *)mesh + size;
+    mesh->section04 += (u32)mesh;
+    mesh->vertices = (struct PolygonPoint *)((u32)mesh->vertices + (u32)mesh);
+    mesh->corners = (MeshCorner *)((u32)mesh->corners + (u32)mesh);
+    mesh->triangles = (MeshCorner *)((u32)mesh->triangles + (u32)mesh);
+    mesh->kinds += (u32)mesh;
+    mesh->enabled += (u32)mesh;
+}
+
+/** Load and unpack the navigation mesh of a level into the given memory. A level without one clears the mesh. */
 void meshLoadForLevel(u32 size, NavigationMesh *mesh, s32 index) {
     f32 origin[2];
-    u32 length, base = (u32)mesh;
+    u32 length;
     u8 *packed;
     const u8 *start;
 
-    playerGetCount();
-    gameModeGet();
-    if (!levelHasAlternateStart(index)) {
+    if (!levelHasAlternateStart(index, -1, playerGetCount(), gameModeGet())) {
         D_80135834 = NULL;
         return;
     }
@@ -83,30 +95,21 @@ void meshLoadForLevel(u32 size, NavigationMesh *mesh, s32 index) {
     if (!start) {
         return;
     }
-    D_80135834 = mesh;
     length = (D_80125A68[index].alternateEnd - start + 8) & ~15;
+    D_80135834 = mesh;
     meshSetField20(2);
-    packed = (u8 *)((base + size - length) & ~15);
+    packed = (u8 *)(((u32)mesh + size - length) & ~15);
     cartDmaRead((s32)start, (s32)packed, length);
     arithDecompressBlock(length, packed, size, (u8 *)mesh);
-    D_80135820 = 0;
-    mesh->end = (u8 *)mesh + size;
-    mesh->section04 += base;
-    mesh->vertices = (struct PolygonPoint *)(base + (u32)mesh->vertices);
-    mesh->corners = (MeshCorner *)(base + (u32)mesh->corners);
-    mesh->triangles = (MeshCorner *)(base + (u32)mesh->triangles);
-    mesh->kinds += base;
-    mesh->enabled += base;
+    meshRelocate(size);
     noopStub800E5198();
     unitHandlerEmptyB();
-    origin[0] = origin[1] = 0;
+    origin[1] = 0;
+    origin[0] = 0;
     meshSelectCell(meshFindNearestCell(origin));
     bufferClearBB8();
     meshSetField20(9);
 }
-#else
-INCLUDE_ASM("span_1000", meshLoadForLevel);
-#endif
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_80091a60.h"
 #include "shared/bt_navigation_mesh.h"

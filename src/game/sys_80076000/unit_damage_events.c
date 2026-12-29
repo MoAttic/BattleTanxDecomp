@@ -428,88 +428,71 @@ void unitSpawnDebrisByType(void *data) {
 #include "game/contact_data.h"
 
 void effectKind00EventDamage(void *arg0, QueryObject *arg1, Vec3f *arg2, u32 *arg3) {
-    CombatUnit *temp_s0;
-    s32 temp_v0;
-    s32 temp_v1_2;
-    s32 var_v0;
-    s32 var_v0_2;
-    u16 temp_a0_2;
-    u32 temp_a0;
-    u32 temp_s1;
-    u32 temp_v1;
-    void *temp_a1;
+    HitReport *hit = (HitReport *)arg2;
+    u32 kind = ((EffectHeader *)arg1)->kind;
+    CombatUnit *unit = ((EffectContact *)arg0)->unit;
+    s32 player = hit->player;
+    CombatUnit *other;
 
-    temp_v1 = (*(u32 *)((u8 *)(arg1) + 8));
-    temp_s0 = (*(CombatUnit **)((u8 *)(arg0) + 0xC));
-    switch (temp_v1) {
+    switch (kind) {
     case 12:
         *arg3 = 0;
-        unitTakeDamage(temp_s0, (*(s32 *)((u8 *)(arg2) + 0x10)), (s32) (*(u8 *)((u8 *)(arg1) + 0x28)), (s32) (*(u8 *)((u8 *)(arg2) + 0x18)));
-        if (temp_s0->health == 0) {
-            effectSpawnKind26(arg2, 0x13);
-            return;
+        unitTakeDamage(unit, hit->damage, ((EffectKind0C *)arg1)->player, hit->direct);
+        if (unit->health == 0) {
+            effectSpawnKind26(&hit->position, 0x13);
         }
-        return;
+        break;
     case 2:
     case 22:
     case 34:
-        temp_v1_2 = temp_s0->shield;
-        if (temp_v1_2 != 0) {
-            temp_a0 = (*(u32 *)((u8 *)(arg1) + 8));
-            if (((temp_a0 != 2) || ((*(s32 *)((u8 *)(arg1) + 0x34)) != temp_v1_2)) && ((temp_a0 != 0x22) || ((*(s32 *)((u8 *)(arg1) + 0x2C)) != temp_v1_2))) {
-                temp_v0 = (*(s32 *)((u8 *)(temp_v1_2) + 8));
-                if (D_802C3804[temp_v0].callback != NULL) {
-                    D_802C3804[temp_v0].callback((QueryResult *) temp_s0->shield, arg1, 0, arg2, arg3);
-                    return;
-                }
+        if (unit->shield) {
+            if (((EffectHeader *)arg1)->kind == 2 && ((EffectKind02 *)arg1)->ignored == unit->shield) {
+                break;
+            }
+            if (((EffectHeader *)arg1)->kind == 34 && *(s32 *)((u8 *)arg1 + 0x2C) == unit->shield) {
+                break;
+            }
+            if (D_802C3804[((EffectHeader *)unit->shield)->kind].callback != NULL) {
+                D_802C3804[((EffectHeader *)unit->shield)->kind].callback((QueryResult *)unit->shield, arg1, 0, hit, arg3);
             }
         } else {
             *arg3 = 0;
-            unitTakeDamage(temp_s0, (*(s32 *)((u8 *)(arg2) + 0x10)), (*(s32 *)((u8 *)(arg2) + 0x14)), (s32) (*(u8 *)((u8 *)(arg2) + 0x18)));
-            var_v0 = (*(s32 *)((u8 *)(arg2) + 0x10));
-            if (var_v0 < 0) {
-                var_v0 += 3;
-            }
-            temp_s0->pitchShock += (f32) (var_v0 >> 2);
-            var_v0_2 = (*(s32 *)((u8 *)(arg2) + 0x10));
-            if (var_v0_2 < 0) {
-                var_v0_2 += 3;
-            }
-            temp_s0->rollShock += (f32) (var_v0_2 >> 2);
-            if (temp_s0->health <= 0) {
+            unitTakeDamage(unit, hit->damage, player, hit->direct);
+            unit->pitchShock += hit->damage / 4;
+            unit->rollShock += hit->damage / 4;
+            if (unit->health <= 0) {
                 *arg3 = 6;
-                return;
             }
         }
         break;
     case 6:
     case 37:
         *arg3 = 1;
-        return;
+        break;
     case 0:
-        temp_a0_2 = temp_s0->flags;
-        temp_a1 = (*(void **)((u8 *)(arg1) + 0xC));
-        if (temp_a0_2 & 0x10) {
+        other = ((EffectContact *)arg1)->unit;
+        if (unit->flags & 0x10) {
             *arg3 = 5;
-            return;
+        } else if (unit->kind == 1 && other->kind == 2) {
+            unit->flags |= 0x10;
+            unit->health = 0;
+            unitHandleKilled(unit, other->player, 1);
+            *arg3 = 1;
+        } else {
+            *arg3 = 0;
         }
-        temp_s1 = temp_s0->kind;
-        if ((temp_s1 == 1) && ((*(s32 *)((u8 *)(temp_a1) + 0x18)) == 2)) {
-            temp_s0->flags = temp_a0_2 | 0x10;
-            temp_s0->health = 0;
-            unitHandleKilled(temp_s0, (*(u8 *)((u8 *)(temp_a1) + 4)), 1);
-            *arg3 = temp_s1;
-            return;
-        }
+        break;
+    case 15:
+        unitTakeDamage(unit, hit->damage, ((EffectKind0C *)arg1)->player, hit->direct);
+        unit->pitchShock += D_auto_80072A3C;
+        unit->rollShock += D_auto_80072A3C;
+        *arg3 = 1;
+        break;
     default:
         *arg3 = 0;
         break;
-    case 15:
-        unitTakeDamage(temp_s0, (*(s32 *)((u8 *)(arg2) + 0x10)), (s32) (*(u8 *)((u8 *)(arg1) + 0x28)), (s32) (*(u8 *)((u8 *)(arg2) + 0x18)));
-        temp_s0->pitchShock += D_auto_80072A3C;
-        temp_s0->rollShock += D_auto_80072A3C;
-        *arg3 = 1;
-        return;
+    case 44:
+        break;
     }
 }
 #else
@@ -523,83 +506,57 @@ void unitApplyDamageEvent(EffectKind00 *context, void *unused, BlastReport *even
     unit->pitchShock += event->damage / 4;
     unit->rollShock += event->damage / 4;
 }
-#ifdef NON_MATCHING
-void unitBuildAttachMatrix(void *arg0, s32 unused1, s32 *arg2, f32 (*arg3)[4]) {
-    f32 sp10[2];
-    s32 sp18;
-    f32 sp20;
-    f32 sp24;
-    s32 sp28;
-    f32 (*var_a3)[4];
-    f32 *var_a1;
-    f32 var_f0_3;
-    f32 var_f2;
-    f64 var_f0;
-    f64 var_f0_2;
-    s32 temp_a2;
-    void *temp_s0;
-    void *var_a2;
+/** Turn the view heading of a unit after its turret, by the shorter way around. */
+static inline void unitTurnTurret(CombatUnit *unit) {
+    f32 delta = unit->turretHeading - unit->viewHeading;
 
-    temp_a2 = *arg2;
-    temp_s0 = (*(void **)((u8 *)(arg0) + 0xC));
-    switch (temp_a2) {
-    case 0:
-        var_a1 = temp_s0 + 0x30;
-block_20:
-        matrixFromEulerRadians(arg3, var_a1);
-        vec3CopyToUnk30(arg3, temp_s0 + 0x24);
-        return;
-    case 1:
-        var_a3 = arg3;
-        var_a2 = temp_s0 + 0x40C;
-        do {
-            var_a3[0][0] = (*(f32 *)((u8 *)(var_a2) + 0));
-            var_a3[0][1] = (*(f32 *)((u8 *)(var_a2) + 4));
-            var_a3[0][2] = (*(f32 *)((u8 *)(var_a2) + 8));
-            var_a3[0][3] = (*(f32 *)((u8 *)(var_a2) + 0xC));
-            var_a2 += 0x10;
-            var_a3 += 0x10;
-        } while (var_a2 != (temp_s0 + 0x44C));
-        return;
-    case 2:
-        sp24 = 0.0f;
-        sp20 = (*(f32 *)((u8 *)(temp_s0) + 0x3D8));
-        sp28 = (*(s32 *)((u8 *)(temp_s0) + 0x3DC));
-        sp10[0] = sp20;
-        sp10[1] = sp24;
-        sp18 = sp28;
-        var_f2 = (*(f32 *)((u8 *)(temp_s0) + 0x3FC)) - (*(f32 *)((u8 *)(temp_s0) + 0x3F8));
-        var_f0 = (f64) var_f2;
-        if (D_80072A48 < var_f0) {
-            do {
-                var_f2 = (f32) (var_f0 - D_auto_80072A50);
-                var_f0 = (f64) var_f2;
-            } while (D_80072A48 < var_f0);
-        }
-        var_f0_2 = (f64) var_f2;
-        if (var_f0_2 < D_auto_80072A58) {
-            do {
-                var_f2 = (f32) (var_f0_2 + D_auto_80072A60);
-                var_f0_2 = (f64) var_f2;
-            } while (var_f0_2 < D_auto_80072A58);
-        }
-        if (var_f2 > 0.0f) {
-            var_f0_3 = (*(f32 *)((u8 *)(temp_s0) + 0x3FC)) - 0.0f;
-            goto block_18;
-        }
-        if (var_f2 < D_80072A40) {
-            var_f0_3 = (*(f32 *)((u8 *)(temp_s0) + 0x3FC)) + 0.0f;
-block_18:
-            (*(f32 *)((u8 *)(temp_s0) + 0x3F8)) = var_f0_3;
-        }
-        var_a1 = &sp10[0];
-        sp10[1] = (*(f32 *)((u8 *)(temp_s0) + 0x3F8));
-        goto block_20;
+    while (delta > D_80072A48) {
+        delta -= D_auto_80072A50;
+    }
+    while (delta < D_auto_80072A58) {
+        delta += D_auto_80072A60;
+    }
+    if (delta > 0.0f) {
+        unit->viewHeading = unit->turretHeading - 0.0f;
+    } else if (delta < D_80072A40) {
+        unit->viewHeading = unit->turretHeading + 0.0f;
     }
 }
-#else
-INCLUDE_ASM("span_1000", unitBuildAttachMatrix);
-#endif
+
+/** The pitch and roll a unit shakes by, with no heading. */
+static inline Vec3f unitTilt(CombatUnit *unit) {
+    Vec3f tilt;
+
+    tilt.x = unit->shakePitch;
+    tilt.y = 0;
+    tilt.z = unit->shakeRoll;
+    return tilt;
+}
+
+/**
+ * Build the matrix something attached to a unit follows: its body, its saved matrix, or its shaken turret view.
+ */
+void unitBuildAttachMatrix(void *arg0, s32 unused1, s32 *arg2, f32 (*arg3)[4]) {
+    CombatUnit *unit = ((EffectContact *)arg0)->unit;
+    Vec3f angles;
+
+    switch (*(u32 *)arg2) {
+    case 0:
+        matrixFromEulerRadians(arg3, &unit->pitch);
+        vec3CopyToUnk30(arg3, unit->position);
+        break;
+    case 1:
+        *(EffectMatrix16 *)arg3 = *(EffectMatrix16 *)&unit->savedMatrix;
+        break;
+    case 2:
+        angles = unitTilt(unit);
+        unitTurnTurret(unit);
+        angles.y = unit->viewHeading;
+        matrixFromEulerRadians(arg3, &angles.x);
+        vec3CopyToUnk30(arg3, unit->position);
+        break;
+    }
+}
 void unitCheckValue1CPositive(EffectKind00 *object, s32 arg1, s32 arg2, s8 *result)
 {
     if (object->unit->health > 0) {
@@ -608,57 +565,47 @@ void unitCheckValue1CPositive(EffectKind00 *object, s32 arg1, s32 arg2, s8 *resu
     }
 }
 #ifdef NON_MATCHING
-void effectKind00EventBlast(void *arg0, s32 unused1, void *arg2) {
-    CombatUnit *temp_s0;
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f12;
-    f32 temp_f2;
-    f32 temp_f2_2;
-    s16 var_s1;
-    s32 var_a1;
-    s32 var_a3;
-    u32 temp_v1;
-    u8 temp_v1_2;
+/** The debris model of a unit by its kind. */
+static inline s32 unitDebrisModel(CombatUnit *unit) {
+    switch (unit->kind) {
+    case 1:
+        return D_802D5A76;
+    case 2:
+        return D_802D5A8E;
+    default:
+        return D_802D5A5A;
+    }
+}
 
-    if ((*(u8 *)((u8 *)(arg0) + 0x10)) == 0) {
-        temp_s0 = (*(CombatUnit **)((u8 *)(arg0) + 0xC));
-        temp_f2 = (*(f32 *)((u8 *)(arg2) + 4)) - temp_s0->position[0];
-        temp_f0 = (*(f32 *)((u8 *)(arg2) + 0)) - temp_s0->position[2];
-        temp_f12 = (temp_f2 * temp_f2) + (temp_f0 * temp_f0);
-        if (temp_f12 < (f32) (*(s32 *)((u8 *)(arg2) + 8))) {
-            temp_f0_2 = sqrtf(temp_f12);
-            (*(u8 *)((u8 *)(arg0) + 0x10)) = 1U;
-            var_a1 = 0x32;
-            if (!(D_80072A68 < temp_f0_2)) {
-                var_a1 = (s32) ((D_auto_80072A6C - (temp_f0_2 / D_80072A68)) * D_auto_80072A70) + 0x32;
+void effectKind00EventBlast(void *arg0, s32 unused1, void *arg2) {
+    EffectKind00 *effect = arg0;
+    BlastReport *blast = arg2;
+    CombatUnit *unit;
+    f32 dx, dz, distance, range;
+    s32 damage;
+    s32 model;
+
+    if (effect->blastTaken == 0) {
+        unit = effect->unit;
+        dx = blast->center.x - unit->position[0];
+        dz = blast->center.z - unit->position[2];
+        distance = dx * dx + dz * dz;
+        if (distance < blast->damage) {
+            effect->blastTaken = 1;
+            range = sqrtf(distance);
+            damage = 50;
+            if (!(range > D_80072A68)) {
+                damage = (s32)((D_auto_80072A6C - range / D_80072A68) * D_auto_80072A70) + 50;
             }
-            unitTakeDamage(temp_s0, var_a1, (u8) (*(s32 *)((u8 *)(arg2) + 0xC)), 0);
-            if (temp_s0->health == 0) {
-                temp_v1 = temp_s0->kind;
-                switch (temp_v1) {
-                case 1:
-                    var_s1 = D_802D5A76;
-                    break;
-                case 2:
-                    var_s1 = D_802D5A8E;
-                    break;
-                default:
-                    var_s1 = D_802D5A5A;
-                    break;
-                }
-                temp_f2_2 = temp_s0->heading * D_auto_80072A74;
-                temp_v1_2 = playerGetRecord((u16) temp_s0->player)->soundClass;
-                if (!(D_auto_80072A78 <= temp_f2_2)) {
-                    var_a3 = (s32) temp_f2_2;
-                } else {
-                    var_a3 = (s32) (temp_f2_2 - D_auto_80072A78) | 0x80000000;
-                }
-                effectSpawnModelDebrisAt((s32) var_s1, temp_s0->position, 0, var_a3 & 0xFFFF, 0, (s32) temp_v1_2, 0);
-                temp_s0->health = -1;
-                unitHandleKilled(temp_s0, -1, 0);
+            unitTakeDamage(unit, damage, blast->owner, 0);
+            if (unit->health == 0) {
+                model = unitDebrisModel(unit);
+                effectSpawnModelDebrisAt(model, unit->position, 0, (u16)(u32)(unit->heading * D_auto_80072A74), 0,
+                                         playerGetRecord(unit->player)->soundClass, 0);
+                unit->health = -1;
+                unitHandleKilled(unit, -1, 0);
             }
-            temp_s0->pitchVelocity = (f32) ((f64) temp_s0->pitchVelocity - D_80072A80);
+            unit->pitchVelocity -= D_80072A80;
         }
     }
 }

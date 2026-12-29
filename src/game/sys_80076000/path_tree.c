@@ -554,7 +554,7 @@ INCLUDE_ASM("span_1000", meshPathBuildStraightRoute);
 
 #include "game/sys_80076000.h"
 
-void meshSelectCell(s16 arg0) {
+void meshSelectCell(u16 arg0) {
     s32 temp_v0;
 
     D_80135838 = arg0;

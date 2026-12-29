@@ -28,7 +28,7 @@ typedef struct PointZX {
 typedef struct EffectKind00 {
     EffectHeader header;
     struct CombatUnit *unit;
-    s8 blastTaken;
+    u8 blastTaken;
 } EffectKind00;
 
 /* Kind 0x01: a wandering model that splits in two. */

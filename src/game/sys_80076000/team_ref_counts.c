@@ -161,38 +161,32 @@ s32 effectSpawnKind14Station(u8 player, PointZX *point, void *unused, u8 *source
 #include "shared/bt_span_1000_code_8008011c.h"
 
 
-void effectKind15Draw(EffectKind15 *node) {
-    s32 transform[17];
-    union {
-        f32 coords[3];
-        s32 words[3];
-    } position;
+void effectKind15Draw(void *arg0) {
+    EffectKind15 *node = arg0;
+    Vec3f position;
+    ViewMatrix transform;
     Scene *scene;
     s32 sprite;
-    s32 i;
     EffectContact *sender;
 
-    switch (node->state) {
+    switch ((u32)node->state) {
     case 0:
     case 2:
-        position.coords[0] = node->point.x;
-        position.coords[1] = 0.0f;
-        position.coords[2] = node->point.z;
+        position.x = node->point.x;
+        position.y = 0.0f;
+        position.z = node->point.z;
         scene = sceneGet();
         sprite = 95 - playerGetRecord(node->homePlayer)->team;
         if (gameGetCurrentState()->id == 16 && node->homePlayer != 0) {
             sprite = 179;
         }
         if (D_auto_80135776) {
-            for (i = 0; i < 17; i++) {
-                transform[i] = D_80073054[i];
-            }
-            targetSetRotationBasis(transform, position.words[0], 0, position.words[2], (D_801B4AA0 % 30) * 0x888);
-            matrixScaleRows((f32 (*)[4])transform, D_80073098, D_80073098, D_80073098);
-            sceneDrawModelIfSphereVisible(scene, D_auto_802D5A60, transform, NULL, 2, 0, &node->point.z, D_auto_8007309C);
+            transform = *(ViewMatrix *)D_80073054;
+            targetSetRotationBasis(&transform, *(s32 *)&position.x, position.y, *(s32 *)&position.z, (D_801B4AA0 % 30) * 0x888);
+            matrixScaleRows(transform.matrix, D_80073098, D_80073098, D_80073098);
+            sceneDrawModelIfSphereVisible(scene, D_auto_802D5A60, &transform, NULL, 2, 0, &node->point.z, D_auto_8007309C);
         } else {
-            sceneQueueSphereForVisibleViews(scene, D_auto_802D5A30[sprite], position.coords, 0,
-                          D_auto_800730A0, D_auto_800730A0, 0, NULL, 0, D_auto_800730A4);
+            sceneQueueSphereForVisibleViews(scene, D_auto_802D5A30[sprite], &position, 0, D_auto_800730A0, D_auto_800730A0, 0, NULL, 0, D_auto_800730A4);
         }
         break;
     case 1:

@@ -35,8 +35,7 @@ s32 angleFromRadiansShifted(f32 radians) {
 s32 angleFromRadiansLookup(f32 radians) {
     u16 index;
     u16 step;
-    u16 temp;
-    f32 base;
+    s32 next;
     f64 fraction;
 
     if (radians == D_80074F58) {
@@ -44,19 +43,17 @@ s32 angleFromRadiansLookup(f32 radians) {
     } else {
         index = 0;
         step = 64;
-        while (radians < D_80139720[index + 1] && step) {
-            temp = index ^ step;
-            if (D_80139720[temp] < radians) {
-                index = temp ^ step;
-            } else {
-                index = temp;
+        while ((radians < D_80139720[index + 1]) & (step != 0)) {
+            next = index ^ step;
+            index = next;
+            if (D_80139720[(u16)next] < radians) {
+                index = step ^ next;
             }
             step >>= 1;
         }
     }
-    base = D_80139720[index];
-    fraction = (base - radians) * D_80074F60 / (base - D_80139720[index + 1]);
-    return (u16)((u32)fraction + (index << 8));
+    fraction = (D_80139720[index] - radians) * D_80074F60 / (D_80139720[index] - D_80139720[index + 1]);
+    return (u16)((index << 8) + (u32)fraction);
 }
 #else
 INCLUDE_ASM("span_1000", angleFromRadiansLookup);

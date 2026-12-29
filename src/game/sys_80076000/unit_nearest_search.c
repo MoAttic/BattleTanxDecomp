@@ -91,64 +91,51 @@ INCLUDE_ASM("span_1000", func_800E1D34);
 #include "shared/bt_unit.h"
 
 f32 aiPathHistoryTrimByDistance(void *arg0, void *arg1, f32 *arg2) {
-    CombatUnit *arg0Record = arg0;
-    FollowSelection *arg1Record = arg1;
-    f32 *temp_s1;
-    s16 temp_v0;
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s32 var_a1;
-    s32 var_a2;
-    s32 var_v1;
+    CombatUnit *unit = arg0;
+    FollowSelection *selection = arg1;
+    U16HistoryQueue *history = (U16HistoryQueue *)unit->path;
+    RouteProgress *route = &unit->route;
+    s32 interrupted, moving, closing;
+    s32 slot;
 
-    temp_s0 = arg0 + 0x134;
-    temp_s1 = arg0 + 0x334;
-    if (arg0Record->selection.mode != 0) {
-        var_a1 = 0;
-        if (arg1Record->mode == 8) {
-            var_a1 = arg1Record->status != 0;
+    if (unit->selection.mode == 0) {
+        return 0.0f;
+    }
+    interrupted = 0;
+    if (selection->mode == 8) {
+        interrupted = selection->status != 0;
+    }
+    moving = 0;
+    if ((u16)unit->route.stallTicks != 0 || (u8)unit->route.goalSet != 0) {
+        moving = 1;
+    }
+    closing = route->closing < 0.0f;
+    if (moving & (interrupted == 0)) {
+        if (closing) {
+            route->approaching = 1;
+            selection->target = (f32 *)route;
+            return 0.0f;
         }
-        var_a2 = 0;
-        if ((arg0Record->route.stallTicks != 0) || (arg0Record->route.goalSet != 0)) {
-            var_a2 = 1;
+        if (route->steering == 0 || route->distance > D_800744E0) {
+            selection->target = (f32 *)route;
+            return 0.0f;
         }
-        var_v1 = 1;
-        if (!(((RouteProgress *)temp_s1)->closing < 0.0f)) {
-            var_v1 = 0;
-        }
-        if (var_a2 & (var_a1 == 0)) {
-            if (var_v1 == 0) {
-                if (((RouteProgress *)temp_s1)->steering == 0) {
-                    arg1Record->target = temp_s1;
-                } else if (D_800744E0 < ((RouteProgress *)temp_s1)->distance) {
-                    arg1Record->target = temp_s1;
-                } else {
-                    goto block_16;
-                }
-            } else {
-                ((RouteProgress *)temp_s1)->approaching = 1;
-                arg1Record->target = temp_s1;
-            }
-        } else {
-block_16:
-            if (var_a1 != 0) {
-                arg1Record->status = 0U;
-            }
-            arg1Record->target = NULL;
-            ((RouteProgress *)temp_s1)->goalSet = 0;
-            ((RouteProgress *)temp_s1)->approaching = 0;
-            ((RouteProgress *)temp_s1)->stallTicks = 0;
-            if ((var_a2 == 0) || (historyQueueDropOldest(temp_s0, 1) != 0)) {
-                temp_v0 = historyAt(temp_s0, 0);
-                temp_s0_2 = temp_v0 & 0xFFFF;
-                if (temp_s0_2 != 0) {
-                    meshEdgeMidpointPoint(temp_s0_2, temp_s1);
-                    arg1Record->target = temp_s1;
-                    ((RouteProgress *)temp_s1)->distance = pointDistanceApprox(arg2, temp_s1);
-                    ((RouteProgress *)temp_s1)->stallTicks = temp_v0;
-                    ((RouteProgress *)temp_s1)->slot = (s16) ((temp_v0 & 0xFFFF) / 3);
-                }
-            }
+    }
+    if (interrupted) {
+        selection->status = 0;
+    }
+    selection->target = NULL;
+    route->goalSet = 0;
+    route->approaching = 0;
+    route->stallTicks = 0;
+    if (!moving || historyQueueDropOldest(history, 1)) {
+        slot = historyAt(history, 0);
+        if ((slot & 0xFFFF) != 0) {
+            meshEdgeMidpointPoint(slot & 0xFFFF, (struct PolygonPoint *)route);
+            selection->target = (f32 *)route;
+            route->distance = pointDistanceApprox(arg2, (f32 *)route);
+            route->stallTicks = slot;
+            route->slot = (u32)(slot & 0xFFFF) / 3;
         }
     }
     return 0.0f;

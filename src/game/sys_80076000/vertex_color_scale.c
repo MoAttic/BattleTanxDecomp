@@ -586,30 +586,38 @@ s32 tableFindIndexByKeyA378(ResourceBank *handle, s32 key) {
 #ifdef NON_MATCHING
 #include "game/cart_boot.h"
 
-s16 modelLoadFromCart(ResourceBank *src, Scene *dst, s32 index) {
-    ResourceLayout *cache = (ResourceLayout *)src->layout;
-    ModelSource *source = &src->parts[index];
-    s32 slot = cache->savedParts++;
-    SceneModelPart *list = &dst->modelParts[slot];
-    Gfx *commands;
+/** The place of a shared vertex block in the resource layout by its key, or 0. */
+static inline s32 resourceFindShared(ResourceBank *src, s32 key) {
+    ResourceLayout *layout = src->layout;
     s32 i;
 
-    list->animation = ((u32)(source->flags & 0x7FF) >> 3) | (source->flags & 0xF800);
-    for (i = 0; i < cache->sharedCount; i++) {
-        if (cache->shared[i].id == source->vertexKey) {
-            break;
+    for (i = 0; i < layout->sharedCount; i++) {
+        if (layout->shared[i].id == key) {
+            return i;
         }
     }
-    if (i >= cache->sharedCount) {
-        i = 0;
+    return 0;
+}
+
+s32 modelLoadFromCart(ResourceBank *src, Scene *dst, s32 index) {
+    ResourceLayout *cache = src->layout;
+    s32 slot = cache->savedParts++;
+    SceneModelPart *part = &dst->modelParts[slot];
+    ModelSource *source = &src->parts[index];
+    Gfx *commands;
+
+    if (source->flags) {
+        part->animation = ((source->flags & 0x7FF) >> 3) | (source->flags & 0xF800);
+    } else {
+        part->animation = 0;
     }
-    list->frame = cache->shared[i].offset / 8;
-    list->part = cache->savedSize / 8;
+    part->frame = cache->shared[resourceFindShared(src, source->vertexKey)].offset / 8;
+    part->part = cache->savedSize / 8;
     cache->savedSize += (source->listSize + 7) & ~7;
-    commands = &((Gfx *)dst->parts)[list->part];
-    cartDmaRead((s32)&D_auto_B03EA970 + source->listKey, (s32)commands, source->listSize);
+    cartDmaRead(source->listKey + (s32)&D_auto_B03EA970, (s32)&((Gfx *)dst->parts)[part->part], source->listSize);
+    commands = &((Gfx *)dst->parts)[part->part];
     gfxRelocateVertexCommands(commands, source->listSize / 8, (s32)commands);
-    displayListScaleVertexColors((s32 *)commands, D_auto_80125C30);
+    displayListScaleVertexColors((s32 *)&((Gfx *)dst->parts)[part->part], D_auto_80125C30);
     return slot;
 }
 #else

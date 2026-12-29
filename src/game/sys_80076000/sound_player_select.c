@@ -14,53 +14,37 @@ s32 soundPlayerSelectAndCheck(s16 value)
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 s32 soundPlayEffectSlot(s32 arg0, s32 arg1) {
-    s16 *var_s2;
-    s16 var_s0;
-    s16 var_s3;
-    s32 temp_s1;
-    s32 var_v0;
-    u16 var_a1;
+    s32 offset = arg0 * 4;
+    s16 slot;
+    s32 i;
+    u16 volume;
 
-    temp_s1 = arg0 * 4;
-    var_s3 = soundAllocateSlot(D_80150380, (*(s32 *)((u8 *)((temp_s1 + D_auto_80150390)) + 0x10)));
-    var_s0 = 0;
-    if (var_s3 == -1) {
-        var_s2 = D_801B4A58;
-loop_2:
-        if (*var_s2 == 0) {
-            var_s0 += 1;
-            goto block_9;
-        }
-        soundPlayerSelectSlot(D_80150380, var_s0);
-        if (slotTableCurrentValue28(D_80150380) != 0) {
-            var_s0 += 1;
-block_9:
-            var_s2 += 1;
-            if (var_s0 < 0x20) {
-                goto loop_2;
+    slot = soundAllocateSlot(D_80150380, *(s32 *)(offset + D_auto_80150390 + 0x10));
+    if (slot == -1) {
+        for (i = 0; i < 32; i++) {
+            if (D_801B4A58[i] != 0) {
+                soundPlayerSelectSlot(D_80150380, (s16)i);
+                if (slotTableCurrentValue28(D_80150380) == 0) {
+                    slotReleaseIfIdle(D_80150380, (s16)i);
+                    slot = soundAllocateSlot(D_80150380, *(s32 *)(offset + D_auto_80150390 + 0x10));
+                    break;
+                }
             }
-        } else {
-            slotReleaseIfIdle(D_80150380, var_s0);
-            var_s3 = soundAllocateSlot(D_80150380, (*(s32 *)((u8 *)((temp_s1 + D_auto_80150390)) + 0x10)));
         }
-        var_v0 = var_s3 << 0x10;
-        if (var_s3 != -1) {
-            goto block_11;
+        if (slot == -1) {
+            return slot;
         }
-    } else {
-block_11:
-        D_801B4A58[var_s3] = 0;
-        soundPlayerSelectSlot(D_80150380, var_s3);
-        slotTableSetValue(D_80150380, var_s3, (arg1 + 5) & 0xFF);
-        var_a1 = D_80125774;
-        if ((u32) arg0 >= 0x2BU) {
-            var_a1 = (var_a1 * 6) / 5;
-        }
-        soundPostVolume(D_80150380, (s16) var_a1);
-        soundPostType00IfIdle(D_80150380);
-        var_v0 = var_s3 << 0x10;
     }
-    return var_v0 >> 0x10;
+    D_801B4A58[slot] = 0;
+    soundPlayerSelectSlot(D_80150380, slot);
+    slotTableSetValue(D_80150380, slot, (u8)(arg1 + 5));
+    volume = D_80125774;
+    if ((u32)arg0 >= 43) {
+        volume = (u32)(volume * 6) / 5;
+    }
+    soundPostVolume(D_80150380, volume);
+    soundPostType00IfIdle(D_80150380);
+    return slot;
 }
 #else
 INCLUDE_ASM("span_1000", soundPlayEffectSlot);

@@ -22,36 +22,29 @@ void entityResetValueF0SetAnchor(PlayerRecord *entity, s32 value) { entity->came
 #ifdef NON_MATCHING
 
 void cameraApplyModeFromRecord(void *arg0) {
-    s32 *var_v1;
-    s32 temp_v1;
-    s32 var_v0;
-    CombatUnit *temp_s0;
-    void *temp_s0_2;
-    EffectContact *temp_v0;
+    PlayerRecord *player = arg0;
+    EffectContact *contact = (EffectContact *)player->cameraEffect;
+    CombatUnit *unit;
+    Vec3f **offsets;
+    s32 count;
 
-    temp_v0 = ((PlayerRecord *)arg0)->cameraEffect;
-    temp_v1 = temp_v0->header.kind;
-    switch (temp_v1) {
+    switch (contact->header.kind) {
     case 0:
-        temp_s0 = temp_v0->unit;
-        if (((PlayerRecord *)arg0)->soundMode == 1) {
-            var_v0 = gameModeGet() < 3;
-            var_v1 = &D_80126140;
+        unit = contact->unit;
+        if (player->soundMode == 1) {
+            count = gameModeGet();
+            offsets = (count >= 3) ? D_80126140[1] : D_80126140[0];
         } else {
-            var_v1 = &D_80126128;
-            var_v0 = gameModeGet() < 3;
+            count = gameModeGet();
+            offsets = (count >= 3) ? D_80126128[1] : D_80126128[0];
         }
-        if (var_v0 == 0) {
-            var_v1 += 3;
-        }
-        temp_s0_2 = arg0 + 0x48;
-        cameraSetEyeOffset(temp_s0_2, *(s32 *)((u8 *)var_v1 + temp_s0->kind * 4));
-        cameraSetAnchorMode(temp_s0_2, 2);
-        cameraSetTargetOffset(&((PlayerRecord *)arg0)->camera, &D_auto_801256D8);
-        return;
+        cameraSetEyeOffset(&player->camera, offsets[unit->kind]);
+        cameraSetAnchorMode(&player->camera, 2);
+        cameraSetTargetOffset(&player->camera, &D_auto_801256D8);
+        break;
     case 7:
-        cameraSetEyeOffset(arg0 + 0x48, &D_801256C0);
-        return;
+        cameraSetEyeOffset(&player->camera, &D_801256C0);
+        break;
     }
 }
 
@@ -553,49 +546,30 @@ void playerAddKill(PlayerRecord *entity, s32 threshold) {
     setNoticeLines(entity, killText, pointsText, 90);
 }
 
-#ifdef NON_MATCHING
+/**
+ * Rebuild the projection of every player that has a view, for a new far plane. The aspect follows the split of the
+ * screen.
+ */
 s32 playerBuildPerspectiveMatrices(s32 arg0) {
-    f32 temp_f20;
-    f32 temp_f22;
-    f32 var_f2;
-    s32 temp_v0;
-    s32 temp_v0_3;
-    s32 temp_v0_4;
-    s32 var_s0;
-    StageRecord *temp_s1;
-    void *temp_v0_2;
+    StageRecord *stage = gameGetCurrentState();
+    PlayerRecord *player;
+    f32 aspect;
+    s32 i;
 
-    temp_s1 = gameGetCurrentState();
-    var_s0 = 0;
-    temp_f22 = D_80072E20;
-    temp_f20 = 1.0f;
-loop_1:
-    temp_v0 = var_s0 < gameModeGet();
-    if (temp_v0 != 0) {
-        temp_v0_2 = playerGetRecord(var_s0 & 0xFFFF);
-        temp_v0_3 = ((PlayerRecord *)temp_v0_2)->viewDisplayList;
-        if (temp_v0_3 == 0) {
-            var_s0 += 1;
-        } else {
-            if (temp_v0_3 == &D_auto_010001E0) {
-                var_f2 = 2.1913044f;
-            } else {
-                temp_v0_4 = temp_s1->players;
-                if ((temp_v0_4 == 2) || ((temp_v0_4 == 3) && (((PlayerRecord *)temp_v0_2)->type == 0))) {
-                    var_f2 = 2.6666667f;
-                } else {
-                    var_f2 = 1.3333334f;
-                }
-            }
-            perspectiveBuildMatrix(temp_v0_2 + 0x100, temp_v0_2 + 0xFC, 0x42140000, var_f2, temp_f22, (f32) arg0, temp_f20);
-            var_s0 += 1;
+    for (i = 0; i < gameModeGet(); i++) {
+        player = playerGetRecord(i);
+        if (player->viewDisplayList == 0) {
+            continue;
         }
-        goto loop_1;
+        if (player->viewDisplayList == (s32)&D_auto_010001E0) {
+            aspect = D_auto_80072E28;
+        } else if (stage->players == 2 || (stage->players == 3 && player->type == 0)) {
+            aspect = D_auto_80072E2C;
+        } else {
+            aspect = D_auto_80072E30;
+        }
+        perspectiveBuildMatrix(&player->matrix, &player->perspNorm, 37.0f, aspect, D_80072E20, arg0, D_auto_80072E24);
     }
-    return temp_v0;
 }
-#else
-INCLUDE_ASM("span_1000", playerBuildPerspectiveMatrices);
-#endif
 
 INCLUDE_DATA("span_1000", D_800A5FE4);

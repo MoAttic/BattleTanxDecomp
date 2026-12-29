@@ -274,7 +274,11 @@ block_12:
         goto block_11;
     }
 }
+#else
+INCLUDE_ASM("span_1000", legalScreenDrawState5);
+#endif
 
+/** Draw the frame of the legal screen in state 7. */
 void legalScreenDrawState7(void) {
     u32 base;
     f32 scale;
@@ -292,6 +296,7 @@ void legalScreenDrawState7(void) {
     textDrawLinesCentered(&D_803276D4, &D_80133298, 3, 0xC, 0, 0x140);
 }
 
+#ifdef NON_MATCHING
 void legalScreenDrawState9(void) {
     Gfx *temp_v0;
     s32 var_a2;
@@ -345,8 +350,13 @@ block_5:
         goto block_5;
     }
 }
+#else
+INCLUDE_ASM("span_1000", legalScreenDrawState9);
+#endif
 
 s32 soundPlayAtVolumeA(s32, s32);
+
+#ifdef NON_MATCHING
 void legalScreenDrawFrame(f32 arg0) {
     Gfx *temp_v0;
     f32 temp_f2;
@@ -604,8 +614,5 @@ block_96:
     }
 }
 #else
-INCLUDE_ASM("span_1000", legalScreenDrawState5);
-INCLUDE_ASM("span_1000", legalScreenDrawState7);
-INCLUDE_ASM("span_1000", legalScreenDrawState9);
 INCLUDE_ASM("span_1000", legalScreenDrawFrame);
 #endif

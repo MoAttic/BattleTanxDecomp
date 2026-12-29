@@ -77,25 +77,33 @@ void frameEmitTriangleOverlay(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
-#ifdef NON_MATCHING
 #include "game/mapped_data.h"
 
+/** Append one of the seven fixed display lists that set up the overlay for a menu background. */
 void menuAppendBackgroundList(u16 index) {
-    Gfx **cursor = (Gfx **)frameGetState() + 1;
-    Gfx *list;
+    FrameState *frame = frameGetState();
 
     switch (index) {
-    case 0: list = D_auto_80126770; break;
-    case 1: list = D_auto_801267D8; break;
-    case 2: list = D_auto_80126838; break;
-    case 3: list = D_auto_801268A0; break;
-    case 4: list = D_auto_80126900; break;
-    case 5: list = D_auto_80126968; break;
-    case 6: list = D_auto_801269E0; break;
-    default: return;
+    case 0:
+        gSPDisplayList(frame->overlay++, D_auto_80126770);
+        break;
+    case 1:
+        gSPDisplayList(frame->overlay++, D_auto_801267D8);
+        break;
+    case 2:
+        gSPDisplayList(frame->overlay++, D_auto_80126838);
+        break;
+    case 3:
+        gSPDisplayList(frame->overlay++, D_auto_801268A0);
+        break;
+    case 4:
+        gSPDisplayList(frame->overlay++, D_auto_80126900);
+        break;
+    case 5:
+        gSPDisplayList(frame->overlay++, D_auto_80126968);
+        break;
+    case 6:
+        gSPDisplayList(frame->overlay++, D_auto_801269E0);
+        break;
     }
-    gSPDisplayList((*cursor)++, list);
 }
-#else
-INCLUDE_ASM("span_1000", menuAppendBackgroundList);
-#endif

@@ -187,47 +187,43 @@ void aiOpBoostParameter1002(void *arg0, s32 arg1) {
 }
 
 #ifdef NON_MATCHING
-void aiSetParametersForActiveUnits(void) {
-    s16 temp_v0;
-    s16 var_s1;
-    s32 var_a0;
-    s32 var_v1;
-    CombatUnit *temp_v0_2;
-    EffectHeader *temp_v1;
-    EffectKind1B *var_v0;
+/** The effect as a turret, or NULL when it is none or of another kind. */
+static inline EffectKind1B *effectAsTurret(EffectHeader *effect) {
+    if (effect == NULL) {
+        return NULL;
+    }
+    if (effect->kind != 0x1B) {
+        return NULL;
+    }
+    return (EffectKind1B *)effect;
+}
 
-    var_s1 = 0;
-    var_a0 = var_s1 << 0x10;
-    do {
-        temp_v0_2 = unitGetRecord(var_a0 >> 0x10);
-        if (temp_v0_2->visible != 0) {
-            temp_v1 = temp_v0_2->tracked;
-            var_v0 = NULL;
-            if (temp_v1 != NULL) {
-                var_v0 = NULL;
-                if (temp_v1->kind == 0x1B) {
-                    var_v0 = temp_v1;
-                }
+void aiSetParametersForActiveUnits(void) {
+    CombatUnit *unit;
+    EffectKind1B *turret;
+    s32 targeted;
+    s16 i;
+
+    for (i = 0; i < 20; i++) {
+        unit = unitGetRecord(i);
+        if (unit->visible) {
+            turret = effectAsTurret(unit->tracked);
+            targeted = 0;
+            if (turret != NULL) {
+                targeted = (u16)turret->targetUnit == i;
             }
-            var_v1 = 0;
-            if (var_v0 != NULL) {
-                var_v1 = var_v0->targetUnit == var_s1;
-            }
-            if (var_v1 != temp_v0_2->tracking) {
-                if (var_v1 != 0) {
-                    aiSetParameter(temp_v0_2, 0x1002U, 1.0f);
-                    temp_v0_2->startTick = gameGetTick();
-                    temp_v0_2->tracking = 1U;
+            if (targeted != unit->tracking) {
+                if (targeted) {
+                    aiSetParameter(unit, 0x1002, 1.0f);
+                    unit->startTick = gameGetTick();
+                    unit->tracking = 1;
                 } else {
-                    temp_v0_2->tracked = NULL;
-                    temp_v0_2->tracking = 0U;
+                    unit->tracked = NULL;
+                    unit->tracking = 0;
                 }
             }
         }
-        temp_v0 = var_s1 + 1;
-        var_s1 = temp_v0;
-        var_a0 = var_s1 << 0x10;
-    } while (temp_v0 < 0x14);
+    }
 }
 #else
 INCLUDE_ASM("span_1000", aiSetParametersForActiveUnits);

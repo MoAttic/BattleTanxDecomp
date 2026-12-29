@@ -29,98 +29,8 @@ void callbackControlSetFF(s32 arg0) {
     ((PlayerRecord *)arg0)->selectedUnit = 0xFF;
 }
 
-#ifdef NON_MATCHING
-#include "game/mapped_calls.h"
-#include "game/mapped_data.h"
 #include "shared/bt_navigation_mesh.h"
-#include "shared/bt_span_1000_code_8008011c.h"
-void *squadSetModesFromVisibility(s16 *arg0, s32 arg1) {
-    s16 *var_s1;
-    s32 temp_s2;
-    s32 var_s2;
-    u16 temp_v1;
-    void *temp_s4;
-    void *var_s0;
-
-    if ((arg1 & 0xFF) != 2) {
-        var_s2 = 0;
-        var_s1 = arg0;
-loop_2:
-        var_s0 = unitGetRecord(*var_s1);
-        if ((*(u8 *)((u8 *)(var_s0) + 1)) == 0) {
-            var_s2 += 1;
-            goto block_9;
-        }
-        if ((*(s32 *)((u8 *)(var_s0) + 0x14)) & 0x09000000) {
-            var_s2 += 1;
-block_9:
-            var_s1 += 2;
-            if (var_s2 >= 5) {
-                goto block_10;
-            }
-            goto loop_2;
-        }
-        (*(s8 *)((u8 *)(var_s0) + 3)) = 1;
-        (*(s32 *)((u8 *)(var_s0) + 0x14)) = (s16) ((u16) (*(s32 *)((u8 *)(var_s0) + 0x14)) & 0x7FFF);
-        goto block_30;
-    }
-block_10:
-    temp_s2 = arg1 & 0xFF;
-    var_s1 = arg0;
-    temp_s4 = var_s1 + 0xA;
-loop_11:
-    var_s0 = unitGetRecord(*var_s1);
-    if ((*(u8 *)((u8 *)(var_s0) + 1)) == 0) {
-        var_s1 += 2;
-        goto block_34;
-    }
-    temp_v1 = (*(u16 *)((u8 *)(var_s0) + 0x14));
-    if (temp_v1 & 0x100) {
-        var_s1 += 2;
-        goto block_34;
-    }
-    if ((temp_s2 == 0) && (temp_v1 & 0x800)) {
-        if ((*(s16 *)((u8 *)(arg0) + 0x3A)) != 0) {
-            var_s1 += 2;
-            goto block_34;
-        }
-        if ((*(u8 *)((u8 *)(arg0) + 0x308)) != 0) {
-            var_s1 += 2;
-            goto block_34;
-        }
-        goto block_25;
-    }
-block_25:
-    if (temp_s2 == 2) {
-        if (!((*(u16 *)((u8 *)(var_s0) + 0x14)) & 0x800)) {
-            var_s1 += 2;
-block_34:
-            if ((s32) var_s1 >= (s32) temp_s4) {
-                return 0;
-            }
-            goto loop_11;
-        }
-        goto block_29;
-    }
-block_29:
-    (*(s8 *)((u8 *)(var_s0) + 3)) = 1;
-    (*(u16 *)((u8 *)(var_s0) + 0x14)) = (u16) ((*(u16 *)((u8 *)(var_s0) + 0x14)) & 0x7FFF);
-block_30:
-    (*(u16 *)((u8 *)(arg0) + 0x20)) = (u16) *var_s1;
-    if (((*(u8 *)((u8 *)(arg0) + 0x1A6)) == 0) && (D_80135834 != 0)) {
-        unitSetModeFromVisibility(var_s0, 0);
-    }
-    return var_s0;
-}
-#else
-INCLUDE_ASM("span_1000", squadSetModesFromVisibility);
-#endif
-
-#include "shared/bt_navigation_mesh.h"
-#include "shared/bt_span_1000_code_80091a60.h"
 #include "shared/bt_unit.h"
-#include "shared/bt_unit.h"
-#include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 static inline CombatUnit *makeUnitActive(PlayerRecord *squad, CombatUnit *unit, s16 *slot) {
     unit->primary = 1;
@@ -132,6 +42,50 @@ static inline CombatUnit *makeUnitActive(PlayerRecord *squad, CombatUnit *unit, 
     return unit;
 }
 
+
+#ifdef NON_MATCHING
+#include "game/mapped_calls.h"
+#include "game/mapped_data.h"
+#include "shared/bt_navigation_mesh.h"
+#include "shared/bt_span_1000_code_8008011c.h"
+void *squadSetModesFromVisibility(s16 *arg0, s32 arg1) {
+    PlayerRecord *squad = (PlayerRecord *)arg0;
+    CombatUnit *unit;
+    s32 i;
+
+    if ((u8)arg1 != 2) {
+        for (i = 0; i < 5; i++) {
+            unit = unitGetRecord(squad->unitIds[i]);
+            if (unit->visible && !(*(u32 *)&unit->flags & 0x09000000)) {
+                return makeUnitActive(squad, unit, &squad->unitIds[i]);
+            }
+        }
+    }
+    for (i = 0; i < 5; i++) {
+        unit = unitGetRecord(squad->unitIds[i]);
+        if (!unit->visible || (unit->flags & 0x100)) {
+            continue;
+        }
+        if ((u8)arg1 == 0 && (unit->flags & 0x800) && ((s16)squad->reserves || squad->endlessReserves)) {
+            continue;
+        }
+        if ((u8)arg1 == 2 && !(unit->flags & 0x800)) {
+            continue;
+        }
+        return makeUnitActive(squad, unit, &squad->unitIds[i]);
+    }
+    return NULL;
+}
+#else
+INCLUDE_ASM("span_1000", squadSetModesFromVisibility);
+#endif
+
+#include "shared/bt_navigation_mesh.h"
+#include "shared/bt_span_1000_code_80091a60.h"
+#include "shared/bt_unit.h"
+#include "shared/bt_unit.h"
+#include "shared/bt_records.h"
+#include "shared/bt_externs.h"
 CombatUnit *squadFindActiveUnit(PlayerRecord *squad) {
     CombatUnit *unit;
     s32 i;
@@ -343,65 +297,50 @@ void playerAddPoint(s32 arg0, f32 *arg1, s32 arg2, s32 arg3) {
 
 #ifdef NON_MATCHING
 void effectSpawnStationsForPlayers(void) {
-    s32 sp24;
-    PlayerRecord *temp_v0_2;
-    s32 temp_v0_4;
-    s32 var_s5;
-    s32 var_s7;
-    u32 temp_v1;
-    u8 temp_v0_3;
-    u8 var_s1;
-    void *temp_s2;
-    void *temp_s6;
-    void *temp_v0;
+    Scene *scene = sceneGet();
+    SceneBound *bound;
+    SceneObject *object;
+    PlayerRecord *player;
+    PlayerStation *station;
+    s32 i, j;
+    u8 owner;
 
-    temp_v0 = sceneGet();
-    var_s7 = 0;
-    if ((*(s32 *)((u8 *)(temp_v0) + 0x634)) > 0) {
-        sp24 = 0;
-        do {
-            temp_s6 = (*(s32 *)((u8 *)(temp_v0) + 0x564)) + sp24;
-            var_s5 = 0;
-            if ((s32) (*(u8 *)((u8 *)(temp_s6) + 0)) > 0) {
-                do {
-                    temp_s2 = (*(s32 *)((u8 *)(temp_v0) + 0x568)) + (((*(u16 *)((u8 *)(temp_s6) + 2)) + var_s5) * 0x58);
-                    if ((*(u8 *)((u8 *)(temp_s2) + 0)) != 0) {
-                        temp_v1 = (*(u32 *)((u8 *)(temp_s2) + 4));
-                        switch (temp_v1) {
-                        case 11:
-                            var_s1 = *D_801260A4;
-block_15:
-                            if ((s32) var_s1 < playerGetCount()) {
-                                temp_v0_2 = playerGetRecord((u16) var_s1);
-                                temp_v0_3 = temp_v0_2->pointCount;
-                                if (temp_v0_3 != 1) {
-                                    temp_v0_2->points[temp_v0_3].x = (*(f32 *)((u8 *)(temp_s2) + 0x4C));
-                                    temp_v0_2->points[temp_v0_2->pointCount].z = (*(f32 *)((u8 *)(temp_s2) + 0x48));
-                                    temp_v0_4 = effectSpawnKind14Station((s32) var_s1, temp_s2 + 0x48, temp_v0, temp_s2);
-                                    if (temp_v0_2->pointCount == 0) {
-                                        temp_v0_2->pointId = temp_v0_4;
-                                    }
-                                    temp_v0_2->pointCount += 1;
-                                }
-                            }
-                            break;
-                        case 12:
-                            var_s1 = D_auto_801260A5;
-                            goto block_15;
-                        case 13:
-                            var_s1 = D_auto_801260A6;
-                            goto block_15;
-                        case 14:
-                            var_s1 = D_auto_801260A7;
-                            goto block_15;
-                        }
-                    }
-                    var_s5 += 1;
-                } while (var_s5 < (s32) (*(u8 *)((u8 *)(temp_s6) + 0)));
+    for (i = 0; i < scene->boundCount; i++) {
+        bound = &scene->bounds[i];
+        for (j = 0; j < bound->count; j++) {
+            object = &scene->objects[bound->object + j];
+            if (object->flags == 0) {
+                continue;
             }
-            var_s7 += 1;
-            sp24 += 0x18;
-        } while (var_s7 < (*(s32 *)((u8 *)(temp_v0) + 0x634)));
+            switch (object->kind) {
+            case 11:
+                owner = D_801260A4[0];
+                break;
+            case 12:
+                owner = D_auto_801260A5;
+                break;
+            case 13:
+                owner = D_auto_801260A6;
+                break;
+            case 14:
+                owner = D_auto_801260A7;
+                break;
+            default:
+                continue;
+            }
+            if (owner < playerGetCount()) {
+                player = playerGetRecord(owner);
+                if (player->pointCount != 1) {
+                    player->points[player->pointCount].x = object->x;
+                    player->points[player->pointCount].z = object->z;
+                    station = (PlayerStation *)effectSpawnKind14Station(owner, &object->z, scene, object);
+                    if (player->pointCount == 0) {
+                        player->pointId = (s32)station;
+                    }
+                    player->pointCount++;
+                }
+            }
+        }
     }
 }
 #else

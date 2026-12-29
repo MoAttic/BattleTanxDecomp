@@ -22,7 +22,7 @@ void meshPathSearchExpand(void *arg0, s32 unused1, void *arg2, s32 unused3, void
 
 /* code_800df214 */
 u16 meshPathSearchRun(s32 arg0,s32 arg1,s32 arg2,s32 arg3);
-void meshSelectCell(s16 arg0);
+void meshSelectCell(u16 arg0);
 void meshSetField20(s32 arg0);
 
 #endif

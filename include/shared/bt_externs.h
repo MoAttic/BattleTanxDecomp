@@ -10,7 +10,7 @@ extern f32 D_800710B4;
 extern void targetSetRotationBasis(void *target, s32 x, f32 height, s32 z, u16 heading);
 extern void matrixPackFixed(f32 values[4][4], s32 *packed);
 extern s32 sceneLoadGroupSetRefCounted(ResourceBank *bank, s32 set, s32 hold);
-extern s16 modelLoadFromCart(ResourceBank *src, Scene *dst, s32 index);
+extern s32 modelLoadFromCart(ResourceBank *src, Scene *dst, s32 index);
 extern void vec3CopyToUnk30(void *target, void *vector);
 extern f32 D_80071CDC;
 extern ViewMatrix D_80071C04;

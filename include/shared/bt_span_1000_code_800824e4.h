@@ -149,7 +149,8 @@ typedef struct SceneObject {
 } SceneObject;
 
 typedef struct SceneBound {
-    u16 drawOrder, object;
+    u8 count, layer;
+    u16 object;
     f32 rectangle[4];
     s32 key;
 } SceneBound;

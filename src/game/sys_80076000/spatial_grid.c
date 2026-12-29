@@ -994,22 +994,31 @@ void spatialRecordSetBounds(QueryRecord *record, s32 minZ, s32 maxZ, s32 minX, s
 }
 
 #ifdef NON_MATCHING
-s32 spatialBoxToLocal(s16 x, s16 z, QueryBox *box) {
-    f32 dx = x - box->x;
-    f32 dz = z - box->z;
-    f32 localX, localZ, sine, cosine;
+/** Turn an offset by the heading of a box, unless the box is not turned. */
+static inline void spatialRotateToBox(QueryBox *box, f32 dx, f32 dz, f32 *localZ, f32 *localX) {
+    f32 sine, cosine, rotatedX, rotatedZ;
 
     if (box->flags & 1) {
-        localX = dx;
-        localZ = dz;
+        *localX = dx;
+        *localZ = dz;
     } else {
-        sine = angleSin(box->heading);
-        cosine = angleCos(box->heading);
-        localZ = sine * dx + cosine * dz;
-        localX = cosine * dx - sine * dz;
+        sine = angleSin((u16)box->heading);
+        cosine = angleCos((u16)box->heading);
+        rotatedX = cosine * dx + -sine * dz;
+        rotatedZ = sine * dx + cosine * dz;
+        *localZ = rotatedZ;
+        *localX = rotatedX;
     }
-    return !(localX < box->minX || box->maxX < localX ||
-             localZ < box->minZ || box->maxZ < localZ);
+}
+
+s32 spatialBoxToLocal(s32 x, s32 z, QueryBox *box) {
+    f32 localZ, localX;
+
+    spatialRotateToBox(box, x - box->x, z - box->z, &localZ, &localX);
+    if (localX < box->minX || box->maxX < localX || localZ < box->minZ || box->maxZ < localZ) {
+        return 0;
+    }
+    return 1;
 }
 
 #include "game/navigation_data.h"

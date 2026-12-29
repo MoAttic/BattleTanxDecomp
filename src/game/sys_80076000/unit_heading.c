@@ -191,24 +191,27 @@ s32 entityFindReachablePoint(CombatUnit *entity)
 s32 unitQueryNearbyByKind(CombatUnit *unit) {
     AreaBox box;
     struct QueryResult *hits[16];
-    s32 count, x, z;
+    s32 count;
     u16 heading = (u32)(unit->heading * D_80072AD4);
+    f32 x = unit->position[0];
+    f32 z = unit->position[2];
 
-    x = unit->position[0];
-    z = unit->position[2];
     switch (unit->kind) {
-        case 0:
-            areaBoxInit(&box, x, z, -35, 35, -73, 81, heading);
-            break;
-        case 1:
-            areaBoxInit(&box, x, z, -26, 26, -38, 26, heading);
-            break;
-        case 2:
-            areaBoxInit(&box, x, z, -60, 60, -75, 81, heading);
-            break;
+    case 0:
+        areaBoxInit(&box, x, z, -35, 35, -73, 81, heading);
+        break;
+    case 1:
+        areaBoxInit(&box, x, z, -26, 26, -38, 26, heading);
+        break;
+    case 2:
+        areaBoxInit(&box, x, z, -60, 60, -75, 81, heading);
+        break;
     }
-    spatialQueryBox(&box, 0x10, hits, &count);
-    return count == 0 || (count == 1 && hits[0] == unit->effect);
+    spatialQueryBox(&box, 16, hits, &count);
+    if (count == 0 || (count == 1 && hits[0] == unit->effect)) {
+        return 1;
+    }
+    return 0;
 }
 #else
 INCLUDE_ASM("span_1000", unitQueryNearbyByKind);

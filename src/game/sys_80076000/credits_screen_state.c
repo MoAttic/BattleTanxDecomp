@@ -375,7 +375,13 @@ block_12:
         goto block_11;
     }
 }
+#else
+INCLUDE_ASM("span_1000", creditsScreenDrawState3);
+INCLUDE_ASM("span_1000", creditsScreenDrawState4);
+INCLUDE_ASM("span_1000", creditsScreenDrawState6);
+#endif
 
+/** Draw the frame of the credits screen in state 7. */
 void creditsScreenDrawState7(void) {
     u32 base;
     f32 scale;
@@ -393,7 +399,7 @@ void creditsScreenDrawState7(void) {
     textDrawLinesCentered(&D_803276D4, &D_80133E14, 3, 0xC, 0, 0x140);
 }
 
-
+#ifdef NON_MATCHING
 void creditsScreenDrawFrame(f32 arg0) {
     Gfx *temp_v0;
     f32 temp_f2;
@@ -681,10 +687,6 @@ block_101:
     }
 }
 #else
-INCLUDE_ASM("span_1000", creditsScreenDrawState3);
-INCLUDE_ASM("span_1000", creditsScreenDrawState4);
-INCLUDE_ASM("span_1000", creditsScreenDrawState6);
-INCLUDE_ASM("span_1000", creditsScreenDrawState7);
 INCLUDE_ASM("span_1000", creditsScreenDrawFrame);
 #endif
 #include "game/sys_80076000.h"

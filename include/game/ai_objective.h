@@ -10,7 +10,7 @@ s32 aiSetRailSpeed(struct AiUnitContext *context);
 s32 aiOpCopyFlag(struct AiUnitContext *context);
 s32 aiOpCopyFlagInverted(struct AiUnitContext *context);
 s32 aiOpSetTimerRange(struct AiUnitContext *context);
-s32 aiOpSpawnModeEffect(struct AiUnitContext *context, s32 action);
+void aiOpSpawnModeEffect(struct AiUnitContext *context, s32 action);
 s32 aiOpUnitCall99D90(struct AiUnitContext *arg0);
 s32 aiOpSetMode8(struct AiUnitContext *arg0);
 s32 aiOpSetMode3(struct AiUnitContext *arg0);

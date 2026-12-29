@@ -9,66 +9,47 @@
 #include "shared/bt_player.h"
 extern Vec3f D_80072CCC;
 
-#ifdef NON_MATCHING
 #include "shared/bt_span_1000_code_8007a470.h"
 #include "shared/bt_span_1000_code_80091a60.h"
 #include "shared/bt_unit.h"
 
+/** Pick the idle enemy unit nearest to a turret. A unit past 0.92 of the squared view distance does not count. */
 void effectKind1BFindIdleTarget(void *arg0) {
-    EffectKind1B *arg0Record = arg0;
-    f32 temp_f0;
-    f32 temp_f2;
-    f32 temp_f2_2;
-    f32 var_f20;
-    s16 *temp_v0_2;
-    s16 *var_s1;
-    s16 var_s6;
-    s32 temp_v0;
-    s32 var_s2;
-    s32 var_s3;
-    CombatUnit *temp_v0_3;
+    EffectKind1B *effect = arg0;
+    f32 dx, dz, distance;
+    f32 best = D_80072C78;
+    s32 count = playerGetCount();
+    s32 nearest = 0xFF;
+    PlayerRecord *player;
+    CombatUnit *unit;
+    s32 j, value;
+    u16 i;
 
-    var_f20 = D_80072C78;
-    temp_v0 = playerGetCount();
-    var_s6 = 0xFF;
-    var_s3 = 0;
-    if (temp_v0 > 0) {
-        do {
-            temp_v0_2 = playerGetRecord(var_s3 & 0xFFFF);
-            if (((PlayerRecord *)temp_v0_2)->team != arg0Record->team) {
-                var_s2 = 0;
-                var_s1 = temp_v0_2;
-                do {
-                    temp_v0_3 = unitGetRecord(*var_s1);
-                    if (temp_v0_3->visible == 0) {
-                        var_s2 += 1;
-                    } else {
-                        var_s2 += 1;
-                        if (unitIsIdleLongEnough(temp_v0_3) != 0) {
-                            temp_f2 = temp_v0_3->position[0] - arg0Record->point.x;
-                            temp_f0 = temp_v0_3->position[2] - arg0Record->point.z;
-                            temp_f2_2 = (temp_f2 * temp_f2) + (temp_f0 * temp_f0);
-                            if (temp_f2_2 < var_f20) {
-                                var_f20 = temp_f2_2;
-                                var_s6 = *var_s1;
-                            }
-                        }
+    for (i = 0; i < count; i++) {
+        player = playerGetRecord(i);
+        value = player->team != effect->team;
+        if (value) {
+            for (j = 0; j < 5; j++) {
+                unit = unitGetRecord(player->unitIds[j]);
+                if (unit->visible && unitIsIdleLongEnough(unit)) {
+                    dx = unit->position[0] - effect->point.x;
+                    dz = unit->position[2] - effect->point.z;
+                    distance = dx * dx + dz * dz;
+                    if (distance < best) {
+                        best = distance;
+                        nearest = player->unitIds[j];
                     }
-                    var_s1 += 1;
-                } while (var_s2 < 5);
+                }
             }
-            var_s3 += 1;
-        } while ((var_s3 & 0xFFFF) < temp_v0);
+        }
     }
-    if ((f32) (s32) ((f32) (viewDistance * viewDistance) * 0.92f) < var_f20) {
-        arg0Record->targetUnit = 0xFF;
-        return;
+    value = viewDistance * viewDistance * D_auto_80072C7C;
+    if (value < best) {
+        effect->targetUnit = 0xFF;
+    } else {
+        effect->targetUnit = nearest;
     }
-    arg0Record->targetUnit = var_s6;
 }
-#else
-INCLUDE_ASM("span_1000", effectKind1BFindIdleTarget);
-#endif
 
 #include "shared/bt_common_types_d507c48987bb.h"
 #include "shared/bt_span_1000_code_80107168.h"

@@ -8,7 +8,7 @@
 
 #include "shared/bt_span_1000_code_8008011c.h"
 #include "shared/bt_span_1000_code_8008b1f0.h"
-void effectSwapObjectModel(EffectKind21 *effect)
+inline void effectSwapObjectModel(EffectKind21 *effect)
 {
     SceneObject *object = &sceneGet()->objects[effect->slot];
     if (object->alternateModel != -1) {
@@ -20,7 +20,7 @@ void effectSwapObjectModel(EffectKind21 *effect)
 
 #include "shared/bt_span_1000_code_8008011c.h"
 #include "shared/bt_span_1000_code_8008b1f0.h"
-void effectClearObjectFlags(EffectKind21 *effect)
+inline void effectClearObjectFlags(EffectKind21 *effect)
 {
     SceneObject *object;
     u8 flags;
@@ -56,67 +56,52 @@ void effectDrawGateKind21(EffectKind21 *effect) {
 }
 
 #ifdef NON_MATCHING
-void effectKind21Update(void *arg0, s32 *arg1) {
-    f32 sp20;
-    s32 sp24;
-    f32 sp28;
-    f32 sp30;
-    s32 sp34;
-    f32 sp38;
-    f32 temp_f0;
-    s16 temp_v0;
-    s32 var_v0;
-    u8 *temp_a1;
-    u8 *temp_v0_3;
-    u8 temp_a0_2;
-    void *temp_a0;
-    void *temp_s1;
-    void *temp_v0_2;
+/** Take the object of a finished gate out of the visible models. */
+static inline void gateFinishObject(EffectKind21 *effect) {
+    Scene *scene = sceneGet();
+    SceneObject *object;
 
-    if ((*(u8 *)((u8 *)(arg0) + 0xC)) & 2) {
-        temp_s1 = (*(s32 *)((u8 *)(sceneGet()) + 0x568)) + ((*(s32 *)((u8 *)(arg0) + 0x20)) * 0x58);
-        temp_f0 = (*(f32 *)((u8 *)(temp_s1) + 0x4C));
-        sp24 = 0;
-        sp20 = temp_f0;
-        sp28 = (*(f32 *)((u8 *)(temp_s1) + 0x48));
-        if ((*(u8 *)((u8 *)(arg0) + 0xC)) & 8) {
-            effectSpawnModelDebris((*(s16 *)((u8 *)(arg0) + 0x2E)), &sp20, 0, (*(u16 *)((u8 *)(arg0) + 0x18)), 0, (s32) (*(u16 *)((u8 *)(arg0) + 0x34)), (*(u8 *)((u8 *)(temp_s1) + 0)) & 0xF);
+    scene->objects[effect->slot].flags |= 0xF0;
+    object = &scene->objects[effect->slot];
+    if ((object->flags & 0xF) == 0xF) {
+        object->flags &= 0xF0;
+    }
+}
+
+void effectKind21Update(void *arg0, s32 *arg1) {
+    EffectKind21 *effect = arg0;
+    Vec3f position;
+    Vec3f point;
+    SceneObject *object;
+
+    if (effect->flags & 2) {
+        object = &sceneGet()->objects[effect->slot];
+        position.x = object->x;
+        position.y = 0;
+        position.z = object->z;
+        if (effect->flags & 8) {
+            effectSpawnModelDebris(effect->brokenModel, &position, 0, effect->angle, 0, (u16)effect->heading, object->flags & 0xF);
         } else {
-            effectSpawnModelDebrisAt((s32) (*(s16 *)((u8 *)(arg0) + 0x2E)), &sp20, 0, (s32) (*(u16 *)((u8 *)(arg0) + 0x18)), 0, (*(u8 *)((u8 *)(temp_s1) + 0)) & 0xF, 0);
+            effectSpawnModelDebrisAt(effect->brokenModel, &position, 0, effect->angle, 0, object->flags & 0xF, 0);
         }
-        (*(u8 *)((u8 *)(temp_s1) + 0)) = (u8) ((*(u8 *)((u8 *)(temp_s1) + 0)) & 0xF);
-        spatialRecordRemove((*(s32 *)((u8 *)(arg0) + 0x1C)));
-        var_v0 = 2;
-        goto block_13;
+        object->flags &= 0xF;
+        spatialRecordRemove(effect->record);
+        *arg1 = 2;
+        return;
     }
-    if ((*(s16 *)((u8 *)(arg0) + 0x32)) == 0) {
-        soundSetVolumeByNearestPlayer(2, (*(f32 *)((u8 *)(arg0) + 0x14)), (*(f32 *)((u8 *)(arg0) + 0x10)));
-        sp34 = 0;
-        sp30 = (*(f32 *)((u8 *)(arg0) + 0x14));
-        sp38 = (*(f32 *)((u8 *)(arg0) + 0x10));
-        effectSpawnKind26((Vec3f *) &sp30, 7);
+    if (effect->count == 0) {
+        soundSetVolumeByNearestPlayer(2, effect->x, effect->z);
+        point.x = effect->x;
+        point.y = 0;
+        point.z = effect->z;
+        effectSpawnKind26(&point, 7);
     }
-    temp_v0 = (u16) (*(s16 *)((u8 *)(arg0) + 0x32)) + 1;
-    (*(s16 *)((u8 *)(arg0) + 0x32)) = temp_v0;
-    if (temp_v0 >= 0xF) {
-        temp_a0 = (*(s32 *)((u8 *)(sceneGet()) + 0x568)) + ((*(s32 *)((u8 *)(arg0) + 0x20)) * 0x58);
-        if ((*(s16 *)((u8 *)(temp_a0) + 0x52)) != -1) {
-            (*(s32 *)((u8 *)(temp_a0) + 4)) = 0x1C;
-            (*(u16 *)((u8 *)(temp_a0) + 0x54)) = (u16) (*(u16 *)((u8 *)(arg0) + 0x30));
-        }
-        temp_v0_2 = sceneGet();
-        temp_v0_3 = ((*(s32 *)((u8 *)(arg0) + 0x20)) * 0x58) + (*(s32 *)((u8 *)(temp_v0_2) + 0x568));
-        *temp_v0_3 |= 0xF0;
-        temp_a1 = ((*(s32 *)((u8 *)(arg0) + 0x20)) * 0x58) + (*(s32 *)((u8 *)(temp_v0_2) + 0x568));
-        temp_a0_2 = *temp_a1;
-        if ((temp_a0_2 & 0xF) == 0xF) {
-            *temp_a1 = temp_a0_2 & 0xF0;
-        }
-        modeFlagsClear((*(s32 *)((u8 *)(arg0) + 0x1C)), 4);
-        (*(u8 *)((u8 *)(arg0) + 0xC)) = (u8) ((*(u8 *)((u8 *)(arg0) + 0xC)) & 0xFB);
-        var_v0 = 1;
-block_13:
-        *arg1 = var_v0;
+    if (++effect->count >= 15) {
+        effectSwapObjectModel(effect);
+        gateFinishObject(effect);
+        modeFlagsClear(effect->record, 4);
+        effect->flags &= 0xFB;
+        *arg1 = 1;
     }
 }
 #else

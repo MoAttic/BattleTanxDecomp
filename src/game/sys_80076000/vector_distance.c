@@ -168,73 +168,37 @@ s32 polygonCrossIsNegative(struct PolygonPoint *a, struct PolygonPoint *origin, 
 
 #ifdef NON_MATCHING
 s32 lineSegmentSideTest(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
-    PointZX *arg0Record = arg0;
-    PointZX *arg1Record = arg1;
-    PointZX *arg2Record = arg2;
-    PointZX *arg3Record = arg3;
-    PointZX *arg4Record = arg4;
-    f32 temp_f12;
-    f32 temp_f4;
-    f32 temp_f4_2;
-    f32 temp_f4_3;
-    f32 temp_f8;
-    f32 var_f0;
-    f32 var_f0_2;
-    f32 var_f10;
-    f32 var_f2;
-    f32 var_f6;
+    PointZX *a = arg0, *b = arg1, *c = arg2, *d = arg3, *out = arg4;
+    f32 run, first, second, offset, x;
 
-    temp_f4 = arg1Record->x - arg0Record->x;
-    if (!(temp_f4 > 0.0f)) {
-        if (-temp_f4 < 0.01f) {
-            goto block_6;
-        }
-        goto block_7;
-    }
-    if (temp_f4 < D_8007445C) {
-block_6:
-        var_f10 = 1.6e+06f;
+    run = b->x - a->x;
+    if (run > 0.0f ? run < D_8007445C : -run < D_auto_80074460) {
+        first = D_auto_80074464;
     } else {
-block_7:
-        var_f10 = (arg1Record->z - arg0Record->z) / temp_f4;
+        first = (b->z - a->z) / run;
     }
-    temp_f4_2 = arg3Record->x - arg2Record->x;
-    if (!(temp_f4_2 > 0.0f)) {
-        if (-temp_f4_2 < 0.01f) {
-            goto block_14;
-        }
-        goto block_15;
-    }
-    if (temp_f4_2 < 0.01f) {
-block_14:
-        var_f6 = 1.6e+06f;
+    run = d->x - c->x;
+    if (run > 0.0f ? run < D_auto_80074468 : -run < D_auto_8007446C) {
+        second = D_auto_80074470;
     } else {
-block_15:
-        var_f6 = (arg3Record->z - arg2Record->z) / temp_f4_2;
+        second = (d->z - c->z) / run;
     }
-    temp_f12 = arg0Record->x;
-    temp_f8 = arg0Record->z - (temp_f12 * var_f10);
-    if (var_f10 == var_f6) {
-        if (temp_f8 == (arg2Record->z - (arg2Record->x * var_f6))) {
-            arg4Record->x = (f32) ((temp_f12 + arg1Record->x) / 2.0f);
-            var_f0 = (arg0Record->z + arg1Record->z) / 2.0f;
-            goto block_25;
+    offset = a->z - a->x * first;
+    if (first == second) {
+        if (offset == c->z - c->x * second) {
+            out->x = (a->x + b->x) / D_auto_80074474;
+            out->z = (a->z + b->z) / D_auto_80074474;
+            return 1;
         }
         return 0;
     }
-    temp_f4_3 = var_f10 - var_f6;
-    var_f2 = 0.0f;
-    var_f0_2 = var_f10 * 0.0f;
-    if (temp_f4_3 == 0.0f) {
-
-    } else {
-        var_f2 = (var_f0_2 - temp_f8) / temp_f4_3;
-        var_f0_2 = var_f10 * var_f2;
+    run = first - second;
+    x = 0.0f;
+    if (run != 0.0f) {
+        x = (first * x - offset) / run;
     }
-    var_f0 = var_f0_2 + temp_f8;
-    arg4Record->x = var_f2;
-block_25:
-    arg4Record->z = var_f0;
+    out->x = x;
+    out->z = first * x + offset;
     return 1;
 }
 #else

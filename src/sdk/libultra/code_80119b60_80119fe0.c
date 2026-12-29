@@ -17,17 +17,20 @@
  * tick from them and the tick scale of the player. Without a scale, set the default of 0x1E8.
  */
 void sequenceHandleTempoEvent(void *arg0, void *arg1) {
-    AlTempoEvent *tempo = &((AlEvent *)arg0)->msg.tempo;
-    ALSeqPlayer *arg1Record = arg1;
-    AlSeq *temp_a2;
+    AlEvent *event = arg0;
+    ALSeqPlayer *player = arg1;
+    AlTempoEvent *change = &event->msg.tempo;
+    s32 tempo;
+    f32 rate;
 
-    if ((tempo->status == 0xFF) && (tempo->type == 0x51)) {
-        temp_a2 = arg1Record->target;
-        if (temp_a2 != NULL) {
-            arg1Record->uspt = (s32) ((f32) ((tempo->byte1 << 0x10) | (tempo->byte2 << 8) | tempo->byte3) * temp_a2->qnpt);
-            return;
+    if (event->msg.tempo.status == 0xFF && event->msg.tempo.type == 0x51) {
+        tempo = (change->byte1 << 16) | (change->byte2 << 8) | (change->byte3 << 0);
+        rate = (f32)tempo;
+        if (player->target) {
+            player->uspt = (s32)(rate * player->target->qnpt);
+        } else {
+            player->uspt = 488;
         }
-        arg1Record->uspt = 0x1E8;
     }
 }
 #else

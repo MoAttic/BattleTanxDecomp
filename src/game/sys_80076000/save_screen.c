@@ -962,23 +962,22 @@ done:
 
 #ifdef NON_MATCHING
 s32 gameStageRequestInit(s8 arg0, s32 arg1, s32 arg2, s16 arg3, u8 arg4, s32 *arg5) {
-    SavedPreset *var_t3;
+    SavedPreset *preset = (SavedPreset *)arg5;
 
-    var_t3 = (SavedPreset *)arg5;
     ((SavedSettings *)D_80134E78)->level = arg0;
-    ((SavedSettings *)D_80134E78)->difficulty = (u8) D_80134E64;
     ((SavedSettings *)D_80134E78)->score = arg1;
     ((SavedSettings *)D_80134E78)->lives = arg2;
     ((SavedSettings *)D_80134E78)->stage = arg3;
-    ((SavedSettings *)D_80134E78)->powerups = (u8) D_80134E65;
-    ((SavedSettings *)D_80134E78)->effectsVolume = (s32) D_80125790;
-    ((SavedSettings *)D_80134E78)->musicVolume = (s32) D_80125794;
-    ((SavedSettings *)D_80134E78)->powerupRegen = (u8) D_80134E66;
-    ((SavedSettings *)D_80134E78)->baseDefense = (u8) D_80134E67;
-    ((SavedSettings *)D_80134E78)->unlimitedAmmo = (u8) D_80134E69;
+    ((SavedSettings *)D_80134E78)->difficulty = D_80134E64;
+    ((SavedSettings *)D_80134E78)->effectsVolume = D_80125790;
+    ((SavedSettings *)D_80134E78)->musicVolume = D_80125794;
+    ((SavedSettings *)D_80134E78)->powerups = D_80134E65;
+    ((SavedSettings *)D_80134E78)->powerupRegen = D_80134E66;
+    ((SavedSettings *)D_80134E78)->baseDefense = D_80134E67;
+    ((SavedSettings *)D_80134E78)->unlimitedAmmo = D_80134E69;
     ((SavedSettings *)D_80134E78)->controllerPreset = arg4;
-    ((SavedSettings *)D_80134E78)->preset = *(SavedPreset *)var_t3;
-    if (controllerPakFindSaveEntry() != 0) {
+    ((SavedSettings *)D_80134E78)->preset = *preset;
+    if (controllerPakFindSaveEntry()) {
         cartWaitCommandDone();
     }
     return 0;

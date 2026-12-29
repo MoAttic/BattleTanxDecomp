@@ -233,7 +233,7 @@ INCLUDE_ASM("span_1000", aiResetTeamTables);
 void noopStub800E5198(void) {
 }
 
-s32 levelHasAlternateStart(s32 index)
+s32 levelHasAlternateStart(s32 index, s32 unused, s32 players, s32 mode)
 {
     return D_80125A68[index].alternateStart != 0;
 }

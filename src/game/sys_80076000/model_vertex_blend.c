@@ -69,34 +69,21 @@ void pairArrayCopy(int n, FrameVertex *src, FrameVertex *dst) {
 #include "game/mapped_data.h"
 
 void displayListCopyVertexTexCoords(s32 *arg0, s32 arg1) {
-    s32 *var_t1;
-    s32 var_t0;
-    u16 temp_v0;
-    u32 temp_v1;
-    void *var_a2;
-    void *var_a3;
+    VertexCommand *command;
+    FrameVertex *from;
+    FrameVertex *to;
+    s32 count, i;
 
-    if (*arg0 != 0xB8000000) {
-        var_t1 = arg0;
-        do {
-            if (((VertexCommand *)var_t1)->op == 4) {
-                var_a2 = ((VertexCommand *)var_t1)->vertices;
-                var_t0 = 0;
-                temp_v1 = (u16) ((VertexCommand *)var_t1)->count >> 0xA;
-                if (temp_v1 != 0) {
-                    var_a3 = arg1 + ((u8 *)var_a2 - (u8 *)arg0);
-                    do {
-                        ((FrameVertex *)var_a3)->tc[0] = (u16) ((FrameVertex *)var_a2)->tc[0];
-                        temp_v0 = ((FrameVertex *)var_a2)->tc[1];
-                        var_t0 += 1;
-                        var_a2 += 0x10;
-                        ((FrameVertex *)var_a3)->tc[1] = temp_v0;
-                        var_a3 += 0x10;
-                    } while (var_t0 < (s32) temp_v1);
-                }
+    for (command = (VertexCommand *)arg0; *(u32 *)command != 0xB8000000; command++) {
+        if (command->op == 4) {
+            from = command->vertices;
+            count = command->count >> 10;
+            to = (FrameVertex *)(arg1 + ((s32)from - (s32)arg0));
+            for (i = 0; i < count; i++) {
+                to[i].tc[0] = from[i].tc[0];
+                to[i].tc[1] = from[i].tc[1];
             }
-            var_t1 += 2;
-        } while (*var_t1 != 0xB8000000);
+        }
     }
 }
 #else
@@ -825,8 +812,13 @@ void effectSequenceReport(void *arg0, EffectContact *sender, u32 event, void *ar
 #include "shared/bt_unit.h"
 
 
+static inline s32 sequenceAtLastStep(EffectKind09 *effect) {
+    return (u8)effect->step == effect->stepCount - ((effect->flags & 1) ? 2 : 1);
+}
+
 void sequenceContactHandleEvent(EffectKind09 *effect, EffectContact *sender, void *unused, s32 *result) {
     CombatUnit *unit;
+    s32 tick;
 
     switch (sender->header.kind) {
     case 2:
@@ -834,18 +826,19 @@ void sequenceContactHandleEvent(EffectKind09 *effect, EffectContact *sender, voi
     case 22:
     case 34:
     case 44:
-        if (effect->step != effect->stepCount - ((effect->flags & 1) ? 2 : 1)) {
-            if (effect->flags & 1) {
-                if (!(effect->flags & 4)) {
-                    effect->flags |= 2;
-                }
-            } else {
-                effect->flags |= 4;
-            }
-            effectMoveToFreeList(effect);
-            *result = 0;
-            return;
+        if ((u8)effect->step == effect->stepCount - ((effect->flags & 1) ? 2 : 1)) {
+            *result = 1;
+            break;
         }
+        if (effect->flags & 1) {
+            if (!(effect->flags & 4)) {
+                effect->flags |= 2;
+            }
+        } else {
+            effect->flags |= 4;
+        }
+        effectMoveToFreeList(effect);
+        *result = 0;
         break;
     case 0:
         if (effect->ramsLeft) {
@@ -860,20 +853,30 @@ void sequenceContactHandleEvent(EffectKind09 *effect, EffectContact *sender, voi
                 modeFlagsClear(effect->record, 0x10);
             }
             *result = 0;
-            return;
-        }
-        if (effect->step == 0) {
+        } else if ((u8)effect->step == 0) {
             effectMoveToFreeList(effect);
             effect->flags |= 4;
-        }
-        if (effect->contactTick + 10 < (s32)D_801B4AA0) {
-            *result = effect->step == 0 ? 5 : 4;
-            effect->contactTick = D_801B4AA0;
-            return;
+            tick = D_801B4AA0;
+            if (effect->contactTick + 10 < tick) {
+                *result = 5;
+                effect->contactTick = tick;
+            } else {
+                *result = 1;
+            }
+        } else {
+            tick = D_801B4AA0;
+            if (effect->contactTick + 10 < tick) {
+                *result = 4;
+                effect->contactTick = tick;
+            } else {
+                *result = 1;
+            }
         }
         break;
+    default:
+        *result = 1;
+        break;
     }
-    *result = 1;
 }
 #else
 INCLUDE_ASM("span_1000", sequenceContactHandleEvent);

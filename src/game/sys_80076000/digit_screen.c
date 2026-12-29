@@ -2145,9 +2145,9 @@ void screenLoadImage3(void) {
     arithDecompressBlock(temp_s0, D_803DA800, 0x25800U, D_803275F4);
     fontInitTable(1U);
 }
-#ifdef NON_MATCHING
 s32 textDrawStringRightAligned(Gfx **, s32 *, s32, s32);
 
+#ifdef NON_MATCHING
 s32 settingsScreenDraw(s32 unused) {
     s32 sp44;
     s32 sp4C;
@@ -2655,56 +2655,49 @@ block_43:
     gfxDrawTextureTileScaled(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))] + 0x200, 2, 1, 9, 9, 0x20, 0x20, D_auto_803275F8 + 0x24, 0xCE, 9, 9, 0, 0, D_auto_800738C4, D_auto_800738C4);
     return tableSelectMode((u32) sp44);
 }
+#else
+INCLUDE_ASM("span_1000", settingsScreenDraw);
+#endif
 
+/** Read the bytes between two cartridge addresses and return how many they are. */
+static inline s32 loadRomSpan(u8 *start, u8 *end, u8 *dst) {
+    s32 size = end - start;
+
+    cartDmaRead(start, dst, size);
+    return size;
+}
+
+/** Run the settings screen until it is left, then draw three more frames. The result is the next screen. */
 s32 settingsScreenRun(void) {
-    Gfx *temp_v1;
-    Gfx *temp_v1_3;
-    s32 temp_s1;
-    s32 temp_v1_2;
-    s32 temp_v1_4;
-    s32 var_s0;
-    u32 temp_s0;
+    s32 size;
+    s32 result;
+    s32 i;
 
-    temp_s0 = &D_auto_B04B4B00 - &D_auto_B04B39B0;
-    cartDmaRead(&D_auto_B04B39B0, D_803DA800, temp_s0);
-    arithDecompressBlock(temp_s0, D_803DA800, 0x25800U, D_803275F4);
-    fontInitTable(1U);
+    size = loadRomSpan(&D_auto_B04B39B0, &D_auto_B04B4B00, D_803DA800);
+    arithDecompressBlock(size, D_803DA800, 0x25800, D_803275F4);
+    fontInitTable(1);
     do {
         flag802E17D0Set();
         flag802E17D0WaitClear();
-        temp_s1 = menuHandleSettingsInput();
+        result = menuHandleSettingsInput();
         frameInitTarget();
-        D_803276D4 = D_803276D0 + (D_803276D8 * 0x11000);
+        D_803276D4 = D_803276D0 + D_803276D8 * 0x2200;
         settingsScreenDraw(D_803276D8);
-        temp_v1 = D_803276D4;
-        D_803276D4 = temp_v1 + 8;
-        temp_v1->words.w0 = 0xB8000000;
-        temp_v1->words.w1 = 0;
-        frameCallList0(D_803276D0 + (D_803276D8 * 0x11000));
-        temp_v1_2 = D_803276D8 + 1;
-        D_803276D8 = temp_v1_2 & -(temp_v1_2 < 3);
+        gSPEndDisplayList(D_803276D4++);
+        frameCallList0(D_803276D0 + D_803276D8 * 0x2200);
+        D_803276D8 = (D_803276D8 + 1 < 3) ? D_803276D8 + 1 : 0;
         audioSlotsEnableAll();
         frameSubmitFramebuffer();
-    } while (!(temp_s1 & 0xFF));
-    var_s0 = 0;
-    do {
-        var_s0 += 1;
+    } while ((result & 0xFF) == 0);
+    for (i = 0; i < 3; i++) {
         frameInitTarget();
-        D_803276D4 = D_803276D0 + (D_803276D8 * 0x11000);
+        D_803276D4 = D_803276D0 + D_803276D8 * 0x2200;
         settingsScreenDraw(D_803276D8);
-        temp_v1_3 = D_803276D4;
-        D_803276D4 = temp_v1_3 + 8;
-        temp_v1_3->words.w0 = 0xB8000000;
-        temp_v1_3->words.w1 = 0;
-        frameCallList0(D_803276D0 + (D_803276D8 * 0x11000));
-        temp_v1_4 = D_803276D8 + 1;
-        D_803276D8 = temp_v1_4 & -(temp_v1_4 < 3);
+        gSPEndDisplayList(D_803276D4++);
+        frameCallList0(D_803276D0 + D_803276D8 * 0x2200);
+        D_803276D8 = (D_803276D8 + 1 < 3) ? D_803276D8 + 1 : 0;
         audioSlotsEnableAll();
         frameSubmitFramebuffer();
-    } while (var_s0 < 3);
-    return (-((temp_s1 & 0xFF) == 2) & 6) | 2;
+    }
+    return (result & 0xFF) == 2 ? 6 : 2;
 }
-#else
-INCLUDE_ASM("span_1000", settingsScreenDraw);
-INCLUDE_ASM("span_1000", settingsScreenRun);
-#endif

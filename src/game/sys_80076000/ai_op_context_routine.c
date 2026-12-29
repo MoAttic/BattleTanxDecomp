@@ -59,89 +59,68 @@ INCLUDE_RODATA("span_1000", D_800746E0);
 INCLUDE_RODATA("span_1000", D_800746E8);
 INCLUDE_DATA("span_1000", D_800746EC);
 #ifdef NON_MATCHING
-s32 aiScoreRuleAgainstPairing(void *arg0) {
-    f32 sp10[2];
-    f32 sp18[3];
-    s32 sp24;
-    u16 sp2E;
-    s32 sp34;
-    f32 temp_f20;
-    f32 temp_f4;
-    f32 temp_f6;
-    f32 var_f22;
-    s16 *temp_v0;
-    s16 temp_s0;
-    s32 temp_a2;
-    s32 var_fp;
-    s32 var_s4;
-    s32 var_v0;
-    u16 temp_s3_2;
-    u16 var_s6;
-    u16 var_s7;
-    u8 temp_s3;
-    void *temp_a0;
-    void *temp_s0_2;
-    void *temp_v0_2;
-    void *temp_v0_3;
-    void *temp_v1;
+/** Whether a unit stands about on the rail segment another unit follows. */
+static inline s32 unitStandsOnRail(CombatUnit *rail, CombatUnit *unit) {
+    f32 start[2];
+    f32 end[2];
 
-    temp_v1 = (*(void **)((u8 *)(arg0) + 0));
-    temp_s3 = (*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 8))) + 0x359));
-    temp_a2 = temp_v1 + 0x30;
-    sp24 = temp_a2;
-    sp2E = (*(u16 *)((u8 *)(temp_v1) + 0x4E));
-    if ((temp_s3 != 0xFF) && ((*(f32 *)((u8 *)(unitFindPairing((*(s16 *)((u8 *)(arg0) + 0x18)), temp_s3)) + 8)) < D_800746C8)) {
-        (*(u16 *)((u8 *)((*(void **)((u8 *)(arg0) + 4))) + 0x1AA)) = (u16) temp_s3;
+    start[1] = rail->railZ;
+    start[0] = rail->railX;
+    end[1] = start[1] + rail->railDirZ * rail->railLength;
+    end[0] = start[0] + rail->railDirX * rail->railLength;
+    if (unitDistanceToPoint(unit, start) + unitDistanceToPoint(unit, end) < rail->railLength * D_auto_800746D0) {
+        return 1;
+    }
+    return 0;
+}
+
+s32 aiScoreRuleAgainstPairing(void *arg0) {
+    AiUnitContext *context = arg0;
+    u16 nearest = context->unit->nearestMember;
+    s16 *ids = context->team->allies.unitIds;
+    u16 count = context->team->allies.unitCount;
+    u16 best, current;
+    s16 id;
+    CombatUnit *unit, *target;
+    UnitPairing *pair;
+    f32 distance;
+    s32 found, onRail, i;
+
+    if (nearest != 0xFF && ((UnitPairing *)unitFindPairing(context->unitId, nearest))->value < D_800746C8) {
+        context->player->linkedId = nearest;
         return -1;
     }
-    var_s6 = 0xFF;
-    var_f22 = D_auto_800746CC;
-    temp_a0 = (*(void **)((u8 *)(arg0) + 8));
-    var_s7 = 0xFF;
-    sp34 = 0;
-    if ((*(s32 *)((u8 *)(temp_a0) + 0xB4)) == 1) {
-        sp34 = (*(s32 *)((u8 *)(temp_a0) + 0xC4));
+    best = 0xFF;
+    distance = D_auto_800746CC;
+    current = 0xFF;
+    target = NULL;
+    if (context->unit->secondary.mode == 1) {
+        target = context->unit->secondary.unit;
     }
-    var_s4 = 0;
-    var_fp = 0;
-    if (sp2E != 0) {
-        do {
-            temp_v0 = ((var_s4 & 0xFFFF) * 2) + sp24;
-            temp_s0 = *temp_v0;
-            temp_s3_2 = (u16) *temp_v0;
-            temp_v0_2 = unitFindPairing((*(s16 *)((u8 *)(arg0) + 0x18)), (u8) temp_s0);
-            if (((*(u8 *)((u8 *)(temp_v0_2) + 4)) != 0) && ((*(f32 *)((u8 *)(temp_v0_2) + 8)) < var_f22)) {
-                temp_v0_3 = unitGetRecord(temp_s0);
-                temp_s0_2 = (*(void **)((u8 *)(arg0) + 8));
-                temp_f4 = (*(f32 *)((u8 *)(temp_s0_2) + 0x4D4));
-                sp10[1] = temp_f4;
-                temp_f6 = (*(f32 *)((u8 *)(temp_s0_2) + 0x4D0));
-                sp10[0] = temp_f6;
-                sp18[1] = temp_f4 + ((*(f32 *)((u8 *)(temp_s0_2) + 0x4DC)) * (*(f32 *)((u8 *)(temp_s0_2) + 0x4E0)));
-                sp18[0] = temp_f6 + ((*(f32 *)((u8 *)(temp_s0_2) + 0x4D8)) * (*(f32 *)((u8 *)(temp_s0_2) + 0x4E0)));
-                temp_f20 = unitDistanceToPoint(temp_v0_3, &sp10[0]);
-                var_v0 = 1;
-                if (!((temp_f20 + unitDistanceToPoint(temp_v0_3, &sp18[0])) < ((*(f32 *)((u8 *)(temp_s0_2) + 0x4E0)) * D_auto_800746D0))) {
-                    var_v0 = 0;
+    found = 0;
+    for (i = 0; (u16)i < count; i++) {
+        id = ids[(u16)i];
+        nearest = ids[(u16)i];
+        pair = unitFindPairing(context->unitId, id);
+        if (pair->flags[0] && pair->value < distance) {
+            unit = unitGetRecord(id);
+            onRail = unitStandsOnRail(context->unit, unit);
+            if (unit == target) {
+                current = 0xFF;
+                if (onRail) {
+                    current = nearest;
                 }
-                if (temp_v0_3 == sp34) {
-                    var_s7 = 0xFF;
-                    if (var_v0 != 0) {
-                        var_s7 = temp_s3_2;
-                    }
-                } else if (var_v0 != 0) {
-                    var_fp = 1;
-                    var_s6 = temp_s3_2;
-                    var_f22 = (*(f32 *)((u8 *)(temp_v0_2) + 8));
-                }
+            } else if (onRail) {
+                found = 1;
+                best = nearest;
+                distance = pair->value;
             }
-            var_s4 += 1;
-        } while ((u32) (var_s4 & 0xFFFF) < sp2E);
+        }
     }
-    if (var_fp != 0) {
-        (*(u16 *)((u8 *)((*(void **)((u8 *)(arg0) + 4))) + 0x1AA)) = var_s6;
+    if (found) {
+        context->player->linkedId = best;
     } else {
-        (*(u16 *)((u8 *)((*(void **)((u8 *)(arg0) + 4))) + 0x1AA)) = var_s7;
+        context->player->linkedId = current;
     }
     return -1;
 }

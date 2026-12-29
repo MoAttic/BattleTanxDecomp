@@ -45,7 +45,7 @@ void objectReleaseChild(ShotEffect *arg0, s32 *arg1) {
     *arg1 = 2;
 }
 
-s32 shotEffectSoundForKind(ShotEffect *object)
+inline s32 shotEffectSoundForKind(ShotEffect *object)
 {
     switch (object->kind) {
     case 0:
@@ -162,75 +162,28 @@ void objectReportPosition(ShotEffect *object, s32 arg1, s32 arg2, PositionReport
         report->z = object->position[2];
     }
 }
-#ifdef NON_MATCHING
+/** The heading that points along a ground offset, or 0 for no offset. */
+static inline s32 headingFromDelta(f32 dx, f32 dz) {
+    if (dx != 0.0f || dz != 0.0f) {
+        if (-dx < 0.0f) {
+            return -angleFromRadiansLookup(-dz / sqrtf(dx * dx + dz * dz));
+        }
+        return angleFromRadiansLookup(-dz / sqrtf(dx * dx + dz * dz));
+    }
+    return 0;
+}
+
+/** Detonate a mine once: free it and throw its debris away from the point that hit it. */
 void effectDetonateSpawnDebris(ShotEffect *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    f32 temp_f12;
-    f32 temp_f2;
-    f32 temp_f2_2;
-    f32 temp_f2_3;
-    f32 temp_f4;
-    f32 var_f0;
-    f32 var_f0_2;
-    s16 var_a0;
-    s32 var_a1;
-    s32 var_v0;
-    s32 var_v1;
-    u32 temp_v1;
+    PointZX *point = (PointZX *)arg2;
+    s32 heading;
 
     if (arg0->alternate == 0) {
         effectMoveToFreeList(arg0);
-        temp_f4 = (*(f32 *)((u8 *)(arg2) + 4)) - arg0->position[0];
-        var_v0 = 1;
-        temp_f12 = (*(f32 *)((u8 *)(arg2) + 0)) - arg0->position[2];
-        if (temp_f4 == 0.0f) {
-            var_v0 = 0;
-        }
-        var_v1 = 1;
-        if (temp_f12 == 0.0f) {
-            var_v1 = 0;
-        }
-        var_a1 = 0;
-        if ((var_v0 | var_v1) != 0) {
-            temp_f2 = temp_f4 * temp_f4;
-            if (-temp_f4 < 0.0f) {
-                temp_f2_2 = temp_f2 + (temp_f12 * temp_f12);
-                var_f0 = sqrtf(temp_f2_2);
-                if (var_f0 != var_f0) {
-                    var_f0 = sqrtf(temp_f2_2);
-                }
-                var_a1 = -angleFromRadiansLookup(-temp_f12 / var_f0);
-            } else {
-                temp_f2_3 = temp_f2 + (temp_f12 * temp_f12);
-                var_f0_2 = sqrtf(temp_f2_3);
-                if (var_f0_2 != var_f0_2) {
-                    var_f0_2 = sqrtf(temp_f2_3);
-                }
-                var_a1 = angleFromRadiansLookup(-temp_f12 / var_f0_2);
-            }
-        }
-        temp_v1 = arg0->kind;
-        if (temp_v1 != 1) {
-            if (temp_v1 != 0) {
-                var_a0 = 0;
-                if (temp_v1 != 2) {
-
-                } else {
-                    var_a0 = D_802D5A8E;
-                }
-            } else {
-                var_a0 = D_802D5A5A;
-            }
-        } else if (arg0->alternate != 0) {
-            var_a0 = D_802D5AC0;
-        } else {
-            var_a0 = D_802D5A76;
-        }
-        effectSpawnModelDebris(var_a0, arg0->position, 0, arg0->heading, 0, var_a1 & 0xFFFF, (s32) arg0->soundClass);
+        heading = headingFromDelta(point->x - arg0->position[0], point->z - arg0->position[2]);
+        effectSpawnModelDebris(shotEffectSoundForKind(arg0), arg0->position, 0, arg0->heading, 0, heading, arg0->soundClass);
     }
 }
-#else
-INCLUDE_ASM("span_1000", effectDetonateSpawnDebris);
-#endif
 #include "span_1000/code_8008f4ec.h"
 
 void effectDetonateObject(ShotEffect *object) {

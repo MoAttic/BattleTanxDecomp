@@ -333,51 +333,38 @@ void sceneDispatchViewZones(Scene *level)
 }
 
 #ifdef NON_MATCHING
-void sceneQueueQuadForVisibleViews(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5, s32 arg6) {
-    f32 temp_f0;
-    f32 temp_f2;
-    s32 temp_v0;
-    s32 var_a0;
-    s32 var_s0;
-    s32 var_s1;
-    s32 var_v0;
-    SceneCamera *temp_a2;
-    void *var_v1;
+/** Whether a ground point is inside the view distance of a camera. */
+static inline s32 viewReachesPoint(f32 px, f32 py, f32 x, f32 y) {
+    f32 dy = y - py;
+    f32 dx = x - px;
+    s32 inside = 0;
 
-    temp_v0 = gameModeGet();
-    var_s0 = 0;
-    if (temp_v0 > 0) {
-        var_s1 = 0x584;
-        do {
-            var_a0 = 0;
-            temp_a2 = arg0 + var_s1;
-            var_v1 = arg5;
-loop_3:
-            temp_f2 = temp_a2->x - ((PointZX *)var_v1)->x;
-            temp_f0 = temp_a2->z - ((PointZX *)var_v1)->z;
-            var_v0 = 0;
-            if (((temp_f2 * temp_f2) + (temp_f0 * temp_f0)) < (f32) D_801C9174) {
-                var_v0 = 1;
-            }
-            var_a0 += 1;
-            if (var_v0 != 0) {
-                if (sceneViewQuadIsCulled(arg5, arg6, temp_a2) == 0) {
-                    sceneAddModelPartDrawItem(arg0, arg1, arg2, 0, arg3, arg4, var_s0);
-                    var_s0 += 1;
-                } else {
-                    goto block_9;
+    if (dy * dy + dx * dx < (f32)D_801C9174) {
+        inside = 1;
+    }
+    return inside;
+}
+
+void sceneQueueQuadForVisibleViews(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5, s32 arg6) {
+    Scene *scene = (Scene *)arg0;
+    f32 (*corners)[2] = arg5;
+    s32 i = 0;
+    s32 count = gameModeGet();
+    SceneCamera *view;
+    s32 j;
+
+    while (i < count) {
+        j = 0;
+        view = &scene->views[i];
+        for (; j < 4; j++) {
+            if (viewReachesPoint(corners[j][0], corners[j][1], view->z, view->x)) {
+                if (sceneViewQuadIsCulled(corners, arg6, view) == 0) {
+                    sceneAddModelPartDrawItem(scene, arg1, arg2, 0, arg3, arg4, i);
                 }
-            } else {
-                var_v1 += 8;
-                if (var_a0 >= 4) {
-block_9:
-                    var_s0 += 1;
-                } else {
-                    goto loop_3;
-                }
+                break;
             }
-            var_s1 += 0x2C;
-        } while (var_s0 < temp_v0);
+        }
+        i++;
     }
 }
 #else

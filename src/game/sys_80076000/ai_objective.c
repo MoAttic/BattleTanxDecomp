@@ -60,79 +60,57 @@ s32 aiOpSetTimerRange(struct AiUnitContext *context) {
     ((PlayerRecord *)context->player)->timerRange[1] = first + gameSecondsToTicks(offset);
     return -1;
 }
-#ifdef NON_MATCHING
-s32 aiOpSpawnModeEffect(struct AiUnitContext *context, s32 action) {
-    f32 var_f20;
-    s32 temp_v1;
-    s32 var_v0;
-    u8 var_v0_2;
-    void *temp_a0;
-    void *temp_v0;
-    void *temp_v1_2;
-    void *temp_v1_3;
+/**
+ * Give a computer unit a special weapon or a shield by chance. The chance is a parameter or comes from the stage.
+ */
+void aiOpSpawnModeEffect(struct AiUnitContext *context, s32 action) {
+    f32 chance;
+    s32 level;
 
-    var_v0 = gameModeGet() < 2;
-    if (var_v0 != 0) {
-        temp_v1 = context->paramCount;
-        switch (temp_v1) {
+    if (gameModeGet() < 2) {
+        switch (context->paramCount) {
         case 0:
-            if (action != 3) {
-                if ((u32) action < 4U) {
-                    var_v0_2 = 0;
-                    if (action != 2) {
-
-                    } else {
-                        var_v0_2 = (*(u8 *)((u8 *)(gameGetCurrentState()) + 0x216));
-                    }
-                } else {
-                    var_v0_2 = 0;
-                    if (action == 8) {
-                        var_v0_2 = (*(u8 *)((u8 *)(gameGetCurrentState()) + 0x214));
-                    }
-                }
-            } else {
-                var_v0_2 = (*(u8 *)((u8 *)(gameGetCurrentState()) + 0x215));
+            switch ((u32)action) {
+            case 8:
+                level = gameGetCurrentState()->color[0];
+                break;
+            case 3:
+                level = gameGetCurrentState()->color[1];
+                break;
+            case 2:
+                level = gameGetCurrentState()->color[2];
+                break;
+            default:
+                level = 0;
+                break;
             }
-            var_f20 = (f32) var_v0_2 / D_800746E0;
+            chance = level / D_800746E0;
             break;
         case 1:
-            var_f20 = context->params[0];
+            chance = context->params[0];
             break;
         default:
-            var_f20 = 0.0f;
+            chance = 0.0f;
             break;
         }
-        var_v0 = 8;
-        if (randomFloatScaled(D_auto_800746E4) < var_f20) {
-            if (action != 8) {
-                temp_v1_2 = (void *)context->unit + (action * 2);
-                (*(u16 *)((u8 *)(temp_v1_2) + 0x480)) = (u16) ((*(u16 *)((u8 *)(temp_v1_2) + 0x480)) + 4);
-                temp_v0 = context->unit;
-                (*(s32 *)((u8 *)(temp_v0) + 0x474)) = action;
-                return (s32) temp_v0;
-            }
-            temp_v1_3 = context->unit;
-            var_v0 = (*(s32 *)((u8 *)(temp_v1_3) + 0x4FC));
-            if (var_v0 == 0) {
-                (*(s32 *)((u8 *)(context->unit) + 0x4FC)) = effectSpawnKind17((s32) (*(f32 *)((u8 *)(temp_v1_3) + 0x24)), (s32) (*(f32 *)((u8 *)(temp_v1_3) + 0x2C)), (*(u8 *)((u8 *)(temp_v1_3) + 4)), 0x64, (*(s32 *)((u8 *)(temp_v1_3) + 0x504)));
-                temp_a0 = context->unit;
-                var_v0 = (*(s32 *)((u8 *)(temp_a0) + 0x4FC));
-                if (var_v0 != 0) {
-                    var_v0 = (*(s32 *)((u8 *)(var_v0) + 4));
-                    (*(s32 *)((u8 *)(temp_a0) + 0x500)) = var_v0;
+        if (randomFloatScaled(D_auto_800746E4) < chance) {
+            switch (action) {
+            default:
+                context->unit->ammo[action] += 4;
+                context->unit->specialWeapon = action;
+                break;
+            case 8:
+                if (context->unit->shield == 0) {
+                    context->unit->shield = effectSpawnKind17(context->unit->position[0], context->unit->position[2], context->unit->player, 100, context->unit->effect);
+                    if (context->unit->shield) {
+                        context->unit->shieldSerial = ((EffectHeader *)context->unit->shield)->serial;
+                    }
                 }
+                break;
             }
-
-            return var_v0;
         }
-
-        return var_v0;
     }
-    return var_v0;
 }
-#else
-INCLUDE_ASM("span_1000", aiOpSpawnModeEffect);
-#endif
 #include "game/sys_80076000.h"
 
 s32 aiOpUnitCall99D90(struct AiUnitContext *arg0) {
