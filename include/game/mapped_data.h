@@ -274,18 +274,6 @@ extern u8 D_auto_B04B4B00;
 
 extern void (*D_auto_802C393C)(u32 kind, s32, s32, s32, s32);
 
-extern char D_80073DBC[];
-extern char D_80073DD0[];
-extern char D_80073DE4[];
-extern char D_80073E00[];
-extern char D_80073E20[];
-extern char D_80073E3C[];
-extern char D_80073E50[];
-extern char D_80073E68[];
-extern char D_80073E84[];
-extern char D_80073EA0[];
-extern char D_80073EBC[];
-extern char D_80073ED4[];
 extern f32 D_80074BF4;
 extern f32 D_8007504C;
 extern f32 D_80075050;

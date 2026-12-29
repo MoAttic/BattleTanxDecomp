@@ -163,8 +163,6 @@ omit = ["-O2"]
 
 [file."src/game/sys_80076000/save_screen.c"]
 
-[file."src/game/sys_80076000/hud_level_results.c"]
-
 [file."src/game/sys_80076000/path_tree.c"]
 
 [file."src/game/sys_80076000/vector_distance.c"]

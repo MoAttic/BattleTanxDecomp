@@ -3,7 +3,6 @@
 
 #include <ultra64.h>
 
-extern char D_80073C80[];
 extern f32 D_80074044;
 extern f32 D_8007411C;
 extern s32 D_80073F50;

@@ -475,7 +475,6 @@ extern s32 D_80135DB4;
 void textDrawString(int * arg0, void * arg1);
 #include "shared/bt_gfx.h"
 extern Gfx *D_8037A174;
-extern s32 D_80073DB0;
 
 s32 meshTrianglesForCell(s32);
 struct MeshCorner;
@@ -485,25 +484,15 @@ extern s16 D_80135838;
 extern s32 D_8013583C;
 extern struct PolygonPoint D_80328450;
 
-extern s32 D_80073D08;
 
-extern s32 D_80073CF8;
 
-extern s32 D_80073CEC;
 
-extern s32 D_80073CDC;
 
-extern s32 D_80073CC8;
 
-extern s32 D_80073CBC;
 
-extern s32 D_80073CA8;
 
-extern s32 D_80073C9C;
 
-extern s32 D_80073C94;
 
-extern s32 D_80073C8C;
 
 extern s32 D_801499F0;
 
@@ -782,7 +771,6 @@ u16 meshPreviousCorner(u16 index);
 
 void soundPlayForKind(u32 kind);
 
-extern char D_80073D9C[];
 void menuDrawNumber(s32 value);
 void menuDrawLabel800D3CD4(void);
 

@@ -5,6 +5,610 @@
 #include "game/mapped_data.h"
 #include "game/cart_boot.h"
 #include "include_asm.h"
+#include <ultra64.h>
+#include "game/score_display.h"
+#include "shared/bt_menu_render.h"
+#include "shared/bt_records.h"
+#include "shared/bt_externs.h"
+#include "shared/bt_menu_render.h"
+#include "shared/bt_menu_render.h"
+#include "shared/bt_gfx.h"
+
+/**
+ * Draw the frame of the results screen, and the password for the next level.
+ * @param showCode whether to show the password
+ * @param level the level for it
+ * @param tanks the tanks for it
+ * @param score the score for it
+ * @param mode the mode for it
+ */
+static inline void menuDrawResultsHeader(s32 showCode, s32 level, s32 tanks, s32 score, s32 mode) {
+    char value[16];
+    char line[32];
+
+    textSetColor(250, 30, 30, 255);
+    hudDrawStatusPanelTitled(28, 23, 1, 1);
+    hudDrawStatusPanelDetails();
+    value803B75ACSet(8);
+    textSetColor(255, 0, 0, 255);
+    gfxSetTextRenderState(&D_8037A174);
+    textSetColor(255, 255, 255, 255);
+    tableSelectIndex(4);
+    if (showCode) {
+        passwordFormatForLevel(level, tanks, score, mode, D_80134E64, value);
+        formatString(line, "Code: %s", value);
+        textSetPosition(0, 190);
+        textDrawStringCentered(&D_8037A174, line, 0, 320);
+    }
+}
+
+/**
+ * Draw the label of the score.
+ */
+inline void menuDrawLabel800D153C(void) {
+    textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFFU);
+    textSetPosition(0x2E, 0x3A);
+    textDrawString(&D_8037A174, "SCORE:");
+}
+
+
+/**
+ * Draw the label of the kills.
+ */
+inline void menuDrawLabel800D158C(void) {
+    textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFFU);
+    textSetPosition(0x2E, 0x46);
+    textDrawString(&D_8037A174, "KILLS:");
+}
+
+
+/**
+ * Draw the label of the par time.
+ */
+inline void menuDrawLabel800D15DC(void) {
+    textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFFU);
+    textSetPosition(0x2E, 0x52);
+    textDrawString(&D_8037A174, "PAR TIME:");
+}
+
+
+/**
+ * Draw the line above the tanks the player starts with.
+ */
+inline void menuDrawLabel800D162C(void) {
+    textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFFU);
+    textSetPosition(0x2E, 0x6A);
+    textDrawString(&D_8037A174, "YOUR STARTING ARMY:");
+}
+
+
+/**
+ * Draw the line above the tanks the player has.
+ */
+inline void menuDrawLabel800D167C(void) {
+    textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFFU);
+    textSetPosition(0x2E, 0x6A);
+    textDrawString(&D_8037A174, "YOUR ARMY:");
+}
+
+
+/**
+ * Draw the line above the bonus tanks.
+ */
+inline void menuDrawLabel800D16CC(void) {
+    textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFFU);
+    textSetPosition(0x2E, 0x6A);
+    textDrawString(&D_8037A174, "BONUS TANKS WON:");
+}
+
+
+/**
+ * Say that there are no bonus tanks.
+ */
+inline void menuDrawLabel800D171C(void) {
+    textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFFU);
+    textSetPosition(0x2E, 0x6A);
+    textDrawString(&D_8037A174, "NO BONUS TANKS");
+}
+
+/**
+ * Draw the number of tanks.
+ * @param value the number
+ */
+inline void menuDrawValueWhite6A(s32 value) {
+    textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+    textSetPosition(0x10C, 0x6A);
+    textDrawNumberDigits(&D_8037A174, value);
+}
+
+/**
+ * Draw the line above the lost tanks.
+ */
+inline void menuDrawLabel800D17D4(void) {
+    textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFFU);
+    textSetPosition(0x2E, 0x6A);
+    textDrawString(&D_8037A174, "TANKS LOST:");
+}
+
+
+/**
+ * Say that no tank was lost.
+ */
+inline void menuDrawLabel800D1824(void) {
+    textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFFU);
+    textSetPosition(0x2E, 0x6A);
+    textDrawString(&D_8037A174, "NO TANKS LOST");
+}
+
+
+/**
+ * Draw the label of the time the player took.
+ */
+inline void menuDrawLabel800D1874(void) {
+    textSetColor(0xFFU, 0xFFU, 0xFFU, 0xFFU);
+    textSetPosition(0x2E, 0x5E);
+    textDrawString(&D_8037A174, "YOUR TIME:");
+}
+
+/**
+ * Draw a line of text in green.
+ * @param arg0 the row
+ * @param arg1 the text
+ */
+inline void menuDrawRowLabel(s32 arg0, void *arg1) {
+    textSetColor(0, 0xFF, 0, 0xFF);
+    textSetPosition(0x2E, (arg0 * 0xC) + 0x3A);
+    textDrawString(&D_8037A174, arg1);
+}
+
+/**
+ * Draw the score.
+ * @param value the score
+ */
+inline void menuDrawValueYellow3A(s32 value) {
+    textSetColor(0xFF, 0xFF, 0, 0xFF);
+    textSetPosition(0x10C, 0x3A);
+    textDrawNumberDigits(&D_8037A174, value);
+}
+
+
+
+/**
+ * Draw the kills.
+ * @param value the kills
+ */
+inline void menuDrawValueWhite46(s32 value) {
+    textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+    textSetPosition(0x10C, 0x46);
+    textDrawNumberDigits(&D_8037A174, value);
+}
+
+/**
+ * Draw the par time as minutes and seconds.
+ * @param ticks the time
+ */
+inline void menuDrawTimeLineA(s32 ticks) {
+    char secondsText[8];
+    char text[0x10];
+    s32 seconds;
+    s32 minutes;
+    seconds = ticks / 30;
+    minutes = seconds / 60;
+    formatString(secondsText, "%d", seconds % 60 + 100);
+    formatString(text, "%2d:%s", minutes, secondsText + 1);
+    textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+    textSetPosition(0xEC, 0x52);
+    textDrawDigitAware(&D_8037A174, text);
+}
+
+/**
+ * Draw the time the player took as minutes and seconds.
+ * @param ticks the time
+ */
+inline void menuDrawTimeLineB(s32 ticks) {
+    char secondsText[8];
+    char text[0x10];
+    s32 seconds;
+    s32 minutes;
+    seconds = ticks / 30;
+    minutes = seconds / 60;
+    formatString(secondsText, "%d", seconds % 60 + 100);
+    formatString(text, "%2d:%s", minutes, secondsText + 1);
+    textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+    textSetPosition(0xEC, 0x5E);
+    textDrawDigitAware(&D_8037A174, text);
+}
+
+
+/* The marks of the results screen: their picture, with its 16 colors in the 0x20 bytes in front of it. */
+#define HUD_PICTURE ((u32)D_8037ADCC - 0x34 + D_8037ADCC[0])
+
+/**
+ * Draw a row of marks on the results screen, three in a line.
+ * @param count how many |
+ */
+void hudSetupResultsRenderState(s32 count) {
+    s32 i;
+
+    if (count != 0) {
+        gDPSetCombineMode(D_8037A174++, G_CC_MODULATEIA_PRIM, G_CC_MODULATEIA_PRIM);
+        gDPSetTextureLUT(D_8037A174++, G_TT_RGBA16);
+        gDPSetRenderMode(D_8037A174++, G_RM_XLU_SURF, G_RM_XLU_SURF2);
+        gDPSetPrimColor(D_8037A174++, 1, 1, 255, 255, 255, 255);
+        gDPLoadTextureBlock_4b(D_8037A174++, HUD_PICTURE, G_IM_FMT_CI, 64, 32, 0, G_TX_NOMIRROR | G_TX_CLAMP, G_TX_NOMIRROR | G_TX_WRAP,
+                               G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+        gDPLoadTLUT_pal16(D_8037A174++, 0, HUD_PICTURE - 0x20);
+        for (i = 0; i < count; i++) {
+            s32 column = i % 3;
+            s32 row = i / 3;
+            s32 along = column * 75;
+            s32 left = row * 3 + 46;
+            s32 y = row * 2 + 120;
+            s32 x = along + left;
+
+            gSPTextureRectangle(D_8037A174++, x << 2, y << 2, (x + 50) << 2, (y + 17) << 2, 0, 0, 0, 0x400, 0x400);
+        }
+    }
+}
+
+void soundPlayForKind(u32 kind) {
+    switch (kind) {
+    case 0:
+        soundPlayEffectSlot(0x26, 0);
+        break;
+    case 1:
+        soundPlayEffectSlot(0x1C, 0);
+        break;
+    case 2:
+        soundPlayEffectSlot(1, 0);
+        break;
+    case 3:
+        soundPlayEffectSlot(3, 0);
+        break;
+    case 4:
+        soundPlayEffectSlot(0xD, 0);
+        break;
+    }
+}
+
+static inline s32 rowSection(s32 row, s32 first, s32 header, s32 base, s32 *isFirst, s32 *offset, s32 section) {
+    *isFirst = row == first;
+    *offset = row - header - base;
+    return section;
+}
+s32 rowSectionForIndex(s32 row, s32 count1, s32 count2, s32 count3, s32 count4, s32 *isFirst, s32 *offset) {
+    s32 base6;
+    s32 base7;
+    s32 base8;
+    s32 base9;
+    s32 end5;
+    s32 end6;
+    s32 end7;
+    s32 end8;
+    s32 size;
+    if (row < 10) {
+        return rowSection(row, 0, 0, 0, isFirst, offset, 0);
+    }
+    if (row < 40) {
+        return rowSection(row, 10, 10, 0, isFirst, offset, 1);
+    }
+    if (row < 70) {
+        return rowSection(row, 40, 40, 0, isFirst, offset, 2);
+    }
+    if (row < 100) {
+        return rowSection(row, 70, 70, 0, isFirst, offset, 3);
+    }
+    if (row < 130) {
+        return rowSection(row, 100, 100, 0, isFirst, offset, 4);
+    }
+    base6 = count3 / 200 * 2;
+    end5 = base6 + 145;
+    if (row < end5) {
+        return rowSection(row, 130, 130, 0, isFirst, offset, 5);
+    }
+    size = count1 * 6 + 145;
+    base7 = base6 + size;
+    end6 = base7 + 15;
+    if (row < end6) {
+        return rowSection(row, end5, 145, base6, isFirst, offset, 6);
+    }
+    size = count2 * 40 + 15;
+    base8 = base7 + size;
+    end7 = base8 + 30;
+    if (row < end7) {
+        return rowSection(row, end6, 15, base7, isFirst, offset, 7);
+    }
+    size = count4 * 40 + 30;
+    base9 = base8 + size;
+    end8 = base9 + 30;
+    if (row < end8) {
+        return rowSection(row, end7, 30, base8, isFirst, offset, 8);
+    }
+    return rowSection(row, end8, 30, base9, isFirst, offset, 9);
+}
+
+
+/**
+ * Draw the results of a level, one part after the other: the score, the kills, both times, the time bonus and the
+ * tanks.
+ * @param tick how long it runs
+ * @param score the score
+ * @param kills the kills
+ * @param time the time the player took
+ * @param parTime the par time
+ * @param timeBonus the points for the time left
+ * @param startTanks the tanks the player starts with
+ * @param bonusTanks the bonus tanks
+ * @param lostTanks the lost tanks
+ * @param showCode whether to show the password
+ * @param level the level for it
+ * @param mode the mode for it
+ */
+void hudDrawLevelResults(s32 tick, s32 score, s32 kills, s32 time, s32 parTime, s32 timeBonus, s32 startTanks, s32 bonusTanks,
+                         s32 lostTanks, s32 showCode, s32 level, s32 mode) {
+    s32 exact;
+    s32 offset;
+    s32 section;
+    s32 count;
+
+    section = rowSectionForIndex(tick, startTanks, bonusTanks, timeBonus, lostTanks, &exact, &offset);
+    menuDrawResultsHeader(showCode, level, startTanks + bonusTanks - 1, score + timeBonus, mode);
+    switch (section) {
+    case 0:
+        break;
+    case 1:
+        if (exact) {
+            soundPlayEffectSlot(38, 0);
+        }
+        menuDrawLabel800D153C();
+        if (offset >= 16) {
+            menuDrawValueYellow3A(score);
+        }
+        break;
+    case 2:
+        if (exact) {
+            soundPlayEffectSlot(38, 0);
+        }
+        menuDrawValueYellow3A(score);
+        menuDrawLabel800D153C();
+        menuDrawLabel800D158C();
+        if (offset >= 16) {
+            menuDrawValueWhite46(kills);
+        }
+        break;
+    case 3:
+        if (exact) {
+            soundPlayEffectSlot(38, 0);
+        }
+        menuDrawValueYellow3A(score);
+        menuDrawLabel800D153C();
+        menuDrawValueWhite46(kills);
+        menuDrawLabel800D158C();
+        menuDrawLabel800D15DC();
+        if (offset >= 16) {
+            menuDrawTimeLineA(parTime);
+        }
+        break;
+    case 4:
+        if (exact) {
+            soundPlayEffectSlot(38, 0);
+        }
+        menuDrawValueYellow3A(score);
+        menuDrawLabel800D153C();
+        menuDrawValueWhite46(kills);
+        menuDrawLabel800D158C();
+        menuDrawTimeLineA(parTime);
+        menuDrawLabel800D15DC();
+        menuDrawLabel800D1874();
+        if (offset >= 16) {
+            menuDrawTimeLineB(time);
+        }
+        break;
+    case 5: {
+        char text[32];
+        s32 shown;
+
+        shown = score + offset / 2 * 200;
+        if (shown > score + timeBonus) {
+            shown = score + timeBonus;
+        } else if (offset && !(offset & 1)) {
+            soundPlayEffectSlot(28, 0);
+        }
+        menuDrawValueYellow3A(shown);
+        menuDrawLabel800D153C();
+        menuDrawValueWhite46(kills);
+        menuDrawLabel800D158C();
+        menuDrawTimeLineA(parTime);
+        menuDrawLabel800D15DC();
+        menuDrawTimeLineB(time);
+        menuDrawLabel800D1874();
+        formatString(text, "TIME BONUS: %d", timeBonus - (shown - score));
+        menuDrawRowLabel(5, text);
+        break;
+    }
+    case 6:
+        menuDrawValueYellow3A(score + timeBonus);
+        menuDrawLabel800D153C();
+        menuDrawValueWhite46(kills);
+        menuDrawLabel800D158C();
+        menuDrawTimeLineA(parTime);
+        menuDrawLabel800D15DC();
+        menuDrawTimeLineB(time);
+        menuDrawLabel800D1874();
+        menuDrawLabel800D162C();
+        menuDrawValueWhite6A(startTanks);
+        count = offset / 6;
+        if (count > startTanks) {
+            count = startTanks;
+        } else if (offset && offset == count * 6) {
+            soundPlayEffectSlot(1, 0);
+        }
+        hudSetupResultsRenderState(count);
+        break;
+    case 7:
+        menuDrawValueYellow3A(score + timeBonus);
+        menuDrawLabel800D153C();
+        menuDrawValueWhite46(kills);
+        menuDrawLabel800D158C();
+        menuDrawTimeLineA(parTime);
+        menuDrawLabel800D15DC();
+        menuDrawTimeLineB(time);
+        menuDrawLabel800D1874();
+        if (bonusTanks) {
+            menuDrawLabel800D16CC();
+            menuDrawValueWhite6A(bonusTanks);
+        } else {
+            menuDrawLabel800D171C();
+        }
+        count = offset / 40;
+        if (count > bonusTanks) {
+            count = bonusTanks;
+        } else if (offset && offset == count * 40) {
+            soundPlayEffectSlot(3, 0);
+        }
+        hudSetupResultsRenderState(startTanks + count);
+        break;
+    case 8:
+        menuDrawValueYellow3A(score + timeBonus);
+        menuDrawLabel800D153C();
+        menuDrawValueWhite46(kills);
+        menuDrawLabel800D158C();
+        menuDrawTimeLineA(parTime);
+        menuDrawLabel800D15DC();
+        menuDrawTimeLineB(time);
+        menuDrawLabel800D1874();
+        if (lostTanks) {
+            menuDrawLabel800D17D4();
+            menuDrawValueWhite6A(lostTanks);
+        } else {
+            menuDrawLabel800D1824();
+        }
+        count = offset / 40;
+        if (count > lostTanks) {
+            count = lostTanks;
+        } else if (offset && offset == count * 40) {
+            soundPlayEffectSlot(13, 0);
+        }
+        hudSetupResultsRenderState(startTanks + bonusTanks - count);
+        break;
+    case 9:
+        menuDrawValueYellow3A(score + timeBonus);
+        menuDrawLabel800D153C();
+        menuDrawValueWhite46(kills);
+        menuDrawLabel800D158C();
+        menuDrawTimeLineA(parTime);
+        menuDrawLabel800D15DC();
+        menuDrawTimeLineB(time);
+        menuDrawLabel800D1874();
+        menuDrawLabel800D167C();
+        count = startTanks + bonusTanks;
+        count -= lostTanks;
+        menuDrawValueWhite6A(count);
+        hudSetupResultsRenderState(count);
+        break;
+    }
+}
+
+void menuDrawLevelCounter(s32 level, s32 value)
+{
+    char buffer[64];
+
+    textSetColor(0xFA, 0x1E, 0x1E, 0xFF);
+    gfxSetTextRenderState(&D_8037A174);
+    tableSelectIndex(2);
+    formatString(buffer, "WAVE %d DESTROYED", value);
+    textSetPosition(0x49, 0x50);
+    textDrawStringCentered(&D_8037A174, buffer, 0, 0x140);
+    textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+    if (level >= 0x2E) {
+        textSetPosition(0x2E, 0x6E);
+        textDrawStringCentered(&D_8037A174, "KEEP GOING", 0, 0x140);
+    }
+}
+
+/**
+ * Set the ticks at which the parts of the bonus tally begin.
+ * @param arg0 the tanks the player started with
+ * @param arg1 the bonus tanks
+ */
+inline void menuSetListBounds(s32 arg0, s32 arg1) {
+    s32 temp_v1;
+
+    temp_v1 = D_80134FD4 + (arg0 * 6) + 0xF;
+    D_80134FD8 = temp_v1;
+    D_80134FDC = temp_v1 + (arg1 * 0x28) + 0x1E;
+}
+
+/**
+ * Find the part of the tally that runs.
+ * @param value the tick
+ * @param arg1 not read
+ * @param arg2 not read
+ * @param exact receives whether the part begins at this tick
+ * @param offset receives how far into it the tick is
+ * @return the number of the part, 8 past the last one
+ */
+inline s32 rangeTableFind(s32 value, s32 arg1, s32 arg2, s32 *exact, s32 *offset) {
+    s32 i;
+    for (i = 0; i < 8; i++) {
+        if (value < D_80134FC0[i]) {
+            *exact = value == D_80134FC0[i - 1];
+            *offset = value - D_80134FC0[i - 1];
+            return i;
+        }
+    }
+    return 8;
+}
+
+/**
+ * Draw the title of the tally and the password for the next level.
+ * @param arg0 the level
+ * @param arg1 the tanks the player keeps
+ * @param arg2 the time
+ * @param arg3 the mode
+ */
+inline void menuDrawTitledValue(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+{
+    char title[32];
+    char value[16];
+    char line[32];
+
+    textSetColor(0xFA, 0x1E, 0x1E, 0xFF);
+    hudDrawStatusPanelTitled(0x1C, 0x17, 0, 1);
+    hudDrawStatusPanelDetails();
+    textSetColor(0xFF, 0, 0, 0xFF);
+    gfxSetTextRenderState(&D_8037A174);
+    tableSelectIndex(2);
+    formatString(title, "ROUND OVER");
+    textSetPosition(0x49, 0x1E);
+    textDrawStringCentered(&D_8037A174, title, 0, 0x140);
+    textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
+    tableSelectIndex(4);
+    passwordFormatForLevel(arg0, arg1, arg2, arg3, D_80134E64, value);
+    formatString(line, "Code: %s", value);
+    textSetPosition(0, 0xBE);
+    textDrawStringCentered(&D_8037A174, line, 0, 0x140);
+}
+/**
+ * Draw the wave the player got killed in.
+ * @param value the wave
+ */
+inline void menuDrawNumber(s32 value)
+{
+    char text[32];
+    formatString(text, "KILLED IN WAVE %d", value);
+    textSetPosition(0, 0x3E);
+    textDrawStringCentered(&D_8037A174, text, 0, 0x140);
+}
+
+
+/**
+ * Draw the heading of the rank.
+ */
+inline void menuDrawLabel800D3CD4(void) {
+    textSetPosition(0x2E, 0x56);
+    textDrawString(&D_8037A174, "YOUR RANK:");
+}
 
 INCLUDE_DATA("span_1000", D_800D9074);
 
@@ -17,61 +621,88 @@ void menuDrawKindText(s32 kind) {
     char buffer[32];
 
     switch (kind) {
-    case 0: formatString(buffer, D_80073DBC); break;
-    case 1: formatString(buffer, D_80073DD0); break;
-    case 2: formatString(buffer, D_80073DE4); break;
-    case 3: formatString(buffer, D_80073E00); break;
-    case 4: formatString(buffer, D_80073E20); break;
-    case 5: formatString(buffer, D_80073E3C); break;
-    case 6: formatString(buffer, D_80073E50); break;
-    case 7: formatString(buffer, D_80073E68); break;
-    case 8: formatString(buffer, D_80073E84); break;
-    case 9: formatString(buffer, D_80073EA0); break;
+    case 0: formatString(buffer, "YOUR RANK: WEASEL"); break;
+    case 1: formatString(buffer, "YOUR RANK: NEWBIE"); break;
+    case 2: formatString(buffer, "YOUR RANK: ARMORED AMATEUR"); break;
+    case 3: formatString(buffer, "YOUR RANK: CAPTAIN COMPETENT"); break;
+    case 4: formatString(buffer, "YOUR RANK: BATTLE ASSASSIN"); break;
+    case 5: formatString(buffer, "YOUR RANK: CRUSHER"); break;
+    case 6: formatString(buffer, "YOUR RANK: DEVASTATOR"); break;
+    case 7: formatString(buffer, "YOUR RANK: WIZARD OF WAR"); break;
+    case 8: formatString(buffer, "YOUR RANK: NATURAL DISASTER"); break;
+    case 9: formatString(buffer, "YOUR RANK: ARMORED ADMIRAL"); break;
     case 10:
     case 11:
     case 12:
     case 13:
-        formatString(buffer, D_80073EBC);
+        formatString(buffer, "YOUR RANK: BATTLELORD");
         break;
     default:
-        formatString(buffer, D_80073ED4);
+        formatString(buffer, "YOU ARE TOO GOOD TO BE RANKED");
         break;
     }
     textSetPosition(0x2E, 0x56);
     textDrawString((s32 *)&D_8037A174, buffer);
 }
 
-#ifdef NON_MATCHING
+/**
+ * Draw the line above the row of tanks.
+ * @param text the line
+ */
+static inline void menuDrawArmyLabel(void *text) {
+    textSetColor(255, 255, 255, 255);
+    textSetPosition(46, 106);
+    textDrawString(&D_8037A174, text);
+}
+
+/**
+ * Draw the tally after a game over: the wave, the rank of the player, the tanks they started with and the bonus
+ * tanks, one after the other.
+ * @param tick how long it runs
+ * @param kind the wave
+ * @param points the tanks they started with
+ * @param bonus the bonus tanks
+ * @param level the level for the password
+ * @param time the time for it
+ * @param mode the mode for it
+ */
 void hudDrawBonusTally(s32 tick, s32 kind, s32 points, s32 bonus, s32 level, s32 time, s32 mode) {
-    s32 exact, offset, phase, count;
-    s32 *message;
+    s32 exact;
+    s32 offset;
+    s32 phase;
+    s32 count;
 
     if (tick == 0) {
         menuSetListBounds(points, bonus);
     }
     phase = rangeTableFind(tick, points, bonus, &exact, &offset);
     menuDrawTitledValue(level, points + bonus - 1, time, mode);
-    if (phase < 2) {
-        return;
-    }
-    if (phase <= 3) {
+    switch (phase) {
+    case 1:
+        break;
+    case 2:
         if (exact) {
-            soundPlayEffectSlot(0x26, 0);
+            soundPlayEffectSlot(38, 0);
         }
         menuDrawNumber(kind);
-        if (phase == 3) {
-            menuDrawLabel800D3CD4();
+        break;
+    case 3:
+        if (exact) {
+            soundPlayEffectSlot(38, 0);
         }
-        return;
-    }
-    if (phase == 5 || phase == 6) {
-        textSetColor(255, 255, 255, 255);
-        textSetPosition(46, 106);
-        textDrawString((s32 *)&D_8037A174, &D_80073CA8);
-    }
-    menuDrawNumber(kind);
-    menuDrawKindText(kind);
-    if (phase == 6) {
+        menuDrawNumber(kind);
+        menuDrawLabel800D3CD4();
+        break;
+    case 5:
+        menuDrawArmyLabel("YOUR STARTING ARMY:");
+    case 4:
+        menuDrawNumber(kind);
+        menuDrawKindText(kind);
+        break;
+    case 6:
+        menuDrawArmyLabel("YOUR STARTING ARMY:");
+        menuDrawNumber(kind);
+        menuDrawKindText(kind);
         count = offset / 6;
         if (count > points) {
             count = points;
@@ -79,26 +710,31 @@ void hudDrawBonusTally(s32 tick, s32 kind, s32 points, s32 bonus, s32 level, s32
             soundPlayEffectSlot(1, 0);
         }
         hudSetupResultsRenderState(count);
-    } else if (phase >= 7) {
-        message = phase == 8 ? &D_80073CBC : (bonus ? &D_80073CC8 : &D_80073CDC);
-        textSetColor(255, 255, 255, 255);
-        textSetPosition(46, 106);
-        textDrawString((s32 *)&D_8037A174, message);
-        count = bonus;
-        if (phase == 7) {
-            count = offset / 40;
-            if (count > bonus) {
-                count = bonus;
-            } else if (offset && offset == count * 40) {
-                soundPlayEffectSlot(3, 0);
-            }
+        break;
+    case 7:
+        menuDrawNumber(kind);
+        menuDrawKindText(kind);
+        if (bonus) {
+            menuDrawArmyLabel("BONUS TANKS WON:");
+        } else {
+            menuDrawArmyLabel("NO BONUS TANKS");
+        }
+        count = offset / 40;
+        if (count > bonus) {
+            count = bonus;
+        } else if (offset && offset == count * 40) {
+            soundPlayEffectSlot(3, 0);
         }
         hudSetupResultsRenderState(points + count);
+        break;
+    case 8:
+        menuDrawNumber(kind);
+        menuDrawKindText(kind);
+        menuDrawArmyLabel("YOUR ARMY:");
+        hudSetupResultsRenderState(points + bonus);
+        break;
     }
 }
-#else
-INCLUDE_ASM("span_1000", hudDrawBonusTally);
-#endif
 INCLUDE_ASM("span_1000", func_800D4408);
 
 #include "shared/bt_span_1000_code_80094704.h"

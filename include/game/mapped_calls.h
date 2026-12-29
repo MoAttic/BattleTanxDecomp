@@ -140,7 +140,6 @@ s32 playerSelectHandleInput(void);
 s32 indexScreenDraw(f32 unused);
 s32 historyQueuePush(struct U16HistoryQueue *queue, u16 value);
 u16 meshPathHistoryRebuild();
-s32 meshPathStepCell();
 f32 vec2Length(f32 *offset);
 void searchResultReset();
 void targetSelectUnitWithPoint(struct TargetSelection *arg0, s16 arg1, s16 arg2);

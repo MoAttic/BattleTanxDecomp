@@ -11,5 +11,6 @@ struct InlineBuffer *historyInitBuffer(struct InlineBuffer *buffer);
 s32 historyAt(U16HistoryQueue *ring, u16 index);
 u16 historyPeekLast(U16HistoryQueue *queue);
 void historyCheckBlocked(U16HistoryQueue *queue);
+s32 meshPathStepCell(U16HistoryQueue *queue, struct PolygonPoint *from, struct PolygonPoint *to, u8 stopBlocked, s32 known);
 
 #endif

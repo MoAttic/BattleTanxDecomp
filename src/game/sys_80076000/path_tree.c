@@ -191,7 +191,13 @@ u16 historyQueuePop(U16HistoryQueue *queue) {
 }
 
 
-s32 meshPointInCell(struct PolygonPoint *point, u16 id) {
+/**
+ * Whether a point lies in a cell of the mesh.
+ * @param point the point
+ * @param id the cell
+ * @return 1 when it does
+ */
+inline s32 meshPointInCell(struct PolygonPoint *point, u16 id) {
     struct Triangle { MeshCorner corners[3]; } *cell = (struct Triangle *)meshTrianglesForCell(id);
     struct PolygonPoint *vertices;
     s32 outside = 0;
@@ -228,175 +234,86 @@ u16 meshPathHistoryRebuild(U16HistoryQueue *queue, struct PolygonPoint *point) {
 
 s32 meshCornerNeighbor(u16);
 
-#ifdef NON_MATCHING
-s32 meshPathStepCell(void *arg0, struct PolygonPoint *arg1, struct PolygonPoint *arg2, s32 arg3, s32 arg4) {
-    s32 sp10[3];
-    struct PolygonPoint *sp20;
-    struct PolygonPoint *sp24;
-    u8 sp2F[7];
-    u16 sp36;
-    s16 var_s0_4;
-    s16 var_s5;
-    s32 temp_s0_2;
-    s32 temp_s0_3;
-    s32 temp_s0_4;
-    s32 temp_s1;
-    s32 temp_s3;
-    s32 temp_s4;
-    s32 temp_v0_2;
-    s32 temp_v0_4;
-    s32 temp_v0_5;
-    s32 temp_v1_3;
-    s32 var_a0;
-    s32 var_s0;
-    s32 var_s0_2;
-    s32 var_s0_3;
-    s32 var_s1_2;
-    s32 var_s1_3;
-    s32 var_s3;
-    s32 var_s4;
-    s32 var_s5_2;
-    struct PolygonPoint *temp_v0_3;
-    u16 temp_a0_2;
-    u16 temp_s0;
-    u16 temp_v0;
-    u16 temp_v1_2;
-    u16 var_a0_3;
-    u16 var_v1;
-    u16 var_v1_2;
-    u32 temp_a0;
-    u32 temp_v1;
-    u32 var_a0_2;
-    u32 var_s1;
-    u8 temp_v0_6;
+/**
+ * Walk through the mesh in a straight line, and put each edge it crosses on a path.
+ * @param queue the path
+ * @param from where the walk starts
+ * @param to where it goes
+ * @param stopBlocked whether to stop in front of a blocked cell
+ * @param known whether the path is known to end in the cell of the start
+ * @return the cell of the goal, or 0 when the walk did not get there
+ */
+s32 meshPathStepCell(U16HistoryQueue *queue, struct PolygonPoint *from, struct PolygonPoint *to, u8 stopBlocked, s32 known) {
+    s32 sides[3];
+    struct PolygonPoint *start;
+    struct PolygonPoint *end;
+    MeshCell *corners;
+    u16 result = 0;
+    u16 cell;
+    u16 edge;
+    u16 next;
+    u16 corner;
+    u16 steps;
+    u16 i;
+    s32 blocked;
+    u8 enabled;
 
-    sp36 = 0;
-    temp_v0 = (*(u16 *)((u8 *)(arg0) + 8));
-    temp_v1 = temp_v0 & 0xFFFF;
-    sp2F[0] = arg3;
-    if (temp_v1 == 0) {
-        var_v1 = 0;
-    } else {
-        temp_a0 = (temp_v0 - 1) & 0xFFFF;
-        var_v1 = 0;
-        if (temp_a0 < temp_v1) {
-            var_v1 = *(u16 *)((((s32) ((*(u16 *)((u8 *)(arg0) + 4)) + temp_a0) % (s32) (*(u16 *)((u8 *)(arg0) + 0xC))) * 2) + (*(s32 *)((u8 *)(arg0) + 0)));
+    cell = historyPeekLast(queue) / 3;
+    if (!known && !meshPointInCell(from, cell)) {
+        cell = meshPathHistoryRebuild(queue, from);
+        historyTruncate(queue, 0);
+    }
+    corners = (MeshCell *)meshTrianglesForCell(cell);
+    for (i = 0; i < 3; i++) {
+        sides[i] = polygonCrossIsNegative(from, meshVertexById(corners->corners[i].vertex), to);
+    }
+    edge = 0;
+    for (i = 0; i < 3; i++) {
+        next = (i + 1) % 3;
+        if (sides[i] && !sides[next]) {
+            edge = i + cell * 3;
         }
     }
-    var_s5 = var_v1 / 3;
-    if (arg4 == 0) {
-        temp_v0_2 = meshTrianglesForCell(var_s5 & 0xFFFF);
-        var_s3 = 0;
-        if (temp_v0_2 == 0) {
-            var_s1 = 0;
+    if (edge == 0) {
+        return result;
+    }
+    blocked = meshCellEnabled(edge / 3) == 0;
+    for (steps = 0; steps < 248; steps++) {
+        u16 ahead;
+        s32 first;
+        struct PolygonPoint *vertex;
+
+        historyQueuePush(queue, edge);
+        meshCornerEdgeVertices(edge, &start, &end);
+        if (polygonCrossIsNegative(start, end, to)) {
+            result = edge / 3;
+            break;
+        }
+        next = meshCornerNeighbor(edge);
+        if (next == 0) {
+            break;
+        }
+        corner = (next + 2) % 3;
+        ahead = next / 3;
+        enabled = meshCellEnabled(ahead);
+        if (!enabled) {
+            blocked = 1;
+        } else if (blocked) {
+            queue->blocked = 0;
+        }
+        if (enabled & stopBlocked) {
+            break;
+        }
+        vertex = meshVertexById(((MeshCell *)meshTrianglesForCell(ahead))->corners[corner].vertex);
+        first = ahead * 3;
+        if (polygonCrossIsNegative(from, vertex, to)) {
+            edge = corner + first;
         } else {
-            var_s0 = 0;
-            var_a0 = 0 & 0xFFFF;
-            do {
-                temp_v0_3 = D_80135834->vertices;
-                if (polygonCrossIsNegative(&temp_v0_3[((MeshCorner *)temp_v0_2)[var_a0].vertex], &temp_v0_3[((MeshCorner *)temp_v0_2)[(var_a0 + 1) % 3].vertex], arg1) == 0) {
-                    var_s3 = 1;
-                }
-                var_s0 += 1;
-                var_a0 = var_s0 & 0xFFFF;
-            } while ((u32) (var_s0 & 0xFFFF) < 3U);
-            var_s1 = var_s3 == 0;
-        }
-        if (var_s1 == 0) {
-            var_s5 = meshPathHistoryRebuild(arg0, arg1);
-            if (var_s1 < (u16) (*(u16 *)((u8 *)(arg0) + 8))) {
-                (*(u16 *)((u8 *)(arg0) + 8)) = 0U;
-                (*(s8 *)((u8 *)(arg0) + 0xE)) = 1;
-                var_s0_2 = 0;
-                if (var_s1 < (u16) (*(u16 *)((u8 *)(arg0) + 8))) {
-                    var_a0_2 = 0 & 0xFFFF;
-                    do {
-                        var_v1_2 = 0;
-                        if (var_a0_2 < (*(u16 *)((u8 *)(arg0) + 8))) {
-                            var_v1_2 = *(u16 *)((((s32) ((*(u16 *)((u8 *)(arg0) + 4)) + var_a0_2) % (s32) (*(u16 *)((u8 *)(arg0) + 0xC))) * 2) + (*(s32 *)((u8 *)(arg0) + 0)));
-                        }
-                        if (meshCellEnabled((var_v1_2 / 3) & 0xFFFF) & 0xFF) {
-                            (*(s8 *)((u8 *)(arg0) + 0xE)) = 0;
-                        }
-                        var_s0_2 += 1;
-                        var_a0_2 = var_s0_2 & 0xFFFF;
-                    } while ((u32) (var_s0_2 & 0xFFFF) < (u16) (*(u16 *)((u8 *)(arg0) + 8)));
-                }
-            }
+            edge = first + (corner + 2) % 3;
         }
     }
-    temp_s4 = meshTrianglesForCell(var_s5 & 0xFFFF);
-    var_s1_2 = 0;
-    var_s0_3 = 0 & 0xFFFF;
-    do {
-        var_s1_2 += 1;
-        (&sp10[0])[var_s0_3] = polygonCrossIsNegative(arg1, meshVertexById((u32) ((MeshCorner *)temp_s4)[var_s0_3].vertex), arg2);
-        var_s0_3 = var_s1_2 & 0xFFFF;
-    } while ((u32) (var_s1_2 & 0xFFFF) < 3U);
-    var_s0_4 = 0;
-    var_s1_3 = 0;
-    do {
-        temp_v0_4 = var_s1_3 & 0xFFFF;
-        if (((&sp10[0])[temp_v0_4] != 0) && ((&sp10[0])[((temp_v0_4 + 1) % 3) & 0xFFFF] == 0)) {
-            var_s0_4 = var_s1_3 + ((var_s5 & 0xFFFF) * 3);
-        }
-        var_s1_3 += 1;
-    } while ((u32) (var_s1_3 & 0xFFFF) < 3U);
-    if (var_s0_4 & 0xFFFF) {
-        var_s4 = 0;
-        var_s5_2 = (meshCellEnabled(((var_s0_4 & 0xFFFF) / 3) & 0xFFFF) & 0xFF) == 0;
-loop_34:
-        temp_a0_2 = (*(u16 *)((u8 *)(arg0) + 8));
-        temp_v1_2 = (*(u16 *)((u8 *)(arg0) + 0xC));
-        if (temp_a0_2 < temp_v1_2) {
-            if ((temp_a0_2 + (*(u16 *)((u8 *)(arg0) + 0xA))) == temp_v1_2) {
-                var_a0_3 = (*(u16 *)((u8 *)(arg0) + 6));
-                (*(u16 *)((u8 *)(arg0) + 0xA)) = (u16) ((*(u16 *)((u8 *)(arg0) + 0xA)) - 1);
-                (*(u16 *)((u8 *)(arg0) + 6)) = (u16) ((s32) (var_a0_3 + 1) % (s32) temp_v1_2);
-            } else {
-                var_a0_3 = (u16) ((s32) ((*(u16 *)((u8 *)(arg0) + 4)) + temp_a0_2) % (s32) temp_v1_2);
-            }
-            *(u16 *)((var_a0_3 * 2) + (*(s32 *)((u8 *)(arg0) + 0))) = var_s0_4;
-            (*(u16 *)((u8 *)(arg0) + 8)) = (u16) ((*(u16 *)((u8 *)(arg0) + 8)) + 1);
-        }
-        temp_s0 = var_s0_4 & 0xFFFF;
-        meshCornerEdgeVertices(temp_s0, &sp20, &sp24);
-        if (polygonCrossIsNegative(sp20, sp24, arg2) == 0) {
-            temp_v0_5 = meshCornerNeighbor(temp_s0);
-            temp_v1_3 = temp_v0_5 & 0xFFFF;
-            if (temp_v1_3 != 0) {
-                temp_s3 = (temp_v1_3 + 2) % 3;
-                temp_s0_2 = (temp_v0_5 & 0xFFFF) / 3;
-                temp_v0_6 = meshCellEnabled(temp_s0_2 & 0xFFFF);
-                if (!(temp_v0_6 & 0xFF)) {
-                    var_s5_2 = 1;
-                } else if (var_s5_2 != 0) {
-                    (*(s8 *)((u8 *)(arg0) + 0xE)) = 0;
-                }
-                if (!(temp_v0_6 & sp2F[0] & 0xFF)) {
-                    temp_s0_3 = temp_s0_2 & 0xFFFF;
-                    temp_s1 = temp_s3 & 0xFFFF;
-                    temp_s0_4 = temp_s0_3 * 3;
-                    if (polygonCrossIsNegative(arg1, meshVertexById((u32) ((MeshCorner *)meshTrianglesForCell(temp_s0_3))[temp_s1].vertex), arg2) != 0) {
-                        var_s0_4 = temp_s3 + temp_s0_4;
-                    } else {
-                        var_s0_4 = temp_s0_4 + ((temp_s1 + 2) % 3);
-                    }
-                    var_s4 += 1;
-                    if ((u32) (var_s4 & 0xFFFF) < 0xF8U) {
-                        goto loop_34;
-                    }
-                }
-            }
-        } else {
-            sp36 = (var_s0_4 & 0xFFFF) / 3;
-        }
-    }
-    return (s32) sp36;
+    return result;
 }
-#else
-INCLUDE_ASM("span_1000", meshPathStepCell);
-#endif
 
 
 void bufferClearBB8(void) {

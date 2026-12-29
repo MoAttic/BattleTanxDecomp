@@ -98,7 +98,6 @@ FILE.src/game/sys_80076000/credits_image_screen.c := gcc_2_7_2_kmc
 CFLAGS.src/game/sys_80076000/credits_image_screen.c := -G8
 OMIT.src/game/sys_80076000/credits_image_screen.c := -G0
 FILE.src/game/sys_80076000/save_screen.c := gcc_2_7_2_kmc
-FILE.src/game/sys_80076000/hud_level_results.c := gcc_2_7_2_kmc
 FILE.src/game/sys_80076000/path_tree.c := gcc_2_7_2_kmc
 FILE.src/game/sys_80076000/vector_distance.c := gcc_2_7_2_kmc
 FILE.src/game/sys_80076000/unit_drive_steering.c := gcc_2_7_2_kmc
