@@ -102,7 +102,6 @@ extern f64 D_80075A30;
 extern f64 D_80075A38;
 extern f32 D_80075C80;
 extern f32 D_80075C84;
-extern f64 D_80075DA0;
 extern s32 D_801256C0;
 extern s32 D_auto_801256D8;
 extern void *D_801257C8;

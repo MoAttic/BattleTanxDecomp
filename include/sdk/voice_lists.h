@@ -3,11 +3,13 @@
 
 #include <ultra64.h>
 
+#include "sdk/audio_filters.h"
 #include "sdk/audio_links.h"
 
-void audioVoiceMoveToLameList(s32 base, struct ListNode *entry);
-void audioReclaimLameList(void *driver);
-void updatePoolFree(s32 *entry);
-s32 *audioAllocateUpdate(void);
+void audioVoiceMoveToLameList(AlSynth *synth, struct ListNode *voice);
+void audioReclaimLameList(AlSynth *synth);
+void updatePoolFree(AudioUpdate *update);
+AudioUpdate *audioAllocateUpdate(void);
+s32 audioDurationToSamples(AlSynth *synth, s32 time);
 
 #endif

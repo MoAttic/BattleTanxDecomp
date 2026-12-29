@@ -20,7 +20,7 @@ s32 audioBuildFrameTask(AudioFrameInfo *frame, AudioFrameInfo *previous) {
     if (frame->frameSamples < D_80152EE8) {
         frame->frameSamples = D_80152EE8;
     }
-    commandEnd = synthDriverBuildFrame(D_80152EF0[D_80125770], &commandCount, outputBuffer, frame->frameSamples);
+    commandEnd = synthDriverBuildFrame(D_80152EF0[D_80125770], &commandCount, (s16 *)outputBuffer, frame->frameSamples);
     if (commandCount == 0) {
         return 0;
     }

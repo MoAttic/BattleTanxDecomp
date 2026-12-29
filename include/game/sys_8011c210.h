@@ -18,18 +18,7 @@ void audioPostEventType11(ALSeqPlayer *owner);
 
 #pragma once
 
-typedef struct Slot Slot;
-/* The state of one allocated sound: its voice and what the player last set for it. */
-struct Slot {
-    AlVoice voice;
-    ALSound *sound;
-    s16 priority;
-    f32 pitch;
-    s32 state;
-    s16 volume;
-    u8 pan;
-    u8 fxMix;
-};
+#include "sdk/sound_slot.h"
 
 int slotTableCurrentValue28(ALSndPlayer *owner);
 #include "sdk/libultra.h"

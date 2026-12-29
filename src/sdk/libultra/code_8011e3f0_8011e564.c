@@ -10,7 +10,6 @@
 
 
 
-#include "shared/bt_span_1000_code_8011f7f0.h"
 #include "span_1000/code_8007963c.h"
 #include "sdk/decoder.h"
 #include "sdk/libultra.h"

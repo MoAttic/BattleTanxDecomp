@@ -3,15 +3,17 @@
 
 #include <ultra64.h>
 
-typedef struct {
+/* The state of one allocated sound: its voice and what the player last set for it. */
+typedef struct Slot {
     AlVoice voice;
     ALSound *sound;
-    s16 state;
+    s16 priority;
     f32 pitch;
-    s32 active;
+    s32 state;
     s16 volume;
-    u8 pan, mix;
-} SoundSlot;
+    u8 pan;
+    u8 fxMix;
+} Slot;
 
 s16 soundAllocateSlot(ALSndPlayer *player, ALSound *sound);
 

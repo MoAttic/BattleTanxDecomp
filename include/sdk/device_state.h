@@ -76,7 +76,7 @@ extern OSMesgQueue D_803C75C8;
 extern OSMesg D_auto_803C7520;
 extern OSMesg D_auto_803C75C0;
 extern OSThread *D_80146100;
-extern OSThread D_auto_801460F0;
+extern OSThread D_801460F0;
 extern OSDevMgr D_auto_80145DC0;
 extern OSPiHandle *piDomainHandles[2];
 extern OSThread D_auto_803C62D0;

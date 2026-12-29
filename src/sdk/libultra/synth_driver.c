@@ -1,160 +1,214 @@
+/*
+ * The synthesizer: it owns the voices, the buses and the updates that wait for their time, and builds the command list of a
+ * frame. The file is compiled as a whole (-O3).
+ */
+#include <ultra64.h>
+#include "sdk/libultra.h"
+
+#include "sdk/audio_calls.h"
+#include "sdk/audio_links.h"
 #include "sdk/audio_setup.h"
+#include "sdk/audio_utility.h"
+#include "sdk/aux_bus.h"
 #include "sdk/voice_commands.h"
-#include "include_asm.h"
+#include "sdk/voice_lists.h"
+#include "sdk/voice_pool.h"
 
-#include "shared/bt_span_1000_code_8011dc00.h"
+#define SYNTH_MAX_SAMPLES 160
+#define SYNTH_TIME_LIMIT 0x7FFFFFFF
+#define SYNTH_US_PER_SECOND 1000000.0
 
-void noopStub8011DD40(void) {
+static s32 synthNextSampleTime(AlSynth *synth, AlPlayer **client);
+static s32 synthTimeToSamples(AlSynth *synth, s32 time);
+
+/** Find the player that is due next, and its time. */
+static s32 synthNextSampleTime(AlSynth *synth, AlPlayer **client) {
+    ALMicroTime delta = SYNTH_TIME_LIMIT;
+    AlPlayer *player;
+
+    *client = 0;
+    for (player = synth->head; player != 0; player = player->next) {
+        if (player->samplesLeft - synth->curSamples < delta) {
+            *client = player;
+            delta = player->samplesLeft - synth->curSamples;
+        }
+    }
+    return (*client)->samplesLeft;
 }
 
-#ifdef NON_MATCHING
-#include "game/mapped_data.h"
-#include "game/sys_80076000.h"
-#include "sdk/libultra.h"
-#include "sdk/audio_data.h"
-#include "sdk/voice_lists.h"
+/** The samples of a time in microseconds. */
+static s32 synthTimeToSamples(AlSynth *synth, s32 time) {
+    f32 samples;
 
-u64 *synthDriverBuildFrame(u64 *commandList, s32 *commandCount, u32 outputBuffer, s16 samples) {
-    AlSynth *driver = (AlSynth *)audioSynthDriver;
-    AlPlayer *client, *next;
+    samples = ((f32)time) * (f32)synth->outputRate / SYNTH_US_PER_SECOND + 0.5;
+    return (s32)samples;
+}
+
+/**
+ * Set up the synthesizer: its buses, its voices with their filters, and its list of updates.
+ *
+ * @param synth the synthesizer to fill
+ * @param config the limits, the output rate, the effect and the heap
+ */
+void synthDriverInitClient(AlSynth *synth, AlSynConfig *config) {
+    s32 i;
+    AudioVoice *voice;
+    AudioVoice *voices;
+    AlHeap *heap = config->heap;
+    void *auxSources;
+    void *mainSources;
+    SaveFilter *save;
+    VoiceStart *updates;
+    VoiceStart *update;
+    AudioSource *chain;
+
+    synth->head = NULL;
+    synth->numPVoices = config->maxPVoices;
+    synth->curSamples = 0;
+    synth->paramSamples = 0;
+    synth->outputRate = config->outputRate;
+    synth->maxOutSamples = SYNTH_MAX_SAMPLES;
+    synth->dma = (ALDMANew)config->dmaproc;
+
+    save = audioHeapAllocate(0, 0, heap, 1, sizeof(SaveFilter));
+    audioCallbackRecordInit(save);
+    synth->outputFilter = (struct ALFilter_s *)save;
+
+    synth->auxBus = audioHeapAllocate(0, 0, heap, 1, sizeof(AudioBus));
+    synth->maxAuxBusses = 1;
+    auxSources = audioHeapAllocate(0, 0, heap, config->maxPVoices, sizeof(void *));
+    callbackSetupAuxPull((int *)synth->auxBus, (int)auxSources, config->maxPVoices);
+
+    synth->mainBus = audioHeapAllocate(0, 0, heap, 1, sizeof(AudioBufferList));
+    mainSources = audioHeapAllocate(0, 0, heap, config->maxPVoices, sizeof(void *));
+    callbackSetupMixSources((int *)synth->mainBus, (int)mainSources, config->maxPVoices);
+
+    if (config->fxType != AL_FX_NONE) {
+        audioBusInitFilter((AudioBusOwner *)synth, 0, config, heap);
+    } else {
+        audioBufferListAppend((AudioBufferList *)synth->mainBus, AL_FILTER_ADD_SOURCE, synth->auxBus);
+    }
+
+    synth->pFreeList.next = 0;
+    synth->pFreeList.prev = 0;
+    synth->pLameList.next = 0;
+    synth->pLameList.prev = 0;
+    synth->pAllocList.next = 0;
+    synth->pAllocList.prev = 0;
+
+    voices = audioHeapAllocate(0, 0, heap, config->maxPVoices, sizeof(AudioVoice));
+    for (i = 0; i < config->maxPVoices; i++) {
+        voice = &voices[i];
+        audioLinkNode((struct ListNode *)voice, (struct ListNode *)&synth->pFreeList);
+        voice->owner = 0;
+        callbackSetupSource0(&voice->decoder, (s32 (*)(void *))synth->dma, (s32)heap);
+        adpcmDecoderSetParameter(&voice->decoder, AL_FILTER_SET_SOURCE, 0);
+        callbackSetupResampler((struct AudioFilter *)&voice->resampler, (s32)heap);
+        resamplerSetParameter(&voice->resampler, AL_FILTER_SET_SOURCE, &voice->decoder);
+        callbackSetupSource4(&voice->envelope, (s32)heap);
+        envelopeSetParameter(&voice->envelope, AL_FILTER_SET_SOURCE, &voice->resampler);
+        audioAuxAddSource((AudioBufferList *)synth->auxBus, AL_FILTER_ADD_SOURCE, &voice->envelope);
+        chain = (AudioSource *)&voice->envelope;
+        voice->filter = chain;
+    }
+
+    filterSetParameter((FilterState *)save, AL_FILTER_SET_SOURCE, synth->mainBus);
+
+    updates = audioHeapAllocate(0, 0, heap, config->maxUpdates, sizeof(VoiceStart));
+    synth->paramList = 0;
+    for (i = 0; i < config->maxUpdates; i++) {
+        update = &updates[i];
+        update->next = (AudioUpdate *)synth->paramList;
+        synth->paramList = (struct ALParam_s *)update;
+    }
+    synth->heap = heap;
+}
+
+/**
+ * Build the command list of a frame: call the players that are due, then render in blocks.
+ *
+ * @param commandList the place of the commands
+ * @param commandCount where the count of the commands goes
+ * @param outputBuffer where the samples go
+ * @param samples the samples of the frame
+ * @return the end of the commands
+ */
+u64 *synthDriverBuildFrame(u64 *commandList, s32 *commandCount, s16 *outputBuffer, s32 samples) {
+    AlPlayer *client;
     AudioSource *output;
-    Acmd *cmd = (Acmd *)commandList;
-    s32 remaining = samples;
-    s32 delta, duration, count;
-    s16 offset = 0;
+    AlSynth *synth = (AlSynth *)audioSynthDriver;
+    s16 place = 0;
+    Acmd *end = (Acmd *)commandList;
+    Acmd *cursor;
+    s32 count;
+    s16 *buffer = outputBuffer;
 
-    if (!driver->head) {
+    if (synth->head == 0) {
         *commandCount = 0;
         return commandList;
     }
-    for (;;) {
-        delta = 0x7FFFFFFF;
-        next = driver->head;
-        for (client = driver->head; client; client = client->next) {
-            if (client->samplesLeft - driver->curSamples < delta) {
-                next = client;
-                delta = client->samplesLeft - driver->curSamples;
-            }
-        }
-        driver->paramSamples = next->samplesLeft & ~15;
-        if (delta >= remaining) {
-            break;
-        }
-        duration = next->handler(next);
-        next->samplesLeft += (s32)(f32)(((f32)duration * driver->outputRate) / D_80075DA8 + 0.5);
+
+    for (synth->paramSamples = synthNextSampleTime(synth, &client); synth->paramSamples - synth->curSamples < samples;
+         synth->paramSamples = synthNextSampleTime(synth, &client)) {
+        synth->paramSamples &= ~0xF;
+        client->samplesLeft += synthTimeToSamples(synth, (*client->handler)(client));
     }
-    while (remaining > 0) {
-        count = remaining < driver->maxOutSamples ? remaining : driver->maxOutSamples;
-        aSegment(cmd++, 0, 0);
-        output = (AudioSource *)driver->outputFilter;
-        output->setParameter(output, 6, (void *)outputBuffer);
-        cmd = output->pull(output, (s32)&offset, count, driver->curSamples, cmd);
-        remaining -= count;
-        outputBuffer += count * 4;
-        driver->curSamples += count;
+    synth->paramSamples &= ~0xF;
+
+    while (samples > 0) {
+        count = MIN(synth->maxOutSamples, samples);
+        cursor = end;
+        aSegment(cursor++, 0, 0);
+        output = (AudioSource *)synth->outputFilter;
+        (*output->setParameter)(output, AL_FILTER_SET_DRAM, buffer);
+        end = (*output->pull)(output, &place, count, synth->curSamples, cursor);
+        samples -= count;
+        buffer += count << 1;
+        synth->curSamples += count;
     }
-    *commandCount = (u64 *)cmd - commandList;
-    audioReclaimLameList(driver);
-    return (u64 *)cmd;
+    *commandCount = (s32)(end - (Acmd *)commandList);
+    audioReclaimLameList(synth);
+    return (u64 *)end;
 }
 
-s32 *audioHeapAllocate(s32, s32, s32, s32, s32);
-s32 callbackSetupMixSources(s32 *, s32 *, s32);
-s32 callbackSetupAuxPull(s32 *, s32 *, s32);
-s32 callbackSetupSource4(s32 *, s32);
-s32 callbackSourceCommand(s32 *, s32, s32 *);
-s32 adpcmDecoderSetParameter(s32 *, s32, s32);
+/** Take an update from the free list. */
+AudioUpdate *audioAllocateUpdate(void) {
+    AudioUpdate *update = 0;
+    AlSynth *synth = (AlSynth *)audioSynthDriver;
 
-/**
- * Set up the synth driver for a client configuration.
- *
- * @behavior Clear the driver lists, copy the voice count, rate and callbacks from the configuration, allocate the
- * mix and aux sources from the heap and build one source chain for each voice.
- */
-void synthDriverInitClient(void *arg0, void *arg1) {
-    void *sp48;
-    s32 *sp5C;
-    s32 *temp_v0;
-    s32 *temp_v0_2;
-    s32 *temp_v0_3;
-    s32 *var_s0;
-    s32 *var_s1;
-    s32 *var_s2;
-    s32 *var_s3;
-    s32 *var_v1;
-    s32 temp_s7;
-    s32 var_s4;
-
-    temp_s7 = (*(s32 *)((u8 *)(arg1) + 0x14));
-    (*(s32 *)((u8 *)(arg0) + 0)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 0x20)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 0x1C)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 0x3C)) = (s32) (*(s32 *)((u8 *)(arg1) + 4));
-    (*(s32 *)((u8 *)(arg0) + 0x48)) = 0xA0;
-    (*(s32 *)((u8 *)(arg0) + 0x44)) = (s32) (*(s32 *)((u8 *)(arg1) + 0x18));
-    (*(s32 *)((u8 *)(arg0) + 0x24)) = (s32) (*(s32 *)((u8 *)(arg1) + 0x10));
-    temp_v0 = audioHeapAllocate(0, 0, temp_s7, 1, 0x1C);
-    sp5C = temp_v0;
-    audioCallbackRecordInit((void *)temp_v0);
-    (*(s32 **)((u8 *)(arg0) + 0x38)) = sp5C;
-    (*(s32 **)((u8 *)(arg0) + 0x34)) = audioHeapAllocate(0, 0, temp_s7, 1, 0x4C);
-    (*(s32 *)((u8 *)(arg0) + 0x40)) = 1;
-    callbackSetupAuxPull((*(s32 **)((u8 *)(arg0) + 0x34)), audioHeapAllocate(0, 0, temp_s7, (*(s32 *)((u8 *)(arg1) + 4)), 4), (*(s32 *)((u8 *)(arg1) + 4)));
-    (*(s32 **)((u8 *)(arg0) + 0x30)) = audioHeapAllocate(0, 0, temp_s7, 1, 0x20);
-    callbackSetupMixSources((*(s32 **)((u8 *)(arg0) + 0x30)), audioHeapAllocate(0, 0, temp_s7, (*(s32 *)((u8 *)(arg1) + 4)), 4), (*(s32 *)((u8 *)(arg1) + 4)));
-    if ((*(u8 *)((u8 *)(arg1) + 0x1C)) != 0) {
-        audioBusInitFilter(arg0, 0, arg1, temp_s7);
-    } else {
-        audioBufferListAppend((*(s32 **)((u8 *)(arg0) + 0x30)), 2, (*(s32 **)((u8 *)(arg0) + 0x34)));
+    if (synth->paramList) {
+        update = (AudioUpdate *)synth->paramList;
+        synth->paramList = (struct ALParam_s *)update->next;
+        update->next = 0;
     }
-    (*(s32 *)((u8 *)(arg0) + 4)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 8)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 0x14)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 0x18)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 0xC)) = 0;
-    (*(s32 *)((u8 *)(arg0) + 0x10)) = 0;
-    temp_v0_2 = audioHeapAllocate(0, 0, temp_s7, (*(s32 *)((u8 *)(arg1) + 4)), 0xDC);
-    var_s4 = 0;
-    var_s0 = temp_v0_2;
-    if ((*(s32 *)((u8 *)(arg1) + 4)) > 0) {
-        var_s1 = temp_v0_2 + 0x8C / sizeof(s32);
-        var_s2 = temp_v0_2 + 0x58 / sizeof(s32);
-        var_s3 = temp_v0_2 + 0x10 / sizeof(s32);
-        sp48 = arg0 + 4;
-        do {
-            audioLinkNode(var_s0, sp48);
-            (*(s32 *)((u8 *)(var_s0) + 8)) = 0;
-            callbackSetupSource0((void *)var_s3, ((AlSynth *)arg0)->dma, temp_s7);
-            adpcmDecoderSetParameter(var_s3, 1, 0);
-            callbackSetupResampler((void *)var_s2, temp_s7);
-            resamplerSetParameter(var_s2, 1, var_s3);
-            callbackSetupSource4(var_s1, temp_s7);
-            callbackSourceCommand(var_s1, 1, var_s2);
-            audioAuxAddSource((*(s32 **)((u8 *)(arg0) + 0x34)), 2, var_s1);
-            (*(s32 **)((u8 *)(var_s0) + 0xC)) = (s32 *) (var_s0 + 0x8C / sizeof(s32));
-            var_s4 += 1;
-            var_s0 += 0xDC / sizeof(s32);
-            var_s1 += 0xDC / sizeof(s32);
-            var_s2 += 0xDC / sizeof(s32);
-            var_s3 += 0xDC / sizeof(s32);
-        } while (var_s4 < (*(s32 *)((u8 *)(arg1) + 4)));
-        var_s4 = 0;
-    }
-    filterSetParameter(sp5C, 1, (*(s32 **)((u8 *)(arg0) + 0x30)));
-    temp_v0_3 = audioHeapAllocate(0, 0, temp_s7, (*(s32 *)((u8 *)(arg1) + 8)), 0x1C);
-    (*(s32 **)((u8 *)(arg0) + 0x2C)) = NULL;
-    var_v1 = temp_v0_3;
-    if ((*(s32 *)((u8 *)(arg1) + 8)) > 0) {
-        do {
-            var_s4 += 1;
-            *var_v1 = (*(s32 **)((u8 *)(arg0) + 0x2C));
-            (*(s32 **)((u8 *)(arg0) + 0x2C)) = var_v1;
-            var_v1 += 0x1C / sizeof(s32);
-        } while (var_s4 < (*(s32 *)((u8 *)(arg1) + 8)));
-    }
-    (*(s32 *)((u8 *)(arg0) + 0x28)) = temp_s7;
+    return update;
 }
-#else
-INCLUDE_ASM("span_1000", synthDriverBuildFrame);
-INCLUDE_ASM("span_1000", synthDriverInitClient);
-#endif
+
+/** Give an update back to the free list. */
+void updatePoolFree(AudioUpdate *update) {
+    AlSynth *synth = (AlSynth *)audioSynthDriver;
+
+    update->next = (AudioUpdate *)synth->paramList;
+    synth->paramList = (struct ALParam_s *)update;
+}
+
+/** Make the voices that were released during the frame free again. */
+void audioReclaimLameList(AlSynth *synth) {
+    AlLink *node;
+
+    while ((node = synth->pLameList.next) != 0) {
+        audioUnlinkNode((struct ListNode *)node);
+        audioLinkNode((struct ListNode *)node, (struct ListNode *)&synth->pFreeList);
+    }
+}
+
+/** Release a voice, it is free again at the end of the frame. */
+void audioVoiceMoveToLameList(AlSynth *synth, struct ListNode *voice) {
+    audioUnlinkNode(voice);
+    audioLinkNode(voice, (struct ListNode *)&synth->pLameList);
+}
+
+/** The samples of a time in microseconds, in whole blocks of sixteen. */
+s32 audioDurationToSamples(AlSynth *synth, s32 time) {
+    return synthTimeToSamples(synth, time) & ~0xF;
+}

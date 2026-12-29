@@ -315,8 +315,7 @@ sdk/libultra/code_8011c150.c	main	0x8011c1a4	0x8011c210	code
 sdk/libultra/sound_slot.c	main	0x8011c210	0x8011c2b0	code
 sdk/libultra/code_8011c2b0.c	main	0x8011c2b0	0x8011c300	code
 sdk/libultra/code_8011c300.c	main	0x8011c300	0x8011c320	code
-sdk/libultra/code_8011c320.c	main	0x8011c320	0x8011c8f4	code
-sdk/libultra/sound_player.c	main	0x8011c8f4	0x8011ca30	code
+sdk/libultra/sound_player.c	main	0x8011c320	0x8011ca30	code
 sdk/libultra/code_8011ca30.c	main	0x8011ca30	0x8011caa0	code
 sdk/libultra/code_8011caa0.c	main	0x8011caa0	0x8011cb00	code
 sdk/libultra/code_8011cb00.c	main	0x8011cb00	0x8011cb60	code
@@ -350,9 +349,7 @@ sdk/libultra/voice_volume.c	main	0x8011d950	0x8011da00	code
 sdk/libultra/code_8011da00.c	main	0x8011da00	0x8011da90	code
 sdk/libultra/voice_start.c	main	0x8011da90	0x8011db80	code
 sdk/libultra/code_8011db80.c	main	0x8011db80	0x8011dc00	code
-sdk/libultra/code_8011dc00.c	main	0x8011dc00	0x8011dc60	code
-sdk/libultra/voice_lists.c	main	0x8011dc60	0x8011dd40	code
-sdk/libultra/synth_driver.c	main	0x8011dd40	0x8011e2e0	code
+sdk/libultra/synth_driver.c	main	0x8011dc00	0x8011e2e0	code
 sdk/libultra/aux_source.c	main	0x8011e2e0	0x8011e310	code
 sdk/libultra/aux_pull.c	main	0x8011e310	0x8011e3f0	code
 sdk/libultra/code_8011e3f0.c	main	0x8011e3f0	0x8011e4dc	code
@@ -361,13 +358,9 @@ sdk/libultra/code_8011e3f0_8011e564.c	main	0x8011e564	0x8011e60c	code
 sdk/libultra/code_8011e3f0_8011e60c.c	main	0x8011e60c	0x8011e6b0	code
 sdk/libultra/filter_coefficients.c	main	0x8011e6b0	0x8011e750	code
 sdk/libultra/filter_taps.c	main	0x8011e750	0x8011eb90	code
-sdk/libultra/code_8011eb90.c	main	0x8011eb90	0x8011ebb8	code
-sdk/libultra/code_8011ebb8.c	main	0x8011ebb8	0x8011eca4	code
-sdk/libultra/code_8011eca4.c	main	0x8011eca4	0x8011ed84	code
-sdk/libultra/code_8011ed84.c	main	0x8011ed84	0x8011f7f0	code
+sdk/libultra/envelope_filter.c	main	0x8011eb90	0x8011f7f0	code
 sdk/libultra/code_8011f7f0.c	main	0x8011f7f0	0x8011f80c	code
-sdk/libultra/code_8011f810.c	main	0x8011f810	0x8011fd90	code
-sdk/libultra/code_8011fd90.c	main	0x8011fd90	0x80120360	code
+sdk/libultra/adpcm_decoder.c	main	0x8011f810	0x80120360	code
 sdk/libultra/code_80120360.c	main	0x80120360	0x80120390	code
 sdk/libultra/mix_sources.c	main	0x80120390	0x801204b0	code
 sdk/libultra/resampler_parameter.c	main	0x801204b0	0x8012059c	code

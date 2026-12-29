@@ -3018,6 +3018,8 @@ segments:
       - [0xD5DF0, data, span_1000/D_80145DF0]
       - [0xD5E10, data, span_1000/audioSynthDriver]
       - [0xD5E20, data, span_1000/D_80145E20]
+      - [0xD5FB0, data, span_1000/D_80145FB0]
+      - [0xD60F0, data, span_1000/D_801460F0]
       - [0xD60F8, data, span_1000/D_801460F8]
       - [0xD6100, data, span_1000/D_80146100]
       - [0xD6104, data, span_1000/D_80146104]

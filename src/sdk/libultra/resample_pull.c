@@ -15,7 +15,7 @@ Acmd *resamplerPull(Resampler *state, s16 *output, s32 count, s32 time, Acmd *cm
         return ptr;
     }
     if (state->unity) {
-        ptr = source->pull(source, (s32)&input, count, time, cmd);
+        ptr = source->pull(source, &input, count, time, cmd);
         aDMEMMove(ptr++, input, *output, count << 1);
     } else {
         if (state->ratio > D_80075E58) {
@@ -26,7 +26,7 @@ Acmd *resamplerPull(Resampler *state, s16 *output, s32 count, s32 time, Acmd *cm
         total = state->phase + (state->ratio * (f32)count);
         samples = (s32)total;
         state->phase = total - (f32)samples;
-        ptr = source->pull(source, (s32)&input, samples, time, cmd);
+        ptr = source->pull(source, &input, samples, time, cmd);
         increment = (s32)(state->ratio * 32768.0f);
         aSetBuffer(ptr++, 0, input, *output, count << 1);
         aResample(ptr++, state->first, increment, osVirtualToPhysical(state->history));

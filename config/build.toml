@@ -422,8 +422,10 @@ omit = ["-O2"]
 [file."src/sdk/libultra/code_80120360.c"]
 toolchain = "ido-7.1"
 
-[file."src/sdk/libultra/voice_lists.c"]
-toolchain = "ido-7.1"
+[file."src/sdk/libultra/synth_driver.c"]
+toolchain = "ido-5.3"
+cflags = ["-O3"]
+omit = ["-O2"]
 
 [file."src/sdk/libultra/aux_source.c"]
 toolchain = "ido-7.1"
@@ -563,9 +565,6 @@ toolchain = "ido-5.3"
 toolchain = "ido-5.3"
 cflags = ["-O3"]
 omit = ["-O2"]
-
-[file."src/sdk/libultra/code_8011dc00.c"]
-toolchain = "ido-5.3"
 
 [file."src/sdk/libultra/audio_bus.c"]
 toolchain = "ido-5.3"
@@ -860,6 +859,11 @@ toolchain = "gcc-2.8.1-sn64"
 cflags = ["-msplit-addresses", "-mfp32"]
 omit = ["-mfp64"]
 
+[file."src/sdk/libultra/adpcm_decoder.c"]
+toolchain = "ido-5.3"
+cflags = ["-O3"]
+omit = ["-O2"]
+
 [file."src/sdk/libultra/sequence_player.c"]
 toolchain = "ido-5.3"
 cflags = ["-O3"]
@@ -910,11 +914,8 @@ toolchain = "ido-5.3"
 cflags = ["-O1"]
 omit = ["-O2"]
 
-[file."src/sdk/libultra/code_8011eb90.c"]
-toolchain = "ido-7.1"
+[file."src/sdk/libultra/envelope_filter.c"]
+toolchain = "ido-5.3"
+cflags = ["-O3"]
+omit = ["-O2"]
 
-[file."src/sdk/libultra/code_8011ebb8.c"]
-toolchain = "ido-7.1"
-
-[file."src/sdk/libultra/code_8011eca4.c"]
-toolchain = "ido-7.1"

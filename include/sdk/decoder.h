@@ -13,10 +13,14 @@ typedef struct Decoder {
     u32 start, end, count;
     ALWaveTable *wave;
     s32 bookSize;
-    u32 (*dma)(u32, s32, void *);
+    s32 (*dma)(s32, s32, void *);
     void *dmaState;
     s32 position, partial, first;
-    u8 *cursor;
+    s32 cursor;
 } Decoder;
+
+Acmd *adpcmDecoderPull(void *filter, s16 *output, s32 count, s32 time, Acmd *commands);
+Acmd *rawWavePull(void *filter, s16 *output, s32 count, s32 time, Acmd *commands);
+s32 adpcmDecoderSetParameter(void *filter, s32 parameter, void *value);
 
 #endif

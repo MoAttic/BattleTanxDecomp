@@ -1344,7 +1344,7 @@ void drawLayerRenderGroups(s32 layer, ViewMatrix *views, u16 *perspNorms);
 
 void effectSpawnDebrisBurst(Vec3f *position, s32 count, f32 scale, s32 arg3);
 
-extern u64 *synthDriverBuildFrame(u64 *commandList, s32 *commandCount, u32 outputBuffer, s16 samples);
+u64 *synthDriverBuildFrame(u64 *commandList, s32 *commandCount, s16 *outputBuffer, s32 samples);
 extern u64 D_8010E160[];
 extern u64 D_8010E230[];
 extern u8 D_8010F660[];

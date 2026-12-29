@@ -75,8 +75,6 @@ void gfxDrawTextureTileScaled(void *list, void *texture, s32 format, s32 size, s
                    s32 tileWidth, s32 tileHeight, s32 x, s32 y, s32 drawWidth, s32 drawHeight,
                    s32 offsetX, s32 offsetY, f32 scaleX, f32 scaleY);
 #include "sdk/audio_utility.h"
-int callbackSourceCommand();
-int audioVoiceUpdateEnvelope();
 u8 meshCellEnabled(u16 cell);
 
 struct EffectHeader;
@@ -174,7 +172,6 @@ void soundPostType00IfIdle(void *arg0);
 void slotTableSetValue();
 void listPushFrontMasked(void *arg0, void *arg1);
 #include "sdk/voice_volume.h"
-s32 audioDurationToSamples(void *clock, s32 duration);
 struct InlineBuffer;
 
 #endif

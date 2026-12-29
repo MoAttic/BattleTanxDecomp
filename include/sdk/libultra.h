@@ -54,13 +54,13 @@ typedef struct SaveFilter {
 } SaveFilter;
 
 #include "sdk/audio_filters.h"
-Acmd *audioSaveStereo(FilterState *filter, s32 offset, s32 samples, s32 time, Acmd *commands);
+Acmd *audioSaveStereo(FilterState *filter, s16 *place, s32 samples, s32 time, Acmd *commands);
 
 extern s32 filterSetParameter(FilterState *, s32, void *);
 
 extern void callbackRecordSetup(AudioFilter *arg0, int (*arg1)(), int (*arg2)(), int arg3);
 
-Acmd *audioMixSources(AudioBufferList *list, s32 offset, s32 samples, s32 time, Acmd *commands);
+Acmd *audioMixSources(AudioBufferList *list, s16 *place, s32 samples, s32 time, Acmd *commands);
 
 #include <ultra64.h>
 #pragma once
@@ -69,7 +69,7 @@ Acmd *audioMixSources(AudioBufferList *list, s32 offset, s32 samples, s32 time, 
 
 extern s32 audioSynthDriver;
 
-extern void synthDriverInitClient(void *, void *);
+void synthDriverInitClient(AlSynth *synth, AlSynConfig *config);
 
 void resamplerPull();
 int resamplerSetParameter();

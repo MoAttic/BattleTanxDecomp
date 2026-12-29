@@ -3,7 +3,7 @@
 
 #include <ultra64.h>
 
-void audioProcessSoundEvents(void *player);
+ALMicroTime soundPlayerUpdate(void *node);
 void soundPlayerInit(ALSndPlayer *player, AlSndpConfig *config);
 
 #endif

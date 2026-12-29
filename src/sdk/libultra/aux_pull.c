@@ -2,7 +2,7 @@
 
 #include "sdk/audio_filters.h"
 
-Acmd *audioAuxPull(AudioBufferList *context, s32 offset, s32 samples, s32 time, Acmd *output) {
+Acmd *audioAuxPull(AudioBufferList *context, s16 *place, s32 samples, s32 time, Acmd *output) {
     AudioBufferList *list = context;
     void **buffers = list->buffers;
     Acmd *commands;
@@ -14,7 +14,7 @@ Acmd *audioAuxPull(AudioBufferList *context, s32 offset, s32 samples, s32 time, 
     for (i = 0; i < list->count; i++) {
         AudioSource *source = buffers[i];
 
-        commands = source->pull(source, offset, samples, time, commands);
+        commands = source->pull(source, place, samples, time, commands);
     }
     return commands;
 }

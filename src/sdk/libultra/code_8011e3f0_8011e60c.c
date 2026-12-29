@@ -9,7 +9,7 @@
 
 void callbackSetupSource4(void *arg0, s32 arg1) {
     EnvelopeFilter *arg0Record = arg0;
-    callbackRecordSetup((AudioFilter *)arg0, &audioVoiceUpdateEnvelope, &callbackSourceCommand, 4);
+    callbackRecordSetup((AudioFilter *)arg0, &envelopePull, &envelopeSetParameter, 4);
     arg0Record->state = audioHeapAllocate(0, 0, arg1, 1, 0x50);
     arg0Record->first = 1;
     arg0Record->motion = 0;
