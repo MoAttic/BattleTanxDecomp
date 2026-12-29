@@ -158,20 +158,20 @@ INCLUDE_ASM("span_1000", textDrawGlyphDigit);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void gfxSetTextRenderState(Unknown800AB128 **gfxp)
+void gfxSetTextRenderState(Gfx **gfxp)
 {
-    Unknown800AB128 *gfx = *gfxp;
+    Gfx *gfx = *gfxp;
 
-    ({                                     Unknown800AB128 *command = (gfx)++;        command->value00 = (0xE7000000);            command->value04 = (0);            });           
-    ({                                     Unknown800AB128 *command = (gfx)++;        command->value00 = (0xBA001402);            command->value04 = (0);            });           
-    ({                                     Unknown800AB128 *command = (gfx)++;        command->value00 = (0xBA000602);            command->value04 = (0x40);            });        
-    ({                                     Unknown800AB128 *command = (gfx)++;        command->value00 = (0xBA000402);            command->value04 = (0x20);            });        
-    ({                                     Unknown800AB128 *command = (gfx)++;        command->value00 = (0xB900031D);            command->value04 = (0x504240);            });    
-    ({                                     Unknown800AB128 *command = (gfx)++;        command->value00 = (0xFC119623);            command->value04 = (0xFF2FFFFF);            });  
-    ({                                     Unknown800AB128 *command = (gfx)++;        command->value00 = (0xBB000001);            command->value04 = (0x10001000);            });  
-    ({                                     Unknown800AB128 *command = (gfx)++;        command->value00 = (0xBA001301);            command->value04 = (0);            });           
-    ({                                     Unknown800AB128 *command = (gfx)++;        command->value00 = (0xBA001001);            command->value04 = (0);            });           
-    ({                                     Unknown800AB128 *command = (gfx)++;        command->value00 = (0xBA001102);            command->value04 = (0);            });           
-    ({                                     Unknown800AB128 *command = (gfx)++;        command->value00 = (0xBA000E02);            command->value04 = (0);            });           
+    ({                                     Gfx *command = (gfx)++;        command->words.w0 = (0xE7000000);            command->words.w1 = (0);            });           
+    ({                                     Gfx *command = (gfx)++;        command->words.w0 = (0xBA001402);            command->words.w1 = (0);            });           
+    ({                                     Gfx *command = (gfx)++;        command->words.w0 = (0xBA000602);            command->words.w1 = (0x40);            });        
+    ({                                     Gfx *command = (gfx)++;        command->words.w0 = (0xBA000402);            command->words.w1 = (0x20);            });        
+    ({                                     Gfx *command = (gfx)++;        command->words.w0 = (0xB900031D);            command->words.w1 = (0x504240);            });    
+    ({                                     Gfx *command = (gfx)++;        command->words.w0 = (0xFC119623);            command->words.w1 = (0xFF2FFFFF);            });  
+    ({                                     Gfx *command = (gfx)++;        command->words.w0 = (0xBB000001);            command->words.w1 = (0x10001000);            });  
+    ({                                     Gfx *command = (gfx)++;        command->words.w0 = (0xBA001301);            command->words.w1 = (0);            });           
+    ({                                     Gfx *command = (gfx)++;        command->words.w0 = (0xBA001001);            command->words.w1 = (0);            });           
+    ({                                     Gfx *command = (gfx)++;        command->words.w0 = (0xBA001102);            command->words.w1 = (0);            });           
+    ({                                     Gfx *command = (gfx)++;        command->words.w0 = (0xBA000E02);            command->words.w1 = (0);            });           
     *gfxp = gfx;
 }

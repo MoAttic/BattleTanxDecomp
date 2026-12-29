@@ -464,7 +464,7 @@ void effectKind23Draw(EffectKind23 *effect) {
     color[0] = 0xFA000000;
     color[1] = ((u32)effect->red << 24) | ((u32)effect->green << 16) |
                ((u32)effect->blue << 8) | 255;
-    region = sceneSphereVisibleMask((Unknown8008488CPart1 *)scene, effect->position.x, effect->position.z, 1.0f);
+    region = sceneSphereVisibleMask((Scene *)scene, effect->position.x, effect->position.z, 1.0f);
     sceneQueueModelPartsMasked(scene, D_auto_802D5A44, &matrix, 3, 0, region, color, 1, &D_80125808);
 }
 

@@ -10,6 +10,7 @@ struct CombatUnit;
 
 #include <ultra64.h>
 #include "game/depth_samples.h"
+#include "shared/bt_span_1000_code_80078e30.h"
 #include "game/drive_command.h"
 #include "sdk/voice_lists.h"
 #include "shared/bt_span_1000_code_800a8940.h"
@@ -879,7 +880,7 @@ void audioSlotsEnableAll(void);
 u16 *frameSubmitFramebuffer(void);
 void flag802E17D0WaitClear(void);
 void cartDelay(s32 count);
-extern void recordResetState1E8(Unknown8007902C *record);
+extern void recordResetState1E8(Scheduler *record);
 void cartWriteByte(u32 address, u8 value);
 void soundStopAllSlots(void);
 s32 gameRunScreenStateMachine(s32 mode);

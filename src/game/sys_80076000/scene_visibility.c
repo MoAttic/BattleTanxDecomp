@@ -428,20 +428,20 @@ s32 sceneQuadVisibleMask(Scene *scene, f32 (*quad)[2])
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-u8 sceneSphereVisibleMask(Unknown8008488CPart1 *table, f32 x, f32 y, f32 radius) {
+u8 sceneSphereVisibleMask(Scene *table, f32 x, f32 y, f32 radius) {
     u8 mask = 0;
     s32 count = gameModeGet();
     s32 i;
     s32 j;
 
     for (i = 0; i < count; i++) {
-        Unknown8008488C *point;
+        SceneView *point;
 
         j = 0;
-        point = &table->value584[i];
+        point = &table->views[i];
         for (; j < 4; j++) {
-            f32 dx = point->value24 - x;
-            f32 dy = point->value20 - y;
+            f32 dx = point->x - x;
+            f32 dy = point->z - y;
             s32 inRange = 0;
 
             if (dx * dx + dy * dy < D_801C9174) {
@@ -904,7 +904,7 @@ block_14:
  * @behavior For each active view, skip it when the point is out of its range or culled by its view cone. Otherwise
  * pick the animation command list for the frame and add the draw item for that view.
  */
-void sceneQueuePointForVisibleViews(s32 session, s32 model, Unknown8008FC9C *xf, void *position, s32 frame)
+void sceneQueuePointForVisibleViews(s32 session, s32 model, ViewMatrix *xf, void *position, s32 frame)
 {
     s32 count = gameModeGet();
     s32 view;

@@ -36,17 +36,17 @@ finish:
 
 void effectDrawScaledModel(void *arg0) {
     f32 point[2];
-    Unknown8008FC9C matrix;
+    ViewMatrix matrix;
     f32 scale;
     s32 scene;
 
     matrix = D_80071C04;
     scene = (s32)sceneGet();
-    matrixFromEulerAngles16((f32 (*)[4])matrix.value00, (*(u16 *)((u8 *)(arg0) + 0x28)), (*(u16 *)((u8 *)(arg0) + 0x26)), (*(u16 *)((u8 *)(arg0) + 0x24)));
-    vec3CopyToUnk30(matrix.value00, arg0 + 0xC);
+    matrixFromEulerAngles16(matrix.matrix, (*(u16 *)((u8 *)(arg0) + 0x28)), (*(u16 *)((u8 *)(arg0) + 0x26)), (*(u16 *)((u8 *)(arg0) + 0x24)));
+    vec3CopyToUnk30(matrix.matrix, arg0 + 0xC);
     scale = (*(f32 *)((u8 *)(arg0) + 0x3C));
     if ((f64) scale != D_80071C48) {
-        matrixScaleRows((f32 (*)[4])matrix.value00, scale, scale, scale);
+        matrixScaleRows(matrix.matrix, scale, scale, scale);
     }
     point[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
     point[0] = (*(f32 *)((u8 *)(arg0) + 0x14));

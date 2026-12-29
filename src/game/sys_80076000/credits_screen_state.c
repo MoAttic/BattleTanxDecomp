@@ -484,7 +484,7 @@ void creditsScreenDrawFrame(f32 arg0) {
                 if ((u8) D_80327E31 != 0) {
                     goto block_26;
                 }
-                gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
+                gfxSetTextRenderState((Gfx **) &D_803276D4);
                 textSetColor(0xC8, 0xC8, 0xC8, (s32) D_auto_80327D68);
                 textSetPosition(0, 0x46);
                 textDrawStringCentered(&D_803276D4, &D_80073500, 0, 0x140);

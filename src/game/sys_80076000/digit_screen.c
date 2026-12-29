@@ -540,7 +540,7 @@ loop_2:
     temp_v0_22->words.w1 = (u32) &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x20))];
     D_803276D4 = temp_v0_22 + 6;
     gfxDrawTextureTileScaled(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x20))] + 0x200, 2, 1, 0xBB, 7, 0x20, 0x20, 0x17, 0x93, 0xBB, 7, 0, 0, temp_f20_3, temp_f20_3);
-    gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
+    gfxSetTextRenderState((Gfx **) &D_803276D4);
     tableSelectIndex(1);
     textSetColor(0xFF, 0xBF, 0x17, 0xFF);
     textSetPosition(0x23, 0xA0);
@@ -1132,7 +1132,7 @@ loop_2:
             if ((*(s32 *)((u8 *)(temp_s0) + 0)) < 0) {
                 (*(s32 *)((u8 *)(temp_s0) + 0)) = 0;
             }
-            gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
+            gfxSetTextRenderState((Gfx **) &D_803276D4);
             if (var_fp_2 == 0) {
                 if (D_80327F3C != -2) {
                     var_a0 = 0x64;
@@ -1205,7 +1205,7 @@ block_27:
     (*(u8 **)((u8 *)(temp_v0_14) + 0x1C)) = &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x24))];
     D_803276D4 = temp_v0_14 + 9;
     gfxDrawTextureTileScaled(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x24))] + 0x200, 2, 1, 0x8F, 0x18, 0x20, 0x20, 0x59, 0x12, 0x8F, 0x18, 0, 0, temp_f20_3, temp_f20_3);
-    gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
+    gfxSetTextRenderState((Gfx **) &D_803276D4);
     textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
     tableSelectIndex(3);
     textSetPosition(0x24, 0xD1);
@@ -1354,7 +1354,7 @@ block_27:
         temp_v0_23->words.w1 = (u32) &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))];
         D_803276D4 = temp_v0_23 + 6;
         gfxDrawTextureTileScaled(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))] + 0x200, 2, 1, 9, 9, 0x20, 0x20, 0x5E, 0xA5, 9, 9, 0, 0, temp_f20_3, temp_f20_3);
-        gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
+        gfxSetTextRenderState((Gfx **) &D_803276D4);
         textSetColor(0xC8, 0xC8, 0x14, 0xA0);
         tableSelectIndex(3);
         textSetPosition(0x73, 0x52);
@@ -1681,7 +1681,7 @@ void optionsScreenDraw(s32 unused) {
     temp_v0_4->words.w1 = (u32) &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 4))];
     D_803276D4 = temp_v0_4 + 6;
     gfxDrawTextureTileScaled(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 4))] + 0x200, 2, 1, 0xA6, 0x1E, 0x20, 0x20, D_auto_803275F8 + 0x4D, 0x16, 0xA6, 0x1E, 0, 0, temp_f20, temp_f20);
-    gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
+    gfxSetTextRenderState((Gfx **) &D_803276D4);
     tableSelectIndex(2);
     if (D_80134E54 != 0) {
         var_a0 = 0x96;
@@ -1817,7 +1817,7 @@ void optionsScreenDraw(s32 unused) {
         (*(s32 *)((u8 *)(temp_v1_2) + 0x6C)) = (s32) (((((D_auto_803275F8 + 0x1E) * 4) & 0xFFF) << 0xC) | 0xF0);
     }
     sp44 = tableSelectMode(0U);
-    gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
+    gfxSetTextRenderState((Gfx **) &D_803276D4);
     textSetColor(0xC8, 0xC8, 0x14, 0xA0);
     tableSelectIndex(3);
     if (D_80327614 != 0) {
@@ -1919,7 +1919,7 @@ void optionsScreenDraw(s32 unused) {
         temp_v0_10->words.w1 = (u32) &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))];
         D_803276D4 = temp_v0_10 + 6;
         gfxDrawTextureTileScaled(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))] + 0x200, 2, 1, 9, 9, 0x20, 0x20, 0x63, 0x92, 9, 9, 0, 0, temp_f20_2, temp_f20_2);
-        gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
+        gfxSetTextRenderState((Gfx **) &D_803276D4);
         textSetColor(0xC8, 0xC8, 0x14, 0xA0);
         tableSelectIndex(3);
         textSetPosition(0x76, 0x56);
@@ -2306,7 +2306,7 @@ s32 settingsScreenDraw(s32 unused) {
     temp_v0_5->words.w1 = (u32) &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x14))];
     D_803276D4 = temp_v0_5 + 6;
     gfxDrawTextureTileScaled(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x14))] + 0x200, 2, 1, 0x6D, 9, 0x20, 0x20, D_auto_803275F8 + 0x33, 0x67, 0x6D, 9, 0, 0, temp_f20, temp_f20);
-    gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
+    gfxSetTextRenderState((Gfx **) &D_803276D4);
     tableSelectIndex(2);
     var_a0 = 0x96;
     if (D_80134E60 == 0) {
@@ -2459,7 +2459,7 @@ s32 settingsScreenDraw(s32 unused) {
     }
     D_803276D4 = var_v0 + 6;
     gfxDrawTextureTileScaled(&D_803276D4, var_a1_10 + D_803275F4 + 0x200, 2, 1, 8, 0xD, 0x20, 0x20, (D_80125794 * 0xD) + (D_auto_803275F8 + 0x36), 0x66, 8, 0xD, 0, 0, var_f0_2, var_f0_2);
-    gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
+    gfxSetTextRenderState((Gfx **) &D_803276D4);
     textSetColor(0xFF, 0xAA, 0, 0xFF);
     switch (D_80134E64) {
     case 0:
@@ -2617,7 +2617,7 @@ block_43:
         temp_v0_12->words.w1 = (u32) &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))];
         D_803276D4 = temp_v0_12 + 6;
         gfxDrawTextureTileScaled(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))] + 0x200, 2, 1, 9, 9, 0x20, 0x20, 0x54, 0xA1, 9, 9, 0, 0, temp_f20_2, temp_f20_2);
-        gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
+        gfxSetTextRenderState((Gfx **) &D_803276D4);
         textSetColor(0xC8, 0xC8, 0x14, 0xA0);
         tableSelectIndex(3);
         textSetPosition(0x76, 0x56);

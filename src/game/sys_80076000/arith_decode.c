@@ -327,7 +327,7 @@ s32 hudDrawAll(void) {
     hudDrawSplitScreenDividers();
     if ((u32) (D_8012578C - 9) < 2U) {
         if (D_auto_801B4AD4 == 0) {
-            gfxSetTextRenderState((Unknown800AB128 **) &D_8037A174);
+            gfxSetTextRenderState((Gfx **) &D_8037A174);
             tableSelectIndex(2);
             textSetColor(0xFA, 0x1E, 0x1E, 0xFF);
             textSetPosition(0, 0x64);
@@ -397,7 +397,7 @@ s32 hudDrawAll(void) {
         if (gameGetCurrentState()->unk0 == 7U) {
             D_8012578C = 4;
         } else {
-            gfxSetTextRenderState((Unknown800AB128 **) &D_8037A174);
+            gfxSetTextRenderState((Gfx **) &D_8037A174);
             tableSelectIndex(4);
             textSetColor(0xFF, 0xFF, 0xFF, ~D_auto_801B4AD4 & 0xFF);
             textSetPosition(0x23, 0x20);
@@ -483,7 +483,7 @@ s32 hudDrawAll(void) {
             hudDrawRotatingOverlay(temp_s1);
             D_801428D8 += 1;
             if (gameStateModeIs3To6() != 0) {
-                gfxSetTextRenderState((Unknown800AB128 **) &D_8037A174);
+                gfxSetTextRenderState((Gfx **) &D_8037A174);
                 tableSelectIndex(4);
                 textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
                 textSetPosition(0, 0x78);
@@ -744,7 +744,7 @@ block_15:
                 D_8037A174 = temp_t4 + 15;
                 gfxDrawTextureTileScaled(&D_8037A174, D_auto_80382DA0 + (&D_auto_80382DA0 + 0x1E0), 2, 1, 0x86, 0x26, 0x20, 0x20, 0x5D, 0x56, 0x86, 0x26, 0, 0, D_auto_8007503C, D_auto_8007503C);
                 if (gameStateModeIs3To6() != 0) {
-                    gfxSetTextRenderState((Unknown800AB128 **) &D_8037A174);
+                    gfxSetTextRenderState((Gfx **) &D_8037A174);
                     tableSelectIndex(4);
                     textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
                     textSetPosition(0, 0x96);
@@ -812,7 +812,7 @@ block_15:
                 (*(s32 *)((u8 *)(temp_v0_4) + 0x9C)) = 0x04000400;
                 (*(void **)((u8 *)(temp_v0_4) + 0x5C)) = (void *) (D_8037ADCC + (&D_8037ADCC - 0x54));
                 tableSelectIndex(0);
-                gfxSetTextRenderState((Unknown800AB128 **) &D_8037A174);
+                gfxSetTextRenderState((Gfx **) &D_8037A174);
                 textSetColor(0xAA, 0xAA, 0xAA, 0xFF);
                 textSetPosition(0x30, 0x15);
                 temp_s0_5 = (s16) temp_v0->reserves;
@@ -824,7 +824,7 @@ block_15:
                 textDrawNumberReversed(&D_8037A174, var_v0);
             } else {
                 tableSelectIndex(0);
-                gfxSetTextRenderState((Unknown800AB128 **) &D_8037A174);
+                gfxSetTextRenderState((Gfx **) &D_8037A174);
                 textSetColor(0xAA, 0xAA, 0xAA, 0xFF);
             }
             textSetPosition(0x9C, 0x1A);
@@ -1055,7 +1055,7 @@ block_42:
                     D_8037A174 = temp_t1 + 37;
                     (*(s32 *)((u8 *)(temp_t1) + 0x120)) = 0xB3000000;
                     (*(s32 *)((u8 *)(temp_t1) + 0x124)) = 0x04000400;
-                    gfxSetTextRenderState((Unknown800AB128 **) &D_8037A174);
+                    gfxSetTextRenderState((Gfx **) &D_8037A174);
                     textSetPosition(0x117, 0x28);
                     textDrawNumberReversed(&D_8037A174, local.sp4C);
                 }
@@ -1109,7 +1109,7 @@ block_42:
                 (*(s32 *)((u8 *)(temp_v1_5) + 0x98)) = 0xB3000000;
                 (*(s32 *)((u8 *)(temp_v1_5) + 0x9C)) = 0x04000400;
                 (*(void **)((u8 *)(temp_v1_5) + 0x5C)) = (void *) (D_auto_8037ADC0 + temp_s0_6);
-                gfxSetTextRenderState((Unknown800AB128 **) &D_8037A174);
+                gfxSetTextRenderState((Gfx **) &D_8037A174);
                 textSetPosition(0x11A, 0x14);
                 temp_v0_6 = (*(u16 *)((u8 *)((((*(s32 *)((u8 *)(local.sp54) + 0x468)) * 2) + local.sp54)) + 0x480));
                 textDrawNumberReversed(&D_8037A174, (s16) temp_v0_6);
@@ -1484,7 +1484,7 @@ void hudDrawForPlayers2(s32 unused) {
                     (*(s32 *)((u8 *)(temp_a2) + 0x1C)) = 0x04000400;
                 }
             }
-            gfxSetTextRenderState((Unknown800AB128 **) &D_8037A174);
+            gfxSetTextRenderState((Gfx **) &D_8037A174);
             tableSelectIndex(0);
             textSetColor(0xAA, 0xAA, 0xAA, 0xFF);
             if ((*(s32 *)((u8 *)(&D_auto_8037A150) + 0)) != 0) {
@@ -1639,7 +1639,7 @@ void hudDrawForPlayers2(s32 unused) {
             (*(s32 *)((u8 *)(temp_v1_7) + 0x7C)) = 0;
             (*(s32 *)((u8 *)(temp_v1_7) + 0x80)) = 0xB3000000;
             (*(s32 *)((u8 *)(temp_v1_7) + 0x84)) = 0x04000400;
-            gfxSetTextRenderState((Unknown800AB128 **) &D_8037A174);
+            gfxSetTextRenderState((Gfx **) &D_8037A174);
             textSetPosition(0x11C, 0x63);
             textDrawNumberReversed(&D_8037A174, sp56);
         }
@@ -1686,7 +1686,7 @@ void hudDrawForPlayers2(s32 unused) {
             (*(s32 *)((u8 *)(temp_v1_8) + 0x88)) = 0xB3000000;
             (*(s32 *)((u8 *)(temp_v1_8) + 0x8C)) = 0x04000400;
             (*(void **)((u8 *)(temp_v1_8) + 0x4C)) = (void *) (*((*temp_a1_2 * 4) + D_auto_8037AD78) + D_auto_8037AD78);
-            gfxSetTextRenderState((Unknown800AB128 **) &D_8037A174);
+            gfxSetTextRenderState((Gfx **) &D_8037A174);
             textSetPosition(0x11C, 0xCF);
             textDrawNumberReversed(&D_8037A174, sp5E);
         }
@@ -1758,7 +1758,7 @@ void hudDrawForPlayers2(s32 unused) {
             (*(s32 *)((u8 *)(temp_a1_3) + 0x18)) = 0xB3000000;
             temp_a1_3->words.w1 = (temp_v1_10 << 0x18) | (temp_v1_10 << 0x10) | (temp_v1_10 << 8) | D_auto_8037A170;
         }
-        gfxSetTextRenderState((Unknown800AB128 **) &D_8037A174);
+        gfxSetTextRenderState((Gfx **) &D_8037A174);
         if ((*(s32 *)((u8 *)(&D_auto_8037A150) + 0)) != 0) {
             textSetPosition(0x11E, 0x78 - sp66);
             temp_v0_9 = (*(u16 *)((u8 *)((((*(s32 *)((u8 *)(D_auto_8037A120) + 0x468)) * 2) + D_auto_8037A120)) + 0x480));
@@ -2219,7 +2219,7 @@ void hudDrawForPlayers3(s32 unused) {
                 (*(s32 *)((u8 *)(temp_a2_2) + 0x18)) = 0xB3000000;
                 (*(s32 *)((u8 *)(temp_a2_2) + 0x1C)) = 0x04000400;
             }
-            gfxSetTextRenderState((Unknown800AB128 **) &D_8037A174);
+            gfxSetTextRenderState((Gfx **) &D_8037A174);
             tableSelectIndex(1);
             textSetColor(0xAA, 0xAA, 0xAA, 0xFF);
             if ((*(s32 *)((u8 *)(&D_auto_8037A150) + 0)) != 0) {
@@ -2413,7 +2413,7 @@ void hudDrawForPlayers3(s32 unused) {
         (*(s32 *)((u8 *)(temp_v1_9) + 0x7C)) = 0;
         (*(s32 *)((u8 *)(temp_v1_9) + 0x80)) = 0xB3000000;
         (*(s32 *)((u8 *)(temp_v1_9) + 0x84)) = 0x04000400;
-        gfxSetTextRenderState((Unknown800AB128 **) &D_8037A174);
+        gfxSetTextRenderState((Gfx **) &D_8037A174);
         textSetPosition(0x120, 0x64);
         textDrawNumberReversed(&D_8037A174, sp76);
     }
@@ -2460,7 +2460,7 @@ void hudDrawForPlayers3(s32 unused) {
         (*(s32 *)((u8 *)(temp_v1_10) + 0x88)) = 0xB3000000;
         (*(s32 *)((u8 *)(temp_v1_10) + 0x8C)) = 0x04000400;
         (*(void **)((u8 *)(temp_v1_10) + 0x4C)) = (void *) (*((*temp_a1_2 * 4) + D_auto_8037AD78) + D_auto_8037AD78);
-        gfxSetTextRenderState((Unknown800AB128 **) &D_8037A174);
+        gfxSetTextRenderState((Gfx **) &D_8037A174);
         textSetPosition(0x30, 0xD0);
         textDrawNumberReversed(&D_8037A174, sp7E);
     }
@@ -2507,7 +2507,7 @@ void hudDrawForPlayers3(s32 unused) {
         (*(s32 *)((u8 *)(temp_v1_11) + 0x88)) = 0xB3000000;
         (*(s32 *)((u8 *)(temp_v1_11) + 0x8C)) = 0x04000400;
         (*(void **)((u8 *)(temp_v1_11) + 0x4C)) = (void *) (*((*temp_a1_3 * 4) + D_auto_8037AD78) + D_auto_8037AD78);
-        gfxSetTextRenderState((Unknown800AB128 **) &D_8037A174);
+        gfxSetTextRenderState((Gfx **) &D_8037A174);
         textSetPosition(0x120, 0xD0);
         textDrawNumberReversed(&D_8037A174, sp86);
     }
@@ -2594,7 +2594,7 @@ void hudDrawForPlayers3(s32 unused) {
         (*(s32 *)((u8 *)(temp_a1_5) + 0x18)) = 0xB3000000;
         temp_a1_5->words.w1 = (temp_v1_14 << 0x18) | (temp_v1_14 << 0x10) | (temp_v1_14 << 8) | D_auto_8037A170;
     }
-    gfxSetTextRenderState((Unknown800AB128 **) &D_8037A174);
+    gfxSetTextRenderState((Gfx **) &D_8037A174);
     tableSelectIndex(1);
     if ((*(s32 *)((u8 *)(&D_auto_8037A150) + 0)) != 0) {
         textSetPosition(0x121, 0x77 - sp5E);
@@ -3160,7 +3160,7 @@ void hudDrawForPlayers4(s32 unused) {
                 (*(s32 *)((u8 *)(temp_a2_3) + 0x18)) = 0xB3000000;
                 (*(s32 *)((u8 *)(temp_a2_3) + 0x1C)) = 0x04000400;
             }
-            gfxSetTextRenderState((Unknown800AB128 **) &D_8037A174);
+            gfxSetTextRenderState((Gfx **) &D_8037A174);
             tableSelectIndex(1);
             textSetColor(0xAA, 0xAA, 0xAA, 0xFF);
             if ((*(s32 *)((u8 *)(&D_auto_8037A150) + 0)) != 0) {
@@ -3392,7 +3392,7 @@ void hudDrawForPlayers4(s32 unused) {
         (*(s32 *)((u8 *)(temp_v1_11) + 0x7C)) = 0;
         (*(s32 *)((u8 *)(temp_v1_11) + 0x80)) = 0xB3000000;
         (*(s32 *)((u8 *)(temp_v1_11) + 0x84)) = 0x04000400;
-        gfxSetTextRenderState((Unknown800AB128 **) &D_8037A174);
+        gfxSetTextRenderState((Gfx **) &D_8037A174);
         textSetPosition(0x30, 0x64);
         textDrawNumberReversed(&D_8037A174, sp86);
     }
@@ -3439,7 +3439,7 @@ void hudDrawForPlayers4(s32 unused) {
         (*(s32 *)((u8 *)(temp_v1_12) + 0x88)) = 0xB3000000;
         (*(s32 *)((u8 *)(temp_v1_12) + 0x8C)) = 0x04000400;
         (*(void **)((u8 *)(temp_v1_12) + 0x4C)) = (void *) (*((*temp_a1_2 * 4) + D_auto_8037AD78) + D_auto_8037AD78);
-        gfxSetTextRenderState((Unknown800AB128 **) &D_8037A174);
+        gfxSetTextRenderState((Gfx **) &D_8037A174);
         textSetPosition(0x120, 0x64);
         textDrawNumberReversed(&D_8037A174, sp8E);
     }
@@ -3486,7 +3486,7 @@ void hudDrawForPlayers4(s32 unused) {
         (*(s32 *)((u8 *)(temp_v1_13) + 0x88)) = 0xB3000000;
         (*(s32 *)((u8 *)(temp_v1_13) + 0x8C)) = 0x04000400;
         (*(void **)((u8 *)(temp_v1_13) + 0x4C)) = (void *) (*((*temp_a1_3 * 4) + D_auto_8037AD78) + D_auto_8037AD78);
-        gfxSetTextRenderState((Unknown800AB128 **) &D_8037A174);
+        gfxSetTextRenderState((Gfx **) &D_8037A174);
         textSetPosition(0x30, 0xD0);
         textDrawNumberReversed(&D_8037A174, sp96);
     }
@@ -3535,7 +3535,7 @@ void hudDrawForPlayers4(s32 unused) {
         (*(s32 *)((u8 *)(temp_v1_14) + 0x90)) = 0xFA000101;
         (*(s32 *)((u8 *)(temp_v1_14) + 0x94)) = (s32) (D_auto_8037A170 | ~0xFF);
         (*(void **)((u8 *)(temp_v1_14) + 0x4C)) = (void *) (*((*temp_a1_4 * 4) + D_auto_8037AD78) + D_auto_8037AD78);
-        gfxSetTextRenderState((Unknown800AB128 **) &D_8037A174);
+        gfxSetTextRenderState((Gfx **) &D_8037A174);
         textSetPosition(0x120, 0xD0);
         textDrawNumberReversed(&D_8037A174, sp9E);
     }
@@ -3637,7 +3637,7 @@ void hudDrawForPlayers4(s32 unused) {
         (*(s32 *)((u8 *)(temp_a1_7) + 0x18)) = 0xB3000000;
         temp_a1_7->words.w1 = (temp_v1_18 << 0x18) | (temp_v1_18 << 0x10) | (temp_v1_18 << 8) | D_auto_8037A170;
     }
-    gfxSetTextRenderState((Unknown800AB128 **) &D_8037A174);
+    gfxSetTextRenderState((Gfx **) &D_8037A174);
     tableSelectIndex(1);
     if ((*(s32 *)((u8 *)(&D_auto_8037A150) + 0)) != 0) {
         textSetPosition(0x30, 0x77 - sp66);
@@ -4804,7 +4804,7 @@ void resultsDrawStats(void) {
     textSetColor(0xFF, 0, 0, 0xFF);
     hudDrawStatusPanelTitled(0x1C, 0x2D, 1, 0);
     player = playerGetRecord(0);
-    gfxSetTextRenderState((Unknown800AB128 **)&D_8037A174);
+    gfxSetTextRenderState((Gfx **)&D_8037A174);
     textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
     tableSelectIndex(4);
     textSetPosition(0x28, 0x43);

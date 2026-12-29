@@ -379,7 +379,7 @@ void effectUpdateEmber(EffectKind11 *d, s32 *state) {
 #include "shared/bt_span_1000_code_8008011c.h"
 
 void objectDrawTransformed(EffectKind11 *obj) {
-    Unknown8008FC9C xf = D_80071C04;
+    ViewMatrix xf = D_80071C04;
     s32 session;
 
     if (obj->part != 0) {

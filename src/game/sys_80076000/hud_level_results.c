@@ -133,7 +133,7 @@ void hudDrawLevelResults(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 a
     hudDrawStatusPanelDetails();
     value803B75ACSet(8);
     textSetColor(0xFF, 0, 0, 0xFF);
-    gfxSetTextRenderState((Unknown800AB128 **) &D_8037A174);
+    gfxSetTextRenderState((Gfx **) &D_8037A174);
     textSetColor(0xFF, 0xFF, 0xFF, 0xFF);
     tableSelectIndex(4);
     if (arg9 != 0) {

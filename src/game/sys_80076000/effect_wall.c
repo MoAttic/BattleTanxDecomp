@@ -399,7 +399,7 @@ INCLUDE_ASM("span_1000", effectKind0EUpdate);
 #endif
 void effectDrawRotatedModel(void *arg0) {
     f32 point[2];
-    EffectTransform matrix;
+    ViewMatrix matrix;
     f32 cosine;
     f32 sine;
     s32 scene;
@@ -407,11 +407,11 @@ void effectDrawRotatedModel(void *arg0) {
     matrix = D_80074E90;
     sine = angleSin((*(u16 *)((u8 *)(arg0) + 0x26)));
     cosine = angleCos((*(u16 *)((u8 *)(arg0) + 0x26)));
-    vec3CopyToUnk30(matrix.m, arg0 + 0xC);
-    matrix.m[0] = cosine;
-    matrix.m[10] = cosine;
-    matrix.m[8] = sine;
-    matrix.m[2] = -sine;
+    vec3CopyToUnk30(matrix.matrix, arg0 + 0xC);
+    matrix.matrix[0][0] = cosine;
+    matrix.matrix[2][2] = cosine;
+    matrix.matrix[2][0] = sine;
+    matrix.matrix[0][2] = -sine;
     scene = (s32)sceneGet();
     point[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
     point[0] = (*(f32 *)((u8 *)(arg0) + 0x14));

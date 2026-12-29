@@ -95,31 +95,31 @@ void textureLoadTileFromTable(u32 table, u16 index, s32 tile)
 #include "shared/bt_externs.h"
 
 void frameSetViewportScale(f32 scaleX, f32 scaleY) {
-    Unknown800AB0A4Part1 *frame = frameGetState();
-    Unknown800AB0A4 *source = frame->value28;
+    FrameState *frame = frameGetState();
+    FrameTexture *source = frame->texture;
 
     if (source != 0) {
-        f32 width = source->value04 * scaleX;
-        f32 height = source->value06 * scaleY;
+        f32 width = source->width * scaleX;
+        f32 height = source->height * scaleY;
 
-        frame->value1A = (s32)width << 6;
-        frame->value1C = (s32)height << 6;
+        frame->s = (s32)width << 6;
+        frame->t = (s32)height << 6;
     }
 }
 void frameAppendPipeSync(void)
 {
-    Unknown80078CF8 *record = frameGetState();
-    Unknown800AB128 *command = record->value04++;
-    command->value00 = 0xE7000000;
-    command->value04 = 0;
+    RenderFrame *record = frameGetState();
+    Gfx *command = record->overlay++;
+    command->words.w0 = 0xE7000000;
+    command->words.w1 = 0;
 }
-Unknown800AB15C *frameAllocateSlot(void)
+Gfx *frameAllocateSlot(void)
 {
-    Unknown800AB15CPart1 *record = frameGetState();
+    FrameState *record = frameGetState();
 
-    if (record->value24 == 0) {
-        record->value24 = record->value04++;
-        return record->value04;
+    if (record->overlayBranch == 0) {
+        record->overlayBranch = record->overlay++;
+        return record->overlay;
     }
     return 0;
 }

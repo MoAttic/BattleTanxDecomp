@@ -36,22 +36,22 @@ void effectClearObjectFlags(EffectKind21 *effect)
 
 
 void effectDrawGateKind21(EffectKind21 *effect) {
-    Unknown8008FC9C matrix = D_auto_80074C30;
+    ViewMatrix matrix = D_auto_80074C30;
     Scene *scene;
     SceneObject *object;
     s32 slot;
     s32 flags;
 
     if (effect->flags & 4) {
-        matrix.value00[16] = 0;
-        targetSetRotationBasis(matrix.value00, *(s32 *)&effect->x, 0, *(s32 *)&effect->z, effect->angle);
-        matrixScaleRows((f32 (*)[4])matrix.value00, D_auto_80074C78,
+        matrix.fixed = NULL;
+        targetSetRotationBasis(matrix.matrix, *(s32 *)&effect->x, 0, *(s32 *)&effect->z, effect->angle);
+        matrixScaleRows(matrix.matrix, D_auto_80074C78,
                       (17 - effect->count) / D_80074C74, D_auto_80074C78);
         scene = sceneGet();
         slot = effect->slot;
         object = &scene->objects[slot];
         flags = object->flags & 15;
-        sceneDrawModelIfVisible((s32)scene, effect->model, (s32)matrix.value00, 3,
+        sceneDrawModelIfVisible((s32)scene, effect->model, (s32)matrix.matrix, 3,
                       flags, &effect->z);
     }
 }

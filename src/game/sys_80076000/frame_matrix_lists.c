@@ -16,34 +16,14 @@
 #include "shared/bt_common_types_d507c48987bb.h"
 #include "shared/bt_span_1000_code_8007c700.h"
 
-typedef struct FrameFinishTask {
-    u8 reserved00[0x30];
-    s32 start;
-    s32 size;
-    u8 reserved38[8];
-    s32 value40;
-    u8 reserved44[4];
-} FrameFinishTask;
-
-typedef struct FrameFinishLists {
-    FrameFinishTask tasks[2];
-    u8 reserved90[0x30];
-    s16 bufferC0;
-    u8 reservedC2[6];
-    s32 strideC8;
-    u16 *pixelsCC;
-    u16 indexD0;
-    FrameFinishTask *currentD4;
-} FrameFinishLists;
-
 void *frameFinishAndSendTask(s32 *arg0, void *arg1) {
-    FrameFinishLists *lists = activeFrameLists;
+    FrameLists *lists = activeFrameLists;
     Gfx *cmd;
     Gfx *cmd2;
-    FrameFinishTask *task;
+    SchedulerTask *task;
     s32 value;
 
-    task = &lists->tasks[lists->indexD0];
+    task = &lists->tasks[lists->index];
     cmd = arg1;
     arg1 += 8;
     cmd->words.w0 = 0xE9000000;
@@ -53,15 +33,15 @@ void *frameFinishAndSendTask(s32 *arg0, void *arg1) {
     cmd2->words.w0 = 0xB8000000;
     cmd2->words.w1 = 0;
     osWritebackDCacheAll();
-    task->start = *arg0;
-    task->size = (((s32)arg1 - *arg0) >> 3) * 8;
-    ((FrameFinishLists *)activeFrameLists)->currentD4 = task;
-    if (((FrameFinishLists *)activeFrameLists)->bufferC0 != -1) {
-        value = (s32)(((FrameFinishLists *)activeFrameLists)->pixelsCC + ((FrameFinishLists *)activeFrameLists)->bufferC0 * ((FrameFinishLists *)activeFrameLists)->strideC8);
+    task->task.t.data_ptr = (u64 *)*arg0;
+    task->task.t.data_size = (((s32)arg1 - *arg0) >> 3) * 8;
+    ((FrameLists *)activeFrameLists)->task = task;
+    if (((FrameLists *)activeFrameLists)->available != -1) {
+        value = (s32)(((FrameLists *)activeFrameLists)->pixels + ((FrameLists *)activeFrameLists)->available * ((FrameLists *)activeFrameLists)->stride);
     } else {
         value = 0;
     }
-    ((FrameFinishLists *)activeFrameLists)->currentD4->value40 = value;
+    ((FrameLists *)activeFrameLists)->task->framebuffer = value;
     osSendMesg(scratchBufferGet(), (void *)0x29D, 1);
     return arg1;
 }
@@ -71,179 +51,179 @@ void *frameFinishAndSendTask(s32 *arg0, void *arg1) {
 #include "shared/bt_externs.h"
 
 u32 frameLoadMatrixMain(s32 source, u8 flags, u16 perspNorm) {
-    Unknown8007E41CPart1 *state = activeFrameLists;
+    FrameLists *state = activeFrameLists;
     u32 matrix;
 
     matrix = 0;
-    if (state->valueE8 < ((Unknown8007E41C *)(state->valueD0 * sizeof(Unknown8007E41C) + (u8 *)state->valueA0))->value04 + 0xC000) {
+    if (state->matrixCursor < ((FrameHeap *)(state->index * sizeof(FrameSlot) + (u8 *)&state->slots[0].heap))->matrices + 0xC000) {
         u32 *cmd;
         u32 *normCmd;
 
-        normCmd = state->valueD8;
-        state->valueD8 = normCmd + 2;
+        normCmd = state->lists[0];
+        state->lists[0] = normCmd + 2;
         normCmd[0] = 0xBC00000E;
         normCmd[1] = perspNorm;
-        matrixPackFixed(source, state->valueE8);
-        cmd = state->valueD8;
-        state->valueD8 = cmd + 2;
+        matrixPackFixed(source, state->matrixCursor);
+        cmd = state->lists[0];
+        state->lists[0] = cmd + 2;
         cmd[0] = (flags << 16) | 0x01000040;
-        cmd[1] = state->valueE8 - 0x80000000;
-        matrix = state->valueE8;
-        state->valueE8 = matrix + 0x40;
+        cmd[1] = state->matrixCursor - 0x80000000;
+        matrix = state->matrixCursor;
+        state->matrixCursor = matrix + 0x40;
     }
     return matrix;
 }
 u32 frameLoadMatrixOverlay(u32 source, u8 flags, u16 perspNorm)
 {
-    Unknown8007E41CPart1 *state = activeFrameLists;
+    FrameLists *state = activeFrameLists;
     u32 matrix = 0;
 
-    if (state->valueE8 < ((Unknown8007E41C *)(state->valueD0 * sizeof(Unknown8007E41C) + (u8 *)state->valueA0))->value04 + 0xC000) {
+    if (state->matrixCursor < ((FrameHeap *)(state->index * sizeof(FrameSlot) + (u8 *)&state->slots[0].heap))->matrices + 0xC000) {
         u32 *cmd;
         u32 *persp;
 
-        persp = state->valueDC;
-        state->valueDC = persp + 2;
+        persp = state->lists[1];
+        state->lists[1] = persp + 2;
         persp[0] = 0xBC00000E;
         persp[1] = perspNorm;
-        matrixPackFixed(source, state->valueE8);
-        cmd = state->valueDC;
-        state->valueDC = cmd + 2;
+        matrixPackFixed(source, state->matrixCursor);
+        cmd = state->lists[1];
+        state->lists[1] = cmd + 2;
         cmd[0] = (flags << 16) | 0x01000040;
-        cmd[1] = state->valueE8 - 0x80000000;
-        matrix = state->valueE8;
-        state->valueE8 = matrix + 0x40;
+        cmd[1] = state->matrixCursor - 0x80000000;
+        matrix = state->matrixCursor;
+        state->matrixCursor = matrix + 0x40;
     }
     return matrix;
 }
-void matrixAppendCachedList0(Unknown8007E75CPart1 *source, u8 flags) {
-    Unknown8007E75C *state = activeFrameLists;
-    Unknown8007E41C *bank = &state->value90[state->valueD0];
-    u32 matrix = source->value40;
+void matrixAppendCachedList0(ViewMatrix *source, u8 flags) {
+    FrameLists *state = activeFrameLists;
+    FrameSlot *bank = &state->slots[state->index];
+    u32 matrix = source->fixed;
     u32 *cmd;
 
     if (matrix == 0) {
-        if (state->valueE8 >= bank->value14 + 0xC000) {
+        if (state->matrixCursor >= bank->heap.matrices + 0xC000) {
             return;
         }
-        matrixPackFixed(source->value00, (s32 *)state->valueE8);
-        matrix = state->valueE8;
-        source->value40 = matrix;
-        state->valueE8 += 0x40;
+        matrixPackFixed(source->matrix, (s32 *)state->matrixCursor);
+        matrix = state->matrixCursor;
+        source->fixed = matrix;
+        state->matrixCursor += 0x40;
     }
-    cmd = state->valueD8;
-    state->valueD8 = cmd + 2;
+    cmd = state->lists[0];
+    state->lists[0] = cmd + 2;
     cmd[0] = (flags << 16) | 0x01000040;
     cmd[1] = matrix - 0x80000000;
 }
-void matrixAppendCachedList1(Unknown8007E694Part1 *matrix, u8 params) {
-    Unknown8007E694 *ctx = activeFrameLists;
-    Unknown8007E41C *bank = &ctx->value90[ctx->valueD0];
-    u32 addr = matrix->value40;
+void matrixAppendCachedList1(ViewMatrix *matrix, u8 params) {
+    FrameLists *ctx = activeFrameLists;
+    FrameSlot *bank = &ctx->slots[ctx->index];
+    u32 addr = matrix->fixed;
     u32 *cmd;
 
     if (addr == 0) {
-        if (ctx->valueE8 >= bank->value14 + 0xC000) {
+        if (ctx->matrixCursor >= bank->heap.matrices + 0xC000) {
             return;
         }
-        matrixPackFixed(matrix, ctx->valueE8);
-        addr = ctx->valueE8;
-        matrix->value40 = addr;
-        ctx->valueE8 += 0x40;
+        matrixPackFixed(matrix, ctx->matrixCursor);
+        addr = ctx->matrixCursor;
+        matrix->fixed = addr;
+        ctx->matrixCursor += 0x40;
     }
-    cmd = ctx->valueDC;
-    ctx->valueDC = cmd + 2;
+    cmd = ctx->lists[1];
+    ctx->lists[1] = cmd + 2;
     cmd[0] = (params << 16) | 0x01000040;
     cmd[1] = addr - 0x80000000;
 }
-void matrixAppendCachedList0Alt(Unknown8007E75CPart1 *source, u8 flags) {
-    Unknown8007E75C *state = activeFrameLists;
-    Unknown8007E41C *bank = &state->value90[state->valueD0];
-    u32 matrix = source->value40;
+void matrixAppendCachedList0Alt(ViewMatrix *source, u8 flags) {
+    FrameLists *state = activeFrameLists;
+    FrameSlot *bank = &state->slots[state->index];
+    u32 matrix = source->fixed;
     u32 *cmd;
 
     if (matrix == 0) {
-        if (state->valueE8 >= bank->value14 + 0xC000) {
+        if (state->matrixCursor >= bank->heap.matrices + 0xC000) {
             return;
         }
-        matrixPackFixed(source->value00, (s32 *)state->valueE8);
-        matrix = state->valueE8;
-        source->value40 = matrix;
-        state->valueE8 += 0x40;
+        matrixPackFixed(source->matrix, (s32 *)state->matrixCursor);
+        matrix = state->matrixCursor;
+        source->fixed = matrix;
+        state->matrixCursor += 0x40;
     }
-    cmd = state->valueD8;
-    state->valueD8 = cmd + 2;
+    cmd = state->lists[0];
+    state->lists[0] = cmd + 2;
     cmd[0] = (flags << 16) | 0x01000040;
     cmd[1] = matrix - 0x80000000;
 }
-void matrixAppendCachedList1Alt(Unknown8007E694Part1 *matrix, u8 params) {
-    u32 addr = matrix->value40;
-    Unknown8007E694 *ctx = activeFrameLists;
-    Unknown8007E41C *bank = &ctx->value90[ctx->valueD0];
+void matrixAppendCachedList1Alt(ViewMatrix *matrix, u8 params) {
+    u32 addr = matrix->fixed;
+    FrameLists *ctx = activeFrameLists;
+    FrameSlot *bank = &ctx->slots[ctx->index];
     u32 *cmd;
 
     if (addr == 0) {
-        if (ctx->valueE8 >= bank->value14 + 0xC000) {
+        if (ctx->matrixCursor >= bank->heap.matrices + 0xC000) {
             return;
         }
-        matrixPackFixed(matrix, ctx->valueE8);
-        addr = ctx->valueE8;
-        matrix->value40 = addr;
-        ctx->valueE8 += 0x40;
+        matrixPackFixed(matrix, ctx->matrixCursor);
+        addr = ctx->matrixCursor;
+        matrix->fixed = addr;
+        ctx->matrixCursor += 0x40;
     }
-    cmd = ctx->valueDC;
-    ctx->valueDC = cmd + 2;
+    cmd = ctx->lists[1];
+    ctx->lists[1] = cmd + 2;
     cmd[0] = (params << 16) | 0x01000040;
     cmd[1] = addr - 0x80000000;
 }
 void frameLoadProjectionMain(void *view, u16 perspNorm) {
-    Unknown8007E75CPart1 *proj = view;
-    Unknown8007E75C *state = activeFrameLists;
-    Unknown8007E41C *bank = &state->value90[state->valueD0];
-    u32 matrix = proj->value40;
+    ViewMatrix *proj = view;
+    FrameLists *state = activeFrameLists;
+    FrameSlot *bank = &state->slots[state->index];
+    u32 matrix = proj->fixed;
     u32 *cmd;
     u32 *cmd2;
 
     if (matrix == 0) {
-        if (state->valueE8 >= bank->value14 + 0xC000) {
+        if (state->matrixCursor >= bank->heap.matrices + 0xC000) {
             return;
         }
-        matrixPackFixed(proj->value00, (s32 *)state->valueE8);
-        matrix = state->valueE8;
-        proj->value40 = matrix;
-        state->valueE8 += 0x40;
+        matrixPackFixed(proj->matrix, (s32 *)state->matrixCursor);
+        matrix = state->matrixCursor;
+        proj->fixed = matrix;
+        state->matrixCursor += 0x40;
     }
-    cmd = state->valueD8;
-    state->valueD8 = cmd + 2;
+    cmd = state->lists[0];
+    state->lists[0] = cmd + 2;
     cmd[0] = 0xBC00000E;
     cmd[1] = perspNorm;
-    cmd2 = state->valueD8;
-    state->valueD8 = cmd2 + 2;
+    cmd2 = state->lists[0];
+    state->lists[0] = cmd2 + 2;
     cmd2[0] = 0x01030040;
     cmd2[1] = matrix - 0x80000000;
 }
-void frameLoadProjectionOverlay(Unknown8007E9C8Part1 *proj, u16 perspNorm) {
-    Unknown8007E9C8 *state = activeFrameLists;
-    Unknown8007E41C *bank = &state->value90[state->valueD0];
-    u32 matrix = proj->value40;
+void frameLoadProjectionOverlay(ViewMatrix *proj, u16 perspNorm) {
+    FrameLists *state = activeFrameLists;
+    FrameSlot *bank = &state->slots[state->index];
+    u32 matrix = proj->fixed;
     u32 *cmd;
     u32 *cmd2;
 
     if (matrix == 0) {
-        if (state->valueE8 >= bank->value14 + 0xC000) {
+        if (state->matrixCursor >= bank->heap.matrices + 0xC000) {
             return;
         }
-        matrixPackFixed(proj, state->valueE8);
-        matrix = state->valueE8;
-        proj->value40 = matrix;
-        state->valueE8 += 0x40;
+        matrixPackFixed(proj, state->matrixCursor);
+        matrix = state->matrixCursor;
+        proj->fixed = matrix;
+        state->matrixCursor += 0x40;
     }
-    cmd = state->valueDC;
-    state->valueDC = cmd + 2;
+    cmd = state->lists[1];
+    state->lists[1] = cmd + 2;
     cmd[0] = 0xBC00000E;
     cmd[1] = perspNorm;
-    cmd2 = state->valueDC;
-    state->valueDC = cmd2 + 2;
+    cmd2 = state->lists[1];
+    state->lists[1] = cmd2 + 2;
     cmd2[0] = 0x01030040;
     cmd2[1] = matrix - 0x80000000;
 }
@@ -254,8 +234,8 @@ s32 gfxAppendSlotMatrixList0(s32 params) {
     FrameSlot *slot = &frame->slots[frame->index];
 
     command->words.w0 = ((u32)(u8)params << 16) | 0x01000040U;
-    command->words.w1 = slot->words[5] - 0x80000000U;
-    return slot->words[5];
+    command->words.w1 = slot->heap.matrices - 0x80000000U;
+    return slot->heap.matrices;
 }
 
 s32 gfxAppendSlotMatrixList1(s32 params) {
@@ -264,8 +244,8 @@ s32 gfxAppendSlotMatrixList1(s32 params) {
     FrameSlot *slot = &frame->slots[frame->index];
 
     command->words.w0 = ((u32)(u8)params << 16) | 0x01000040U;
-    command->words.w1 = slot->words[5] - 0x80000000U;
-    return slot->words[5];
+    command->words.w1 = slot->heap.matrices - 0x80000000U;
+    return slot->heap.matrices;
 }
 
 void gfxAppendMatrixAddressList0(u32 address, s32 params) {
@@ -284,36 +264,36 @@ void gfxAppendMatrixAddressList0Alt(u32 address, s32 params) {
 }
 void gfxAppendPerspNormMatrix(u32 matrix, u8 flags, u16 perspNorm)
 {
-    Unknown8007EBDC *state = activeFrameLists;
+    FrameLists *state = activeFrameLists;
     u32 *cmd;
     u32 *cmd2;
 
-    cmd = state->valueD8;
-    state->valueD8 = cmd + 2;
+    cmd = state->lists[0];
+    state->lists[0] = cmd + 2;
     cmd[0] = 0xBC00000E;
     cmd[1] = perspNorm;
-    cmd2 = state->valueD8;
-    state->valueD8 = cmd2 + 2;
+    cmd2 = state->lists[0];
+    state->lists[0] = cmd2 + 2;
     cmd2[0] = (flags << 16) | 0x01000040;
     cmd2[1] = matrix - 0x80000000;
 }
 u32 matrixPackAppendList0(u32 source, u8 flags) {
-    Unknown8007E41CPart1 *state = activeFrameLists;
+    FrameLists *state = activeFrameLists;
     u32 matrix;
     u32 cursor;
 
-    cursor = state->valueE8;
+    cursor = state->matrixCursor;
     matrix = 0;
-    if (((Unknown8007E41C *)(state->valueD0 * sizeof(Unknown8007E41C) + (u8 *)state->valueA0))->value04 + 0xC000 > cursor) {
+    if (((FrameHeap *)(state->index * sizeof(FrameSlot) + (u8 *)&state->slots[0].heap))->matrices + 0xC000 > cursor) {
         u32 *cmd;
 
         matrixPackFixed(source, cursor);
-        cmd = state->valueD8;
-        state->valueD8 = cmd + 2;
+        cmd = state->lists[0];
+        state->lists[0] = cmd + 2;
         cmd[0] = (flags << 16) | 0x01000040;
-        cmd[1] = state->valueE8 - 0x80000000;
-        matrix = state->valueE8;
-        state->valueE8 = matrix + 0x40;
+        cmd[1] = state->matrixCursor - 0x80000000;
+        matrix = state->matrixCursor;
+        state->matrixCursor = matrix + 0x40;
     }
     return matrix;
 }
@@ -322,21 +302,21 @@ u32 matrixPackAppendList1(s32 source, s32 flags)
     u32 matrix = 0;
     u32 cursor;
     u32 *command;
-    Unknown8007ECE8 *state;
+    FrameLists *state;
 
     state = activeFrameLists;
     do {
-        cursor = state->valueE8;
-        if (cursor >= (state->valueD0 + state->value90)->value14 + 0xC000) {
+        cursor = state->matrixCursor;
+        if (cursor >= (state->index + state->slots)->heap.matrices + 0xC000) {
             break;
         }
         matrixPackFixed(source, cursor);
-        command = state->valueDC;
-        state->valueDC = command + 2;
+        command = state->lists[1];
+        state->lists[1] = command + 2;
         command[0] = ((flags & 0xFF) << 16) | 0x01000040;
-        command[1] = state->valueE8 - 0x80000000U;
-        matrix = state->valueE8;
-        state->valueE8 = matrix + 0x40;
+        command[1] = state->matrixCursor - 0x80000000U;
+        matrix = state->matrixCursor;
+        state->matrixCursor = matrix + 0x40;
     } while (0);
     return matrix;
 }
@@ -345,41 +325,41 @@ u32 matrixPackAppendList0Alt(s32 source, s32 flags)
     u32 matrix = 0;
     u32 cursor;
     u32 *command;
-    Unknown8007ECE8 *state;
+    FrameLists *state;
 
     state = activeFrameLists;
     do {
-        cursor = state->valueE8;
-        if (cursor >= (state->valueD0 + state->value90)->value14 + 0xC000) {
+        cursor = state->matrixCursor;
+        if (cursor >= (state->index + state->slots)->heap.matrices + 0xC000) {
             break;
         }
         matrixPackFixed(source, cursor);
-        command = state->valueD8;
-        state->valueD8 = command + 2;
+        command = state->lists[0];
+        state->lists[0] = command + 2;
         command[0] = ((flags & 0xFF) << 16) | 0x01000040;
-        command[1] = state->valueE8 - 0x80000000U;
-        matrix = state->valueE8;
-        state->valueE8 = matrix + 0x40;
+        command[1] = state->matrixCursor - 0x80000000U;
+        matrix = state->matrixCursor;
+        state->matrixCursor = matrix + 0x40;
     } while (0);
     return matrix;
 }
 u32 matrixPackAppendList1Alt(u32 source, u8 flags) {
-    Unknown8007E41CPart1 *state = activeFrameLists;
+    FrameLists *state = activeFrameLists;
     u32 matrix;
     u32 cursor;
 
-    cursor = state->valueE8;
+    cursor = state->matrixCursor;
     matrix = 0;
-    if (((Unknown8007E41C *)(state->valueD0 * sizeof(Unknown8007E41C) + (u8 *)state->valueA0))->value04 + 0xC000 > cursor) {
+    if (((FrameHeap *)(state->index * sizeof(FrameSlot) + (u8 *)&state->slots[0].heap))->matrices + 0xC000 > cursor) {
         u32 *cmd;
 
         matrixPackFixed(source, cursor);
-        cmd = state->valueDC;
-        state->valueDC = cmd + 2;
+        cmd = state->lists[1];
+        state->lists[1] = cmd + 2;
         cmd[0] = (flags << 16) | 0x01000040;
-        cmd[1] = state->valueE8 - 0x80000000;
-        matrix = state->valueE8;
-        state->valueE8 = matrix + 0x40;
+        cmd[1] = state->matrixCursor - 0x80000000;
+        matrix = state->matrixCursor;
+        state->matrixCursor = matrix + 0x40;
     }
     return matrix;
 }
@@ -443,9 +423,9 @@ void *frameListsOffsetD8Get(void) {
 
 s32 frameFlipLists(void) {
     FrameLists *frame = activeFrameLists;
-    s32 count = frame->count;
+    s32 count = (s32)frame->task;
 
-    frame->count = 0;
+    frame->task = 0;
     frame->index ^= 1;
     return count;
 }
@@ -1325,7 +1305,7 @@ s32 drawGroupAddItem(Gfx *key, Gfx *list, void *view, void *fixed, Gfx *commands
 
     if (matrix) {
         if (!matrix->fixed) {
-            if ((u32)state->matrices >= slot->words[5] + 0xC000) {
+            if ((u32)state->matrices >= slot->heap.matrices + 0xC000) {
                 return -1;
             }
             matrixPackFixed(matrix, state->matrices);
@@ -1485,7 +1465,7 @@ void billboardGroupsRender(s32 bucket, void *matrices, u16 *indices) {
                     }
                     matrixTransformPoint((f32 (*)[4])&camera->view, (Vec3f *)item->position, &position);
                     vec3CopyToUnk30(&model, &position);
-                    if ((u32)state->matrices >= slot->words[5] + 0xC000) {
+                    if ((u32)state->matrices >= slot->heap.matrices + 0xC000) {
                         return;
                     }
                     matrixPackFixed(&model, state->matrices);
@@ -2333,7 +2313,7 @@ void sceneAddModelPartDrawItem(Scene *level, s32 arg1, void *arg2, void *arg3, s
     void *var_a1;
 
     if (arg1 != -1) {
-        temp_v1 = level->modelRefs + (arg1 * 0xC);
+        temp_v1 = (void *)level->modelRefs + (arg1 * 0xC);
         if (arg2 != NULL) {
             sp24 = (*(f32 *)((u8 *)(arg2) + 0x30));
             sp20 = (*(f32 *)((u8 *)(arg2) + 0x38));
@@ -2414,7 +2394,7 @@ void sceneAddBillboardPartDrawItem(Scene *arg0, s32 arg1, void *arg2, void *arg3
     void *var_a1;
 
     if (arg1 != -1) {
-        temp_v1 = arg0->modelRefs + (arg1 * 0xC);
+        temp_v1 = (void *)arg0->modelRefs + (arg1 * 0xC);
         if (arg2 != NULL) {
             sp24 = (*(f32 *)((u8 *)(arg2) + 0x30));
             sp20 = (*(f32 *)((u8 *)(arg2) + 0x38));
@@ -2508,7 +2488,7 @@ void sceneQueueModelPartsMasked(Scene *scene, s32 model, void *view, s32 layer, 
         }
         return;
     }
-    group = (void *)scene->modelGroups + *(u16 *)(scene->modelRefs + model * 12 + 2) * 4;
+    group = (void *)scene->modelGroups + *(u16 *)((void *)scene->modelRefs + model * 12 + 2) * 4;
     for (i = 0; i < *group; i++) {
         part = &scene->modelParts[*(u16 *)(group + 2) + i];
         list = (Gfx *)(scene->parts + part->part * 8);
@@ -2537,7 +2517,7 @@ void sceneQueueModelPartsForViews(void *table, s32 model, s32 view, s32 fixed, s
     if (model == -1) {
         return;
     }
-    group = (void *)scene->modelGroups + *(u16 *)(scene->modelRefs + model * 12 + 2) * 4;
+    group = (void *)scene->modelGroups + *(u16 *)((void *)scene->modelRefs + model * 12 + 2) * 4;
     for (i = 0; i < (count > 0 ? *group : 1); i++) {
         part = &scene->modelParts[*(u16 *)(group + 2) + i];
         list = (Gfx *)(scene->parts + part->part * 8);

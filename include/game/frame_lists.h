@@ -2,13 +2,25 @@
 #define GAME_FRAME_LISTS_H
 
 #include <ultra64.h>
+#include "shared/bt_gfx.h"
+#include "shared/bt_span_1000_code_80078e30.h"
+
+/* The buffers one frame fills. The first matrix is the identity gfxAppendSlotMatrixList0 loads. */
+typedef struct FrameHeap {
+    u32 vertices;
+    u32 matrices;
+} FrameHeap;
 
 typedef struct FrameSlot {
-    u32 words[6];
+    u32 commands;
+    u32 main;
+    u32 overlay;
+    u32 auxiliary;
+    FrameHeap heap;
 } FrameSlot;
 
 typedef struct FrameLists {
-    u8 reserved00[0x90];
+    SchedulerTask tasks[2];
     FrameSlot slots[2];
     s16 available;
     s16 rendering;
@@ -17,8 +29,10 @@ typedef struct FrameLists {
     s32 stride;
     u16 *pixels;
     u16 index;
-    s32 count;
-    Gfx *lists[3];
+    SchedulerTask *task; /* the frame handed to the scheduler, until it is taken */
+    Gfx *lists[3]; /* main, overlay and auxiliary */
+    FrameVertex *vertices;
+    u32 matrixCursor;
 } FrameLists;
 
 extern void *activeFrameLists;

@@ -752,7 +752,7 @@ void introScreenDrawState0B(void) {
     menuDrawPanel(5, D_80327971, 118, 84, D_800731F8);
     menuDrawPanel(6, D_80327972, 202, 84, D_800731F8);
     if ((u32)D_80327948 <= 2) {
-        gfxSetTextRenderState((Unknown800AB128 **)&D_803276D4);
+        gfxSetTextRenderState((Gfx **)&D_803276D4);
         textSetColor(200, 200, 200, 255);
         textSetPosition(40, 150);
         text = D_80327948 == 0 ? D_80132A34 : (D_80327948 == 1 ? D_80132A78 : D_80132AA8);

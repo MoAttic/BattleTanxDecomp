@@ -49,16 +49,6 @@ INCLUDE_RODATA("span_1000", D_8007441C);
 #include "shared/bt_span_1000_code_800e0b00.h"
 #include "shared/bt_span_1000_code_800d1ad0.h"
 
-typedef struct PathWork {
-    PathSearchNode nodes[3000];
-    f32 target[2];
-    U16HistoryQueue *queue;
-    u8 *weights;
-    u8 reserved[6];
-    u16 goal;
-    u16 root;
-} PathWork;
-
 
 f32 pathStepCost(PathWork *work, PathSearchNode *next, u16 id) {
     PathSearchNode *node = &work->nodes[id];
@@ -136,35 +126,35 @@ u16 *pathNodeLeftmostLink(PathSearchNode *pool, PathSearchNode *record)
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-Unknown800DF58C *pathNodeAllocate(Unknown800DF58C *pool, u16 *freeHead) {
-    Unknown800DF58C *node;
-    Unknown800DF58C *tail;
+PathSearchNode *pathNodeAllocate(PathSearchNode *pool, u16 *freeHead) {
+    PathSearchNode *node;
+    PathSearchNode *tail;
     u16 children;
     u16 next;
 
     node = &pool[*freeHead];
-    children = node->value06;
-    next = node->value04;
+    children = node->right;
+    next = node->left;
     if (children == 0) {
         *freeHead = next;
     } else {
         u16 *link;
         tail = &pool[children];
-        while (*(link = &tail->value04) != 0) {
+        while (*(link = &tail->left) != 0) {
             tail = &pool[*link];
         }
         *link = next;
         *freeHead = children;
     }
-    node->value01 = 1;
-    node->value06 = 0;
-    node->value04 = 0;
+    node->closed = 1;
+    node->right = 0;
+    node->left = 0;
     return node;
 }
 #include "game/sys_80076000.h"
 #include "shared/bt_path_search.h"
 
-s32 pathTreeRemove(PathSearch *tree, u16 id) {
+s32 pathTreeRemove(PathWork *tree, u16 id) {
     s32 removed = 0;
     u16 *link = &tree->root;
     f32 key = tree->nodes[id].total;
@@ -207,50 +197,50 @@ s32 pathTreeRemove(PathSearch *tree, u16 id) {
     return removed;
 }
 
-static inline void spliceRightSubtree(Unknown800DF6F4Part1 *tree, u16 *parentSlot, u16 right, u16 left) {
+static inline void spliceRightSubtree(PathWork *tree, u16 *parentSlot, u16 right, u16 left) {
     if (right == 0) {
         *parentSlot = left;
     } else {
-        Unknown800DF6F4 *node = &tree->value00[right];
+        PathSearchNode *node = &tree->nodes[right];
         u16 *slot;
 
-        while (*(slot = &node->value04) != 0) {
-            node = &tree->value00[*slot];
+        while (*(slot = &node->left) != 0) {
+            node = &tree->nodes[*slot];
         }
         *slot = left;
         *parentSlot = right;
     }
 }
 
-u16 pathTreePopMin(Unknown800DF6F4Part1 *tree) {
+u16 pathTreePopMin(PathWork *tree) {
     u16 dummy;
     u16 *slot;
     u16 *parentSlot;
-    Unknown800DF6F4 *node;
-    Unknown800DF6F4 *minNode;
+    PathSearchNode *node;
+    PathSearchNode *minNode;
     u16 index;
     u16 left;
     u16 right;
 
     index = 0;
-    slot = &tree->value11958;
+    slot = &tree->root;
     dummy = 0;
     node = 0;
     parentSlot = &dummy;
     while (*slot != 0) {
         parentSlot = slot;
-        node = &tree->value00[*slot];
-        slot = &node->value04;
+        node = &tree->nodes[*slot];
+        slot = &node->left;
     }
     if (node != 0) {
         index = *parentSlot;
-        minNode = &tree->value00[index];
-        right = minNode->value06;
-        left = minNode->value04;
+        minNode = &tree->nodes[index];
+        right = minNode->right;
+        left = minNode->left;
         spliceRightSubtree(tree, parentSlot, right, left);
-        minNode->value01 = 1;
-        minNode->value06 = 0;
-        minNode->value04 = 0;
+        minNode->closed = 1;
+        minNode->right = 0;
+        minNode->left = 0;
     }
     return index;
 }
@@ -286,15 +276,15 @@ u16 meshPathSearchRun(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
     s32 sp1C;
     s32 sp24;
     CombatUnit *temp_v0_9;
-    Unknown800DF6F4 *temp_s0;
-    Unknown800DF6F4 *temp_s0_4;
-    Unknown800DF6F4 *temp_s0_5;
-    Unknown800DF6F4 *temp_s1_2;
-    Unknown800DF6F4 *temp_v0;
-    Unknown800DF6F4 *temp_v0_5;
-    Unknown800DF6F4 *temp_v0_7;
-    Unknown800DF6F4Part1 *temp_s0_3;
-    Unknown800DF6F4Part1 *temp_s2;
+    PathSearchNode *temp_s0;
+    PathSearchNode *temp_s0_4;
+    PathSearchNode *temp_s0_5;
+    PathSearchNode *temp_s1_2;
+    PathSearchNode *temp_v0;
+    PathSearchNode *temp_v0_5;
+    PathSearchNode *temp_v0_7;
+    PathWork *temp_s0_3;
+    PathWork *temp_s2;
     f32 temp_f0;
     f32 temp_f20;
     f32 temp_f20_2;
@@ -332,28 +322,28 @@ u16 meshPathSearchRun(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
     meshPathSearchExpand(D_80135830, 0, arg2, 0, arg3, &D_auto_80328458);
     temp_s2 = D_80135830;
     temp_a0 = (*(u16 *)((u8 *)(temp_s2) + 0x11954));
-    temp_s0 = &temp_s2->value00[temp_a0];
-    temp_s1 = &temp_s0->reserved08[8];
+    temp_s0 = &temp_s2->nodes[temp_a0];
+    temp_s1 = &temp_s0->position[0];
     meshCellCentroid(meshTrianglesForCell((s32) temp_a0), (struct PolygonPoint *) temp_s1);
-    temp_s0->value00 = 1;
-    temp_s0->value01 = 1;
+    temp_s0->active = 1;
+    temp_s0->closed = 1;
     (*(s16 *)((u8 *)(temp_s0) + 2)) = 0;
-    temp_s0->value04 = 0;
-    temp_s0->value06 = 0;
-    temp_f0 = pointDistanceApprox((f32 *) temp_s1, (f32 *) &temp_s2->reserved18[0x11928]);
+    temp_s0->left = 0;
+    temp_s0->right = 0;
+    temp_f0 = pointDistanceApprox((f32 *) temp_s1, temp_s2->target);
     (*(f32 *)((u8 *)(temp_s0) + 8)) = 0.0f;
     (*(f32 *)((u8 *)(temp_s0) + 0xC)) = (f32) (temp_f0 + (*(f32 *)((u8 *)(temp_s0) + 8)));
     temp_a2 = (*(u16 *)((u8 *)(D_80135830) + 0x11954));
-    var_a0 = &D_80135830->value11958;
-    temp_v0 = &D_80135830->value00[temp_a2];
-    temp_v0->value01 = 0;
-    temp_v0->value04 = 0;
-    temp_v0->value06 = 0;
-    var_v1 = D_80135830->value11958;
+    var_a0 = &D_80135830->root;
+    temp_v0 = &D_80135830->nodes[temp_a2];
+    temp_v0->closed = 0;
+    temp_v0->left = 0;
+    temp_v0->right = 0;
+    var_v1 = D_80135830->root;
     if (var_v1 != 0) {
         var_v0 = var_v1 * 2;
         do {
-            temp_v0_2 = D_80135830 + ((var_v0 + var_v1) * 8);
+            temp_v0_2 = (void *)D_80135830 + ((var_v0 + var_v1) * 8);
             var_a0 = temp_v0_2 + 4;
             if (!((*(f32 *)((u8 *)(temp_v0) + 0xC)) <= (*(f32 *)((u8 *)(temp_v0_2) + 0xC)))) {
                 var_a0 = temp_v0_2 + 6;
@@ -378,29 +368,29 @@ loop_6:
                     temp_s2_2 = temp_s5 & 0xFFFF;
                     temp_s0_3 = D_80135830;
                     if ((u32) (*(u32 *)((u8 *)(temp_s0_3) + 0x11964)) >= meshCellCostClass(temp_s2_2)) {
-                        temp_s1_2 = &temp_s0_3->value00[temp_s2_2];
-                        if (temp_s1_2->value00 != 0) {
-                            temp_s0_4 = &temp_s0_3->value00[temp_s0_2];
+                        temp_s1_2 = &temp_s0_3->nodes[temp_s2_2];
+                        if (temp_s1_2->active != 0) {
+                            temp_s0_4 = &temp_s0_3->nodes[temp_s0_2];
                             temp_f20 = ((f32) *(u8 *)((*(s32 *)((u8 *)(temp_s0_3) + 0x1194C)) + temp_s0_2) * D_80074404) + D_auto_80074408 + D_80135840[meshCellCostClass((u16) temp_s0_2)];
-                            temp_f2 = (*(f32 *)((u8 *)(temp_s0_4) + 8)) + pointDistanceApprox((f32 *) &temp_s0_4->reserved08[8], (f32 *) &temp_s1_2->reserved08[8]) + temp_f20;
+                            temp_f2 = (*(f32 *)((u8 *)(temp_s0_4) + 8)) + pointDistanceApprox(&temp_s0_4->position[0], &temp_s1_2->position[0]) + temp_f20;
                             if (!((*(f32 *)((u8 *)(temp_s1_2) + 8)) <= temp_f2)) {
-                                if (temp_s1_2->value01 == 0) {
-                                    pathTreeRemove((PathSearch *) D_80135830, temp_s2_2);
+                                if (temp_s1_2->closed == 0) {
+                                    pathTreeRemove((PathWork *) D_80135830, temp_s2_2);
                                 }
                                 (*(u16 *)((u8 *)(temp_s1_2) + 2)) = temp_v0_3;
                                 temp_f2_2 = temp_f2 + ((*(f32 *)((u8 *)(temp_s1_2) + 0xC)) - (*(f32 *)((u8 *)(temp_s1_2) + 8)));
                                 (*(f32 *)((u8 *)(temp_s1_2) + 8)) = temp_f2;
-                                var_a0_2 = &D_80135830->value11958;
-                                temp_v0_5 = &D_80135830->value00[temp_s2_2];
+                                var_a0_2 = &D_80135830->root;
+                                temp_v0_5 = &D_80135830->nodes[temp_s2_2];
                                 (*(f32 *)((u8 *)(temp_s1_2) + 0xC)) = temp_f2_2;
-                                temp_v0_5->value01 = 0;
-                                temp_v0_5->value04 = 0;
-                                temp_v0_5->value06 = 0;
-                                var_v1_2 = D_80135830->value11958;
+                                temp_v0_5->closed = 0;
+                                temp_v0_5->left = 0;
+                                temp_v0_5->right = 0;
+                                var_v1_2 = D_80135830->root;
                                 if (var_v1_2 != 0) {
                                     var_v0_2 = var_v1_2 * 2;
                                     do {
-                                        temp_v0_6 = D_80135830 + ((var_v0_2 + var_v1_2) * 8);
+                                        temp_v0_6 = (void *)D_80135830 + ((var_v0_2 + var_v1_2) * 8);
                                         var_a0_3 = temp_v0_6 + 4;
                                         if (!((*(f32 *)((u8 *)(temp_v0_5) + 0xC)) <= (*(f32 *)((u8 *)(temp_v0_6) + 0xC)))) {
                                             var_a0_3 = temp_v0_6 + 6;
@@ -414,32 +404,32 @@ loop_6:
                                 }
                             }
                         } else {
-                            temp_s2_3 = &temp_s1_2->reserved08[8];
+                            temp_s2_3 = &temp_s1_2->position[0];
                             meshCellCentroid(meshTrianglesForCell((s32) temp_s2_2), (struct PolygonPoint *) temp_s2_3);
-                            temp_s1_2->value00 = 1;
-                            temp_s1_2->value01 = 1;
+                            temp_s1_2->active = 1;
+                            temp_s1_2->closed = 1;
                             (*(u16 *)((u8 *)(temp_s1_2) + 2)) = temp_v0_3;
-                            temp_s1_2->value04 = 0;
-                            temp_s1_2->value06 = 0;
-                            temp_f22 = pointDistanceApprox((f32 *) temp_s2_3, (f32 *) &temp_s0_3->reserved18[0x11928]);
+                            temp_s1_2->left = 0;
+                            temp_s1_2->right = 0;
+                            temp_f22 = pointDistanceApprox((f32 *) temp_s2_3, temp_s0_3->target);
                             if (temp_s0_2 == 0) {
                                 (*(f32 *)((u8 *)(temp_s1_2) + 8)) = 0.0f;
                             } else {
-                                temp_s0_5 = &temp_s0_3->value00[temp_s0_2];
+                                temp_s0_5 = &temp_s0_3->nodes[temp_s0_2];
                                 temp_f20_2 = ((f32) *(u8 *)((*(s32 *)((u8 *)(temp_s0_3) + 0x1194C)) + temp_s0_2) * D_auto_8007440C) + D_auto_80074410 + D_80135840[meshCellCostClass((u16) temp_s0_2)];
-                                (*(f32 *)((u8 *)(temp_s1_2) + 8)) = (f32) ((*(f32 *)((u8 *)(temp_s0_5) + 8)) + pointDistanceApprox((f32 *) &temp_s0_5->reserved08[8], (f32 *) temp_s2_3) + temp_f20_2);
+                                (*(f32 *)((u8 *)(temp_s1_2) + 8)) = (f32) ((*(f32 *)((u8 *)(temp_s0_5) + 8)) + pointDistanceApprox(&temp_s0_5->position[0], (f32 *) temp_s2_3) + temp_f20_2);
                             }
-                            var_a0_2 = &D_80135830->value11958;
-                            temp_v0_7 = &D_80135830->value00[temp_s5 & 0xFFFF];
+                            var_a0_2 = &D_80135830->root;
+                            temp_v0_7 = &D_80135830->nodes[temp_s5 & 0xFFFF];
                             (*(f32 *)((u8 *)(temp_s1_2) + 0xC)) = (f32) ((*(f32 *)((u8 *)(temp_s1_2) + 8)) + temp_f22);
-                            temp_v0_7->value01 = 0;
-                            temp_v0_7->value04 = 0;
-                            temp_v0_7->value06 = 0;
-                            var_v1_3 = D_80135830->value11958;
+                            temp_v0_7->closed = 0;
+                            temp_v0_7->left = 0;
+                            temp_v0_7->right = 0;
+                            var_v1_3 = D_80135830->root;
                             if (var_v1_3 != 0) {
                                 var_v0_3 = var_v1_3 * 2;
                                 do {
-                                    temp_v0_8 = D_80135830 + ((var_v0_3 + var_v1_3) * 8);
+                                    temp_v0_8 = (void *)D_80135830 + ((var_v0_3 + var_v1_3) * 8);
                                     var_a0_2 = temp_v0_8 + 4;
                                     if (!((*(f32 *)((u8 *)(temp_v0_7) + 0xC)) <= (*(f32 *)((u8 *)(temp_v0_8) + 0xC)))) {
                                         var_a0_2 = temp_v0_8 + 6;

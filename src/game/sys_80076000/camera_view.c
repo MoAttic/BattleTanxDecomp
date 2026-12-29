@@ -342,25 +342,25 @@ void cameraSetEyeOffsetBlended(AttachedCamera *camera, Vec3f *offset) {
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void cameraSetTargetOffset(Unknown800786B0 *record, s32 value) { record->value10 = value; record->value14 = 0; cameraRebuildViewMatrix(record); }
+void cameraSetTargetOffset(AttachedCamera *record, s32 value) { record->previousOffset = value; record->blend = 0; cameraRebuildViewMatrix(record); }
 void cameraSetAnchorMode(AttachedCamera *camera, s32 mode) {
     camera->anchorArg = mode;
     cameraRebuildViewMatrix(camera);
 }
-void planePointFromBasis(Unknown800786F4Raw2 *arg0, Unknown800786F4Raw1 *arg1, f32 arg2, f32 arg3, Unknown800786F4Raw0 *arg4) {
-    (arg4->value00) = (f32) ((arg1->value00) + (arg2 * (arg0->value48)) + (arg3 * (arg0->value4C)));
-    (arg4->value04) = (f32) ((arg1->value04) + (arg2 * (arg0->value58)) + (arg3 * (arg0->value5C)));
-    (arg4->value08) = (f32) ((arg1->value08) + (arg2 * (arg0->value68)) + (arg3 * (arg0->value6C)));
+void planePointFromBasis(AttachedCamera *arg0, Vec3f *arg1, f32 arg2, f32 arg3, Vec3f *arg4) {
+    (arg4->x) = (f32) ((arg1->x) + (arg2 * (arg0->view.matrix[0][0])) + (arg3 * (arg0->view.matrix[0][1])));
+    (arg4->y) = (f32) ((arg1->y) + (arg2 * (arg0->view.matrix[1][0])) + (arg3 * (arg0->view.matrix[1][1])));
+    (arg4->z) = (f32) ((arg1->z) + (arg2 * (arg0->view.matrix[2][0])) + (arg3 * (arg0->view.matrix[2][1])));
 }
-void cameraSetLookAt(Unknown80078764 *camera, f32 eyeX, f32 eyeY, f32 eyeZ, f32 atX, f32 atY, f32 atZ) {
-    matrixBuildLookAt(camera->value48, eyeX, eyeY, eyeZ, atX, atY, atZ, 0.0f, D_800710B4, 0.0f);
-    camera->value88 = 0;
-    camera->value30 = eyeX;
-    camera->value34 = eyeY;
-    camera->value38 = eyeZ;
-    camera->value24 = atX;
-    camera->value28 = atY;
-    camera->value2C = atZ;
+void cameraSetLookAt(AttachedCamera *camera, f32 eyeX, f32 eyeY, f32 eyeZ, f32 atX, f32 atY, f32 atZ) {
+    matrixBuildLookAt(camera->view.matrix, eyeX, eyeY, eyeZ, atX, atY, atZ, 0.0f, D_800710B4, 0.0f);
+    camera->view.fixed = 0;
+    camera->eye.x = eyeX;
+    camera->eye.y = eyeY;
+    camera->eye.z = eyeZ;
+    camera->at.x = atX;
+    camera->at.y = atY;
+    camera->at.z = atZ;
 }
 #include "game/sys_80076000.h"
 #include "shared/bt_camera.h"
@@ -548,33 +548,33 @@ block_35:
 #else
 INCLUDE_ASM("span_1000", queryObjectUpdateByKind);
 #endif
-void cameraApplyAnchorTarget(Unknown80078CF8 *record, s32 unused, Unknown80078CF8Part1 *source, void *target)
+void cameraApplyAnchorTarget(CameraEffect *record, s32 unused, AnchorFrame *source, void *target)
 {
-    switch (record->value0C) {
+    switch ((u8)record->mode) {
     case 0:
     case 2:
     case 3:
         matrixIdentity(target);
-        targetSetRotationBasis(target, record->value14, 0, record->value10, record->value0E);
+        targetSetRotationBasis(target, *(s32 *)&record->x, 0, *(s32 *)&record->z, record->angle);
         break;
     case 1:
-        modeAnimFrameMatrix(target, source->value04);
+        modeAnimFrameMatrix(target, source->frame);
         break;
     }
 }
-void cameraApplyAnchorTargetIfEnabled(Unknown80078CF8 *record, s32 unused, s32 enabled,
-                                       Unknown80078CF8Part1 *source, void *target)
+void cameraApplyAnchorTargetIfEnabled(CameraEffect *record, s32 unused, s32 enabled,
+                                       AnchorFrame *source, void *target)
 {
     if (enabled == 1) {
-        switch (record->value0C) {
+        switch ((u8)record->mode) {
         case 0:
         case 2:
         case 3:
             matrixIdentity(target);
-            targetSetRotationBasis(target, record->value14, 0, record->value10, record->value0E);
+            targetSetRotationBasis(target, *(s32 *)&record->x, 0, *(s32 *)&record->z, record->angle);
             break;
         case 1:
-            modeAnimFrameMatrix(target, source->value04);
+            modeAnimFrameMatrix(target, source->frame);
             break;
         }
     }
@@ -597,7 +597,7 @@ void videoSchedulerStart(s32 threadId, s32 priority, u8 mode, u8 retraceCount, s
     osSetEventMesg(0xEU, (OSMesgQueue *)D_8014E0D0, (void *)0x29E);
     osViSetEvent((OSMesgQueue *)D_8014E0D0, (void *)0x29A, retraceCount);
     D_auto_8014E2BC = (s16) bufferCount;
-    recordResetState1E8((Unknown8007902C *)D_8014E0D0);
+    recordResetState1E8((Scheduler *)D_8014E0D0);
     thread = (OSThread *)(D_8014E0D0 + 0x38);
     osCreateThread(thread, threadId, (void (*)(void *)) schedulerMessageLoop, (OSMesgQueue *)D_8014E0D0, &D_801502E0, priority);
     osStartThread(thread);

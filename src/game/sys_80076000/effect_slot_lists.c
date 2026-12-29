@@ -684,11 +684,11 @@ INCLUDE_ASM("span_1000", effectKind01Update);
 
 void effectPlaceRotatedModel(void *arg0) {
     f32 point[2];
-    Unknown8008FC9C matrix;
+    ViewMatrix matrix;
     s32 scene;
 
     matrix = D_80071AA0;
-    matrixSetYRotationScaled(matrix.value00, (*(s32 *)((u8 *)(arg0) + 0xC)), (*(s32 *)((u8 *)(arg0) + 0x10)), (*(u16 *)((u8 *)(arg0) + 0x14)));
+    matrixSetYRotationScaled(matrix.matrix, (*(s32 *)((u8 *)(arg0) + 0xC)), (*(s32 *)((u8 *)(arg0) + 0x10)), (*(u16 *)((u8 *)(arg0) + 0x14)));
     scene = (s32)sceneGet();
     point[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
     point[0] = (*(f32 *)((u8 *)(arg0) + 0x10));
@@ -844,7 +844,7 @@ void effectKind02Update(QueryObject *arg0, s32 *arg1) {
                         var_s1 = 1;
                         if ((*(s16 *)((u8 *)(arg0) + 0x2E)) != 1) {
                             temp_v0_2 = sceneGet();
-                            effectKind04Spawn(&local.sp1C, local.sp2C, local.sp28, local.sp18, temp_v0_2->parts + ((*(s32 *)((u8 *)((temp_v0_2->modelParts + ((*(u16 *)((u8 *)(((void *)temp_v0_2->modelGroups + ((*(u16 *)((u8 *)((temp_v0_2->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
+                            effectKind04Spawn(&local.sp1C, local.sp2C, local.sp28, local.sp18, temp_v0_2->parts + ((*(s32 *)((u8 *)((temp_v0_2->modelParts + ((*(u16 *)((u8 *)(((void *)temp_v0_2->modelGroups + ((*(u16 *)((u8 *)(((void *)temp_v0_2->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
                         }
                         break;
                     case 7:
@@ -872,7 +872,7 @@ void effectKind02Update(QueryObject *arg0, s32 *arg1) {
                 var_s1 = 1;
                 if (((*(s16 *)((u8 *)(arg0) + 0x2E)) != 1) && (local.sp18 != 1)) {
                     temp_v0_3 = sceneGet();
-                    effectKind04Spawn(&local.sp1C, local.sp2C, local.sp28, 0U, temp_v0_3->parts + ((*(s32 *)((u8 *)((temp_v0_3->modelParts + ((*(u16 *)((u8 *)(((void *)temp_v0_3->modelGroups + ((*(u16 *)((u8 *)((temp_v0_3->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
+                    effectKind04Spawn(&local.sp1C, local.sp2C, local.sp28, 0U, temp_v0_3->parts + ((*(s32 *)((u8 *)((temp_v0_3->modelParts + ((*(u16 *)((u8 *)(((void *)temp_v0_3->modelGroups + ((*(u16 *)((u8 *)(((void *)temp_v0_3->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
                 }
                 if (local.sp18 == 2) {
                     playerShowTimedMessage(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x2D))), 0x25, 3.0f);
@@ -932,12 +932,12 @@ INCLUDE_ASM("span_1000", effectKind02Update);
 #endif
 void effectPlaceModelKindA(void *arg0) {
     f32 point[2];
-    EffectTransform matrix;
+    ViewMatrix matrix;
     s32 scene;
 
     matrix = D_80071B10;
     if ((*(s16 *)((u8 *)(arg0) + 0x2E)) == 1) {
-        targetSetRotationBasis(matrix.m, (*(s32 *)((u8 *)(arg0) + 0xC)), (*(f32 *)((u8 *)(arg0) + 0x10)), (*(s32 *)((u8 *)(arg0) + 0x14)), (s32) (*(u16 *)((u8 *)(arg0) + 0x28)));
+        targetSetRotationBasis(matrix.matrix, (*(s32 *)((u8 *)(arg0) + 0xC)), (*(f32 *)((u8 *)(arg0) + 0x10)), (*(s32 *)((u8 *)(arg0) + 0x14)), (s32) (*(u16 *)((u8 *)(arg0) + 0x28)));
         scene = (s32)sceneGet();
         point[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
         point[0] = (*(f32 *)((u8 *)(arg0) + 0x14));
@@ -1105,14 +1105,14 @@ void effectKind16Update(QueryObject *arg0, s32 *arg1) {
                     case 2:
                         var_s2 = 1;
                         temp_v0_2 = sceneGet();
-                        effectKind04Spawn(&local.sp24, local.sp34, local.sp30, local.sp20, temp_v0_2->parts + ((*(s32 *)((u8 *)((temp_v0_2->modelParts + ((*(u16 *)((u8 *)(((void *)temp_v0_2->modelGroups + ((*(u16 *)((u8 *)((temp_v0_2->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
+                        effectKind04Spawn(&local.sp24, local.sp34, local.sp30, local.sp20, temp_v0_2->parts + ((*(s32 *)((u8 *)((temp_v0_2->modelParts + ((*(u16 *)((u8 *)(((void *)temp_v0_2->modelGroups + ((*(u16 *)((u8 *)(((void *)temp_v0_2->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
                         break;
                     }
                 } else {
                     var_s2 = 1;
                     if (local.sp20 != 1) {
                         temp_v0_3 = sceneGet();
-                        effectKind04Spawn(&local.sp24, local.sp34, local.sp30, 0U, temp_v0_3->parts + ((*(s32 *)((u8 *)((temp_v0_3->modelParts + ((*(u16 *)((u8 *)(((void *)temp_v0_3->modelGroups + ((*(u16 *)((u8 *)((temp_v0_3->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
+                        effectKind04Spawn(&local.sp24, local.sp34, local.sp30, 0U, temp_v0_3->parts + ((*(s32 *)((u8 *)((temp_v0_3->modelParts + ((*(u16 *)((u8 *)(((void *)temp_v0_3->modelGroups + ((*(u16 *)((u8 *)(((void *)temp_v0_3->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
                     }
                     if (local.sp20 == 2) {
                         playerShowTimedMessage(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x26))), 0x25, 3.0f);
@@ -1157,17 +1157,17 @@ INCLUDE_ASM("span_1000", effectKind16Update);
 #endif
 void effectDrawKind16Model(void *object) {
     f32 point[2];
-    EffectTransform matrix = D_80071B10;
+    ViewMatrix matrix = D_80071B10;
     EffectMatrix16 rotated;
     u8 *arg0 = object;
     s32 scene;
 
     if ((*(u8 *)((u8 *)(arg0) + 0x24)) != 0) {
-        vec3CopyToUnk30(matrix.m, arg0 + 0xC);
-        matrixRotateZByAngle(matrix.m, rotated.m, ~((*(u16 *)((u8 *)(arg0) + 0x1E)) * 6) & 0xFFFF);
-        matrixRotateYByAngle((f32 (*)[4]) rotated.m, (f32 (*)[4]) matrix.m, (*(u16 *)((u8 *)(arg0) + 0x1C)));
+        vec3CopyToUnk30(matrix.matrix, arg0 + 0xC);
+        matrixRotateZByAngle(matrix.matrix, rotated.m, ~((*(u16 *)((u8 *)(arg0) + 0x1E)) * 6) & 0xFFFF);
+        matrixRotateYByAngle((f32 (*)[4]) rotated.m, matrix.matrix, (*(u16 *)((u8 *)(arg0) + 0x1C)));
         if (((*(u8 *)((u8 *)(arg0) + 0x46)) != 0) && ((*(s16 *)((u8 *)(arg0) + 0x44)) >= 0)) {
-            matrixScaleRows((f32 (*)[4]) matrix.m, D_80071B68, D_80071B68, D_80071B68);
+            matrixScaleRows(matrix.matrix, D_80071B68, D_80071B68, D_80071B68);
         }
         scene = (s32)sceneGet();
         point[1] = *(f32 *)(arg0 + 0xC);
@@ -1423,7 +1423,7 @@ void effectKind22Update(QueryObject *arg0, s32 *arg1) {
                     var_s1 = 1;
                     if ((*(u8 *)((u8 *)(arg0) + 0x34)) != 1) {
                         temp_v0_2 = sceneGet();
-                        effectKind04Spawn(&hit.x, hit.normalZ, hit.normalX, hit.object, temp_v0_2->parts + ((*(s32 *)((u8 *)((temp_v0_2->modelParts + ((*(u16 *)((u8 *)(((void *)temp_v0_2->modelGroups + ((*(u16 *)((u8 *)((temp_v0_2->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
+                        effectKind04Spawn(&hit.x, hit.normalZ, hit.normalX, hit.object, temp_v0_2->parts + ((*(s32 *)((u8 *)((temp_v0_2->modelParts + ((*(u16 *)((u8 *)(((void *)temp_v0_2->modelGroups + ((*(u16 *)((u8 *)(((void *)temp_v0_2->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
                     }
                     goto block_35;
                 case 7:
@@ -1478,7 +1478,7 @@ void effectKind22Update(QueryObject *arg0, s32 *arg1) {
                 var_s1 = 1;
                 if (((*(u8 *)((u8 *)(arg0) + 0x34)) != 1) && (hit.object != 1)) {
                     temp_v0_4 = sceneGet();
-                    effectKind04Spawn(&hit.x, hit.normalZ, hit.normalX, 0U, temp_v0_4->parts + ((*(s32 *)((u8 *)((temp_v0_4->modelParts + ((*(u16 *)((u8 *)(((void *)temp_v0_4->modelGroups + ((*(u16 *)((u8 *)((temp_v0_4->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
+                    effectKind04Spawn(&hit.x, hit.normalZ, hit.normalX, 0U, temp_v0_4->parts + ((*(s32 *)((u8 *)((temp_v0_4->modelParts + ((*(u16 *)((u8 *)(((void *)temp_v0_4->modelGroups + ((*(u16 *)((u8 *)(((void *)temp_v0_4->modelRefs + (D_802D5A36 * 0xC))) + 2)) * 4))) + 2)) * 0xC))) + 4)) * 8));
                 }
                 if (hit.object == 2) {
                     playerShowTimedMessage(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x38))), 0x25, 3.0f);
@@ -1536,12 +1536,12 @@ INCLUDE_ASM("span_1000", effectKind22Update);
 #endif
 void effectPlaceModelKindB(void *arg0) {
     f32 point[2];
-    EffectTransform matrix;
+    ViewMatrix matrix;
     s32 scene;
 
     matrix = D_80071B10;
     if ((*(u8 *)((u8 *)(arg0) + 0x34)) == 1) {
-        targetSetRotationBasis(matrix.m, (*(s32 *)((u8 *)(arg0) + 0xC)), (*(f32 *)((u8 *)(arg0) + 0x10)), (*(s32 *)((u8 *)(arg0) + 0x14)), (s32) (*(u16 *)((u8 *)(arg0) + 0x30)));
+        targetSetRotationBasis(matrix.matrix, (*(s32 *)((u8 *)(arg0) + 0xC)), (*(f32 *)((u8 *)(arg0) + 0x10)), (*(s32 *)((u8 *)(arg0) + 0x14)), (s32) (*(u16 *)((u8 *)(arg0) + 0x30)));
         scene = (s32)sceneGet();
         point[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
         point[0] = (*(f32 *)((u8 *)(arg0) + 0x14));

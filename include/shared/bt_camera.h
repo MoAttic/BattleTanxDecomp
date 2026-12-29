@@ -30,4 +30,10 @@ typedef struct CameraEffect {
     u8 index;
     s32 startTick;
 } CameraEffect;
+
+/* What a camera anchor of mode 1 is asked for: a frame of the camera animation. */
+typedef struct AnchorFrame {
+    s32 request;
+    s32 frame;
+} AnchorFrame;
 #endif

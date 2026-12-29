@@ -444,7 +444,7 @@ void legalScreenDrawFrame(f32 arg0) {
                 if ((u8) D_80327C10 != 0) {
                     goto block_37;
                 }
-                gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
+                gfxSetTextRenderState((Gfx **) &D_803276D4);
                 textSetColor(0xC8, 0xC8, 0xC8, (s32) D_80327B51);
                 textSetPosition(0, 0x46);
                 textDrawStringCentered(&D_803276D4, &D_80073400, 0, 0x140);

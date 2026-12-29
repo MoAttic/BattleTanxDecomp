@@ -295,7 +295,7 @@ loop_2:
             } while (var_s2_2 < D_80328410);
         }
     }
-    gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
+    gfxSetTextRenderState((Gfx **) &D_803276D4);
     textSetColor(0xFF, 0xAA, 0, 0xFF);
     tableSelectIndex(3);
     textSetPosition(0xDF, 0x87);
@@ -361,7 +361,7 @@ block_26:
             var_s0_3 += 2;
         } while (var_s2_3 < D_80328410);
     }
-    gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
+    gfxSetTextRenderState((Gfx **) &D_803276D4);
     textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
     tableSelectIndex(3);
     textSetPosition(0x31, 0xCE);
@@ -455,7 +455,7 @@ block_26:
         temp_v0_15->words.w1 = (u32) &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))];
         D_803276D4 = temp_v0_15 + 6;
         gfxDrawTextureTileScaled(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))] + 0x200, 2, 1, 9, 9, 0x20, 0x20, 0x54, 0x92, 9, 9, 0, 0, temp_f20_4, temp_f20_4);
-        gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
+        gfxSetTextRenderState((Gfx **) &D_803276D4);
         textSetColor(0xC8, 0xC8, 0x14, 0xA0);
         tableSelectIndex(3);
         textSetPosition(0x67, 0x56);
@@ -917,7 +917,7 @@ void screenDraw09Menu(s32 index) {
     temp_v0_11->words.w1 = (u32) &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x1C))];
     D_803276D4 = temp_v0_11 + 6;
     gfxDrawTextureTileScaled(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x1C))] + 0x200, 2, 1, 0xF6, 5, 0x20, 0x20, D_auto_803275F8 + 0x25, 0x8A, 0xF6, 5, 0, 0, temp_f20, temp_f20);
-    gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
+    gfxSetTextRenderState((Gfx **) &D_803276D4);
     tableSelectIndex(2);
     textSetScale(temp_f20, temp_f20);
     textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
@@ -1129,7 +1129,7 @@ block_20:
         temp_v0_18->words.w1 = (u32) &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))];
         D_803276D4 = temp_v0_18 + 6;
         gfxDrawTextureTileScaled(&D_803276D4, &D_803275F4[(*(s32 *)((u8 *)(D_803275F4) + 0x30))] + 0x200, 2, 1, 9, 9, 0x20, 0x20, 0x54, 0xA1, 9, 9, 0, 0, temp_f20_2, temp_f20_2);
-        gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
+        gfxSetTextRenderState((Gfx **) &D_803276D4);
         textSetColor(0xC8, 0xC8, 0x14, 0xA0);
         tableSelectIndex(3);
         textSetPosition(0x67, 0x56);

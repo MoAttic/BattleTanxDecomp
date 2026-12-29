@@ -30,6 +30,92 @@ typedef struct SceneModelRange {
     u16 first;
 } SceneModelRange;
 
+/* A model: a range of model groups and the box its object covers. */
+typedef struct SceneModelRef {
+    u8 count;
+    u16 first;
+    u16 minX;
+    u16 maxX;
+    u16 minZ;
+    u16 maxZ;
+} SceneModelRef;
+
+/* The objects a level places, by group. The second group of a pair takes over where alternateGroup is set. */
+typedef struct ObjectGroup {
+    u16 count;
+    u16 first;
+    u8 reserved04[0x10];
+} ObjectGroup;
+
+/* One object of a level. The loader copies objectFlags, kind, place and heading to its SceneObject. */
+typedef struct ObjectPlacement {
+    u8 flags;
+    u8 objectFlags;
+    u8 slot;
+    u8 variant;
+    u16 contents;
+    u32 kind;
+    f32 x;
+    f32 z;
+    u16 heading;
+    s16 modelSet;
+    s16 model;
+} ObjectPlacement;
+
+typedef struct SceneLevel {
+    u8 reserved000[0x27C];
+    s32 objectGroupCount;
+    s32 alternateGroup;
+    u8 reserved284[0x58];
+    s32 firstModel;
+} SceneLevel;
+
+/* A model part on the cartridge: its vertices and its display list. */
+typedef struct ModelSource {
+    u32 vertexKey;
+    u16 flags, vertexSize;
+    s32 listKey, listSize;
+} ModelSource;
+
+/* What sceneLoadResourceLayout counts before a level loads: the uses of each resource, then its place in the scene. */
+typedef struct ResourceIndex {
+    s32 index, uses;
+} ResourceIndex;
+
+typedef struct ResourceBlock {
+    s32 id, size, offset, copies;
+} ResourceBlock;
+
+typedef struct ResourceLayout {
+    s32 modelCount, modelUses;
+    ResourceIndex models[450];
+    s32 setCount;
+    ResourceIndex sets[64];
+    s32 groupCount, groupUses;
+    ResourceIndex groups[600];
+    s32 partCount, partUses;
+    ResourceIndex parts[3600];
+    s32 sharedCount;
+    ResourceBlock shared[256];
+    s32 sharedSize, instanceCount;
+    ResourceBlock instances[1800];
+    s32 instanceSize, totalSize;
+    s32 savedModels, savedGroups, savedParts, savedSize;
+} ResourceLayout;
+
+/* The resource tables of the cartridge and the layout of the level that is loading. */
+typedef struct ResourceBank {
+    SceneLevel *levels;
+    ObjectGroup *objectGroups;
+    ObjectPlacement *placements;
+    SceneModelRef *models;
+    SceneModelRange *sets;
+    SceneModelRange *groups;
+    ModelSource *parts;
+    u8 reserved1C[0xC];
+    ResourceLayout *layout;
+} ResourceBank;
+
 typedef struct SceneObject {
     u8 flags, mode;
     u32 kind;
@@ -57,7 +143,7 @@ typedef struct Scene {
     SceneBound *bounds;
     SceneObject *objects;
     SceneModelRange *objectModels;
-    void *modelRefs;
+    SceneModelRef *modelRefs;
     SceneModelRange *modelGroups;
     SceneModelPart *modelParts;
     void *frames;

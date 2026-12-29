@@ -49,17 +49,17 @@ INCLUDE_DATA("span_1000", D_800710D4);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void recordResetState1E8(Unknown8007902C *record)
+void recordResetState1E8(Scheduler *record)
 {
-    record->value1E8 = 0;
-    record->value1EE = 0;
-    record->value1F0 = 0;
-    record->value1F2 = 1;
-    record->value1F4 = 0;
-    record->value1F8 = 0;
-    record->value1FC = 0;
-    record->value200 = 0;
-    record->value204 = 0;
+    record->retraceCount = 0;
+    record->audioRetraces = 0;
+    record->frameRetraces = 0;
+    record->blanked = 1;
+    record->flags = 0;
+    record->swapPending = 0;
+    record->graphicsRequested = 0;
+    record->audioTask = 0;
+    record->task = 0;
     D_801502E0 = 0;
 }
 void cartWaitReady(void) {
@@ -103,40 +103,40 @@ void schedulerHandleRetrace(void *state) {
             controllerPakRefreshAll();
         }
     } else {
-        ticks = scheduler->value1EE + 1;
-        scheduler->value1EE = ticks;
-        scheduler->value1E8++;
-        if ((ticks >= scheduler->value1EC) && (scheduler->value200 == 0)) {
+        ticks = scheduler->audioRetraces + 1;
+        scheduler->audioRetraces = ticks;
+        scheduler->retraceCount++;
+        if ((ticks >= scheduler->audioInterval) && (scheduler->audioTask == 0)) {
             audioTask = audioSendStartMessage();
-            scheduler->value200 = audioTask;
+            scheduler->audioTask = audioTask;
             if (audioTask != 0) {
                 if (scheduler->flags != 0) {
                     osSpTaskYield();
                     flags = scheduler->flags | 2;
                 } else {
                     osWritebackDCacheAll();
-                    osSpTaskLoad((OSTask *)scheduler->value200);
-                    osSpTaskStartGo((OSTask *)scheduler->value200);
+                    osSpTaskLoad((OSTask *)scheduler->audioTask);
+                    osSpTaskStartGo((OSTask *)scheduler->audioTask);
                     flags = 1;
                 }
                 scheduler->flags = flags;
-                scheduler->value1EE = 0U;
+                scheduler->audioRetraces = 0U;
             }
         }
-        scheduler->value1F0++;
+        scheduler->frameRetraces++;
         schedulerSwapBuffer(scheduler);
         queued = frameGetBuffer(1);
         if (queued && (current = osViGetCurrentFramebuffer()) == queued) {
             frameSetBuffer(0, current);
-            pending = scheduler->pending;
+            pending = scheduler->swapPending;
             if (pending == 1) {
                 frameSetBuffer(1, frameGetBuffer(2));
-                if (!scheduler->flags && scheduler->value1FC == pending) {
+                if (!scheduler->flags && scheduler->graphicsRequested == pending) {
                     schedulerStartGraphics(scheduler);
-                    scheduler->pending = 0;
+                    scheduler->swapPending = 0;
                 } else {
                     scheduler->task = 0;
-                    scheduler->pending = 0;
+                    scheduler->swapPending = 0;
                 }
             } else {
                 frameSetBuffer(1, NULL);
@@ -157,17 +157,17 @@ void schedulerHandleTaskDone(void *state) {
             scheduler->flags = (u16) (scheduler->flags | 4);
         }
         osWritebackDCacheAll();
-        osSpTaskLoad((OSTask *)scheduler->value200);
-        osSpTaskStartGo((OSTask *)scheduler->value200);
+        osSpTaskLoad((OSTask *)scheduler->audioTask);
+        osSpTaskStartGo((OSTask *)scheduler->audioTask);
         scheduler->flags = (u16) (scheduler->flags | 1);
         return;
     }
-    if (scheduler->value200 == 0) {
+    if (scheduler->audioTask == 0) {
         scheduler->flags = 0U;
         return;
     }
     audioSendReplyMessage();
-    scheduler->value200 = 0;
+    scheduler->audioTask = 0;
     if (scheduler->flags & 4) {
         temp_a0 = scheduler->task;
         if (temp_a0 == 0) {
@@ -182,7 +182,7 @@ void schedulerHandleTaskDone(void *state) {
         scheduler->flags = 1U;
         return;
     }
-    if (!scheduler->task && scheduler->value1FC == 1) {
+    if (!scheduler->task && scheduler->graphicsRequested == 1) {
         schedulerStartGraphics(scheduler);
     } else {
         scheduler->flags = 0;
@@ -220,9 +220,9 @@ void schedulerHandleTaskDone(void *state) {
 void schedulerHandleFrameSwap(Scheduler *scheduler) {
     u16 flags;
     if (frameGetBuffer(1) == 0) {
-        frameSetBuffer(1, scheduler->task->value40);
+        frameSetBuffer(1, scheduler->task->framebuffer);
         frameSetBuffer(2, 0);
-        if ((scheduler->flags == 0) && (scheduler->value1FC == 1)) {
+        if ((scheduler->flags == 0) && (scheduler->graphicsRequested == 1)) {
             schedulerStartGraphics(scheduler);
         } else {
             flags = scheduler->flags;
@@ -233,7 +233,7 @@ void schedulerHandleFrameSwap(Scheduler *scheduler) {
             }
         }
     } else {
-        scheduler->pending = 1;
+        scheduler->swapPending = 1;
     }
     schedulerSwapBuffer(scheduler);
 }
@@ -241,7 +241,7 @@ void schedulerHandleFrameSwap(Scheduler *scheduler) {
 void schedulerRequestGraphics(void *state) {
     Scheduler *scheduler = state;
     if ((scheduler->task != 0) || (scheduler->flags != 0)) {
-        scheduler->value1FC = 1;
+        scheduler->graphicsRequested = 1;
         return;
     }
     schedulerStartGraphics(scheduler);
@@ -261,11 +261,11 @@ void schedulerStartGraphics(void *state) {
 
     temp_v0 = (SchedulerTask *)frameFlipLists();
     scheduler->task = temp_v0;
-    frameSetBuffer(2, (void *)temp_v0->value40);
+    frameSetBuffer(2, (void *)temp_v0->framebuffer);
     frameSetBuffer(3, 0);
     osSpTaskLoad((OSTask *)scheduler->task);
     osSpTaskStartGo((OSTask *)scheduler->task);
-    scheduler->value1FC = 0;
+    scheduler->graphicsRequested = 0;
     scheduler->flags = 1;
 }
 
@@ -273,15 +273,15 @@ void schedulerSwapBuffer(void *state) {
     Scheduler *scheduler = state;
     SchedulerTask *temp_v0;
 
-    if ((u16) scheduler->value1F0 >= (u16) scheduler->value1EC) {
+    if ((u16) scheduler->frameRetraces >= (u16) scheduler->audioInterval) {
         temp_v0 = frameGetBuffer(1);
         if (temp_v0 != NULL) {
-            if (scheduler->value1F2 != 0) {
+            if (scheduler->blanked != 0) {
                 osViBlack(0);
-                scheduler->value1F2 = 0U;
+                scheduler->blanked = 0U;
             }
             osViSwapBuffer(temp_v0);
-            ((Scheduler *)state)->value1F0 = 0U;
+            ((Scheduler *)state)->frameRetraces = 0U;
         }
     }
 }

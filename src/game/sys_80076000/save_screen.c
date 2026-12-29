@@ -151,7 +151,7 @@ void saveScreenDraw(void) {
     gDPSetRenderMode(D_803276D4++, 0x504240, 0);
     tableSelectMode(mode);
     pakDrawPanel(3, left + 53, 22, 213, 29, D_auto_80073B80);
-    gfxSetTextRenderState((Unknown800AB128 **)&D_803276D4);
+    gfxSetTextRenderState((Gfx **)&D_803276D4);
     textSetColor(255, 80, 0, 255);
     tableSelectIndex(3);
     textSetScale(D_auto_80073B80, D_auto_80073B80);
@@ -845,7 +845,7 @@ void saveScreenDrawEntries(u8 highlight) {
         pakDrawPanel(1, x + 26, 193, 14, 12, D_80073C64);
         D_80328159--;
     }
-    gfxSetTextRenderState((Unknown800AB128 **)&D_803276D4);
+    gfxSetTextRenderState((Gfx **)&D_803276D4);
     tableSelectIndex(1);
     textSetPosition(x + 259, 141);
     textDrawString((s32 *)&D_803276D4, D_80073C48);

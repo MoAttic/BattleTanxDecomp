@@ -5,6 +5,8 @@
 #include "shared/bt_span_1000_code_8008f248.h"
 #include "shared/bt_span_1000_code_800a6864.h"
 
+#include "shared/bt_camera.h"
+
 struct SequenceContact;
 struct PulseEffect;
 struct Data80135834Ptr;
@@ -20,7 +22,7 @@ extern u8 D_auto_800A0CE0[];
 extern u8 D_auto_800DD8B8[];
 extern u8 D_auto_800ECC10[];
 extern void queryObjectUpdateByKind();
-void cameraApplyAnchorTargetIfEnabled(Unknown80078CF8 *record, s32 unused, s32 enabled, Unknown80078CF8Part1 *source, void *target);
+void cameraApplyAnchorTargetIfEnabled(CameraEffect *record, s32 unused, s32 enabled, AnchorFrame *source, void *target);
 void effectKind01Update(void *arg0, s32 *arg1);
 void effectPlaceRotatedModel(void *arg0);
 void effectEventContactCancel(EffectKind01 *effect, EffectHeader *contact, s32 event, s32 data, s32 *result);

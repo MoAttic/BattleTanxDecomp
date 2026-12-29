@@ -190,7 +190,7 @@ void creditsImageScreenDraw(f32 elapsed) {
                     var_f2 = 2.0f * (f32)(((((u64)temp_s0_2 << 32) | (u32)temp_s1_2) >> 1) | (temp_s1_2 & 1));
                 }
                 D_80327E60 = (s32) ((var_f2 / D_800735A4) * D_auto_800735A8);
-                gfxSetTextRenderState((Unknown800AB128 **) &D_803276D4);
+                gfxSetTextRenderState((Gfx **) &D_803276D4);
                 textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
                 textSetPosition(0, D_80327E60);
                 textDrawLinesCentered(&D_803276D4, &D_80133E80, 0xB, 0xC, 0, 0x140);
@@ -370,7 +370,7 @@ void loadingScreenDrawFrame(Gfx **arg0) {
         D_auto_80327EA8 = ((temp_v0_5 - 0) - (temp_v1_7 < 0x1E8480U)) + D_80327E98 + (temp_v1_8 < (u32) D_auto_80327E9C);
         D_auto_80327EAC = temp_v1_8;
     }
-    gfxSetTextRenderState((Unknown800AB128 **) &sp28);
+    gfxSetTextRenderState((Gfx **) &sp28);
     textSetPosition(0x22, 0x96);
     if ((temp_s2 < (u32) D_auto_80327E90) || ((D_auto_80327E90 == temp_s2) && (temp_s3 < (u32) D_auto_80327E94))) {
         if (((u32) D_auto_80327EA0 >= temp_s2) && ((temp_s2 != D_auto_80327EA0) || ((u32) D_auto_80327EA4 >= temp_s3))) {

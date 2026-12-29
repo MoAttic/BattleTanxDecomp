@@ -363,14 +363,14 @@ s32 controllerPakFindFile(s32 channel, s32 *fileNumber) {
     osSendMesg((OSMesgQueue *) D_802DF5B0, &D_802E17A0, 0);
     return status;
 }
-s32 controllerPakFileOpA(s32 channel, Unknown800A979C *state)
+s32 controllerPakFileOpA(s32 channel, OsPfsState *state)
 {
     s32 status;
 
     osRecvMesg(D_802DF5B0, &D_802E17A0, 1);
     channel--;
-    status = pakDeleteFile(&D_802DF3A0[channel], state->value08, state->value04, state->value0E,
-                             state->value0A);
+    status = pakDeleteFile(&D_802DF3A0[channel], state->company_code, state->game_code, state->game_name,
+                             state->ext_name);
     osSendMesg(D_802DF5B0, &D_802E17A0, 0);
     return status;
 }

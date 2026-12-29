@@ -2,6 +2,7 @@
 #define GAME_MAPPED_DATA_H
 
 #include <ultra64.h>
+#include "shared/bt_gfx.h"
 
 extern f32 D_800749F4, D_auto_800749F8, D_auto_800749FC, D_auto_80074A00;
 extern f32 D_80072AD4;
@@ -169,11 +170,7 @@ extern f32 D_800710E0;
 extern f64 D_800710E8;
 extern f32 D_800714B4;
 extern f32 D_800714C4;
-typedef struct EffectTransform {
-    f32 m[17];
-} EffectTransform;
-
-extern EffectTransform D_80071B10;
+extern ViewMatrix D_80071B10;
 extern f32 D_80071B68;
 extern f32 D_80071C58;
 extern u8 D_80071C64;
@@ -231,7 +228,7 @@ extern f32 D_80074B30;
 extern f32 D_80074C20;
 extern f32 D_80074DDC;
 extern f32 D_80074DE8;
-extern EffectTransform D_80074E90;
+extern ViewMatrix D_80074E90;
 extern f32 D_80074F0C;
 extern f64 D_80075A00;
 extern s32 D_801262C4;
@@ -466,7 +463,7 @@ extern f64 D_auto_80072380;
 extern s16 D_auto_802D5A30[];
 extern s16 D_auto_802D5A60;
 extern s32 *D_auto_801257C0;
-extern struct Unknown8008FC9C D_80071AA0;
+extern ViewMatrix D_80071AA0;
 extern s32 D_80075054;
 extern s32 D_80075068;
 extern s32 D_800750BC;
@@ -515,7 +512,7 @@ extern s32 D_801416EC;
 extern s32 D_801428E4;
 extern s32 D_80327BB8;
 extern s32 D_8037ADCC;
-extern struct Unknown8008FC9C D_auto_80071E20;
+extern ViewMatrix D_auto_80071E20;
 extern s32 D_auto_8007505C;
 extern s32 D_auto_800750D0;
 extern s32 D_auto_80125CE0[];
@@ -615,7 +612,7 @@ extern f32 D_8007441C;
 extern f32 D_800744D0;
 extern void *D_80139048[];
 extern s16 D_auto_802D5A7C;
-extern struct Unknown8008FC9C D_auto_80074C30;
+extern ViewMatrix D_auto_80074C30;
 extern f32 D_80074C74, D_auto_80074C78;
 extern f32 D_80074F58;
 extern f64 D_80074F60;
@@ -628,7 +625,7 @@ extern s32 D_auto_8037A160, D_auto_8037A164, D_auto_8037A168, D_auto_8037A16C;
 extern s32 D_auto_801427C8[], D_auto_80142894[], D_801416F8[], D_auto_80141560[];
 extern u8 D_auto_8037A178[], D_auto_8037AD78[], D_auto_8037FD78;
 extern f32 D_80075490;
-extern struct Unknown8008FC9C D_auto_800755D0;
+extern ViewMatrix D_auto_800755D0;
 extern s16 D_auto_802D5ACA;
 extern f32 D_80075614;
 

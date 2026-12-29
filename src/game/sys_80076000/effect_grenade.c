@@ -79,7 +79,7 @@ INCLUDE_DATA("span_1000", D_80074F18);
 INCLUDE_DATA("span_1000", D_80074F1C);
 void effectDrawGrenade(void *arg0) {
     f32 point[2];
-    EffectTransform matrix;
+    ViewMatrix matrix;
     f32 scale;
     f32 cosine;
     f32 sine;
@@ -89,12 +89,12 @@ void effectDrawGrenade(void *arg0) {
     scale = D_80074F0C;
     sine = angleSin((*(u16 *)((u8 *)(arg0) + 0x26))) * scale;
     cosine = angleCos((*(u16 *)((u8 *)(arg0) + 0x26))) * scale;
-    vec3CopyToUnk30(matrix.m, arg0 + 0xC);
-    matrix.m[5] = scale;
-    matrix.m[8] = sine;
-    matrix.m[2] = -sine;
-    matrix.m[0] = cosine;
-    matrix.m[10] = cosine;
+    vec3CopyToUnk30(matrix.matrix, arg0 + 0xC);
+    matrix.matrix[1][1] = scale;
+    matrix.matrix[2][0] = sine;
+    matrix.matrix[0][2] = -sine;
+    matrix.matrix[0][0] = cosine;
+    matrix.matrix[2][2] = cosine;
     scene = (s32)sceneGet();
     point[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
     point[0] = (*(f32 *)((u8 *)(arg0) + 0x14));

@@ -275,11 +275,6 @@ EffectKind05 *effectSpawnKind05Sprite(s32 group, s32 arg1, s32 arg2, s32 arg3, s
     return effect;
 }
 #ifdef NON_MATCHING
-typedef struct SceneModelRef {
-    u16 reserved00, group;
-    u8 reserved04[8];
-} SceneModelRef;
-
 void effectKind09Update(EffectKind09 *effect, s32 *result) {
     Scene *scene;
     SceneObject *object;
@@ -319,9 +314,9 @@ void effectKind09Update(EffectKind09 *effect, s32 *result) {
     refs = scene->modelRefs;
     groups = scene->modelGroups;
     model = models->first + (u8)effect->step;
-    current = &groups[refs[object->model].group];
-    start = &groups[refs[model].group];
-    end = &groups[refs[model + 1].group];
+    current = &groups[refs[object->model].first];
+    start = &groups[refs[model].first];
+    end = &groups[refs[model + 1].first];
     if (current->count != start->count || current->count != end->count) {
         return;
     }
@@ -541,7 +536,7 @@ void effectKind05Update(QueryObject *arg0, s32 *arg1) {
         (*(u16 *)((u8 *)(arg0) + 0x10)) = (u16) temp_a0_2;
         local.sp6E = (u16) ((s32) ((0xE10 - (temp_v0_4 * temp_v0_4)) << 8) / 3600);
         temp_v0_5 = sceneGet();
-        temp_a1 = temp_v0_5->modelRefs;
+        temp_a1 = (void *)temp_v0_5->modelRefs;
         temp_a2 = arg0->prefix[0xE];
         temp_s2 = temp_v0_5->objects + ((*(s16 *)((u8 *)(arg0) + 0x14)) * 0x58);
         temp_s4_2 = (void *)temp_v0_5->objectModels + ((*(s16 *)((u8 *)(temp_s2) + 0x52)) * 4);
@@ -701,7 +696,7 @@ block_21:
                 temp_s2_3 = temp_v0_13->objects + ((*(s16 *)((u8 *)(arg0) + 0x14)) * 0x58);
                 (*(u16 *)((u8 *)(temp_s2_3) + 0x54)) = (u16) ((*(u16 *)((u8 *)(((void *)temp_v0_13->objectModels + ((*(s16 *)((u8 *)(temp_s2_3) + 0x52)) * 4))) + 2)) + (u8) arg0->prefix[0xE] + 1);
                 (*(s32 *)((u8 *)(temp_s2_3) + 4)) = 0x1D;
-                temp_s0_3 = temp_v0_13->modelRefs + ((*(u16 *)((u8 *)(temp_s2_3) + 0x54)) * 0xC);
+                temp_s0_3 = (void *)temp_v0_13->modelRefs + ((*(u16 *)((u8 *)(temp_s2_3) + 0x54)) * 0xC);
                 spatialRecordRemove(arg0->index);
                 effectSpawnKind10((*(s16 *)((u8 *)(arg0) + 0x14)), (s32) (*(f32 *)((u8 *)(temp_s2_3) + 0x4C)), (s32) (*(f32 *)((u8 *)(temp_s2_3) + 0x48)), (*(s16 *)((u8 *)(temp_s0_3) + 4)), (s32) (*(s16 *)((u8 *)(temp_s0_3) + 8)), (s32) (*(s16 *)((u8 *)(temp_s0_3) + 6)), (s32) (*(s16 *)((u8 *)(temp_s0_3) + 0xA)), (s32) (*(u16 *)((u8 *)(temp_s2_3) + 0x50)), (s32) (u8) arg0->prefix[0x16]);
                 var_v0_2 = 2;

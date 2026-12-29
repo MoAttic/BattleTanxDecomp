@@ -47,6 +47,6 @@ void tableSelectIndex(s32);
 void textSetPosition(int, int);
 void textSetColor(int, int, int, int);
 void textDrawStringCentered(Gfx **, char *, int, int);
-extern void gfxSetTextRenderState(Unknown800AB128 **gfxp);
+extern void gfxSetTextRenderState(Gfx **gfxp);
 
 #endif
