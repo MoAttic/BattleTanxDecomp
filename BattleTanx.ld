@@ -448,7 +448,7 @@ SECTIONS
         . = MAX(., 0x1904);
         src/span_1000/data_800728b0.c.o(.data.D_80072904);
         . = MAX(., 0x1908);
-        src/span_1000/data_80072908.c.o(.rodata.D_80072908 .rdata.D_80072908);
+        src/span_1000/data_800728b0.c.o(.rodata.D_80072908 .rdata.D_80072908);
         . = MAX(., 0x1980);
         src/game/sys_80076000/unit_damage_events.c.o(.rodata .rdata);
         . = MAX(., 0x1A88);
@@ -556,7 +556,7 @@ SECTIONS
         . = MAX(., 0x20FC);
         src/game/sys_80076000/frame_alpha_dither.c.o(.rodata .rdata);
         . = MAX(., 0x210C);
-        src/span_1000/data_800730e0.c.o(.data.D_8007310C);
+        src/span_1000/data_800730b0.c.o(.data.D_8007310C);
         . = MAX(., 0x2110);
         . = ALIGN(8) /* src/game/sys_80076000/video_features.c.o */;
         src/game/sys_80076000/video_features.c.o(.rodata .rdata);
@@ -3671,8 +3671,6 @@ SECTIONS
         src/span_1000/data_80072780.c.o(.bss .sbss COMMON);
         src/span_1000/data_80072884.c.o(.bss .sbss COMMON);
         src/span_1000/data_800728b0.c.o(.bss .sbss COMMON);
-        src/span_1000/data_80072908.c.o(.bss .sbss COMMON);
-        src/span_1000/data_80072a48.c.o(.bss .sbss COMMON);
         src/span_1000/data_80072a80.c.o(.bss .sbss COMMON);
         src/span_1000/data_80072a90.c.o(.bss .sbss COMMON);
         src/span_1000/data_80072b24.c.o(.bss .sbss COMMON);
@@ -3684,7 +3682,6 @@ SECTIONS
         src/span_1000/data_80073050.c.o(.bss .sbss COMMON);
         src/span_1000/data_80073098.c.o(.bss .sbss COMMON);
         src/span_1000/data_800730b0.c.o(.bss .sbss COMMON);
-        src/span_1000/data_800730e0.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/video_features.c.o(.bss .sbss COMMON);
         src/game/sys_80076000/screen_transition.c.o(.bss .sbss COMMON);
         src/span_1000/data_80073128.c.o(.bss .sbss COMMON);

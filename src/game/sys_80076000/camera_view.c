@@ -372,13 +372,9 @@ void *cameraEffectCreate(f32 x, f32 z, u16 angle, s8 mode, u8 index) {
 #ifdef NON_MATCHING
 #include "game/effect_drawing.h"
 s32 pointInsideBounds(f32, f32);
-void *squadSetModesFromVisibility(PlayerRecord *, s32);
 f32 angleSin(u32);
 f32 angleCos(u32);
 
-#include "shared/bt_span_1000_code_80094704.h"
-#include "shared/bt_span_1000_code_8008b1f0.h"
-/** The unit a watching player takes over: the first active one in mode 2, or by the visibility rules. */
 #include "shared/bt_span_1000_code_80094704.h"
 #include "shared/bt_span_1000_code_8008b1f0.h"
 /**
@@ -391,7 +387,7 @@ static inline CombatUnit *cameraPickUnit(CameraEffect *camera, s32 mode) {
     if (gameGetCurrentState()->mode == 2) {
         return squadFindActiveUnit(playerGetRecord(camera->index));
     }
-    return squadSetModesFromVisibility((s16 *)playerGetRecord(camera->index), mode);
+    return squadSetModesFromVisibility(playerGetRecord(camera->index), mode);
 }
 
 void queryObjectUpdateByKind(QueryObject *arg0, s32 *arg1) {
@@ -400,10 +396,10 @@ void queryObjectUpdateByKind(QueryObject *arg0, s32 *arg1) {
     SegmentHit hit;
     HitReport report;
     EffectReply reply;
-    ButtonState *pad;
+    ButtonState *pad, *stick;
     PlayerRecord *player;
     CombatUnit *unit;
-    f32 speed, step;
+    f32 speed;
     s32 blocked;
 
     switch ((u8)camera->mode) {
@@ -426,9 +422,9 @@ void queryObjectUpdateByKind(QueryObject *arg0, s32 *arg1) {
         break;
     case 2:
         blocked = 0;
-        pad = controllerReadMirrored(camera->index);
-        camera->angle -= (u32)((s8)pad->stickX * 10 * D_801257B0);
-        speed = (s8)pad->stickY * D_auto_800710BC * D_801257B0;
+        stick = controllerReadMirrored(camera->index);
+        camera->angle -= (u32)((s8)stick->stickX * 10 * D_801257B0);
+        speed = (s8)stick->stickY * D_auto_800710BC * D_801257B0;
         end.x = camera->x + speed * angleSin(camera->angle);
         end.z = camera->z + speed * angleCos(camera->angle);
         if (pointInsideBounds(end.x, end.z)) {
@@ -440,8 +436,8 @@ void queryObjectUpdateByKind(QueryObject *arg0, s32 *arg1) {
                     report.position.y = 0;
                     report.position.x = hit.x;
                     report.position.z = hit.z;
-                    report.damage = 0;
                     report.heading = camera->angle;
+                    report.damage = 0;
                     report.player = camera->index;
                     if (D_802C3804[((EffectHeader *)hit.object)->kind].callback != NULL) {
                         D_802C3804[((EffectHeader *)hit.object)->kind].callback((QueryResult *)hit.object, (QueryObject *)camera, 0, &report, &reply);
@@ -452,10 +448,8 @@ void queryObjectUpdateByKind(QueryObject *arg0, s32 *arg1) {
                 }
             }
             if (blocked) {
-                step = angleSin(camera->angle);
-                camera->x = hit.x + (speed > 0.0f ? -step : step);
-                step = angleCos(camera->angle);
-                camera->z = hit.z + (speed > 0.0f ? -step : step);
+                camera->x = hit.x + angleSin(camera->angle) * (speed > 0.0f ? -1 : 1);
+                camera->z = hit.z + angleCos(camera->angle) * (speed > 0.0f ? -1 : 1);
             } else {
                 camera->x = end.x;
                 camera->z = end.z;

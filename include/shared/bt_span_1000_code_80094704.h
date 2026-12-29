@@ -17,7 +17,7 @@ typedef struct PadSample {
 
 /* The samples of the four controllers, copied as one. */
 typedef struct PadSamples {
-    PadSample pads[4];
+    PadSample players[4];
 } PadSamples;
 /* The resolved sample at D_802D8140: the stick, the held mask and what only one of the two samples holds. */
 typedef struct ButtonState {

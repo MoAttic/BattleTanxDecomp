@@ -3,6 +3,8 @@
 
 #include <ultra64.h>
 
+struct PlayerRecord;
+
 /* code_80090ee0 */
 void stringBuffer802D5BA0Clear(void);
 
@@ -19,7 +21,7 @@ void playerAdvanceSlot474(void *arg0);
 void markerSlotsClear(void);
 
 /* code_800a42c4 */
-void *squadSetModesFromVisibility(s16 *arg0, s32 arg1);
+void *squadSetModesFromVisibility(struct PlayerRecord *squad, u8 mode);
 s32 unitResolveTargetRoute(void *arg0);
 
 /* code_800a4d34 */

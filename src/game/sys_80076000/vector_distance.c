@@ -166,10 +166,18 @@ s32 polygonCrossIsNegative(struct PolygonPoint *a, struct PolygonPoint *origin, 
     return ay * cx - cy * ax < 0.0f;
 }
 
-#ifdef NON_MATCHING
+/**
+ * Find where the lines through two segments meet. Two segments on one line meet in the middle of the first.
+ * @param arg0 the start of the first segment
+ * @param arg1 its end
+ * @param arg2 the start of the second segment
+ * @param arg3 its end
+ * @param arg4 where the point goes
+ * @return 0 for parallel lines, 1 otherwise
+ */
 s32 lineSegmentSideTest(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
     PointZX *a = arg0, *b = arg1, *c = arg2, *d = arg3, *out = arg4;
-    f32 run, secondRun, first, second, offset, secondOffset, x, difference;
+    f32 run, first, second, offset, secondOffset, x;
 
     run = b->x - a->x;
     if (run > 0.0f ? run < D_8007445C : -run < D_auto_80074460) {
@@ -177,11 +185,11 @@ s32 lineSegmentSideTest(void *arg0, void *arg1, void *arg2, void *arg3, void *ar
     } else {
         first = (b->z - a->z) / run;
     }
-    secondRun = d->x - c->x;
-    if (secondRun > 0.0f ? secondRun < D_auto_80074468 : -secondRun < D_auto_8007446C) {
+    run = d->x - c->x;
+    if (run > 0.0f ? run < D_auto_80074468 : -run < D_auto_8007446C) {
         second = D_auto_80074470;
     } else {
-        second = (d->z - c->z) / secondRun;
+        second = (d->z - c->z) / run;
     }
     offset = a->z - a->x * first;
     secondOffset = c->z - c->x * second;
@@ -193,18 +201,15 @@ s32 lineSegmentSideTest(void *arg0, void *arg1, void *arg2, void *arg3, void *ar
         }
         return 0;
     }
-    difference = first - second;
+    run = first - second;
     x = 0.0f;
-    if (difference != 0.0f) {
-        x = (first * x - offset) / difference;
+    if (run != 0.0f) {
+        x = (secondOffset - offset) / run;
     }
     out->x = x;
     out->z = first * x + offset;
     return 1;
 }
-#else
-INCLUDE_ASM("span_1000", lineSegmentSideTest);
-#endif
 
 #include "shared/bt_span_1000_code_80091a60.h"
 #include "game/sys_80076000.h"

@@ -186,36 +186,45 @@ void aiOpBoostParameter1002(void *arg0, s32 arg1) {
     }
 }
 
-#ifdef NON_MATCHING
 /**
- * The effect as a turret, or NULL when it is none or of another kind.
- * @param effect the effect, or NULL
- * @return the turret, or NULL
+ * An effect as a turret.
+ * @param effect the effect or NULL
+ * @return the turret, or NULL for an effect of another kind
  */
 static inline EffectKind1B *effectAsTurret(EffectHeader *effect) {
-    if (effect == NULL) {
-        return NULL;
-    }
-    if (effect->kind != 0x1B) {
+    if (effect == NULL || effect->kind != 0x1B) {
         return NULL;
     }
     return (EffectKind1B *)effect;
 }
 
-void aiSetParametersForActiveUnits(void) {
+/**
+ * Whether the effect a unit tracks is a turret that aims at a unit.
+ * @param unit the unit that tracks the effect
+ * @param id the unit number that may be the target
+ * @return 1 when the turret aims at that unit
+ */
+static inline s32 unitTurretAimsAt(CombatUnit *unit, s16 id) {
+    EffectKind1B *turret = effectAsTurret(unit->tracked);
+
+    if (turret == NULL) {
+        return 0;
+    }
+    return (u16)turret->targetUnit == id;
+}
+
+/**
+ * Tell each active unit when a tracked turret starts or stops aiming at it. |
+ */
+inline void aiSetParametersForActiveUnits(void) {
     CombatUnit *unit;
-    EffectKind1B *turret;
     s32 targeted;
     s16 i;
 
     for (i = 0; i < 20; i++) {
         unit = unitGetRecord(i);
         if (unit->visible) {
-            turret = effectAsTurret(unit->tracked);
-            targeted = 0;
-            if (turret != NULL) {
-                targeted = (u16)turret->targetUnit == i;
-            }
+            targeted = unitTurretAimsAt(unit, i);
             if (targeted != unit->tracking) {
                 if (targeted) {
                     aiSetParameter(unit, 0x1002, 1.0f);
@@ -229,9 +238,6 @@ void aiSetParametersForActiveUnits(void) {
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", aiSetParametersForActiveUnits);
-#endif
 
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_8007a470.h"
@@ -304,34 +310,38 @@ void aiResetUnitPairings(s32 arg0, s32 arg1) {
     }
 }
 
-#ifdef NON_MATCHING
 /**
  * The record of a pair of units.
  * @param first the unit number that owns the pair
  * @param second the other unit number
  * @return the record, or NULL for a unit with itself
  */
-static inline UnitPairing *pairingOf(s32 first, s32 second) {
+static inline UnitPairing *pairingOf(s16 first, s16 second) {
     if (first < second) {
         return &D_8033AAE8[D_auto_8033B450[first][second]];
-    }
-    if (second < first) {
+    } else if (second < first) {
         return &D_8033AAE8[D_auto_8033B450[second][first]];
+    } else {
+        return NULL;
     }
-    return NULL;
 }
 
+/**
+ * Find the living team mate that stands closest to a unit and keep its number.
+ * @param id the unit number
+ */
 void aiFindClosestPairedUnit(s16 id) {
     CombatUnit *unit = unitGetRecord(id);
     AiGroup *group = &D_8033A980[playerGetRecord(unit->player)->team].own;
+    s16 *ids = group->unitIds;
+    s16 nearest = 0xFF;
     f32 best = D_80074658;
-    s32 nearest = 0xFF;
     UnitPairing *pair;
-    s32 i;
-    s32 other;
+    s16 other;
+    u16 i;
 
-    for (i = 0; (u16)i < group->unitCount; i++) {
-        other = group->unitIds[(u16)i];
+    for (i = 0; i < group->unitCount; i++) {
+        other = ids[i];
         if (id != other) {
             pair = pairingOf(id, other);
             if (pair->flags[0] && pair->value < best) {
@@ -342,9 +352,6 @@ void aiFindClosestPairedUnit(s16 id) {
     }
     unit->nearestMember = nearest;
 }
-#else
-INCLUDE_ASM("span_1000", aiFindClosestPairedUnit);
-#endif
 #include "shared/bt_unit.h"
 #include "game/sys_80076000.h"
 void aiUnitRunPathStep(CombatUnit *unit)
@@ -609,90 +616,52 @@ EffectKind0B *aiSpawnEffectKind0B(u16 id, AiTeam *arg)
     return effect;
 }
 
-#ifdef NON_MATCHING
+/**
+ * Do one step of the computer players each frame: refresh the pairs of units, the tracked turrets, the players and
+ * the unit states in turn.
+ * @param arg0 the effect that runs the step
+ * @param arg1 gets 2 when that effect ends
+ */
 void aiUpdateFrame(void *arg0, s32 *arg1) {
-    s32 sp10[6];
-    s16 temp_v0;
-    s16 var_s1;
-    s16 var_v0_2;
-    s32 temp_v1;
-    s32 var_a0;
-    s32 var_v1;
-    void *temp_v0_2;
-    void *temp_v1_2;
-    void *var_v0;
+    EffectKind0B *effect = arg0;
+    s32 newRound;
 
-    temp_v1 = (*(s32 *)((u8 *)(arg0) + 0xC));
-    if (temp_v1 == 2) {
-        *arg1 = temp_v1;
+    if (effect->active == 2) {
+        *arg1 = 2;
     }
     if (D_8033AAE0 > 0) {
-        D_8033AAE0 -= 1;
+        D_8033AAE0--;
     } else {
-        D_8033AAE0 = 0x1F4;
-        D_8033B44A = (u8) D_8033B44A == 0;
+        D_8033AAE0 = 500;
+        D_8033B44A = (u8)D_8033B44A == 0;
     }
     switch (D_auto_8033B5E0) {
     case 0:
         aiResetUnitPairings(1, 0);
-block_29:
-        D_auto_8033B5E0 = (u16) D_auto_8033B5E0 + 1;
-        return;
+        D_auto_8033B5E0++;
+        break;
     case 1:
         aiResetUnitPairings(0, 1);
-        var_s1 = 0;
-        var_a0 = 0 << 0x10;
-        do {
-            temp_v0_2 = unitGetRecord(var_a0 >> 0x10);
-            if ((*(u8 *)((u8 *)(temp_v0_2) + 1)) != 0) {
-                temp_v1_2 = (*(void **)((u8 *)(temp_v0_2) + 0x34C));
-                var_v0 = NULL;
-                if (temp_v1_2 != NULL) {
-                    var_v0 = NULL;
-                    if ((*(s32 *)((u8 *)(temp_v1_2) + 8)) == 0x1B) {
-                        var_v0 = temp_v1_2;
-                    }
-                }
-                var_v1 = 0;
-                if (var_v0 != NULL) {
-                    var_v1 = (*(u16 *)((u8 *)(var_v0) + 0x2E)) == var_s1;
-                }
-                if (var_v1 != (*(u8 *)((u8 *)(temp_v0_2) + 0x358))) {
-                    if (var_v1 != 0) {
-                        aiSetParameter(temp_v0_2, 0x1002U, 1.0f);
-                        (*(s32 *)((u8 *)(temp_v0_2) + 0x364)) = gameGetTick();
-                        (*(u8 *)((u8 *)(temp_v0_2) + 0x358)) = 1U;
-                    } else {
-                        (*(void **)((u8 *)(temp_v0_2) + 0x34C)) = NULL;
-                        (*(u8 *)((u8 *)(temp_v0_2) + 0x358)) = 0U;
-                    }
-                }
-            }
-            temp_v0 = var_s1 + 1;
-            var_s1 = temp_v0;
-            var_a0 = var_s1 << 0x10;
-        } while (temp_v0 < 0x14);
-        goto block_29;
+        aiSetParametersForActiveUnits();
+        D_auto_8033B5E0++;
+        break;
     case 2:
         aiTickAllPlayers();
-        goto block_29;
+        D_auto_8033B5E0++;
+        break;
     case 3:
         if (D_8033B44C > 0) {
-            var_v0_2 = D_8033B44C - 1;
-            sp10[0] = 0;
+            newRound = 0;
+            D_8033B44C--;
         } else {
-            var_v0_2 = 3;
-            sp10[0] = 1;
+            newRound = 1;
+            D_8033B44C = 3;
         }
-        D_8033B44C = var_v0_2;
-        aiUpdateUnitStates(D_auto_80135894, D_8033A980, &sp10[0]);
+        aiUpdateUnitStates(D_auto_80135894, D_8033A980, &newRound);
         D_auto_8033B5E0 = 0;
-        return;
+        break;
     }
 }
-#else
-INCLUDE_ASM("span_1000", aiUpdateFrame);
-#endif
 #include "game/sys_80076000.h"
 #include "shared/bt_player.h"
 s32 aiOpSelectObjectiveForOwner(struct AiUnitContext *context)

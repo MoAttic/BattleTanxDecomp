@@ -43,17 +43,22 @@ static inline CombatUnit *makeUnitActive(PlayerRecord *squad, CombatUnit *unit, 
 }
 
 
-#ifdef NON_MATCHING
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "shared/bt_navigation_mesh.h"
 #include "shared/bt_span_1000_code_8008011c.h"
-void *squadSetModesFromVisibility(s16 *arg0, s32 arg1) {
-    PlayerRecord *squad = (PlayerRecord *)arg0;
+
+/**
+ * Pick the unit a player drives next: first a free unit of the squad, then any unit that is not held back.
+ * @param squad the player record
+ * @param mode 2 for the unit marked to be taken, 0 to leave marked units while spares are left
+ * @return the unit, or NULL
+ */
+void *squadSetModesFromVisibility(PlayerRecord *squad, u8 mode) {
     CombatUnit *unit;
     s32 i;
 
-    if ((u8)arg1 != 2) {
+    if (mode != 2) {
         for (i = 0; i < 5; i++) {
             unit = unitGetRecord(squad->unitIds[i]);
             if (unit->visible && !(*(u32 *)&unit->flags & 0x09000000)) {
@@ -66,19 +71,16 @@ void *squadSetModesFromVisibility(s16 *arg0, s32 arg1) {
         if (!unit->visible || (unit->flags & 0x100)) {
             continue;
         }
-        if ((u8)arg1 == 0 && (unit->flags & 0x800) && ((s16)squad->reserves || squad->endlessReserves)) {
+        if (mode == 0 && (unit->flags & 0x800) && ((s16)squad->reserves || squad->endlessReserves)) {
             continue;
         }
-        if ((u8)arg1 == 2 && !(unit->flags & 0x800)) {
+        if (mode == 2 && !(unit->flags & 0x800)) {
             continue;
         }
         return makeUnitActive(squad, unit, &squad->unitIds[i]);
     }
     return NULL;
 }
-#else
-INCLUDE_ASM("span_1000", squadSetModesFromVisibility);
-#endif
 
 #include "shared/bt_navigation_mesh.h"
 #include "shared/bt_span_1000_code_80091a60.h"

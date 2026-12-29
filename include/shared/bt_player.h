@@ -18,7 +18,8 @@ typedef struct PlayerRecord {
     u8 count, progressFlags, mainUnitAlive, extraUnitAlive;
     s32 counter, friendlyKills, losses, kills;
     u8 maxUnits;
-    u16 reserves, startReserves;
+    s16 reserves;
+    u16 startReserves;
     s16 roleReserves[3]; /* by the role of a mission start */
     u16 soundMode;
     AttachedCamera camera;

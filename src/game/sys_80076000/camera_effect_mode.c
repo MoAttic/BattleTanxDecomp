@@ -19,39 +19,12 @@ void entityResetValueF0SetAnchor(PlayerRecord *entity, s32 value) { entity->came
 #include "shared/bt_player.h"
 #include "shared/bt_span_1000_code_8007a470.h"
 
-#ifdef NON_MATCHING
-
-void cameraApplyModeFromRecord(void *arg0) {
-    PlayerRecord *player = arg0;
-    EffectContact *contact = (EffectContact *)player->cameraEffect;
-    CombatUnit *unit;
-    Vec3f **offsets;
-    s32 count;
-
-    switch (contact->header.kind) {
-    case 0:
-        unit = contact->unit;
-        if (player->soundMode == 1) {
-            count = gameModeGet();
-            offsets = (count >= 3) ? D_80126140[1] : D_80126140[0];
-        } else {
-            count = gameModeGet();
-            offsets = (count >= 3) ? D_80126128[1] : D_80126128[0];
-        }
-        cameraSetEyeOffset(&player->camera, offsets[unit->kind]);
-        cameraSetAnchorMode(&player->camera, 2);
-        cameraSetTargetOffset(&player->camera, &D_auto_801256D8);
-        break;
-    case 7:
-        cameraSetEyeOffset(&player->camera, &D_801256C0);
-        break;
-    }
-}
-
-#else
-INCLUDE_ASM("span_1000", cameraApplyModeFromRecord);
-#endif
-
+/**
+ * The place of the eye for a unit: by the kind of the unit, the camera setting of the player and the number of views.
+ * @param player the player record
+ * @param contact the contact of the unit
+ * @return the offset of the eye
+ */
 static inline Vec3f *unitEyeOffset(PlayerRecord *player, EffectContact *contact) {
     CombatUnit *unit = contact->unit;
     Vec3f *(*offsets)[3];
@@ -69,6 +42,33 @@ static inline Vec3f *unitEyeOffset(PlayerRecord *player, EffectContact *contact)
     }
     return (*offsets)[unit->kind];
 }
+
+#ifdef NON_MATCHING
+
+void cameraApplyModeFromRecord(void *arg0) {
+    PlayerRecord *player = arg0;
+    EffectContact *contact = (EffectContact *)player->cameraEffect;
+    AttachedCamera *camera;
+    Vec3f *offset;
+
+    switch (contact->header.kind) {
+    case 0:
+        offset = unitEyeOffset(player, contact);
+        camera = &player->camera;
+        cameraSetEyeOffset(camera, offset);
+        cameraSetAnchorMode(camera, 2);
+        cameraSetTargetOffset(&player->camera, &D_auto_801256D8);
+        break;
+    case 7:
+        camera = &player->camera;
+        cameraSetEyeOffset(camera, (Vec3f *)&D_801256C0);
+        break;
+    }
+}
+
+#else
+INCLUDE_ASM("span_1000", cameraApplyModeFromRecord);
+#endif
 
 void cameraAttachEffect(void *data, EffectHeader *effect) {
     PlayerRecord *player = data;

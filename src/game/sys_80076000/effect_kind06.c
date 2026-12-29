@@ -415,13 +415,19 @@ void effectHitFaceSourceAlt(Kind06Effect *effect, s32 arg1, PointZX *pos) {
         effect->record = -1;
     }
 }
-#ifdef NON_MATCHING
 #include "shared/bt_span_1000_code_800824e4.h"
 
+/**
+ * Answer an event sent to a sign: a hit, a question for its place, a push that lets it fall over, or a contact.
+ * @param marker the sign
+ * @param sender the effect that sends the event
+ * @param event the event number
+ * @param point the place or the report of the event
+ * @param reply where the answer goes
+ */
 void effectKind06Event(Kind06Effect *marker, s32 sender, u32 event, f32 *point, s32 *reply) {
     Scene *scene;
     f32 dx, dz;
-    s16 angle;
 
     switch (event) {
     case 0:
@@ -441,12 +447,14 @@ void effectKind06Event(Kind06Effect *marker, s32 sender, u32 event, f32 *point, 
             marker->tilt = 1;
             dx = point[1] - marker->x;
             dz = point[0] - marker->z;
-            if (dx == 0.0f && dz == 0.0f) {
-                marker->heading = 0;
+            if (dx != 0.0f || dz != 0.0f) {
+                if (-dx < 0.0f) {
+                    marker->heading = -angleFromRadiansLookup(-dz / sqrtf(dx * dx + dz * dz));
+                } else {
+                    marker->heading = angleFromRadiansLookup(-dz / sqrtf(dx * dx + dz * dz));
+                }
             } else {
-                angle = angleFromRadiansLookup(-dz / sqrtf(dx * dx + dz * dz));
-                angle = dx > 0.0f ? -angle : angle;
-                marker->heading = angle;
+                marker->heading = 0;
             }
             scene->objects[marker->object].flags &= 15;
             if (marker->record >= 0) {
@@ -460,6 +468,3 @@ void effectKind06Event(Kind06Effect *marker, s32 sender, u32 event, f32 *point, 
         break;
     }
 }
-#else
-INCLUDE_ASM("span_1000", effectKind06Event);
-#endif

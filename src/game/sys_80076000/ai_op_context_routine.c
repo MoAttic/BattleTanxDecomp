@@ -73,39 +73,34 @@ static inline s32 unitStandsOnRail(CombatUnit *rail, CombatUnit *unit) {
     start[0] = rail->railX;
     end[1] = start[1] + rail->railDirZ * rail->railLength;
     end[0] = start[0] + rail->railDirX * rail->railLength;
-    if (unitDistanceToPoint(unit, start) + unitDistanceToPoint(unit, end) < rail->railLength * D_auto_800746D0) {
-        return 1;
-    }
-    return 0;
+    return unitDistanceToPoint(unit, start) + unitDistanceToPoint(unit, end) < rail->railLength * D_auto_800746D0;
 }
 
 s32 aiScoreRuleAgainstPairing(void *arg0) {
     AiUnitContext *context = arg0;
-    u16 nearest = context->unit->nearestMember;
     s16 *ids = context->team->allies.unitIds;
     u16 count = context->team->allies.unitCount;
-    u16 best, current;
-    s16 id;
+    s16 id = context->unit->nearestMember;
+    s16 best, current;
+    f32 distance;
     CombatUnit *unit, *target;
     UnitPairing *pair;
-    f32 distance;
-    s32 found, onRail, i;
+    s32 found, onRail;
+    u16 i;
 
-    if (nearest != 0xFF && ((UnitPairing *)unitFindPairing(context->unitId, nearest))->value < D_800746C8) {
-        context->player->linkedId = nearest;
+    if (id != 0xFF && unitFindPairing(context->unitId, id)->value < D_800746C8) {
+        context->player->linkedId = id;
         return -1;
     }
-    best = 0xFF;
+    best = current = 0xFF;
     distance = D_auto_800746CC;
-    current = 0xFF;
     target = NULL;
     if (context->unit->secondary.mode == 1) {
         target = context->unit->secondary.unit;
     }
     found = 0;
-    for (i = 0; (u16)i < count; i++) {
-        id = ids[(u16)i];
-        nearest = ids[(u16)i];
+    for (i = 0; i < count; i++) {
+        id = ids[i];
         pair = unitFindPairing(context->unitId, id);
         if (pair->flags[0] && pair->value < distance) {
             unit = unitGetRecord(id);
@@ -113,11 +108,11 @@ s32 aiScoreRuleAgainstPairing(void *arg0) {
             if (unit == target) {
                 current = 0xFF;
                 if (onRail) {
-                    current = nearest;
+                    current = id;
                 }
             } else if (onRail) {
                 found = 1;
-                best = nearest;
+                best = id;
                 distance = pair->value;
             }
         }
