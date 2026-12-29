@@ -138,8 +138,17 @@ typedef struct SceneModelPart {
     u16 animation;
 } SceneModelPart;
 
+/* A place a unit starts at. */
+typedef struct StartPoint {
+    s32 x;
+    s32 z;
+    u16 heading;
+} StartPoint;
+
 typedef struct Scene {
-    u8 reserved000[0x564];
+    u8 reserved000[0x280];
+    StartPoint starts[4][5]; /* by player */
+    u8 reserved370[0x1F4];
     SceneBound *bounds;
     SceneObject *objects;
     SceneModelRange *objectModels;

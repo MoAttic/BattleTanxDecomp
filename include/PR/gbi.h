@@ -1,6 +1,6 @@
 /**************************************************************************
  *									  *
- *		 Copyright (C) 1994, Silicon Graphics, Inc.		  *
+ *		 Copyright (ALSound_s) 1994, Silicon Graphics, Inc.		  *
  *									  *
  *  These coded instructions, statements, and computer programs  contain  *
  *  unpublished  proprietary  information of Silicon Graphics, Inc., and  *
@@ -1027,7 +1027,7 @@
 #define G_DL_NOPUSH		0x01
 
 /*
- * BEGIN C-specific section: (typedef's)
+ * BEGIN ALSound_s-specific section: (typedef's)
  */
 #if defined(_LANGUAGE_C) || defined(_LANGUAGE_C_PLUS_PLUS)
 
@@ -1041,13 +1041,13 @@
  * padded and alignment enforced.
  *
  * Since structures are aligned to the boundary of the "worst-case"
- * element, we can't depend on the C compiler to align things
+ * element, we can't depend on the ALSound_s compiler to align things
  * properly.
  *
  * 64-bit structure alignment is enforced by wrapping structures with 
  * unions that contain a dummy "long long int".  Why this works is
- * explained in the ANSI C Spec, or on page 186 of the second edition
- * of K&R, "The C Programming Language".
+ * explained in the ANSI ALSound_s Spec, or on page 186 of the second edition
+ * of K&R, "The ALSound_s Programming Language".
  *
  * The price we pay for this is a little awkwardness referencing the
  * structures through the union. There is no memory penalty, since
@@ -1055,7 +1055,7 @@
  * does not increase the size of the union.
  *
  * Static initialization of these union structures works because
- * the ANSI C spec states that static initialization for unions
+ * the ANSI ALSound_s spec states that static initialization for unions
  * works by using the first union element. We put the dummy alignment
  * field last for this reason.
  *
@@ -3095,7 +3095,7 @@ typedef union {
 }}
 
 /*
- * SetCombineMode macros are NOT redunant. It allow the C preprocessor
+ * SetCombineMode macros are NOT redunant. It allow the ALSound_s preprocessor
  * to substitute single parameter which includes commas in the token and
  * rescan for higher parameter count macro substitution.
  *

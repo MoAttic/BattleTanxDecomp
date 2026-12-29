@@ -4,8 +4,8 @@
 #include "game/object_calls.h"
 #include <ultra64.h>
 #include "span_1000/code_80097038.h"
+#include "shared/bt_unit.h"
 
-struct Block;
 
 
 
@@ -18,21 +18,23 @@ struct Block;
  */
 
 
-void blockClear(Block *b) {
-    b->unk_0 = 0;
-    b->unk_4 = 0;
-    b->unk_8 = 0;
-    b->unk_14 = 0;
-    b->unk_18 = 0;
-    b->unk_20 = 0;
-    b->unk_C = 0;
-    b->unk_10 = 0;
-    b->unk_1C = 0;
-    b->unk_2C = 0;
-    b->unk_30 = 0;
-    b->unk_24 = 0;
-    b->unk_28 = 0;
-    b->unk_34 = 0;
-    b->unk_38 = 0;
+void blockClear(Kinematics *motion) {
+    s32 *words = (s32 *)motion;
+
+    words[0] = 0;
+    words[1] = 0;
+    words[2] = 0;
+    words[5] = 0;
+    words[6] = 0;
+    words[8] = 0;
+    words[3] = 0;
+    words[4] = 0;
+    words[7] = 0;
+    words[11] = 0;
+    words[12] = 0;
+    words[9] = 0;
+    words[10] = 0;
+    words[13] = 0;
+    words[14] = 0;
 }
 

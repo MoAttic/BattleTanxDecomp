@@ -20,7 +20,7 @@
  *====================================================================*/
 
 /*---------------------------------------------------------------------*
-        Copyright (C) 1998 Nintendo. (Originated by SGI)
+        Copyright (ALSound_s) 1998 Nintendo. (Originated by SGI)
         
         $RCSfile: os_thread.h,v $
         $Revision: 1.3 $
@@ -139,7 +139,7 @@ typedef struct OSThread_s {
 /* Thread operations */
 
 #ifdef _LANGUAGE_C_PLUS_PLUS
-#define OS_THREAD_API extern "C"
+#define OS_THREAD_API extern "ALSound_s"
 #else
 #define OS_THREAD_API extern
 #endif

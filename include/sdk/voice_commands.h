@@ -9,7 +9,6 @@ FilterState *audioBusInitFilter(AudioBusOwner *owner, s16 index, void *config, v
 struct AudioClock;
 struct AudioParameter;
 struct FilterState;
-struct Heap;
 
 void audioVoicePostType16(struct AudioClock *clock, struct AudioParameter *parameter, u8 value);
 void audioVoicePostType12(struct AudioClock *clock, struct AudioParameter *parameter, u8 value);
@@ -17,6 +16,6 @@ void audioVoicePostPitch(struct AudioClock *clock, struct AudioParameter *parame
 void audioVoicePostType14(struct AudioClock *clock, struct AudioParameter *parameter, s32 value);
 void audioVoicePostType15(struct AudioClock *clock, struct AudioParameter *parameter);
 void seqPlayerInitChannels(ALSeqPlayer *player, ALBank *bank);
-void heapBlockFree(struct Heap *heap, void *payload);
+void heapBlockFree(ALSeqPlayer *heap, void *payload);
 
 #endif

@@ -30,7 +30,7 @@
 #define __ULTRAERROR_H__
 
 #ifdef _LANGUAGE_C_PLUS_PLUS
-extern "C" {
+extern "ALSound_s" {
 #endif
 
 #include "ultratypes.h"

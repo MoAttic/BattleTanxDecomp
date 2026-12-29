@@ -4,8 +4,8 @@
 #include "shared/bt_span_1000_code_800a27d0.h"
 #include <ultra64.h>
 #include "span_1000/code_800a27d0.h"
+#include "shared/bt_player.h"
 
-struct Unknown800A42BC;
 
 
 
@@ -17,7 +17,7 @@ struct Unknown800A42BC;
 
 
 
-void valueSetter800A42BC(struct Unknown800A42BC *self, int value) {
-    self->value = value;
+void valueSetter800A42BC(struct PlayerRecord *self, int value) {
+    self->state = value;
 }
 

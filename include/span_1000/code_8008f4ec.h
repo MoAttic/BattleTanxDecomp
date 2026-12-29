@@ -14,18 +14,3 @@ void effectMoveToFreeList(void *slot);
 u8 unitGetTeam(struct CombatUnit *unit);
 extern s32 unitIsState2(const struct CombatUnit *unit);
 
-typedef struct Unknown800917C4 Unknown800917C4;
-struct Unknown800917C4 {
-    unsigned char pad0[8];
-    unsigned short unk8;
-    unsigned short unkA;
-};
-
-typedef struct E E;
-struct E {
-    char pad[8];
-    unsigned short a;
-    unsigned short b;
-    char pad2[4];
-};
-

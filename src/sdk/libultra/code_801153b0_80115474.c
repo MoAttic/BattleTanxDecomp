@@ -43,10 +43,10 @@ int pakRepairId(OSPfs *ctx, Header *src, Header *dst) {
             return ret;
         }
     }
-    dst->unk_0 = -1;
-    dst->unk_4 = osGetCount();
-    dst->unk_8 = src->unk_8;
-    dst->unk_10 = src->unk_10;
+    dst->repaired = -1;
+    dst->random = osGetCount();
+    dst->serialMiddle = src->serialMiddle;
+    dst->serialLow = src->serialLow;
     page = 0;
     do {
         ctx->activebank = page;
@@ -104,10 +104,10 @@ int pakRepairId(OSPfs *ctx, Header *src, Header *dst) {
     } else {
         flag = 0;
     }
-    dst->unk_18 = (src->unk_18 & 0xFFFE) | flag;
-    dst->unk_1A = page;
-    dst->unk_1B = src->unk_1B;
-    pakChecksumId(dst, &dst->unk_1C, &dst->unk_1E);
+    dst->deviceId = (src->deviceId & 0xFFFE) | flag;
+    dst->banks = page;
+    dst->version = src->version;
+    pakChecksumId(dst, &dst->checksum, &dst->invertedChecksum);
     cmds[0] = 1;
     cmds[1] = 3;
     cmds[2] = 4;
@@ -173,7 +173,7 @@ int pakRestoreId(OSPfs *obj, Header *target) {
             return result;
         }
         pakChecksumId(target, &h1, &h2);
-        if (target->unk_1C == h1 && target->unk_1E == h2) {
+        if (target->checksum == h1 && target->invertedChecksum == h2) {
             break;
         }
     }

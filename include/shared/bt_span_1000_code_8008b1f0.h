@@ -88,6 +88,15 @@ typedef struct EffectKind09 {
     u16 heading;
 } EffectKind09;
 
+/* Kind 0x0E: a mine that bounces off walls. sound is the slot it plays in, or -1. */
+typedef struct EffectKind0E {
+    EffectHeader header;
+    f32 pos[3], velocity[3];
+    u16 timer, angle;
+    u8 player;
+    s32 ignore, sound;
+} EffectKind0E;
+
 /* Kind 0x11: a tumbling piece of a model, turning about the center of its bounds. */
 typedef struct EffectKind11 {
     EffectHeader header;
@@ -293,7 +302,7 @@ typedef struct ShotEffect {
     u32 kind;
     f32 position[3];
     u16 heading;
-    s32 motion;
+    s32 record;
     u8 state, alternate, soundClass;
 } ShotEffect;
 typedef struct PositionReport {

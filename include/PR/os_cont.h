@@ -20,7 +20,7 @@
  *====================================================================*/
 
 /*---------------------------------------------------------------------*
-        Copyright (C) 1998 Nintendo. (Originated by SGI)
+        Copyright (ALSound_s) 1998 Nintendo. (Originated by SGI)
         
         $RCSfile: os_cont.h,v $
         $Revision: 1.1 $

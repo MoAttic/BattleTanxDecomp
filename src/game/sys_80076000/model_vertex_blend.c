@@ -13,7 +13,7 @@
 #include <ultra64.h>
 #include "span_1000/code_8008f4ec.h"
 
-struct Unknown800917C4;
+struct FrameVertex;
 
 /**
  * Weigh a moment of a span on a parabola.
@@ -41,13 +41,13 @@ s32 fadeParabolaWeight(s32 elapsed, s32 duration) {
 
 
 
-void recordCopyUnk8UnkA(Unknown800917C4 *src, Unknown800917C4 *dst) {
+void recordCopyUnk8UnkA(FrameVertex *src, FrameVertex *dst) {
     unsigned short value;
 
-    value = src->unk8;
-    dst->unk8 = value;
-    value = src->unkA;
-    dst->unkA = value;
+    value = src->tc[0];
+    dst->tc[0] = value;
+    value = src->tc[1];
+    dst->tc[1] = value;
 }
 
 struct E;
@@ -58,28 +58,16 @@ struct E;
 /* pairArrayCopy -- copies the pair of halfwords at 0x8 and 0xA from each of n 16-byte records to another array. */
 
 
-void pairArrayCopy(int n, E *src, E *dst) {
+void pairArrayCopy(int n, FrameVertex *src, FrameVertex *dst) {
     int i;
     for (i = 0; i < n; i++) {
-        dst[i].a = src[i].a;
-        dst[i].b = src[i].b;
+        dst[i].tc[0] = src[i].tc[0];
+        dst[i].tc[1] = src[i].tc[1];
     }
 }
 
 #ifdef NON_MATCHING
 #include "game/mapped_data.h"
-
-typedef struct Record80091814A {
-    u8 value00;
-    u16 value02;
-    void *value04;
-} Record80091814A;
-
-typedef struct Record80091814B {
-    u8 reserved00[0x8];
-    u16 value08;
-    u16 value0A;
-} Record80091814B;
 
 void displayListCopyVertexTexCoords(s32 *arg0, s32 arg1) {
     s32 *var_t1;
@@ -92,18 +80,18 @@ void displayListCopyVertexTexCoords(s32 *arg0, s32 arg1) {
     if (*arg0 != 0xB8000000) {
         var_t1 = arg0;
         do {
-            if (((Record80091814A *)var_t1)->value00 == 4) {
-                var_a2 = ((Record80091814A *)var_t1)->value04;
+            if (((VertexCommand *)var_t1)->op == 4) {
+                var_a2 = ((VertexCommand *)var_t1)->vertices;
                 var_t0 = 0;
-                temp_v1 = (u16) ((Record80091814A *)var_t1)->value02 >> 0xA;
+                temp_v1 = (u16) ((VertexCommand *)var_t1)->count >> 0xA;
                 if (temp_v1 != 0) {
                     var_a3 = arg1 + ((u8 *)var_a2 - (u8 *)arg0);
                     do {
-                        ((Record80091814B *)var_a3)->value08 = (u16) ((Record80091814B *)var_a2)->value08;
-                        temp_v0 = ((Record80091814B *)var_a2)->value0A;
+                        ((FrameVertex *)var_a3)->tc[0] = (u16) ((FrameVertex *)var_a2)->tc[0];
+                        temp_v0 = ((FrameVertex *)var_a2)->tc[1];
                         var_t0 += 1;
                         var_a2 += 0x10;
-                        ((Record80091814B *)var_a3)->value0A = temp_v0;
+                        ((FrameVertex *)var_a3)->tc[1] = temp_v0;
                         var_a3 += 0x10;
                     } while (var_t0 < (s32) temp_v1);
                 }
@@ -206,8 +194,8 @@ int effectFinishReturn2(void *unused, int *out) {
     return 2;
 }
 
-void sceneStartEffectFromRecord(Data80135834Ptr *arg0) {
-    sceneDrawModelIfSphereVisible(sceneGet(), arg0->unkC, 0, arg0->unk10, 6, 0, arg0->unk14, D_80071E90);
+void sceneStartEffectFromRecord(EffectKind13 *arg0) {
+    sceneDrawModelIfSphereVisible(sceneGet(), arg0->model, 0, arg0->transform, 6, 0, arg0->point, D_80071E90);
 }
 
 EffectKind09 *effectSpawnKind09(s32 index, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, u16 flags, u8 value0C)
@@ -370,11 +358,11 @@ void effectScaleExtents(QueryBox *effect)
     f32 scale;
 
     scale = D_80071E9C;
-    effect->values[3] = (s32)(effect->values[3] * scale);
-    effect->values[4] = (s32)(effect->values[4] * scale);
-    effect->values[5] = (s32)(effect->values[5] * scale);
-    effect->values[6] = (s32)(effect->values[6] * scale);
-    effect->values[7] = (s32)(effect->values[7] * scale);
+    effect->minX = (s32)(effect->minX * scale);
+    effect->maxX = (s32)(effect->maxX * scale);
+    effect->minZ = (s32)(effect->minZ * scale);
+    effect->maxZ = (s32)(effect->maxZ * scale);
+    effect->radius = (s32)(effect->radius * scale);
 }
 #include "shared/bt_span_1000_code_80091a60.h"
 #include "shared/bt_span_1000_code_80107168.h"
@@ -388,16 +376,16 @@ void objectQueryRunCallbacks(QueryObject *object) {
     int i;
     float scaledBox3, scaledBox4, scaledBox5, scaledBox6, scaledBox7;
     work.box = D_803B8254[object->index].box;
-    scaledBox3 = work.box.values[3] * D_80071EA0;
-    scaledBox4 = work.box.values[4] * D_80071EA0;
-    scaledBox5 = work.box.values[5] * D_80071EA0;
-    scaledBox6 = work.box.values[6] * D_80071EA0;
-    scaledBox7 = work.box.values[7] * D_80071EA0;
-    work.box.values[3] = (int)scaledBox3;
-    work.box.values[4] = (int)scaledBox4;
-    work.box.values[5] = (int)scaledBox5;
-    work.box.values[6] = (int)scaledBox6;
-    work.box.values[7] = (int)scaledBox7;
+    scaledBox3 = work.box.minX * D_80071EA0;
+    scaledBox4 = work.box.maxX * D_80071EA0;
+    scaledBox5 = work.box.minZ * D_80071EA0;
+    scaledBox6 = work.box.maxZ * D_80071EA0;
+    scaledBox7 = work.box.radius * D_80071EA0;
+    work.box.minX = (int)scaledBox3;
+    work.box.maxX = (int)scaledBox4;
+    work.box.minZ = (int)scaledBox5;
+    work.box.maxZ = (int)scaledBox6;
+    work.box.radius = (int)scaledBox7;
     spatialQueryBox(&work.box, 0x20, work.results, &work.count);
     for (i = 0; i < work.count; i++) {
         if ((u32)work.results[i] >= 4 && D_802C3804[work.results[i]->kind].callback != 0) {
@@ -508,7 +496,7 @@ void effectKind05Update(QueryObject *arg0, s32 *arg1) {
     if (arg0->prefix[0xC] & 1) {
         temp_v0 = arg0->index * 0x28;
         var_s0 = 0;
-        temp_s4 = *(&D_803B8254->box.values[1] + temp_v0) - D_803B8238;
+        temp_s4 = *(&D_803B8254->box.x + temp_v0) - D_803B8238;
         temp_s3 = *(&D_auto_803B8258 + temp_v0) - D_803B823C;
         temp_v0_2 = gameModeGet();
         if (temp_v0_2 > 0) {

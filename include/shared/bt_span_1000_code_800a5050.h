@@ -18,13 +18,6 @@ extern void noopStub800A66C0(void);
 
 
 
-struct FuncA59E8State_Shared800A59E8;
-typedef struct FuncA59E8State_Shared800A59E8 FuncA59E8State_Shared800A59E8;
-
-struct FuncA59E8State_Shared800A59E8 {
-    char pad0[0x210];
-    s32 unk210;
-};
-
+struct PlayerRecord;
 
 #endif

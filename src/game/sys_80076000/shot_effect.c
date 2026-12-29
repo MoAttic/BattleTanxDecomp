@@ -26,7 +26,7 @@ s32 effectSpawnShot(u32 kind, f32 *position, u16 volume, s8 player, s32 motion, 
     shot->alternate = alternate;
     shot->state = player;
     shot->soundClass = playerGetRecord((u8)player)->soundClass;
-    shot->motion = motion;
+    shot->record = motion;
     D_803B8248[motion].owner = (s32)shot;
     if (alternate) {
         modeFlagsClear(motion, 0x94);
@@ -36,10 +36,10 @@ s32 effectSpawnShot(u32 kind, f32 *position, u16 volume, s8 player, s32 motion, 
 
 #include "game/sys_80076000.h"
 #include <ultra64.h>
-void objectReleaseChild(Obj80137A3C *arg0, s32 *arg1) {
+void objectReleaseChild(ShotEffect *arg0, s32 *arg1) {
     s32 temp_a0;
 
-    temp_a0 = arg0->unk20;
+    temp_a0 = arg0->record;
     if (temp_a0 != 0) {
         spatialRecordRemove(temp_a0);
     }
@@ -142,7 +142,7 @@ void effectDetonateByKind(ShotEffect *shot, s32 source, s32 unused, PositionRepo
         }
         if (shot->kind == 1 && sender->unit->kind == 2) {
             shot->alternate = 1;
-            modeFlagsClear(shot->motion, 0x14);
+            modeFlagsClear(shot->record, 0x14);
             *result = 5;
             return;
         }

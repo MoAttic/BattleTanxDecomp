@@ -32,7 +32,7 @@ typedef struct AiPlay {
  * player arrays are indexed by player number, and layers by the color group and the player.
  */
 typedef struct StageRecord {
-    s32 mode;
+    u32 mode;
     s32 id;
     s32 stage;
     s32 selections[4];

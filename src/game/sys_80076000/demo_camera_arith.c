@@ -241,23 +241,6 @@ void hudDrawRotatingOverlay(s32 arg0) {
     } while (var_s0_2 < 2);
 }
 
-typedef struct Record800F4DFCA {
-    s32 value00;
-    s32 value04;
-    s32 value08;
-} Record800F4DFCA;
-
-typedef struct Record800F4DFCB {
-    u8 reserved00[0x4];
-    s32 value04;
-    s32 value08;
-} Record800F4DFCB;
-
-typedef struct Record800F4DFCC {
-    u8 reserved00[0x4];
-    s32 value04;
-} Record800F4DFCC;
-
 void gfxAppendFilledRect(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
     void *temp_t1;
     void *temp_t1_2;
@@ -274,20 +257,20 @@ void gfxAppendFilledRect(Gfx **arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32
     temp_t1_5 = temp_t1_4 + 8;
     temp_t1_6 = temp_t1_5 + 8;
     temp_t1_7 = temp_t1_6 + 8;
-    ((Record800F4DFCA *)temp_t1)->value00 = 0xE7000000;
-    ((Record800F4DFCA *)temp_t1)->value04 = 0;
-    ((Record800F4DFCA *)temp_t1)->value08 = 0xFCFFFFFF;
-    ((Record800F4DFCB *)temp_t1_2)->value04 = 0xFFFDF6FB;
-    ((Record800F4DFCB *)temp_t1_2)->value08 = 0xB900031D;
-    ((Record800F4DFCB *)temp_t1_3)->value04 = 0x504240;
-    ((Record800F4DFCB *)temp_t1_3)->value08 = 0xFA000101;
-    ((Record800F4DFCB *)temp_t1_4)->value04 = (s32) ((arg5 << 0x18) | ((arg6 & 0xFF) << 0x10) | ((arg7 & 0xFF) << 8) | (arg8 & 0xFF));
-    ((Record800F4DFCB *)temp_t1_4)->value08 = (s32) (((((arg1 + arg3) * 4) & 0xFFF) << 0xC) | ((((arg2 + arg4) * 4) & 0xFFF) | 0xE4000000));
-    ((Record800F4DFCB *)temp_t1_5)->value04 = (s32) ((((arg1 * 4) & 0xFFF) << 0xC) | ((arg2 * 4) & 0xFFF));
-    ((Record800F4DFCB *)temp_t1_5)->value08 = 0xB4000000;
-    ((Record800F4DFCB *)temp_t1_6)->value04 = 0;
-    ((Record800F4DFCB *)temp_t1_6)->value08 = 0xB3000000;
-    ((Record800F4DFCC *)temp_t1_7)->value04 = 0x04000400;
+    ((Gfx *)temp_t1)->words.w0 = 0xE7000000;
+    ((Gfx *)temp_t1)->words.w1 = 0;
+    ((Gfx *)temp_t1)[1].words.w0 = 0xFCFFFFFF;
+    ((Gfx *)temp_t1_2)->words.w1 = 0xFFFDF6FB;
+    ((Gfx *)temp_t1_2)[1].words.w0 = 0xB900031D;
+    ((Gfx *)temp_t1_3)->words.w1 = 0x504240;
+    ((Gfx *)temp_t1_3)[1].words.w0 = 0xFA000101;
+    ((Gfx *)temp_t1_4)->words.w1 = (s32) ((arg5 << 0x18) | ((arg6 & 0xFF) << 0x10) | ((arg7 & 0xFF) << 8) | (arg8 & 0xFF));
+    ((Gfx *)temp_t1_4)[1].words.w0 = (s32) (((((arg1 + arg3) * 4) & 0xFFF) << 0xC) | ((((arg2 + arg4) * 4) & 0xFFF) | 0xE4000000));
+    ((Gfx *)temp_t1_5)->words.w1 = (s32) ((((arg1 * 4) & 0xFFF) << 0xC) | ((arg2 * 4) & 0xFFF));
+    ((Gfx *)temp_t1_5)[1].words.w0 = 0xB4000000;
+    ((Gfx *)temp_t1_6)->words.w1 = 0;
+    ((Gfx *)temp_t1_6)[1].words.w0 = 0xB3000000;
+    ((Gfx *)temp_t1_7)->words.w1 = 0x04000400;
     *arg0 = temp_t1_7 + 8;
 }
 

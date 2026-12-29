@@ -1,6 +1,6 @@
 
 /*---------------------------------------------------------------------*
-        Copyright (C) 1998 Nintendo.
+        Copyright (ALSound_s) 1998 Nintendo.
         
         $RCSfile: os_gbpak.h,v $
         $Revision: 1.1 $
@@ -11,7 +11,7 @@
 #define	_OS_GBPAK_H_
 
 #ifdef _LANGUAGE_C_PLUS_PLUS
-extern "C" {
+extern "ALSound_s" {
 #endif
 
 #include <PR/ultratypes.h>

@@ -47,15 +47,15 @@ void effectSpawnKind10(s32 arg0, s32 x, s32 z, s32 arg3, s32 arg4, s32 arg5, s32
 }
 void effectKind10Explode(EffectKind10 *effect) {
     Vec3f center;
-    Unknown80108E74Part1 corners[4];
+    PointZX corners[4];
     Vec3f point;
     f32 spread, radius;
     s32 i;
 
     spatialIndexGetCorners(effect->record, corners);
-    center.x = (corners[0].value04 + corners[2].value04) / D_800749F4;
+    center.x = (corners[0].x + corners[2].x) / D_800749F4;
     center.y = D_auto_800749F8;
-    center.z = (corners[0].value00 + corners[2].value00) / D_800749F4;
+    center.z = (corners[0].z + corners[2].z) / D_800749F4;
     if (effect->explosive) {
         effectSpawnKind19(0x84, 0xFF, 0, 12, -1);
         i = 0;
@@ -259,9 +259,9 @@ void effectReportValues(EffectKind10 *effect, s32 arg1, s32 arg2, PositionReport
     }
 }
 
-void effectKind10OnHitA(EffectKind10 *effect, s32 unused1, Unknown80108E74Part1 *hit, s32 unused3) {
+void effectKind10OnHitA(EffectKind10 *effect, s32 unused1, PointZX *hit, s32 unused3) {
     Vec3f point;
-    Unknown80108E74Part1 corners[4];
+    PointZX corners[4];
     f32 dz, dx, radius, spread;
     s32 i, angle, hasX, hasZ;
     SceneObject *object;
@@ -273,9 +273,9 @@ void effectKind10OnHitA(EffectKind10 *effect, s32 unused1, Unknown80108E74Part1 
         object->kind = 0x1C;
         object->model++;
         modeFlagsClear(effect->record, 0x5D);
-        dx = hit->value04 - effect->position.x;
+        dx = hit->x - effect->position.x;
         hasX = 1;
-        dz = hit->value00 - effect->position.z;
+        dz = hit->z - effect->position.z;
         if (dx == 0.0f) {
             hasX = 0;
         }
@@ -311,9 +311,9 @@ void effectKind10OnHitA(EffectKind10 *effect, s32 unused1, Unknown80108E74Part1 
     }
 }
 
-void effectKind10OnHitB(EffectKind10 *effect, s32 unused1, Unknown80108E74Part1 *hit) {
+void effectKind10OnHitB(EffectKind10 *effect, s32 unused1, PointZX *hit) {
     Vec3f point;
-    Unknown80108E74Part1 corners[4];
+    PointZX corners[4];
     f32 dz, dx, radius, spread;
     s32 i, angle, hasX, hasZ;
     SceneObject *object;
@@ -325,9 +325,9 @@ void effectKind10OnHitB(EffectKind10 *effect, s32 unused1, Unknown80108E74Part1 
         object->kind = 0x1C;
         object->model++;
         modeFlagsClear(effect->record, 0x5D);
-        dx = hit->value04 - effect->position.x;
+        dx = hit->x - effect->position.x;
         hasX = 1;
-        dz = hit->value00 - effect->position.z;
+        dz = hit->z - effect->position.z;
         if (dx == 0.0f) {
             hasX = 0;
         }
@@ -404,10 +404,10 @@ void effectKind10Report(EffectKind10 *arg0, s32 arg1, u32 arg2, s32 arg3, Positi
         }
         return;
     case 3:
-        effectKind10OnHitA((EffectKind10 *)arg0, 0, (Unknown80108E74Part1 *)arg3, 0);
+        effectKind10OnHitA((EffectKind10 *)arg0, 0, (PointZX *)arg3, 0);
         return;
     case 7:
-        effectKind10OnHitB((EffectKind10 *)arg0, arg1, (Unknown80108E74Part1 *)arg3);
+        effectKind10OnHitB((EffectKind10 *)arg0, arg1, (PointZX *)arg3);
         break;
     }
 }
@@ -476,8 +476,8 @@ void effectRunScript(ScriptedEffect *effect, s32 *status) {
 }
 
 #include "game/sys_80076000.h"
-s32 objectAgeAtLeast(Obj80137A3C *arg0, u32 arg1) {
-    return (u16) arg0->unk12 >= (u32) (arg1 >> 0x10);
+s32 objectAgeAtLeast(ScriptedEffect *arg0, u32 arg1) {
+    return (u16) arg0->elapsed >= (u32) (arg1 >> 0x10);
 }
 
 #include "game/sys_80076000.h"

@@ -598,18 +598,13 @@ s32 meshFindNearestCell(f32 *point) {
 
 #include "game/mapped_calls.h"
 
-typedef struct Record800E0790A {
-    u8 reserved00[0x2];
-    u16 value02;
-} Record800E0790A;
-
 s32 meshCellFirstBlockedEdge(s32 arg0) {
-    Record800E0790A *triangles = (Record800E0790A *)meshTrianglesForCell(arg0 & 0xFFFF);
+    MeshCorner *triangles = (MeshCorner *)meshTrianglesForCell(arg0 & 0xFFFF);
     s32 edge = 0;
     s32 i;
 
     for (i = 0; (u16)i < 3; i++) {
-        u16 value = triangles[(u16)i].value02;
+        u16 value = triangles[(u16)i].neighbor;
 
         if (value) {
             if (!(meshCellEnabled((value / 3) & 0xFFFF) & 0xFF)) {
@@ -624,19 +619,14 @@ s32 meshCellFirstBlockedEdge(s32 arg0) {
     return edge & 0xFFFF;
 }
 
-typedef struct Record800E0870A {
-    u8 reserved00[0x2];
-    u16 value02;
-} Record800E0870A;
-
 s32 meshCountOpenTrianglesNearPoint(void *point) {
     s32 cell = meshFindNearestCell(point);
-    Record800E0870A *triangles = (Record800E0870A *)meshTrianglesForCell(cell & 0xFFFF);
+    MeshCorner *triangles = (MeshCorner *)meshTrianglesForCell(cell & 0xFFFF);
     s32 edge = 0;
     s32 i;
 
     for (i = 0; (u16)i < 3; i++) {
-        u16 value = triangles[(u16)i].value02;
+        u16 value = triangles[(u16)i].neighbor;
 
         if (value) {
             if (!(meshCellEnabled((value / 3) & 0xFFFF) & 0xFF)) {

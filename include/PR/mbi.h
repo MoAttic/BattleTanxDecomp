@@ -3,7 +3,7 @@
 
 /**************************************************************************
  *									  *
- *		 Copyright (C) 1994, Silicon Graphics, Inc.		  *
+ *		 Copyright (ALSound_s) 1994, Silicon Graphics, Inc.		  *
  *									  *
  *  These coded instructions, statements, and computer programs  contain  *
  *  unpublished  proprietary  information of Silicon Graphics, Inc., and  *
@@ -24,7 +24,7 @@
 /*
  * Header file for the Media Binary Interface
  *
- * NOTE: This file is included by the RSP microcode, so any C-specific
+ * NOTE: This file is included by the RSP microcode, so any ALSound_s-specific
  * constructs must be bracketed by #ifdef _LANGUAGE_C
  *
  */

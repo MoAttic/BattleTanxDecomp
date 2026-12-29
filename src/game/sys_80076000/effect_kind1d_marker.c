@@ -107,14 +107,14 @@ s32 effectSpawnKind1DMarker(PointZX *pos, s32 tag) {
     s32 i;
     EffectKind1D *effect;
 
-    box.values[1] = pos->x;
-    box.values[2] = pos->z;
-    box.values[3] = -10;
-    box.values[5] = -10;
-    box.values[4] = 10;
-    box.values[6] = 10;
-    box.values[7] = 14;
-    box.values[8] = 0;
+    box.x = pos->x;
+    box.z = pos->z;
+    box.minX = -10;
+    box.minZ = -10;
+    box.maxX = 10;
+    box.maxZ = 10;
+    box.radius = 14;
+    box.heading = 0;
     if (tag != -1) {
         if (spatialQueryBox(&box, 16, results, &count)) {
             for (i = 0; i < count; i++) {

@@ -17,7 +17,18 @@ struct CommandQueue {
 
 struct QueryBox;
 
-struct QueryBox { short values[9]; };
+/* A rectangle on the ground: a point, the edges around it, the heading it is turned by and the radius that holds it. */
+struct QueryBox {
+    short flags;
+    short x;
+    short z;
+    short minX;
+    short maxX;
+    short minZ;
+    short maxZ;
+    short radius;
+    short heading;
+};
 
 
 struct QueryBox;

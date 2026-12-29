@@ -136,12 +136,12 @@ typedef struct PlayerStation {
     EffectKind15 *head;
     void *source;
     s32 value18;
-    Unknown80108E74Part1 corners[2];
+    PointZX corners[2];
 } PlayerStation;
 
 s32 effectSpawnKind14Station(u8 player, PointZX *point, void *unused, u8 *source) {
     PlayerStation *station = effectAllocate(0, 0x14, sizeof(PlayerStation));
-    Unknown80108E74Part1 corners[4];
+    PointZX corners[4];
     s32 index;
 
     if (station == NULL) {
@@ -150,7 +150,7 @@ s32 effectSpawnKind14Station(u8 player, PointZX *point, void *unused, u8 *source
     station->effect.player = player;
     index = spatialRecordInsert((s32)station, point->x, point->z, -195, 195, -195, 195, 2,
                           *(u16 *)(source + 0x50));
-    if (gameGetCurrentState()->unk0 == 6 && !player) {
+    if (gameGetCurrentState()->mode == 6 && !player) {
         station->head = NULL;
     } else {
         station->head = effectSpawnKind15Box(player, point);
@@ -159,10 +159,10 @@ s32 effectSpawnKind14Station(u8 player, PointZX *point, void *unused, u8 *source
     station->source = source;
     station->value18 = 0;
     spatialIndexGetCorners(index, corners);
-    station->corners[0].value04 = corners[2].value04;
-    station->corners[0].value00 = corners[2].value00;
-    station->corners[1].value04 = corners[3].value04;
-    station->corners[1].value00 = corners[3].value00;
+    station->corners[0].x = corners[2].x;
+    station->corners[0].z = corners[2].z;
+    station->corners[1].x = corners[3].x;
+    station->corners[1].z = corners[3].z;
     return (s32)station;
 }
 
@@ -189,7 +189,7 @@ void effectKind15Draw(EffectKind15 *node) {
         position.coords[2] = node->point.z;
         scene = sceneGet();
         sprite = 95 - playerGetRecord(node->homePlayer)->team;
-        if (gameGetCurrentState()->unk4 == 16 && node->homePlayer != 0) {
+        if (gameGetCurrentState()->id == 16 && node->homePlayer != 0) {
             sprite = 179;
         }
         if (D_auto_80135776) {
@@ -411,7 +411,7 @@ void unitReleaseEffectChain(CombatUnit *unit, EffectKind14 *owner) {
 void effectCheckStateAndReport(s32 arg0, void *arg1, s32 unused2, s32 *arg3) {
     if ((*(s32 *)((u8 *)(arg1) + 8)) == 0) {
         effectNodeAwardAndRelease((*(void **)((u8 *)(arg1) + 0xC)), arg0);
-        if ((gameGetCurrentState()->unk0 == 4U) && ((*(u8 *)((u8 *)((*(void **)((u8 *)(arg1) + 0xC))) + 4)) == 0)) {
+        if ((gameGetCurrentState()->mode == 4U) && ((*(u8 *)((u8 *)((*(void **)((u8 *)(arg1) + 0xC))) + 4)) == 0)) {
             *arg3 = 9;
         }
     }
@@ -419,7 +419,7 @@ void effectCheckStateAndReport(s32 arg0, void *arg1, s32 unused2, s32 *arg3) {
 void effectCheckStateAndReportB(s32 arg0, void *arg1, s32 arg2, s32 unused3, s32 *arg4) {
     if ((arg2 == 0) && ((*(s32 *)((u8 *)(arg1) + 8)) == 0)) {
         effectNodeAwardAndRelease((*(void **)((u8 *)(arg1) + 0xC)), arg0);
-        if ((gameGetCurrentState()->unk0 == 4U) && ((*(u8 *)((u8 *)((*(void **)((u8 *)(arg1) + 0xC))) + 4)) == 0)) {
+        if ((gameGetCurrentState()->mode == 4U) && ((*(u8 *)((u8 *)((*(void **)((u8 *)(arg1) + 0xC))) + 4)) == 0)) {
             *arg4 = 9;
         }
     }

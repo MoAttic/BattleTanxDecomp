@@ -20,13 +20,13 @@
 
 
 
-void callbackSetupSource0(func_8011E564_S1_Shared8011E564 *arg0, s32 (*arg1)(void *), s32 arg2) {
+void callbackSetupSource0(LoadFilter *arg0, s32 (*arg1)(void *), s32 arg2) {
     callbackRecordSetup(arg0, adpcmDecoderPull, adpcmDecoderSetParameter, 0);
-    arg0->unk14 = audioHeapAllocate(0, 0, arg2, 1, 0x20);
-    arg0->unk18 = audioHeapAllocate(0, 0, arg2, 1, 0x20);
-    arg0->unk30 = arg1(arg0->pad34);
-    arg0->unk3C = 0;
-    arg0->unk40 = 1;
-    arg0->unk44 = 0;
+    arg0->state = audioHeapAllocate(0, 0, arg2, 1, 0x20);
+    arg0->loopState = audioHeapAllocate(0, 0, arg2, 1, 0x20);
+    arg0->dma = arg1(&arg0->dmaState);
+    arg0->lastSample = 0;
+    arg0->first = 1;
+    arg0->memoryIn = 0;
 }
 

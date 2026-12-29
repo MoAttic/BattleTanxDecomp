@@ -207,11 +207,11 @@ s32 spatialCellIndexForPoint(s32 arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4) {
                     *(&D_auto_803B824C + temp_t4) = -1;
                     D_803B8240 = temp_t3;
                     *(&D_803B824A + temp_t4) = (s16) temp_v0;
-                    var_t0->body.values[1] = arg1;
-                    var_t0->body.values[2] = arg2;
-                    var_t0->body.values[8] = 0;
-                    var_t0->body.values[0] = 0x10;
-                    var_t0->body.values[7] = arg3;
+                    var_t0->body.x = arg1;
+                    var_t0->body.z = arg2;
+                    var_t0->body.heading = 0;
+                    var_t0->body.flags = 0x10;
+                    var_t0->body.radius = arg3;
                     var_t0->mode = arg4;
                     var_t0->owner = arg0;
                     do {
@@ -278,8 +278,8 @@ void spatialRecordRemove(s32 index) {
     }
     D_803B8234 = id;
     for (i = 0; i < 4; i++) {
-        x = record->body.values[1] + D_803B8238 + D_80142B50[i];
-        z = record->body.values[2] + D_803B823C + D_80142B60[i];
+        x = record->body.x + D_803B8238 + D_80142B50[i];
+        z = record->body.z + D_803B823C + D_80142B60[i];
         link = &D_803B75B0[i][(u32)x >> 11][(u32)z >> 11];
         while (*link != -1 && *link != id) {
             link = &D_803B8248[*link].cellLinks[i];
@@ -341,11 +341,11 @@ void spatialSampleMotionAt(s32 motion, s32 x, s32 z, u16 value) {
             var_t4 = 0;
             var_t9 = D_80142B60;
             var_t8 = D_80142B50;
-            sp34 = temp_a3->body.values[2] + D_803B823C;
+            sp34 = temp_a3->body.z + D_803B823C;
 loop_6:
             temp_v1 = *var_t8;
             temp_a0 = *var_t9;
-            temp_t0 = (s32) (temp_a3->body.values[1] + D_803B8238 + temp_v1) >> 0xB;
+            temp_t0 = (s32) (temp_a3->body.x + D_803B8238 + temp_v1) >> 0xB;
             temp_t1 = (s32) (sp34 + temp_a0) >> 0xB;
             temp_t2 = (s32) (x + D_803B8238 + temp_v1) >> 0xB;
             temp_a0_2 = (s32) (z + D_803B823C + temp_a0) >> 0xB;
@@ -427,9 +427,9 @@ void spatialRecordGetCorners(s32 arg0, void *arg1) {
 
     if (arg0 != -1) {
         temp_s0 = &D_803B8248[arg0];
-        temp_a0 = (u16) temp_s0->body.values[0];
-        temp_f22 = (f32) temp_s0->body.values[1];
-        temp_f24 = (f32) temp_s0->body.values[2];
+        temp_a0 = (u16) temp_s0->body.flags;
+        temp_f22 = (f32) temp_s0->body.x;
+        temp_f24 = (f32) temp_s0->body.z;
         if (temp_a0 & 1) {
             goto bounds;
         }
@@ -441,26 +441,26 @@ void spatialRecordGetCorners(s32 arg0, void *arg1) {
         }
         if (temp_a0 & 8) {
         bounds:
-            (*(f32 *)((u8 *)(arg1) + 4)) = (f32) ((f32) temp_s0->body.values[3] + temp_f22);
-            (*(f32 *)((u8 *)(arg1) + 0)) = (f32) ((f32) temp_s0->body.values[5] + temp_f24);
-            (*(f32 *)((u8 *)(arg1) + 0xC)) = (f32) ((f32) temp_s0->body.values[3] + temp_f22);
-            (*(f32 *)((u8 *)(arg1) + 8)) = (f32) ((f32) temp_s0->body.values[6] + temp_f24);
-            (*(f32 *)((u8 *)(arg1) + 0x14)) = (f32) ((f32) temp_s0->body.values[4] + temp_f22);
-            (*(f32 *)((u8 *)(arg1) + 0x10)) = (f32) ((f32) temp_s0->body.values[6] + temp_f24);
-            (*(f32 *)((u8 *)(arg1) + 0x1C)) = (f32) ((f32) temp_s0->body.values[4] + temp_f22);
-            (*(f32 *)((u8 *)(arg1) + 0x18)) = (f32) ((f32) temp_s0->body.values[5] + temp_f24);
+            (*(f32 *)((u8 *)(arg1) + 4)) = (f32) ((f32) temp_s0->body.minX + temp_f22);
+            (*(f32 *)((u8 *)(arg1) + 0)) = (f32) ((f32) temp_s0->body.minZ + temp_f24);
+            (*(f32 *)((u8 *)(arg1) + 0xC)) = (f32) ((f32) temp_s0->body.minX + temp_f22);
+            (*(f32 *)((u8 *)(arg1) + 8)) = (f32) ((f32) temp_s0->body.maxZ + temp_f24);
+            (*(f32 *)((u8 *)(arg1) + 0x14)) = (f32) ((f32) temp_s0->body.maxX + temp_f22);
+            (*(f32 *)((u8 *)(arg1) + 0x10)) = (f32) ((f32) temp_s0->body.maxZ + temp_f24);
+            (*(f32 *)((u8 *)(arg1) + 0x1C)) = (f32) ((f32) temp_s0->body.maxX + temp_f22);
+            (*(f32 *)((u8 *)(arg1) + 0x18)) = (f32) ((f32) temp_s0->body.minZ + temp_f24);
             return;
         }
-        temp_f20 = -angleSin((u16) temp_s0->body.values[8]);
-        temp_f0 = angleCos((u16) temp_s0->body.values[8]);
-        (*(f32 *)((u8 *)(arg1) + 4)) = (f32) (((temp_f0 * (f32) temp_s0->body.values[3]) - (temp_f20 * (f32) temp_s0->body.values[5])) + temp_f22);
-        (*(f32 *)((u8 *)(arg1) + 0)) = (f32) ((temp_f20 * (f32) temp_s0->body.values[3]) + (temp_f0 * (f32) temp_s0->body.values[5]) + temp_f24);
-        (*(f32 *)((u8 *)(arg1) + 0xC)) = (f32) (((temp_f0 * (f32) temp_s0->body.values[3]) - (temp_f20 * (f32) temp_s0->body.values[6])) + temp_f22);
-        (*(f32 *)((u8 *)(arg1) + 8)) = (f32) ((temp_f20 * (f32) temp_s0->body.values[3]) + (temp_f0 * (f32) temp_s0->body.values[6]) + temp_f24);
-        (*(f32 *)((u8 *)(arg1) + 0x14)) = (f32) (((temp_f0 * (f32) temp_s0->body.values[4]) - (temp_f20 * (f32) temp_s0->body.values[6])) + temp_f22);
-        (*(f32 *)((u8 *)(arg1) + 0x10)) = (f32) ((temp_f20 * (f32) temp_s0->body.values[4]) + (temp_f0 * (f32) temp_s0->body.values[6]) + temp_f24);
-        (*(f32 *)((u8 *)(arg1) + 0x1C)) = (f32) (((temp_f0 * (f32) temp_s0->body.values[4]) - (temp_f20 * (f32) temp_s0->body.values[5])) + temp_f22);
-        (*(f32 *)((u8 *)(arg1) + 0x18)) = (f32) ((temp_f20 * (f32) temp_s0->body.values[4]) + (temp_f0 * (f32) temp_s0->body.values[5]) + temp_f24);
+        temp_f20 = -angleSin((u16) temp_s0->body.heading);
+        temp_f0 = angleCos((u16) temp_s0->body.heading);
+        (*(f32 *)((u8 *)(arg1) + 4)) = (f32) (((temp_f0 * (f32) temp_s0->body.minX) - (temp_f20 * (f32) temp_s0->body.minZ)) + temp_f22);
+        (*(f32 *)((u8 *)(arg1) + 0)) = (f32) ((temp_f20 * (f32) temp_s0->body.minX) + (temp_f0 * (f32) temp_s0->body.minZ) + temp_f24);
+        (*(f32 *)((u8 *)(arg1) + 0xC)) = (f32) (((temp_f0 * (f32) temp_s0->body.minX) - (temp_f20 * (f32) temp_s0->body.maxZ)) + temp_f22);
+        (*(f32 *)((u8 *)(arg1) + 8)) = (f32) ((temp_f20 * (f32) temp_s0->body.minX) + (temp_f0 * (f32) temp_s0->body.maxZ) + temp_f24);
+        (*(f32 *)((u8 *)(arg1) + 0x14)) = (f32) (((temp_f0 * (f32) temp_s0->body.maxX) - (temp_f20 * (f32) temp_s0->body.maxZ)) + temp_f22);
+        (*(f32 *)((u8 *)(arg1) + 0x10)) = (f32) ((temp_f20 * (f32) temp_s0->body.maxX) + (temp_f0 * (f32) temp_s0->body.maxZ) + temp_f24);
+        (*(f32 *)((u8 *)(arg1) + 0x1C)) = (f32) (((temp_f0 * (f32) temp_s0->body.maxX) - (temp_f20 * (f32) temp_s0->body.minZ)) + temp_f22);
+        (*(f32 *)((u8 *)(arg1) + 0x18)) = (f32) ((temp_f20 * (f32) temp_s0->body.maxX) + (temp_f0 * (f32) temp_s0->body.minZ) + temp_f24);
     }
 }
 u8 spatialQueryBox(QueryBox *box, s32 mask, struct QueryResult **results, s32 *count) {
@@ -507,8 +507,8 @@ u8 spatialBodyCollidesAny(s32 id, ContactResult *results, s32 *count) {
         if (layer == 4) {
             index = D_803B8230;
         } else {
-            x = (self->body.values[1] + D_803B8238 + D_80142B50[layer]) >> 11;
-            z = (self->body.values[2] + D_803B823C + D_80142B60[layer]) >> 11;
+            x = (self->body.x + D_803B8238 + D_80142B50[layer]) >> 11;
+            z = (self->body.z + D_803B823C + D_80142B60[layer]) >> 11;
             if ((u32)x >= 20 || (u32)z >= 20) {
                 continue;
             }
@@ -519,13 +519,13 @@ u8 spatialBodyCollidesAny(s32 id, ContactResult *results, s32 *count) {
             if ((other->mode & 0x20) || index == id) {
                 continue;
             }
-            dx = self->body.values[1] - other->body.values[1];
-            dz = self->body.values[2] - other->body.values[2];
-            if (sqrtf(dx * dx + dz * dz) >= self->body.values[7] + other->body.values[7]) {
+            dx = self->body.x - other->body.x;
+            dz = self->body.z - other->body.z;
+            if (sqrtf(dx * dx + dz * dz) >= self->body.radius + other->body.radius) {
                 continue;
             }
-            if (other->body.values[0] & 16) {
-                if (!(u8)spatialBoxToLocal(other->body.values[1], other->body.values[2], &self->body)) {
+            if (other->body.flags & 16) {
+                if (!(u8)spatialBoxToLocal(other->body.x, other->body.z, &self->body)) {
                     continue;
                 }
             } else if (!(u8)spatialBoxesCollide(&self->body, &other->body, normal)) {
@@ -552,12 +552,12 @@ u8 spatialBodyCollidesAny(s32 id, ContactResult *results, s32 *count) {
 #else
 INCLUDE_ASM("span_1000", spatialBodyCollidesAny);
 #endif
-s32 spatialQueryBodyHit(s32 self, Unknown80107F14 *body, u16 mask, s32 *scratch, s32 *owner)
+s32 spatialQueryBodyHit(s32 self, QueryBox *body, u16 mask, s32 *scratch, s32 *owner)
 {
-    Unknown80107F14Part2 cells;
+    SpatialCells cells;
     s32 baseX;
     s32 baseZ;
-    Unknown80107F14Part1 *other;
+    SpatialRecord *other;
     s32 cellCount;
     s32 i;
     s32 j;
@@ -573,11 +573,11 @@ s32 spatialQueryBodyHit(s32 self, Unknown80107F14 *body, u16 mask, s32 *scratch,
     if (self == -1) {
         return 0;
     found:
-        *owner = other->value08;
+        *owner = other->owner;
         return 1;
     }
-    baseX = body->value02;
-    baseZ = body->value04;
+    baseX = body->x;
+    baseZ = body->z;
     cellCount = 0;
     baseX += D_803B8238;
     baseZ += D_803B823C;
@@ -586,21 +586,21 @@ s32 spatialQueryBodyHit(s32 self, Unknown80107F14 *body, u16 mask, s32 *scratch,
         col = (baseZ + D_80142B60[i]) >> 11;
         if (((row >= 20) | (col >= 20)) == 0 && ((row < 0) | (col < 0)) == 0) {
             for (j = 0; j < i; j++) {
-                if (row == cells.value00[j] && col == cells.value10[j]) {
+                if (row == cells.rows[j] && col == cells.columns[j]) {
                     break;
                 }
             }
-            cells.value20[cellCount] = i;
-            cells.value00[cellCount] = row;
-            cells.value10[cellCount] = col;
+            cells.layers[cellCount] = i;
+            cells.rows[cellCount] = row;
+            cells.columns[cellCount] = col;
             cellCount++;
         }
     }
     for (i = 0; i < cellCount + 1; i++) {
         if (i < cellCount) {
-            layer = cells.value20[i];
-            row = cells.value00[i];
-            col = cells.value10[i];
+            layer = cells.layers[i];
+            row = cells.rows[i];
+            col = cells.columns[i];
             id = D_803B75B0[layer][row][col];
         } else {
             id = D_803B8230;
@@ -608,22 +608,22 @@ s32 spatialQueryBodyHit(s32 self, Unknown80107F14 *body, u16 mask, s32 *scratch,
         }
         while (id != -1) {
             other = &D_803B8248[id];
-            if ((other->value00 & mask) && id != self) {
-                dx = body->value02 - other->value0C.value02;
-                dz = body->value04 - other->value0C.value04;
+            if ((other->mode & mask) && id != self) {
+                dx = body->x - other->body.x;
+                dz = body->z - other->body.z;
                 dist = sqrtf(dx * dx + dz * dz);
-                if (dist < (f32)(body->value0E + other->value0C.value0E)) {
-                    if (other->value0C.value00 & 0x10) {
-                        hit = spatialBoxToLocal(other->value0C.value02, other->value0C.value04, body);
+                if (dist < (f32)(body->radius + other->body.radius)) {
+                    if ((u16)other->body.flags & 0x10) {
+                        hit = spatialBoxToLocal(other->body.x, other->body.z, body);
                     } else {
-                        hit = spatialBoxesCollide(body, &other->value0C, scratch);
+                        hit = spatialBoxesCollide(body, &other->body, scratch);
                     }
                     if (hit) {
                         goto found;
                     }
                 }
             }
-            id = other->value1E[layer & 3];
+            id = other->cellLinks[layer & 3];
         }
     }
     return 0;
@@ -648,9 +648,9 @@ s32 spatialCollectInRadius(s32 x, s32 z, s32 radius, s32 mask, u32 *results, s32
         }
         for (; id != -1; id = other->cellLinks[layer & 3]) {
             other = &D_803B8248[id];
-            dx = x - other->body.values[1];
-            dz = z - other->body.values[2];
-            if ((other->mode & mask) && sqrtf(dx * dx + dz * dz) < radius + other->body.values[7]) {
+            dx = x - other->body.x;
+            dz = z - other->body.z;
+            if ((other->mode & mask) && sqrtf(dx * dx + dz * dz) < radius + other->body.radius) {
                 if (other->owner) {
                     for (i = 0; i < n; i++) {
                         if (results[2 * i] == (u32)other->owner) {
@@ -805,8 +805,8 @@ u8 spatialQuerySweep(QueryBox *body, s32 self, u16 mask, f32 *delta, f32 *out, s
     hit = 0;
     cellCount = 0;
     *owner = 0;
-    baseX = body->values[1] + D_803B8238;
-    baseZ = body->values[2] + D_803B823C;
+    baseX = body->x + D_803B8238;
+    baseZ = body->z + D_803B823C;
     for (i = 0; i < 4; i++) {
         row = (baseX + D_80142B50[i]) >> 11;
         col = (baseZ + D_80142B60[i]) >> 11;
@@ -844,30 +844,30 @@ u8 spatialQuerySweep(QueryBox *body, s32 self, u16 mask, f32 *delta, f32 *out, s
         }
     }
     if (hit) {
-        out[1] = body->values[1];
-        out[0] = body->values[2];
+        out[1] = body->x;
+        out[0] = body->z;
     } else {
-        out[1] = body->values[1] + delta[1];
-        out[0] = body->values[2] + delta[0];
+        out[1] = body->x + delta[1];
+        out[0] = body->z + delta[0];
     }
     return hit;
 }
 
 #include "shared/bt_span_1000_code_800f29f0.h"
 
-void spatialIndexGetCorners(s32 index, Unknown80108E74Part1 *out) {
-    Unknown80108E74 *area = &D_803B8254[index];
-    f32 s = -angleSin(area->value10);
-    f32 c = angleCos(area->value10);
+void spatialIndexGetCorners(s32 index, PointZX *out) {
+    QueryBox *area = &D_803B8254[index];
+    f32 s = -angleSin((u16)area->heading);
+    f32 c = angleCos((u16)area->heading);
 
-    out[0].value04 = ((c * (f32)area->value06) - (s * (f32)area->value0A)) + (f32)area->value02;
-    out[0].value00 = (s * (f32)area->value06) + (c * (f32)area->value0A) + (f32)area->value04;
-    out[1].value04 = ((c * (f32)area->value08) - (s * (f32)area->value0A)) + (f32)area->value02;
-    out[1].value00 = (s * (f32)area->value08) + (c * (f32)area->value0A) + (f32)area->value04;
-    out[2].value04 = ((c * (f32)area->value08) - (s * (f32)area->value0C)) + (f32)area->value02;
-    out[2].value00 = (s * (f32)area->value08) + (c * (f32)area->value0C) + (f32)area->value04;
-    out[3].value04 = ((c * (f32)area->value06) - (s * (f32)area->value0C)) + (f32)area->value02;
-    out[3].value00 = (s * (f32)area->value06) + (c * (f32)area->value0C) + (f32)area->value04;
+    out[0].x = ((c * (f32)area->minX) - (s * (f32)area->minZ)) + (f32)area->x;
+    out[0].z = (s * (f32)area->minX) + (c * (f32)area->minZ) + (f32)area->z;
+    out[1].x = ((c * (f32)area->maxX) - (s * (f32)area->minZ)) + (f32)area->x;
+    out[1].z = (s * (f32)area->maxX) + (c * (f32)area->minZ) + (f32)area->z;
+    out[2].x = ((c * (f32)area->maxX) - (s * (f32)area->maxZ)) + (f32)area->x;
+    out[2].z = (s * (f32)area->maxX) + (c * (f32)area->maxZ) + (f32)area->z;
+    out[3].x = ((c * (f32)area->minX) - (s * (f32)area->maxZ)) + (f32)area->x;
+    out[3].z = (s * (f32)area->minX) + (c * (f32)area->maxZ) + (f32)area->z;
 }
 
 s32 integerSqrt(u32 arg0) {
@@ -957,17 +957,17 @@ s32 integerSqrt(u32 arg0) {
 void areaBoxInit(AreaBox *box, s32 x, s32 y, s32 minA, s32 maxA, s32 minB, s32 maxB, u16 flags) {
     s32 a, b;
 
-    box->values[1] = (s16) x;
-    box->values[2] = (s16) y;
-    box->values[3] = (s16) minA;
-    box->values[4] = (s16) maxA;
-    box->values[5] = (s16) minB;
-    box->values[6] = (s16) maxB;
-    box->values[8] = (s16) flags;
+    box->x = (s16) x;
+    box->z = (s16) y;
+    box->minX = (s16) minA;
+    box->maxX = (s16) maxA;
+    box->minZ = (s16) minB;
+    box->maxZ = (s16) maxB;
+    box->heading = (s16) flags;
     a = (minA < 0 ? -minA : minA) > (maxA < 0 ? -maxA : maxA) ? (minA < 0 ? -minA : minA) : (maxA < 0 ? -maxA : maxA);
     b = (minB < 0 ? -minB : minB) > (maxB < 0 ? -maxB : maxB) ? (minB < 0 ? -minB : minB) : (maxB < 0 ? -maxB : maxB);
-    box->values[7] = integerSqrt(a * a + b * b);
-    box->values[0] &= 0xFFF0;
+    box->radius = integerSqrt(a * a + b * b);
+    box->flags &= 0xFFF0;
 }
 #include "shared/bt_span_1000_code_80107168.h"
 #include "span_1000/code_80107b44.h"
@@ -995,31 +995,31 @@ void spatialRecordSetBounds(QueryRecord *record, s32 minZ, s32 maxZ, s32 minX, s
     s32 a, b;
     a = ((minZ < 0 ? -minZ : minZ) > (maxZ < 0 ? -maxZ : maxZ)) ? (minZ < 0 ? -minZ : minZ) : (maxZ < 0 ? -maxZ : maxZ);
     b = ((minX < 0 ? -minX : minX) > (maxX < 0 ? -maxX : maxX)) ? (minX < 0 ? -minX : minX) : (maxX < 0 ? -maxX : maxX);
-    record->box.values[7] = integerSqrt(a * a + b * b);
-    record->box.values[3] = minZ;
-    record->box.values[4] = maxZ;
-    record->box.values[5] = minX;
-    record->box.values[6] = maxX;
-    record->box.values[0] &= 0xFFF0;
+    record->box.radius = integerSqrt(a * a + b * b);
+    record->box.minX = minZ;
+    record->box.maxX = maxZ;
+    record->box.minZ = minX;
+    record->box.maxZ = maxX;
+    record->box.flags &= 0xFFF0;
 }
 
 #ifdef NON_MATCHING
 s32 spatialBoxToLocal(s16 x, s16 z, QueryBox *box) {
-    f32 dx = x - box->values[1];
-    f32 dz = z - box->values[2];
+    f32 dx = x - box->x;
+    f32 dz = z - box->z;
     f32 localX, localZ, sine, cosine;
 
-    if (box->values[0] & 1) {
+    if (box->flags & 1) {
         localX = dx;
         localZ = dz;
     } else {
-        sine = angleSin(box->values[8]);
-        cosine = angleCos(box->values[8]);
+        sine = angleSin(box->heading);
+        cosine = angleCos(box->heading);
         localZ = sine * dx + cosine * dz;
         localX = cosine * dx - sine * dz;
     }
-    return !(localX < box->values[3] || box->values[4] < localX ||
-             localZ < box->values[5] || box->values[6] < localZ);
+    return !(localX < box->minX || box->maxX < localX ||
+             localZ < box->minZ || box->maxZ < localZ);
 }
 
 #include "game/navigation_data.h"
@@ -1415,19 +1415,19 @@ INCLUDE_ASM("span_1000", spatialBoxToLocal);
 INCLUDE_ASM("span_1000", spatialRayCastBoxSweep);
 #endif
 void spatialBoxGetCorners(void *source, void *output) {
-    Unknown80108E74 *area = source;
-    Unknown80108E74Part1 *out = output;
-    f32 s = -angleSin(area->value10);
-    f32 c = angleCos(area->value10);
+    QueryBox *area = source;
+    PointZX *out = output;
+    f32 s = -angleSin((u16)area->heading);
+    f32 c = angleCos((u16)area->heading);
 
-    out[0].value04 = ((c * (f32)area->value06) - (s * (f32)area->value0A)) + (f32)area->value02;
-    out[0].value00 = (s * (f32)area->value06) + (c * (f32)area->value0A) + (f32)area->value04;
-    out[1].value04 = ((c * (f32)area->value08) - (s * (f32)area->value0A)) + (f32)area->value02;
-    out[1].value00 = (s * (f32)area->value08) + (c * (f32)area->value0A) + (f32)area->value04;
-    out[2].value04 = ((c * (f32)area->value08) - (s * (f32)area->value0C)) + (f32)area->value02;
-    out[2].value00 = (s * (f32)area->value08) + (c * (f32)area->value0C) + (f32)area->value04;
-    out[3].value04 = ((c * (f32)area->value06) - (s * (f32)area->value0C)) + (f32)area->value02;
-    out[3].value00 = (s * (f32)area->value06) + (c * (f32)area->value0C) + (f32)area->value04;
+    out[0].x = ((c * (f32)area->minX) - (s * (f32)area->minZ)) + (f32)area->x;
+    out[0].z = (s * (f32)area->minX) + (c * (f32)area->minZ) + (f32)area->z;
+    out[1].x = ((c * (f32)area->maxX) - (s * (f32)area->minZ)) + (f32)area->x;
+    out[1].z = (s * (f32)area->maxX) + (c * (f32)area->minZ) + (f32)area->z;
+    out[2].x = ((c * (f32)area->maxX) - (s * (f32)area->maxZ)) + (f32)area->x;
+    out[2].z = (s * (f32)area->maxX) + (c * (f32)area->maxZ) + (f32)area->z;
+    out[3].x = ((c * (f32)area->minX) - (s * (f32)area->maxZ)) + (f32)area->x;
+    out[3].z = (s * (f32)area->minX) + (c * (f32)area->maxZ) + (f32)area->z;
 }
 
 #include "shared/bt_common_types_d507c48987bb.h"
@@ -1453,21 +1453,21 @@ s32 spatialBoxesSeparated(struct QueryBox *dst, struct QueryBox *base,
     s16 x;
     s16 y;
 
-    dx = other->values[1] - base->values[1];
-    dy = other->values[2] - base->values[2];
-    cosine = angleCos((u16)base->values[8]);
-    sine = angleSin((u16)base->values[8]);
+    dx = other->x - base->x;
+    dy = other->z - base->z;
+    cosine = angleCos((u16)base->heading);
+    sine = angleSin((u16)base->heading);
     rotated_x = cosine * dx - sine * dy;
     rotated_y = sine * dx + cosine * dy;
     x = (s16)(s32)rotated_x;
     y = (s16)(s32)rotated_y;
-    dst->values[1] = x;
-    dst->values[2] = y;
-    dst->values[8] = (u16)other->values[8] - (u16)base->values[8];
-    dst->values[3] = other->values[3];
-    dst->values[4] = other->values[4];
-    dst->values[5] = other->values[5];
-    dst->values[6] = other->values[6];
+    dst->x = x;
+    dst->z = y;
+    dst->heading = (u16)other->heading - (u16)base->heading;
+    dst->minX = other->minX;
+    dst->maxX = other->maxX;
+    dst->minZ = other->minZ;
+    dst->maxZ = other->maxZ;
     spatialBoxGetCorners(dst, points);
     bounds[1] = bounds[0] = points[0][1];
     bounds[3] = bounds[2] = points[0][0];
@@ -1477,10 +1477,10 @@ s32 spatialBoxesSeparated(struct QueryBox *dst, struct QueryBox *base,
         if (points[i][0] < bounds[2]) bounds[2] = points[i][0];
         if (points[i][0] > bounds[3]) bounds[3] = points[i][0];
     }
-    if ((f32)base->values[4] < bounds[0]) return 1;
-    if (bounds[1] < (f32)base->values[3]) return 1;
-    if ((f32)base->values[6] < bounds[2]) return 1;
-    if (bounds[3] < (f32)base->values[5]) return 1;
+    if ((f32)base->maxX < bounds[0]) return 1;
+    if (bounds[1] < (f32)base->minX) return 1;
+    if ((f32)base->maxZ < bounds[2]) return 1;
+    if (bounds[3] < (f32)base->minZ) return 1;
     return 0;
 }
 
@@ -1501,33 +1501,33 @@ s32 spatialBoxesCollide(QueryBox *a, QueryBox *b, f32 *normal) {
     if (spatialBoxesSeparated(&localB, b, a)) {
         return 0;
     }
-    dx = a->values[1] - b->values[1];
-    dz = a->values[2] - b->values[2];
-    cosine = angleCos((u16)b->values[8]);
-    sine = angleSin((u16)b->values[8]);
-    localA.values[1] = cosine * dx - sine * dz;
-    localA.values[2] = sine * dx + cosine * dz;
-    localA.values[8] = a->values[8] - b->values[8];
-    localA.values[3] = a->values[3];
-    localA.values[4] = a->values[4];
-    localA.values[5] = a->values[5];
-    localA.values[6] = a->values[6];
-    normalSine = angleSin((u16)b->values[8]);
+    dx = a->x - b->x;
+    dz = a->z - b->z;
+    cosine = angleCos((u16)b->heading);
+    sine = angleSin((u16)b->heading);
+    localA.x = cosine * dx - sine * dz;
+    localA.z = sine * dx + cosine * dz;
+    localA.heading = a->heading - b->heading;
+    localA.minX = a->minX;
+    localA.maxX = a->maxX;
+    localA.minZ = a->minZ;
+    localA.maxZ = a->maxZ;
+    normalSine = angleSin((u16)b->heading);
     negSine = -normalSine;
-    normalCosine = angleCos((u16)b->values[8]);
+    normalCosine = angleCos((u16)b->heading);
     normal[1] = 0.0f;
     normal[0] = 0.0f;
-    if (localA.values[1] < 0) {
+    if (localA.x < 0) {
         normal[0] = normalSine;
         normal[1] = -normalCosine;
-    } else if (localA.values[1] > 0) {
+    } else if (localA.x > 0) {
         normal[1] = normalCosine;
         normal[0] = negSine;
     }
-    if (localA.values[2] < 0) {
+    if (localA.z < 0) {
         normal[1] = normal[1] + negSine;
         normal[0] = normal[0] - normalCosine;
-    } else if (localA.values[2] > 0) {
+    } else if (localA.z > 0) {
         normal[1] = normal[1] - negSine;
         normal[0] = normal[0] + normalCosine;
     }

@@ -1,7 +1,7 @@
 #include "sdk/pak_directory.h"
 #include "shared/bt_records.h"
 
-s32 pakCountFreePages(Unknown800A979CPart1 *storage, s32 *freeBytes);
+s32 pakCountFreePages(OSPfs *storage, s32 *freeBytes);
 
 /**
  * Create a file on a controller pak.
@@ -43,7 +43,7 @@ s32 pakCreateFile(OSPfs *pak, u16 company, u32 game, u8 *name, u8 *extension, s3
     if (*index != -1) {
         return PFS_ERR_EXIST;
     }
-    result = pakCountFreePages((Unknown800A979CPart1 *)pak, &freeBytes);
+    result = pakCountFreePages((OSPfs *)pak, &freeBytes);
     if (size > freeBytes) {
         return PFS_DATA_FULL;
     }

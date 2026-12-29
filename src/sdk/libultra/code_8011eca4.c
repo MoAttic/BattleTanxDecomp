@@ -4,7 +4,6 @@
 #include "sdk/libultra.h"
 #include "game/sys_8011c210.h"
 
-struct Heap;
 struct ChainNode;
 
 
@@ -12,9 +11,7 @@ struct ChainNode;
 
 
 
-struct ObjectNode;
 
-struct ObjectOwner;
 
 
 
@@ -33,36 +30,36 @@ struct ObjectOwner;
 
 
 
-int callbackSourceCommand(ObjectNode *self, int cmd, void *arg) {
+int callbackSourceCommand(EnvelopeFilter *self, int cmd, void *arg) {
     switch (cmd) {
     case 3:
-        if (self->tail != 0) {
-            self->tail->next = arg;
+        if (self->updateTail != 0) {
+            self->updateTail->next = arg;
         } else {
-            self->head = arg;
+            self->updateHead = arg;
         }
-        self->tail = arg;
+        self->updateTail = arg;
         break;
     case 4:
-        self->unk_38 = 1;
-        self->unk_48 = 0;
-        self->unk_1A = 1;
-        if (self->owner != 0) {
-            self->owner->unk_8(self->owner, 4, arg);
+        self->first = 1;
+        self->motion = 0;
+        self->volume = 1;
+        if (self->filter.input != 0) {
+            ((AudioFilter *)self->filter.input)->setParameter(self->filter.input, 4, arg);
         }
         break;
     case 9:
-        self->unk_48 = 1;
-        if (self->owner != 0) {
-            self->owner->unk_8(self->owner, 9, arg);
+        self->motion = 1;
+        if (self->filter.input != 0) {
+            ((AudioFilter *)self->filter.input)->setParameter(self->filter.input, 9, arg);
         }
         break;
     case 1:
-        self->owner = arg;
+        self->filter.input = arg;
         break;
     default:
-        if (self->owner != 0) {
-            self->owner->unk_8(self->owner, cmd, arg);
+        if (self->filter.input != 0) {
+            ((AudioFilter *)self->filter.input)->setParameter(self->filter.input, cmd, arg);
         }
         break;
     }

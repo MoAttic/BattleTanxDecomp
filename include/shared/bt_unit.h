@@ -35,6 +35,16 @@ typedef struct TargetSelection {
     s32 link;
 } TargetSelection;
 
+/* A selection of mode 8, held between two units that met: which one took it and whether they have fought. */
+typedef struct FollowSelection {
+    s32 mode;
+    f32 *target;
+    PointZX point;
+    u8 index;
+    u8 status;
+    struct CombatUnit *source;
+} FollowSelection;
+
 /* The way to the picked point: the last distance to it and how much closer the last step came. */
 typedef struct RouteProgress {
     PointZX goal;
@@ -94,7 +104,7 @@ typedef struct CombatUnit {
     u8 tracking;
     u8 nearestMember;
     u16 reserved35A;
-    s16 threshold;
+    u16 threshold;
     u16 status;
     s32 deadline;
     s32 startTick;
@@ -124,7 +134,7 @@ typedef struct CombatUnit {
     u8 weaponReady[0x2];
     u8 collisionMask;
     ViewMatrix savedMatrix;
-    s32 value450;
+    s32 matrixTick;
     s32 value454;
     s32 engineSound;
     s32 moveSound;

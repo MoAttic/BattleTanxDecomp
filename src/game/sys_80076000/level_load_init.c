@@ -291,7 +291,7 @@ s32 levelLoadAndInit(s32 arg0, u8 *arg1, s32 arg2, u8 *arg3, u32 arg4, void *arg
         u8 reserved110[4];
         s32 sp114;
         u8 reserved118[4];
-        S * sp11C;
+        StageRecord * sp11C;
         u8 reserved120[4];
         void * sp124;
         u8 reserved128[60];

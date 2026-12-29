@@ -19,7 +19,7 @@ void filterDelayLineInit(FilterState *filter, void *config, void *heap) {
     AlSynConfig *settings = config;
     s32 sampleRate = settings->outputRate;
 
-    callbackRecordSetup((struct CallbackRecord *)filter, NULL, filterSetInput, 5);
+    callbackRecordSetup((AudioFilter *)filter, NULL, filterSetInput, 5);
     line->pull = delayLinePull;
     line->setParameter = delayLineSetParameter;
     switch (settings->fxType) {

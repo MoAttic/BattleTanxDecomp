@@ -32,7 +32,7 @@ struct QueryBox;
 extern s32 spatialBoxesSeparated(struct QueryBox * dst, struct QueryBox * base, struct QueryBox * other);
 
 
-extern s32 spatialQueryBodyHit(s32 self, Unknown80107F14 *body, u16 mask, s32 *scratch, s32 *owner);
+extern s32 spatialQueryBodyHit(s32 self, QueryBox *body, u16 mask, s32 *scratch, s32 *owner);
 
 
 

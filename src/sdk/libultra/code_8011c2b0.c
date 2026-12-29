@@ -1,12 +1,12 @@
 #include "game/sys_8011c210.h"
 
-void slotReleaseIfIdle(SlotTable *bank, s16 index) {
-    Slot *channels = bank->slots;
+void slotReleaseIfIdle(ALSndPlayer *bank, s16 index) {
+    Slot *channels = bank->sndState;
 
-    if (!(channels + index)->unk28) {
+    if (!(channels + index)->state) {
         channels[index].sound = NULL;
-        if (bank->current == index) {
-            bank->current = -1;
+        if (bank->target == index) {
+            bank->target = -1;
         }
     }
 }

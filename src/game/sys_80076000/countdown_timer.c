@@ -5,14 +5,14 @@
 #include <ultra64.h>
 #include "shared/bt_span_1000_code_800a27d0.h"
 #include "span_1000/code_800a27d0.h"
+#include "shared/bt_player.h"
 
 
 
               /* size 0x0 */
 
-struct Unknown800A4D1C;
-s32 countdownIsActive(struct Unknown800A4D1C *arg0) {
-    return arg0->countdown != 0;
+s32 countdownIsActive(struct PlayerRecord *arg0) {
+    return arg0->unitsToSpawn != 0;
 }
 
 
@@ -34,12 +34,12 @@ s32 countdownIsActive(struct Unknown800A4D1C *arg0) {
 
 
 
-void countdownTick(struct Unknown800A4D1C *self) {
-    int remaining = self->countdown;
+void countdownTick(struct PlayerRecord *self) {
+    int remaining = self->unitsToSpawn;
 
     if (remaining > 0) {
         remaining--;
-        self->countdown = remaining;
+        self->unitsToSpawn = remaining;
     }
 }
 

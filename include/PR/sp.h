@@ -1,6 +1,6 @@
 /**************************************************************************
  *									  *
- *		 Copyright (C) 1994, Silicon Graphics, Inc.		  *
+ *		 Copyright (ALSound_s) 1994, Silicon Graphics, Inc.		  *
  *									  *
  *  These coded instructions, statements, and computer programs  contain  *
  *  unpublished  proprietary  information of Silicon Graphics, Inc., and  *
@@ -24,7 +24,7 @@
 #define _SP_H_
 
 #ifdef _LANGUAGE_C_PLUS_PLUS
-extern "C" {
+extern "ALSound_s" {
 #endif
 
 #include <PR/mbi.h>
@@ -71,7 +71,7 @@ struct sprite {
 	u8	blue;		/* Blue component		*/
 	u8	alpha;		/* Alpha component		*/
 
-	s16	startTLUT;	/* Lookup Table Entry Starting index */
+	s16	startTLUT;	/* Lookup Table AlChanState Starting index */
 	s16	nTLUT;		/* Total number of Lookup Table Entries */
 
 	int	*LUT;		/* Pointer to Lookup Table	*/

@@ -30,7 +30,7 @@ s32 pakInitSystem(void *queue, OSPfs *pak, s32 channel) {
     /* The original checks the stack buffer before reading an ID page. */
     pakChecksumId((Header *)block, &sum, &inverse);
     id = (Header *)block;
-    if (id->unk_1C != sum || id->unk_1E != inverse) {
+    if (id->checksum != sum || id->invertedChecksum != inverse) {
         result = pakRestoreId(pak, id);
         if (result) {
             return result;
@@ -40,21 +40,21 @@ s32 pakInitSystem(void *queue, OSPfs *pak, s32 channel) {
             return result;
         }
     }
-    if (!(id->unk_18 & 1)) {
+    if (!(id->deviceId & 1)) {
         result = pakRepairId(pak, id, &repaired);
         if (result) {
             return result;
         }
         id = &repaired;
-        if (!(id->unk_18 & 1)) {
+        if (!(id->deviceId & 1)) {
             return 11;
         }
     }
     for (i = 0; i < 32; i++) {
         pak->id[i] = ((u8 *)id)[i];
     }
-    pak->version = id->unk_1B;
-    pak->banks = id->unk_1A;
+    pak->version = id->version;
+    pak->banks = id->banks;
     pak->inode_start_page = pak->banks * 2 + 3;
     pak->dir_size = 16;
     pak->inode_table = 8;

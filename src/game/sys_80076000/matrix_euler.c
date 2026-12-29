@@ -6,82 +6,54 @@
 #include "include_asm.h"
 
 
-typedef struct Record800A76BCA {
-    f32 value00;
-    u8 reserved04[0x4];
-    f32 value08;
-    u8 reserved0C[0x14];
-    f32 value20;
-    u8 reserved24[0x4];
-    f32 value28;
-    u8 reserved2C[0x4];
-    s32 value30;
-    u8 reserved34[0x4];
-    s32 value38;
-} Record800A76BCA;
-
 void matrixSetYRotationScaled(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    Record800A76BCA *arg0Record = arg0;
+    ViewMatrix *arg0Record = arg0;
     f32 temp_f0;
     f32 temp_f20;
     u32 temp_s1;
 
     temp_s1 = arg3 & 0xFFFF;
-    arg0Record->value30 = arg1;
-    arg0Record->value38 = arg2;
+    *(s32 *)&arg0Record->matrix[3][0] = arg1;
+    *(s32 *)&arg0Record->matrix[3][2] = arg2;
     if (temp_s1 != 0) {
         temp_f20 = angleCos(temp_s1);
         temp_f0 = angleSin(temp_s1);
-        arg0Record->value20 = temp_f0;
-        arg0Record->value00 = temp_f20;
-        arg0Record->value28 = temp_f20;
-        arg0Record->value08 = (f32) -temp_f0;
+        arg0Record->matrix[2][0] = temp_f0;
+        arg0Record->matrix[0][0] = temp_f20;
+        arg0Record->matrix[2][2] = temp_f20;
+        arg0Record->matrix[0][2] = (f32) -temp_f0;
         return;
     }
-    arg0Record->value08 = 0.0f;
-    arg0Record->value20 = 0.0f;
-    arg0Record->value00 = (f32) D_800730B4;
-    arg0Record->value28 = (f32) D_800730B4;
+    arg0Record->matrix[0][2] = 0.0f;
+    arg0Record->matrix[2][0] = 0.0f;
+    arg0Record->matrix[0][0] = (f32) D_800730B4;
+    arg0Record->matrix[2][2] = (f32) D_800730B4;
 }
 
 
-typedef struct Record800A7744A {
-    f32 value00;
-    u8 reserved04[0x4];
-    f32 value08;
-    u8 reserved0C[0x14];
-    f32 value20;
-    u8 reserved24[0x4];
-    f32 value28;
-    u8 reserved2C[0x4];
-    s32 value30;
-    f32 height;
-    s32 value38;
-} Record800A7744A;
-
 void targetSetRotationBasis(void *target, s32 value14, f32 height, s32 value10, u16 flags) {
-    Record800A7744A *targetRecord = target;
+    ViewMatrix *targetRecord = target;
     f32 temp_f0;
     f32 temp_f20;
     u32 temp_s1;
 
-    targetRecord->value30 = value14;
-    targetRecord->height = height;
+    *(s32 *)&targetRecord->matrix[3][0] = value14;
+    targetRecord->matrix[3][1] = height;
     temp_s1 = flags & 0xFFFF;
-    targetRecord->value38 = value10;
+    *(s32 *)&targetRecord->matrix[3][2] = value10;
     if (temp_s1 != 0) {
         temp_f20 = angleCos(temp_s1);
         temp_f0 = angleSin(temp_s1);
-        targetRecord->value20 = temp_f0;
-        targetRecord->value00 = temp_f20;
-        targetRecord->value28 = temp_f20;
-        targetRecord->value08 = (f32) -temp_f0;
+        targetRecord->matrix[2][0] = temp_f0;
+        targetRecord->matrix[0][0] = temp_f20;
+        targetRecord->matrix[2][2] = temp_f20;
+        targetRecord->matrix[0][2] = (f32) -temp_f0;
         return;
     }
-    targetRecord->value08 = 0.0f;
-    targetRecord->value20 = 0.0f;
-    targetRecord->value00 = (f32) D_800730B8;
-    targetRecord->value28 = (f32) D_800730B8;
+    targetRecord->matrix[0][2] = 0.0f;
+    targetRecord->matrix[2][0] = 0.0f;
+    targetRecord->matrix[0][0] = (f32) D_800730B8;
+    targetRecord->matrix[2][2] = (f32) D_800730B8;
 }
 
 #include "game/ai_commands.h"

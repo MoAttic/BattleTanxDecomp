@@ -456,7 +456,7 @@ void queryObjectUpdateByKind(QueryObject *arg0, s32 *arg1) {
         temp_s0 = controllerReadMirrored((*(u8 *)((u8 *)(arg0) + 0x18)));
         temp_v0 = playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x18)));
         if ((*(s32 *)((u8 *)(temp_s0) + 8)) & temp_v0->controlFlags[4]) {
-            if (gameGetCurrentState()->unk0 == 2U) {
+            if (gameGetCurrentState()->mode == 2U) {
                 var_s0 = squadFindActiveUnit(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x18))));
             } else {
                 var_s0 = squadSetModesFromVisibility(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x18))), 2);
@@ -468,7 +468,7 @@ void queryObjectUpdateByKind(QueryObject *arg0, s32 *arg1) {
         }
 block_15:
         if (((*(s32 *)((u8 *)(arg0) + 0x1C)) + 0x1E) < D_801B4AA8) {
-            if (gameGetCurrentState()->unk0 == 2U) {
+            if (gameGetCurrentState()->mode == 2U) {
                 var_s0 = squadFindActiveUnit(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x18))));
             } else {
                 var_s0 = squadSetModesFromVisibility(playerGetRecord((u16) (*(u8 *)((u8 *)(arg0) + 0x18))), 0);

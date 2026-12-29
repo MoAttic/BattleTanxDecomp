@@ -3,8 +3,6 @@
 #include <ultra64.h>
 #include "sdk/libultra.h"
 
-struct Accum;
-struct Shape_func_8011B7BC;
 
 
 
@@ -20,15 +18,15 @@ struct Shape_func_8011B7BC;
 
 
 
-void eventPoolInit(struct Accum *accum, struct Shape_func_8011B7BC *entries, int count) {
+void eventPoolInit(AlEventQueue *accum, AlEventListItem *entries, int count) {
     int i;
-    struct Shape_func_8011B7BC *entry;
+    AlEventListItem *entry;
 
-    accum->unk_10 = 0;
-    accum->unk_08 = 0;
-    accum->unk_0C = 0;
-    accum->unk_00 = 0;
-    accum->unk_04 = 0;
+    accum->eventCount = 0;
+    accum->allocList.next = 0;
+    accum->allocList.prev = 0;
+    accum->freeList.next = 0;
+    accum->freeList.prev = 0;
     i = 0;
     if (count > 0) {
         entry = entries;

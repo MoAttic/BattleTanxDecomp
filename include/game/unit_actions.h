@@ -5,25 +5,23 @@
 #include <PR/os_pfs.h>
 
 struct AiTeam;
-struct Block;
+struct Kinematics;
 struct ButtonBinding;
 struct CombatUnit;
 struct EffectKind0B;
 struct EffectKind1B;
 struct NavigationMesh;
 struct U16HistoryQueue;
-struct Unknown800A42BC;
 struct PlayerRecord;
-struct Unknown800A4D1C;
 
-void blockClear(struct Block *b);
+void blockClear(struct Kinematics *motion);
 void unitDropRewardByKind(struct ButtonBinding *arg0, u32 arg1);
 void unitUpdateDriveDemo(struct CombatUnit *arg0, void *arg1);
 void effectKind1BExplode(struct EffectKind1B *effect);
-void valueSetter800A42BC(struct Unknown800A42BC *self, int value);
+void valueSetter800A42BC(struct PlayerRecord *self, int value);
 struct CombatUnit *squadFindActiveUnit(struct PlayerRecord *squad);
-s32 countdownIsActive(struct Unknown800A4D1C *arg0);
-void countdownTick(struct Unknown800A4D1C *self);
+s32 countdownIsActive(struct PlayerRecord *arg0);
+void countdownTick(struct PlayerRecord *self);
 s32 controllerPakFileOpA(s32 channel, OsPfsState *state);
 void meshLoadForLevel(u32 size, struct NavigationMesh *mesh, s32 index);
 s32 meshPathBuildStraightRoute(struct U16HistoryQueue *queue, f32 *start, f32 *target);

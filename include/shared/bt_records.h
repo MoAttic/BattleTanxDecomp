@@ -2,6 +2,7 @@
 #define SHARED_BT_RECORDS_H
 #include <ultra64.h>
 #include "shared/bt_unit.h"
+#include "shared/bt_common_types_d507c48987bb.h"
 #include "shared/bt_path_search.h"
 #include "shared/bt_player.h"
 #include "shared/bt_ai_team.h"
@@ -55,7 +56,6 @@ struct EffectKind00;
 struct EffectKind00;
 struct CombatUnit;
 struct Kinematics;
-struct Unknown800A0134;
 struct ShotEffect;
 struct PositionReport;
 struct ShotEffect;
@@ -69,7 +69,7 @@ struct PlayerRecord;
 struct PlayerRecord;
 struct CombatUnit;
 struct OsPfsState;
-struct Unknown800A979CPart1;
+struct OSPfs;
 struct FrameTexture;
 struct FrameState;
 struct FrameState;
@@ -90,8 +90,6 @@ struct TargetSelection;
 struct CombatUnit;
 struct CombatUnit;
 struct PlayerRecord;
-struct Unknown800E4584;
-struct Unknown800E4584Part1;
 struct AiUnitContext;
 struct AiTeam;
 struct AiTeam;
@@ -120,13 +118,7 @@ struct EffectKind19;
 struct EffectKind20;
 struct EffectKind20;
 struct CreditLine;
-struct Unknown80107F14;
-struct Unknown80107F14Part1;
-struct Unknown80107F14Part2;
-struct Unknown80108E74;
-struct Unknown80108E74Part1;
-struct Unknown8010B740;
-struct Unknown8010B740Part1;
+struct SpatialRecord;
 struct EffectKind2B;
 struct EffectKind2D;
 struct QueryBox;
@@ -136,17 +128,6 @@ struct EffectKind1D;
 struct PositionReport;
 struct EffectKind1E;
 
-typedef struct Unknown800A0134 {
-    u8 reserved00[0x280];
-    s32 value280;
-    s32 value284;
-    u16 value288;
-} Unknown800A0134;
-
-typedef struct Unknown800A979CPart1 {
-    u8 value00[104];
-} Unknown800A979CPart1;
-
 /* A selection of mode 7: the segment between two points, in place of a unit. */
 typedef struct SegmentSelection {
     s32 mode;
@@ -155,79 +136,12 @@ typedef struct SegmentSelection {
     PointZX end;
 } SegmentSelection;
 
-typedef struct Unknown800E4584 {
-    s32 value00;
-    u8 reserved04[0xD];
-    s8 value11;
-    struct Unknown800E4584Part1 *value14;
-} Unknown800E4584;
-
-typedef struct Unknown800E4584Part1 {
-    u8 reserved00[0x4];
-    u8 value04;
-    u8 reserved05[0x93];
-    s32 value98;
-    Unknown800E4584 value9C;
-} Unknown800E4584Part1;
-
-typedef struct Unknown80107F14 {
-    u16 value00;
-    s16 value02;
-    s16 value04;
-    u8 reserved06[0x8];
-    s16 value0E;
-} Unknown80107F14;
-
-typedef struct Unknown80107F14Part1 {
-    u16 value00;
-    s16 value02;
-    s16 value04;
-    s32 value08;
-    Unknown80107F14 value0C;
-    u8 reserved1C[0x2];
-    s16 value1E[4];
-} Unknown80107F14Part1;
-
-typedef struct Unknown80107F14Part2 {
-    s32 value00[4];
-    s32 value10[4];
-    s32 value20[4];
-} Unknown80107F14Part2;
-
-typedef struct Unknown80108E74 {
-    s16 value00;
-    s16 value02;
-    s16 value04;
-    s16 value06;
-    s16 value08;
-    s16 value0A;
-    s16 value0C;
-    s16 value0E;
-    u16 value10;
-    u8 reserved12[0x16];
-} Unknown80108E74;
-
-typedef struct Unknown80108E74Part1 {
-    f32 value00;
-    f32 value04;
-} Unknown80108E74Part1;
-
-typedef struct Unknown8010B740 {
-    f32 value00;
-    f32 value04;
-} Unknown8010B740;
-
-typedef struct Unknown8010B740Part1 {
-    u8 reserved00[0x2];
-    s16 value02;
-    s16 value04;
-    s16 value06;
-    s16 value08;
-    s16 value0A;
-    s16 value0C;
-    u8 reserved0E[0x2];
-    u16 value10;
-} Unknown8010B740Part1;
+/* The grid cells a body reaches, and the link list each one is walked by. */
+typedef struct SpatialCells {
+    s32 rows[4];
+    s32 columns[4];
+    s32 layers[4];
+} SpatialCells;
 
 extern PathWork *D_80135830;
 

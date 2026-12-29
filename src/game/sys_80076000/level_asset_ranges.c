@@ -154,7 +154,7 @@ void levelAssetRangesInit(void) {
 #include "game/sys_80076000.h"
 s16 viewDistanceLimit(void)
 {
-    return D_80125A30[gameGetCurrentState()->unk4];
+    return D_80125A30[gameGetCurrentState()->id];
 }
 
 INCLUDE_ASM("span_1000", func_80086B1C);

@@ -9,8 +9,6 @@
 
 struct SequenceContact;
 struct PulseEffect;
-struct Data80135834Ptr;
-struct Obj80137A3C;
 struct OffsetEffect;
 struct EffectKind0A;
 
@@ -41,7 +39,7 @@ extern void effectKind12Update();
 extern void impactMarkerHandleEvent();
 void effectDrawTargetModel(void *arg0);
 void effectKind03Update(void *arg0, s32 *arg1);
-void sceneStartEffectFromRecord(struct Data80135834Ptr *arg0);
+void sceneStartEffectFromRecord(EffectKind13 *arg0);
 void effectKind09Update(EffectKind09 *effect, s32 *result);
 extern void effectKind05Update();
 void effectSequenceReport(void *arg0, EffectContact *sender, u32 arg2, void *arg3, void *arg4);
@@ -50,7 +48,7 @@ int effectReleaseChild(EffectKind04 *, s32 *);
 extern void effectKind00Update();
 void unitContextReleaseSub(EffectKind00 *context);
 extern void effectKind00Event();
-void objectReleaseChild(struct Obj80137A3C *arg0, s32 *arg1);
+void objectReleaseChild(ShotEffect *arg0, s32 *arg1);
 void effectKind1ADraw(void *arg0);
 void effectShotReport(ShotEffect *effect, s32 arg1, u32 message, s32 arg3, PositionReport *report);
 extern void effectKind1BUpdate();

@@ -43,14 +43,9 @@ INCLUDE_DATA("span_1000", D_800713C8);
 #include "shared/bt_player.h"
 #include "span_1000/code_8007a470.h"
 
-typedef struct Record8007D384A {
-    u8 reserved00[0x218];
-    s32 value218;
-} Record8007D384A;
-
 s32 timeBonusCompute(s32 *limit) {
     PlayerRecord *player = playerGetRecord(0);
-    s32 ticks = ((Record8007D384A *)D_801B4ABC)->value218 * 30;
+    s32 ticks = ((StageRecord *)D_801B4ABC)->timeBonusSeconds * 30;
 
     *limit = ticks;
     if (player->state != 0) {

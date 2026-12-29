@@ -3,8 +3,8 @@
 #include "shared/bt_span_1000_code_800a6864.h"
 #include <ultra64.h>
 #include "span_1000/code_800a6864.h"
+#include "shared/bt_gfx.h"
 
-struct Unknown800A76A0;
 
 
 
@@ -19,14 +19,14 @@ struct Unknown800A76A0;
 
 
 
-void vec3CopyToUnk30(Unknown800A76A0 *dst, float *src) {
+void vec3CopyToUnk30(ViewMatrix *dst, float *src) {
     float value;
 
     value = src[0];
-    dst->unk30 = value;
+    dst->matrix[3][0] = value;
     value = src[1];
-    dst->unk34 = value;
+    dst->matrix[3][1] = value;
     value = src[2];
-    dst->unk38 = value;
+    dst->matrix[3][2] = value;
 }
 

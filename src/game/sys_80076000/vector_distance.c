@@ -167,17 +167,12 @@ s32 polygonCrossIsNegative(struct PolygonPoint *a, struct PolygonPoint *origin, 
 }
 
 #ifdef NON_MATCHING
-typedef struct Record800E0EFCA {
-    f32 value00;
-    f32 value04;
-} Record800E0EFCA;
-
 s32 lineSegmentSideTest(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
-    Record800E0EFCA *arg0Record = arg0;
-    Record800E0EFCA *arg1Record = arg1;
-    Record800E0EFCA *arg2Record = arg2;
-    Record800E0EFCA *arg3Record = arg3;
-    Record800E0EFCA *arg4Record = arg4;
+    PointZX *arg0Record = arg0;
+    PointZX *arg1Record = arg1;
+    PointZX *arg2Record = arg2;
+    PointZX *arg3Record = arg3;
+    PointZX *arg4Record = arg4;
     f32 temp_f12;
     f32 temp_f4;
     f32 temp_f4_2;
@@ -189,7 +184,7 @@ s32 lineSegmentSideTest(void *arg0, void *arg1, void *arg2, void *arg3, void *ar
     f32 var_f2;
     f32 var_f6;
 
-    temp_f4 = arg1Record->value04 - arg0Record->value04;
+    temp_f4 = arg1Record->x - arg0Record->x;
     if (!(temp_f4 > 0.0f)) {
         if (-temp_f4 < 0.01f) {
             goto block_6;
@@ -201,9 +196,9 @@ block_6:
         var_f10 = 1.6e+06f;
     } else {
 block_7:
-        var_f10 = (arg1Record->value00 - arg0Record->value00) / temp_f4;
+        var_f10 = (arg1Record->z - arg0Record->z) / temp_f4;
     }
-    temp_f4_2 = arg3Record->value04 - arg2Record->value04;
+    temp_f4_2 = arg3Record->x - arg2Record->x;
     if (!(temp_f4_2 > 0.0f)) {
         if (-temp_f4_2 < 0.01f) {
             goto block_14;
@@ -215,14 +210,14 @@ block_14:
         var_f6 = 1.6e+06f;
     } else {
 block_15:
-        var_f6 = (arg3Record->value00 - arg2Record->value00) / temp_f4_2;
+        var_f6 = (arg3Record->z - arg2Record->z) / temp_f4_2;
     }
-    temp_f12 = arg0Record->value04;
-    temp_f8 = arg0Record->value00 - (temp_f12 * var_f10);
+    temp_f12 = arg0Record->x;
+    temp_f8 = arg0Record->z - (temp_f12 * var_f10);
     if (var_f10 == var_f6) {
-        if (temp_f8 == (arg2Record->value00 - (arg2Record->value04 * var_f6))) {
-            arg4Record->value04 = (f32) ((temp_f12 + arg1Record->value04) / 2.0f);
-            var_f0 = (arg0Record->value00 + arg1Record->value00) / 2.0f;
+        if (temp_f8 == (arg2Record->z - (arg2Record->x * var_f6))) {
+            arg4Record->x = (f32) ((temp_f12 + arg1Record->x) / 2.0f);
+            var_f0 = (arg0Record->z + arg1Record->z) / 2.0f;
             goto block_25;
         }
         return 0;
@@ -237,9 +232,9 @@ block_15:
         var_f0_2 = var_f10 * var_f2;
     }
     var_f0 = var_f0_2 + temp_f8;
-    arg4Record->value04 = var_f2;
+    arg4Record->x = var_f2;
 block_25:
-    arg4Record->value00 = var_f0;
+    arg4Record->z = var_f0;
     return 1;
 }
 #else

@@ -3,15 +3,14 @@
 
 #include <ultra64.h>
 
-struct B;
-struct CallbackRecord;
-struct Shape_func_8011A134;
-struct Shape_func_8011E3F0;
-struct func_8011E564_S1_Shared8011E564;
+struct AudioFilter;
+struct ALVoiceState_s;
+struct SaveFilter;
+struct LoadFilter;
 
-unsigned char voiceLevelClamped(struct Shape_func_8011A134 *a, struct B *b);
-void audioCallbackRecordInit(struct Shape_func_8011E3F0 *obj);
-void callbackSetupResampler(struct CallbackRecord *obj, s32 heap);
-void callbackSetupSource0(struct func_8011E564_S1_Shared8011E564 *obj, s32 (*callback)(void *), s32 heap);
+unsigned char voiceLevelClamped(struct ALVoiceState_s *a, ALSeqPlayer *b);
+void audioCallbackRecordInit(struct SaveFilter *obj);
+void callbackSetupResampler(struct AudioFilter *obj, s32 heap);
+void callbackSetupSource0(struct LoadFilter *obj, s32 (*callback)(void *), s32 heap);
 
 #endif

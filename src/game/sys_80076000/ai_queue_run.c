@@ -178,13 +178,13 @@ void aiQueueRunUntil(AiUnitContext *arg0, u32 arg1) {
 const f32 D_8007495C = 1.0f;
 
 s32 aiChooseAction(AiUnitContext *context) {
-    S *settings = gameGetCurrentState();
+    StageRecord *settings = gameGetCurrentState();
     s32 temp;
 
     switch (context->mode) {
     case 1:
         if (context->player->isAi) {
-            switch (settings->unk0) {
+            switch (settings->mode) {
             case 0:
             case 1:
             case 3:
@@ -201,7 +201,7 @@ s32 aiChooseAction(AiUnitContext *context) {
                 return 12;
             }
         }
-        return settings->unk0 == 2 ? 26 : 10;
+        return settings->mode == 2 ? 26 : 10;
     case 2:
         switch (context->unit->role) {
         case 66:

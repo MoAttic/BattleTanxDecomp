@@ -36,7 +36,7 @@ s32 viewObjectIsSelectable(void *arg0, s32 arg1) {
     arg1 += index * 20;
     if (*(u8 *)(arg1 + 0xC8)) {
         if (!(object->flags & 2)) {
-            if (gameGetCurrentState()->unk0 != 9U) {
+            if (gameGetCurrentState()->mode != 9U) {
                 return 1;
             }
         }
@@ -126,13 +126,13 @@ s32 unitSpawnDeathEffectSlot(s32 arg0, void *arg1) {
         (*(f32 *)((u8 *)(temp_s1) + 0x3F8)) = (f32) (*(f32 *)((u8 *)(temp_s1) + 0x34));
         if ((*(s32 *)((u8 *)(temp_s1) + 0x18)) == 2) {
             temp_s0 = sceneGet();
-            if (((*(u8 *)((u8 *)(temp_s1) + 3)) == 0) || (temp_v0->isAi != 0) || (var_a0 = temp_s1 + 0x378, (gameGetCurrentState()->unk0 == 7U))) {
+            if (((*(u8 *)((u8 *)(temp_s1) + 3)) == 0) || (temp_v0->isAi != 0) || (var_a0 = temp_s1 + 0x378, (gameGetCurrentState()->mode == 7U))) {
                 var_a0 = temp_s1 + 0x378;
                 if (((*(u8 *)((u8 *)((temp_s0 + (D_801260A0[(*(u8 *)((u8 *)(temp_s1) + 4))] * 0x14))) + 0xC8)) != 0) && !(temp_v0->progressFlags & 2)) {
                     var_a0 = temp_s1 + 0x378;
-                    if (gameGetCurrentState()->unk0 != 9U) {
+                    if (gameGetCurrentState()->mode != 9U) {
                         var_a0 = temp_s1 + 0x378;
-                        if (gameGetCurrentState()->unk0 != 2U) {
+                        if (gameGetCurrentState()->mode != 2U) {
                             (*(u16 *)((u8 *)(temp_s1) + 0x14)) = (u16) ((*(u16 *)((u8 *)(temp_s1) + 0x14)) | 0x804);
                             temp_v0->progressFlags |= 2;
                             (*(f32 *)((u8 *)(temp_s1) + 0x4D4)) = (f32) (*(f32 *)((u8 *)((temp_s0 + (D_801260A0[(*(u8 *)((u8 *)(temp_s1) + 4))] * 0x14))) + 0xD0));
@@ -339,7 +339,7 @@ block_60:
             (*(u16 *)((u8 *)(temp_s1) + 0x14)) = (u16) ((*(u16 *)((u8 *)(temp_s1) + 0x14)) | 0x80);
         }
         (*(s32 *)((u8 *)(temp_s1) + 0x374)) = (s32) (*(s32 *)((u8 *)(temp_s5) + 0x40));
-        temp_v1_2 = gameGetCurrentState()->unk0;
+        temp_v1_2 = gameGetCurrentState()->mode;
         switch (temp_v1_2) {
         case 3:
         case 4:

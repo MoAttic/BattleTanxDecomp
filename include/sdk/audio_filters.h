@@ -3,12 +3,65 @@
 
 #include <ultra64.h>
 #include <PR/abi.h>
+#include <PR/libaudio.h>
 
 typedef struct AudioSource {
     void *input;
     Acmd *(*pull)(struct AudioSource *, s32, s32, s32, Acmd *);
     s32 (*setParameter)(struct AudioSource *, s32, void *);
 } AudioSource;
+
+/* What every filter of a voice starts with: its input, how it renders and takes parameters, and its buffer offsets. */
+typedef struct AudioFilter {
+    void *input;
+    s32 (*pull)();
+    s32 (*setParameter)();
+    s16 inputOffset;
+    s16 outputOffset;
+    s32 type;
+} AudioFilter;
+
+/* The filter that decodes a wave table. The names are those of the decoder state it hands to the RSP. */
+typedef struct LoadFilter {
+    AudioFilter filter;
+    s32 state;
+    s32 loopState;
+    ALADPCMloop *loop;
+    u32 loopStart, loopEnd;
+    void *table;
+    s32 bookSize;
+    s32 dma;
+    void *dmaState;
+    s32 sample;
+    s32 lastSample;
+    s32 first;
+    s32 memoryIn;
+} LoadFilter;
+
+/* The filter that applies volume and pan: the gains now, the rates they move by and the targets they reach. */
+typedef struct EnvelopeFilter {
+    AudioFilter filter;
+    s32 state;
+    s16 pan;
+    s16 volume;
+    s16 leftGain;
+    s16 rightGain;
+    s16 dryAmount;
+    s16 wetAmount;
+    s16 leftRateLow;
+    s16 leftRate;
+    s16 leftTarget;
+    s16 rightRateLow;
+    s16 rightRate;
+    s16 rightTarget;
+    s32 delta;
+    s32 segmentEnd;
+    s32 first;
+    struct ChainNode *updateHead;
+    struct ChainNode *updateTail;
+    void **sources;
+    s32 motion;
+} EnvelopeFilter;
 
 typedef struct AudioVoice {
     AlLink node;

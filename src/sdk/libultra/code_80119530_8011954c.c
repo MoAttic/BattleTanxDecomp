@@ -6,9 +6,7 @@
 #include "shared/bt_callback_state.h"
 #include "sdk/libultra.h"
 
-struct Dest;
 
-struct Src;
 
 
 
@@ -22,10 +20,10 @@ struct Src;
 
 
 
-void sequenceRestorePosition(Dest *dst, Src *src) {
-    dst->unk8 = src->unk0;
-    dst->unk1A = src->unkC;
-    dst->unkC = src->unk4;
+void sequenceRestorePosition(AlSeq *dst, AlSeqMarker *src) {
+    dst->curPtr = src->curPtr;
+    dst->lastStatus = src->lastStatus;
+    dst->lastTicks = src->lastTicks;
 }
 
               /* size 0x0 */

@@ -4,9 +4,6 @@
 #include <ultra64.h>
 #include "sdk/libultra.h"
 
-struct Node;
-struct Owner;
-struct Shape_func_80119B60;
 
 
 
@@ -20,17 +17,15 @@ struct Shape_func_80119B60;
 
 
 
-void voiceNodeInit(struct Owner *owner, struct Shape_func_80119B60 *src, int index) {
-    owner->nodes[index].src = src;
-    owner->nodes[index].b7 = src->b1;
-    owner->nodes[index].b9 = src->b0;
-    owner->nodes[index].b8 = src->b2;
-    owner->nodes[index].h4 = src->hC;
+void voiceNodeInit(ALSeqPlayer *owner, ALInstrument *src, int index) {
+    owner->chanState[index].instrument = src;
+    owner->chanState[index].pan = src->pan;
+    owner->chanState[index].vol = src->volume;
+    owner->chanState[index].priority = src->priority;
+    owner->chanState[index].bendRange = src->bendRange;
 }
 
-struct Entry;
 
-struct Shape_func_80119BB4;
 
 
 
@@ -45,14 +40,14 @@ struct Shape_func_80119BB4;
 
 
 
-void voiceEntryReset(Shape_func_80119BB4 *owner, int index) {
-    owner->entries[index].unk6 = 0;
-    owner->entries[index].unkA = 0;
-    owner->entries[index].unk7 = 0x40;
-    owner->entries[index].unk9 = 0x7F;
-    owner->entries[index].unk8 = 5;
-    owner->entries[index].unkB = 0;
-    owner->entries[index].unk4 = 0xC8;
-    owner->entries[index].unkC = 1.0f;
+void voiceEntryReset(ALSeqPlayer *owner, int index) {
+    owner->chanState[index].fxId = 0;
+    owner->chanState[index].fxmix = 0;
+    owner->chanState[index].pan = 0x40;
+    owner->chanState[index].vol = 0x7F;
+    owner->chanState[index].priority = 5;
+    owner->chanState[index].sustain = 0;
+    owner->chanState[index].bendRange = 0xC8;
+    owner->chanState[index].pitchBend = 1.0f;
 }
 

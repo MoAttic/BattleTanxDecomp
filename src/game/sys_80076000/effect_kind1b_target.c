@@ -13,32 +13,8 @@ extern Vec3f D_80072CCC;
 #include "shared/bt_span_1000_code_8007a470.h"
 #include "span_1000/code_80097038.h"
 
-typedef struct Record800A1170A {
-    u8 reserved00[0x1AE];
-    u8 value1AE;
-} Record800A1170A;
-
-typedef struct Record800A1170B {
-    u8 reserved00[0xD];
-    u8 value0D;
-    u8 reserved0E[0xE];
-    f32 value1C;
-    f32 value20;
-    u8 reserved24[0xA];
-    s16 value2E;
-} Record800A1170B;
-
-typedef struct Record800A1170C {
-    u8 reserved00[0x1];
-    u8 value01;
-    u8 reserved02[0x22];
-    f32 value24;
-    u8 reserved28[0x4];
-    f32 value2C;
-} Record800A1170C;
-
 void effectKind1BFindIdleTarget(void *arg0) {
-    Record800A1170B *arg0Record = arg0;
+    EffectKind1B *arg0Record = arg0;
     f32 temp_f0;
     f32 temp_f2;
     f32 temp_f2_2;
@@ -49,7 +25,7 @@ void effectKind1BFindIdleTarget(void *arg0) {
     s32 temp_v0;
     s32 var_s2;
     s32 var_s3;
-    Record800A1170C *temp_v0_3;
+    CombatUnit *temp_v0_3;
 
     var_f20 = D_80072C78;
     temp_v0 = playerGetCount();
@@ -58,18 +34,18 @@ void effectKind1BFindIdleTarget(void *arg0) {
     if (temp_v0 > 0) {
         do {
             temp_v0_2 = playerGetRecord(var_s3 & 0xFFFF);
-            if (((Record800A1170A *)temp_v0_2)->value1AE != arg0Record->value0D) {
+            if (((PlayerRecord *)temp_v0_2)->team != arg0Record->team) {
                 var_s2 = 0;
                 var_s1 = temp_v0_2;
                 do {
                     temp_v0_3 = unitGetRecord(*var_s1);
-                    if (temp_v0_3->value01 == 0) {
+                    if (temp_v0_3->visible == 0) {
                         var_s2 += 1;
                     } else {
                         var_s2 += 1;
                         if (unitIsIdleLongEnough(temp_v0_3) != 0) {
-                            temp_f2 = temp_v0_3->value24 - arg0Record->value20;
-                            temp_f0 = temp_v0_3->value2C - arg0Record->value1C;
+                            temp_f2 = temp_v0_3->position[0] - arg0Record->point.x;
+                            temp_f0 = temp_v0_3->position[2] - arg0Record->point.z;
                             temp_f2_2 = (temp_f2 * temp_f2) + (temp_f0 * temp_f0);
                             if (temp_f2_2 < var_f20) {
                                 var_f20 = temp_f2_2;
@@ -84,10 +60,10 @@ void effectKind1BFindIdleTarget(void *arg0) {
         } while ((var_s3 & 0xFFFF) < temp_v0);
     }
     if ((f32) (s32) ((f32) (viewDistance * viewDistance) * 0.92f) < var_f20) {
-        arg0Record->value2E = 0xFF;
+        arg0Record->targetUnit = 0xFF;
         return;
     }
-    arg0Record->value2E = var_s6;
+    arg0Record->targetUnit = var_s6;
 }
 #else
 INCLUDE_ASM("span_1000", effectKind1BFindIdleTarget);
@@ -133,7 +109,7 @@ s32 areaIsClearAtSized(f32 x, f32 y, s32 unused2, s32 unused3, s32 sizeIndex)
 
 typedef struct PlacedEffect {
     EffectKind1B base;
-    s8 value30;
+    s8 fadeIn;
     u8 sequence, value32, value33;
     s32 value34;
 } PlacedEffect;
@@ -169,7 +145,7 @@ s32 effectSpawnKind1B(s32 owner, s32 id, s32 sizeIndex, u16 angle, PointZX *from
     base->respawnTick = 0;
     base->state = 0;
     effect->value33 = variant;
-    effect->value30 = -1;
+    effect->fadeIn = -1;
     base->remaining = D_auto_80126010[sizeIndex];
     effectKind1BFindIdleTarget(base);
     size = D_80126038[sizeIndex];
@@ -488,7 +464,7 @@ block_61:
                             (*(u8 *)((u8 *)(arg0) + 0xC)) = (u8) ((*(u8 *)((u8 *)(arg0) + 0xC)) ^ 2);
                             matrixTransformPoint((f32 (*)[4]) &local.sp28, (Vec3f *) &local.sp88, (Vec3f *) &local.sp68);
                             local.sp9C = *(f32 *)&local.sp68;
-                            local.sp98 = (f32) local.sp68.values[4];
+                            local.sp98 = (f32) local.sp68.maxX;
                             local.spA4 = (*(f32 *)((u8 *)(temp_v0_3) + 0x24));
                             local.spA0 = (*(f32 *)((u8 *)(temp_v0_3) + 0x2C));
                             if (spatialRayCast(&local.sp98, &local.spA0, 4, &local.spA8, -1) == 0) {
@@ -528,7 +504,7 @@ block_80:
                             (*(u8 *)((u8 *)(arg0) + 0xC)) = (u8) ((*(u8 *)((u8 *)(arg0) + 0xC)) ^ 2);
                             matrixTransformPoint((f32 (*)[4]) &local.sp28, (Vec3f *) &local.sp88, (Vec3f *) &local.sp68);
                             local.sp9C = *(f32 *)&local.sp68;
-                            local.sp98 = (f32) local.sp68.values[4];
+                            local.sp98 = (f32) local.sp68.maxX;
                             local.spA4 = (*(f32 *)((u8 *)(temp_v0_3) + 0x24));
                             local.spA0 = (*(f32 *)((u8 *)(temp_v0_3) + 0x2C));
 block_85:
@@ -537,7 +513,7 @@ block_85:
                                 var_v0_7 = 1;
                                 if ((u32) (temp_s2 & 0xFFFF) < 0x200U) {
                                     temp_f6_2 = (*(f32 *)((u8 *)(temp_v0_3) + 0x24)) - (*(f32 *)&local.sp68);
-                                    temp_f20_4 = (*(f32 *)((u8 *)(temp_v0_3) + 0x2C)) - (*(f32 *)&local.sp68.values[4]);
+                                    temp_f20_4 = (*(f32 *)((u8 *)(temp_v0_3) + 0x2C)) - (*(f32 *)&local.sp68.maxX);
                                     if (temp_f6_2 == 0.0f) {
                                         var_v0_7 = 0;
                                     }
@@ -563,18 +539,18 @@ block_98:
                                 temp_s1 = (temp_s4 * 2) + &D_auto_80125FC0;
                                 local.sp7C = angleSin(var_s3) * (f32) *temp_s1;
                                 temp_a0_4 = (temp_s4 * 4) + &D_auto_80126028;
-                                local.sp68.values[8] = angleCos(var_s3) * (f32) *temp_s1;
+                                local.sp68.heading = angleCos(var_s3) * (f32) *temp_s1;
                                 switch ((*(s32 *)((u8 *)(temp_a0_4) + 0))) {
                                 case 3:
                                     effectKind0CSpawn(&local.sp68, var_s3, (*(u8 *)((u8 *)(arg0) + 0x13)), 0x12, (s32) (*(s16 *)((u8 *)(&temp_s7->unitIds[temp_s4]) + 0x338)), 5, (s32) arg0, 0);
                                     var_a0_3 = 9;
 block_111:
-                                    soundSetVolumeByNearestPlayer(var_a0_3, (*(f32 *)&local.sp68), (*(f32 *)&local.sp68.values[4]));
+                                    soundSetVolumeByNearestPlayer(var_a0_3, (*(f32 *)&local.sp68), (*(f32 *)&local.sp68.maxX));
                                     break;
                                 case 0:
 
                                 default:
-                                    effectSpawnRay(&local.sp68, &local.sp68.values[8], (f32) *temp_s1, var_s3, arg0, 0);
+                                    effectSpawnRay(&local.sp68, &local.sp68.heading, (f32) *temp_s1, var_s3, arg0, 0);
                                     if (temp_s4 != 1) {
                                         if (temp_s4 != 0) {
                                             var_a0_3 = 0x16;
@@ -672,12 +648,12 @@ block_111:
                     temp_f20_5 = (f64) (*(s32 *)((u8 *)(arg0) + 0x28));
                     temp_f24_2 = (f64) D_801B4AA8;
                     if (!((*(u8 *)((u8 *)(arg0) + 0xC)) & 4)) {
-                        var_a3_2 = &local.sp68.values[8];
+                        var_a3_2 = &local.sp68.heading;
                         if ((temp_f20_5 + temp_f22_2) < temp_f24_2) {
                             goto block_151;
                         }
                     } else {
-                        var_a3_2 = &local.sp68.values[8];
+                        var_a3_2 = &local.sp68.heading;
                         if (!((temp_f20_5 + (temp_f22_2 * (f64) *(f32 *)((u8 *)&D_80126080 + (refCountGet((*(u8 *)((u8 *)(arg0) + 0xD))) * 4)))) < temp_f24_2)) {
                             return;
                         }
@@ -691,7 +667,7 @@ block_151:
                             var_a2_2 += 0x10;
                             var_a3_2 += 0x10;
                         } while (var_a2_2 != (&D_auto_80072C24 + 0x40));
-                        targetSetRotationBasis(&local.sp68.values[8], (*(s32 *)((u8 *)(arg0) + 0x20)), 0, (*(s32 *)((u8 *)(arg0) + 0x1C)), (u16) (s32) (*(u16 *)((u8 *)(arg0) + 0x18)));
+                        targetSetRotationBasis(&local.sp68.heading, (*(s32 *)((u8 *)(arg0) + 0x20)), 0, (*(s32 *)((u8 *)(arg0) + 0x1C)), (u16) (s32) (*(u16 *)((u8 *)(arg0) + 0x18)));
                         temp_v0_10 = temp_s4 * 0xC;
                         local.spD8 = *(s32 *)((u8 *)&D_auto_80125FD0 + temp_v0_10);
                         local.spDC = *(s32 *)((u8 *)&D_auto_80125FD4 + temp_v0_10);
@@ -704,7 +680,7 @@ block_151:
                             local.spD8 = -temp_f4_3;
                         }
                         (*(u8 *)((u8 *)(arg0) + 0xC)) = (u8) ((*(u8 *)((u8 *)(arg0) + 0xC)) ^ 2);
-                        matrixTransformPoint((f32 (*)[4]) &local.sp68.values[8], (Vec3f *) &local.spD8, &local.spC0);
+                        matrixTransformPoint((f32 (*)[4]) &local.sp68.heading, (Vec3f *) &local.spD8, &local.spC0);
                         local.spEC = local.spC0.x;
                         local.spE8 = local.spC0.z;
                         temp_s2_2 = (*(u16 *)((u8 *)(arg0) + 0x18));
@@ -761,7 +737,7 @@ block_172:
 #include "game/contact_data.h"
 
 /**
- * Report a hit on a kind 1B target by the kind of its sender.
+ * Report a hit on a kind 1ALSeqPlayer target by the kind of its sender.
  *
  * @behavior For hit senders, count down the hit points of the target. When they run out and the target is not
  * flagged, spawn the break effects, mark the target and credit the score of the target kind to the hitting player

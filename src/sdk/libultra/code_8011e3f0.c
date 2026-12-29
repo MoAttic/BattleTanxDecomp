@@ -6,7 +6,6 @@
 #include "sdk/libultra.h"
 #include "shared/bt_span_1000_code_8011dc00.h"
 
-struct Shape_func_8011E3F0;
 
 
 
@@ -18,10 +17,10 @@ struct Shape_func_8011E3F0;
 
 
 
-void audioCallbackRecordInit(Shape_func_8011E3F0 *obj) {
+void audioCallbackRecordInit(SaveFilter *obj) {
     callbackRecordSetup(obj, audioSaveStereo, filterSetParameter, 3);
-    obj->unk14 = 0;
-    obj->unk18 = 1;
+    obj->dramOut = 0;
+    obj->first = 1;
 }
 
 /* callbackSetupMixSources -- initialises one object by registering a pair of callbacks for it and then

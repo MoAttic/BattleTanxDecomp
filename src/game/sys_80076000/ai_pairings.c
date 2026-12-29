@@ -180,75 +180,49 @@ void aiPairingEvaluate(void *pairing) {
 INCLUDE_ASM("span_1000", aiPairingEvaluate);
 #endif
 
-typedef struct Record800E5A70A {
-    u8 reserved00[0x364];
-    s32 value364;
-} Record800E5A70A;
-
 void aiOpBoostParameter1002(void *arg0, s32 arg1) {
-    Record800E5A70A *arg0Record = arg0;
+    CombatUnit *arg0Record = arg0;
     if (arg1 != 0) {
         aiSetParameter(arg0, 0x1002U, 1.0f);
-        arg0Record->value364 = gameGetTick();
+        arg0Record->startTick = gameGetTick();
     }
 }
 
 #ifdef NON_MATCHING
-typedef struct Record800E5AB0A {
-    u8 reserved00[0x1];
-    u8 value01;
-    u8 reserved02[0x34A];
-    void *value34C;
-    u8 reserved350[0x8];
-    u8 value358;
-    u8 reserved359[0xB];
-    s32 value364;
-} Record800E5AB0A;
-
-typedef struct Record800E5AB0B {
-    u8 reserved00[0x8];
-    s32 value08;
-} Record800E5AB0B;
-
-typedef struct Record800E5AB0C {
-    u8 reserved00[0x2E];
-    u16 value2E;
-} Record800E5AB0C;
-
 void aiSetParametersForActiveUnits(void) {
     s16 temp_v0;
     s16 var_s1;
     s32 var_a0;
     s32 var_v1;
-    Record800E5AB0A *temp_v0_2;
-    Record800E5AB0B *temp_v1;
-    Record800E5AB0C *var_v0;
+    CombatUnit *temp_v0_2;
+    EffectHeader *temp_v1;
+    EffectKind1B *var_v0;
 
     var_s1 = 0;
     var_a0 = var_s1 << 0x10;
     do {
         temp_v0_2 = unitGetRecord(var_a0 >> 0x10);
-        if (temp_v0_2->value01 != 0) {
-            temp_v1 = temp_v0_2->value34C;
+        if (temp_v0_2->visible != 0) {
+            temp_v1 = temp_v0_2->tracked;
             var_v0 = NULL;
             if (temp_v1 != NULL) {
                 var_v0 = NULL;
-                if (temp_v1->value08 == 0x1B) {
+                if (temp_v1->kind == 0x1B) {
                     var_v0 = temp_v1;
                 }
             }
             var_v1 = 0;
             if (var_v0 != NULL) {
-                var_v1 = var_v0->value2E == var_s1;
+                var_v1 = var_v0->targetUnit == var_s1;
             }
-            if (var_v1 != temp_v0_2->value358) {
+            if (var_v1 != temp_v0_2->tracking) {
                 if (var_v1 != 0) {
                     aiSetParameter(temp_v0_2, 0x1002U, 1.0f);
-                    temp_v0_2->value364 = gameGetTick();
-                    temp_v0_2->value358 = 1U;
+                    temp_v0_2->startTick = gameGetTick();
+                    temp_v0_2->tracking = 1U;
                 } else {
-                    temp_v0_2->value34C = NULL;
-                    temp_v0_2->value358 = 0U;
+                    temp_v0_2->tracked = NULL;
+                    temp_v0_2->tracking = 0U;
                 }
             }
         }

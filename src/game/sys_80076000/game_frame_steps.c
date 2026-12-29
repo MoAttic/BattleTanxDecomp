@@ -7,7 +7,6 @@
 #include <ultra64.h>
 #include "span_1000/code_8007a470.h"
 
-struct S;
 
 void gameFrameRunSteps(s32 mode) {
     gameInitSubsystems();
@@ -30,7 +29,7 @@ s32 playerGetCount(void) {
 
 int gameStateValue204Get(void) {
     if (D_801B4ABC) {
-        return D_801B4ABC->unk204;
+        return D_801B4ABC->uncalledGetterWord;
     }
     return 0;
 }
@@ -39,7 +38,7 @@ s32 value80134E5CGet(void) {
     return D_80134E5C;
 }
 
-S *gameGetCurrentState(void) {
+StageRecord *gameGetCurrentState(void) {
     return D_801B4ABC;
 }
 

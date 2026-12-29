@@ -5,7 +5,6 @@
 #include <ultra64.h>
 #include "sdk/libultra.h"
 
-struct Heap;
 struct ChainNode;
 
 
@@ -22,13 +21,13 @@ struct ChainNode;
 
 
 
-void heapBlockFree(struct Heap *heap, void *payload) {
+void heapBlockFree(ALSeqPlayer *heap, void *payload) {
     struct ChainNode *previous;
     struct ChainNode *block;
     struct ChainNode *target;
 
     previous = 0;
-    block = heap->used;
+    block = heap->vAllocHead;
     target = payload;
     target--;
     while (block != 0) {
@@ -36,13 +35,13 @@ void heapBlockFree(struct Heap *heap, void *payload) {
             if (previous != 0) {
                 previous->next = block->next;
             } else {
-                heap->used = block->next;
+                heap->vAllocHead = block->next;
             }
-            if (block == heap->last) {
-                heap->last = previous;
+            if (block == (struct ChainNode *)heap->vAllocTail) {
+                heap->vAllocTail = previous;
             }
-            block->next = heap->free;
-            heap->free = block;
+            block->next = heap->vFreeList;
+            heap->vFreeList = block;
             return;
         }
         previous = block;

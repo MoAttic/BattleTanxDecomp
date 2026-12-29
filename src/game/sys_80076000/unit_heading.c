@@ -170,18 +170,18 @@ s32 entityFindReachablePoint(CombatUnit *entity)
     s32 i;
     s32 j;
     s32 offset;
-    Unknown800A0134 *point;
+    Scene *point;
 
     for (i = 0; i < playerGetCount(); i++) {
         j = 0;
-        offset = ((entity->player + i) % playerGetCount()) * 0x3C;
+        offset = ((entity->player + i) % playerGetCount()) * sizeof(point->starts[0]);
         do {
-            point = (Unknown800A0134 *) ((u8 *) session + offset);
-            if (unitUpdateSpatialBox(entity, point->value280, point->value284, point->value288) >= 0) {
+            point = (Scene *) ((u8 *) session + offset);
+            if (unitUpdateSpatialBox(entity, point->starts[0][0].x, point->starts[0][0].z, point->starts[0][0].heading) >= 0) {
                 return 1;
             }
             j++;
-            offset += 0xC;
+            offset += sizeof(StartPoint);
         } while (j < 5);
     }
     return -1;

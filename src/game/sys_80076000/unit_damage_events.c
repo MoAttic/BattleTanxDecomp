@@ -109,7 +109,7 @@ void effectKind00Update(void *arg0, s32 *arg1) {
                     unitHandleKilled((*(void **)((u8 *)(arg0) + 0xC)), -1, 0);
                     temp_v0_2 = playerGetRecord((u16) (*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xC))) + 4)));
                     temp_v0_2->progressFlags |= 4;
-                    if (gameGetCurrentState()->unk0 == 9U) {
+                    if (gameGetCurrentState()->mode == 9U) {
                         playerAdjustTeamCounter((*(u8 *)((u8 *)((*(void **)((u8 *)(arg0) + 0xC))) + 4)), -1);
                     }
                 }
@@ -942,7 +942,7 @@ void unitSpawnDeathEffect(s16 arg0, u16 arg1, void *arg2, s32 arg3, u8 arg4, u8 
     local.sp28 = arg3;
     local.sp20 = (*(u16 *)((u8 *)(arg2) + 8));
     temp_s0 = (arg5 != 0) << 8;
-    if ((gameGetCurrentState()->unk0 == 9U) || (arg6 != 0)) {
+    if ((gameGetCurrentState()->mode == 9U) || (arg6 != 0)) {
         var_v0 = temp_s0 | 0x1000;
     } else {
         var_v0 = temp_s0;

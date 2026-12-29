@@ -124,37 +124,20 @@ Gfx *frameAllocateSlot(void)
     return 0;
 }
 
-typedef struct Record800AB1A0A {
-    u8 reserved00[0x4];
-    void *value04;
-    u8 reserved08[0x1C];
-    void *value24;
-} Record800AB1A0A;
-
-typedef struct Record800AB1A0B {
-    s32 value00;
-    s32 value04;
-} Record800AB1A0B;
-
-typedef struct Record800AB1A0C {
-    s32 value00;
-    void *value04;
-} Record800AB1A0C;
-
 void frameTerminateDisplayList(void) {
-    Record800AB1A0A *temp_v0;
+    FrameState *temp_v0;
     void *temp_v1;
-    Record800AB1A0C *temp_v1_2;
+    Gfx *temp_v1_2;
 
     temp_v0 = frameGetState();
-    if (temp_v0->value24 != NULL) {
-        temp_v1 = temp_v0->value04;
-        temp_v0->value04 = (void *) (temp_v1 + 8);
-        ((Record800AB1A0B *)temp_v1)->value00 = 0xB8000000;
-        ((Record800AB1A0B *)temp_v1)->value04 = 0;
-        temp_v1_2 = temp_v0->value24;
-        temp_v1_2->value00 = 0x06010000;
-        temp_v1_2->value04 = (void *) temp_v0->value04;
-        temp_v0->value24 = NULL;
+    if (temp_v0->overlayBranch != NULL) {
+        temp_v1 = temp_v0->overlay;
+        temp_v0->overlay = (void *) (temp_v1 + 8);
+        ((Gfx *)temp_v1)->words.w0 = 0xB8000000;
+        ((Gfx *)temp_v1)->words.w1 = 0;
+        temp_v1_2 = temp_v0->overlayBranch;
+        temp_v1_2->words.w0 = 0x06010000;
+        temp_v1_2->words.w1 = (void *) temp_v0->overlay;
+        temp_v0->overlayBranch = NULL;
     }
 }

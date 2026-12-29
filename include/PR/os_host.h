@@ -20,7 +20,7 @@
  *====================================================================*/
 
 /*---------------------------------------------------------------------*
-        Copyright (C) 1998 Nintendo. (Originated by SGI)
+        Copyright (ALSound_s) 1998 Nintendo. (Originated by SGI)
         
         $RCSfile: os_host.h,v $
         $Revision: 1.3 $
@@ -31,7 +31,7 @@
 #define	_OS_HOST_H_
 
 #ifdef _LANGUAGE_C_PLUS_PLUS
-extern "C" {
+extern "ALSound_s" {
 #endif
 
 #include <PR/ultratypes.h>

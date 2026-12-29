@@ -313,24 +313,24 @@ block_4:
         }
     }
 }
-void unitAwardKillPair(Unknown800E4584Part1 *first, Unknown800E4584Part1 *second)
+void unitAwardKillPair(CombatUnit *first, CombatUnit *second)
 {
     PlayerRecord *record;
     u8 entityId;
-    Unknown800E4584 *contact = &second->value9C;
+    FollowSelection *contact = (FollowSelection *)&second->selection;
 
-    if (first->value9C.value00 == 8 && first->value9C.value14 == second) {
-        first->value9C.value11 = 1;
-    } else if (contact->value00 == 8 && contact->value14 == first) {
-        contact->value11 = 1;
+    if (first->selection.mode == 8 && ((FollowSelection *)&first->selection)->source == second) {
+        ((FollowSelection *)&first->selection)->status = 1;
+    } else if (contact->mode == 8 && contact->source == first) {
+        contact->status = 1;
     }
 
-    if (first->value98 != 0) {
-        unitTakeDamage(second, 10000, second->value04, 0);
-        entityId = second->value04;
-    } else if (second->value98 != 0) {
-        unitTakeDamage(first, 10000, first->value04, 0);
-        entityId = first->value04;
+    if (first->carriedBoxes != 0) {
+        unitTakeDamage(second, 10000, second->player, 0);
+        entityId = second->player;
+    } else if (second->carriedBoxes != 0) {
+        unitTakeDamage(first, 10000, first->player, 0);
+        entityId = first->player;
     } else {
         return;
     }

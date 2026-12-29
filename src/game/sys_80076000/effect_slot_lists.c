@@ -344,7 +344,7 @@ void effectTablesInit(void) {
     D_802C3800[27].draw = (EffectDraw)D_auto_800A0CE0;
     D_802C3800[27].event = (EffectEvent)effectKind1BReport;
     D_802C3800[3].update = (EffectUpdate)effectKind03Update;
-    if (gameGetCurrentState()->unk0 != 8) {
+    if (gameGetCurrentState()->mode != 8) {
         D_802C3800[3].draw = (EffectDraw)effectDrawTargetModel;
     }
     D_802C3800[3].event = (EffectEvent)effectPickupHandlerB;
@@ -507,7 +507,7 @@ void effectProfile40BuildEntries(void *position, s32 radius) {
     if (radius > 2000) {
         effectSpawnKind19(-1, -1, -1, 12, -1);
         if (!value80137900Get()) {
-            color = D_auto_801259DC[gameGetCurrentState()->unk4];
+            color = D_auto_801259DC[gameGetCurrentState()->id];
             effectSpawnKind20(-30, -38, 0, color[0], color[1], color[2], 240, 0);
         }
     }

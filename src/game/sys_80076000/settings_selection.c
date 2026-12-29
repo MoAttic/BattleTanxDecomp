@@ -1,7 +1,7 @@
 #include "span_1000/code_8007a470.h"
 #include "game/sys_80076000.h"
 
-static inline s32 resolveDuplicateSelection(S *settings, s32 id) {
+static inline s32 resolveDuplicateSelection(StageRecord *settings, s32 id) {
     s32 value = id;
 
     if (id == settings->selections[0]) {
@@ -10,17 +10,17 @@ static inline s32 resolveDuplicateSelection(S *settings, s32 id) {
     return value;
 }
 
-s32 settingsGetSelectionValue(S *settings, s32 index) {
+s32 settingsGetSelectionValue(StageRecord *settings, s32 index) {
     s32 selection, mode;
     const u8 *record;
 
-    mode = settings->unk0;
+    mode = settings->mode;
     switch (mode) {
     case 0:
     case 1:
     case 2:
     case 9:
-        return settings->values1D4[index];
+        return settings->colors[index];
     case 3:
     case 4:
     case 5:

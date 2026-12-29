@@ -8,6 +8,12 @@ typedef struct FrameVertex {
     s16 tc[2];
     u8 cn[4];
 } FrameVertex;
+/* A G_VTX command of a model: the vertex count is in the high six bits of count. */
+typedef struct VertexCommand {
+    u8 op;
+    u16 count;
+    void *vertices;
+} VertexCommand;
 typedef struct FrameTexture { u16 fmt, siz, width, height, masks, maskt; } FrameTexture;
 typedef struct FrameState {
     Gfx *main;

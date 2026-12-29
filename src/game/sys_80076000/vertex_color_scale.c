@@ -97,19 +97,6 @@ void vertexColorsScale(s32 arg0, FrameVertex *arg1, f32 arg2) {
     }
 }
 
-typedef struct Record80086DC0A {
-    u8 value00;
-    u16 value02;
-    void *value04;
-} Record80086DC0A;
-
-typedef struct Record80086DC0B {
-    u8 reserved00[0xC];
-    u8 value0C;
-    u8 value0D;
-    u8 value0E;
-} Record80086DC0B;
-
 void displayListScaleVertexColors(s32 *arg0, f32 arg1) {
     f32 temp_f2;
     f32 temp_f2_2;
@@ -125,13 +112,13 @@ void displayListScaleVertexColors(s32 *arg0, f32 arg1) {
     var_a0 = arg0;
     if (*var_a0 != 0xB8000000) {
         do {
-            if (((Record80086DC0A *)var_a0)->value00 == 4) {
-                temp_a3 = (u16) ((Record80086DC0A *)var_a0)->value02 >> 0xA;
+            if (((VertexCommand *)var_a0)->op == 4) {
+                temp_a3 = (u16) ((VertexCommand *)var_a0)->count >> 0xA;
                 var_a2 = 0;
                 if (temp_a3 != 0) {
-                    var_a1 = ((Record80086DC0A *)var_a0)->value04;
+                    var_a1 = ((VertexCommand *)var_a0)->vertices;
                     do {
-                        temp_f2 = (f32) ((Record80086DC0B *)var_a1)->value0C * arg1;
+                        temp_f2 = (f32) ((FrameVertex *)var_a1)->cn[0] * arg1;
                         var_v1 = 0xFF;
                         if (!(D_80071700 < temp_f2)) {
                             if (2.1474836e+09f <= temp_f2) {
@@ -140,8 +127,8 @@ void displayListScaleVertexColors(s32 *arg0, f32 arg1) {
                                 var_v1 = (s32) temp_f2;
                             }
                         }
-                        temp_f2_2 = (f32) ((Record80086DC0B *)var_a1)->value0D * arg1;
-                        ((Record80086DC0B *)var_a1)->value0C = (u8) var_v1;
+                        temp_f2_2 = (f32) ((FrameVertex *)var_a1)->cn[1] * arg1;
+                        ((FrameVertex *)var_a1)->cn[0] = (u8) var_v1;
                         if (D_80071700 < temp_f2_2) {
                             var_v1_2 = 0xFF;
                         } else if (2.1474836e+09f <= temp_f2_2) {
@@ -149,8 +136,8 @@ void displayListScaleVertexColors(s32 *arg0, f32 arg1) {
                         } else {
                             var_v1_2 = (s32) temp_f2_2;
                         }
-                        temp_f2_3 = (f32) ((Record80086DC0B *)var_a1)->value0E * arg1;
-                        ((Record80086DC0B *)var_a1)->value0D = (u8) var_v1_2;
+                        temp_f2_3 = (f32) ((FrameVertex *)var_a1)->cn[2] * arg1;
+                        ((FrameVertex *)var_a1)->cn[1] = (u8) var_v1_2;
                         if (D_80071700 < temp_f2_3) {
                             var_v0 = 0xFF;
                         } else if (2.1474836e+09f <= temp_f2_3) {
@@ -158,7 +145,7 @@ void displayListScaleVertexColors(s32 *arg0, f32 arg1) {
                         } else {
                             var_v0 = (s32) temp_f2_3;
                         }
-                        ((Record80086DC0B *)var_a1)->value0E = (u8) var_v0;
+                        ((FrameVertex *)var_a1)->cn[2] = (u8) var_v0;
                         var_a2 += 1;
                         var_a1 += 0x10;
                     } while (var_a2 < (s32) temp_a3);

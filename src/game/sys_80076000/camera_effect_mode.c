@@ -20,61 +20,22 @@ void entityResetValueF0SetAnchor(PlayerRecord *entity, s32 value) { entity->came
 #include "shared/bt_player.h"
 #include "shared/bt_span_1000_code_8007a470.h"
 
-typedef struct Record800A4F44A {
-    u8 reserved00[0x44];
-    u16 value44;
-    u8 reserved46[0xA6];
-    void *valueEC;
-    u8 valueF0;
-} Record800A4F44A;
-
-typedef struct Record800A4F44B {
-    u8 reserved00[0x8];
-    s32 value08;
-    void *value0C;
-} Record800A4F44B;
-
-typedef struct Record800A4F44C {
-    u8 reserved00[0x18];
-    s32 value18;
-} Record800A4F44C;
-
 #ifdef NON_MATCHING
-
-typedef struct Record800A4D58A {
-    u8 reserved00[0x44];
-    u16 value44;
-    u8 reserved46[0x2];
-    u8 value48;
-    u8 reserved49[0xA3];
-    void *valueEC;
-} Record800A4D58A;
-
-typedef struct Record800A4D58B {
-    u8 reserved00[0x8];
-    s32 value08;
-    void *value0C;
-} Record800A4D58B;
-
-typedef struct Record800A4D58C {
-    u8 reserved00[0x18];
-    s32 value18;
-} Record800A4D58C;
 
 void cameraApplyModeFromRecord(void *arg0) {
     s32 *var_v1;
     s32 temp_v1;
     s32 var_v0;
-    Record800A4D58C *temp_s0;
+    CombatUnit *temp_s0;
     void *temp_s0_2;
-    Record800A4D58B *temp_v0;
+    EffectContact *temp_v0;
 
-    temp_v0 = ((Record800A4D58A *)arg0)->valueEC;
-    temp_v1 = temp_v0->value08;
+    temp_v0 = ((PlayerRecord *)arg0)->cameraEffect;
+    temp_v1 = temp_v0->header.kind;
     switch (temp_v1) {
     case 0:
-        temp_s0 = temp_v0->value0C;
-        if (((Record800A4D58A *)arg0)->value44 == 1) {
+        temp_s0 = temp_v0->unit;
+        if (((PlayerRecord *)arg0)->soundMode == 1) {
             var_v0 = gameModeGet() < 3;
             var_v1 = &D_80126140;
         } else {
@@ -85,9 +46,9 @@ void cameraApplyModeFromRecord(void *arg0) {
             var_v1 += 3;
         }
         temp_s0_2 = arg0 + 0x48;
-        cameraSetEyeOffset(temp_s0_2, *(s32 *)((u8 *)var_v1 + temp_s0->value18 * 4));
+        cameraSetEyeOffset(temp_s0_2, *(s32 *)((u8 *)var_v1 + temp_s0->kind * 4));
         cameraSetAnchorMode(temp_s0_2, 2);
-        cameraSetTargetOffset(&((Record800A4D58A *)arg0)->value48, &D_auto_801256D8);
+        cameraSetTargetOffset(&((PlayerRecord *)arg0)->camera, &D_auto_801256D8);
         return;
     case 7:
         cameraSetEyeOffset(arg0 + 0x48, &D_801256C0);
@@ -142,24 +103,24 @@ void cameraAttachEffect(void *data, EffectHeader *effect) {
 }
 
 void cameraAttachEffectOnce(void *arg0) {
-    Record800A4F44A *arg0Record = arg0;
+    PlayerRecord *arg0Record = arg0;
     s32 *var_v1;
     s32 temp_v1;
     s32 var_v0;
     void *temp_s1;
-    Record800A4F44C *temp_s2;
-    Record800A4F44B *temp_v0;
+    CombatUnit *temp_s2;
+    EffectContact *temp_v0;
 
     temp_s1 = arg0 + 0x48;
-    if (arg0Record->valueF0 == 0) {
-        arg0Record->valueF0 = 1U;
-        cameraSetAnchor(temp_s1, arg0Record->valueEC);
-        temp_v0 = arg0Record->valueEC;
-        temp_v1 = temp_v0->value08;
+    if (arg0Record->cameraAttached == 0) {
+        arg0Record->cameraAttached = 1U;
+        cameraSetAnchor(temp_s1, arg0Record->cameraEffect);
+        temp_v0 = arg0Record->cameraEffect;
+        temp_v1 = temp_v0->header.kind;
         switch (temp_v1) {
         case 0:
-            temp_s2 = temp_v0->value0C;
-            if (arg0Record->value44 == 1) {
+            temp_s2 = temp_v0->unit;
+            if (arg0Record->soundMode == 1) {
                 var_v0 = gameModeGet();
                 var_v1 = &D_80126140;
             } else {
@@ -169,7 +130,7 @@ void cameraAttachEffectOnce(void *arg0) {
             if (!(var_v0 < 3)) {
                 var_v1 += 3;
             }
-            cameraSetEyeOffset(temp_s1, *(s32 *)((u8 *)var_v1 + temp_s2->value18 * 4));
+            cameraSetEyeOffset(temp_s1, *(s32 *)((u8 *)var_v1 + temp_s2->kind * 4));
             cameraSetAnchorMode(temp_s1, 2);
             cameraSetTargetOffset(arg0 + 0x48, &D_auto_801256D8);
             return;
@@ -281,7 +242,7 @@ s32 playerCameraCycleTarget(s16 *units) {
         player[0x309] = (slot + 1) % choices[0];
         shape = ((u32 *)choices)[slot + 1];
     } while (shape == 2 && !player[0x309]);
-    mode = gameGetCurrentState()->unk0;
+    mode = gameGetCurrentState()->mode;
     special = mode >= 3 && mode < 7;
     limit = special ? ((s32 *)(scene + 0x370))[id] : 5;
     start = special ? 0 : randomNext() % 5;
@@ -448,24 +409,24 @@ INCLUDE_ASM("span_1000", playerCameraFindTarget);
 
 
 
-void playerRecordAddScore(FuncA59E8State_Shared800A59E8 *arg0, s32 arg1) {
+void playerRecordAddScore(PlayerRecord *arg0, s32 arg1) {
     s32 temp_s0;
     s32 temp_s1;
     s32 temp_v1;
     s32 temp_t0;
 
-    temp_v1 = arg0->unk210;
+    temp_v1 = arg0->score;
     temp_s1 = temp_v1 + arg1;
     temp_s0 = temp_s1 / 50000;
-    temp_t0 = arg0->unk210 / 50000;
+    temp_t0 = arg0->score / 50000;
     if (temp_t0 >= temp_s0) {
-        arg0->unk210 = temp_s1;
+        arg0->score = temp_s1;
         return;
     }
     if (gameStateModeIs3To7() != 0) {
         playerAddKill(arg0, temp_s0 * 0xC350);
     }
-    arg0->unk210 = temp_s1;
+    arg0->score = temp_s1;
 }
 
 void playerAddScoreById(u16 id, s32 amount)
@@ -510,7 +471,7 @@ void playerAdjustTeamCounter(u16 index, s32 delta) {
     if (entity->counter < 0) {
         entity->counter = 0;
     }
-    if (gameGetCurrentState()->unk0 != 9) {
+    if (gameGetCurrentState()->mode != 9) {
         return;
     }
     for (i = 0; i < playerGetCount(); i++) {
@@ -589,7 +550,7 @@ void playerAddKill(PlayerRecord *entity, s32 threshold) {
         return;
     }
     entity->kills++;
-    if (gameGetCurrentState()->unk0 != 7) {
+    if (gameGetCurrentState()->mode != 7) {
         entity->reserves++;
     }
     if (threshold == 0) {
@@ -602,18 +563,6 @@ void playerAddKill(PlayerRecord *entity, s32 threshold) {
 }
 
 #ifdef NON_MATCHING
-typedef struct Record800A5EB0A {
-    u8 reserved00[0x16];
-    u16 value16;
-    u8 reserved18[0xDC];
-    s32 valueF4;
-} Record800A5EB0A;
-
-typedef struct Record800A5EB0B {
-    u8 reserved00[0x1CC];
-    s32 value1CC;
-} Record800A5EB0B;
-
 s32 playerBuildPerspectiveMatrices(s32 arg0) {
     f32 temp_f20;
     f32 temp_f22;
@@ -622,7 +571,7 @@ s32 playerBuildPerspectiveMatrices(s32 arg0) {
     s32 temp_v0_3;
     s32 temp_v0_4;
     s32 var_s0;
-    Record800A5EB0B *temp_s1;
+    StageRecord *temp_s1;
     void *temp_v0_2;
 
     temp_s1 = gameGetCurrentState();
@@ -633,15 +582,15 @@ loop_1:
     temp_v0 = var_s0 < gameModeGet();
     if (temp_v0 != 0) {
         temp_v0_2 = playerGetRecord(var_s0 & 0xFFFF);
-        temp_v0_3 = ((Record800A5EB0A *)temp_v0_2)->valueF4;
+        temp_v0_3 = ((PlayerRecord *)temp_v0_2)->viewDisplayList;
         if (temp_v0_3 == 0) {
             var_s0 += 1;
         } else {
             if (temp_v0_3 == &D_auto_010001E0) {
                 var_f2 = 2.1913044f;
             } else {
-                temp_v0_4 = temp_s1->value1CC;
-                if ((temp_v0_4 == 2) || ((temp_v0_4 == 3) && (((Record800A5EB0A *)temp_v0_2)->value16 == 0))) {
+                temp_v0_4 = temp_s1->players;
+                if ((temp_v0_4 == 2) || ((temp_v0_4 == 3) && (((PlayerRecord *)temp_v0_2)->type == 0))) {
                     var_f2 = 2.6666667f;
                 } else {
                     var_f2 = 1.3333334f;

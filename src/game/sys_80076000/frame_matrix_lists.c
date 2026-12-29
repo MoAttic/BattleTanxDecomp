@@ -688,13 +688,13 @@ loop_20:
         temp_v0_2 = D_auto_801B4AD4 - 1;
         D_auto_801B4AD4 = temp_v0_2;
         if (temp_v0_2 <= 0) {
-            if (gameGetCurrentState()->unk0 == 7U) {
+            if (gameGetCurrentState()->mode == 7U) {
                 formatString(&local.sp18, &D_800713D0, (*(s32 *)((u8 *)(gameGetCurrentState()) + 0x208)));
                 formatString(&local.sp38, &D_800713E0, (((*(s32 *)((u8 *)(gameGetCurrentState()) + 0x208)) - 5) / 3) + 1);
                 playerSetTwoLineMessage(playerGetRecord(0U), &local.sp18, &local.sp38, 0x40400000);
             }
             if (value80137900Get() == 0) {
-                musicSelectForScreen(gameGetCurrentState()->unk4);
+                musicSelectForScreen(gameGetCurrentState()->id);
             }
             D_8012578C = 1;
             D_auto_801B4ADC = D_801B4AA8;
@@ -758,7 +758,7 @@ block_134:
                 }
             } while ((var_s1_9 & 0xFFFF) < temp_s2);
         }
-        temp_v1_2 = gameGetCurrentState()->unk0;
+        temp_v1_2 = gameGetCurrentState()->mode;
         switch (temp_v1_2) {
         case 0:
             if (teamFindWinner() >= 0) {
@@ -888,7 +888,7 @@ loop_80:
             if (temp_s2 > 0) {
                 do {
                     temp_s0_2 = playerGetRecord(var_s1_16 & 0xFFFF);
-                    if (gameGetCurrentState()->unk0 == 9U) {
+                    if (gameGetCurrentState()->mode == 9U) {
                         if (callbackWordValueGet(temp_s0_2) == 1) {
                             var_a1_2 = 0;
                             goto block_107;
@@ -903,7 +903,7 @@ block_107:
                         cameraUpdateEffectMode(temp_s0_2);
                         var_v0_3 = var_s1_16 & 0xFFFF;
                     }
-                    if ((var_v0_3 == 0) && (gameGetCurrentState()->unk0 == 7U)) {
+                    if ((var_v0_3 == 0) && (gameGetCurrentState()->mode == 7U)) {
                         temp_v0_6 = callbackWordValueGet(temp_s0_2);
                         if ((temp_v0_6 != 0) && (temp_v0_6 == 2)) {
                             if ((*(s32 *)((u8 *)(gameGetCurrentState()) + 0x208)) >= 0xB) {
@@ -937,7 +937,7 @@ block_107:
         D_auto_801B4AD4 = temp_v0_7;
         if (temp_v0_7 <= 0) {
             D_auto_801B4AAC = D_801B4AA8 - D_auto_801B4ADC;
-            if ((gameGetCurrentState()->unk0 != 7U) || (playerGetRecord(0U)->state != 2)) {
+            if ((gameGetCurrentState()->mode != 7U) || (playerGetRecord(0U)->state != 2)) {
                 if ((gameStateModeIs3To6() != 0) && (playerGetRecord(0U)->state == 2)) {
                     playerAddScoreById(0, timeBonusCompute(&local.sp98));
                 }
@@ -970,7 +970,7 @@ block_107:
 loop_142:
             temp_s0_3 = menuRepeatUpdate(var_a0_3, 0);
             if (D_80134E5C == 0) {
-                if (gameGetCurrentState()->unk0 == 7U) {
+                if (gameGetCurrentState()->mode == 7U) {
                     var_v0_4 = temp_s0_3 & 0x30;
                     if (callbackWordValueGet(playerGetRecord(0U)) != 2) {
                         if (callbackWordValueGet(playerGetRecord(0U)) == 0) {
@@ -986,7 +986,7 @@ loop_142:
                     }
                 } else {
                     if (callbackWordValueGet(playerGetRecord(0U)) == 2) {
-                        if (gameGetCurrentState()->unk4 != 0x10) {
+                        if (gameGetCurrentState()->id != 0x10) {
                             var_v0_4 = temp_s0_3 & 0x10;
                             if (temp_s0_3 & 0x20) {
                                 D_auto_8012579B = 1;
@@ -2598,22 +2598,16 @@ INCLUDE_ASM("span_1000", sceneQueueModelPartsForViews);
 INCLUDE_ASM("span_1000", sceneQueueBillboardParts);
 #endif
 
-typedef struct Record8008332CA {
-    u8 reserved00[0x20];
-    f32 value20;
-    f32 value24;
-} Record8008332CA;
-
 s32 pointInsideRadius(s32 base, s32 index, f32 x, f32 z) {
     f32 dz;
     f32 dx;
     s32 inside;
-    Record8008332CA *point;
+    SceneView *point;
     s32 offset = index * 0x2C + 0x584;
 
-    point = (Record8008332CA *)(base + offset);
-    dx = point->value24 - x;
-    dz = point->value20 - z;
+    point = (SceneView *)(base + offset);
+    dx = point->x - x;
+    dz = point->z - z;
     inside = 1;
     if (!(((dx * dx) + (dz * dz)) < (f32) D_801C9174)) {
         inside = 0;

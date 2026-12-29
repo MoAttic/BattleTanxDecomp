@@ -23,7 +23,7 @@ s32 pakCheckIdPageA(OSPfs *pak) {
     }
     pakChecksumId(&original, &sum, &inverse);
     id = &original;
-    if (id->unk_1C != sum || id->unk_1E != inverse) {
+    if (id->checksum != sum || id->invertedChecksum != inverse) {
         result = pakRestoreId(pak, id);
         if (result == 10) {
             result = pakRepairId(pak, id, &repaired);
@@ -35,21 +35,21 @@ s32 pakCheckIdPageA(OSPfs *pak) {
             return result;
         }
     }
-    if (!(id->unk_18 & 1)) {
+    if (!(id->deviceId & 1)) {
         result = pakRepairId(pak, id, &repaired);
         if (result) {
             return result;
         }
         id = &repaired;
-        if (!(id->unk_18 & 1)) {
+        if (!(id->deviceId & 1)) {
             return 11;
         }
     }
     for (i = 0; i < 32; i++) {
         pak->id[i] = ((u8 *)id)[i];
     }
-    pak->version = id->unk_1B;
-    pak->banks = id->unk_1A;
+    pak->version = id->version;
+    pak->banks = id->banks;
     pak->inode_start_page = pak->banks * 2 + 3;
     pak->dir_size = 16;
     pak->inode_table = 8;

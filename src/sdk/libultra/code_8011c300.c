@@ -4,10 +4,10 @@
 #include <ultra64.h>
 #include "game/sys_8011c210.h"
 
-int slotTableCurrentValue28(SlotTable *owner) {
+int slotTableCurrentValue28(ALSndPlayer *owner) {
     Slot *slots;
 
-    slots = owner->slots;
-    return (owner->current + slots)->unk28;
+    slots = owner->sndState;
+    return (owner->target + slots)->state;
 }
 

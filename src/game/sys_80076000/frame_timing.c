@@ -8,15 +8,6 @@
 #include "shared/bt_externs.h"
 #include <ultra64.h>
 
-/* The four flag bytes that close a 0x220 byte game state record. */
-typedef struct GameStateTail {
-    u8 reserved000[0x214];
-    u8 value214;
-    u8 value215;
-    u8 value216;
-    u8 value217;
-} GameStateTail;
-
 void frameTimingUpdate(void) {
     u64 now;
     u64 delta;
@@ -99,7 +90,7 @@ void gameRunStageRequest(s32 arg0, s32 arg1, s32 arg2, u16 arg3) {
         request[index] = D_80071104[index];
     }
     D_801B4AE0 = 2;
-    D_801B4ABC = (S *)state;
+    D_801B4ABC = (StageRecord *)state;
     D_80134E68 = 0;
     if (arg1 != -1) {
         stage = -1;
@@ -131,7 +122,7 @@ void gameRunStageRequest(s32 arg0, s32 arg1, s32 arg2, u16 arg3) {
         D_auto_801B4AB0[2] = state[0x1D0 / 4];
         *(u16 *)&state[0x20C / 4] += *(u16 *)&request[2];
         state[0x1E4 / 4] += request[0];
-        ((GameStateTail *)state)->value217 = D_80134E64;
+        ((StageRecord *)state)->group = D_80134E64;
         if (state[0] != 7) {
             state[3] = ((s32 *)D_80134E78)[4];
         }
@@ -385,9 +376,9 @@ void debugHandleScreenshot(ScreenshotState *state, ScreenshotRequest *request) {
 loop_3:
     D_8012578C = temp_fp;
     D_auto_801B4AE8 = 1;
-    ((GameStateTail *)snapshot)->value214 = ((GameStateTail *)arg0)->value214;
-    ((GameStateTail *)snapshot)->value215 = ((GameStateTail *)arg0)->value215;
-    ((GameStateTail *)snapshot)->value216 = ((GameStateTail *)arg0)->value216;
+    ((StageRecord *)snapshot)->color[0] = ((StageRecord *)arg0)->color[0];
+    ((StageRecord *)snapshot)->color[1] = ((StageRecord *)arg0)->color[1];
+    ((StageRecord *)snapshot)->color[2] = ((StageRecord *)arg0)->color[2];
     for (word = 0; word < 0x220 / 4; word++) {
         ((u32 *)arg0)[word] = snapshot[word];
     }
@@ -538,17 +529,11 @@ void noopStub8007C298(void) {
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 
-typedef struct Record8007C2A0A {
-    u32 value00;
-    u8 reserved04[0x1C8];
-    s32 value1CC;
-} Record8007C2A0A;
-
 void gameSetupHudSizeForMode(void *arg0) {
-    Record8007C2A0A *state = arg0;
+    StageRecord *state = arg0;
     u32 mode;
 
-    mode = state->value00;
+    mode = state->mode;
     switch (mode) {
     case 0:
     case 3:
@@ -558,7 +543,7 @@ void gameSetupHudSizeForMode(void *arg0) {
         teamPointsTally();
         break;
     }
-    if (state->value1CC == 1) {
+    if (state->players == 1) {
         D_auto_801B4AC0 = 24;
     } else {
         D_auto_801B4AC0 = 18;

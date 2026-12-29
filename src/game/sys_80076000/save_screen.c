@@ -962,49 +962,22 @@ done:
 }
 
 #ifdef NON_MATCHING
-typedef struct Record800D0828A {
-    u8 reserved00[0x8];
-    s8 value08;
-    s32 value0C;
-    s32 value10;
-    s16 value14;
-    u8 value16;
-    u8 value17;
-    u8 value18;
-    u8 value19;
-    u8 value1A;
-    u8 value1B;
-    s32 value1C;
-    s32 value20;
-} Record800D0828A;
-
-typedef struct Record800D0828B {
-    s32 value00;
-    s32 value04;
-    s32 value08;
-    s32 value0C;
-} Record800D0828B;
-
-typedef struct Record800D0828C {
-    s32 words[17];
-} Record800D0828C;
-
 s32 gameStageRequestInit(s8 arg0, s32 arg1, s32 arg2, s16 arg3, u8 arg4, s32 *arg5) {
-    Record800D0828C *var_t3;
+    SavedPreset *var_t3;
 
-    var_t3 = (Record800D0828C *)arg5;
-    ((Record800D0828A *)D_80134E78)->value08 = arg0;
-    ((Record800D0828A *)D_80134E78)->value16 = (u8) D_80134E64;
-    ((Record800D0828A *)D_80134E78)->value0C = arg1;
-    ((Record800D0828A *)D_80134E78)->value10 = arg2;
-    ((Record800D0828A *)D_80134E78)->value14 = arg3;
-    ((Record800D0828A *)D_80134E78)->value17 = (u8) D_80134E65;
-    ((Record800D0828A *)D_80134E78)->value1C = (s32) D_80125790;
-    ((Record800D0828A *)D_80134E78)->value20 = (s32) D_80125794;
-    ((Record800D0828A *)D_80134E78)->value18 = (u8) D_80134E66;
-    ((Record800D0828A *)D_80134E78)->value1A = (u8) D_80134E67;
-    ((Record800D0828A *)D_80134E78)->value1B = (u8) D_80134E69;
-    ((Record800D0828A *)D_80134E78)->value19 = arg4;
+    var_t3 = (SavedPreset *)arg5;
+    ((SavedSettings *)D_80134E78)->value08 = arg0;
+    ((SavedSettings *)D_80134E78)->value16 = (u8) D_80134E64;
+    ((SavedSettings *)D_80134E78)->value0C = arg1;
+    ((SavedSettings *)D_80134E78)->value10 = arg2;
+    ((SavedSettings *)D_80134E78)->value14 = arg3;
+    ((SavedSettings *)D_80134E78)->value17 = (u8) D_80134E65;
+    ((SavedSettings *)D_80134E78)->value1C = (s32) D_80125790;
+    ((SavedSettings *)D_80134E78)->value20 = (s32) D_80125794;
+    ((SavedSettings *)D_80134E78)->value18 = (u8) D_80134E66;
+    ((SavedSettings *)D_80134E78)->value1A = (u8) D_80134E67;
+    ((SavedSettings *)D_80134E78)->value1B = (u8) D_80134E69;
+    ((SavedSettings *)D_80134E78)->value19 = arg4;
     ((SavedSettings *)D_80134E78)->preset = *(SavedPreset *)var_t3;
     if (controllerPakFindSaveEntry() != 0) {
         cartWaitCommandDone();

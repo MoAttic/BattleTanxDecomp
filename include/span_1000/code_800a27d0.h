@@ -14,17 +14,7 @@ struct A {
     char pad2[4];
     float b8;
 };
-struct Unknown800A42BC {
-    int unk_000[4];
-    int value;
-};
-
 s32 effectSpawnKind14Station();
-
-struct Unknown800A4D1C {
-    int unk_000[130];
-    int countdown;
-};
 
 void cameraSetEyeOffsetBlended(AttachedCamera *camera, Vec3f *offset);
 

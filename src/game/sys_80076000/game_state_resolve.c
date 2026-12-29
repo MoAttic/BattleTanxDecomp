@@ -76,7 +76,7 @@ void flag80125780Set(void) {
 #include "game/sys_80076000.h"
 #include "span_1000/code_8007a470.h"
 s32 gameStateModeIs3To6(void) {
-    u32 mode = D_801B4ABC->unk0;
+    u32 mode = D_801B4ABC->mode;
 
     if (mode < 7) {
         if (mode >= 3) {
@@ -89,7 +89,7 @@ s32 gameStateModeIs3To6(void) {
 #include "span_1000/code_800a51e8.h"
 s32 gameStateModeIs3To7(void)
 {
-    u32 mode = D_801B4ABC->unk0;
+    u32 mode = D_801B4ABC->mode;
     if (mode < 8) {
         if (mode >= 3) {
             return 1;
@@ -103,7 +103,7 @@ s32 gameStateModeIs3To7(void)
 #include "game/sys_80076000.h"
 
 s32 gameStateModeIsInGroup(void) {
-    switch (D_801B4ABC->unk0) {
+    switch (D_801B4ABC->mode) {
         case 0:
         case 3:
         case 4:
@@ -143,7 +143,7 @@ u32 audioStringLength(s8 *);
 s32 debugDumpTeamSettings(s32 arg1) {
     char sp10[256];
     PlayerRecord *temp_s2;
-    S *temp_s4;
+    StageRecord *temp_s4;
     s16 temp_a3;
     s16 temp_a3_2;
     s32 var_s0;
@@ -162,7 +162,7 @@ s32 debugDumpTeamSettings(s32 arg1) {
     }
     var_v0 = 0;
     if (var_s1 > 0) {
-        formatString(sp10, &D_800711DC, levelGetName((u32) temp_s4->unk4));
+        formatString(sp10, &D_800711DC, levelGetName((u32) temp_s4->id));
         cartWriteViaCommand(var_s1, (u32) sp10, audioStringLength(sp10));
         if ((D_80134E58 == 1) && (D_80134E5C == 0)) {
             var_a1 = &D_800711E8;
@@ -231,7 +231,7 @@ loop_12:
 
 void gameStageUpdatePlayerResults(void) {
     PlayerRecord *temp_v0_2;
-    S *temp_s3;
+    StageRecord *temp_s3;
     f32 temp_f20;
     f32 temp_f22;
     f32 temp_f2;
@@ -405,7 +405,7 @@ loop_74:
             var_s4 += 1;
         } while ((var_s4 & 0xFFFF) < (*(s32 *)((u8 *)(temp_s3) + 0x1D0)));
     }
-    musicSelectForScreen((u32) D_801B4ABC->unk4);
+    musicSelectForScreen((u32) D_801B4ABC->id);
 }
 
 #else

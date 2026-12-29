@@ -29,9 +29,9 @@ void playerOrderShuffle(void)
 #include "shared/bt_span_1000_code_800f29f0.h"
 
 void playerInitCameraView(void *arg0, void *arg1) {
-    S *sp24;
+    StageRecord *sp24;
     GameSettings *temp_s0;
-    S *temp_v0;
+    StageRecord *temp_v0;
     Vec3f *(*var_v1_3)[3];
     f32 var_f0;
     f32 var_f20;
@@ -229,7 +229,7 @@ void playerInitCameraView(void *arg0, void *arg1) {
             } while ((var_s2_4 & 0xFFFF) < (*(s32 *)((u8 *)(arg1) + 0x18)));
         }
     } else {
-        temp_v1_3 = gameGetCurrentState()->unk0;
+        temp_v1_3 = gameGetCurrentState()->mode;
         if ((temp_v1_3 < 7U) && (temp_v1_3 >= 3U)) {
             var_s5 = 0;
             if ((*(u8 *)((u8 *)(arg1) + 0x11)) == 0) {
@@ -283,7 +283,7 @@ void playerInitCameraView(void *arg0, void *arg1) {
                         var_v0_4 = temp_a1 == var_s5;
                     }
                     (*(u8 *)((u8 *)(&D_801260F8) + 0x16)) = var_v0_4;
-                    if (((*(u8 *)((u8 *)(arg1) + 0x11)) != 0) || (gameGetCurrentState()->unk0 == 7U)) {
+                    if (((*(u8 *)((u8 *)(arg1) + 0x11)) != 0) || (gameGetCurrentState()->mode == 7U)) {
                         D_80126114 = 0x40;
                     } else {
                         D_80126114 = 0;
@@ -313,7 +313,7 @@ void playerInitCameraView(void *arg0, void *arg1) {
             if (*temp_v0_2 != 0) {
                 do {
                     temp_v1_7 = var_s2_7 & 0xFFFF;
-                    if (gameGetCurrentState()->unk0 == 7U) {
+                    if (gameGetCurrentState()->mode == 7U) {
                         var_a0 = var_s2_7 & 0xFFFF;
                     } else {
                         switch (temp_v1_7) {
@@ -348,7 +348,7 @@ void playerInitCameraView(void *arg0, void *arg1) {
                             var_v0_6 = (var_s2_7 & 0xFFFF) == 0;
                         }
                         (*(u8 *)((u8 *)(&D_801260F8) + 0x16)) = var_v0_6;
-                        if (((*(u8 *)((u8 *)(arg1) + 0x11)) != 0) || (gameGetCurrentState()->unk0 == 7U)) {
+                        if (((*(u8 *)((u8 *)(arg1) + 0x11)) != 0) || (gameGetCurrentState()->mode == 7U)) {
                             D_80126114 = 0x40;
                             var_v0_7 = var_s2_7 & 0xFFFF;
                         } else {
@@ -541,7 +541,7 @@ s32 playerUpdateCameraControl(s16 *arg0) {
             }
         } else if (var_s0 != 0) {
             player->respawnTick = (s32) (D_801B4AA8 + player->respawnDelay);
-            if ((gameGetCurrentState()->unk0 == 0U) && (player->reserves <= 0)) {
+            if ((gameGetCurrentState()->mode == 0U) && (player->reserves <= 0)) {
                 temp_f2 = ((*(f32 *)((u8 *)(arg0) + 0x318)) / D_80072DD0) * D_auto_80072DD8;
                 temp_v0 = player->respawnDelay + (s32) (((*(f32 *)((u8 *)(arg0) + 0x318)) / D_80072DD0) * D_auto_80072DD4);
                 player->respawnDelay = temp_v0;
@@ -558,7 +558,7 @@ s32 playerUpdateCameraControl(s16 *arg0) {
                 }
             }
             if (((D_8012578C == 1) | (D_8012578C == 5)) != 0) {
-                if (((*(s32 *)((u8 *)(var_s2) + 8)) & player->controlFlags[4]) && (gameGetCurrentState()->unk0 != 2U)) {
+                if (((*(s32 *)((u8 *)(var_s2) + 8)) & player->controlFlags[4]) && (gameGetCurrentState()->mode != 2U)) {
                     unitResolveTargetRoute(arg0);
                 }
                 if ((*(s32 *)((u8 *)(var_s2) + 8)) & player->controlFlags[3]) {

@@ -514,14 +514,6 @@ extern s32 D_80073C8C;
 extern s32 D_801499F0;
 
 extern s8 D_800731B0;
-typedef struct Obj80137A3C {
-    u8 unk_0[0x12];
-    u16 unk12;
-    u8 unk_14[0x4];
-    s32 unk18;
-    s32 unk1C;
-    s32 unk20;
-} Obj80137A3C;
 
 void unitAwardKill(struct CombatUnit *unit);
 
@@ -1089,7 +1081,7 @@ extern s32 depthSamplesClipRectTest(s32 x0, s32 z0, s32 x1, s32 z1, s32 mode, s3
 
 extern s32 D_80125710;
 
-extern S *gameGetCurrentState(void);
+extern StageRecord *gameGetCurrentState(void);
 extern s16 D_80125A30[];
 
 extern u32 D_803282A8[][17];

@@ -348,61 +348,61 @@ INCLUDE_ASM("span_1000", spatialSegmentRectIntersect);
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"
 
-void rectGetSortedCorners(Unknown8010B740Part1 *rect, Unknown8010B740 *out) {
-    Unknown8010B740 corners[4];
+void rectGetSortedCorners(QueryBox *rect, PointZX *out) {
+    PointZX corners[4];
     f32 s;
     f32 c;
     s32 first;
     s32 i;
 
-    s = -angleSin(rect->value10);
-    c = angleCos(rect->value10);
-    corners[0].value04 = c * rect->value06 - s * rect->value0A + rect->value02;
-    corners[0].value00 = s * rect->value06 + c * rect->value0A + rect->value04;
-    corners[1].value04 = c * rect->value06 - s * rect->value0C + rect->value02;
-    corners[1].value00 = s * rect->value06 + c * rect->value0C + rect->value04;
-    corners[2].value04 = c * rect->value08 - s * rect->value0C + rect->value02;
-    corners[2].value00 = s * rect->value08 + c * rect->value0C + rect->value04;
-    corners[3].value04 = c * rect->value08 - s * rect->value0A + rect->value02;
-    corners[3].value00 = s * rect->value08 + c * rect->value0A + rect->value04;
+    s = -angleSin((u16)rect->heading);
+    c = angleCos((u16)rect->heading);
+    corners[0].x = c * rect->minX - s * rect->minZ + rect->x;
+    corners[0].z = s * rect->minX + c * rect->minZ + rect->z;
+    corners[1].x = c * rect->minX - s * rect->maxZ + rect->x;
+    corners[1].z = s * rect->minX + c * rect->maxZ + rect->z;
+    corners[2].x = c * rect->maxX - s * rect->maxZ + rect->x;
+    corners[2].z = s * rect->maxX + c * rect->maxZ + rect->z;
+    corners[3].x = c * rect->maxX - s * rect->minZ + rect->x;
+    corners[3].z = s * rect->maxX + c * rect->minZ + rect->z;
     first = 0;
     for (i = 1; i < 4; i++) {
-        if (corners[i].value04 < corners[first].value04) {
+        if (corners[i].x < corners[first].x) {
             first = i;
         }
     }
     for (i = 0; i < 4; i++) {
-        out[i].value04 = corners[(i + first) & 3].value04;
-        out[i].value00 = corners[(i + first) & 3].value00;
+        out[i].x = corners[(i + first) & 3].x;
+        out[i].z = corners[(i + first) & 3].z;
     }
 }
 #ifdef NON_MATCHING
 
 u8 spatialRayCastRectSweep(QueryBox *body, f32 *delta, QueryBox *other, s32 arg3, s32 arg4) {
-    Unknown8010B740Part1 rect;
-    Unknown8010B740 corners[4];
+    QueryBox rect;
+    PointZX corners[4];
     f64 bounds[4];
     f32 local[2], normal[2];
     f32 *out = (f32 *)arg4;
     f32 x, z, c, s;
 
-    bounds[0] = other->values[3];
-    bounds[1] = other->values[4];
-    bounds[2] = other->values[6];
-    bounds[3] = other->values[5];
-    x = body->values[1] - other->values[1];
-    z = body->values[2] - other->values[2];
-    c = angleCos((u16)other->values[8]);
-    s = angleSin((u16)other->values[8]);
-    rect.value02 = c * x - s * z;
-    rect.value04 = s * x + c * z;
-    rect.value10 = body->values[8] - other->values[8];
-    rect.value06 = body->values[3];
-    rect.value08 = body->values[4];
-    rect.value0A = body->values[5];
-    rect.value0C = body->values[6];
-    s = angleSin((u16)other->values[8]);
-    c = angleCos((u16)other->values[8]);
+    bounds[0] = other->minX;
+    bounds[1] = other->maxX;
+    bounds[2] = other->maxZ;
+    bounds[3] = other->minZ;
+    x = body->x - other->x;
+    z = body->z - other->z;
+    c = angleCos((u16)other->heading);
+    s = angleSin((u16)other->heading);
+    rect.x = c * x - s * z;
+    rect.z = s * x + c * z;
+    rect.heading = body->heading - other->heading;
+    rect.minX = body->minX;
+    rect.maxX = body->maxX;
+    rect.minZ = body->minZ;
+    rect.maxZ = body->maxZ;
+    s = angleSin((u16)other->heading);
+    c = angleCos((u16)other->heading);
     local[1] = c * delta[1] - s * delta[0];
     local[0] = s * delta[1] + c * delta[0];
     rectGetSortedCorners(&rect, corners);

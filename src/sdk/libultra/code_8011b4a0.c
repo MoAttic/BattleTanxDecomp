@@ -26,39 +26,22 @@ f32 floatPowInt(s32 arg0) {
     return result;
 }
 
-typedef struct Record8011B4F0A {
-    u8 reserved00[0x8];
-    void *value08;
-} Record8011B4F0A;
-
-typedef struct Record8011B4F0B {
-    void *value00;
-    u8 reserved04[0x4];
-    s32 value08;
-    s16 value0C;
-} Record8011B4F0B;
-
-typedef struct Record8011B4F0C {
-    u8 reserved00[0x8];
-    s32 value08;
-} Record8011B4F0C;
-
 void eventListRemoveMatching(void *arg0, s16 arg1) {
-    Record8011B4F0A *arg0Record = arg0;
+    AlEventQueue *arg0Record = arg0;
     u8 reserved[12];
     s32 mask;
     u8 tail[4];
-    Record8011B4F0C *next;
-    Record8011B4F0B *event;
+    AlEventListItem *next;
+    AlEventListItem *event;
 
     mask = osSetIntMask(1);
-    event = arg0Record->value08;
+    event = arg0Record->allocList.next;
     if (event != NULL) {
         do {
-            next = event->value00;
-            if (arg1 == event->value0C) {
+            next = event->node.next;
+            if (arg1 == event->evt.type) {
                 if (next != NULL) {
-                    next->value08 = (s32) (next->value08 + event->value08);
+                    next->delta = (s32) (next->delta + event->delta);
                 }
                 audioUnlinkNode(event);
                 audioLinkNode(event, arg0);

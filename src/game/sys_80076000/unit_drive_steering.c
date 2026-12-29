@@ -461,15 +461,6 @@ void selectionSetPoint(TargetSelection *selection, s32 unused, f32 x, f32 z) {
     selection->mode = 9;
 }
 
-typedef struct FollowSelection {
-    s32 mode;
-    f32 *target;
-    PointZX point;
-    u8 index;
-    u8 status;
-    CombatUnit *source;
-} FollowSelection;
-
 typedef struct FollowView {
     s32 state;
     void *target;
@@ -643,16 +634,11 @@ INCLUDE_ASM("span_1000", followSelectionInit);
 INCLUDE_ASM("span_1000", aiFindNearestPlayerUnit);
 #endif
 
-typedef struct Record800E3980C {
-    u8 reserved00[0x4];
-    void *value04;
-} Record800E3980C;
-
 s32 unitSelectionInit(void *arg0, s16 arg1, u16 arg2, s32 arg3) {
     TargetSelection *arg0Record = arg0;
     void *temp_s1;
     CombatUnit *temp_v0;
-    Record800E3980C *var_v0;
+    EffectHeader *var_v0;
 
     temp_s1 = arg0 + 8;
     arg0Record->unit = NULL;
@@ -673,7 +659,7 @@ s32 unitSelectionInit(void *arg0, s16 arg1, u16 arg2, s32 arg3) {
     var_v0 = aiFindNearestPlayerUnit(arg2 & 0xFFFF, temp_s1, arg3);
     if (var_v0 != NULL) {
         arg0Record->unit = var_v0;
-        var_v0 = var_v0->value04;
+        var_v0 = var_v0->serial;
         arg0Record->link = var_v0;
     }
     return (s32) var_v0;

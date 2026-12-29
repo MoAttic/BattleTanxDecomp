@@ -153,47 +153,17 @@ CombatUnit *squadFindActiveUnit(PlayerRecord *squad) {
 
 #include "game/mapped_calls.h"
 
-typedef struct Record800A4610A {
-    u8 reserved00[0x20];
-    s16 value20;
-    u8 reserved22[0x184];
-    u8 value1A6;
-    u8 reserved1A7[0x5D];
-    u8 value204;
-} Record800A4610A;
-
-typedef struct Record800A4610B {
-    u8 reserved00[0x1];
-    u8 value01;
-    u8 reserved02[0x1];
-    s8 value03;
-    u8 reserved04[0x10];
-    s32 value14;
-    u8 reserved18[0x3E4];
-    f32 value3FC;
-    f32 value400;
-    u8 reserved404[0x100];
-    s32 value504;
-} Record800A4610B;
-
-typedef struct Record800A4610C {
-    u8 reserved00[0x3];
-    s8 value03;
-    u8 reserved04[0x10];
-    u16 value14;
-} Record800A4610C;
-
 s32 unitRouteSelectNextA(s16 *arg0) {
     s16 *p;
     s16 *slot;
     s32 i;
     s32 cur;
-    Record800A4610B *next;
-    Record800A4610C *prev;
+    CombatUnit *next;
+    CombatUnit *prev;
 
     cur = -1;
     for (i = 0; i < 5; i++) {
-        if (arg0[i] == ((Record800A4610A *)arg0)->value20) {
+        if (arg0[i] == ((PlayerRecord *)arg0)->selectedUnit) {
             cur = i;
         }
     }
@@ -201,23 +171,23 @@ s32 unitRouteSelectNextA(s16 *arg0) {
         for (i = 1; i < 5; i++) {
             slot = (s16 *)(((cur + i) % 5) * 2 + (s32)arg0);
             next = unitGetRecord(*slot);
-            if (next->value01 != 0 && (next->value14 & 0x09000000) == 0x08000000) {
-                prev = unitGetRecord(((Record800A4610A *)arg0)->value20);
-                prev->value03 = 0;
-                prev->value14 = (u16)(prev->value14 | 8);
+            if (next->visible != 0 && (*(u32 *)&next->flags & 0x09000000) == 0x08000000) {
+                prev = unitGetRecord(((PlayerRecord *)arg0)->selectedUnit);
+                prev->primary = 0;
+                prev->flags = (u16)(prev->flags | 8);
                 unitStopSounds(prev);
-                next->value03 = 1;
-                ((Record800A4610C *)next)->value14 = ((Record800A4610C *)next)->value14 & 0x7FFF;
-                ((Record800A4610A *)arg0)->value20 = (s16)(u16)*slot;
-                if (((Record800A4610A *)arg0)->value1A6 == 0) {
+                next->primary = 1;
+                ((CombatUnit *)next)->flags = ((CombatUnit *)next)->flags & 0x7FFF;
+                ((PlayerRecord *)arg0)->selectedUnit = (s16)(u16)*slot;
+                if (((PlayerRecord *)arg0)->isAi == 0) {
                     if (D_80135834 != 0) {
                         unitSetModeFromVisibility(prev, 1);
                         unitSetModeFromVisibility(next, 0);
                     }
-                    if ((((Record800A4610A *)arg0)->value204 == 0) && !(((Record800A4610C *)next)->value14 & 4)) {
-                        next->value3FC = (f32)next->value400;
+                    if ((((PlayerRecord *)arg0)->locked == 0) && !(((CombatUnit *)next)->flags & 4)) {
+                        next->turretHeading = (f32)next->hullHeading;
                     }
-                    cameraAttachEffect(arg0, next->value504);
+                    cameraAttachEffect(arg0, next->effect);
                 }
                 return 0;
             }

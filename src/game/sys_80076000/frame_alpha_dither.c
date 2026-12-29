@@ -29,38 +29,28 @@ void colorLerpRgba(void *arg0, void *arg1, void *arg2, f32 fraction) {
     out[3] = a[3] + (u32)(fraction * (b[3] - a[3]));
 }
 
-typedef struct Record800AB3C4A {
-    u8 reserved00[0x4];
-    void *value04;
-} Record800AB3C4A;
-
-typedef struct Record800AB3C4B {
-    s32 value00;
-    s32 value04;
-} Record800AB3C4B;
-
 void gfxDrawRectPrimColor(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7) {
     void *temp_a0;
     void *temp_a0_2;
     void *temp_a0_3;
     void *temp_a0_4;
-    Record800AB3C4A *temp_v0;
+    FrameState *temp_v0;
 
     temp_v0 = frameGetState();
-    temp_a0 = temp_v0->value04;
-    temp_v0->value04 = (void *) (temp_a0 + 8);
-    ((Record800AB3C4B *)temp_a0)->value00 = 0xFA000101;
-    ((Record800AB3C4B *)temp_a0)->value04 = (s32) (arg7 | ((arg4 << 0x18) | (arg5 << 0x10) | (arg6 << 8)));
-    temp_a0_2 = temp_v0->value04;
-    temp_v0->value04 = (void *) (temp_a0_2 + 8);
-    ((Record800AB3C4B *)temp_a0_2)->value00 = (s32) (0xE4000000 | ((((arg0 + arg2) * 4) & 0xFFF) << 0xC) | (((arg1 + arg3) * 4) & 0xFFF));
-    ((Record800AB3C4B *)temp_a0_2)->value04 = (s32) ((((arg0 * 4) & 0xFFF) << 0xC) | ((arg1 * 4) & 0xFFF));
-    temp_a0_3 = temp_v0->value04;
-    temp_v0->value04 = (void *) (temp_a0_3 + 8);
-    ((Record800AB3C4B *)temp_a0_3)->value00 = 0xB4000000;
-    ((Record800AB3C4B *)temp_a0_3)->value04 = 0;
-    temp_a0_4 = temp_v0->value04;
-    temp_v0->value04 = (void *) (temp_a0_4 + 8);
-    ((Record800AB3C4B *)temp_a0_4)->value00 = 0xB3000000;
-    ((Record800AB3C4B *)temp_a0_4)->value04 = 0x04000400;
+    temp_a0 = temp_v0->overlay;
+    temp_v0->overlay = (void *) (temp_a0 + 8);
+    ((Gfx *)temp_a0)->words.w0 = 0xFA000101;
+    ((Gfx *)temp_a0)->words.w1 = (s32) (arg7 | ((arg4 << 0x18) | (arg5 << 0x10) | (arg6 << 8)));
+    temp_a0_2 = temp_v0->overlay;
+    temp_v0->overlay = (void *) (temp_a0_2 + 8);
+    ((Gfx *)temp_a0_2)->words.w0 = (s32) (0xE4000000 | ((((arg0 + arg2) * 4) & 0xFFF) << 0xC) | (((arg1 + arg3) * 4) & 0xFFF));
+    ((Gfx *)temp_a0_2)->words.w1 = (s32) ((((arg0 * 4) & 0xFFF) << 0xC) | ((arg1 * 4) & 0xFFF));
+    temp_a0_3 = temp_v0->overlay;
+    temp_v0->overlay = (void *) (temp_a0_3 + 8);
+    ((Gfx *)temp_a0_3)->words.w0 = 0xB4000000;
+    ((Gfx *)temp_a0_3)->words.w1 = 0;
+    temp_a0_4 = temp_v0->overlay;
+    temp_v0->overlay = (void *) (temp_a0_4 + 8);
+    ((Gfx *)temp_a0_4)->words.w0 = 0xB3000000;
+    ((Gfx *)temp_a0_4)->words.w1 = 0x04000400;
 }

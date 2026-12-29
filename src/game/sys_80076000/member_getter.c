@@ -3,6 +3,7 @@
 #include "game/object_calls.h"
 #include <ultra64.h>
 #include "span_1000/code_80097038.h"
+#include "shared/bt_unit.h"
 
 struct Unknown8009E39C;
 
@@ -16,7 +17,7 @@ struct Unknown8009E39C;
 
 
 
-void *memberGetter8009E39C(struct Unknown8009E39C *self) {
-    return self->member;
+void *memberGetter8009E39C(CombatUnit *self) {
+    return &self->matrix;
 }
 

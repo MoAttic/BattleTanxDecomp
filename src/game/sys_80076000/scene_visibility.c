@@ -334,17 +334,6 @@ void sceneDispatchViewZones(Scene *level)
 }
 
 #ifdef NON_MATCHING
-typedef struct Record8008463CA {
-    u8 reserved00[0x20];
-    f32 value20;
-    f32 value24;
-} Record8008463CA;
-
-typedef struct Record8008463CB {
-    f32 value00;
-    f32 value04;
-} Record8008463CB;
-
 void sceneQueueQuadForVisibleViews(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5, s32 arg6) {
     f32 temp_f0;
     f32 temp_f2;
@@ -353,7 +342,7 @@ void sceneQueueQuadForVisibleViews(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 a
     s32 var_s0;
     s32 var_s1;
     s32 var_v0;
-    Record8008463CA *temp_a2;
+    SceneView *temp_a2;
     void *var_v1;
 
     temp_v0 = gameModeGet();
@@ -365,8 +354,8 @@ void sceneQueueQuadForVisibleViews(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 a
             temp_a2 = arg0 + var_s1;
             var_v1 = arg5;
 loop_3:
-            temp_f2 = temp_a2->value24 - ((Record8008463CB *)var_v1)->value04;
-            temp_f0 = temp_a2->value20 - ((Record8008463CB *)var_v1)->value00;
+            temp_f2 = temp_a2->x - ((PointZX *)var_v1)->x;
+            temp_f0 = temp_a2->z - ((PointZX *)var_v1)->z;
             var_v0 = 0;
             if (((temp_f2 * temp_f2) + (temp_f0 * temp_f0)) < (f32) D_801C9174) {
                 var_v0 = 1;

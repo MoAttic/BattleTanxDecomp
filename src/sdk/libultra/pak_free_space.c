@@ -1,7 +1,7 @@
 #include "sdk/controller_io.h"
 #include "shared/bt_records.h"
 
-s32 pakCountFreePages(Unknown800A979CPart1 *storage, s32 *freeBytes) {
+s32 pakCountFreePages(OSPfs *storage, s32 *freeBytes) {
     s32 i, pages = 0;
     u16 inode[128];
     s32 result = 0;

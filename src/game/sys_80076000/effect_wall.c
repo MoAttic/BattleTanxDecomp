@@ -60,11 +60,11 @@ void effectWallSyncBox(EffectKind17 *effect, void *sender, s32 *index)
 {
     QueryBox box;
     box = D_803B8254[*index].box;
-    effect->x = box.values[1];
-    effect->z = box.values[2];
-    spatialSampleMotionAt(effect->record, box.values[1], box.values[2], box.values[8]);
-    spatialRecordSetBounds(&D_803B8254[effect->record], box.values[3] * D_80074E00, box.values[4] * D_80074E00,
-        box.values[5] * D_80074E00, box.values[6] * D_80074E00);
+    effect->x = box.x;
+    effect->z = box.z;
+    spatialSampleMotionAt(effect->record, box.x, box.z, box.heading);
+    spatialRecordSetBounds(&D_803B8254[effect->record], box.minX * D_80074E00, box.maxX * D_80074E00,
+        box.minZ * D_80074E00, box.maxZ * D_80074E00);
 }
 
 typedef struct WallHit {
@@ -134,11 +134,11 @@ void effectWallHandleEvent(EffectKind17 *effect, void *sender, u32 event, s32 *i
         break;
     case 5:
     box = D_803B8254[*index].box;
-    effect->x = box.values[1];
-    effect->z = box.values[2];
-    spatialSampleMotionAt(effect->record, box.values[1], box.values[2], box.values[8]);
-    spatialRecordSetBounds(&D_803B8254[effect->record], box.values[3] * D_80074E04, box.values[4] * D_80074E04,
-        box.values[5] * D_80074E04, box.values[6] * D_80074E04);
+    effect->x = box.x;
+    effect->z = box.z;
+    spatialSampleMotionAt(effect->record, box.x, box.z, box.heading);
+    spatialRecordSetBounds(&D_803B8254[effect->record], box.minX * D_80074E04, box.maxX * D_80074E04,
+        box.minZ * D_80074E04, box.maxZ * D_80074E04);
         break;
     case 4:
         effect->strength = 0;
@@ -286,26 +286,11 @@ INCLUDE_ASM("span_1000", effectKind18Draw);
 #endif
 INCLUDE_ASM("span_1000", func_800F29EC);
 
-typedef struct Record800F29F0A {
-    u8 reserved00[0xC];
-    f32 value0C;
-    f32 value10;
-    f32 value14;
-    f32 value18;
-    f32 value1C;
-    f32 value20;
-    s16 value24;
-    s16 value26;
-    s8 value28;
-    s32 value2C;
-    s32 value30;
-} Record800F29F0A;
-
 s32 effectSpawnKind0E(f32 *origin, u16 heading, u8 player, s32 owner) {
     f32 velocity;
     f32 speed;
     u32 angle;
-    Record800F29F0A *effect;
+    EffectKind0E *effect;
 
     effect = effectAllocate(1U, 0xE, 0x34);
     angle = heading & 0xFFFF;
@@ -313,18 +298,18 @@ s32 effectSpawnKind0E(f32 *origin, u16 heading, u8 player, s32 owner) {
         return -1;
     }
     speed = D_80074E70;
-    effect->value28 = player;
+    effect->player = player;
     velocity = angleSin(angle) * speed;
-    effect->value1C = (f32) D_auto_80074E74;
-    effect->value18 = velocity;
-    effect->value20 = (f32) (angleCos(angle) * speed);
-    effect->value0C = origin[0];
-    effect->value10 = origin[1];
-    effect->value14 = origin[2];
-    effect->value24 = 0xC8;
-    effect->value26 = 0;
-    effect->value2C = owner;
-    effect->value30 = -1;
+    effect->velocity[1] = (f32) D_auto_80074E74;
+    effect->velocity[0] = velocity;
+    effect->velocity[2] = (f32) (angleCos(angle) * speed);
+    effect->pos[0] = origin[0];
+    effect->pos[1] = origin[1];
+    effect->pos[2] = origin[2];
+    effect->timer = 0xC8;
+    effect->angle = 0;
+    effect->ignore = owner;
+    effect->sound = -1;
     soundPlayEffectSlot(0x14, 0);
     return 0;
 }
@@ -332,18 +317,10 @@ s32 effectSpawnKind0E(f32 *origin, u16 heading, u8 player, s32 owner) {
 #ifdef NON_MATCHING
 #include "shared/bt_span_1000_code_8008b1f0.h"
 
-typedef struct BouncingEffect {
-    u8 prefix[12];
-    f32 pos[3], velocity[3];
-    u16 timer, angle;
-    u8 id;
-    s32 ignore, sound;
-} BouncingEffect;
-
 s32 soundStopSlot(s32);
 #include "game/world_data.h"
 
-void effectKind0EUpdate(BouncingEffect *effect, s32 *state) {
+void effectKind0EUpdate(EffectKind0E *effect, s32 *state) {
     struct {
         s32 owner;
         f32 position[3], normal[2];
@@ -356,7 +333,7 @@ void effectKind0EUpdate(BouncingEffect *effect, s32 *state) {
         effect->sound = soundPlayEffectSlot(20, 0);
     }
     if (!effect->timer) {
-        value802C13F0Set(effect->id);
+        value802C13F0Set(effect->player);
         soundStopSlot(effect->sound);
         effectSpawnKind26((Vec3f *)pos, 8);
         soundPlayEffectSlot(11, 0);

@@ -7,9 +7,7 @@
 
 struct L;
 
-struct B;
-struct Elem;
-struct Shape_func_8011A134;
+struct ALVoiceState_s;
 
 
 
@@ -35,10 +33,10 @@ struct Shape_func_8011A134;
 
 
 
-unsigned char voiceLevelClamped(struct Shape_func_8011A134 *a, struct B *b) {
+unsigned char voiceLevelClamped(struct ALVoiceState_s *a, ALSeqPlayer *b) {
     int v;
 
-    v = b->unk60[a->unk31].unk7 + a->unk20->c;
+    v = b->chanState[a->channel].pan + a->sound->samplePan;
     v -= 0x40;
     if (v <= 0) {
         v = 0;

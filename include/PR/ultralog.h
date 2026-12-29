@@ -30,7 +30,7 @@
 #define __log__
 
 #ifdef _LANGUAGE_C_PLUS_PLUS
-extern "C" {
+extern "ALSound_s" {
 #endif
 
 #include <PR/ultratypes.h>

@@ -114,8 +114,8 @@ s32 unitHandleKilled(CombatUnit *unit, u32 attacker, s32 spawn) {
                 break;
             case 0:
                 count = 1;
-                if (gameGetCurrentState()->unk0 == 7) {
-                    count += (gameGetCurrentState()->value208 - 5) / 3;
+                if (gameGetCurrentState()->mode == 7) {
+                    count += (gameGetCurrentState()->level - 5) / 3;
                 }
                 playerAddScoreById(attacker, count * 1000);
                 break;
@@ -139,7 +139,7 @@ s32 unitHandleKilled(CombatUnit *unit, u32 attacker, s32 spawn) {
         }
     }
     player->count--;
-    if ((gameGetCurrentState()->unk0 == 5 || gameGetCurrentState()->unk0 == 7) && unit->player) {
+    if ((gameGetCurrentState()->mode == 5 || gameGetCurrentState()->mode == 7) && unit->player) {
         count = playerSumValues22And208();
         if (count > 0) {
             formatString(text, count == 1 ? D_800721E0 : D_800721F8, count);
@@ -2550,20 +2550,12 @@ INCLUDE_ASM("span_1000", unitHeadingDeltaWrapped);
 INCLUDE_ASM("span_1000", unitUpdateDriveDemo);
 #endif
 
-typedef struct Record8009D4B4A {
-    u8 reserved00[0x94];
-    s32 value94;
-    u8 reserved98[0x3B4];
-    s32 value44C;
-    s32 value450;
-} Record8009D4B4A;
-
 void playerRecordSyncValue450(void *arg0) {
-    Record8009D4B4A *arg0Record = arg0;
-    if (arg0Record->value450 != D_801B4AA0) {
-        arg0Record->value94 = 0;
-        arg0Record->value44C = 0;
-        arg0Record->value450 = (s32) D_801B4AA0;
+    CombatUnit *arg0Record = arg0;
+    if (arg0Record->matrixTick != D_801B4AA0) {
+        arg0Record->matrix.fixed = 0;
+        arg0Record->savedMatrix.fixed = 0;
+        arg0Record->matrixTick = (s32) D_801B4AA0;
     }
 }
 

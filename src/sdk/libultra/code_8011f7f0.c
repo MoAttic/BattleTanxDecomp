@@ -4,7 +4,6 @@
 #include <ultra64.h>
 #include "game/sys_8011c210.h"
 
-struct CallbackRecord;
 
 
 
@@ -15,12 +14,12 @@ struct CallbackRecord;
  */
 
 
-void callbackRecordSetup(struct CallbackRecord *arg0, int (*arg1)(), int (*arg2)(), int arg3) {
-    arg0->unk0 = 0;
-    arg0->unk4 = arg1;
-    arg0->unk8 = arg2;
-    arg0->unkC = 0;
-    arg0->unkE = 0;
-    arg0->unk10 = arg3;
+void callbackRecordSetup(AudioFilter *arg0, int (*arg1)(), int (*arg2)(), int arg3) {
+    arg0->input = 0;
+    arg0->pull = arg1;
+    arg0->setParameter = arg2;
+    arg0->inputOffset = 0;
+    arg0->outputOffset = 0;
+    arg0->type = arg3;
 }
 

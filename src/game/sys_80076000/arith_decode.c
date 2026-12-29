@@ -198,7 +198,7 @@ INCLUDE_ASM("span_1000", func_800F5954);
 
 
 void gameLoadStageAssets(void) {
-    S *settings = gameGetCurrentState();
+    StageRecord *settings = gameGetCurrentState();
     u8 *start, *end;
     u32 size;
     s32 index;
@@ -206,11 +206,11 @@ void gameLoadStageAssets(void) {
 
     D_auto_8037FD78 = 0;
     D_auto_8037A170 = 128;
-    D_auto_8037A160 = settings->unk4;
+    D_auto_8037A160 = settings->id;
     demoCameraInit();
     if (gameStateModeIs3To6()) {
-        D_auto_8037A168 = D_auto_801427C8[settings->unk8];
-        D_auto_8037A16C = D_auto_80142894[settings->unk8];
+        D_auto_8037A168 = D_auto_801427C8[settings->stage];
+        D_auto_8037A16C = D_auto_80142894[settings->stage];
     }
     size = D_B0319B30 - D_auto_B0316C60;
     if (size > 0x3000) {
@@ -394,7 +394,7 @@ s32 hudDrawAll(void) {
         goto block_63;
     }
     if ((D_8012578C == 3) && ((u32) D_auto_801B4AD0 < 0x11U)) {
-        if (gameGetCurrentState()->unk0 == 7U) {
+        if (gameGetCurrentState()->mode == 7U) {
             D_8012578C = 4;
         } else {
             gfxSetTextRenderState((Gfx **) &D_8037A174);
@@ -649,7 +649,7 @@ void hudDrawForPlayers1(s32 unused) {
         var_a0 = D_auto_8037A130->state == 1;
     }
     D_auto_8037A150[0] = var_a0;
-    if ((D_8012578C == 6) && (gameGetCurrentState()->unk0 == 7U) && (temp_v0->state == 2)) {
+    if ((D_8012578C == 6) && (gameGetCurrentState()->mode == 7U) && (temp_v0->state == 2)) {
         temp_s0 = 0x5A - D_auto_801B4AD4;
         menuDrawLevelCounter(temp_s0, (((*(s32 *)((u8 *)(gameGetCurrentState()) + 0x208)) - 5) / 3) + 1);
         goto block_15;
@@ -668,20 +668,20 @@ void hudDrawForPlayers1(s32 unused) {
             temp_s6 = (s16) temp_s3->value03C + 1;
             temp_s2 = temp_s3->state == 2;
             var_t0 = -1;
-            if (gameGetCurrentState()->unk4 != 0x10) {
-                var_t0 = *(s32 *)((u8 *)&D_auto_80142DEC + ((gameGetCurrentState()->unk8 + 1) * 0x220));
+            if (gameGetCurrentState()->id != 0x10) {
+                var_t0 = *(s32 *)((u8 *)&D_auto_80142DEC + ((gameGetCurrentState()->stage + 1) * 0x220));
             }
             hudDrawLevelResults(temp_s7, temp_s1, temp_fp, local.sp5C, local.sp40, temp_s0_3, temp_s6, temp_s4, temp_s5, temp_s2, var_t0, temp_s3->id);
             return;
         }
-        if (gameGetCurrentState()->unk0 == temp_s0_2) {
+        if (gameGetCurrentState()->mode == temp_s0_2) {
             if (playerGetRecord(0U)->state != 2) {
                 temp_s2_2 = 0x7D0 - D_auto_801B4AD4;
                 temp_s5_2 = D_auto_801B4AE4;
                 temp_s1_2 = D_auto_801B4AD8 + 1;
                 temp_s0_4 = (((*(s32 *)((u8 *)(gameGetCurrentState()) + 0x208)) - 5) / 3) + 1;
-                temp_s4_2 = *(s32 *)((u8 *)&D_auto_80142DEC + ((gameGetCurrentState()->unk8 + 1) * 0x220));
-                temp_s3_2 = *(s32 *)((u8 *)&D_auto_80142DF4 + ((gameGetCurrentState()->unk8 + 1) * 0x220));
+                temp_s4_2 = *(s32 *)((u8 *)&D_auto_80142DEC + ((gameGetCurrentState()->stage + 1) * 0x220));
+                temp_s3_2 = *(s32 *)((u8 *)&D_auto_80142DF4 + ((gameGetCurrentState()->stage + 1) * 0x220));
                 hudDrawBonusTally(temp_s2_2, temp_s0_4, temp_s1_2, temp_s5_2, temp_s4_2, playerGetRecord(0U)->score, temp_s3_2);
             }
         } else {
@@ -691,7 +691,7 @@ void hudDrawForPlayers1(s32 unused) {
 block_15:
         temp_v0_3 = temp_v0->state;
         if (((temp_v0_3 == 0) | (temp_v0_3 == 2)) != 0) {
-            if (gameGetCurrentState()->unk0 != 7U) {
+            if (gameGetCurrentState()->mode != 7U) {
                 temp_t4 = D_8037A174;
                 (*(s32 *)((u8 *)(temp_t4) + 0x20)) = 0xBA001301;
                 (*(void **)((u8 *)(temp_t4) + 0x3C)) = (void *)0xC00;
@@ -760,7 +760,7 @@ block_15:
                 }
             }
             hudDrawPlayerMarkers(1);
-            if ((gameGetCurrentState()->unk0 != 0U) && (gameGetCurrentState()->unk0 != 9U) && (gameGetCurrentState()->unk0 != 7U)) {
+            if ((gameGetCurrentState()->mode != 0U) && (gameGetCurrentState()->mode != 9U) && (gameGetCurrentState()->mode != 7U)) {
                 temp_v0_4 = D_8037A174;
                 (*(s32 *)((u8 *)(temp_v0_4) + 8)) = 0xBA000E02;
                 (*(s32 *)((u8 *)(temp_v0_4) + 0xC)) = 0x8000;
@@ -877,7 +877,7 @@ block_15:
                             (*(s32 *)((u8 *)(var_v1) + 0x54)) = 0;
                             (*(s32 *)((u8 *)(var_v1) + 0x5C)) = 0x0703C000;
                         } else {
-                            if (gameGetCurrentState()->unk4 == 0x10) {
+                            if (gameGetCurrentState()->id == 0x10) {
                                 if (temp_s3_3->type != 0) {
                                     var_v1 = D_8037A174;
                                     var_v1->words.w0 = 0xFD500000;
@@ -1412,7 +1412,7 @@ void hudDrawForPlayers2(s32 unused) {
             }
         }
         hudDrawPlayerMarkers(2, var_a1_2, var_a2, var_a3);
-        if ((gameGetCurrentState()->unk0 != 0U) && (gameGetCurrentState()->unk0 != 9U) && (gameGetCurrentState()->unk0 != 7U)) {
+        if ((gameGetCurrentState()->mode != 0U) && (gameGetCurrentState()->mode != 9U) && (gameGetCurrentState()->mode != 7U)) {
             if (sp77 != 0) {
                 temp_t5 = D_8037A174;
                 (*(s32 *)((u8 *)(temp_t5) + 8)) = 0xBA000E02;
@@ -2134,8 +2134,8 @@ void hudDrawForPlayers3(s32 unused) {
             } while (var_s0_3 != NULL);
         }
     }
-    if ((gameGetCurrentState()->unk0 != 0U) && (gameGetCurrentState()->unk0 != 9U)) {
-        if (gameGetCurrentState()->unk0 != 7U) {
+    if ((gameGetCurrentState()->mode != 0U) && (gameGetCurrentState()->mode != 9U)) {
+        if (gameGetCurrentState()->mode != 7U) {
             temp_t5 = D_8037A174;
             (*(s32 *)((u8 *)(temp_t5) + 8)) = 0xBA000E02;
             temp_t5[1].words.w1 = 0x8000;
@@ -3061,8 +3061,8 @@ void hudDrawForPlayers4(s32 unused) {
             } while (var_s0_4 != NULL);
         }
     }
-    if ((gameGetCurrentState()->unk0 != 0U) && (gameGetCurrentState()->unk0 != 9U)) {
-        if (gameGetCurrentState()->unk0 != 7U) {
+    if ((gameGetCurrentState()->mode != 0U) && (gameGetCurrentState()->mode != 9U)) {
+        if (gameGetCurrentState()->mode != 7U) {
             temp_t5 = D_8037A174;
             (*(s32 *)((u8 *)(temp_t5) + 8)) = 0xBA000E02;
             temp_t5[1].words.w1 = 0x8000;
@@ -4232,7 +4232,7 @@ block_6:
         gfxAppendFilledRect(&D_8037A174, local.sp6C, var_fp, D_auto_80141310, D_auto_80141314, 0x20, 0x20, 0x20, 0x80);
     }
     local.sp64 = playerGetCount();
-    if ((temp_s2 != 0) && ((temp_v1_2 = D_8037A174, D_8037A174 = temp_v1_2 + 1, temp_v1_2->words.w0 = 0xB900031D, temp_v1_2->words.w1 = 0x0F0A4000, D_8037A174 = temp_v1_2 + 2, (*(s32 *)((u8 *)(temp_v1_2) + 8)) = 0xFCFFFFFF, (*(s32 *)((u8 *)(temp_v1_2) + 0xC)) = 0xFFFCF279, temp_a0_2 = gameGetCurrentState()->unk0, (((temp_a0_2 == 0) | (temp_a0_2 == 3)) != 0)) || (((temp_a0_2 == 6) | (temp_a0_2 == 4)) != 0))) {
+    if ((temp_s2 != 0) && ((temp_v1_2 = D_8037A174, D_8037A174 = temp_v1_2 + 1, temp_v1_2->words.w0 = 0xB900031D, temp_v1_2->words.w1 = 0x0F0A4000, D_8037A174 = temp_v1_2 + 2, (*(s32 *)((u8 *)(temp_v1_2) + 8)) = 0xFCFFFFFF, (*(s32 *)((u8 *)(temp_v1_2) + 0xC)) = 0xFFFCF279, temp_a0_2 = gameGetCurrentState()->mode, (((temp_a0_2 == 0) | (temp_a0_2 == 3)) != 0)) || (((temp_a0_2 == 6) | (temp_a0_2 == 4)) != 0))) {
         var_s7 = 0;
         if (local.sp64 > 0) {
             do {
@@ -4860,7 +4860,7 @@ void hudDrawStatusPanelDetails(void) {
     void *var_a1;
 
     temp_s1 = playerGetRecord(0);
-    temp_v1 = gameGetCurrentState()->unk0;
+    temp_v1 = gameGetCurrentState()->mode;
     switch (temp_v1) {
     case 0:
     case 1:

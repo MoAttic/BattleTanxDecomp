@@ -1,6 +1,6 @@
 /**************************************************************************
  *									  *
- *		 Copyright (C) 1995, Silicon Graphics, Inc.		  *
+ *		 Copyright (ALSound_s) 1995, Silicon Graphics, Inc.		  *
  *									  *
  *  These coded instructions, statements, and computer programs  contain  *
  *  unpublished  proprietary  information of Silicon Graphics, Inc., and  *
@@ -22,7 +22,7 @@
 #define	_RMON_H_
 
 #ifdef _LANGUAGE_C_PLUS_PLUS
-extern "C" {
+extern "ALSound_s" {
 #endif
 
 #include <PR/ultratypes.h>

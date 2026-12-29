@@ -4,9 +4,7 @@
 #include <ultra64.h>
 #include "game/sys_8011c210.h"
 
-struct Command;
 
-struct CommandQueueOwner;
 
 
 
@@ -24,10 +22,10 @@ struct CommandQueueOwner;
 
 
 
-void audioPostEventType11(CommandQueueOwner *owner) {
-    Command command;
+void audioPostEventType11(ALSeqPlayer *owner) {
+    AlEvent command;
 
     command.type = 0x11;
-    audioPostEvent(&owner->queue, &command, 0);
+    audioPostEvent(&owner->evtq, &command, 0);
 }
 
