@@ -11,6 +11,9 @@ typedef struct FrameHeap {
     u32 matrices;
 } FrameHeap;
 
+extern u8 D_auto_003DA800[]; /* the depth image, by its physical address */
+extern Gfx D_auto_01000080[]; /* the commands every frame starts with, in segment 1 */
+
 typedef struct FrameSlot {
     u32 commands;
     u32 main;
@@ -18,6 +21,13 @@ typedef struct FrameSlot {
     u32 auxiliary;
     FrameHeap heap;
 } FrameSlot;
+
+/* Where the next command of each display list of a frame goes. */
+typedef struct FrameCursors {
+    Gfx *main;
+    Gfx *overlay;
+    Gfx *auxiliary;
+} FrameCursors;
 
 typedef struct FrameLists {
     SchedulerTask tasks[2];

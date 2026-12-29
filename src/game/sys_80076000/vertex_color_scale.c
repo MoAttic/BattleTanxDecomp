@@ -4,18 +4,17 @@
 #include <ultra64.h>
 
 /**
- * Scale three colour bytes by a factor and clamp each to 255.
- *
- * @behavior Multiply the bytes at offsets 0xC, 0xD and 0xE by the scale, cap each product at 255 and store the
- * results back in place.
+ * Scale the three color bytes of a vertex and hold each at 255.
+ * @param arg0 the vertex
+ * @param arg1 the scale |
  */
-void colorScaleClamped(u8 *arg0, f32 arg1) {
+inline void colorScaleClamped(u8 *arg0, f32 arg1) {
     f32 redScaled;
     f32 greenScaled;
     f32 blueScaled;
-    u32 red;
-    u32 green;
-    u32 blue;
+    u8 red;
+    u8 green;
+    u8 blue;
 
     redScaled = arg0[0xC] * arg1;
     if (redScaled > 255.0f) {
@@ -40,125 +39,40 @@ void colorScaleClamped(u8 *arg0, f32 arg1) {
     arg0[0xE] = blue;
 }
 
-INCLUDE_RODATA("span_1000", D_800716F8);
-INCLUDE_DATA("span_1000", D_800716FC);
-INCLUDE_RODATA("span_1000", D_80071700);
 #include "game/mapped_data.h"
 
-#ifdef NON_MATCHING
 #include "shared/bt_span_1000_code_800f29f0.h"
 #include "game/view_transform.h"
 
-void vertexColorsScale(s32 arg0, FrameVertex *arg1, f32 arg2) {
-    f32 temp_fv1;
-    f32 temp_fv1_2;
-    f32 temp_fv1_3;
-    s32 var_a2;
-    s32 var_v0;
-    s32 var_v1;
-    s32 var_v1_2;
-    FrameVertex *var_a1;
+/**
+ * Scale the colors of some vertices.
+ * @param count how many vertices
+ * @param vertices the vertices
+ * @param scale the scale |
+ */
+inline void vertexColorsScale(s32 count, FrameVertex *vertices, f32 scale) {
+    s32 i;
 
-    var_a1 = arg1;
-    var_a2 = 0;
-    if (arg0 > 0) {
-        do {
-            temp_fv1 = (f32) var_a1->cn[0] * arg2;
-            var_v1 = 0xFF;
-            if (!(255.0f < temp_fv1)) {
-                if (2147483600.0f <= temp_fv1) {
-                    var_v1 = (s32) (temp_fv1 - 2147483600.0f) | 0x80000000;
-                } else {
-                    var_v1 = (s32) temp_fv1;
-                }
-            }
-            temp_fv1_2 = (f32) var_a1->cn[1] * arg2;
-            var_a1->cn[0] = (u8) var_v1;
-            if (255.0f < temp_fv1_2) {
-                var_v1_2 = 0xFF;
-            } else if (2147483600.0f <= temp_fv1_2) {
-                var_v1_2 = (s32) (temp_fv1_2 - 2147483600.0f) | 0x80000000;
-            } else {
-                var_v1_2 = (s32) temp_fv1_2;
-            }
-            temp_fv1_3 = (f32) var_a1->cn[2] * arg2;
-            var_a1->cn[1] = (u8) var_v1_2;
-            if (255.0f < temp_fv1_3) {
-                var_v0 = 0xFF;
-            } else if (2147483600.0f <= temp_fv1_3) {
-                var_v0 = (s32) (temp_fv1_3 - 2147483600.0f) | 0x80000000;
-            } else {
-                var_v0 = (s32) temp_fv1_3;
-            }
-            var_a1->cn[2] = (u8) var_v0;
-            var_a2 += 1;
-            var_a1++;
-        } while (var_a2 < arg0);
+    for (i = 0; i < count; i++) {
+        colorScaleClamped((u8 *)&vertices[i], scale);
     }
 }
 
-void displayListScaleVertexColors(s32 *arg0, f32 arg1) {
-    f32 temp_f2;
-    f32 temp_f2_2;
-    f32 temp_f2_3;
-    s32 *var_a0;
-    s32 var_a2;
-    s32 var_v0;
-    s32 var_v1;
-    s32 var_v1_2;
-    u32 temp_a3;
-    void *var_a1;
+/**
+ * Scale the colors of every vertex a display list loads.
+ * @param list the display list
+ * @param scale the scale |
+ */
+void displayListScaleVertexColors(s32 *list, f32 scale) {
+    VertexCommand *commands = (VertexCommand *)list;
+    s32 i;
 
-    var_a0 = arg0;
-    if (*var_a0 != 0xB8000000) {
-        do {
-            if (((VertexCommand *)var_a0)->op == 4) {
-                temp_a3 = (u16) ((VertexCommand *)var_a0)->count >> 0xA;
-                var_a2 = 0;
-                if (temp_a3 != 0) {
-                    var_a1 = ((VertexCommand *)var_a0)->vertices;
-                    do {
-                        temp_f2 = (f32) ((FrameVertex *)var_a1)->cn[0] * arg1;
-                        var_v1 = 0xFF;
-                        if (!(255.0f < temp_f2)) {
-                            if (2.1474836e+09f <= temp_f2) {
-                                var_v1 = (s32) (temp_f2 - 2.1474836e+09f) | 0x80000000;
-                            } else {
-                                var_v1 = (s32) temp_f2;
-                            }
-                        }
-                        temp_f2_2 = (f32) ((FrameVertex *)var_a1)->cn[1] * arg1;
-                        ((FrameVertex *)var_a1)->cn[0] = (u8) var_v1;
-                        if (255.0f < temp_f2_2) {
-                            var_v1_2 = 0xFF;
-                        } else if (2.1474836e+09f <= temp_f2_2) {
-                            var_v1_2 = (s32) (temp_f2_2 - 2.1474836e+09f) | 0x80000000;
-                        } else {
-                            var_v1_2 = (s32) temp_f2_2;
-                        }
-                        temp_f2_3 = (f32) ((FrameVertex *)var_a1)->cn[2] * arg1;
-                        ((FrameVertex *)var_a1)->cn[1] = (u8) var_v1_2;
-                        if (255.0f < temp_f2_3) {
-                            var_v0 = 0xFF;
-                        } else if (2.1474836e+09f <= temp_f2_3) {
-                            var_v0 = (s32) (temp_f2_3 - 2.1474836e+09f) | 0x80000000;
-                        } else {
-                            var_v0 = (s32) temp_f2_3;
-                        }
-                        ((FrameVertex *)var_a1)->cn[2] = (u8) var_v0;
-                        var_a2 += 1;
-                        var_a1 += 0x10;
-                    } while (var_a2 < (s32) temp_a3);
-                }
-            }
-            var_a0 += 2;
-        } while (*var_a0 != 0xB8000000);
+    for (i = 0; *(u32 *)&commands[i] != 0xB8000000; i++) {
+        if (commands[i].op == 4) {
+            vertexColorsScale(commands[i].count >> 10, commands[i].vertices, scale);
+        }
     }
 }
-#else
-INCLUDE_ASM("span_1000", vertexColorsScale);
-INCLUDE_ASM("span_1000", displayListScaleVertexColors);
-#endif
 
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"

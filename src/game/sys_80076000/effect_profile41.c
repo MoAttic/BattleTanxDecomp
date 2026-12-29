@@ -3,12 +3,112 @@
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "include_asm.h"
-
 #include "shared/bt_span_1000_code_8008b1f0.h"
 #include "span_1000/code_8008f4ec.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
-
 #include "game/offset_effect.h"
+#include "shared/bt_span_1000_code_8008011c.h"
+#include "game/effect_colors.h"
+#include <ultra64.h>
+
+s32 effectSpawnProfile40(void *source, u32 indexX, u32 yz) {
+    OffsetEffect *effect = effectAllocate(1, 40, 64);
+    Vec3f *position = source;
+    s16 y = yz >> 16;
+
+    if (!effect) {
+        return 1;
+    }
+    effect->index = indexX >> 16;
+    effect->velocity.x = 0.0f;
+    effect->velocity.y = 0.0f;
+    effect->velocity.z = 0.0f;
+    effect->gravity = 0.0f;
+    effect->state[0] = 0;
+    effect->state[1] = 0;
+    effect->size = D_auto_80137940[effect->index]->initialSize;
+    effect->timer = effect->start = (u32)value801257A0Get() >> 16;
+    effect->elapsed = 0;
+    effect->position = position[2];
+    effect->position.x += (s16)indexX;
+    effect->position.y += y;
+    effect->position.z += (s16)yz;
+    effect->angle = randomNext();
+    effect->spin = 0;
+    if (D_auto_80137940[effect->index]->flags & 0x10) {
+        effectProfile40BuildEntries(&effect->position, D_auto_80137940[effect->index]->finalSize);
+    }
+    return 1;
+}
+
+void effectUpdateProfile40(OffsetEffect *effect, s32 *result) {
+    u32 duration;
+    EffectProfile *profile = D_auto_80137940[effect->index];
+
+    effect->timer = (u32)value801257A0Get() >> 16;
+    effect->elapsed = effect->timer - effect->start;
+    duration = profile->timing.duration;
+    if (effect->elapsed <= duration) {
+        f32 step = (f32)(profile->finalSize - profile->initialSize) / duration;
+        f32 delta = effect->elapsed * step;
+
+        effect->size = profile->initialSize + delta;
+        effect->angle += effect->spin;
+        if (D_auto_80137940[effect->index]->flags & 0x10) {
+            effectProfile40NotifyEntries(effect->size);
+        }
+    } else {
+        *result = 2;
+    }
+}
+
+/**
+ * Draw a shock wave ring, colored by its age.
+ * @param effect the ring |
+ */
+void effectDrawProfile40(OffsetEffect *effect) {
+    EffectProfile *profile = D_auto_80137940[effect->index];
+    PointZX point;
+    ViewMatrix matrix = {
+        {
+            { 1.0f, 0.0f, 0.0f, 0.0f },
+            { 0.0f, 1.0f, 0.0f, 0.0f },
+            { 0.0f, 0.0f, 1.0f, 0.0f },
+            { 0.0f, 0.0f, 0.0f, 1.0f },
+        },
+        NULL,
+    };
+    u32 duration = profile->timing.duration;
+    f32 fraction = (f32)effect->elapsed / duration;
+    u8 env[4], prim[4];
+    void **colors = D_80139048;
+    u32 commands[4];
+    Vec3f position;
+    Scene *scene;
+    f32 scale;
+
+    colorLerpRgba(env, colors[profile->envStart], colors[profile->envEnd], fraction);
+    colorLerpRgba(prim, colors[profile->primStart], colors[profile->primEnd], fraction);
+    commands[0] = 0xFA000000;
+    commands[1] = ((u32)prim[0] << 24) | ((u32)prim[1] << 16) | ((u32)prim[2] << 8) | prim[3];
+    commands[2] = 0xFB000000;
+    commands[3] = ((u32)env[0] << 24) | ((u32)env[1] << 16) | ((u32)env[2] << 8) | env[3];
+    sceneGet();
+    position = effect->position;
+    vec3CopyToUnk30(&matrix, &position);
+    scale = effect->size / 1024.0f;
+    matrixScaleRows(matrix.matrix, scale, 1.0f, scale);
+    scene = sceneGet();
+    point.x = position.x;
+    point.z = position.z;
+    tableInsertDefaultLimit(scene, D_auto_802D5ABE, (s32)&matrix, 0, 3, 0, (s32)commands, 2);
+}
+
+
+void values8033B630Clear(void) {
+    D_8033B631 = 0;
+    D_8033B630 = 0;
+}
 
 typedef struct PulseEffect {
     EffectHeader header;
@@ -86,36 +186,62 @@ void effectUpdateProfile41Pulse(PulseEffect *effect) {
     effect->angles[2] += (u16)effect->steps[2];
 }
 
-#ifdef NON_MATCHING
 #include "shared/bt_span_1000_code_8008011c.h"
 #include "game/effect_colors.h"
 
+/**
+ * Draw a pulsing ring that turns around three axes.
+ * @param effect the ring |
+ */
 void effectDrawProfile41(PulseEffect *effect) {
     EffectProfile *profile = D_auto_80137940[effect->index];
-    EffectMatrix16 matrix, rotated = D_80074B70;
+    EffectMatrix16 matrix;
+    ViewMatrix rotated = {
+        {
+            { 1.0f, 0.0f, 0.0f, 0.0f },
+            { 0.0f, 1.0f, 0.0f, 0.0f },
+            { 0.0f, 0.0f, 1.0f, 0.0f },
+            { 0.0f, 0.0f, 0.0f, 1.0f },
+        },
+        NULL,
+    };
     u32 period = profile->timing.period;
+    f32 fraction = (f32)effect->elapsed / period;
+    u8 env[4], prim[4];
     u32 commands[4];
-    f32 point[2], scale;
+    Vec3f position;
+    PointZX point;
+    Scene *scene;
+    f32 scale;
 
-    effectBlendColors(profile, (f32)effect->elapsed / period, effect->direction <= 0,
-                      effect->countdown, commands);
+    if (effect->direction > 0) {
+        colorLerpRgba(env, D_80139048[profile->envStart], D_80139048[profile->envEnd], fraction);
+        colorLerpRgba(prim, D_80139048[profile->primStart], D_80139048[profile->primEnd], fraction);
+    } else {
+        colorLerpRgba(env, D_80139048[profile->envEnd], D_80139048[profile->envStart], fraction);
+        colorLerpRgba(prim, D_80139048[profile->primEnd], D_80139048[profile->primStart], fraction);
+    }
+    if (effect->countdown) {
+        prim[3] = (30 - effect->countdown * prim[3]) / 30;
+        env[3] = (30 - effect->countdown * env[3]) / 30;
+    }
+    commands[0] = 0xFA000000;
+    commands[1] = ((u32)prim[0] << 24) | ((u32)prim[1] << 16) | ((u32)prim[2] << 8) | prim[3];
+    commands[2] = 0xFB000000;
+    commands[3] = ((u32)env[0] << 24) | ((u32)env[1] << 16) | ((u32)env[2] << 8) | env[3];
+    position = effect->position;
     matrixIdentity(matrix.m);
-    matrix.m[3][0] = effect->position.x;
-    matrix.m[3][1] = effect->position.y;
-    matrix.m[3][2] = effect->position.z;
-    scale = effect->size / D_auto_80074BD8;
+    vec3CopyToUnk30(&matrix, &position);
+    scale = effect->size / 1024.0f;
     matrixScaleRows(matrix.m, scale, 1.0f, scale);
-    matrixRotateYByAngle(matrix.m, rotated.m, effect->angles[0]);
-    matrixRotateZByAngle(&rotated, &matrix, effect->angles[1]);
-    matrixRotateYByAngle(matrix.m, rotated.m, effect->angles[2]);
-    point[0] = effect->position.z;
-    point[1] = effect->position.x;
-    sceneQueueDrawForVisibleViews((s32)sceneGet(), D_auto_802D5ABE, (s32)&rotated, 0, 3, 0,
-                  (s32)commands, 2, point, D_auto_80074BDC);
+    matrixRotateYByAngle(matrix.m, rotated.matrix, effect->angles[0]);
+    matrixRotateZByAngle((EffectMatrix16 *)&rotated, &matrix, effect->angles[1]);
+    matrixRotateYByAngle(matrix.m, rotated.matrix, effect->angles[2]);
+    scene = sceneGet();
+    point.x = effect->position.x;
+    point.z = effect->position.z;
+    sceneQueueDrawForVisibleViews((s32)scene, D_auto_802D5ABE, (s32)&rotated, 0, 3, 0, (s32)commands, 2, &point, 275.0f);
 }
-#else
-INCLUDE_ASM("span_1000", effectDrawProfile41);
-#endif
 void effectCollisionHandlerA(void *arg0, void *arg1, s32 unused2, void *arg3) {
     if ((*(s32 *)((u8 *)(arg1) + 8)) == 0) {
         if (unitIsState1((*(CombatUnit **)((u8 *)(arg1) + 0xC))) != 0) {
@@ -176,8 +302,8 @@ void effectSpawnProfile42Muzzle(void *data, s32 unused) {
     OffsetEffect *effect;
 
     offset.x = 0.0f;
-    offset.z = D_80074BE0;
-    offset.y = D_auto_80074BE4;
+    offset.z = 95.0f;
+    offset.y = 40.0f;
     matrixTransformPoint((f32 (*)[4])(owner + 0x40C), &offset, &position);
     effect = effectAllocate(1, 42, 64);
     if (!effect) {

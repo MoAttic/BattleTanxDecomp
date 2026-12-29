@@ -184,7 +184,7 @@ void effectKind15Draw(void *arg0) {
         }
         if (D_auto_80135776) {
             transform = *(ViewMatrix *)D_80073054;
-            targetSetRotationBasis(&transform, *(s32 *)&position.x, position.y, *(s32 *)&position.z, (D_801B4AA0 % 30) * 0x888);
+            targetSetRotationBasis(&transform, position.x, position.y, position.z, (D_801B4AA0 % 30) * 0x888);
             matrixScaleRows(transform.matrix, D_80073098, D_80073098, D_80073098);
             sceneDrawModelIfSphereVisible(scene, D_auto_802D5A60, &transform, NULL, 2, 0, &node->point.z, D_auto_8007309C);
         } else {

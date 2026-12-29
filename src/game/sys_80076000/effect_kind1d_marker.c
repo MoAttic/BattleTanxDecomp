@@ -88,7 +88,7 @@ void effectKind1DDraw(EffectKind1D *effect) {
 
     matrix = D_auto_800755D0;
     if (effect->startTick == 0) {
-        targetSetRotationBasis(matrix.matrix, *(s32 *)&effect->center.x, 0, *(s32 *)&effect->center.z, 0);
+        targetSetRotationBasis(matrix.matrix, effect->center.x, 0, effect->center.z, 0);
         sceneDrawModelIfSphereVisible(sceneGet(), D_auto_802D5ACA, matrix.matrix, NULL, 3,
                       (D_801B4AA8 / 8) % 2, &effect->center.z, D_80075614);
     }

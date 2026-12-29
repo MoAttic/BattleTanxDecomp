@@ -2240,36 +2240,33 @@ s32 polygonPointDistanceClass(struct PolygonPoint *a, struct PolygonPoint *b, s3
     }
 }
 
-#ifdef NON_MATCHING
+/**
+ * Move the view cone of each player to its camera, or switch culling off when the camera looks straight down.
+ * @param scene the scene |
+ */
 void sceneUpdateViewCones(Scene *scene) {
     s32 count = gameModeGet();
     s32 i;
-    SceneCamera *view;
     AttachedCamera *camera;
-    f32 dx, dy, dz, distance, scale;
+    f32 dx, dy, dz, distance;
 
     for (i = 0; i < count; i++) {
         camera = playerGetCamera(playerGetRecord(i));
-        view = &scene->views[i];
-        view->x = camera->eye.x;
-        view->z = camera->eye.z;
+        scene->views[i].x = camera->eye.x;
+        scene->views[i].z = camera->eye.z;
         dx = camera->at.x - camera->eye.x;
         dz = camera->at.z - camera->eye.z;
-        distance = sqrtf(dx * dx + dz * dz);
         dy = camera->at.y - camera->eye.y;
-        if (distance < (dy < 0.0f ? -dy : dy)) {
-            view->disableCulling = 1;
+        distance = sqrtf(dx * dx + dz * dz);
+        if (dy < 0.0f ? distance < -dy : distance < dy) {
+            scene->views[i].disableCulling = 1;
         } else {
-            scale = count == 3 && i == 0 ? D_800714AC : D_auto_8012585C;
-            viewConeSet((ViewCone *)view, camera->eye.x, camera->eye.z,
-                          dz / distance, dx / distance, scale, i);
+            viewConeSet((ViewCone *)&scene->views[i], camera->eye.x, camera->eye.z, dz / distance, dx / distance,
+                        count != 3 || i != 0 ? D_auto_8012585C : D_800714AC, i);
         }
-        view->mode = D_auto_800714B0 < camera->eye.y;
+        scene->views[i].mode = camera->eye.y > D_auto_800714B0;
     }
 }
-#else
-INCLUDE_ASM("span_1000", sceneUpdateViewCones);
-#endif
 
 #include "game/sys_80076000.h"
 s32 sceneModelPartFrameIndex(SceneModelPart *owner, s32 index) {

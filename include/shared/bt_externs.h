@@ -7,7 +7,7 @@ s32 stringSize(u8 *);
 extern void matrixBuildLookAt(f32 mf[4][4], f32 eyeX, f32 eyeY, f32 eyeZ, f32 atX, f32 atY, f32 atZ,
                            f32 upX, f32 upY, f32 upZ);
 extern f32 D_800710B4;
-extern void targetSetRotationBasis(void *target, s32 x, f32 height, s32 z, u16 heading);
+extern void targetSetRotationBasis(void *target, f32 x, f32 y, f32 z, u16 heading);
 extern void matrixPackFixed(f32 values[4][4], s32 *packed);
 extern s32 sceneLoadGroupSetRefCounted(ResourceBank *bank, s32 set, s32 hold);
 extern s32 modelLoadFromCart(ResourceBank *src, Scene *dst, s32 index);
@@ -52,7 +52,7 @@ extern f32 D_800755A0;
 extern s32 sceneLoadGroupRefCounted(ResourceBank *bank, s32 group, s32 hold);
 extern s32 modelCacheAddModel(ResourceBank *bank, s32 index, s32 hold);
 extern f32 D_800749F0;
-extern s32 unitUpdateSpatialBox(CombatUnit *entity, s32 a, s32 b, u16 c);
+extern s32 unitUpdateSpatialBox(CombatUnit *unit, f32 x, f32 z, u16 heading);
 extern s32 D_80138FBC;
 
 extern s32 D_801B4AA8;

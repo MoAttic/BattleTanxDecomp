@@ -90,52 +90,30 @@ static inline void shotBurst(ShotEffect *object) {
     effectMoveToFreeList(object);
 }
 
-#ifdef NON_MATCHING
-void effectKind1ADraw(void *arg0) {
-    f32 sp20;
-    s32 sp24;
-    s32 sp28[18];
-    s16 var_s2;
-    s32 *var_a2;
-    s32 *var_a3;
-    s32 temp_v1;
+/**
+ * Draw a shell.
+ * @param object the shell |
+ */
+void effectKind1ADraw(void *object) {
+    PointZX point;
+    ViewMatrix matrix = {
+        {
+            { 1.0f, 0.0f, 0.0f, 0.0f },
+            { 0.0f, 1.0f, 0.0f, 0.0f },
+            { 0.0f, 0.0f, 1.0f, 0.0f },
+            { 0.0f, 0.0f, 0.0f, 1.0f },
+        },
+        NULL,
+    };
+    ShotEffect *shot = object;
+    s32 model;
 
-    var_a3 = &sp28[0];
-    var_a2 = &D_auto_80072AE0;
-    do {
-        (*(s32 *)((u8 *)(var_a3) + 0)) = (*(s32 *)((u8 *)(var_a2) + 0));
-        (*(s32 *)((u8 *)(var_a3) + 4)) = (s32) (*(s32 *)((u8 *)(var_a2) + 4));
-        (*(s32 *)((u8 *)(var_a3) + 8)) = (s32) (*(s32 *)((u8 *)(var_a2) + 8));
-        (*(s32 *)((u8 *)(var_a3) + 0xC)) = (s32) (*(s32 *)((u8 *)(var_a2) + 0xC));
-        var_a2 += 4;
-        var_a3 += 4;
-    } while (var_a2 != (&D_auto_80072AE0 + 0x40));
-    *var_a3 = *var_a2;
-    sp24 = (*(s32 *)((u8 *)(arg0) + 0x10));
-    sp20 = (*(f32 *)((u8 *)(arg0) + 0x18));
-    temp_v1 = (*(s32 *)((u8 *)(arg0) + 0xC));
-    if (temp_v1 != 1) {
-        if (temp_v1 != 0) {
-            var_s2 = 0;
-            if (temp_v1 != 2) {
-
-            } else {
-                var_s2 = D_802D5A8E;
-            }
-        } else {
-            var_s2 = D_802D5A5A;
-        }
-    } else if ((*(u8 *)((u8 *)(arg0) + 0x25)) != 0) {
-        var_s2 = D_802D5AC0;
-    } else {
-        var_s2 = D_802D5A76;
-    }
-    targetSetRotationBasis(&sp28[0], (*(s32 *)((u8 *)(arg0) + 0x10)), (*(f32 *)((u8 *)(arg0) + 0x14)), (*(f32 *)((u8 *)(arg0) + 0x18)), (s32) (*(u16 *)((u8 *)(arg0) + 0x1C)));
-    sceneDrawModelIfSphereVisible(sceneGet(), (s32) var_s2, &sp28[0], NULL, 3, (s32) (*(u8 *)((u8 *)(arg0) + 0x26)), &sp20, 90.0f);
+    point.x = shot->position[0];
+    point.z = shot->position[2];
+    model = shotEffectSoundForKind(shot);
+    targetSetRotationBasis(&matrix, shot->position[0], shot->position[1], shot->position[2], shot->heading);
+    sceneDrawModelIfSphereVisible(sceneGet(), model, &matrix, NULL, 3, shot->soundClass, &point.z, 90.0f);
 }
-#else
-INCLUDE_ASM("span_1000", effectKind1ADraw);
-#endif
 
 /**
  * Decide what a fired shell does when another effect touches it: it bursts, or a rail unit takes it along.

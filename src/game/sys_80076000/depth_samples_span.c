@@ -73,141 +73,94 @@ void sceneDrawRectEdgesForView(s32 x0, s32 z0, s32 x1, s32 z1, s32 arg4, s32 arg
     }
 }
 
-#ifdef NON_MATCHING
 #include "ultra64.h"
 
-void depthSamplesClipRectWrite(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
-    s32 sp28;
-    s32 sp2C;
-    s32 sp30;
-    s32 sp34;
-    s32 temp_f0;
-    s32 temp_f4;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
-    s32 temp_v0_4;
-    s32 temp_v0_5;
-    s32 temp_v0_6;
-    s32 temp_v1;
-    s32 temp_v1_2;
-    s32 temp_v1_3;
-    s32 temp_v1_4;
-    s32 var_a0;
-    s32 var_a1;
-    s32 var_a2;
-    s32 var_a3;
-    void *temp_v0;
+/**
+ * Write the depth samples of the rectangle sides that face a view, when the rectangle is near enough.
+ * @param x0 the lower x
+ * @param z0 the lower z
+ * @param x1 the upper x
+ * @param z1 the upper z
+ * @param rows how many height rows
+ * @param owner what stands there
+ * @param key which view
+ * @param range the longest distance straight ahead
+ * @param rangeSquared the longest distance to a corner, squared |
+ */
+void depthSamplesClipRectWrite(s32 x0, s32 z0, s32 x1, s32 z1, s32 rows, s32 owner, s32 key, s32 range, s32 rangeSquared) {
+    SceneCamera *zone;
+    s32 cx;
+    s32 cz;
+    s32 clipX0;
+    s32 clipZ0;
+    s32 clipX1;
+    s32 clipZ1;
 
-    temp_v0 = sceneGet() + ((arg6 * 0x2C) + 0x584);
-    temp_f4 = (s32) (*(f32 *)((u8 *)(temp_v0) + 0x24));
-    temp_f0 = (s32) (*(f32 *)((u8 *)(temp_v0) + 0x20));
-    if (temp_f4 < arg0) {
-        temp_v0_2 = temp_f0 - arg1;
-        if (temp_f0 < arg1) {
-            temp_v1 = temp_f4 - arg0;
-            if (arg8 >= ((temp_v1 * temp_v1) + (temp_v0_2 * temp_v0_2))) {
-                var_a0 = arg0;
-                if (sceneClipEdgeToView(arg0, arg1, arg2, arg1, arg6, &sp28, &sp2C, &sp30, &sp34) != 0) {
-                    depthSamplesWriteRect(sp28, sp2C, sp30, sp34, arg4, arg5, arg6);
-                    var_a0 = arg0;
+    zone = &sceneGet()->views[key];
+    cx = zone->x;
+    cz = zone->z;
+    if (cx < x0) {
+        if (cz < z0) {
+            if ((cx - x0) * (cx - x0) + (cz - z0) * (cz - z0) <= rangeSquared) {
+                if (sceneClipEdgeToView(x0, z0, x1, z0, key, &clipX0, &clipZ0, &clipX1, &clipZ1)) {
+                    depthSamplesWriteRect(clipX0, clipZ0, clipX1, clipZ1, rows, owner, key);
                 }
-                var_a1 = arg1;
-                var_a2 = var_a0;
-                var_a3 = arg3;
-                goto block_34;
+                if (sceneClipEdgeToView(x0, z0, x0, z1, key, &clipX0, &clipZ0, &clipX1, &clipZ1)) {
+                    depthSamplesWriteRect(clipX0, clipZ0, clipX1, clipZ1, rows, owner, key);
+                }
             }
-        } else {
-            temp_v0_3 = temp_f0 - arg3;
-            if (arg3 < temp_f0) {
-                temp_v1_2 = temp_f4 - arg0;
-                if (arg8 >= ((temp_v1_2 * temp_v1_2) + (temp_v0_3 * temp_v0_3))) {
-                    var_a0 = arg0;
-                    if (sceneClipEdgeToView(arg0, arg1, arg0, arg3, arg6, &sp28, &sp2C, &sp30, &sp34) != 0) {
-                        depthSamplesWriteRect(sp28, sp2C, sp30, sp34, arg4, arg5, arg6);
-                        var_a0 = arg0;
-                    }
-                    var_a1 = arg3;
-                    var_a2 = arg2;
-                    var_a3 = var_a1;
-                    goto block_34;
+        } else if (z1 < cz) {
+            if ((cx - x0) * (cx - x0) + (cz - z1) * (cz - z1) <= rangeSquared) {
+                if (sceneClipEdgeToView(x0, z0, x0, z1, key, &clipX0, &clipZ0, &clipX1, &clipZ1)) {
+                    depthSamplesWriteRect(clipX0, clipZ0, clipX1, clipZ1, rows, owner, key);
                 }
-            } else {
-                var_a0 = arg0;
-                if (arg7 >= (arg0 - temp_f4)) {
-                    var_a1 = arg1;
-                    var_a2 = var_a0;
-                    var_a3 = arg3;
-                    goto block_33;
+                if (sceneClipEdgeToView(x0, z1, x1, z1, key, &clipX0, &clipZ0, &clipX1, &clipZ1)) {
+                    depthSamplesWriteRect(clipX0, clipZ0, clipX1, clipZ1, rows, owner, key);
                 }
+            }
+        } else if (x0 - cx <= range) {
+            if (sceneClipEdgeToView(x0, z0, x0, z1, key, &clipX0, &clipZ0, &clipX1, &clipZ1)) {
+                depthSamplesWriteRect(clipX0, clipZ0, clipX1, clipZ1, rows, owner, key);
             }
         }
-    } else {
-        temp_v0_4 = temp_f0 < arg1;
-        if (arg2 < temp_f4) {
-            temp_v0_5 = temp_f0 - arg1;
-            if (temp_v0_4 != 0) {
-                temp_v1_3 = temp_f4 - arg2;
-                if (arg8 >= ((temp_v1_3 * temp_v1_3) + (temp_v0_5 * temp_v0_5))) {
-                    var_a0 = arg2;
-                    if (sceneClipEdgeToView(arg0, arg1, arg2, arg1, arg6, &sp28, &sp2C, &sp30, &sp34) != 0) {
-                        depthSamplesWriteRect(sp28, sp2C, sp30, sp34, arg4, arg5, arg6);
-                        var_a0 = arg2;
-                    }
-                    var_a1 = arg1;
-                    var_a2 = var_a0;
-                    var_a3 = arg3;
-                    goto block_34;
+    } else if (x1 < cx) {
+        if (cz < z0) {
+            if ((cx - x1) * (cx - x1) + (cz - z0) * (cz - z0) <= rangeSquared) {
+                if (sceneClipEdgeToView(x0, z0, x1, z0, key, &clipX0, &clipZ0, &clipX1, &clipZ1)) {
+                    depthSamplesWriteRect(clipX0, clipZ0, clipX1, clipZ1, rows, owner, key);
                 }
-            } else {
-                temp_v0_6 = temp_f0 - arg3;
-                if (arg3 < temp_f0) {
-                    temp_v1_4 = temp_f4 - arg2;
-                    if (arg8 >= ((temp_v1_4 * temp_v1_4) + (temp_v0_6 * temp_v0_6))) {
-                        var_a0 = arg2;
-                        if (sceneClipEdgeToView(arg2, arg1, arg2, arg3, arg6, &sp28, &sp2C, &sp30, &sp34) != 0) {
-                            depthSamplesWriteRect(sp28, sp2C, sp30, sp34, arg4, arg5, arg6);
-                            var_a0 = arg2;
-                        }
-                        var_a1 = arg3;
-                        var_a2 = arg0;
-                        var_a3 = var_a1;
-                        goto block_34;
-                    }
-                } else {
-                    var_a0 = arg2;
-                    if (arg7 >= (temp_f4 - arg2)) {
-                        var_a1 = arg1;
-                        var_a2 = var_a0;
-                        var_a3 = arg3;
-                        goto block_33;
-                    }
+                if (sceneClipEdgeToView(x1, z0, x1, z1, key, &clipX0, &clipZ0, &clipX1, &clipZ1)) {
+                    depthSamplesWriteRect(clipX0, clipZ0, clipX1, clipZ1, rows, owner, key);
                 }
             }
-        } else if (temp_v0_4 != 0) {
-            var_a0 = arg0;
-            if (arg7 >= (arg1 - temp_f0)) {
-                var_a1 = arg1;
-                goto block_32;
-            }
-        } else if (arg3 < temp_f0) {
-            var_a0 = arg0;
-            if (arg7 >= (temp_f0 - arg3)) {
-                var_a1 = arg3;
-block_32:
-                var_a2 = arg2;
-                var_a3 = var_a1;
-block_33:
-block_34:
-                if (sceneClipEdgeToView(var_a0, var_a1, var_a2, var_a3, arg6, &sp28, &sp2C, &sp30, &sp34) != 0) {
-                    depthSamplesWriteRect(sp28, sp2C, sp30, sp34, arg4, arg5, arg6);
+        } else if (z1 < cz) {
+            if ((cx - x1) * (cx - x1) + (cz - z1) * (cz - z1) <= rangeSquared) {
+                if (sceneClipEdgeToView(x1, z0, x1, z1, key, &clipX0, &clipZ0, &clipX1, &clipZ1)) {
+                    depthSamplesWriteRect(clipX0, clipZ0, clipX1, clipZ1, rows, owner, key);
                 }
+                if (sceneClipEdgeToView(x1, z1, x0, z1, key, &clipX0, &clipZ0, &clipX1, &clipZ1)) {
+                    depthSamplesWriteRect(clipX0, clipZ0, clipX1, clipZ1, rows, owner, key);
+                }
+            }
+        } else if (cx - x1 <= range) {
+            if (sceneClipEdgeToView(x1, z0, x1, z1, key, &clipX0, &clipZ0, &clipX1, &clipZ1)) {
+                depthSamplesWriteRect(clipX0, clipZ0, clipX1, clipZ1, rows, owner, key);
+            }
+        }
+    } else if (cz < z0) {
+        if (z0 - cz <= range) {
+            if (sceneClipEdgeToView(x0, z0, x1, z0, key, &clipX0, &clipZ0, &clipX1, &clipZ1)) {
+                depthSamplesWriteRect(clipX0, clipZ0, clipX1, clipZ1, rows, owner, key);
+            }
+        }
+    } else if (z1 < cz) {
+        if (cz - z1 <= range) {
+            if (sceneClipEdgeToView(x0, z1, x1, z1, key, &clipX0, &clipZ0, &clipX1, &clipZ1)) {
+                depthSamplesWriteRect(clipX0, clipZ0, clipX1, clipZ1, rows, owner, key);
             }
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", depthSamplesClipRectWrite);
-#endif
 
 s32 sceneCollectUniqueIds(s32 *ids, s32 view) {
     s32 count = 0;
@@ -236,24 +189,29 @@ next_slot:;
 
 #ifdef NON_MATCHING
 s32 depthSamplesTestSpan(s32 x0, s32 y0, s32 x1, s32 y1, s32 group, s32 view) {
-    DepthSample *entries = D_802D5BC0[view][group - 1];
     s32 width = x1 - x0;
+    s32 dy;
     s32 x;
 
-    if (!width) {
-        return y0 < entries[x0].depth;
+    group--;
+    if (width == 0) {
+        return y0 < D_802D5BC0[view][group][x0].depth;
     }
-    if (y0 < entries[x0].depth || y1 < entries[x1].depth) {
+    dy = y1 - y0;
+    if (y0 < D_802D5BC0[view][group][x0].depth) {
         return 1;
     }
-    if (entries[x0].owner == entries[x1].owner) {
+    if (y1 < D_802D5BC0[view][group][x1].depth) {
+        return 1;
+    }
+    if (D_802D5BC0[view][group][x0].owner == D_802D5BC0[view][group][x1].owner) {
         return 0;
     }
     if (width < 10) {
-        return (y0 + y1) / 2 < entries[x0 + width / 2].depth;
+        return D_802D5BC0[view][group][x0 + width / 2].depth > (y0 + y1) / 2;
     }
-    for (x = x0 + 1; x < x1; x++) {
-        if (y0 + (x - x0) * (y1 - y0) / width < entries[x].depth) {
+    for (x = x0 + 1; x <= x1 - 1; x++) {
+        if (y0 + (x - x0) * dy / width < D_802D5BC0[view][group][x].depth) {
             return 1;
         }
     }

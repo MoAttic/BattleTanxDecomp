@@ -173,30 +173,38 @@ void effectDrawAllLists(void)
     }
 }
 
-#ifdef NON_MATCHING
-static void effectNotifyList(s16 id) {
-    EffectSlot *slot;
-    QueryCallback callback;
+/**
+ * Tell every effect in the four lists that the level ends.
+ */
+void effectNotifyAllLists(void) {
+    s32 index;
+    EffectSlot *effect;
 
-    while (id != -1) {
-        slot = &D_802C3A30[id];
-        callback = D_802C3804[slot->header.kind].callback;
-        if (callback) {
-            callback((struct QueryResult *)slot, NULL, 4, NULL, NULL);
+    for (index = D_802C13F4; index != -1; index = D_802C3A30[index].header.next) {
+        effect = &D_802C3A30[index];
+        if (D_802C3804[effect->header.kind].callback) {
+            D_802C3804[effect->header.kind].callback((struct QueryResult *)effect, NULL, 4, NULL, NULL);
         }
-        id = slot->header.next;
+    }
+    for (index = D_802C3A28; index != -1; index = D_802C3A30[index].header.next) {
+        effect = &D_802C3A30[index];
+        if (D_802C3804[effect->header.kind].callback) {
+            D_802C3804[effect->header.kind].callback((struct QueryResult *)effect, NULL, 4, NULL, NULL);
+        }
+    }
+    for (index = D_802C13E2; index != -1; index = D_802C3A30[index].header.next) {
+        effect = &D_802C3A30[index];
+        if (D_802C3804[effect->header.kind].callback) {
+            D_802C3804[effect->header.kind].callback((struct QueryResult *)effect, NULL, 4, NULL, NULL);
+        }
+    }
+    for (index = D_802C13F6; index != -1; index = D_802C3A30[index].header.next) {
+        effect = &D_802C3A30[index];
+        if (D_802C3804[effect->header.kind].callback) {
+            D_802C3804[effect->header.kind].callback((struct QueryResult *)effect, NULL, 4, NULL, NULL);
+        }
     }
 }
-
-void effectNotifyAllLists(void) {
-    effectNotifyList(D_802C13F4);
-    effectNotifyList(D_802C3A28);
-    effectNotifyList(D_802C13E2);
-    effectNotifyList(D_802C13F6);
-}
-#else
-INCLUDE_ASM("span_1000", effectNotifyAllLists);
-#endif
 
 void effectMoveToFreeList(void *object) {
     EffectSlot *slot = object;
@@ -601,7 +609,7 @@ void effectPlaceRotatedModel(void *arg0) {
     s32 scene;
 
     matrix = D_80071AA0;
-    matrixSetYRotationScaled(matrix.matrix, (*(s32 *)((u8 *)(arg0) + 0xC)), (*(s32 *)((u8 *)(arg0) + 0x10)), (*(u16 *)((u8 *)(arg0) + 0x14)));
+    matrixSetYRotationScaled(matrix.matrix, (*(f32 *)((u8 *)(arg0) + 0xC)), (*(f32 *)((u8 *)(arg0) + 0x10)), (*(u16 *)((u8 *)(arg0) + 0x14)));
     scene = (s32)sceneGet();
     point[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
     point[0] = (*(f32 *)((u8 *)(arg0) + 0x10));
@@ -827,7 +835,7 @@ void effectPlaceModelKindA(void *arg0) {
 
     matrix = D_80071B10;
     if ((*(s16 *)((u8 *)(arg0) + 0x2E)) == 1) {
-        targetSetRotationBasis(matrix.matrix, (*(s32 *)((u8 *)(arg0) + 0xC)), (*(f32 *)((u8 *)(arg0) + 0x10)), (*(s32 *)((u8 *)(arg0) + 0x14)), (s32) (*(u16 *)((u8 *)(arg0) + 0x28)));
+        targetSetRotationBasis(matrix.matrix, (*(f32 *)((u8 *)(arg0) + 0xC)), (*(f32 *)((u8 *)(arg0) + 0x10)), (*(f32 *)((u8 *)(arg0) + 0x14)), (s32) (*(u16 *)((u8 *)(arg0) + 0x28)));
         scene = (s32)sceneGet();
         point[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
         point[0] = (*(f32 *)((u8 *)(arg0) + 0x14));
@@ -1377,7 +1385,7 @@ void effectPlaceModelKindB(void *arg0) {
 
     matrix = D_80071B10;
     if ((*(u8 *)((u8 *)(arg0) + 0x34)) == 1) {
-        targetSetRotationBasis(matrix.matrix, (*(s32 *)((u8 *)(arg0) + 0xC)), (*(f32 *)((u8 *)(arg0) + 0x10)), (*(s32 *)((u8 *)(arg0) + 0x14)), (s32) (*(u16 *)((u8 *)(arg0) + 0x30)));
+        targetSetRotationBasis(matrix.matrix, (*(f32 *)((u8 *)(arg0) + 0xC)), (*(f32 *)((u8 *)(arg0) + 0x10)), (*(f32 *)((u8 *)(arg0) + 0x14)), (s32) (*(u16 *)((u8 *)(arg0) + 0x30)));
         scene = (s32)sceneGet();
         point[1] = (*(f32 *)((u8 *)(arg0) + 0xC));
         point[0] = (*(f32 *)((u8 *)(arg0) + 0x14));

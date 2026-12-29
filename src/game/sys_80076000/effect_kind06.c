@@ -10,7 +10,7 @@
 
 typedef struct ModelEffect {
     EffectHeader header;
-    s32 z, x;
+    f32 z, x;
     u16 angle, heading, tilt;
     s32 record;
     s32 object;
@@ -243,7 +243,7 @@ block_23:
             }
             (*(s16 *)((u8 *)(temp_s0) + 0x54)) = var_v0_4;
             matrixIdentity((f32 (*)[4]) spC0);
-            matrixSetYRotationScaled(spC0, (*(s32 *)((u8 *)(arg0) + 0x10)), (*(s32 *)((u8 *)(arg0) + 0xC)), (s32) (*(u16 *)((u8 *)(arg0) + 0x16)));
+            matrixSetYRotationScaled(spC0, (*(f32 *)((u8 *)(arg0) + 0x10)), (*(f32 *)((u8 *)(arg0) + 0xC)), (s32) (*(u16 *)((u8 *)(arg0) + 0x16)));
             matrixPackFixed(spC0, temp_s0 + 8);
         }
         *arg1 = 2;

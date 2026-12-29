@@ -972,12 +972,15 @@ s32 menuRunPlayerSelect(void) {
     }
     return 2;
 }
-#ifdef NON_MATCHING
 #include "span_1000/code_800abfd0.h"
 
+/**
+ * Read the pads on the player select screen: teams, tank kinds, computer players and ready marks.
+ * @return TODO
+ */
 s32 playerSelectHandleInput(void) {
     s32 buttons = menuRepeatUpdate(0, 0);
-    s32 player, slot, step, previous, ready;
+    s32 player, slot, value;
 
     D_80327614 ^= buttons & 0x80;
     if (D_80327614) {
@@ -996,56 +999,80 @@ s32 playerSelectHandleInput(void) {
         if (D_803283C8[player]) {
             continue;
         }
-        slot = player;
         if (!player) {
-            if (buttons & 0x100) D_803283E8--;
-            if (buttons & 0x200) D_803283E8++;
-            if (D_803283E8 < -2) D_803283E8 = 3;
-            if (D_803283E8 == -1) D_803283E8 = D_80134E58;
-            if (D_803283E8 < D_80134E58 || D_803283E8 == 4) D_803283E8 = -2;
-            if (D_803283E8 != -2) slot = D_803283E8;
+            if (buttons & 0x100) {
+                D_803283E8--;
+            }
+            if (buttons & 0x200) {
+                D_803283E8++;
+            }
+            if (D_803283E8 < -2) {
+                D_803283E8 = 3;
+            }
+            if (D_803283E8 == -1) {
+                D_803283E8 = D_80134E58;
+            }
+            if (D_803283E8 < D_80134E58 || D_803283E8 == 4) {
+                D_803283E8 = -2;
+            }
+        }
+        slot = player;
+        if (D_803283E8 != -2 && !player) {
+            slot = D_803283E8;
         }
         if (D_803283D8[slot] != 2) {
-            if (buttons & 1) D_803283F0[slot]--;
-            if (buttons & 8) D_803283F0[slot]++;
+            if (buttons & 1) {
+                D_803283F0[slot]--;
+            }
+            if (buttons & 8) {
+                D_803283F0[slot]++;
+            }
             D_803283F0[slot] &= 1;
         }
-        step = ((buttons & 2) != 0) - ((buttons & 4) != 0);
-        if (!step) continue;
-        if (D_803283F0[slot]) {
-            do {
-                D_80328400[slot] = (D_80328400[slot] + step) & 3;
-            } while (menuCountDistinctSlots() == 1);
-        } else if (slot < D_80134E58) {
-            D_801262C0[slot] += step;
-            if (D_801262C0[slot] >= 3) D_801262C0[slot] = 0;
-            if (D_801262C0[slot] < 0) D_801262C0[slot] = 2;
-        } else if (D_803283D8[slot] == 2) {
-            D_803283D8[slot] = 1;
-            D_80328400[slot] = 0;
-            D_801262C0[slot] = 3;
-            D_803283C4++;
-        } else if (D_803283C4 >= 3) {
-            previous = D_80328400[slot];
-            D_80328400[slot] = 4;
-            if (menuCountDistinctSlots() < 2) {
-                D_80328400[slot] = previous;
+        value = 0;
+        if (buttons & 2) {
+            value = 1;
+        }
+        value -= (buttons & 4) > 0;
+        if (value) {
+            if (!D_803283F0[slot]) {
+                if (slot < D_80134E58) {
+                    D_801262C0[slot] += value;
+                    if (D_801262C0[slot] >= 3) {
+                        D_801262C0[slot] = 0;
+                    }
+                    if (D_801262C0[slot] < 0) {
+                        D_801262C0[slot] = 2;
+                    }
+                } else if (D_803283D8[slot] == 2) {
+                    D_803283D8[slot] = 1;
+                    D_80328400[slot] = 0;
+                    D_801262C0[slot] = 3;
+                    D_803283C4++;
+                } else if (D_803283C4 >= 3) {
+                    value = D_80328400[slot];
+                    D_80328400[slot] = 4;
+                    if (menuCountDistinctSlots() >= 2) {
+                        D_803283D8[slot] = 2;
+                        D_801262C0[slot] = 4;
+                        D_803283C4--;
+                    } else {
+                        D_80328400[slot] = value;
+                    }
+                }
             } else {
-                D_803283D8[slot] = 2;
-                D_801262C0[slot] = 4;
-                D_803283C4--;
+                do {
+                    D_80328400[slot] = (D_80328400[slot] + value) & 3;
+                } while (menuCountDistinctSlots() == 1);
             }
         }
     }
-    ready = 0;
+    value = 0;
     for (player = 0; player < D_80134E58; player++) {
-        ready += D_803283C8[player] != 0;
+        value += D_803283C8[player] != 0;
     }
-    return ready == D_80134E58;
+    return value == D_80134E58;
 }
-#else
-INCLUDE_ASM("span_1000", playerSelectHandleInput);
-#endif
 #include "game/sys_80076000.h"
 
 

@@ -63,8 +63,8 @@ typedef struct ObjectPlacement {
 
 /* A place a unit starts at. */
 typedef struct StartPoint {
-    s32 x;
-    s32 z;
+    f32 x;
+    f32 z;
     u16 heading;
 } StartPoint;
 

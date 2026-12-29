@@ -19,7 +19,7 @@ void menuValuesReset800C0880(void) {
 #include "game/menu_transitions.h"
 
 #ifdef NON_MATCHING
-s32 soundStartWithVolumeC3EA4(s32, s16);
+#include "game/world_calls.h"
 
 /**
  * Read a part of the cartridge into memory.

@@ -151,108 +151,74 @@ s32 unitRouteSelectNextA(s16 *arg0) {
     }
     return -1;
 }
-#ifdef NON_MATCHING
+/**
+ * Hand the player the next unit of the squad: first one that waits for it, then any that is not held back.
+ * @param squad the player record
+ * @return 0, or -1 when there is no other unit
+ */
+s32 unitRouteSelectNextB(PlayerRecord *squad) {
+    s16 *slot;
+    s32 i;
+    s32 current;
+    CombatUnit *next;
+    CombatUnit *previous;
 
-s32 unitRouteSelectNextB(s16 *arg0) {
-    s16 *temp_s3;
-    s16 *temp_s3_2;
-    s16 *var_v1;
-    s32 var_s1;
-    s32 var_s1_2;
-    s32 var_s1_3;
-    s32 var_s4;
-    s32 var_v0;
-    s32 var_v0_2;
-    void *temp_v0;
-    void *temp_v0_2;
-    void *var_a0;
-    void *var_s0;
-
-    var_s4 = -1;
-    var_s1 = 0;
-    var_v1 = arg0;
-    do {
-        if (*var_v1 == (*(s16 *)((u8 *)(arg0) + 0x20))) {
-            var_s4 = var_s1;
+    current = -1;
+    for (i = 0; i < 5; i++) {
+        if (squad->unitIds[i] == squad->selectedUnit) {
+            current = i;
         }
-        var_s1 += 1;
-        var_v1 += 2;
-    } while (var_s1 < 5);
-    var_s1_2 = 1;
-    if (var_s4 != -1) {
-loop_6:
-        temp_s3 = (((var_s4 + var_s1_2) % 5) * 2) + arg0;
-        var_s0 = unitGetRecord(*temp_s3);
-        var_s1_2 += 1;
-        if ((*(u8 *)((u8 *)(var_s0) + 1)) != 0) {
-            var_v0 = var_s1_2 < 5;
-            if (((*(s32 *)((u8 *)(var_s0) + 0x14)) & 0x01080000) == 0x80000) {
-                temp_v0 = unitGetRecord((*(s16 *)((u8 *)(arg0) + 0x20)));
-                (*(s8 *)((u8 *)(temp_v0) + 3)) = 0;
-                unitStopSounds(temp_v0);
-                (*(s8 *)((u8 *)(var_s0) + 3)) = 1;
-                (*(s32 *)((u8 *)(var_s0) + 0x14)) = (s16) ((u16) (*(s32 *)((u8 *)(var_s0) + 0x14)) & 0x7FF7);
-                (*(s16 *)((u8 *)(arg0) + 0x20)) = (s16) (u16) *temp_s3;
-                if ((*(u8 *)((u8 *)(arg0) + 0x1A6)) == 0) {
+    }
+    if (current != -1) {
+        for (i = 1; i < 5; i++) {
+            slot = (s16 *)(((current + i) % 5) * 2 + (s32)squad);
+            next = unitGetRecord(*slot);
+            if (next->visible != 0 && (*(u32 *)&next->flags & 0x01080000) == 0x00080000) {
+                previous = unitGetRecord(squad->selectedUnit);
+                previous->primary = 0;
+                unitStopSounds(previous);
+                next->primary = 1;
+                next->flags &= 0x7FF7;
+                squad->selectedUnit = *slot;
+                if (squad->isAi == 0) {
                     if (D_80135834 != 0) {
-                        var_a0 = temp_v0;
-                        goto block_18;
+                        unitSetModeFromVisibility(previous, 1);
+                        unitSetModeFromVisibility(next, 0);
                     }
-                    goto block_19;
+                    if (squad->locked == 0 && !(next->flags & 4)) {
+                        next->turretHeading = next->hullHeading;
+                    }
+                    cameraAttachEffect(squad, next->effect);
                 }
-                goto block_23;
+                return 0;
             }
-            goto block_12;
         }
-        var_v0 = var_s1_2 < 5;
-block_12:
-        if (var_v0 == 0) {
-            var_s1_3 = 1;
-loop_14:
-            temp_s3_2 = (((var_s4 + var_s1_3) % 5) * 2) + arg0;
-            var_s0 = unitGetRecord(*temp_s3_2);
-            var_s1_3 += 1;
-            if ((*(u8 *)((u8 *)(var_s0) + 1)) != 0) {
-                var_v0_2 = var_s1_3 < 5;
-                if (!((*(u16 *)((u8 *)(var_s0) + 0x14)) & 0x100)) {
-                    temp_v0_2 = unitGetRecord((*(s16 *)((u8 *)(arg0) + 0x20)));
-                    (*(s8 *)((u8 *)(temp_v0_2) + 3)) = 0;
-                    unitStopSounds(temp_v0_2);
-                    (*(s8 *)((u8 *)(var_s0) + 3)) = 1;
-                    (*(u16 *)((u8 *)(var_s0) + 0x14)) = (u16) ((*(u16 *)((u8 *)(var_s0) + 0x14)) & 0x7FF7);
-                    (*(s16 *)((u8 *)(arg0) + 0x20)) = (s16) (u16) *temp_s3_2;
-                    if ((*(u8 *)((u8 *)(arg0) + 0x1A6)) == 0) {
-                        var_a0 = temp_v0_2;
-                        if (D_80135834 != 0) {
-block_18:
-                            unitSetModeFromVisibility(var_a0, 1);
-                            unitSetModeFromVisibility(var_s0, 0);
-block_19:
-                            if (((*(u8 *)((u8 *)(arg0) + 0x204)) == 0) && !((*(u16 *)((u8 *)(var_s0) + 0x14)) & 4)) {
-                                (*(f32 *)((u8 *)(var_s0) + 0x3FC)) = (f32) (*(f32 *)((u8 *)(var_s0) + 0x400));
-                            }
+        for (i = 1; i < 5; i++) {
+            slot = (s16 *)(((current + i) % 5) * 2 + (s32)squad);
+            next = unitGetRecord(*slot);
+            if (next->visible != 0 && !(next->flags & 0x100)) {
+                previous = unitGetRecord(squad->selectedUnit);
+                previous->primary = 0;
+                unitStopSounds(previous);
+                next->primary = 1;
+                next->flags &= 0x7FF7;
+                squad->selectedUnit = *slot;
+                if (squad->isAi == 0) {
+                    if (D_80135834 != 0) {
+                        unitSetModeFromVisibility(previous, 1);
+                        unitSetModeFromVisibility(next, 0);
+                        if (squad->locked == 0 && !(next->flags & 4)) {
+                            next->turretHeading = next->hullHeading;
                         }
-                        cameraAttachEffect(arg0, (*(s32 *)((u8 *)(var_s0) + 0x504)));
                     }
-block_23:
-                    return 0;
+                    cameraAttachEffect(squad, next->effect);
                 }
-                goto block_25;
+                return 0;
             }
-            var_v0_2 = var_s1_3 < 5;
-block_25:
-            if (var_v0_2 == 0) {
-                return -1;
-            }
-            goto loop_14;
         }
-        goto loop_6;
     }
     return -1;
 }
-#else
-INCLUDE_ASM("span_1000", unitRouteSelectNextB);
-#endif
 
 s32 unitResolveTargetRoute(void *arg0) {
     s16 temp_a0;

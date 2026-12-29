@@ -6,15 +6,15 @@
 #include "include_asm.h"
 
 
-void matrixSetYRotationScaled(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    ViewMatrix *arg0Record = arg0;
+void matrixSetYRotationScaled(void *target, f32 x, f32 z, u16 heading) {
+    ViewMatrix *arg0Record = target;
     f32 temp_f0;
     f32 temp_f20;
     u32 temp_s1;
 
-    temp_s1 = arg3 & 0xFFFF;
-    *(s32 *)&arg0Record->matrix[3][0] = arg1;
-    *(s32 *)&arg0Record->matrix[3][2] = arg2;
+    temp_s1 = heading & 0xFFFF;
+    arg0Record->matrix[3][0] = x;
+    arg0Record->matrix[3][2] = z;
     if (temp_s1 != 0) {
         temp_f20 = angleCos(temp_s1);
         temp_f0 = angleSin(temp_s1);
@@ -31,16 +31,16 @@ void matrixSetYRotationScaled(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 
-void targetSetRotationBasis(void *target, s32 x, f32 height, s32 z, u16 heading) {
+void targetSetRotationBasis(void *target, f32 x, f32 y, f32 z, u16 heading) {
     ViewMatrix *targetRecord = target;
     f32 temp_f0;
     f32 temp_f20;
     u32 temp_s1;
 
-    *(s32 *)&targetRecord->matrix[3][0] = x;
-    targetRecord->matrix[3][1] = height;
+    targetRecord->matrix[3][0] = x;
+    targetRecord->matrix[3][1] = y;
     temp_s1 = heading & 0xFFFF;
-    *(s32 *)&targetRecord->matrix[3][2] = z;
+    targetRecord->matrix[3][2] = z;
     if (temp_s1 != 0) {
         temp_f20 = angleCos(temp_s1);
         temp_f0 = angleSin(temp_s1);

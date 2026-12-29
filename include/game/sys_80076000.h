@@ -854,7 +854,7 @@ void cartCommandServerLoop(void);
 #include "game/credits_screen_state.h"
 extern void value80327E50Clear(void);
 extern s32 gameStartStageFromMode(s32 mode);
-extern s8 D_801B4AE0;
+extern u8 D_801B4AE0;
 extern s32 D_80327B4C;
 s32 gameRunStateUntilResolved(s32 state);
 
@@ -1210,7 +1210,7 @@ extern void effectSpawnKind26(Vec3f *position, s32 variant);
 extern void effectSpawnSpinBurst(f32 *position, s32 arg1);
 extern void effectBroadcastRadius(void *sender, PointZX *center, f32 radius, f32 damage, u8 owner);
 void soundPlayEffectByNearestPlayerDistance(s32, f32, f32, f32);
-s32 pickupEffectSpawn(struct PolygonPoint *, s32, s32, s32);
+s32 pickupEffectSpawn(struct PolygonPoint *position, s32 kind, s32 duration, s32 team);
 s32 effectSpawnShot(u32, f32 *, u16, s8, s32, u8);
 struct PlayerRecord;
 void playerSetTwoLineMessage(struct PlayerRecord *, char *, char *, f32);

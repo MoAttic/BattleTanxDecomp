@@ -16,78 +16,47 @@ inline void screenLoadImage4(void) {
 }
 #include "shared/bt_menu_render.h"
 
-#ifdef NON_MATCHING
+/**
+ * Draw the logo picture, or the copyright and trademark notice once the picture is done.
+ */
 void imageScreen4Draw(void) {
-    Gfx *temp_t5;
-
     gfxAppendFilledRect(&D_803276D4, 0, 0, 0x140, 0xF0, 0, 0, 0, 0xFF);
-    temp_t5 = D_803276D4;
-    D_803276D4 = temp_t5 + 8;
-    temp_t5[7].words.w1 = 0xC00;
-    temp_t5[1].words.w0 = 0xBA001402;
-    D_803276D4 = temp_t5 + 10;
-    temp_t5[0].words.w0 = 0xE7000000;
-    temp_t5[0].words.w1 = 0;
-    temp_t5[1].words.w1 = 0;
-    temp_t5[2].words.w0 = 0xFCFFFFFF;
-    temp_t5[2].words.w1 = 0xFFFCF279;
-    temp_t5[3].words.w0 = 0xB900031D;
-    temp_t5[3].words.w1 = 0x0F0A4000;
-    temp_t5[4].words.w0 = 0xBA001301;
-    temp_t5[4].words.w1 = 0;
-    temp_t5[5].words.w0 = 0xBA001001;
-    temp_t5[5].words.w1 = 0;
-    temp_t5[6].words.w0 = 0xBA000C02;
-    temp_t5[6].words.w1 = 0;
-    temp_t5[7].words.w0 = 0xBA000903;
-    temp_t5[8].words.w0 = 0xBA000E02;
-    temp_t5[8].words.w1 = 0x8000;
-    temp_t5[9].words.w0 = 0xFCFFFFFF;
-    temp_t5[9].words.w1 = 0xFFFCF279;
-    D_803276D4 = temp_t5 + 11;
-    temp_t5[10].words.w0 = 0xBA000E02;
-    temp_t5[10].words.w1 = 0x8000;
-    if (D_auto_80328280 == 0) {
-        temp_t5[11].words.w0 = 0xFD100000;
-        temp_t5[12].words.w0 = 0xE8000000;
-        temp_t5[13].words.w1 = 0x07000000;
-        temp_t5[14].words.w0 = 0xE6000000;
-        temp_t5[15].words.w1 = 0x073FC000;
-        temp_t5[15].words.w0 = 0xF0000000;
-        D_803276D4 = temp_t5 + 16;
-        temp_t5[12].words.w1 = 0;
-        temp_t5[13].words.w0 = 0xF5000100;
-        temp_t5[14].words.w1 = 0;
-        temp_t5[16].words.w0 = 0xE7000000;
-        temp_t5[16].words.w1 = 0;
-        D_803276D4 = temp_t5 + 17;
-        temp_t5[11].words.w1 = (u32) ((*(s32 *)((u8 *)(D_803275F4) + 4)) + D_803275F4);
-        gfxDrawTextureTileScaled(&D_803276D4, (*(s32 *)((u8 *)(D_803275F4) + 4)) + D_803275F4 + 0x200, 2, 1, 0xB4, 0x3E, 0x20, 0x20, 0x46, 0x59, 0xB4, 0x3E, 0, 0, 1.0f, 1.0f);
-        return;
+    gDPPipeSync(D_803276D4++);
+    gDPSetCycleType(D_803276D4++, G_CYC_1CYCLE);
+    gDPSetCombineLERP(D_803276D4++, 0, 0, 0, TEXEL0, 0, 0, 0, TEXEL0, 0, 0, 0, TEXEL0, 0, 0, 0, TEXEL0);
+    gDPSetRenderMode(D_803276D4++, 0x0F0A4000, 0);
+    gDPSetTexturePersp(D_803276D4++, G_TP_NONE);
+    gDPSetTextureLOD(D_803276D4++, G_TL_TILE);
+    gDPSetTextureFilter(D_803276D4++, G_TF_POINT);
+    gDPSetTextureConvert(D_803276D4++, G_TC_FILT);
+    gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
+    gDPSetCombineLERP(D_803276D4++, 0, 0, 0, TEXEL0, 0, 0, 0, TEXEL0, 0, 0, 0, TEXEL0, 0, 0, 0, TEXEL0);
+    gDPSetTextureLUT(D_803276D4++, G_TT_RGBA16);
+    if (!D_auto_80328280) {
+        gDPLoadTLUT_pal256(D_803276D4++, SCREEN_PICTURE(1));
+        gfxDrawTextureTileScaled(&D_803276D4, (u8 *)(SCREEN_PICTURE(1) + 0x200), 2, 1, 180, 62, 0x20, 0x20, 70, 89, 180, 62, 0, 0, 1.0f, 1.0f);
+    } else {
+        gfxSetTextRenderState(&D_803276D4);
+        textSetColor(200, 200, 200, 255);
+        tableSelectIndex(1);
+        textSetPosition(30, 115);
+        textDrawStringCentered(&D_803276D4, &D_80134E80, 0, 320);
+        textSetPosition(30, 127);
+        textDrawStringCentered(&D_803276D4, &D_auto_80134E8C, 0, 320);
+        textSetPosition(30, 139);
+        textDrawStringCentered(&D_803276D4, &D_auto_80134EB8, 0, 320);
+        textSetPosition(30, 151);
+        textDrawStringCentered(&D_803276D4, &D_auto_80134EE4, 0, 320);
+        textSetPosition(30, 163);
+        textDrawStringCentered(&D_803276D4, &D_80134F10, 0, 320);
+        textSetPosition(30, 175);
+        textDrawStringCentered(&D_803276D4, &D_auto_80134F3C, 0, 320);
+        textSetPosition(30, 187);
+        textDrawStringCentered(&D_803276D4, &D_80134F6C, 0, 320);
+        textSetPosition(30, 199);
+        textDrawStringCentered(&D_803276D4, &D_80134F9C, 0, 320);
     }
-    gfxSetTextRenderState(&D_803276D4);
-    textSetColor(0xC8, 0xC8, 0xC8, 0xFF);
-    tableSelectIndex(1);
-    textSetPosition(0x1E, 0x73);
-    textDrawStringCentered(&D_803276D4, &D_80134E80, 0, 0x140);
-    textSetPosition(0x1E, 0x7F);
-    textDrawStringCentered(&D_803276D4, &D_auto_80134E8C, 0, 0x140);
-    textSetPosition(0x1E, 0x8B);
-    textDrawStringCentered(&D_803276D4, &D_auto_80134EB8, 0, 0x140);
-    textSetPosition(0x1E, 0x97);
-    textDrawStringCentered(&D_803276D4, &D_auto_80134EE4, 0, 0x140);
-    textSetPosition(0x1E, 0xA3);
-    textDrawStringCentered(&D_803276D4, &D_80134F10, 0, 0x140);
-    textSetPosition(0x1E, 0xAF);
-    textDrawStringCentered(&D_803276D4, &D_auto_80134F3C, 0, 0x140);
-    textSetPosition(0x1E, 0xBB);
-    textDrawStringCentered(&D_803276D4, &D_80134F6C, 0, 0x140);
-    textSetPosition(0x1E, 0xC7);
-    textDrawStringCentered(&D_803276D4, &D_80134F9C, 0, 0x140);
 }
-#else
-INCLUDE_ASM("span_1000", imageScreen4Draw);
-#endif
 
 /**
  * Show the fourth picture screen for four seconds. The second half has its own picture.

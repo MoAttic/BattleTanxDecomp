@@ -1,6 +1,7 @@
 #include "game/credits_screen_draw.h"
 #include <ultra64.h>
 #include "game/sys_80076000.h"
+#include "game/world_calls.h"
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
@@ -236,3 +237,63 @@ s32 menuReadConfirmButtons(void) {
     }
     return result;
 }
+
+#include "shared/bt_gfx.h"
+
+void creditsScreenOverlayDraw(Gfx **list) {
+    Gfx *gfx = *list;
+    u64 now;
+    f32 f;
+    tableSelectIndex(4);
+    now = (osGetTime() * 1000000 / D_80145DA0);
+    if (D_80327D42) {
+        D_80327D42 = 0;
+        D_80327D48 = (osGetTime() * 1000000 / D_80145DA0) + D_80327D64;
+        D_80327D50 = (osGetTime() * 1000000 / D_80145DA0) + 2000000;
+        D_80327D58 = (osGetTime() * 1000000 / D_80145DA0) + (D_80327D64 - 2000000);
+        D_80327D60 = 0;
+    }
+    if (now < D_80327D48) {
+        if (now <= D_80327D50) {
+            f = (f32)(D_80327D50 - now) / 2000000.0f;
+            f = 1.0f - f;
+            D_80327D60 = f * 255.0f;
+        }
+        if (now >= D_80327D58) {
+            f = (f32)(now - D_80327D58) / 2000000.0f;
+            f = 1.0f - f;
+            D_80327D60 = f * 255.0f;
+        }
+    }
+    if (D_80327D40 == 5) {
+        gfxAppendFilledRect(&gfx, 0, 0, 34, 240, 0, 0, 0, 255);
+        gfxAppendFilledRect(&gfx, 0, 0, 320, 19, 0, 0, 0, 255);
+        gfxAppendFilledRect(&gfx, 0, 134, 320, 134, 0, 0, 0, 255);
+        gfxAppendFilledRect(&gfx, 286, 0, 34, 240, 0, 0, 0, 255);
+        gfxSetTextRenderState(&gfx);
+        textSetPosition(0, 150);
+        textSetColor(200, 200, 200, D_80327D60);
+        switch (D_80327D41) {
+        case 0:
+            if (now > D_80327D48) {
+                D_80327D42 = 1;
+                D_80327D41 = 1;
+                D_80327D64 = 10000000;
+            }
+            textDrawLinesCentered(&gfx, D_80133C38, 4, 12, 0, 320);
+            break;
+        case 1:
+            if (now > D_80327D48) {
+                D_80327D42 = 1;
+                D_80327D41 = 2;
+            }
+            textDrawLinesCentered(&gfx, D_80133CAC, 4, 12, 0, 320);
+            break;
+        }
+    }
+    *list = gfx;
+}
+
+#include "include_asm.h"
+
+INCLUDE_DATA("span_1000", D_80073594);

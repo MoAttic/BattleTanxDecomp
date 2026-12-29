@@ -6,43 +6,55 @@
 #include "game/depth_samples.h"
 
 void depthSamplesWriteRect(s32 left, s32 z0, s32 right, s32 z1, s32 rows, s32 owner, s32 view) {
-    s32 owners[3];
-    s32 i, x, depth, covered = 1;
+    s32 owners[2][3];
+    s32 width = right - left;
+    s32 covered = 1;
+    s32 i, x, depth;
     DepthSample *sample;
 
+    if (width == 0) {
+        for (i = 0; i < rows; i++) {
+            if (z0 < D_802D5BC0[view][i][left].depth) {
+                D_802D5BC0[view][i][left].depth = z0;
+                D_802D5BC0[view][i][left].owner = owner;
+            }
+        }
+        return;
+    }
     for (i = 0; i < rows; i++) {
         sample = &D_802D5BC0[view][i][left];
         if (z0 < sample->depth) {
+            covered = 0;
             sample->depth = z0;
             sample->owner = owner;
-            covered = 0;
+        } else {
+            owners[0][i] = sample->owner;
         }
-        owners[i] = sample->owner;
-    }
-    if (left == right) {
-        return;
     }
     for (i = 0; i < rows; i++) {
         sample = &D_802D5BC0[view][i][right];
         if (z1 < sample->depth) {
+            covered = 0;
             sample->depth = z1;
             sample->owner = owner;
-            covered = 0;
-        }
-        if (sample->owner != owners[i]) {
-            covered = 0;
+        } else {
+            owners[1][i] = sample->owner;
         }
     }
     if (covered) {
-        return;
+        for (i = 0; i < rows && covered; i++) {
+            covered &= -(owners[0][i] == owners[1][i]);
+        }
+        if (covered) {
+            return;
+        }
     }
-    for (x = left + 1; x < right; x++) {
-        depth = z0 + (x - left) * (z1 - z0) / (right - left);
+    for (x = left + 1; x <= right - 1; x++) {
+        depth = z0 + (x - left) * (z1 - z0) / width;
         for (i = 0; i < rows; i++) {
-            sample = &D_802D5BC0[view][i][x];
-            if (depth < sample->depth) {
-                sample->depth = depth;
-                sample->owner = owner;
+            if (depth < D_802D5BC0[view][i][x].depth) {
+                D_802D5BC0[view][i][x].depth = depth;
+                D_802D5BC0[view][i][x].owner = owner;
             }
         }
     }

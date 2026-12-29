@@ -43,7 +43,7 @@ void effectDrawGateKind21(EffectKind21 *effect) {
 
     if (effect->flags & 4) {
         matrix.fixed = NULL;
-        targetSetRotationBasis(matrix.matrix, *(s32 *)&effect->x, 0, *(s32 *)&effect->z, effect->angle);
+        targetSetRotationBasis(matrix.matrix, effect->x, 0, effect->z, effect->angle);
         matrixScaleRows(matrix.matrix, D_auto_80074C78,
                       (17 - effect->count) / D_80074C74, D_auto_80074C78);
         scene = sceneGet();

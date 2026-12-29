@@ -419,7 +419,7 @@ block_61:
                         } while (var_a2 != (&D_auto_80072C24 + 0x40));
                         if ((*(u8 *)((u8 *)(arg0) + 0x31)) == 0) {
                             (*(u8 *)((u8 *)(arg0) + 0x31)) = 0x10U;
-                            targetSetRotationBasis(facing, (*(s32 *)((u8 *)(arg0) + 0x20)), 0, (*(s32 *)((u8 *)(arg0) + 0x1C)), (u16) (s32) (*(u16 *)((u8 *)(arg0) + 0x18)));
+                            targetSetRotationBasis(facing, (*(f32 *)((u8 *)(arg0) + 0x20)), 0, (*(f32 *)((u8 *)(arg0) + 0x1C)), (u16) (s32) (*(u16 *)((u8 *)(arg0) + 0x18)));
                             temp_v0_5 = temp_s4 * 0xC;
                             sp88[0] = *(s32 *)((u8 *)&D_auto_80125FD0 + temp_v0_5);
                             sp88[1] = *(s32 *)((u8 *)&D_auto_80125FD4 + temp_v0_5);
@@ -459,7 +459,7 @@ block_80:
                             goto block_85;
                         }
                         if ((*(u8 *)((u8 *)(arg0) + 0x32)) != 0) {
-                            targetSetRotationBasis(facing, (*(s32 *)((u8 *)(arg0) + 0x20)), 0, (*(s32 *)((u8 *)(arg0) + 0x1C)), (u16) (s32) (*(u16 *)((u8 *)(arg0) + 0x18)));
+                            targetSetRotationBasis(facing, (*(f32 *)((u8 *)(arg0) + 0x20)), 0, (*(f32 *)((u8 *)(arg0) + 0x1C)), (u16) (s32) (*(u16 *)((u8 *)(arg0) + 0x18)));
                             temp_v0_6 = temp_s4 * 0xC;
                             sp88[0] = *(s32 *)((u8 *)&D_auto_80125FD0 + temp_v0_6);
                             sp88[1] = *(s32 *)((u8 *)&D_auto_80125FD4 + temp_v0_6);
@@ -637,7 +637,7 @@ block_151:
                             var_a2_2 += 0x10;
                             var_a3_2 += 0x10;
                         } while (var_a2_2 != (&D_auto_80072C24 + 0x40));
-                        targetSetRotationBasis(facing, (*(s32 *)((u8 *)(arg0) + 0x20)), 0, (*(s32 *)((u8 *)(arg0) + 0x1C)), (u16) (s32) (*(u16 *)((u8 *)(arg0) + 0x18)));
+                        targetSetRotationBasis(facing, (*(f32 *)((u8 *)(arg0) + 0x20)), 0, (*(f32 *)((u8 *)(arg0) + 0x1C)), (u16) (s32) (*(u16 *)((u8 *)(arg0) + 0x18)));
                         temp_v0_10 = temp_s4 * 0xC;
                         spD8[0] = *(s32 *)((u8 *)&D_auto_80125FD0 + temp_v0_10);
                         spD8[1] = *(s32 *)((u8 *)&D_auto_80125FD4 + temp_v0_10);

@@ -1026,58 +1026,67 @@ typedef struct PathEdge {
     s32 open;
     struct PolygonPoint point;
     f32 distance;
+    s32 spare; /* nothing reads or writes it */
 } PathEdge;
 
 #ifdef NON_MATCHING
 s32 meshPathFindCrossingEdge(u16 id, f32 *point, s32 checkFirst, s32 checkSecond, u16 *first, u16 *second) {
     PathEdge edges[3];
-    MeshCorner *cell = (MeshCorner *)meshTrianglesForCell(id);
-    f32 a = D_80074414;
-    f32 b = D_auto_80074418;
-    u16 i, left = 0, right = 0, other;
-    s32 found = 0;
+    s32 cell = meshTrianglesForCell(id);
+    s32 firstFound = 0;
+    f32 a = 16000.0f;
+    f32 b = 0.01f;
+    s32 secondFound = 0;
+    u16 left = 0, right = 0;
+    u16 i, other;
 
     *first = 0;
     *second = 0;
-    if (cell == NULL) {
+    if (cell == 0) {
         return 0;
     }
     for (i = 0; i < 3; i++) {
         PathEdge *edge = &edges[i];
+        u16 id3 = id * 3 + i;
+        s32 open = 0;
+        u16 neighbor = ((MeshCorner *)cell)[i].neighbor;
 
-        edge->id = id * 3 + i;
-        edge->neighbor = cell[i].neighbor;
-        edge->open = edge->neighbor != 0 && !meshCellEnabled(edge->neighbor / 3);
-        meshEdgeMidpointPoint(edge->id, &edge->point);
+        edge->id = id3;
+        edge->neighbor = neighbor;
+        if (neighbor != 0) {
+            open = !meshCellEnabled(neighbor / 3);
+        }
+        edge->open = open;
+        meshEdgeMidpointPoint(id3, &edge->point);
         edge->distance = pointDistanceApprox((f32 *)&edge->point, point);
-        if (a < edge->distance) {
-            a = edge->distance;
+        if (a < edges[i].distance) {
+            a = edges[i].distance;
             left = i;
         }
-        if (b < edge->distance) {
-            b = edge->distance;
+        if (b < edges[i].distance) {
+            b = edges[i].distance;
             right = i;
         }
     }
     if (left == right) {
         right = (left + 1) % 3;
     }
-    other = 3 - left - right;
+    other = 3 - (left + right);
     if (!checkFirst || edges[left].open) {
         *first = edges[left].id;
-        found = 1;
+        firstFound = 1;
     } else if (edges[other].open) {
         *first = edges[other].id;
-        found = 1;
+        firstFound = 1;
     }
     if (!checkSecond || edges[right].open) {
         *second = edges[right].id;
+        secondFound = 1;
     } else if (edges[other].open) {
         *second = edges[other].id;
-    } else {
-        return 0;
+        secondFound = 1;
     }
-    return found;
+    return firstFound & secondFound;
 }
 #else
 INCLUDE_ASM("span_1000", meshPathFindCrossingEdge);

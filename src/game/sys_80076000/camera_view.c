@@ -487,7 +487,7 @@ void cameraApplyAnchorTarget(CameraEffect *record, s32 unused, AnchorFrame *sour
     case 2:
     case 3:
         matrixIdentity(target);
-        targetSetRotationBasis(target, *(s32 *)&record->x, 0, *(s32 *)&record->z, record->angle);
+        targetSetRotationBasis(target, record->x, 0, record->z, record->angle);
         break;
     case 1:
         modeAnimFrameMatrix(target, source->frame);
@@ -503,7 +503,7 @@ void cameraApplyAnchorTargetIfEnabled(CameraEffect *record, s32 unused, s32 enab
         case 2:
         case 3:
             matrixIdentity(target);
-            targetSetRotationBasis(target, *(s32 *)&record->x, 0, *(s32 *)&record->z, record->angle);
+            targetSetRotationBasis(target, record->x, 0, record->z, record->angle);
             break;
         case 1:
             modeAnimFrameMatrix(target, source->frame);

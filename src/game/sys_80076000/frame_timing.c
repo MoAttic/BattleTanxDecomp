@@ -529,8 +529,14 @@ int returnEleven(void) {
 }
 
 #ifdef NON_MATCHING
+/**
+ * Run the menu screens one after the other until a game starts or the player leaves.
+ * @param mode not read
+ * @return 1 for a new game, 2 for the demo, 0 for the end
+ */
 s32 gameRunScreenStateMachine(s32 mode) {
-    u8 previous;
+    s32 previous;
+    s32 *state = D_auto_801B4AB0;
 
     D_auto_801B4BF9 = 0;
     D_auto_801B4BF8 = 1;
@@ -539,31 +545,70 @@ s32 gameRunScreenStateMachine(s32 mode) {
     while (D_801B4AE0 != 11 && D_801B4AE0 != 13 && D_801B4AE0 != 20) {
         previous = D_801B4AE0;
         switch (previous) {
-        case 0: D_801B4AE0 = imageScreen4Run(); break;
-        case 1: D_801B4AE0 = imageScreen1Run(); break;
-        case 2: D_801B4AE0 = optionsScreenRun(); break;
-        case 3: D_801B4AE0 = digitScreenRun(); break;
-        case 4: D_801B4AE0 = menuRunSelectionScreen(); break;
-        case 5: D_801B4AE0 = settingsScreenRun(); break;
-        case 6: D_801B4AE0 = controllerSetupScreenRun(); break;
-        case 7: D_801B4AE0 = menuRunPlayerSelect(); break;
-        case 8: D_801B4AE0 = indexScreenRun(); break;
-        case 9: D_801B4AE0 = screenRunLoop(); break;
-        case 10: D_801B4AE0 = saveScreenRun(); break;
-        case 12: D_801B4AE0 = 11; break;
-        case 14: D_801B4AE0 = titleScreenRun(); break;
-        case 15: D_801B4AE0 = introScreenRun(); break;
-        case 16: D_801B4AE0 = legalScreenRun(); break;
-        case 17: D_801B4AE0 = warningScreenRun(); break;
-        case 18: D_801B4AE0 = creditsScreenRun(); break;
-        case 19: D_801B4AE0 = creditsImageScreenRun(); break;
+        case 15:
+            D_801B4AE0 = introScreenRun();
+            break;
+        case 16:
+            D_801B4AE0 = legalScreenRun();
+            break;
+        case 17:
+            D_801B4AE0 = warningScreenRun();
+            break;
+        case 18:
+            D_801B4AE0 = creditsScreenRun();
+            break;
+        case 19:
+            D_801B4AE0 = creditsImageScreenRun();
+            break;
+        case 0:
+            D_801B4AE0 = imageScreen4Run();
+            break;
+        case 1:
+            D_801B4AE0 = imageScreen1Run();
+            break;
+        case 2:
+            D_801B4AE0 = optionsScreenRun();
+            break;
+        case 3:
+            D_801B4AE0 = digitScreenRun();
+            break;
+        case 4:
+            D_801B4AE0 = menuRunSelectionScreen();
+            break;
+        case 5:
+            D_801B4AE0 = settingsScreenRun();
+            break;
+        case 9:
+            D_801B4AE0 = screenRunLoop();
+            break;
+        case 10:
+            D_801B4AE0 = saveScreenRun();
+            break;
+        case 6:
+            D_801B4AE0 = controllerSetupScreenRun();
+            break;
+        case 7:
+            D_801B4AE0 = menuRunPlayerSelect();
+            break;
+        case 8:
+            D_801B4AE0 = indexScreenRun();
+            break;
+        case 14:
+            D_801B4AE0 = titleScreenRun();
+            break;
+        case 12:
+            D_801B4AE0 = 11;
+            break;
         }
-        screenTransitionSetup(previous, (u8)D_801B4AE0);
+        screenTransitionSetup(previous, D_801B4AE0);
     }
     cartWaitReady();
     D_auto_801B4BF8 = 0;
-    D_auto_801B4AB0[1] = D_80134E58;
-    return D_801B4AE0 == 11 ? 1 : (D_801B4AE0 != 20) * 2;
+    state[1] = D_80134E58;
+    if (D_801B4AE0 == 11) {
+        return 1;
+    }
+    return D_801B4AE0 != 20 ? 2 : 0;
 }
 #else
 INCLUDE_ASM("span_1000", gameRunScreenStateMachine);

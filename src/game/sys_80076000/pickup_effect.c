@@ -22,7 +22,11 @@ void stringBuffer802D5BA0Clear(void) {
 
 /* weightedRandomIndex -- picks an index at random, weighted by the byte table D_802D5BA0 whose total is D_802D5BB7. */
 
-int weightedRandomIndex(void) {
+/**
+ * Pick a pickup kind at random, weighted by how many of each kind the level holds.
+ * @return TODO
+ */
+inline int weightedRandomIndex(void) {
     int r;
     int i = 0;
     r = randomNext() % D_802D5BB7;
@@ -54,7 +58,7 @@ void effectDrawTargetModel(void *object) {
                 }
             }
         }
-        targetSetRotationBasis(matrix.matrix, (*(s32 *)((u8 *)(effect) + 0x10)), 0, (*(s32 *)((u8 *)(effect) + 0xC)), (s32) (*(u16 *)((u8 *)(effect) + 0x14)));
+        targetSetRotationBasis(matrix.matrix, (*(f32 *)((u8 *)(effect) + 0x10)), 0, (*(f32 *)((u8 *)(effect) + 0xC)), (s32) (*(u16 *)((u8 *)(effect) + 0x14)));
         sceneDrawModelIfVisibleMasked(sceneGet(), D_auto_802D5A30[D_auto_80125CE0[(*(s32 *)((u8 *)(effect) + 0x18))]], matrix.matrix, 3, 0, effect + 0xC, (s32) (*(u8 *)((u8 *)(effect) + 0x30)));
     }
 }
@@ -73,16 +77,43 @@ inline void quadOffsetFromOrigin(struct PolygonPoint *origin, struct PolygonPoin
     }
 }
 
-#ifdef NON_MATCHING
-s32 pickupEffectSpawn(struct PolygonPoint *position, s32 kind, s32 duration, s32 owner) {
-    EffectKind03 *effect;
+/**
+ * Put a pickup into the spatial index at its position.
+ * @param effect the pickup
+ */
+/**
+ * Put a pickup into the spatial index at its position.
+ * @param effect the pickup
+ */
+static inline void pickupInsertRecord(EffectKind03 *effect) {
     struct PolygonPoint corners[4];
 
-    if (kind == 5 ? D_80134E69 : (kind && !D_80134E65)) {
-        return 0;
+    quadOffsetFromOrigin((struct PolygonPoint *)&effect->position, corners);
+    effect->record = spatialRecordInsert((s32)effect, effect->position.x, effect->position.z, -35, 35, -35, 35, 2, 0);
+}
+
+/**
+ * Create a pickup and put it into the spatial index.
+ * @param position the ground point
+ * @param kind the pickup kind
+ * @param duration how many ticks it stays, or 0 for good
+ * @param team the team it belongs to, or -1
+ * @return 0, or -1 when no effect is free
+ */
+s32 pickupEffectSpawn(struct PolygonPoint *position, s32 kind, s32 duration, s32 team) {
+    EffectKind03 *effect;
+
+    if (kind != 0) {
+        if (kind == 5) {
+            if (D_80134E69) {
+                return 0;
+            }
+        } else if (!D_80134E65) {
+            return 0;
+        }
     }
     effect = effectAllocate(duration > 0, 3, sizeof(EffectKind03));
-    if (!effect) {
+    if (effect == NULL) {
         return -1;
     }
     if (kind != 1 && duration == 0) {
@@ -91,89 +122,45 @@ s32 pickupEffectSpawn(struct PolygonPoint *position, s32 kind, s32 duration, s32
     }
     effect->kind = kind;
     effect->taken = 0;
-    effect->position = *(PointZX *)position;
-    quadOffsetFromOrigin(position, corners);
-    effect->record = spatialRecordInsert((s32)effect, (s32)position->x, (s32)position->y,
-                                   -35, 35, -35, 35, 2, 0);
-    effect->deadline = duration > 0 ? D_801B4AA8 + duration : 0;
+    effect->position.x = position->x;
+    effect->position.z = position->y;
+    pickupInsertRecord(effect);
+    if (duration > 0) {
+        effect->deadline = D_801B4AA8 + duration;
+    } else {
+        effect->deadline = 0;
+    }
     effect->respawnTick = 0;
-    effect->team = owner;
+    effect->team = team;
     effect->viewMask = 0xFF;
     return 0;
 }
 
-void effectKind03Update(void *arg0, s32 *arg1) {
-    s32 sp28[8];
-    f32 sp48[8];
-    s32 *var_a0_2;
-    f32 *var_v1;
-    f32 temp_f2;
-    s32 temp_v1;
-    s32 temp_v1_2;
-    s32 var_a1_2;
-    s32 var_s0;
-    u32 var_a0;
-    u8 *var_a1;
+/**
+ * Take a pickup away once it is taken or its time is over, or bring it back as a new kind.
+ * @param effect the pickup
+ * @param state where the new state of the effect goes |
+ */
+void effectKind03Update(EffectKind03 *effect, s32 *state) {
+    s32 delay;
 
-    if (((*(u8 *)((u8 *)(arg0) + 0x20)) == 0) || ((gameStateModeIs3To6() == 0) && (D_80134E66 != 0))) {
-        temp_v1 = (*(s32 *)((u8 *)(arg0) + 0x28));
-        if (temp_v1 != 0) {
-            if (((*(u8 *)((u8 *)(arg0) + 0x20)) != 0) || (D_801B4AA8 >= temp_v1)) {
-                goto block_6;
-            }
-        } else {
-            if ((*(u8 *)((u8 *)(arg0) + 0x20)) != 0) {
-                (*(u8 *)((u8 *)(arg0) + 0x20)) = 0U;
-                spatialRecordRemove((*(s32 *)((u8 *)(arg0) + 0x1C)));
-                (*(s32 *)((u8 *)(arg0) + 0x24)) = (s32) (D_801B4AA8 + ((randomNext() % 3600) + 0x708));
-                return;
-            }
-            temp_v1_2 = (*(s32 *)((u8 *)(arg0) + 0x24));
-            if ((temp_v1_2 != 0) && (temp_v1_2 < D_801B4AA8)) {
-                (*(s32 *)((u8 *)(arg0) + 0x24)) = 0;
-                var_a0 = randomNext() % (u8) D_802D5BB7;
-                var_s0 = 0;
-                if ((s32) var_a0 >= (s32) D_802D5BA0) {
-                    var_a1 = &D_802D5BA0;
-                    do {
-                        var_s0 += 1;
-                        var_a0 -= *var_a1;
-                        var_a1 += 1;
-                    } while ((s32) var_a0 >= (s32) D_802D5BA0[var_s0]);
-                }
-                (*(s32 *)((u8 *)(arg0) + 0x18)) = var_s0;
-                sp48[0] = D_80071E64.points[0].y;
-                sp48[1] = D_80071E64.points[0].x;
-                sp48[2] = D_80071E64.points[1].y;
-                sp48[3] = D_80071E64.points[1].x;
-                sp48[4] = D_80071E64.points[2].y;
-                sp48[5] = D_80071E64.points[2].x;
-                sp48[6] = D_80071E64.points[3].y;
-                sp48[7] = D_80071E64.points[3].x;
-                var_a1_2 = 0;
-                var_a0_2 = &sp28[0];
-                var_v1 = &sp48[0];
-                do {
-                    (*(f32 *)((u8 *)(var_a0_2) + 4)) = (f32) ((*(f32 *)((u8 *)(var_v1) + 4)) + (*(f32 *)((u8 *)((arg0 + 0xC)) + 4)));
-                    temp_f2 = (*(f32 *)((u8 *)(var_v1) + 0)) + (*(f32 *)((u8 *)(arg0) + 0xC));
-                    var_a1_2 += 1;
-                    var_v1 += 2;
-                    (*(f32 *)((u8 *)(var_a0_2) + 0)) = temp_f2;
-                    var_a0_2 += 2;
-                } while (var_a1_2 < 4);
-                (*(s32 *)((u8 *)(arg0) + 0x1C)) = spatialRecordInsert(arg0, (s32) (*(f32 *)((u8 *)(arg0) + 0x10)), (s32) (*(f32 *)((u8 *)(arg0) + 0xC)), -0x23, 0x23, -0x23, 0x23, 2, 0);
-            }
+    if ((effect->taken && (gameStateModeIs3To6() || !D_80134E66)) ||
+        (effect->deadline != 0 && (effect->taken || effect->deadline <= D_801B4AA8))) {
+        *state = 2;
+        spatialRecordRemove(effect->record);
+    } else if (effect->deadline == 0) {
+        if (effect->taken) {
+            effect->taken = 0;
+            spatialRecordRemove(effect->record);
+            delay = randomNext() % 3600 + 1800;
+            effect->respawnTick = D_801B4AA8 + delay;
+        } else if (effect->respawnTick != 0 && effect->respawnTick < D_801B4AA8) {
+            effect->respawnTick = 0;
+            effect->kind = weightedRandomIndex();
+            pickupInsertRecord(effect);
         }
-    } else {
-block_6:
-        *arg1 = 2;
-        spatialRecordRemove((*(s32 *)((u8 *)(arg0) + 0x1C)));
     }
 }
-#else
-INCLUDE_ASM("span_1000", pickupEffectSpawn);
-INCLUDE_ASM("span_1000", effectKind03Update);
-#endif
 #include "shared/bt_span_1000_code_8008f248.h"
 #include "span_1000/code_8008f4ec.h"
 

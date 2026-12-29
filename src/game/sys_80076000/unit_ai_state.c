@@ -39,55 +39,81 @@ inline s32 unitCanReachTargetEffect(CombatUnit *unit, void *object, u32 serial) 
     historyQueuePush((U16HistoryQueue *)storage, unit->route.slot * 3);
     return (u16)meshPathStepCell(storage, &origin, &target->point, 1, 0) != 0;
 }
-#ifdef NON_MATCHING
+/**
+ * Whether a unit is in a mode.
+ * @param unit the combat unit
+ * @param mode the mode
+ * @return 1 when it is
+ */
+static inline s32 unitInMode(CombatUnit *unit, s32 mode) {
+    return unit->mode == mode;
+}
+
 #include "game/world_data.h"
 
+/**
+ * Keep the target a unit tracks while it can reach it, or score the units of the other teams and pick one.
+ * @param context the AI context of the unit
+ * @param weights the weight of each part of the score
+ * @param tracking where to tell whether the old target stays, or NULL
+ * @return the number of the unit to attack, or 255
+ */
 s16 aiResolveUnitTracking(AiUnitContext *context, f32 *weights, s32 *tracking) {
-    CombatUnit *unit = context->unit;
-    AiGroup *group;
+    PlayerRecord *player = context->player;
     CombatUnit *candidate;
     UnitPairing *pair;
     f32 best, score;
-    s16 selected = 0xFF;
+    s16 selected;
     s16 id;
-    u16 i;
+    u16 i, count;
+    s16 *ids;
 
     if (tracking) {
+        CombatUnit *unit = context->unit;
+
         if (unitCanReachTargetEffect(unit, unit->tracked, 0)) {
             *tracking = 1;
             return 0xFF;
         }
         *tracking = 0;
-        unit->tracked = NULL;
-        unit->tracking = 0;
+        context->unit->tracked = NULL;
+        context->unit->tracking = 0;
     }
-    group = &context->team->allies;
+    selected = 0xFF;
     best = weights[0] - 1e-10f;
-    for (i = 0; i < group->unitCount; i++) {
-        id = group->unitIds[i];
+    count = context->team->allies.unitCount;
+    ids = context->team->allies.unitIds;
+    for (i = 0; i < count; i++) {
+        id = ids[i];
         candidate = unitGetRecord(id);
-        if (!candidate->visible) continue;
-        pair = unitFindPairing(context->unitId, id);
-        score = 0.0f;
-        if (pair->flags[1] && unitIsIdleLongEnough(candidate)) score += weights[1];
-        score += weights[2] * aiScoreLinkCountA(candidate);
-        if (candidate->mode == 1) score += weights[4];
-        if (candidate->flags & 4) score += weights[3];
-        score += weights[5] * pair->value * 0.00004f;
-        if ((candidate->flags & 4) && !context->player->isAi) score = 0.0f;
-        if (score > best) {
-            selected = id;
-            best = score;
+        if (candidate->visible) {
+            pair = unitFindPairing(context->unitId, id);
+            score = 0.0f;
+            if (pair->flags[1] && unitIsIdleLongEnough(candidate)) {
+                score += weights[1];
+            }
+            score += weights[2] * aiScoreLinkCountA(candidate);
+            if (unitInMode(candidate, 1)) {
+                score += weights[4];
+            }
+            if (candidate->flags & 4) {
+                score += weights[3];
+            }
+            score += weights[5] * pair->value * 0.00004f;
+            if ((candidate->flags & 4) && !player->isAi) {
+                score = 0.0f;
+            }
+            if (score > best) {
+                selected = id;
+                best = score;
+            }
         }
     }
     if (selected == 0xFF && tracking && !*tracking) {
-        aiSetParameter(unit, 0x1002, 0.0f);
+        aiSetParameter(context->unit, 0x1002, 0.0f);
     }
     return selected;
 }
-#else
-INCLUDE_ASM("span_1000", aiResolveUnitTracking);
-#endif
 
 /**
  * Pick the team unit with the lowest pairing value that has a record flag.
@@ -343,16 +369,6 @@ inline void unitAwardKillPair(CombatUnit *first, CombatUnit *second)
  * team, set the contact latch of the one that was targeted. Otherwise apply the damage, status and score changes of
  * the effect to the unit.
  */
-/**
- * Whether a unit is in a mode.
- * @param unit the combat unit
- * @param mode the mode
- * @return 1 when it is
- */
-static inline s32 unitInMode(CombatUnit *unit, s32 mode) {
-    return unit->mode == mode;
-}
-
 /**
  * Answer a contact of a computer driven unit: a box blows up, two attackers of different teams kill each other, a
  * waiting unit pauses.

@@ -2521,7 +2521,7 @@ block_14:
                         var_a3 += 4;
                     } while (var_a2 != &D_80072800 + 16);
                     *var_a3 = *var_a2;
-                    targetSetRotationBasis(sp10C, (*(s32 *)&sp50[0]), sp50[1], (*(s32 *)&sp50[2]), (u16) (((D_801B4AA0 % 30) * 0x888) & 0xFFFF));
+                    targetSetRotationBasis(sp10C, sp50[0], sp50[1], sp50[2], (u16) (((D_801B4AA0 % 30) * 0x888) & 0xFFFF));
                     sceneSpawnForMaskedPlayers(temp_v0, (s32) D_auto_802D5A60, sp10C, 0, 0, (u8) sp114);
                 } else {
                     sceneQueueBillboardParts(temp_v0, D_auto_802D5AAC, sp50, temp_f20, temp_f20, 0, 0, 0, 0, sp114);

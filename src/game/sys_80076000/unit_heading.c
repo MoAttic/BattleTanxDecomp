@@ -111,55 +111,56 @@ u16 unitHeadingFromMotionVector(CombatUnit *unit, Kinematics *motion) {
     return heading;
 }
 
-#ifdef NON_MATCHING
 #include "shared/bt_span_1000_code_80107168.h"
 
-s32 unitUpdateSpatialBox(CombatUnit *entity, s32 a, s32 b, u16 angle) {
-    CombatUnit *unit = (CombatUnit *)entity;
-    union { s32 bits; f32 value; } x, z;
+/**
+ * Place a unit at a start point when nothing else stands there.
+ * @param unit the combat unit
+ * @param x the ground x
+ * @param z the ground z
+ * @param heading the heading
+ * @return 1, or -1 when the place is taken
+ */
+s32 unitUpdateSpatialBox(CombatUnit *unit, f32 x, f32 z, u16 heading) {
     AreaBox box;
     struct QueryResult *hits[16];
     s32 count;
-    s32 radius, back, front;
+    AreaBox *area = &box;
 
-    x.bits = a;
-    z.bits = b;
     switch (unit->kind) {
     case 0:
-        radius = 35;
-        back = 73;
-        front = 81;
+        areaBoxInit(&box, x, z, -35, 35, -73, 81, heading);
         break;
     case 1:
-        radius = 26;
-        back = 38;
-        front = 26;
+        areaBoxInit(area, x, z, -26, 26, -38, 26, heading);
         break;
     case 2:
-        radius = 60;
-        back = 75;
-        front = 81;
+        areaBoxInit(&box, x, z, -60, 60, -75, 81, heading);
         break;
-    default:
-        return -1;
     }
-
-    areaBoxInit(&box, (s32)x.value, (s32)z.value, -radius, radius, -back, front, angle);
     spatialQueryBox(&box, 16, hits, &count);
-    if (count && (count != 1 || hits[0] != unit->effect)) {
-        return -1;
-    }
-    unit->position[0] = unit->motion.posX = x.value;
-    unit->position[2] = unit->motion.posZ = z.value;
-    unit->heading = unit->hullHeading = unit->turretHeading = angle * 0.005493164f;
+    if (count == 0 || (count == 1 && hits[0] == unit->effect)) {
+    unit->position[0] = x;
+    unit->position[2] = z;
+    unit->turretHeading = unit->hullHeading = unit->heading = heading * (360.0f / 65536.0f);
+    unit->motion.posX = unit->position[0];
+    unit->motion.posZ = unit->position[2];
     spatialRecordRemove(unit->record);
-    unit->record = spatialRecordInsert((s32)unit->effect, (s32)x.value, (s32)z.value,
-                                   -radius, radius, -back, front, 0x4D6, angle);
-    return 1;
+    switch (unit->kind) {
+    case 0:
+        unit->record = spatialRecordInsert((s32)unit->effect, unit->position[0], unit->position[2], -35, 35, -73, 81, 0x4D6, heading);
+        break;
+    case 1:
+        unit->record = spatialRecordInsert((s32)unit->effect, unit->position[0], unit->position[2], -26, 26, -38, 26, 0x4D6, heading);
+        break;
+    case 2:
+        unit->record = spatialRecordInsert((s32)unit->effect, unit->position[0], unit->position[2], -60, 60, -75, 81, 0x4D6, heading);
+        break;
+    }
+        return 1;
+    }
+    return -1;
 }
-#else
-INCLUDE_ASM("span_1000", unitUpdateSpatialBox);
-#endif
 #include "shared/bt_span_1000_code_8007a470.h"
 #include "shared/bt_span_1000_code_8008011c.h"
 

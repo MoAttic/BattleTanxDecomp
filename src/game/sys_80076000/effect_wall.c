@@ -159,101 +159,70 @@ void effectSpawnKind18(EffectHeader *owner, Vec3f *position, u16 angle)
     }
 }
 
-#ifdef NON_MATCHING
 #include "game/effect_drawing.h"
 
-void effectKind18Draw(QueryObject *arg0) {
-    s32 spE8[4];
-    u8 sp48[4];
-    u8 sp40[4];
-    f32 sp28[2];
-    f32 sp30[3];
-    f32 sp50[3];
-    EffectMatrix16 sp60;
-    s32 spA0;
-    EffectMatrix16 spA8;
-    f32 (*var_a3)[4];
-    s32 *var_a1;
-    s32 *var_a2_2;
-    s32 *var_s0;
-    s32 *var_s1;
-    Scene *temp_a0;
-    f32 *var_a2;
-    f32 temp_f2;
-    f32 var_a3_2;
-    f32 var_f20;
-    f32 var_f22;
-    s32 temp_v1;
-    s32 temp_v1_2;
-    s32 var_a2_3;
-    s32 var_v0;
+/**
+ * Draw the flash on a shield where a shot hit it.
+ * @param object the flash |
+ */
+void effectKind18Draw(void *object) {
+    PointZX point;
+    Vec3f position;
+    u8 env[4];
+    u8 prim[4];
+    Vec3f offset;
+    ViewMatrix matrix = {
+        {
+            { 1.0f, 0.0f, 0.0f, 0.0f },
+            { 0.0f, 1.0f, 0.0f, 0.0f },
+            { 0.0f, 0.0f, 1.0f, 0.0f },
+            { 0.0f, 0.0f, 0.0f, 1.0f },
+        },
+        NULL,
+    };
+    EffectKind18 *effect = object;
+    EffectMatrix16 rotated;
+    u32 commands[4];
+    Scene *scene;
+    f32 phase;
+    f32 size;
 
-    var_a3 = sp60.m;
-    var_a2 = &D_80074E08;
-    do {
-        var_a3[0][0] = (*(f32 *)((u8 *)(var_a2) + 0));
-        var_a3[0][1] = (*(f32 *)((u8 *)(var_a2) + 4));
-        var_a3[0][2] = (*(f32 *)((u8 *)(var_a2) + 8));
-        var_a3[0][3] = (*(f32 *)((u8 *)(var_a2) + 0xC));
-        var_a2 += 4;
-        var_a3++;
-    } while (var_a2 != (void *)((u8 *)&D_80074E08 + 0x40));
-    spA0 = *(s32 *)var_a2;
-    var_v0 = 0x10;
-    if ((*(s32 *)((u8 *)(arg0) + 0x20)) == (*(QueryResult **)((u8 *)(arg0) + 0x1C))->serial) {
-        spA0 = 0;
-        temp_v1 = (*(QueryResult **)((u8 *)(arg0) + 0x1C))->kind;
-        if (D_802C3804[temp_v1].callback != NULL) {
-            D_802C3804[temp_v1].callback((*(QueryResult **)((u8 *)(arg0) + 0x1C)), arg0, 6, NULL, &sp50[0]);
+    if (effect->ownerSerial != effect->owner->serial) {
+        effect->frame = 16;
+    } else {
+        matrix.fixed = NULL;
+        if (D_802C3804[effect->owner->kind].callback) {
+            D_802C3804[effect->owner->kind].callback((QueryResult *)effect->owner, (QueryObject *)effect, 6, NULL, &offset);
         }
-        sp30[0] = sp50[0] + (*(f32 *)((u8 *)(arg0) + 0xC));
-        sp30[1] = sp50[1] + (*(f32 *)((u8 *)(arg0) + 0x10));
-        sp30[2] = sp50[2] + (*(f32 *)((u8 *)(arg0) + 0x14));
-        temp_v1_2 = (*(s32 *)((u8 *)(arg0) + 0x24));
-        if (temp_v1_2 >= 7) {
-            var_f20 = (f32) (temp_v1_2 - 6) / 10.0f;
-            var_s1 = &D_auto_80139604;
-            var_a1 = &D_auto_80139604;
-            var_s0 = &D_auto_80139608;
-            var_a2_2 = &D_auto_80139608;
-            var_a3_2 = var_f20;
-            var_f22 = (1.0f - var_f20) * 48.0f;
+        position.x = offset.x + effect->position.x;
+        position.y = offset.y + effect->position.y;
+        position.z = offset.z + effect->position.z;
+        if (effect->frame > 6) {
+            phase = (effect->frame - 6) / 10.0f;
+            size = (1.0f - phase) * 48.0f;
+            colorLerpRgba(env, &D_auto_80139604, &D_auto_80139608, phase);
+            colorLerpRgba(prim, &D_auto_80139604, &D_auto_80139608, phase);
         } else {
-            var_f20 = (f32) temp_v1_2 / 6.0f;
-            var_s1 = &D_auto_80139600;
-            var_a1 = &D_auto_80139600;
-            var_s0 = &D_auto_80139604;
-            var_a2_2 = &D_auto_80139604;
-            var_a3_2 = var_f20;
-            var_f22 = var_f20 * 48.0f;
+            phase = effect->frame / 6.0f;
+            size = phase * 48.0f;
+            colorLerpRgba(env, &D_auto_80139600, &D_auto_80139604, phase);
+            colorLerpRgba(prim, &D_auto_80139600, &D_auto_80139604, phase);
         }
-        colorLerpRgba(sp40[0], var_a1, var_a2_2, var_a3_2);
-        colorLerpRgba(sp48[0], var_s1, var_s0, var_f20);
-        vec3CopyToUnk30(&sp60, &sp30[0]);
-        temp_f2 = (f32) (*(s32 *)((u8 *)(arg0) + 0x24)) * 1820.4445f;
-        if (!(2147483600.0f <= temp_f2)) {
-            var_a2_3 = (s32) temp_f2;
-        } else {
-            var_a2_3 = (s32) (temp_f2 - 2147483600.0f) | 0x80000000;
-        }
-        matrixRotateZByAngle(&sp60, &spA8, var_a2_3 & 0xFFFF);
-        matrixRotateYByAngle((f32 (*)[4]) &spA8, (f32 (*)[4]) &sp60, (*(u16 *)((u8 *)(arg0) + 0x18)));
-        matrixScaleRows((f32 (*)[4]) &sp60, var_f22, var_f22, var_f22);
-        temp_a0 = sceneGet();
-        spE8[0] = 0xFA000000;
-        spE8[2] = 0xFB000000;
-        spE8[1] = (sp48[0] << 0x18) | (sp48[1] << 0x10) | (sp48[2] << 8) | sp48[3];
-        sp28[1] = sp30[0];
-        sp28[0] = sp30[2];
-        spE8[3] = (sp40[0] << 0x18) | (sp40[1] << 0x10) | (sp40[2] << 8) | sp40[3];
-        sceneQueueDrawForVisibleViews(temp_a0, D_auto_802D5AB6, &sp60, 0, 4, 0, spE8[0], 2, &sp28[0], var_f22);
-        var_v0 = (*(s32 *)((u8 *)(arg0) + 0x24)) + 1;
+        vec3CopyToUnk30(&matrix, &position);
+        matrixRotateZByAngle((EffectMatrix16 *)&matrix, &rotated, (u32)(effect->frame * (65536.0f / 36.0f)));
+        matrixRotateYByAngle(rotated.m, matrix.matrix, effect->angle);
+        matrixScaleRows(matrix.matrix, size, size, size);
+        scene = sceneGet();
+        point.x = position.x;
+        point.z = position.z;
+        commands[0] = 0xFA000000;
+        commands[1] = ((u32)prim[0] << 24) | ((u32)prim[1] << 16) | ((u32)prim[2] << 8) | prim[3];
+        commands[2] = 0xFB000000;
+        commands[3] = ((u32)env[0] << 24) | ((u32)env[1] << 16) | ((u32)env[2] << 8) | env[3];
+        sceneQueueDrawForVisibleViews((s32)scene, D_auto_802D5AB6, (s32)&matrix, 0, 4, 0, (s32)commands, 2, &point, size);
+        effect->frame++;
     }
-    (*(s32 *)((u8 *)(arg0) + 0x24)) = var_v0;
 }
-#else
-INCLUDE_ASM("span_1000", effectKind18Draw);
-#endif
 INCLUDE_ASM("span_1000", func_800F29EC);
 
 s32 effectSpawnKind0E(f32 *origin, u16 heading, u8 player, s32 owner) {
