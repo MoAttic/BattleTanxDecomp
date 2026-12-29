@@ -951,10 +951,7 @@ SECTIONS
         . = MAX(., 0x44B4);
         src/span_1000/data_80075420.c.o(.data.D_800754B4);
         . = MAX(., 0x44B8);
-        . = ALIGN(8) /* src/game/sys_80076000/segment_intersect.c.o */;
         src/game/sys_80076000/segment_intersect.c.o(.rodata .rdata);
-        . = MAX(., 0x44C0);
-        src/game/sys_80076000/segment_intersect.c.o(.rodata.D_800754C0 .rdata.D_800754C0);
         . = MAX(., 0x4500);
         . = ALIGN(8) /* src/game/sys_80076000/segment_intersect_point.c.o */;
         src/game/sys_80076000/segment_intersect_point.c.o(.rodata .rdata);
