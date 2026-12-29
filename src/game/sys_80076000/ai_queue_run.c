@@ -224,7 +224,7 @@ s32 aiChooseAction(AiUnitContext *context) {
     }
 }
 
-void aiPushAction(AiUnitContext *context) {
+inline void aiPushAction(AiUnitContext *context) {
     struct ActionQueue {
         u32 count;
         u32 reserved;

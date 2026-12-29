@@ -1,4 +1,4 @@
-#include "game/legal_screen_draw.h"
+#include "game/legal_screen_state.h"
 #include "game/sys_80076000.h"
 #include <ultra64.h>
 #include "game/mapped_calls.h"

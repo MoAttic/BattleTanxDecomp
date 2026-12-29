@@ -82,7 +82,7 @@ void value80327E50Clear(void) {
 }
 
 #include "game/cart_boot.h"
-void creditsScreenLoadImage(void) {
+inline void creditsScreenLoadImage(void) {
     s32 size;
     size = D_B05A1110 - D_B0596EA0;
     cartDmaRead(D_B0596EA0, D_803DA800, size);
@@ -103,10 +103,10 @@ void creditsScreenLoadImage(void) {
     D_80132EF0 = 1;
 }
 
-#ifdef NON_MATCHING
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 
+#ifdef NON_MATCHING
 void creditsImageDrawPaletted(void) {
     u32 *offsets = (u32 *)D_803275F4;
     u8 *palette = D_803275F4 + offsets[1];
@@ -118,9 +118,13 @@ void creditsImageDrawPaletted(void) {
     gDPLoadTLUT_pal256(D_803276D4++, palette);
     gfxDrawTextureTileScaled(&D_803276D4, palette + 0x200, 2, 1, 0x114, 0xD2, 0x20, 0x20, 0x16, 0xF, 0x114, 0xD2, 0, 0, 1.0f, 1.0f);
 }
+#else
+INCLUDE_ASM("span_1000", creditsImageDrawPaletted);
+#endif
 
 #include "game/menu_timing.h"
 
+#ifdef NON_MATCHING
 void creditsImageScreenDraw(f32 elapsed) {
     f32 var_f2;
     s32 temp_a2;
@@ -265,11 +269,18 @@ block_17:
         break;
     }
 }
+#else
+INCLUDE_ASM("span_1000", creditsImageScreenDraw);
+#endif
 
 #include "shared/bt_span_1000_code_800abfd0.h"
 void creditsImageScreenDraw(f32);
 s32 menuReadConfirmButtonsB(void);
 
+/**
+ * Show the credits picture until a button is pressed.
+ * @return TODO
+ */
 s32 creditsImageScreenRun(void) {
     creditsScreenLoadImage();
     while (!D_80327EB1) {
@@ -279,7 +290,7 @@ s32 creditsImageScreenRun(void) {
         frameInitTarget();
         D_803276D4 = D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx));
         if (!D_80327EB1) {
-            creditsImageScreenDraw(1.0f);
+            creditsImageScreenDraw(D_800735AC);
         }
         gSPEndDisplayList(D_803276D4++);
         frameCallList0(D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx)));
@@ -296,20 +307,15 @@ s32 creditsImageScreenRun(void) {
         gameModeSet80137904(9);
         return 13;
     }
-    if (!D_80135770) {
-        gameModeSet80137904(11);
-        value801416F0SetFA();
-        D_80327B4C = 2;
-        return 13;
+    if (D_80135770) {
+        value803276E0Clear();
+        return 15;
     }
-    value803276E0Clear();
-    return 15;
+    gameModeSet80137904(11);
+    value801416F0SetFA();
+    D_80327B4C = 2;
+    return 13;
 }
-#else
-INCLUDE_ASM("span_1000", creditsImageDrawPaletted);
-INCLUDE_ASM("span_1000", creditsImageScreenDraw);
-INCLUDE_ASM("span_1000", creditsImageScreenRun);
-#endif
 #include "span_1000/code_800abfd0.h"
 #include "game/sys_80076000.h"
 

@@ -15,7 +15,7 @@
 
 #include "shared/bt_span_1000_code_8008b1f0.h"
 
-s32 unitCanReachTargetEffect(CombatUnit *unit, void *object, u32 serial) {
+inline s32 unitCanReachTargetEffect(CombatUnit *unit, void *object, u32 serial) {
     u32 storage[128];
     PointZX origin;
     EffectKind1B *target;

@@ -52,5 +52,6 @@ void textSetPosition(int, int);
 void textSetColor(int, int, int, int);
 void textDrawStringCentered(Gfx **, char *, int, int);
 extern void gfxSetTextRenderState(Gfx **gfxp);
+void introScreenDrawFrame(f32 unused);
 
 #endif

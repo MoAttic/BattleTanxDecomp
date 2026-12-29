@@ -890,7 +890,7 @@ void sequenceContactHandleEvent(EffectKind09 *effect, EffectContact *sender, voi
 INCLUDE_ASM("span_1000", sequenceContactHandleEvent);
 #endif
 
-void effectReportNodePositionUnlessFlag(void *arg0, s32 unused1, s32 unused2, void *arg3) {
+inline void effectReportNodePositionUnlessFlag(void *arg0, s32 unused1, s32 unused2, void *arg3) {
     void *temp_v0;
 
     if (!((*(u8 *)((u8 *)(arg0) + 0xC)) & 4)) {
@@ -900,79 +900,69 @@ void effectReportNodePositionUnlessFlag(void *arg0, s32 unused1, s32 unused2, vo
         (*(f32 *)((u8 *)(arg3) + 4)) = (f32) (*(f32 *)((u8 *)(temp_v0) + 0x48));
     }
 }
-void sequenceContactMarkNearA(void *arg0, s32 unused1, void *arg2) {
-    f32 temp_f12;
-    f32 temp_f4;
-    s16 var_v0_2;
-    s32 var_v0;
-    s32 var_v1;
-    u8 temp_v1;
-    void *temp_v0;
+/**
+ * Push a scripted object over, away from a point, unless it lies already.
+ * @param contact the object
+ * @param unused1 not read
+ * @param point the point it falls away from
+ */
+inline void sequenceContactMarkNearA(EffectKind09 *contact, s32 unused1, f32 *point) {
+    SceneObject *object;
+    f32 dx, dz;
 
-    temp_v1 = (*(u8 *)((u8 *)(arg0) + 0xC));
-    if (!(temp_v1 & 4)) {
-        (*(u8 *)((u8 *)(arg0) + 0xC)) = (u8) (temp_v1 | 3);
-        temp_v0 = (*(s32 *)((u8 *)(sceneGet()) + 0x568)) + ((*(s16 *)((u8 *)(arg0) + 0x12)) * 0x58);
-        temp_f4 = (*(f32 *)((u8 *)(arg2) + 4)) - (*(f32 *)((u8 *)(temp_v0) + 0x4C));
-        var_v0 = 1;
-        temp_f12 = (*(f32 *)((u8 *)(arg2) + 0)) - (*(f32 *)((u8 *)(temp_v0) + 0x48));
-        if (temp_f4 == 0.0f) {
-            var_v0 = 0;
-        }
-        var_v1 = 1;
-        if (temp_f12 == 0.0f) {
-            var_v1 = 0;
-        }
-        if ((var_v0 | var_v1) != 0) {
-            (*(u8 *)((u8 *)(arg0) + 0xC)) = (u8) ((*(u8 *)((u8 *)(arg0) + 0xC)) | 8);
-            if (-temp_f4 < 0.0f) {
-                var_v0_2 = -angleFromRadiansLookup(-temp_f12 / sqrtf((temp_f4 * temp_f4) + (temp_f12 * temp_f12)));
-            } else {
-                var_v0_2 = angleFromRadiansLookup(-temp_f12 / sqrtf((temp_f4 * temp_f4) + (temp_f12 * temp_f12)));
-            }
-            (*(s16 *)((u8 *)(arg0) + 0x1E)) = var_v0_2;
-        }
-        effectMoveToFreeList(arg0);
+    if (contact->flags & 4) {
+        return;
     }
+    contact->flags |= 3;
+    object = &sceneGet()->objects[contact->object];
+    dx = point[1] - object->x;
+    dz = point[0] - object->z;
+    if ((dx != 0.0f) | (dz != 0.0f)) {
+        contact->flags |= 8;
+        if (-dx < 0.0f) {
+            contact->heading = -angleFromRadiansLookup(-dz / sqrtf(dx * dx + dz * dz));
+        } else {
+            contact->heading = angleFromRadiansLookup(-dz / sqrtf(dx * dx + dz * dz));
+        }
+    }
+    effectMoveToFreeList(contact);
 }
 
-void sequenceContactMarkNearB(void *arg0, s32 unused1, void *arg2) {
-    f32 temp_f12;
-    f32 temp_f4;
-    s16 var_v0_2;
-    s32 var_v0;
-    s32 var_v1;
-    u8 temp_v1;
-    void *temp_v0;
+/**
+ * Push a scripted object over, away from a point, unless it lies already.
+ * @param contact the object
+ * @param unused1 not read
+ * @param point the point it falls away from
+ */
+inline void sequenceContactMarkNearB(EffectKind09 *contact, s32 unused1, f32 *point) {
+    SceneObject *object;
+    f32 dx, dz;
 
-    temp_v1 = (*(u8 *)((u8 *)(arg0) + 0xC));
-    if (!(temp_v1 & 4)) {
-        (*(u8 *)((u8 *)(arg0) + 0xC)) = (u8) (temp_v1 | 3);
-        temp_v0 = (*(s32 *)((u8 *)(sceneGet()) + 0x568)) + ((*(s16 *)((u8 *)(arg0) + 0x12)) * 0x58);
-        temp_f4 = (*(f32 *)((u8 *)(arg2) + 4)) - (*(f32 *)((u8 *)(temp_v0) + 0x4C));
-        var_v0 = 1;
-        temp_f12 = (*(f32 *)((u8 *)(arg2) + 0)) - (*(f32 *)((u8 *)(temp_v0) + 0x48));
-        if (temp_f4 == 0.0f) {
-            var_v0 = 0;
-        }
-        var_v1 = 1;
-        if (temp_f12 == 0.0f) {
-            var_v1 = 0;
-        }
-        if ((var_v0 | var_v1) != 0) {
-            (*(u8 *)((u8 *)(arg0) + 0xC)) = (u8) ((*(u8 *)((u8 *)(arg0) + 0xC)) | 8);
-            if (-temp_f4 < 0.0f) {
-                var_v0_2 = -angleFromRadiansLookup(-temp_f12 / sqrtf((temp_f4 * temp_f4) + (temp_f12 * temp_f12)));
-            } else {
-                var_v0_2 = angleFromRadiansLookup(-temp_f12 / sqrtf((temp_f4 * temp_f4) + (temp_f12 * temp_f12)));
-            }
-            (*(s16 *)((u8 *)(arg0) + 0x1E)) = var_v0_2;
-        }
-        effectMoveToFreeList(arg0);
+    if (contact->flags & 4) {
+        return;
     }
+    contact->flags |= 3;
+    object = &sceneGet()->objects[contact->object];
+    dx = point[1] - object->x;
+    dz = point[0] - object->z;
+    if ((dx != 0.0f) | (dz != 0.0f)) {
+        contact->flags |= 8;
+        if (-dx < 0.0f) {
+            contact->heading = -angleFromRadiansLookup(-dz / sqrtf(dx * dx + dz * dz));
+        } else {
+            contact->heading = angleFromRadiansLookup(-dz / sqrtf(dx * dx + dz * dz));
+        }
+    }
+    effectMoveToFreeList(contact);
 }
-#ifdef NON_MATCHING
-
+/**
+ * Hand an event sent to a scripted object to the part that answers it.
+ * @param contact the object
+ * @param sender the effect that sends the event
+ * @param event the event number
+ * @param data the report of the event
+ * @param result where the answer goes
+ */
 void sequenceContactDispatch(EffectKind09 *contact, EffectContact *sender, u32 event, void *data, void *result) {
     switch (event) {
     case 0:
@@ -989,7 +979,4 @@ void sequenceContactDispatch(EffectKind09 *contact, EffectContact *sender, u32 e
         break;
     }
 }
-#else
-INCLUDE_ASM("span_1000", sequenceContactDispatch);
-#endif
 INCLUDE_DATA("span_1000", D_80093D2C);

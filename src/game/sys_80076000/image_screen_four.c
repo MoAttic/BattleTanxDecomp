@@ -5,7 +5,7 @@
 #include "game/cart_boot.h"
 #include "include_asm.h"
 
-void screenLoadImage4(void) {
+inline void screenLoadImage4(void) {
     u32 temp_s0;
 
     fontInitTable(1U);
@@ -14,9 +14,9 @@ void screenLoadImage4(void) {
     arithDecompressBlock(temp_s0, D_803DA800, 0x25800U, D_803275F4);
     D_auto_80328280 = 0;
 }
-#ifdef NON_MATCHING
 #include "shared/bt_menu_render.h"
 
+#ifdef NON_MATCHING
 void imageScreen4Draw(void) {
     Gfx *temp_t5;
 
@@ -85,33 +85,40 @@ void imageScreen4Draw(void) {
     textSetPosition(0x1E, 0xC7);
     textDrawStringCentered(&D_803276D4, &D_80134F9C, 0, 0x140);
 }
+#else
+INCLUDE_ASM("span_1000", imageScreen4Draw);
+#endif
 
+/**
+ * Show the fourth picture screen for four seconds. The second half has its own picture.
+ * @return TODO
+ */
 s32 imageScreen4Run(void) {
-    u64 start = osGetTime();
+    u64 start;
     u64 elapsed;
-    Gfx *list;
+    u8 done = 0;
 
+    start = osGetTime();
     screenLoadImage4();
+    D_auto_80328280 = 0;
     soundPlayEffectSlot(0x30, 0);
     do {
         frameInitTarget();
-        list = D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx));
-        D_803276D4 = list;
+        D_803276D4 = D_803276D0 + D_803276D8 * 0x2200;
         imageScreen4Draw();
         gSPEndDisplayList(D_803276D4++);
-        frameCallList0(list);
-        D_803276D8 = (D_803276D8 + 1) % 3;
+        frameCallList0(D_803276D0 + D_803276D8 * 0x2200);
+        D_803276D8 = (D_803276D8 + 1 < 3) ? D_803276D8 + 1 : 0;
         audioSlotsEnableAll();
         frameSubmitFramebuffer();
-        elapsed = (osGetTime() - start) * 1000000 / D_80145DA0;
+        elapsed = (osGetTime() - start) * 1000000ULL / D_80145DA0;
         if (elapsed > 2000000) {
             D_auto_80328280 = 1;
         }
-    } while (elapsed <= 4000000);
+        if (elapsed > 4000000) {
+            done = 1;
+        }
+    } while (!done);
     return 1;
 }
-#else
-INCLUDE_ASM("span_1000", imageScreen4Draw);
-INCLUDE_ASM("span_1000", imageScreen4Run);
-#endif
 INCLUDE_DATA("span_1000", D_800D1404);

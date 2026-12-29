@@ -98,7 +98,7 @@ s32 menuHandleSettingsInput(void)
 }
 
 INCLUDE_DATA("span_1000", D_800738E8);
-void screenLoadImage8(void) {
+inline void screenLoadImage8(void) {
     u32 temp_s0;
 
     temp_s0 = &D_auto_B04B3280 - &D_auto_B04B1300;
@@ -330,7 +330,7 @@ INCLUDE_ASM("span_1000", saveScreenDraw);
 INCLUDE_ASM("span_1000", saveScreenRun);
 #endif
 #include "game/sys_80076000.h"
-s32 savePakProbe(void) {
+inline s32 savePakProbe(void) {
     s32 temp_v0;
     s32 temp_v0_2;
     s32 temp_v0_3;

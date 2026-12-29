@@ -12,5 +12,6 @@ void legalScreenDrawState3(void);
 void legalScreenDrawState5(void);
 void legalScreenDrawState7(void);
 void legalScreenDrawState9(void);
+void legalScreenDrawFrame(f32 arg0);
 
 #endif

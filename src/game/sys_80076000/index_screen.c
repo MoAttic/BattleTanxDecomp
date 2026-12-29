@@ -778,7 +778,7 @@ s32 menuHandleCodeEntryInput(void) {
 #include "game/sys_80076000.h"
 
 
-void passwordEncode(u32 arg0, u8 *arg1) {
+inline void passwordEncode(u32 arg0, u8 *arg1) {
     u32 key = arg0 ^ 0xEFF8DF2B;
     u32 check;
 
@@ -850,7 +850,7 @@ u32 bitsToggleStride(u32 arg0, s32 arg1, s32 arg2) {
     return var_a0;
 }
 
-u32 bitsXorStrideTable(u32 value)
+inline u32 bitsXorStrideTable(u32 value)
 {
     u32 bit;
     s32 i;
@@ -894,7 +894,11 @@ void passwordFormatForLevel(s32 level, s32 score, s32 time, s32 mode, s32 flags,
     u32 packed;
 
     if (level == -1) {
-        formatString(out, time > 1750000 ? D_80074314 : D_80074320);
+        if (time > 1750000) {
+            formatString(out, D_80074314);
+        } else {
+            formatString(out, D_80074320);
+        }
         return;
     }
     if (time > 32767000) {

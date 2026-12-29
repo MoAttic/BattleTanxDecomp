@@ -47,7 +47,7 @@ s32 historyAt(U16HistoryQueue *ring, u16 index) {
     return 0;
 }
 
-u16 historyPeekLast(U16HistoryQueue *queue) {
+inline u16 historyPeekLast(U16HistoryQueue *queue) {
     u16 index;
     u16 result;
 
@@ -105,7 +105,7 @@ void u16QueueRemoveLast(U16HistoryQueue *queue) {
     historyQueueDropOldest(queue, (u16)(queue->count - 1));
 }
 
-void historyTruncate(void *data, u16 length) {
+inline void historyTruncate(void *data, u16 length) {
     U16HistoryQueue *queue = data;
     u16 i;
     u16 count;
@@ -128,7 +128,7 @@ void historyTruncate(void *data, u16 length) {
 }
 
 
-s32 historyQueuePush(U16HistoryQueue *queue, u16 value) {
+inline s32 historyQueuePush(U16HistoryQueue *queue, u16 value) {
     u16 index;
     if (queue->count < queue->capacity) {
         if (queue->count + queue->historyCount == queue->capacity) {

@@ -1188,7 +1188,7 @@ void loadMenuAssetOnce(s32 index) {
 
 
 
-void screenLoadImage2(void)
+inline void screenLoadImage2(void)
 {
     u32 size = D_B049DCD0 - D_B049C740;
 

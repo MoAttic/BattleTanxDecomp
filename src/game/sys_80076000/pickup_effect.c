@@ -63,7 +63,7 @@ void effectDrawTargetModel(void *object) {
 #include "game/sys_80076000.h"
 
 
-void quadOffsetFromOrigin(struct PolygonPoint *origin, struct PolygonPoint *out) {
+inline void quadOffsetFromOrigin(struct PolygonPoint *origin, struct PolygonPoint *out) {
     Quad2f quad;
     s32 i;
     quad = D_80071E64;

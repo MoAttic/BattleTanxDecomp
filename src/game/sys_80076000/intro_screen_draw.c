@@ -1,4 +1,3 @@
-#include "game/intro_screen_draw.h"
 #include "include_asm.h"
 
 #include "shared/bt_span_1000_code_800abfd0.h"

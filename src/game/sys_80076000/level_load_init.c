@@ -6,7 +6,7 @@ INCLUDE_DATA("span_1000", D_8008AD0C);
 #include <ultra64.h>
 #include "game/sys_80076000.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
-s32 effectKindRandomize(s32 kind) {
+inline s32 effectKindRandomize(s32 kind) {
     if (D_80134E68 != 0) {
         switch (kind) {
             case 5:

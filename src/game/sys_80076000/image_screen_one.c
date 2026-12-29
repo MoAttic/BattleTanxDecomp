@@ -8,7 +8,7 @@
 
 
 
-void screenLoadImage1(void)
+inline void screenLoadImage1(void)
 {
     u32 size = D_B04AC150 - D_B049DCD0;
 
@@ -19,10 +19,11 @@ void screenLoadImage1(void)
     fontInitTable(1);
 }
 
-#ifdef NON_MATCHING
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "shared/bt_span_1000_code_800f29f0.h"
+
+#ifdef NON_MATCHING
 void imageScreen1Draw(void) {
     Gfx *temp_v0;
     f32 temp_f20;
@@ -87,9 +88,16 @@ void imageScreen1Draw(void) {
     textSetPosition(0, 0xB9);
     textDrawStringCentered(&D_803276D4, &D_800735D0, 0, 0x140);
 }
+#else
+INCLUDE_ASM("span_1000", imageScreen1Draw);
+#endif
 
 s32 menuReadAnyButton(void);
 
+/**
+ * Show the first picture screen until its time is over or a button is pressed.
+ * @return TODO
+ */
 s32 imageScreen1Run(void) {
     u64 deadline;
 
@@ -105,7 +113,7 @@ s32 imageScreen1Run(void) {
         imageScreen1Draw();
         gSPEndDisplayList(D_803276D4++);
         frameCallList0(D_803276D0 + D_803276D8 * (0x11000 / sizeof(Gfx)));
-        D_803276D8 = (D_803276D8 + 1) % 3;
+        D_803276D8 = (D_803276D8 + 1 < 3) ? D_803276D8 + 1 : 0;
         audioSlotsEnableAll();
         frameSubmitFramebuffer();
         if (D_auto_80327EC0 && ++D_auto_80327EC0) {
@@ -120,10 +128,6 @@ s32 imageScreen1Run(void) {
     D_80327B4C = 1;
     return 13;
 }
-#else
-INCLUDE_ASM("span_1000", imageScreen1Draw);
-INCLUDE_ASM("span_1000", imageScreen1Run);
-#endif
 #include "span_1000/code_800abfd0.h"
 
 s32 menuReadAnyButton(void) {

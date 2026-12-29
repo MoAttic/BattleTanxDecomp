@@ -1328,7 +1328,6 @@ s32 aiOpSelectRuleStatusTicks(struct AiUnitContext *context);
 
 extern void frameInitTarget(void);
 extern void flag802E17D0Set(void);
-#include "game/legal_screen_draw.h"
 extern u8 inputReadHoldFlagsA(void);
 extern void gameModeSet80137904(s32);
 extern f32 D_80073440;

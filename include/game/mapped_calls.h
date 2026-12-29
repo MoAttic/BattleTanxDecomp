@@ -125,7 +125,7 @@ void matrixTransformPoint(f32 m[4][4], struct Vec3f *in, struct Vec3f *out);
 void matrixRotateXByAngle(f32 source[4][4], f32 output[4][4], u16 angle);
 s32 controllerPakWritePageVerified(s32 arg0, s32 arg1, s32 *arg2);
 void introScreenUpdateState(void);
-#include "game/intro_screen_draw.h"
+#include "shared/bt_menu_render.h"
 #include "game/warning_screen_state.h"
 #include "game/warning_screen_draw.h"
 s32 digitScreenDraw(f32 unused);
