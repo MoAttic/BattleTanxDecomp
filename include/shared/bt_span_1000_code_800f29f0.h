@@ -1,7 +1,7 @@
 #ifndef SHARED_BT_SPAN_1000_CODE_800F29F0_H
 #define SHARED_BT_SPAN_1000_CODE_800F29F0_H
 #include <ultra64.h>
-extern void effectSpawnKind20(signed char arg0, signed char arg1, signed char arg2, signed char arg3, unsigned char arg4, unsigned char arg5, s32 arg6, s32 arg7);
+extern void effectSpawnKind20(u8 fromRed, u8 fromGreen, u8 fromBlue, u8 toRed, u8 toGreen, u8 toBlue, s32 duration, s32 mode);
 
 
 extern f32 angleSin(u32 angle);

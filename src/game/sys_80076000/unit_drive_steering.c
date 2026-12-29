@@ -88,8 +88,6 @@ void unitComputeDriveSteering(CombatUnit *unit, DriveCommand *out, void *target)
     }
 }
 
-INCLUDE_RODATA("span_1000", D_80074638);
-INCLUDE_RODATA("span_1000", D_8007463C);
 INCLUDE_DATA("span_1000", D_80074644);
 #include <ultra64.h>
 #include "shared/bt_records.h"

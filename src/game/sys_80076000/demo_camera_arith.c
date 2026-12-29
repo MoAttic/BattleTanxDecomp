@@ -172,8 +172,6 @@ inline void quadCornersFromExtents(EffectKind2D *extents, Vec3f *center, Vec3f *
 #include "game/overlay_drawing.h"
 #include "game/frame_state.h"
 #include "shared/bt_span_1000_code_800f45c8.h"
-#ifdef NON_MATCHING
-
 /**
  * Draw a rectangle with the texture that is loaded.
  * @param corners its four corners
@@ -207,6 +205,7 @@ void hudDrawRotatingOverlay(s32 arg0) {
     ViewMatrix view = {{{1.0f, 0.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 1.0f, 0.0f}, {0.0f, 0.0f, 0.0f, 1.0f}}, NULL};
     f32 cosine, sine, depthX, depthZ;
     s32 pass;
+    u8 wave;
 
     D_auto_8035BCC0 = 0;
     matrixIdentity(view.matrix);
@@ -221,8 +220,13 @@ void hudDrawRotatingOverlay(s32 arg0) {
         D_8035BC40.frame %= (u32)D_80141050;
         D_8035BC40.nextFrame %= (u32)D_80141050;
     }
-    colorLerpRgba(envColor, &D_80141124, &D_auto_80141128, ((u8)(D_8035BC40.envPhase ^ ((s8)D_8035BC40.envPhase >> 7)) & 0x7F) / 127.0f);
-    colorLerpRgba(primColor, &D_auto_8014112C, &D_auto_80141130, ((u8)(D_8035BC40.primPhase ^ ((s8)D_8035BC40.primPhase >> 7)) & 0x7F) / 127.0f);
+    /* Each phase runs up and then down again. */
+    wave = D_8035BC40.envPhase;
+    wave = (wave ^ ((s8)wave >> 7)) & 0x7F;
+    colorLerpRgba(envColor, &D_80141124, &D_auto_80141128, wave / 127.0f);
+    wave = D_8035BC40.primPhase;
+    wave = (wave ^ ((s8)wave >> 7)) & 0x7F;
+    colorLerpRgba(primColor, &D_auto_8014112C, &D_auto_80141130, wave / 127.0f);
     frameSetVertexColor(primColor);
     frameSetOverlayEnvColor(envColor);
     D_80141120[0] = D_80141120[1] = D_80141120[2] = D_8035BC40.glow;
@@ -263,9 +267,6 @@ void hudDrawRotatingOverlay(s32 arg0) {
         overlayEmitQuad(corners, low, high);
     }
 }
-#else
-INCLUDE_ASM("span_1000", hudDrawRotatingOverlay);
-#endif
 
 /**
  * Cover a rectangle of the screen with a color that may be translucent.

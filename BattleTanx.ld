@@ -548,10 +548,6 @@ SECTIONS
         src/game/sys_80076000/unit_drive_steering.c.o(.rodata .rdata);
         . = MAX(., 0x3630);
         src/game/sys_80076000/unit_ai_state.c.o(.rodata .rdata);
-        . = MAX(., 0x3638);
-        src/game/sys_80076000/unit_drive_steering.c.o(.rodata.D_80074638 .rdata.D_80074638);
-        . = MAX(., 0x363C);
-        src/game/sys_80076000/unit_drive_steering.c.o(.rodata.D_8007463C .rdata.D_8007463C);
         . = MAX(., 0x3644);
         src/game/sys_80076000/unit_drive_steering.c.o(.data.D_80074644);
         . = MAX(., 0x3650);
@@ -840,12 +836,8 @@ SECTIONS
         src/span_1000/data_80074f60.c.o(.data.D_80074F68);
         . = MAX(., 0x3F70);
         src/game/sys_80076000/demo_camera_arith.c.o(.rodata .rdata);
-        . = MAX(., 0x3F88);
-        src/span_1000/data_80074f60.c.o(.data.D_80074F88);
-        . = MAX(., 0x3FCC);
-        src/span_1000/data_80074fcc.c.o(.rodata.D_80074FCC .rdata.D_80074FCC);
         . = MAX(., 0x3FFC);
-        src/span_1000/data_80074fcc.c.o(.data.D_80074FFC);
+        src/span_1000/data_80074f60.c.o(.data.D_80074FFC);
         . = MAX(., 0x4000);
         src/span_1000/data_80075000.c.o(.rodata.D_80075000 .rdata.D_80075000);
         . = MAX(., 0x4018);
@@ -921,9 +913,7 @@ SECTIONS
         . = MAX(., 0x4428);
         src/span_1000/data_80075420.c.o(.rodata.D_80075428 .rdata.D_80075428);
         . = MAX(., 0x4430);
-        src/span_1000/data_80075420.c.o(.rodata.D_80075430 .rdata.D_80075430);
-        . = MAX(., 0x4460);
-        src/span_1000/data_80075420.c.o(.rodata.D_80075460 .rdata.D_80075460);
+        src/game/sys_80076000/text_draw_lines_centered.c.o(.rodata .rdata);
         . = MAX(., 0x4490);
         src/game/sys_80076000/spatial_grid.c.o(.rodata .rdata);
         . = MAX(., 0x4494);
@@ -1491,7 +1481,6 @@ SECTIONS
         src/game/sys_80076000/text_draw_lines_left.c.o(.rodata .rdata);
         . = MAX(., 0x94D90);
         src/game/sys_80076000/text_draw_lines_centered.c.o(.text);
-        src/game/sys_80076000/text_draw_lines_centered.c.o(.rodata .rdata);
         . = MAX(., 0x95B28);
         src/game/sys_80076000/display_list_end.c.o(.text);
         src/game/sys_80076000/display_list_end.c.o(.rodata .rdata);
@@ -2885,7 +2874,6 @@ SECTIONS
         src/game/sys_80076000/random_float.c.o(.bss .sbss COMMON);
         src/span_1000/data_80074f50.c.o(.bss .sbss COMMON);
         src/span_1000/data_80074f60.c.o(.bss .sbss COMMON);
-        src/span_1000/data_80074fcc.c.o(.bss .sbss COMMON);
         src/span_1000/data_80075000.c.o(.bss .sbss COMMON);
         src/span_1000/data_80075090.c.o(.bss .sbss COMMON);
         src/span_1000/data_800750a8.c.o(.bss .sbss COMMON);

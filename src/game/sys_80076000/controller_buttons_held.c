@@ -8,20 +8,17 @@ int controllerButtonsAllHeld(s32 arg0) {
 }
 
 
-ButtonState *controllerReadRaw(s32 player) {
+inline ButtonState *controllerReadRaw(s32 player) {
     s32 index = D_802E17A8[player];
-    volatile PadSample *current = &D_802E17D8[index];
-    volatile PadSample *previous = &D_802E17B8[index];
-    s32 *held = &D_802D8140.buttons;
-    ButtonState *state;
+    PadSample *current = &D_802E17D8[index];
+    PadSample *previous = &D_802E17B8[index];
 
-    *held = current->buttons;
-    D_802D8148 = ~previous->buttons & current->buttons;
-    D_802D814C = ~current->buttons & previous->buttons;
-    state = &D_802D8140;
-    state->stickX = current->stickX;
-    D_802D8141 = current->stickY;
-    return state;
+    D_802D8140.buttons = current->buttons;
+    D_802D8140.pressed = current->buttons & ~previous->buttons;
+    D_802D8140.released = previous->buttons & ~current->buttons;
+    D_802D8140.stickX = current->stickX;
+    D_802D8140.stickY = current->stickY;
+    return &D_802D8140;
 }
 #include "shared/bt_span_1000_code_80094704.h"
 #include "shared/bt_span_1000_code_800a8940.h"
@@ -36,7 +33,6 @@ void audioPlayerCallForwardA8EF8(int a, int b) {
 #include "game/mapped_data.h"
 #include "game/view_input.h"
 
-#ifdef NON_MATCHING
 /**
  * The size of a number without its sign.
  * @param value the number
@@ -59,55 +55,47 @@ static inline void stickRest(s8 *stick) {
 }
 
 s32 menuRepeatUpdate(s32 player, s32 ignoreCButtons) {
-    s32 index = D_802E17A8[player];
-    PadSample *current = &D_802E17D8[index];
-    PadSample *previous = &D_802E17B8[index];
-    s32 held = current->buttons;
-    s32 pressed;
+    ButtonState *state = controllerReadRaw(player);
+    s32 pressed = state->pressed;
+    s32 held = state->buttons;
     s32 result = 0;
 
-    D_802D8140.buttons = held;
-    pressed = current->buttons & ~previous->buttons;
-    D_802D8140.pressed = pressed;
-    D_802D8140.released = previous->buttons & ~current->buttons;
-    D_802D8140.stickX = current->stickX;
-    D_802D8140.stickY = current->stickY;
     if (ignoreCButtons) {
         pressed &= ~15;
         held &= ~15;
     }
-    stickRest(&D_802D8140.stickX);
-    stickRest(&D_802D8140.stickY);
-    if ((s8)D_802D8140.stickX < 0) {
+    stickRest(&state->stickX);
+    stickRest(&state->stickY);
+    if (state->stickX < 0) {
         if (D_auto_80125E60[player].x < 0) {
             held |= 0x202;
         } else {
             pressed |= 0x202;
         }
     }
-    if ((s8)D_802D8140.stickX > 0) {
+    if (state->stickX > 0) {
         if (D_auto_80125E60[player].x > 0) {
             held |= 0x101;
         } else {
             pressed |= 0x101;
         }
     }
-    if ((s8)D_802D8140.stickY < 0) {
+    if (state->stickY < 0) {
         if (D_auto_80125E60[player].y < 0) {
             held |= 0x404;
         } else {
             pressed |= 0x404;
         }
     }
-    if ((s8)D_802D8140.stickY > 0) {
+    if (state->stickY > 0) {
         if (D_auto_80125E60[player].y > 0) {
             held |= 0x808;
         } else {
             pressed |= 0x808;
         }
     }
-    D_auto_80125E60[player].x = D_802D8140.stickX;
-    D_auto_80125E60[player].y = D_802D8140.stickY;
+    D_auto_80125E60[player].x = state->stickX;
+    D_auto_80125E60[player].y = state->stickY;
     if ((held & 0x808) && (held & 0x404)) {
         held &= ~0xC0C;
     }
@@ -134,8 +122,8 @@ s32 menuRepeatUpdate(s32 player, s32 ignoreCButtons) {
         result |= 0x20;
     }
     if ((pressed & 0x808) || (D_auto_80125E60[player].up + 20 < D_80125EB0 && (held & 0x808))) {
-        result |= 1;
         D_auto_80125E60[player].up = D_80125EB0;
+        result |= 1;
     }
     if ((pressed & 0x404) || (D_auto_80125E60[player].down + 20 < D_80125EB0 && (held & 0x404))) {
         result |= 8;
@@ -151,9 +139,6 @@ s32 menuRepeatUpdate(s32 player, s32 ignoreCButtons) {
     }
     return result;
 }
-#else
-INCLUDE_ASM("span_1000", menuRepeatUpdate);
-#endif
 
 /**
  * Read one axis of a control preset: a stick axis past its dead zone, or the difference of two buttons.

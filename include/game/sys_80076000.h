@@ -653,7 +653,7 @@ s32 menuHandleSettingsInput(void);
 
 const char *levelGetName(u32 level);
 
-extern void textDrawGlyph(void *context, s32 ch);
+extern void textDrawGlyph(Gfx **list, s32 ch);
 extern u8 *D_803AAD98;
 extern s32 D_803B75A0;
 void textDrawLinesCentered(void *context, u8 *text, s32 lineCount, s32 lineHeight, s32 left, s32 right);
@@ -1019,7 +1019,7 @@ Gfx *gfxCopyListWithBranch(Gfx *src, s32 count, Gfx *next);
 
 void gfxRelocateTextureCommands(Gfx *commands, s32 count, s32 offset);
 
-extern void textDrawGlyphDigit(void **displayList, u8 ch);
+extern void textDrawGlyphDigit(Gfx **list, s32 ch);
 
 extern s32 D_8032843C;
 void textEntryReset(void);

@@ -431,48 +431,45 @@ void value802C13F0Set(s32 arg0) {
 #include "shared/bt_span_1000_code_800f29f0.h"
 
 
-/**
- * Add the effects of a list that tell their place to the sorted entries.
- * @param id the number of the first effect
- */
-static inline void effectCollectList(s32 id) {
-    f32 *x = &D_auto_802C13E8.x;
-    EffectSlot *slot;
-    PositionReport report;
-    s32 dx, dz;
-
-    while (id != -1) {
-        slot = &D_802C3A30[id];
-        report.valid = 0;
-        if (D_802C3804[slot->header.kind].callback) {
-            D_802C3804[slot->header.kind].callback((struct QueryResult *)slot, NULL, 2, NULL, &report);
-        }
-        if (report.valid && D_auto_802C37FC != 768) {
-            D_auto_802C13F8[D_auto_802C37FC].slot = slot;
-            D_auto_802C13F8[D_auto_802C37FC].serial = slot->header.serial;
-            if (report.valid == 2) {
-                D_auto_802C13F8[D_auto_802C37FC].key = -1;
-            } else {
-                dx = *x - report.x;
-                dz = x[-1] - report.z;
-                D_auto_802C13F8[D_auto_802C37FC].key = dx * dx + dz * dz;
-            }
-            D_auto_802C37FC++;
-        }
-        id = slot->header.next;
-    }
+/* Add the effects of a list that tell their place to the sorted entries. */
+#define EFFECT_COLLECT_LIST(first) { \
+    EffectSlot *slot; \
+    PositionReport report; \
+    s32 dx, dz; \
+    \
+    id = first; \
+    while (id != -1) { \
+        slot = &D_802C3A30[id]; \
+        report.valid = 0; \
+        if (D_802C3804[slot->header.kind].callback) { \
+            D_802C3804[slot->header.kind].callback((struct QueryResult *)slot, NULL, 2, NULL, &report); \
+        } \
+        if (report.valid && D_auto_802C37FC != 768) { \
+            D_auto_802C13F8[D_auto_802C37FC].slot = slot; \
+            D_auto_802C13F8[D_auto_802C37FC].serial = slot->header.serial; \
+            if (report.valid == 2) { \
+                D_auto_802C13F8[D_auto_802C37FC].key = -1; \
+            } else { \
+                dx = D_auto_802C13E8.x - report.x; \
+                dz = D_auto_802C13E8.z - report.z; \
+                D_auto_802C13F8[D_auto_802C37FC].key = dx * dx + dz * dz; \
+            } \
+            D_auto_802C37FC++; \
+        } \
+        id = slot->header.next; \
+    } \
 }
 
-#ifdef NON_MATCHING
 void effectProfile40BuildEntries(Vec3f *position, s32 radius) {
     s32 stage;
+    s32 id;
 
     D_auto_802C13E8.x = position->x;
     D_auto_802C37FC = 0;
     D_auto_802C37F8 = 0;
     D_auto_802C13E8.z = position->z;
-    effectCollectList(D_802C13F4);
-    effectCollectList(D_802C3A28);
+    EFFECT_COLLECT_LIST(D_802C13F4)
+    EFFECT_COLLECT_LIST(D_802C3A28)
     effectSortEntries(D_auto_802C13F8, D_auto_802C37FC);
     D_auto_802C13E4 = 0;
     while (D_auto_802C13E4 < D_auto_802C37FC && D_auto_802C13F8[D_auto_802C13E4].key == -1) {
@@ -486,9 +483,6 @@ void effectProfile40BuildEntries(Vec3f *position, s32 radius) {
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", effectProfile40BuildEntries);
-#endif
 
 /**
  * Tell each effect that a growing blast has newly reached of it.

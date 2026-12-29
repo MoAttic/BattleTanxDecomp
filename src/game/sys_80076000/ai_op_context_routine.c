@@ -92,9 +92,10 @@ s32 aiScoreRuleAgainstPairing(void *arg0) {
         context->player->linkedId = id;
         return -1;
     }
-    best = current = 0xFF;
-    distance = 16000.0f;
     target = NULL;
+    distance = 16000.0f;
+    best = 0xFF;
+    current = 0xFF;
     if (context->unit->secondary.mode == 1) {
         target = context->unit->secondary.unit;
     }

@@ -406,20 +406,21 @@ void effectDrawFadeOverlay(void *arg0) {
 
      /* extern */
 
-void effectSpawnKind20(s8 arg0, s8 arg1, s8 arg2, s8 arg3, u8 arg4, u8 arg5, s32 arg6, s32 arg7) {
+/** Fade the screen from one color to another. */
+void effectSpawnKind20(u8 fromRed, u8 fromGreen, u8 fromBlue, u8 toRed, u8 toGreen, u8 toBlue, s32 duration, s32 mode) {
     EffectKind20 *effect;
 
     effect = effectAllocate(1, 0x20, 0x20);
     if (effect != ((void *)0)) {
-        effect->from[0] = arg0;
-        effect->from[1] = arg1;
-        effect->from[2] = arg2;
-        effect->to[0] = arg3;
-        effect->to[1] = arg4;
-        effect->to[2] = arg5;
-        effect->duration = arg6;
+        effect->from[0] = fromRed;
+        effect->from[1] = fromGreen;
+        effect->from[2] = fromBlue;
+        effect->to[0] = toRed;
+        effect->to[1] = toGreen;
+        effect->to[2] = toBlue;
+        effect->duration = duration;
         effect->elapsed = 0;
-        effect->mode = arg7;
+        effect->mode = mode;
     }
 }
 

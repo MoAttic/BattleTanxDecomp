@@ -70,7 +70,6 @@ void textDrawStringRightAligned(void *context, u8 *text, s32 right, s32 y) {
     }
 }
 
-#ifdef NON_MATCHING
 #include "game/mapped_calls.h"
 #include "game/mapped_data.h"
 #include "game/world_data.h"
@@ -87,24 +86,28 @@ typedef struct FontSheet {
     u8 glyphs[1][4]; /* x, y and width */
 } FontSheet;
 
-/* Draw a part of the font picture at the pen and in the text color. */
-#define FONT_DRAW_TILE(gfx, font, x, y, width, height) { \
-    s32 drawWidth = (s32)((width) * D_803AAD90); \
-    s32 drawHeight = (s32)((height) * D_803AAD94); \
+#define FONT ((FontSheet *)D_803AAD98)
+
+/* Draw a part of the font picture at the pen, in the scale and color of the text. */
+#define FONT_DRAW_TILE(gfx, x, y, width, height) { \
+    s32 right = (x) + (width); \
+    s32 bottom = (y) + (height); \
+    s32 screenLeft = D_803AAD88 * 4; \
+    s32 screenTop = D_803AAD8C * 4; \
+    s32 screenRight = (D_803AAD88 + (s32)((width) * D_803AAD90)) * 4; \
+    s32 screenBottom = (D_803AAD8C + (s32)((height) * D_803AAD94)) * 4; \
     gDPSetPrimColor(gfx++, 0, 0, D_803B75A4, D_803B75A5, D_803B75A6, D_803B75A7); \
     { \
-    u8 *texture = (u8 *)(font) + (font)->textureOffset; \
-    gDPLoadTextureTile(gfx++, texture, G_IM_FMT_IA, G_IM_SIZ_8b, (font)->textureWidth, 0, \
-                       x, y, (x) + (width), (y) + (height), 0, G_TX_CLAMP, G_TX_CLAMP, 0, 0, 0, 0); \
-    gSPTextureRectangle(gfx++, D_803AAD88 * 4, D_803AAD8C * 4, (D_803AAD88 + drawWidth) * 4, \
-                        (D_803AAD8C + drawHeight) * 4, G_TX_RENDERTILE, (u32)((x) * 32.0), \
-                        (u32)((y) * 32.0), (u32)(1024.0f / D_803AAD90), (u32)(1024.0f / D_803AAD94)); \
+        u8 *texture = (u8 *)FONT + FONT->textureOffset; \
+        gDPLoadTextureTile(gfx++, texture, G_IM_FMT_IA, G_IM_SIZ_8b, FONT->textureWidth, 0, \
+                           x, y, right, bottom, 0, G_TX_CLAMP, G_TX_CLAMP, 0, 0, 0, 0); \
     } \
+    gSPTextureRectangle(gfx++, screenLeft, screenTop, screenRight, screenBottom, G_TX_RENDERTILE, \
+                        (u32)((x) * 32.0), (u32)((y) * 32.0), \
+                        (u32)(1024.0f / D_803AAD90), (u32)(1024.0f / D_803AAD94)); \
 }
 
-void textDrawGlyph(void *context, s32 ch) {
-    Gfx **list = context;
-    FontSheet *font;
+void textDrawGlyph(Gfx **list, s32 ch) {
     Gfx *gfx;
     s32 x, y, width, height;
 
@@ -113,23 +116,21 @@ void textDrawGlyph(void *context, s32 ch) {
         D_803AAD88 += (s32)(D_803B75A0 * 3 * D_803AAD90);
         return;
     }
-    font = (FontSheet *)D_803AAD98;
-    ch = font->letters[ch];
+    ch = FONT->letters[ch];
     if (ch != 0xFF) {
         gfx = *list;
-        height = font->height;
-        x = font->glyphs[ch][0];
-        y = font->glyphs[ch][1];
-        width = font->glyphs[ch][2];
-        FONT_DRAW_TILE(gfx, font, x, y, width, height);
+        height = FONT->height;
+        x = FONT->glyphs[ch][0];
+        y = FONT->glyphs[ch][1];
+        width = FONT->glyphs[ch][2];
+        FONT_DRAW_TILE(gfx, x, y, width, height);
         D_803AAD88 += (s32)(width * D_803B75A0 * D_803AAD90);
         *list = gfx;
     }
 }
 
-void textDrawGlyphDigit(void **displayList, u8 ch) {
-    Gfx **list = (Gfx **)displayList;
-    FontSheet *font;
+/* Draw a glyph to the left or to the right of the pen. Digits can have a width of their own. */
+void textDrawGlyphDigit(Gfx **list, s32 ch) {
     Gfx *gfx;
     s32 x, y, width, height;
 
@@ -138,29 +139,31 @@ void textDrawGlyphDigit(void **displayList, u8 ch) {
         D_803AAD88 += (s32)(D_803B75A0 * 3 * D_803AAD90);
         return;
     }
-    font = (FontSheet *)D_803AAD98;
-    ch = font->letters[ch];
+    ch = FONT->letters[ch];
     if (ch != 0xFF) {
         gfx = *list;
-        height = font->height;
-        x = font->glyphs[ch][0];
-        y = font->glyphs[ch][1];
-        width = font->glyphs[ch][2];
+        height = FONT->height;
+        x = FONT->glyphs[ch][0];
+        y = FONT->glyphs[ch][1];
+        width = FONT->glyphs[ch][2];
         if (D_803B75A0 == -1) {
-            D_803AAD88 += (s32)(-(D_803B75A9 ? D_803B75AC : width) * D_803AAD90);
+            if (D_803B75A9) {
+                D_803AAD88 += (s32)(-D_803B75AC * D_803AAD90);
+            } else {
+                D_803AAD88 += (s32)(-width * D_803AAD90);
+            }
         }
-        font = (FontSheet *)D_803AAD98;
-        FONT_DRAW_TILE(gfx, font, x, y, width, height);
+        FONT_DRAW_TILE(gfx, x, y, width, height);
         if (D_803B75A0 == 1) {
-            D_803AAD88 += (s32)((D_803B75A9 ? D_803B75AC : width) * D_803AAD90);
+            if (D_803B75A9) {
+                D_803AAD88 += (s32)(D_803B75AC * D_803AAD90);
+            } else {
+                D_803AAD88 += (s32)(width * D_803AAD90);
+            }
         }
         *list = gfx;
     }
 }
-#else
-INCLUDE_ASM("span_1000", textDrawGlyph);
-INCLUDE_ASM("span_1000", textDrawGlyphDigit);
-#endif
 #include "shared/bt_menu_render.h"
 #include "shared/bt_records.h"
 #include "shared/bt_externs.h"

@@ -134,7 +134,7 @@ s16 teamSelectLowestPairing(void *context) {
     u16 i;
     struct UnitPairing *pair;
 
-    best = D_80074638;
+    best = 16000.0f;
     count = team->own.unitCount;
     self = ((AiUnitContext *)context)->unitId;
     ids = team->own.unitIds;
@@ -166,7 +166,6 @@ void unitClearPairingsFor(s16 unitId) {
         }
     }
 }
-#ifdef NON_MATCHING
 void unitInitAiState(s16 id, s32 engaged, u8 role) {
     PointZX point;
     ViewMatrix matrix;
@@ -178,8 +177,14 @@ void unitInitAiState(s16 id, s32 engaged, u8 role) {
     f32 base;
     u16 i;
 
-    unit->mode = 3;
-    unit->collisionMask = 0x10;
+    /* Both arms do the same, so the machine code shows that there are two, but not what they test. */
+    if (unit->visible) {
+        unit->mode = 3;
+        unit->collisionMask = 0x10;
+    } else {
+        unit->mode = 3;
+        unit->collisionMask = 0x10;
+    }
     ai->selection.mode = 0;
     ai->selection.target = NULL;
     ai->secondary.mode = 0;
@@ -230,9 +235,6 @@ void unitInitAiState(s16 id, s32 engaged, u8 role) {
     unitSetModeFromVisibility(unit, engaged);
     aiFlagAllPlayers();
 }
-#else
-INCLUDE_ASM("span_1000", unitInitAiState);
-#endif
 #include "shared/bt_span_1000_code_80091a60.h"
 #include "shared/bt_unit.h"
 #include "shared/bt_unit.h"

@@ -35,35 +35,30 @@ UnitPairing *unitFindPairing(s32 first, s32 second) {
     }
     return &D_8033AAE8[index];
 }
-#ifdef NON_MATCHING
-/**
- * Add a pairing of two units, once for each two.
- * @param a a unit number
- * @param b another unit number
- * @param connected nonzero when they are on the same side
- */
-static inline void unitAddPairing(s16 a, s16 b, s32 connected) {
-    s16 first, second;
-    u8 slot;
-
-    if (a < b) {
-        first = a;
-        second = b;
-    } else {
-        first = b;
-        second = a;
-    }
-    if (D_auto_8033B450[first][second] == 0xFF) {
-        slot = D_8033B448;
-        D_auto_8033B450[first][second] = slot;
-        unitPairingInit(&D_8033AAE8[slot], first, second, connected);
-        D_8033B448++;
-    }
+/* Add a pairing of two units, once for each two. `connected` is nonzero when they are on the same side. */
+#define ADD_UNIT_PAIRING(one, other, connected) { \
+    a = one; \
+    b = other; \
+    if (a < b) { \
+        first = a; \
+        second = b; \
+    } else { \
+        first = b; \
+        second = a; \
+    } \
+    if (D_auto_8033B450[first][second] == 0xFF) { \
+        slot = D_8033B448; \
+        D_auto_8033B450[first][second] = slot; \
+        unitPairingInit(&D_8033AAE8[slot], first, second, connected); \
+        D_8033B448++; \
+    } \
 }
 
 void aiBuildUnitPairings(u16 teamCount, AiTeam *teams) {
     AiGroup *own, *allies;
     u16 i, j, team;
+    s16 first, second, a, b;
+    u8 slot;
 
     D_auto_8033B5E0 = 0;
     D_8033B448 = 0;
@@ -81,20 +76,17 @@ void aiBuildUnitPairings(u16 teamCount, AiTeam *teams) {
         for (i = 0; i < own->unitCount; i++) {
             for (j = 0; j < own->unitCount; j++) {
                 if (i != j) {
-                    unitAddPairing(own->unitIds[i], own->unitIds[j], 1);
+                    ADD_UNIT_PAIRING(own->unitIds[i], own->unitIds[j], 1)
                 }
             }
         }
         for (i = 0; i < own->unitCount; i++) {
             for (j = 0; j < allies->unitCount; j++) {
-                unitAddPairing(own->unitIds[i], allies->unitIds[j], 0);
+                ADD_UNIT_PAIRING(own->unitIds[i], allies->unitIds[j], 0)
             }
         }
     }
 }
-#else
-INCLUDE_ASM("span_1000", aiBuildUnitPairings);
-#endif
 #include "shared/bt_span_1000_code_800e5328.h"
 #include <ultra64.h>
 #include "game/sys_80076000.h"

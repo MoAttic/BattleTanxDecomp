@@ -990,7 +990,7 @@ block_138:
                     effectSpawnKind20(0, 0, 0, 0, 0, 0, 60, 2);
                 } else if (spF4 == 1 && value80137900Get() == 0) {
                     videoGetFadeColor(&spE8, &spE9, &spEA[0]);
-                    effectSpawnKind20((s8)0x94, 33, 0, (s8)spE8, spE9, spEA[0], 1200, 0);
+                    effectSpawnKind20(0x94, 33, 0, spE8, spE9, spEA[0], 1200, 0);
                 }
                 osGetTime();
                 var_v0 = sp104;

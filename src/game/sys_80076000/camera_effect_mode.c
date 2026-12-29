@@ -858,34 +858,35 @@ static inline Vec3f *unitEyeOffset(PlayerRecord *player, EffectContact *contact)
     return (*offsets)[unit->kind];
 }
 
-#ifdef NON_MATCHING
+/** Look at a unit from the place the camera setting of the player asks for. */
+static inline void lookFromUnit(PlayerRecord *player, CombatUnit *unit) {
+    Vec3f *(*offsets)[3];
+
+    if (player->soundMode == 1) {
+        offsets = &D_80126140[gameModeGet() >= 3];
+        cameraSetEyeOffset(&player->camera, (*offsets)[unit->kind]);
+        cameraSetAnchorMode(&player->camera, 2);
+    } else {
+        offsets = &D_80126128[gameModeGet() >= 3];
+        cameraSetEyeOffset(&player->camera, (*offsets)[unit->kind]);
+        cameraSetAnchorMode(&player->camera, 2);
+    }
+}
 
 void cameraApplyModeFromRecord(void *arg0) {
     PlayerRecord *player = arg0;
     EffectContact *contact = (EffectContact *)player->cameraEffect;
-    AttachedCamera *camera;
-    Vec3f *offset;
 
     switch (contact->header.kind) {
     case 0:
-        do {
-            offset = unitEyeOffset(player, contact);
-            camera = &player->camera;
-            cameraSetEyeOffset(camera, offset);
-            cameraSetAnchorMode(camera, 2);
-        } while (0);
+        lookFromUnit(player, contact->unit);
         cameraSetTargetOffset(&player->camera, &D_auto_801256D8);
         break;
     case 7:
-        camera = &player->camera;
-        cameraSetEyeOffset(camera, (Vec3f *)&D_801256C0);
+        cameraSetEyeOffset(&player->camera, (Vec3f *)&D_801256C0);
         break;
     }
 }
-
-#else
-INCLUDE_ASM("span_1000", cameraApplyModeFromRecord);
-#endif
 
 void cameraAttachEffect(void *data, EffectHeader *effect) {
     PlayerRecord *player = data;

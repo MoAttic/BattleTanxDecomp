@@ -1067,24 +1067,31 @@ static inline void spatialRotateToBox(QueryBox *box, f32 dx, f32 dz, f32 *localZ
 }
 
 s32 spatialBoxToLocal(s32 x, s32 z, QueryBox *box) {
-    f32 local[2];
-    f32 dx, dz, sine, cosine, minus, turnedX, turnedZ;
+f32 local[2];
+f32 dx, dz, sine, cosine, minus, a, c, d, e;
 
-    dx = x - box->x;
-    dz = z - box->z;
-    if (box->flags & 1) {
-        local[1] = dx;
-        local[0] = dz;
-    } else {
-        sine = angleSin((u16)box->heading);
-        cosine = angleCos((u16)box->heading);
-        local[1] = cosine * dx - sine * dz;
-        local[0] = sine * dx + cosine * dz;
-    }
-    if (local[1] < box->minX || box->maxX < local[1] || local[0] < box->minZ || box->maxZ < local[0]) {
-        return 0;
-    }
-    return 1;
+dx = x - box->x;
+dz = z - box->z;
+if (box->flags & 1) {
+local[1] = dx;
+local[0] = dz;
+} else {
+sine = angleSin((u16)box->heading);
+cosine = angleCos((u16)box->heading);
+a = cosine * dx;
+minus = -sine;
+cosine = cosine * dz;
+sine = sine * dx;
+e = minus * dz;
+sine = sine + cosine;
+local[0] = sine;
+a = a + e;
+local[1] = a;
+}
+if (local[1] < box->minX || box->maxX < local[1] || local[0] < box->minZ || box->maxZ < local[0]) {
+return 0;
+}
+return 1;
 }
 
 #include "game/navigation_data.h"
