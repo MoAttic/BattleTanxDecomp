@@ -15,7 +15,7 @@ None.
 ### blockClear
 
 ```c
-void blockClear(Block *b);
+void blockClear(Kinematics *motion);
 ```
 
 No docblock yet.
@@ -24,6 +24,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [code_80097038](../../../include/span_1000/code_80097038.md)
+- Uses: [bt_span_1000_code_80091a60](../../../include/shared/bt_span_1000_code_80091a60.md), [bt_unit](../../../include/shared/bt_unit.md)
 - Used By: none
 - Related Blobs: none

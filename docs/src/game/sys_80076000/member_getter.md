@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](matrix_transform.md) | [Up](../../../Home.md) | [Next](menu_labels.md)
+[Prev](matrix_rotate_axis.md) | [Up](../../../Home.md) | [Next](mesh_edges.md)
 
 # member_getter
 
@@ -15,7 +15,7 @@ None.
 ### memberGetter8009E39C
 
 ```c
-void *memberGetter8009E39C(struct Unknown8009E39C *self);
+void *memberGetter8009E39C(CombatUnit *self);
 ```
 
 No docblock yet.
@@ -24,6 +24,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [code_80097038](../../../include/span_1000/code_80097038.md)
+- Uses: [bt_span_1000_code_80091a60](../../../include/shared/bt_span_1000_code_80091a60.md), [bt_unit](../../../include/shared/bt_unit.md)
 - Used By: none
 - Related Blobs: none

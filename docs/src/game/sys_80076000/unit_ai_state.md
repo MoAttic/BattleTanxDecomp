@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](texture_table.md) | [Up](../../../Home.md) | [Next](unit_damage_events.md)
+[Prev](title_screen.md) | [Up](../../../Home.md) | [Next](unit_damage_events.md)
 
 # unit_ai_state
 
@@ -8,23 +8,32 @@ Source: `src/game/sys_80076000/unit_ai_state.c`
 
 ## Data
 
-### struct UnitContactLatch
-
-```c
-struct UnitContactLatch
-```
-
-No docblock yet.
+None.
 
 ## Functions
 
 ### unitCanReachTargetEffect
 
 ```c
-s32 unitCanReachTargetEffect(CombatUnit *unit, void *object, u32 serial);
+inline s32 unitCanReachTargetEffect(CombatUnit *unit, void *object, u32 serial);
 ```
 
 No docblock yet.
+
+### unitInMode
+
+```c
+static inline s32 unitInMode(CombatUnit *unit, s32 mode);
+```
+
+Whether a unit is in a mode.
+
+Parameters:
+
+- `unit`: the combat unit
+- `mode`: the mode
+
+Returns: 1 when it is
 
 ### aiResolveUnitTracking
 
@@ -32,7 +41,15 @@ No docblock yet.
 s16 aiResolveUnitTracking(AiUnitContext *context, f32 *weights, s32 *tracking);
 ```
 
-No docblock yet.
+Keep the target a unit tracks while it can reach it, or score the units of the other teams and pick one.
+
+Parameters:
+
+- `context`: the AI context of the unit
+- `weights`: the weight of each part of the score
+- `tracking`: where to tell whether the old target stays, or NULL
+
+Returns: the number of the unit to attack, or 255
 
 ### teamSelectLowestPairing
 
@@ -57,7 +74,7 @@ No docblock yet.
 ### unitInitAiState
 
 ```c
-void unitInitAiState(s16 arg0, s32 arg1, s8 arg2);
+void unitInitAiState(s16 id, s32 engaged, u8 role);
 ```
 
 No docblock yet.
@@ -105,7 +122,7 @@ No docblock yet.
 ### unitAwardKillEither
 
 ```c
-void unitAwardKillEither(Unknown800E44ECRaw0 *arg0, Unknown800E44ECRaw1 *arg1);
+void unitAwardKillEither(CombatUnit *arg0, CombatUnit *arg1);
 ```
 
 No docblock yet.
@@ -113,7 +130,7 @@ No docblock yet.
 ### unitAwardKillPair
 
 ```c
-void unitAwardKillPair(Unknown800E4584Part1 *first, Unknown800E4584Part1 *second);
+inline void unitAwardKillPair(CombatUnit *first, CombatUnit *second);
 ```
 
 No docblock yet.
@@ -124,16 +141,19 @@ No docblock yet.
 void unitHandleContactWithEffect(CombatUnit *unit, void *effect, s32 unused, f32 *point);
 ```
 
-Handle a contact between a unit and an effect.
+Answer a contact of a computer driven unit: a box blows up, two attackers of different teams kill each other, a waiting unit pauses.
 
-Behavior:
+Parameters:
 
-- Resolve the contact by the effect kind. For two units in state 8 that target each other on the same team, set the contact latch of the one that was targeted. Otherwise apply the damage, status and score changes of the effect to the unit.
+- `unit`: the combat unit
+- `effect`: the effect it touches
+- `unused`: not read
+- `point`: the place to turn to
 
 ### unitHandlerEmptyA
 
 ```c
-void unitHandlerEmptyA(void);
+void unitHandlerEmptyA(CombatUnit *unit, s32 event);
 ```
 
 No docblock yet.
@@ -150,6 +170,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [ai_commands](../../../include/game/ai_commands.md), [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_player](../../../include/shared/bt_player.md), [bt_records](../../../include/shared/bt_records.md), [bt_span_1000_code_8008b1f0](../../../include/shared/bt_span_1000_code_8008b1f0.md), [bt_span_1000_code_800e5328](../../../include/shared/bt_span_1000_code_800e5328.md), [bt_unit](../../../include/shared/bt_unit.md), [code_80097038](../../../include/span_1000/code_80097038.md), [code_800e21e4](../../../include/span_1000/code_800e21e4.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [ai_commands](../../../include/game/ai_commands.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_player](../../../include/shared/bt_player.md), [bt_records](../../../include/shared/bt_records.md), [bt_span_1000_code_8008b1f0](../../../include/shared/bt_span_1000_code_8008b1f0.md), [bt_span_1000_code_80091a60](../../../include/shared/bt_span_1000_code_80091a60.md), [bt_span_1000_code_800e5328](../../../include/shared/bt_span_1000_code_800e5328.md), [bt_unit](../../../include/shared/bt_unit.md)
 - Used By: none
 - Related Blobs: none

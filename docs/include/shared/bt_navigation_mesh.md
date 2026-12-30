@@ -16,6 +16,14 @@ struct MeshCorner
 
 No docblock yet.
 
+### struct MeshCell
+
+```c
+struct MeshCell
+```
+
+No docblock yet.
+
 ### struct NavigationMesh
 
 ```c
@@ -33,5 +41,5 @@ None.
 ## Related
 
 - Uses: [bt_span_1000_code_80091a60](bt_span_1000_code_80091a60.md)
-- Used By: [code_800e0b00](../span_1000/code_800e0b00.md), [mesh_edges](../../src/game/sys_80076000/mesh_edges.md), [mesh_load_level](../../src/game/sys_80076000/mesh_load_level.md), [path_history](../../src/game/sys_80076000/path_history.md), [path_tree](../../src/game/sys_80076000/path_tree.md), [squad_routes](../../src/game/sys_80076000/squad_routes.md), [vector_distance](../../src/game/sys_80076000/vector_distance.md)
+- Used By: [camera_effect_mode](../../src/game/sys_80076000/camera_effect_mode.md), [mesh_edges](../../src/game/sys_80076000/mesh_edges.md), [mesh_load_level](../../src/game/sys_80076000/mesh_load_level.md), [model_vertex_blend](../../src/game/sys_80076000/model_vertex_blend.md), [path_tree](../../src/game/sys_80076000/path_tree.md), [scene_model_queue](../../src/game/sys_80076000/scene_model_queue.md)
 - Related Blobs: none

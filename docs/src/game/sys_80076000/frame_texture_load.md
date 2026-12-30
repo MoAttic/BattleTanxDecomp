@@ -8,29 +8,7 @@ Source: `src/game/sys_80076000/frame_texture_load.c`
 
 ## Data
 
-### struct Record800AB1A0A
-
-```c
-struct Record800AB1A0A
-```
-
-No docblock yet.
-
-### struct Record800AB1A0B
-
-```c
-struct Record800AB1A0B
-```
-
-No docblock yet.
-
-### struct Record800AB1A0C
-
-```c
-struct Record800AB1A0C
-```
-
-No docblock yet.
+None.
 
 ## Functions
 
@@ -85,7 +63,7 @@ No docblock yet.
 ### frameAllocateSlot
 
 ```c
-Unknown800AB15C *frameAllocateSlot(void);
+Gfx *frameAllocateSlot(void);
 ```
 
 No docblock yet.

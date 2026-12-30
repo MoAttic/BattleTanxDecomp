@@ -15,26 +15,61 @@ None.
 ### lookupAndResolveEntry
 
 ```c
-s32 lookupAndResolveEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 key);
+inline s32 lookupAndResolveEntry(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 key);
 ```
 
-No docblock yet.
+Whether a wall between two points shows in a view: whether some part of it is nearer than what the depth samples hold.
+
+Parameters:
+
+- `arg0`: the ground x of its start
+- `arg1`: the ground z of its start
+- `arg2`: the ground x of its end
+- `arg3`: the ground z of its end
+- `arg4`: the row of samples
+- `key`: the view
+
+Returns: 1 when it shows
 
 ### depthSamplesClipRectTest
 
 ```c
-s32 depthSamplesClipRectTest(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5);
+s32 depthSamplesClipRectTest(s32 minX, s32 minZ, s32 maxX, s32 maxZ, s32 rows, s32 view);
 ```
 
-No docblock yet.
+Whether a box shows in a view: test the one or two sides that face the camera.
+
+Parameters:
+
+- `minX`: its smallest x
+- `minZ`: its smallest z
+- `maxX`: its largest x
+- `maxZ`: its largest z
+- `rows`: the row of samples
+- `view`: the view
+
+Returns: 1 when a side shows or the camera stands in the box
 
 ### depthSamplesClipRectTestFlipped
 
 ```c
-s32 depthSamplesClipRectTestFlipped(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7);
+s32 depthSamplesClipRectTestFlipped(s32 minX, s32 minZ, s32 maxX, s32 maxZ, s32 rows, s32 view, s32 sideRange, s32 cornerRange);
 ```
 
-No docblock yet.
+Whether a box shows in a view and is near enough.
+
+Parameters:
+
+- `minX`: its smallest x
+- `minZ`: its smallest z
+- `maxX`: its largest x
+- `maxZ`: its largest z
+- `rows`: the row of samples
+- `view`: the view
+- `sideRange`: how far a side may be from the camera
+- `cornerRange`: how far a corner may be, squared
+
+Returns: 1 when a side shows or the camera stands in the box
 
 ---
 

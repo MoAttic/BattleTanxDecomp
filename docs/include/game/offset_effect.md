@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](mapped_data.md) | [Up](../../Home.md) | [Next](saved_settings.md)
+[Prev](horizontal_length.md) | [Up](../../Home.md) | [Next](rom_span.md)
 
 # offset_effect
 
@@ -33,5 +33,5 @@ None.
 ## Related
 
 - Uses: [bt_span_1000_code_8008b1f0](../shared/bt_span_1000_code_8008b1f0.md)
-- Used By: [effect_colors](effect_colors.md), [effect_profile39](../../src/game/sys_80076000/effect_profile39.md), [effect_profile40](../../src/game/sys_80076000/effect_profile40.md), [effect_profile41](../../src/game/sys_80076000/effect_profile41.md), [effect_profile42](../../src/game/sys_80076000/effect_profile42.md), [effect_profile_sprite](../../src/game/sys_80076000/effect_profile_sprite.md)
+- Used By: [effect_colors](effect_colors.md), [effect_profile39](../../src/game/sys_80076000/effect_profile39.md), [effect_profile41](../../src/game/sys_80076000/effect_profile41.md), [effect_profile42](../../src/game/sys_80076000/effect_profile42.md), [effect_profile_sprite](../../src/game/sys_80076000/effect_profile_sprite.md)
 - Related Blobs: none

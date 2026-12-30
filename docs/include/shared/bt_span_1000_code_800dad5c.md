@@ -25,5 +25,5 @@ None.
 ## Related
 
 - Uses: none
-- Used By: [sys_80076000](../game/sys_80076000.md), [font_init_table](../../src/game/sys_80076000/font_init_table.md), [mesh_load_level](../../src/game/sys_80076000/mesh_load_level.md), [path_history](../../src/game/sys_80076000/path_history.md), [text_table_select](../../src/game/sys_80076000/text_table_select.md)
+- Used By: [sys_80076000](../game/sys_80076000.md), [font_init_table](../../src/game/sys_80076000/font_init_table.md), [mesh_load_level](../../src/game/sys_80076000/mesh_load_level.md), [path_tree](../../src/game/sys_80076000/path_tree.md), [text_table_select](../../src/game/sys_80076000/text_table_select.md)
 - Related Blobs: none

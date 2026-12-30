@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](segment_intersect.md) | [Up](../../../Home.md) | [Next](settings_selection.md)
+[Prev](segment_intersect.md) | [Up](../../../Home.md) | [Next](settings_screen.md)
 
 # segment_intersect_point
 

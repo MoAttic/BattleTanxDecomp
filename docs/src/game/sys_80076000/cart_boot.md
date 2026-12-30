@@ -48,6 +48,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [sys_80076000](../../../include/game/sys_80076000.md), [bt_span_1000_code_80077930](../../../include/shared/bt_span_1000_code_80077930.md), [code_80077930](../../../include/span_1000/code_80077930.md)
+- Uses: [sys_80076000](../../../include/game/sys_80076000.md)
 - Used By: none
 - Related Blobs: none

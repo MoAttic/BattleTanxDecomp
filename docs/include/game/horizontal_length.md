@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](frame_state.md) | [Up](../../Home.md) | [Next](mapped_data.md)
+[Prev](frame_state.md) | [Up](../../Home.md) | [Next](offset_effect.md)
 
 # horizontal_length
 
@@ -15,15 +15,21 @@ None.
 ### approxHorizontalLength
 
 ```c
-static inline f32 approxHorizontalLength(f32 *v, const f32 *aScale, const f32 *aDivisor, const f32 *bScale, const f32 *bDivisor);
+static inline f32 approxHorizontalLength(f32 *v);
 ```
 
-No docblock yet.
+About how long a distance over the ground is: the longer side and three eighths of the shorter one.
+
+Parameters:
+
+- `v`: the distance, z first
+
+Returns: the length
 
 ---
 
 ## Related
 
 - Uses: none
-- Used By: [mesh_edges](../../src/game/sys_80076000/mesh_edges.md), [vector_distance](../../src/game/sys_80076000/vector_distance.md)
+- Used By: [mesh_edges](../../src/game/sys_80076000/mesh_edges.md)
 - Related Blobs: none

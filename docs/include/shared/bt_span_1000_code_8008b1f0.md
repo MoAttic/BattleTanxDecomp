@@ -16,6 +16,110 @@ struct EffectHeader
 
 No docblock yet.
 
+### struct Vec3f
+
+```c
+struct Vec3f
+```
+
+No docblock yet.
+
+### struct PointZX
+
+```c
+struct PointZX
+```
+
+No docblock yet.
+
+### struct EffectKind00
+
+```c
+struct EffectKind00
+```
+
+No docblock yet.
+
+### struct EffectKind01
+
+```c
+struct EffectKind01
+```
+
+No docblock yet.
+
+### struct EffectKind02
+
+```c
+struct EffectKind02
+```
+
+No docblock yet.
+
+### struct EffectKind05
+
+```c
+struct EffectKind05
+```
+
+No docblock yet.
+
+### struct EffectKind09
+
+```c
+struct EffectKind09
+```
+
+No docblock yet.
+
+### struct EffectKind0E
+
+```c
+struct EffectKind0E
+```
+
+No docblock yet.
+
+### struct EffectKind11
+
+```c
+struct EffectKind11
+```
+
+No docblock yet.
+
+### struct EffectKind13
+
+```c
+struct EffectKind13
+```
+
+No docblock yet.
+
+### struct EffectReply
+
+```c
+struct EffectReply
+```
+
+No docblock yet.
+
+### struct BlastReport
+
+```c
+struct BlastReport
+```
+
+No docblock yet.
+
+### struct BlastArea
+
+```c
+struct BlastArea
+```
+
+No docblock yet.
+
 ### struct EffectContact
 
 ```c
@@ -32,14 +136,6 @@ struct GrenadeEffect
 
 No docblock yet.
 
-### struct PointZX
-
-```c
-struct PointZX
-```
-
-No docblock yet.
-
 ### struct SegmentHit
 
 ```c
@@ -52,14 +148,6 @@ No docblock yet.
 
 ```c
 struct EffectMatrix16
-```
-
-No docblock yet.
-
-### struct Vec3f
-
-```c
-struct Vec3f
 ```
 
 No docblock yet.
@@ -100,14 +188,6 @@ No docblock yet.
 
 ```c
 struct EffectScriptStep
-```
-
-No docblock yet.
-
-### struct EffectKind2DTriple
-
-```c
-struct EffectKind2DTriple
 ```
 
 No docblock yet.
@@ -216,10 +296,18 @@ struct EffectKind17
 
 No docblock yet.
 
-### struct EffectKind11
+### struct RayEffect
 
 ```c
-struct EffectKind11
+struct RayEffect
+```
+
+No docblock yet.
+
+### struct EffectKind0B
+
+```c
+struct EffectKind0B
 ```
 
 No docblock yet.
@@ -256,17 +344,13 @@ struct EffectKind1D
 
 No docblock yet.
 
-### struct SequenceEffect
+### struct EffectKind24
 
 ```c
-struct SequenceEffect
+struct EffectKind24
 ```
 
-An effect that plays a counted series of steps.
-
-Behavior:
-
-- Hold the step counter and its count after the effect header, and the index of the scene object the effect follows.
+No docblock yet.
 
 ### struct EffectKind0C
 
@@ -332,6 +416,38 @@ struct EffectKind1B
 
 No docblock yet.
 
+### struct PlayerStation
+
+```c
+struct PlayerStation
+```
+
+No docblock yet.
+
+### struct SpawnPointEffect
+
+```c
+struct SpawnPointEffect
+```
+
+No docblock yet.
+
+### struct EffectKind03
+
+```c
+struct EffectKind03
+```
+
+No docblock yet.
+
+### struct HitReport
+
+```c
+struct HitReport
+```
+
+No docblock yet.
+
 ### struct EffectMessage
 
 ```c
@@ -357,5 +473,5 @@ None.
 ## Related
 
 - Uses: none
-- Used By: [offset_effect](../game/offset_effect.md), [sys_80076000](../game/sys_80076000.md), [bt_camera](bt_camera.md), [bt_span_1000_code_8008f248](bt_span_1000_code_8008f248.md), [bt_span_1000_code_800e21e4](bt_span_1000_code_800e21e4.md), [code_800a6864](../span_1000/code_800a6864.md), [ai_player_dispatch](../../src/game/sys_80076000/ai_player_dispatch.md), [effect_allocate](../../src/game/sys_80076000/effect_allocate.md), [effect_child_release](../../src/game/sys_80076000/effect_child_release.md), [effect_contact](../../src/game/sys_80076000/effect_contact.md), [effect_debris_burst](../../src/game/sys_80076000/effect_debris_burst.md), [effect_gate_events](../../src/game/sys_80076000/effect_gate_events.md), [effect_gate_kind21](../../src/game/sys_80076000/effect_gate_kind21.md), [effect_grenade](../../src/game/sys_80076000/effect_grenade.md), [effect_kind10](../../src/game/sys_80076000/effect_kind10.md), [effect_kind1b_target](../../src/game/sys_80076000/effect_kind1b_target.md), [effect_kind1d_marker](../../src/game/sys_80076000/effect_kind1d_marker.md), [effect_kind2b_spawn](../../src/game/sys_80076000/effect_kind2b_spawn.md), [effect_kind2d_lines](../../src/game/sys_80076000/effect_kind2d_lines.md), [effect_overlay_quad](../../src/game/sys_80076000/effect_overlay_quad.md), [effect_profile39](../../src/game/sys_80076000/effect_profile39.md), [effect_profile40](../../src/game/sys_80076000/effect_profile40.md), [effect_profile41](../../src/game/sys_80076000/effect_profile41.md), [effect_profile42](../../src/game/sys_80076000/effect_profile42.md), [effect_profile_sprite](../../src/game/sys_80076000/effect_profile_sprite.md), [effect_slot_lists](../../src/game/sys_80076000/effect_slot_lists.md), [effect_wall](../../src/game/sys_80076000/effect_wall.md), [matrix_transform](../../src/game/sys_80076000/matrix_transform.md), [mesh_load_level](../../src/game/sys_80076000/mesh_load_level.md), [shot_effect](../../src/game/sys_80076000/shot_effect.md), [team_ref_counts](../../src/game/sys_80076000/team_ref_counts.md), [unit_ai_state](../../src/game/sys_80076000/unit_ai_state.md), [unit_damage_events](../../src/game/sys_80076000/unit_damage_events.md)
+- Used By: [offset_effect](../game/offset_effect.md), [sys_80076000](../game/sys_80076000.md), [bt_camera](bt_camera.md), [bt_records](bt_records.md), [bt_span_1000_code_8008f248](bt_span_1000_code_8008f248.md), [bt_unit](bt_unit.md), [ai_player_dispatch](../../src/game/sys_80076000/ai_player_dispatch.md), [camera_view](../../src/game/sys_80076000/camera_view.md), [effect_allocate](../../src/game/sys_80076000/effect_allocate.md), [effect_child_release](../../src/game/sys_80076000/effect_child_release.md), [effect_contact](../../src/game/sys_80076000/effect_contact.md), [effect_debris_burst](../../src/game/sys_80076000/effect_debris_burst.md), [effect_gate_events](../../src/game/sys_80076000/effect_gate_events.md), [effect_gate_kind21](../../src/game/sys_80076000/effect_gate_kind21.md), [effect_grenade](../../src/game/sys_80076000/effect_grenade.md), [effect_kind10](../../src/game/sys_80076000/effect_kind10.md), [effect_kind1b_target](../../src/game/sys_80076000/effect_kind1b_target.md), [effect_kind1d_marker](../../src/game/sys_80076000/effect_kind1d_marker.md), [effect_kind2b_spawn](../../src/game/sys_80076000/effect_kind2b_spawn.md), [effect_kind2d_lines](../../src/game/sys_80076000/effect_kind2d_lines.md), [effect_overlay_quad](../../src/game/sys_80076000/effect_overlay_quad.md), [effect_profile39](../../src/game/sys_80076000/effect_profile39.md), [effect_profile41](../../src/game/sys_80076000/effect_profile41.md), [effect_profile42](../../src/game/sys_80076000/effect_profile42.md), [effect_profile_sprite](../../src/game/sys_80076000/effect_profile_sprite.md), [effect_shots](../../src/game/sys_80076000/effect_shots.md), [effect_slot_lists](../../src/game/sys_80076000/effect_slot_lists.md), [effect_spawn_point](../../src/game/sys_80076000/effect_spawn_point.md), [effect_wall](../../src/game/sys_80076000/effect_wall.md), [matrix_rotate_axis](../../src/game/sys_80076000/matrix_rotate_axis.md), [mesh_edges](../../src/game/sys_80076000/mesh_edges.md), [mesh_load_level](../../src/game/sys_80076000/mesh_load_level.md), [shot_effect](../../src/game/sys_80076000/shot_effect.md), [team_ref_counts](../../src/game/sys_80076000/team_ref_counts.md), [unit_ai_state](../../src/game/sys_80076000/unit_ai_state.md), [unit_damage_events](../../src/game/sys_80076000/unit_damage_events.md)
 - Related Blobs: none

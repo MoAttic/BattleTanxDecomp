@@ -15,7 +15,7 @@ None.
 ### aiScoreObjectiveIs0
 
 ```c
-f32 aiScoreObjectiveIs0(struct ResetState *context);
+f32 aiScoreObjectiveIs0(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -32,6 +32,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [ai_commands](../../../include/game/ai_commands.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_player](../../../include/shared/bt_player.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [ai_commands](../../../include/game/ai_commands.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_player](../../../include/shared/bt_player.md)
 - Used By: none
 - Related Blobs: none

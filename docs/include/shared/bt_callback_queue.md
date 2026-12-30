@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](bt_callback_control.md) | [Up](../../Home.md) | [Next](bt_callback_state.md)
+[Prev](bt_ai_team.md) | [Up](../../Home.md) | [Next](bt_camera.md)
 
 # bt_callback_queue
 
@@ -33,5 +33,5 @@ None.
 ## Related
 
 - Uses: none
-- Used By: [ai_commands](../game/ai_commands.md), [ai_queue_run](../../src/game/sys_80076000/ai_queue_run.md)
+- Used By: [ai_commands](../game/ai_commands.md), [bt_unit](bt_unit.md), [ai_action_queue](../../src/game/sys_80076000/ai_action_queue.md)
 - Related Blobs: none

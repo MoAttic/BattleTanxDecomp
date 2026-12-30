@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](effect_overlay_quad.md) | [Up](../../../Home.md) | [Next](effect_profile40.md)
+[Prev](effect_overlay_quad.md) | [Up](../../../Home.md) | [Next](effect_profile41.md)
 
 # effect_profile39
 
@@ -32,6 +32,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [mapped_data](../../../include/game/mapped_data.md), [offset_effect](../../../include/game/offset_effect.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_span_1000_code_8008b1f0](../../../include/shared/bt_span_1000_code_8008b1f0.md), [code_8008f4ec](../../../include/span_1000/code_8008f4ec.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [offset_effect](../../../include/game/offset_effect.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_span_1000_code_8008b1f0](../../../include/shared/bt_span_1000_code_8008b1f0.md)
 - Used By: none
 - Related Blobs: none

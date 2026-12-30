@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](../../../include/span_1000/code_80107b44.md) | [Up](../../../Home.md) | [Next](ai_health.md)
+[Prev](ai_action_queue.md) | [Up](../../../Home.md) | [Next](ai_health.md)
 
 # ai_context_init
 
@@ -32,6 +32,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [ai_commands](../../../include/game/ai_commands.md), [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_player](../../../include/shared/bt_player.md), [code_80097038](../../../include/span_1000/code_80097038.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [ai_commands](../../../include/game/ai_commands.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_player](../../../include/shared/bt_player.md), [bt_span_1000_code_80091a60](../../../include/shared/bt_span_1000_code_80091a60.md), [bt_unit](../../../include/shared/bt_unit.md)
 - Used By: none
 - Related Blobs: none

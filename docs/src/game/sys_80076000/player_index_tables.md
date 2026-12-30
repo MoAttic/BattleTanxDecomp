@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](player_camera.md) | [Up](../../../Home.md) | [Next](player_records.md)
+[Prev](pickup_effect.md) | [Up](../../../Home.md) | [Next](player_records.md)
 
 # player_index_tables
 

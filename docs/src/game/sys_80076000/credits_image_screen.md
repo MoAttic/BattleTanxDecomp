@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](countdown_timer.md) | [Up](../../../Home.md) | [Next](credits_screen_state.md)
+[Prev](controller_system.md) | [Up](../../../Home.md) | [Next](credits_screen_draw.md)
 
 # credits_image_screen
 
@@ -11,14 +11,6 @@ Source: `src/game/sys_80076000/credits_image_screen.c`
 None.
 
 ## Functions
-
-### creditsScreenOverlayDraw
-
-```c
-void creditsScreenOverlayDraw(Gfx **list);
-```
-
-No docblock yet.
 
 ### soundStartWithVolumeC3EA4
 
@@ -39,7 +31,7 @@ No docblock yet.
 ### creditsScreenLoadImage
 
 ```c
-void creditsScreenLoadImage(void);
+inline void creditsScreenLoadImage(void);
 ```
 
 No docblock yet.
@@ -50,7 +42,7 @@ No docblock yet.
 void creditsImageDrawPaletted(void);
 ```
 
-No docblock yet.
+Draw the small credits picture in the lower right corner.
 
 ### creditsImageScreenDraw
 
@@ -58,7 +50,11 @@ No docblock yet.
 void creditsImageScreenDraw(f32 elapsed);
 ```
 
-No docblock yet.
+Draw one frame of the credits screen: roll the names up, then show the picture.
+
+Parameters:
+
+- `elapsed`: not read |
 
 ### creditsImageScreenRun
 
@@ -66,7 +62,9 @@ No docblock yet.
 s32 creditsImageScreenRun(void);
 ```
 
-No docblock yet.
+Show the credits picture until a button is pressed.
+
+Returns: TODO
 
 ### menuReadConfirmButtonsB
 
@@ -79,15 +77,19 @@ No docblock yet.
 ### loadingScreenDrawFrame
 
 ```c
-void loadingScreenDrawFrame(Gfx **arg0);
+void loadingScreenDrawFrame(Gfx **list);
 ```
 
-No docblock yet.
+Draw four black borders and one line of text that fades in and out.
+
+Parameters:
+
+- `list`: the display list to add to |
 
 ---
 
 ## Related
 
-- Uses: [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_gfx](../../../include/shared/bt_gfx.md)
+- Uses: [sys_80076000](../../../include/game/sys_80076000.md), [bt_gfx](../../../include/shared/bt_gfx.md)
 - Used By: none
 - Related Blobs: none

@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](scene_clip_edge.md) | [Up](../../../Home.md) | [Next](scheduler_loop.md)
+[Prev](scene_model_queue.md) | [Up](../../../Home.md) | [Next](scheduler_loop.md)
 
 # scene_visibility
 
@@ -8,29 +8,7 @@ Source: `src/game/sys_80076000/scene_visibility.c`
 
 ## Data
 
-### struct Record8008463CA
-
-```c
-struct Record8008463CA
-```
-
-No docblock yet.
-
-### struct Record8008463CB
-
-```c
-struct Record8008463CB
-```
-
-No docblock yet.
-
-### struct Record80085D84A
-
-```c
-struct Record80085D84A
-```
-
-No docblock yet.
+None.
 
 ## Functions
 
@@ -66,13 +44,63 @@ void sceneDispatchViewZones(Scene *level);
 
 No docblock yet.
 
+### levelPointInRadius
+
+```c
+static inline s32 levelPointInRadius(f32 y, f32 x, SceneCamera *view);
+```
+
+No docblock yet.
+
+### viewReachesPoint
+
+```c
+static inline s32 viewReachesPoint(f32 px, f32 py, f32 x, f32 y);
+```
+
+Whether a ground point is inside the view distance of a camera.
+
+Parameters:
+
+- `px`: the ground z of the point
+- `py`: the ground x of the point
+- `x`: the ground z of the camera
+- `y`: the ground x of the camera
+
+Returns: 1 when it is inside
+
+### quadInRadius
+
+```c
+static inline s32 quadInRadius(f32 (*corners)[2], SceneCamera *view);
+```
+
+Whether one of the corners of a quad is near enough to a view.
+
+Parameters:
+
+- `corners`: the ground corners, z first
+- `view`: the view
+
+Returns: 1 when one is
+
 ### sceneQueueQuadForVisibleViews
 
 ```c
 void sceneQueueQuadForVisibleViews(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void *arg5, s32 arg6);
 ```
 
-No docblock yet.
+Queue a model for each view that is near a ground quad and sees it.
+
+Parameters:
+
+- `arg0`: the scene
+- `arg1`: which model
+- `arg2`: the matrix
+- `arg3`: the draw layer
+- `arg4`: the animation frame
+- `arg5`: the corners of the quad
+- `arg6`: the height of the quad
 
 ### withinRadius
 
@@ -93,7 +121,7 @@ No docblock yet.
 ### sceneSphereVisibleMask
 
 ```c
-u8 sceneSphereVisibleMask(Unknown8008488CPart1 *table, f32 x, f32 y, f32 radius);
+u8 sceneSphereVisibleMask(Scene *table, f32 x, f32 y, f32 radius);
 ```
 
 No docblock yet.
@@ -102,14 +130,6 @@ No docblock yet.
 
 ```c
 void sceneSpawnForMaskedPlayers(Scene *level, s32 arg1, void *arg2, s32 arg3, s32 arg4, u8 mask);
-```
-
-No docblock yet.
-
-### levelPointInRadius
-
-```c
-static inline s32 levelPointInRadius(f32 y, f32 x, SceneView *view);
 ```
 
 No docblock yet.
@@ -158,13 +178,47 @@ Behavior:
 
 - Forward the arguments to sceneQueueModelPartsForViews with the mask 0xF.
 
+### sceneQueueBillboardParts
+
+```c
+static inline void sceneQueueBillboardParts(Scene *level, s32 model, f32 *point, s32 layer, f32 scaleX, f32 scaleY, u16 angle, Gfx *commands, s32 count, u8 mask);
+```
+
+Queue the parts of a model that always face the camera, for some views.
+
+Parameters:
+
+- `level`: the scene
+- `model`: which model, or -1 for none
+- `point`: where it stands
+- `layer`: the draw layer
+- `scaleX`: the width scale
+- `scaleY`: the height scale
+- `angle`: the angle around the line of sight
+- `commands`: the commands to run before the part, copied in front of it
+- `count`: how many commands
+- `mask`: one bit for each view
+
 ### sceneQueueSphereForVisibleViews
 
 ```c
-void sceneQueueSphereForVisibleViews(void *arg0, s32 arg1, void *arg2, s32 arg3, f32 arg4, f32 arg5, u16 arg6, Gfx *arg7, s32 arg8, f32 arg9);
+void sceneQueueSphereForVisibleViews(void *scene, s32 model, void *point, s32 layer, f32 scaleX, f32 scaleY, u16 angle, Gfx *commands, s32 count, f32 radius);
 ```
 
-No docblock yet.
+Queue a model that always faces the camera for each view that sees its sphere.
+
+Parameters:
+
+- `scene`: the scene
+- `model`: which model, or -1 for none
+- `point`: where it stands
+- `layer`: the draw layer
+- `scaleX`: the width scale
+- `scaleY`: the height scale
+- `angle`: the angle around the line of sight
+- `commands`: commands to copy in front of each part
+- `count`: how many commands
+- `radius`: the radius of the sphere |
 
 ### gfxRelocateVertexCommands
 
@@ -217,22 +271,63 @@ No docblock yet.
 ### objectComputeBoundingCorners
 
 ```c
-void objectComputeBoundingCorners(void *arg0, void *arg1, s32 arg2);
+void objectComputeBoundingCorners(Scene *scene, SceneObject *object, s32 record);
 ```
 
-No docblock yet.
+Put the box of an object's model on the grid, at the place and heading of the object.
+
+Parameters:
+
+- `scene`: the scene
+- `object`: the object
+- `record`: its record on the grid |
+
+### viewReaches
+
+```c
+static inline s32 viewReaches(f32 x, f32 z, SceneCamera *view);
+```
+
+Whether a ground point is inside the view distance of a view.
+
+Parameters:
+
+- `x`: the point along x
+- `z`: the point along z
+- `view`: the view
+
+Returns: 1 when it is inside, else 0
+
+### partFrame
+
+```c
+static inline s32 partFrame(SceneModelPart *part, s32 frame);
+```
+
+The display list of a part of a model at one of its frames.
+
+Parameters:
+
+- `part`: the part
+- `frame`: the frame, or -1 to run through them and -2 to do so at half the speed
+
+Returns: the number of the display list
 
 ### sceneQueuePointForVisibleViews
 
 ```c
-void sceneQueuePointForVisibleViews(s32 session, s32 model, Unknown8008FC9C *xf, void *position, s32 frame);
+void sceneQueuePointForVisibleViews(Scene *scene, SceneModelPart *part, ViewMatrix *matrix, Vec3f *point, s32 frame);
 ```
 
-Queue a model at a point for every view that sees it.
+Queue a part of a model at a point for every view that is near and sees it.
 
-Behavior:
+Parameters:
 
-- For each active view, skip it when the point is out of its range or culled by its view cone. Otherwise pick the animation command list for the frame and add the draw item for that view.
+- `scene`: the scene
+- `part`: the part
+- `matrix`: the matrix
+- `point`: the point
+- `frame`: the frame, or -1 to run through them and -2 to do so at half the speed |
 
 ### soundSetVolumeByNearestPlayer
 
@@ -261,10 +356,14 @@ No docblock yet.
 ### sceneMarkModelRef
 
 ```c
-void sceneMarkModelRef(s32 arg0);
+inline void sceneMarkModelRef(s32 arg0);
 ```
 
-No docblock yet.
+Mark a model as used.
+
+Parameters:
+
+- `arg0`: which model, or -1 for none |
 
 ### sceneMarkPlayerModelRefs
 
@@ -272,7 +371,7 @@ No docblock yet.
 void sceneMarkPlayerModelRefs(void);
 ```
 
-No docblock yet.
+Mark the models that players bring along as used, so that they stay loaded.
 
 ### viewDistanceStepDown
 
@@ -294,6 +393,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_gfx](../../../include/shared/bt_gfx.md), [bt_records](../../../include/shared/bt_records.md), [bt_span_1000_code_8007a470](../../../include/shared/bt_span_1000_code_8007a470.md), [bt_span_1000_code_800824e4](../../../include/shared/bt_span_1000_code_800824e4.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [sys_80076000](../../../include/game/sys_80076000.md), [bt_gfx](../../../include/shared/bt_gfx.md), [bt_records](../../../include/shared/bt_records.md), [bt_span_1000_code_8007a470](../../../include/shared/bt_span_1000_code_8007a470.md), [bt_span_1000_code_800824e4](../../../include/shared/bt_span_1000_code_800824e4.md)
 - Used By: none
 - Related Blobs: none

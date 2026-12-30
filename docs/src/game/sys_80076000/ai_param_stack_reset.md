@@ -15,7 +15,7 @@ None.
 ### aiResetParamStack
 
 ```c
-void aiResetParamStack(struct ResetState *arg0);
+void aiResetParamStack(struct AiUnitContext *arg0);
 ```
 
 No docblock yet.
@@ -24,6 +24,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [bt_ai_team](../../../include/shared/bt_ai_team.md)
 - Used By: none
 - Related Blobs: none

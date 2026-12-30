@@ -15,7 +15,7 @@ None.
 ### screenLoadImage1
 
 ```c
-void screenLoadImage1(void);
+inline void screenLoadImage1(void);
 ```
 
 No docblock yet.
@@ -26,7 +26,7 @@ No docblock yet.
 void imageScreen1Draw(void);
 ```
 
-No docblock yet.
+Draw the full screen picture with the text PRESS START.
 
 ### imageScreen1Run
 
@@ -34,7 +34,9 @@ No docblock yet.
 s32 imageScreen1Run(void);
 ```
 
-No docblock yet.
+Show the first picture screen until its time is over or a button is pressed.
+
+Returns: TODO
 
 ### menuReadAnyButton
 
@@ -48,6 +50,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [sys_80076000](../../../include/game/sys_80076000.md)
 - Used By: none
 - Related Blobs: none

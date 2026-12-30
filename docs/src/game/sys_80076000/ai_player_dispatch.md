@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](ai_parameters.md) | [Up](../../../Home.md) | [Next](ai_queue_run.md)
+[Prev](ai_path_history.md) | [Up](../../../Home.md) | [Next](ai_queue_run.md)
 
 # ai_player_dispatch
 
@@ -55,7 +55,7 @@ No docblock yet.
 ### fieldsClearFive
 
 ```c
-void fieldsClearFive(Unknown800E4D2C *fields);
+void fieldsClearFive(AiTeam *fields);
 ```
 
 No docblock yet.
@@ -63,10 +63,35 @@ No docblock yet.
 ### aiListsAppendPlayerUnits
 
 ```c
-void aiListsAppendPlayerUnits(Unknown800E4D44 *lists, s16 id);
+void aiListsAppendPlayerUnits(AiTeam *lists, s16 id);
 ```
 
 No docblock yet.
+
+### groupAddPlayer
+
+```c
+static inline void groupAddPlayer(AiGroup *group, u16 id);
+```
+
+Add a player and its five units to a group.
+
+Parameters:
+
+- `group`: the group
+- `id`: the player number
+
+### teamClear
+
+```c
+static inline void teamClear(AiTeam *team);
+```
+
+Take all players and units out of a team.
+
+Parameters:
+
+- `team`: the team
 
 ### aiResetTeamTables
 
@@ -74,7 +99,7 @@ No docblock yet.
 void aiResetTeamTables(void);
 ```
 
-No docblock yet.
+Rebuild the lists of the players and units of each team and of its opponents.
 
 ### noopStub800E5198
 
@@ -87,7 +112,7 @@ No docblock yet.
 ### levelHasAlternateStart
 
 ```c
-s32 levelHasAlternateStart(s32 index);
+s32 levelHasAlternateStart(s32 index, s32 unused, s32 players, s32 mode);
 ```
 
 No docblock yet.
@@ -112,6 +137,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_ai_team](../../../include/shared/bt_ai_team.md), [bt_player](../../../include/shared/bt_player.md), [bt_records](../../../include/shared/bt_records.md), [bt_rom_assets](../../../include/shared/bt_rom_assets.md), [bt_span_1000_code_8007a470](../../../include/shared/bt_span_1000_code_8007a470.md), [bt_span_1000_code_8008b1f0](../../../include/shared/bt_span_1000_code_8008b1f0.md), [bt_unit](../../../include/shared/bt_unit.md), [code_80097038](../../../include/span_1000/code_80097038.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [sys_80076000](../../../include/game/sys_80076000.md), [bt_ai_team](../../../include/shared/bt_ai_team.md), [bt_player](../../../include/shared/bt_player.md), [bt_records](../../../include/shared/bt_records.md), [bt_rom_assets](../../../include/shared/bt_rom_assets.md), [bt_span_1000_code_8007a470](../../../include/shared/bt_span_1000_code_8007a470.md), [bt_span_1000_code_8008b1f0](../../../include/shared/bt_span_1000_code_8008b1f0.md), [bt_span_1000_code_80091a60](../../../include/shared/bt_span_1000_code_80091a60.md), [bt_unit](../../../include/shared/bt_unit.md)
 - Used By: none
 - Related Blobs: none

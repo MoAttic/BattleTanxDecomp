@@ -18,12 +18,14 @@ None.
 u16 *frameSubmitFramebuffer(void);
 ```
 
-No docblock yet.
+Close the display lists of the frame and hand it to the scheduler.
+
+Returns: TODO
 
 ---
 
 ## Related
 
-- Uses: [include/game/frame_lists](../../../include/game/frame_lists.md), [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [include/game/frame_lists](../../../include/game/frame_lists.md), [sys_80076000](../../../include/game/sys_80076000.md)
 - Used By: none
 - Related Blobs: none

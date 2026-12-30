@@ -34,12 +34,16 @@ No docblock yet.
 void menuAppendBackgroundList(u16 index);
 ```
 
-No docblock yet.
+Append one of the seven fixed display lists that set up the overlay for a menu background.
+
+Parameters:
+
+- `index`: which of the seven lists
 
 ---
 
 ## Related
 
-- Uses: [abi](../../../include/PR/abi.md), [mapped_data](../../../include/game/mapped_data.md), [bt_gfx](../../../include/shared/bt_gfx.md), [bt_span_1000_code_800a9fc4](../../../include/shared/bt_span_1000_code_800a9fc4.md)
+- Uses: [abi](../../../include/PR/abi.md), [bt_gfx](../../../include/shared/bt_gfx.md), [bt_span_1000_code_800a9fc4](../../../include/shared/bt_span_1000_code_800a9fc4.md)
 - Used By: none
 - Related Blobs: none

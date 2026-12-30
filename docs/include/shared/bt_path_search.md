@@ -16,10 +16,10 @@ struct PathSearchNode
 
 No docblock yet.
 
-### struct PathSearch
+### struct PathWork
 
 ```c
-struct PathSearch
+struct PathWork
 ```
 
 No docblock yet.
@@ -32,6 +32,6 @@ None.
 
 ## Related
 
-- Uses: none
-- Used By: [path_tree](../../src/game/sys_80076000/path_tree.md)
+- Uses: [bt_span_1000_code_800d1ad0](bt_span_1000_code_800d1ad0.md)
+- Used By: [bt_records](bt_records.md), [path_tree](../../src/game/sys_80076000/path_tree.md)
 - Related Blobs: none

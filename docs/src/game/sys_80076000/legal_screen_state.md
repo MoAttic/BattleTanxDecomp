@@ -34,7 +34,7 @@ No docblock yet.
 void legalScreenUpdateState(void);
 ```
 
-No docblock yet.
+Load the pictures of the legal screen and set the times of the part that begins. |
 
 ### legalScreenDrawState1
 
@@ -66,7 +66,7 @@ No docblock yet.
 void legalScreenDrawState5(void);
 ```
 
-No docblock yet.
+Draw a legal page of three pictures that fade in one after another, with the text of the current one.
 
 ### legalScreenDrawState7
 
@@ -74,7 +74,7 @@ No docblock yet.
 void legalScreenDrawState7(void);
 ```
 
-No docblock yet.
+Draw the frame of the legal screen in state 7.
 
 ### legalScreenDrawState9
 
@@ -82,20 +82,12 @@ No docblock yet.
 void legalScreenDrawState9(void);
 ```
 
-No docblock yet.
-
-### legalScreenDrawFrame
-
-```c
-void legalScreenDrawFrame(f32 arg0);
-```
-
-No docblock yet.
+Draw the last legal page: one picture and its text.
 
 ---
 
 ## Related
 
-- Uses: [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [sys_80076000](../../../include/game/sys_80076000.md)
 - Used By: none
 - Related Blobs: none

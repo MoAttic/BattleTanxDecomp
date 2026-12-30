@@ -48,6 +48,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [sys_80076000](../../../include/game/sys_80076000.md), [bt_rom_assets](../../../include/shared/bt_rom_assets.md), [code_8007a470](../../../include/span_1000/code_8007a470.md)
+- Uses: [sys_80076000](../../../include/game/sys_80076000.md), [bt_rom_assets](../../../include/shared/bt_rom_assets.md)
 - Used By: none
 - Related Blobs: none

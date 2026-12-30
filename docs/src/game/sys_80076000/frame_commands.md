@@ -15,19 +15,22 @@ None.
 ### frameBuildFillCommands
 
 ```c
-void *frameBuildFillCommands(s32 frame, u32 *cmd);
+Gfx *frameBuildFillCommands(void *slot, Gfx *commands);
 ```
 
-Build the display commands that clear and fill the frame.
+Write the first commands of a frame: segments, clear of the depth and color image, and fog.
 
-Behavior:
+Parameters:
 
-- Write the depth image, colour image and rectangle commands into the command list, with the image and frame addresses moved to the kernel segment, fill the frame with the 16 bit fade colour and return the cursor after the last command.
+- `slot`: the buffers of the frame
+- `commands`: where the commands go
+
+Returns: the next free command
 
 ---
 
 ## Related
 
-- Uses: [include/game/frame_lists](../../../include/game/frame_lists.md), [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [include/game/frame_lists](../../../include/game/frame_lists.md), [sys_80076000](../../../include/game/sys_80076000.md)
 - Used By: none
 - Related Blobs: none

@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](text_table_select.md) | [Up](../../../Home.md) | [Next](unit_ai_state.md)
+[Prev](text_table_select.md) | [Up](../../../Home.md) | [Next](title_screen.md)
 
 # texture_table
 

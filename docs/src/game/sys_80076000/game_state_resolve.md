@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](game_state_machine.md) | [Up](../../../Home.md) | [Next](game_timers_init.md)
+[Prev](game_state_machine.md) | [Up](../../../Home.md) | [Next](game_update.md)
 
 # game_state_resolve
 
@@ -71,10 +71,17 @@ No docblock yet.
 ### debugDumpTeamSettings
 
 ```c
-s32 debugDumpTeamSettings(s32 arg1);
+s32 debugDumpTeamSettings(u8 *name, s32 append);
 ```
 
-No docblock yet.
+Write the tuning of every player of the running stage to a text file on the development computer.
+
+Parameters:
+
+- `name`: the name of the file
+- `append`: nonzero to write behind what the file holds
+
+Returns: 1, or 0 when the file does not open
 
 ### gameStageUpdatePlayerResults
 
@@ -82,12 +89,12 @@ No docblock yet.
 void gameStageUpdatePlayerResults(void);
 ```
 
-No docblock yet.
+Take the tuning of every player, as it was changed while the game ran, back into the settings it came from.
 
 ---
 
 ## Related
 
-- Uses: [sys_80076000](../../../include/game/sys_80076000.md), [bt_player](../../../include/shared/bt_player.md), [bt_span_1000_code_8007c700](../../../include/shared/bt_span_1000_code_8007c700.md), [code_8007a470](../../../include/span_1000/code_8007a470.md)
+- Uses: [data_records](../../../include/game/data_records.md), [screenshot_data](../../../include/game/screenshot_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_player](../../../include/shared/bt_player.md), [bt_span_1000_code_8007c700](../../../include/shared/bt_span_1000_code_8007c700.md)
 - Used By: none
 - Related Blobs: none

@@ -80,6 +80,30 @@ Behavior:
 
 - The request playerInitCameraView fills for each unit and passes to unitSpawnDeathEffectSlot, which takes the place from x, y, z and heading unless fromPointTable names the table entry at pointIndex.
 
+### struct SpawnOrder
+
+```c
+struct SpawnOrder
+```
+
+No docblock yet.
+
+Behavior:
+
+- A spawn request with the flags the unit starts with and its role.
+
+### struct DemoPose
+
+```c
+struct DemoPose
+```
+
+No docblock yet.
+
+Behavior:
+
+- Where a recorded demo holds one unit in the running frame.
+
 ### struct PlacementSpot
 
 ```c
@@ -161,5 +185,5 @@ None.
 ## Related
 
 - Uses: [bt_ai_team](../shared/bt_ai_team.md), [bt_span_1000_code_8007c700](../shared/bt_span_1000_code_8007c700.md)
-- Used By: [ai_queue_run](../../src/game/sys_80076000/ai_queue_run.md)
+- Used By: [screenshot_data](screenshot_data.md), [ai_action_queue](../../src/game/sys_80076000/ai_action_queue.md), [ai_queue_run](../../src/game/sys_80076000/ai_queue_run.md), [camera_effect_mode](../../src/game/sys_80076000/camera_effect_mode.md), [game_state_resolve](../../src/game/sys_80076000/game_state_resolve.md), [player_records](../../src/game/sys_80076000/player_records.md), [scene_model_queue](../../src/game/sys_80076000/scene_model_queue.md), [unit_motion_damage](../../src/game/sys_80076000/unit_motion_damage.md), [unit_sound_stop](../../src/game/sys_80076000/unit_sound_stop.md)
 - Related Blobs: none

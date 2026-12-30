@@ -15,7 +15,7 @@ None.
 ### aiSetStatusTicks
 
 ```c
-s32 aiSetStatusTicks(struct ResetState *context);
+s32 aiSetStatusTicks(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -23,7 +23,7 @@ No docblock yet.
 ### aiSetStatusTicksByScore
 
 ```c
-s32 aiSetStatusTicksByScore(struct ResetState *context);
+s32 aiSetStatusTicksByScore(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -32,6 +32,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [sys_80076000](../../../include/game/sys_80076000.md), [bt_unit](../../../include/shared/bt_unit.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [sys_80076000](../../../include/game/sys_80076000.md), [bt_unit](../../../include/shared/bt_unit.md)
 - Used By: none
 - Related Blobs: none

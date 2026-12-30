@@ -1,20 +1,12 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](sound_volume.md) | [Up](../../../Home.md) | [Next](squad_routes.md)
+[Prev](sound_volume.md) | [Up](../../../Home.md) | [Next](string_length.md)
 
 # spatial_grid
 
 Source: `src/game/sys_80076000/spatial_grid.c`
 
 ## Data
-
-### struct ContactResult
-
-```c
-struct ContactResult
-```
-
-No docblock yet.
 
 ### struct SpatialHit
 
@@ -74,21 +66,57 @@ s32 returnZero6D10(void);
 
 No docblock yet.
 
+### spatialRecordTake
+
+```c
+static inline void spatialRecordTake(s32 index);
+```
+
+Take the first free record of the grid and put it at the front of the used ones.
+
+Parameters:
+
+- `index`: the number of that record
+
 ### spatialRecordInsert
 
 ```c
-s32 spatialRecordInsert(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, u16 arg7, u16 arg8);
+s32 spatialRecordInsert(s32 owner, s32 x, s32 z, s32 minX, s32 maxX, s32 minZ, s32 maxZ, u16 mode, u16 heading);
 ```
 
-No docblock yet.
+Put a body with a turned box on the grid.
+
+Parameters:
+
+- `owner`: what the body belongs to
+- `x`: the place along x
+- `z`: the place along z
+- `minX`: the lower x of the box
+- `maxX`: the upper x
+- `minZ`: the lower z
+- `maxZ`: the upper z
+- `mode`: what the body counts as
+- `heading`: the heading
+
+Returns: the number of its record, or -1 when it is off the grid or no record is free
 
 ### spatialCellIndexForPoint
 
 ```c
-s32 spatialCellIndexForPoint(s32 arg0, s16 arg1, s16 arg2, s16 arg3, u16 arg4);
+s32 spatialCellIndexForPoint(s32 owner, s32 x, s32 z, s32 radius, u16 mode);
 ```
 
-No docblock yet.
+Put a round body on the grid.
+
+Parameters:
+
+- `owner`: what the body belongs to
+- `x`: the place along x
+- `z`: the place along z
+- `radius`: the radius
+- `mode`: what the body counts as
+
+Returns: the number of its record, or -1 when it is off the grid or no record is free
 
 ### returnMinusOne7168
 
@@ -101,18 +129,29 @@ No docblock yet.
 ### spatialRecordRemove
 
 ```c
-void spatialRecordRemove(s32 index);
+void spatialRecordRemove(s32 id);
 ```
 
-No docblock yet.
+Take a body off the grid and free its record.
+
+Parameters:
+
+- `id`: the number of its record |
 
 ### spatialSampleMotionAt
 
 ```c
-void spatialSampleMotionAt(s32 motion, s32 x, s32 z, u16 value);
+void spatialSampleMotionAt(s32 id, s32 x, s32 z, u16 heading);
 ```
 
-No docblock yet.
+Move a body to a new place and list it in the cells that it now is in.
+
+Parameters:
+
+- `id`: the number of its record
+- `x`: the place along x
+- `z`: the place along z
+- `heading`: the heading |
 
 ### noopStub80107704
 
@@ -149,15 +188,23 @@ No docblock yet.
 ### spatialBodyCollidesAny
 
 ```c
-u8 spatialBodyCollidesAny(s32 id, ContactResult *results, s32 *count);
+u8 spatialBodyCollidesAny(s32 id, SegmentHit *results, s32 *count);
 ```
 
-No docblock yet.
+List the bodies that a body touches, at most 16.
+
+Parameters:
+
+- `id`: the number of its record
+- `results`: where the hits go
+- `count`: where their number goes
+
+Returns: 1 when it touches one, else 0
 
 ### spatialQueryBodyHit
 
 ```c
-s32 spatialQueryBodyHit(s32 self, Unknown80107F14 *body, u16 mask, s32 *scratch, s32 *owner);
+s32 spatialQueryBodyHit(s32 self, QueryBox *body, u16 mask, s32 *scratch, s32 *owner);
 ```
 
 No docblock yet.
@@ -165,10 +212,35 @@ No docblock yet.
 ### spatialCollectInRadius
 
 ```c
-s32 spatialCollectInRadius(s32 x, s32 z, s32 radius, s32 mask, u32 *results, s32 *count);
+s32 spatialCollectInRadius(s32 x, s32 z, s32 radius, u16 mask, NearbyBody *results, s32 *count);
 ```
 
-No docblock yet.
+List the owners of the bodies that reach into a circle, at most 32.
+
+Parameters:
+
+- `x`: the middle along x
+- `z`: the middle along z
+- `radius`: the radius
+- `mask`: the kinds of body that count
+- `results`: where the owners go
+- `count`: where their number goes
+
+Returns: 1 when there is one, else 0
+
+### squareInt
+
+```c
+static inline s32 squareInt(s32 value);
+```
+
+A number times itself.
+
+Parameters:
+
+- `value`: the number
+
+Returns: its square
 
 ### spatialRayCastInt
 
@@ -176,7 +248,31 @@ No docblock yet.
 s32 spatialRayCastInt(f32 *start, f32 *end, s32 mask, SpatialHit *hit, s32 ignore);
 ```
 
-No docblock yet.
+Find the body nearest to the start of a line that the line meets, among all bodies.
+
+Parameters:
+
+- `start`: where the line starts
+- `end`: where it ends
+- `mask`: the kinds of body that count
+- `hit`: where the hit goes
+- `ignore`: the owner to leave out
+
+Returns: 1 when it meets one, else 0
+
+### cellsAcross
+
+```c
+static inline f32 cellsAcross(f32 distance);
+```
+
+How many half cells a distance goes across.
+
+Parameters:
+
+- `distance`: the distance, of either sign
+
+Returns: the number, not rounded
 
 ### spatialRayCast
 
@@ -197,7 +293,7 @@ No docblock yet.
 ### spatialIndexGetCorners
 
 ```c
-void spatialIndexGetCorners(s32 index, Unknown80108E74Part1 *out);
+void spatialIndexGetCorners(s32 index, PointZX *out);
 ```
 
 No docblock yet.
@@ -221,7 +317,7 @@ No docblock yet.
 ### recordSetThree
 
 ```c
-void recordSetThree(Record *record, int a, int b, int c);
+void recordSetThree(QueryBox *record, int a, int b, int c);
 ```
 
 No docblock yet.
@@ -234,10 +330,26 @@ void spatialRecordSetBounds(QueryRecord *record, s32 minZ, s32 maxZ, s32 minX, s
 
 No docblock yet.
 
+### spatialRotateToBox
+
+```c
+static inline void spatialRotateToBox(QueryBox *box, f32 dx, f32 dz, f32 *localZ, f32 *localX);
+```
+
+Turn an offset by the heading of a box, unless the box is not turned.
+
+Parameters:
+
+- `box`: the box
+- `dx`: the offset along x
+- `dz`: the offset along z
+- `localZ`: where the turned z goes
+- `localX`: where the turned x goes
+
 ### spatialBoxToLocal
 
 ```c
-s32 spatialBoxToLocal(s16 x, s16 z, QueryBox *box);
+s32 spatialBoxToLocal(s32 x, s32 z, QueryBox *box);
 ```
 
 No docblock yet.
@@ -245,7 +357,7 @@ No docblock yet.
 ### spatialRayCastBoxSweep
 
 ```c
-s32 spatialRayCastBoxSweep(f32 *arg0, f32 *arg1, struct QueryBox *arg2, f32 *arg3, f32 *arg4);
+s32 spatialRayCastBoxSweep(f32 *start, f32 *end, struct QueryBox *box, f32 *point, f32 *normal);
 ```
 
 No docblock yet.
@@ -278,6 +390,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_common_types_d507c48987bb](../../../include/shared/bt_common_types_d507c48987bb.md), [bt_records](../../../include/shared/bt_records.md), [bt_span_1000_code_80091a60](../../../include/shared/bt_span_1000_code_80091a60.md), [code_80077930](../../../include/span_1000/code_80077930.md), [code_800e9538](../../../include/span_1000/code_800e9538.md), [code_80107b44](../../../include/span_1000/code_80107b44.md)
+- Uses: [sys_80076000](../../../include/game/sys_80076000.md), [bt_common_types_d507c48987bb](../../../include/shared/bt_common_types_d507c48987bb.md), [bt_records](../../../include/shared/bt_records.md), [bt_span_1000_code_80091a60](../../../include/shared/bt_span_1000_code_80091a60.md)
 - Used By: none
 - Related Blobs: none

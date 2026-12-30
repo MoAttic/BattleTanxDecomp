@@ -16,14 +16,6 @@ struct DriveCommand
 
 No docblock yet.
 
-### struct TargetSelection
-
-```c
-struct TargetSelection
-```
-
-No docblock yet.
-
 ## Functions
 
 None.
@@ -32,6 +24,6 @@ None.
 
 ## Related
 
-- Uses: [bt_span_1000_code_8008b1f0](bt_span_1000_code_8008b1f0.md), [bt_unit](bt_unit.md)
-- Used By: [sys_80076000](../game/sys_80076000.md), [ai_pairings](../../src/game/sys_80076000/ai_pairings.md), [unit_drive_steering](../../src/game/sys_80076000/unit_drive_steering.md), [unit_nearest_search](../../src/game/sys_80076000/unit_nearest_search.md)
+- Uses: [bt_unit](bt_unit.md)
+- Used By: [sys_80076000](../game/sys_80076000.md), [ai_pairings](../../src/game/sys_80076000/ai_pairings.md), [unit_damage_events](../../src/game/sys_80076000/unit_damage_events.md), [unit_drive_steering](../../src/game/sys_80076000/unit_drive_steering.md), [unit_heading_errors](../../src/game/sys_80076000/unit_heading_errors.md), [unit_motion_damage](../../src/game/sys_80076000/unit_motion_damage.md)
 - Related Blobs: none

@@ -272,12 +272,8 @@ Page: [ultralog](../include/PR/ultralog.md)
 
 Page: [ai_commands](../include/game/ai_commands.md)
 
-- [ai_commands struct SelectionState](../include/game/ai_commands.md#struct-selectionstate): No docblock yet.
-- [ai_commands struct ScoreLink](../include/game/ai_commands.md#struct-scorelink): No docblock yet.
-- [ai_commands struct PlayerLinks](../include/game/ai_commands.md#struct-playerlinks): No docblock yet.
 - [ai_commands struct SelectionPath](../include/game/ai_commands.md#struct-selectionpath): No docblock yet.
 - [ai_commands struct SearchResult](../include/game/ai_commands.md#struct-searchresult): No docblock yet.
-- [ai_commands struct UnitReference](../include/game/ai_commands.md#struct-unitreference): No docblock yet.
 
 ## include/game/billboard.h
 
@@ -285,6 +281,7 @@ Page: [billboard](../include/game/billboard.md)
 
 - [billboard struct BillboardItem](../include/game/billboard.md#struct-billboarditem): No docblock yet.
 - [billboard struct BillboardGroup](../include/game/billboard.md#struct-billboardgroup): No docblock yet.
+- [billboard struct DrawQueues](../include/game/billboard.md#struct-drawqueues): No docblock yet.
 
 ## include/game/data_records.h
 
@@ -296,6 +293,8 @@ Page: [data_records](../include/game/data_records.md)
 - [data_records struct StageRecord](../include/game/data_records.md#struct-stagerecord): No docblock yet.
 - [data_records struct EffectProfileRecord](../include/game/data_records.md#struct-effectprofilerecord): No docblock yet.
 - [data_records struct SpawnRequest](../include/game/data_records.md#struct-spawnrequest): No docblock yet.
+- [data_records struct SpawnOrder](../include/game/data_records.md#struct-spawnorder): No docblock yet.
+- [data_records struct DemoPose](../include/game/data_records.md#struct-demopose): No docblock yet.
 - [data_records struct PlacementSpot](../include/game/data_records.md#struct-placementspot): No docblock yet.
 - [data_records struct SelectionEntry](../include/game/data_records.md#struct-selectionentry): No docblock yet.
 - [data_records struct HudIcon](../include/game/data_records.md#struct-hudicon): No docblock yet.
@@ -319,7 +318,9 @@ Page: [effect_colors](../include/game/effect_colors.md)
 
 Page: [include/game/frame_lists](../include/game/frame_lists.md)
 
+- [include/game/frame_lists struct FrameHeap](../include/game/frame_lists.md#struct-frameheap): No docblock yet.
 - [include/game/frame_lists struct FrameSlot](../include/game/frame_lists.md#struct-frameslot): No docblock yet.
+- [include/game/frame_lists struct FrameCursors](../include/game/frame_lists.md#struct-framecursors): No docblock yet.
 - [include/game/frame_lists struct FrameLists](../include/game/frame_lists.md#struct-framelists): No docblock yet.
 
 ## include/game/frame_state.h
@@ -332,13 +333,7 @@ Page: [frame_state](../include/game/frame_state.md)
 
 Page: [horizontal_length](../include/game/horizontal_length.md)
 
-- [horizontal_length approxHorizontalLength](../include/game/horizontal_length.md#approxhorizontallength): No docblock yet.
-
-## include/game/mapped_data.h
-
-Page: [mapped_data](../include/game/mapped_data.md)
-
-- [mapped_data struct EffectTransform](../include/game/mapped_data.md#struct-effecttransform): No docblock yet.
+- [horizontal_length approxHorizontalLength](../include/game/horizontal_length.md#approxhorizontallength): About how long a distance over the ground is: the longer side and three eighths of the shorter one.
 
 ## include/game/offset_effect.h
 
@@ -347,6 +342,12 @@ Page: [offset_effect](../include/game/offset_effect.md)
 - [offset_effect struct EffectProfile](../include/game/offset_effect.md#struct-effectprofile): No docblock yet.
 - [offset_effect struct OffsetEffect](../include/game/offset_effect.md#struct-offseteffect): No docblock yet.
 
+## include/game/rom_span.h
+
+Page: [rom_span](../include/game/rom_span.md)
+
+- [rom_span loadRomSpan](../include/game/rom_span.md#loadromspan): Read the part of the cartridge from start to end into dst, and return its size.
+
 ## include/game/saved_settings.h
 
 Page: [saved_settings](../include/game/saved_settings.md)
@@ -354,12 +355,18 @@ Page: [saved_settings](../include/game/saved_settings.md)
 - [saved_settings struct SavedPreset](../include/game/saved_settings.md#struct-savedpreset): No docblock yet.
 - [saved_settings struct SavedSettings](../include/game/saved_settings.md#struct-savedsettings): No docblock yet.
 
+## include/game/screenshot_data.h
+
+Page: [screenshot_data](../include/game/screenshot_data.md)
+
+- [screenshot_data struct StageResult](../include/game/screenshot_data.md#struct-stageresult): No docblock yet.
+
 ## include/game/sys_80076000.h
 
 Page: [sys_80076000](../include/game/sys_80076000.md)
 
 - [sys_80076000 struct DmaRegion](../include/game/sys_80076000.md#struct-dmaregion): No docblock yet.
-- [sys_80076000 struct Obj80137A3C](../include/game/sys_80076000.md#struct-obj80137a3c): No docblock yet.
+- [sys_80076000 struct PakNote](../include/game/sys_80076000.md#struct-paknote): No docblock yet.
 - [sys_80076000 struct FrameVertexSource](../include/game/sys_80076000.md#struct-framevertexsource): No docblock yet.
 - [sys_80076000 sceneQueueModelPartsForViews](../include/game/sys_80076000.md#scenequeuemodelpartsforviews): Queue the parts of a model for the views its mask selects.
 - [sys_80076000 tableInsertDefaultLimit](../include/game/sys_80076000.md#tableinsertdefaultlimit): Queue model parts for every view with the default view mask.
@@ -368,20 +375,7 @@ Page: [sys_80076000](../include/game/sys_80076000.md)
 
 Page: [sys_8011c210](../include/game/sys_8011c210.md)
 
-- [sys_8011c210 struct Command](../include/game/sys_8011c210.md#struct-command): No docblock yet.
-- [sys_8011c210 struct CommandQueueOwner](../include/game/sys_8011c210.md#struct-commandqueueowner): No docblock yet.
-- [sys_8011c210 struct SlotTable](../include/game/sys_8011c210.md#struct-slottable): No docblock yet.
-- [sys_8011c210 struct Slot](../include/game/sys_8011c210.md#struct-slot): No docblock yet.
-- [sys_8011c210 struct ObjectNode](../include/game/sys_8011c210.md#struct-objectnode): No docblock yet.
-- [sys_8011c210 struct ObjectOwner](../include/game/sys_8011c210.md#struct-objectowner): No docblock yet.
-- [sys_8011c210 struct CallbackRecord](../include/game/sys_8011c210.md#struct-callbackrecord): No docblock yet.
 - [sys_8011c210 struct AudioQueueEvent](../include/game/sys_8011c210.md#struct-audioqueueevent): No docblock yet.
-
-## include/game/vehicle_data.h
-
-Page: [vehicle_data](../include/game/vehicle_data.md)
-
-- [vehicle_data struct Kinematics](../include/game/vehicle_data.md#struct-kinematics): No docblock yet.
 
 ## include/game/view_input.h
 
@@ -398,12 +392,6 @@ Page: [bt_ai_team](../include/shared/bt_ai_team.md)
 - [bt_ai_team struct AiScoreContext](../include/shared/bt_ai_team.md#struct-aiscorecontext): No docblock yet.
 - [bt_ai_team struct AiUnitContext](../include/shared/bt_ai_team.md#struct-aiunitcontext): No docblock yet.
 
-## include/shared/bt_callback_control.h
-
-Page: [bt_callback_control](../include/shared/bt_callback_control.md)
-
-- [bt_callback_control struct CallbackControl](../include/shared/bt_callback_control.md#struct-callbackcontrol): No docblock yet.
-
 ## include/shared/bt_callback_queue.h
 
 Page: [bt_callback_queue](../include/shared/bt_callback_queue.md)
@@ -411,20 +399,13 @@ Page: [bt_callback_queue](../include/shared/bt_callback_queue.md)
 - [bt_callback_queue struct CallbackDescriptor](../include/shared/bt_callback_queue.md#struct-callbackdescriptor): No docblock yet.
 - [bt_callback_queue struct CallbackQueueSlot](../include/shared/bt_callback_queue.md#struct-callbackqueueslot): No docblock yet.
 
-## include/shared/bt_callback_state.h
-
-Page: [bt_callback_state](../include/shared/bt_callback_state.md)
-
-- [bt_callback_state struct CallbackState](../include/shared/bt_callback_state.md#struct-callbackstate): No docblock yet.
-- [bt_callback_state struct CallbackValue](../include/shared/bt_callback_state.md#struct-callbackvalue): No docblock yet.
-- [bt_callback_state struct CallbackWord](../include/shared/bt_callback_state.md#struct-callbackword): No docblock yet.
-
 ## include/shared/bt_camera.h
 
 Page: [bt_camera](../include/shared/bt_camera.md)
 
 - [bt_camera struct AttachedCamera](../include/shared/bt_camera.md#struct-attachedcamera): No docblock yet.
 - [bt_camera struct CameraEffect](../include/shared/bt_camera.md#struct-cameraeffect): No docblock yet.
+- [bt_camera struct AnchorFrame](../include/shared/bt_camera.md#struct-anchorframe): No docblock yet.
 
 ## include/shared/bt_common_types_d507c48987bb.h
 
@@ -439,6 +420,7 @@ Page: [bt_common_types_d507c48987bb](../include/shared/bt_common_types_d507c4898
 Page: [bt_gfx](../include/shared/bt_gfx.md)
 
 - [bt_gfx struct FrameVertex](../include/shared/bt_gfx.md#struct-framevertex): No docblock yet.
+- [bt_gfx struct VertexCommand](../include/shared/bt_gfx.md#struct-vertexcommand): No docblock yet.
 - [bt_gfx struct FrameTexture](../include/shared/bt_gfx.md#struct-frametexture): No docblock yet.
 - [bt_gfx struct FrameState](../include/shared/bt_gfx.md#struct-framestate): No docblock yet.
 - [bt_gfx struct ViewMatrix](../include/shared/bt_gfx.md#struct-viewmatrix): No docblock yet.
@@ -452,6 +434,7 @@ Page: [bt_gfx](../include/shared/bt_gfx.md)
 Page: [bt_navigation_mesh](../include/shared/bt_navigation_mesh.md)
 
 - [bt_navigation_mesh struct MeshCorner](../include/shared/bt_navigation_mesh.md#struct-meshcorner): No docblock yet.
+- [bt_navigation_mesh struct MeshCell](../include/shared/bt_navigation_mesh.md#struct-meshcell): No docblock yet.
 - [bt_navigation_mesh struct NavigationMesh](../include/shared/bt_navigation_mesh.md#struct-navigationmesh): No docblock yet.
 
 ## include/shared/bt_path_search.h
@@ -459,7 +442,7 @@ Page: [bt_navigation_mesh](../include/shared/bt_navigation_mesh.md)
 Page: [bt_path_search](../include/shared/bt_path_search.md)
 
 - [bt_path_search struct PathSearchNode](../include/shared/bt_path_search.md#struct-pathsearchnode): No docblock yet.
-- [bt_path_search struct PathSearch](../include/shared/bt_path_search.md#struct-pathsearch): No docblock yet.
+- [bt_path_search struct PathWork](../include/shared/bt_path_search.md#struct-pathwork): No docblock yet.
 
 ## include/shared/bt_player.h
 
@@ -467,194 +450,22 @@ Page: [bt_player](../include/shared/bt_player.md)
 
 - [bt_player struct PlayerPoint](../include/shared/bt_player.md#struct-playerpoint): No docblock yet.
 - [bt_player struct PlayerRecord](../include/shared/bt_player.md#struct-playerrecord): No docblock yet.
+- [bt_player struct PlayerSetup](../include/shared/bt_player.md#struct-playersetup): No docblock yet.
 
 ## include/shared/bt_records.h
 
 Page: [bt_records](../include/shared/bt_records.md)
 
-- [bt_records struct Unknown800786B0](../include/shared/bt_records.md#struct-unknown800786b0): No docblock yet.
-- [bt_records struct Unknown800786F4Raw0](../include/shared/bt_records.md#struct-unknown800786f4raw0): No docblock yet.
-- [bt_records struct Unknown800786F4Raw1](../include/shared/bt_records.md#struct-unknown800786f4raw1): No docblock yet.
-- [bt_records struct Unknown800786F4Raw2](../include/shared/bt_records.md#struct-unknown800786f4raw2): No docblock yet.
-- [bt_records struct Unknown80078764](../include/shared/bt_records.md#struct-unknown80078764): No docblock yet.
-- [bt_records struct Unknown80078CF8](../include/shared/bt_records.md#struct-unknown80078cf8): No docblock yet.
-- [bt_records struct Unknown80078CF8Part1](../include/shared/bt_records.md#struct-unknown80078cf8part1): No docblock yet.
-- [bt_records struct Unknown8007902C](../include/shared/bt_records.md#struct-unknown8007902c): No docblock yet.
-- [bt_records struct Unknown8007E41C](../include/shared/bt_records.md#struct-unknown8007e41c): No docblock yet.
-- [bt_records struct Unknown8007E41CPart1](../include/shared/bt_records.md#struct-unknown8007e41cpart1): No docblock yet.
-- [bt_records struct Unknown8007E694](../include/shared/bt_records.md#struct-unknown8007e694): No docblock yet.
-- [bt_records struct Unknown8007E694Part1](../include/shared/bt_records.md#struct-unknown8007e694part1): No docblock yet.
-- [bt_records struct Unknown8007E75C](../include/shared/bt_records.md#struct-unknown8007e75c): No docblock yet.
-- [bt_records struct Unknown8007E75CPart1](../include/shared/bt_records.md#struct-unknown8007e75cpart1): No docblock yet.
-- [bt_records struct Unknown8007E9C8](../include/shared/bt_records.md#struct-unknown8007e9c8): No docblock yet.
-- [bt_records struct Unknown8007E9C8Part1](../include/shared/bt_records.md#struct-unknown8007e9c8part1): No docblock yet.
-- [bt_records struct Unknown8007EBDC](../include/shared/bt_records.md#struct-unknown8007ebdc): No docblock yet.
-- [bt_records struct Unknown8007ECE8](../include/shared/bt_records.md#struct-unknown8007ece8): No docblock yet.
-- [bt_records struct Unknown8008488C](../include/shared/bt_records.md#struct-unknown8008488c): No docblock yet.
-- [bt_records struct Unknown8008488CPart1](../include/shared/bt_records.md#struct-unknown8008488cpart1): No docblock yet.
-- [bt_records struct Unknown80086F3C](../include/shared/bt_records.md#struct-unknown80086f3c): No docblock yet.
-- [bt_records struct Unknown80086F3CPart1](../include/shared/bt_records.md#struct-unknown80086f3cpart1): No docblock yet.
-- [bt_records struct Unknown80086F3CPart2](../include/shared/bt_records.md#struct-unknown80086f3cpart2): No docblock yet.
-- [bt_records struct Unknown80087798Part1](../include/shared/bt_records.md#struct-unknown80087798part1): No docblock yet.
-- [bt_records struct Unknown800874F4](../include/shared/bt_records.md#struct-unknown800874f4): No docblock yet.
-- [bt_records struct Unknown800874F4Part1](../include/shared/bt_records.md#struct-unknown800874f4part1): No docblock yet.
-- [bt_records struct Unknown80087634](../include/shared/bt_records.md#struct-unknown80087634): No docblock yet.
-- [bt_records struct Unknown80087634Part1](../include/shared/bt_records.md#struct-unknown80087634part1): No docblock yet.
-- [bt_records struct Unknown80087798](../include/shared/bt_records.md#struct-unknown80087798): No docblock yet.
-- [bt_records struct Unknown80087798Part2](../include/shared/bt_records.md#struct-unknown80087798part2): No docblock yet.
-- [bt_records struct Unknown80087798Part3](../include/shared/bt_records.md#struct-unknown80087798part3): No docblock yet.
-- [bt_records struct Unknown80087D30](../include/shared/bt_records.md#struct-unknown80087d30): No docblock yet.
-- [bt_records struct Unknown80087D30Part1](../include/shared/bt_records.md#struct-unknown80087d30part1): No docblock yet.
-- [bt_records struct Unknown80087D30Part2](../include/shared/bt_records.md#struct-unknown80087d30part2): No docblock yet.
-- [bt_records struct Unknown80087D30Part3](../include/shared/bt_records.md#struct-unknown80087d30part3): No docblock yet.
-- [bt_records struct Unknown80087D30Part4](../include/shared/bt_records.md#struct-unknown80087d30part4): No docblock yet.
-- [bt_records struct Unknown80087D30Part5](../include/shared/bt_records.md#struct-unknown80087d30part5): No docblock yet.
-- [bt_records struct Unknown80087D30Part6](../include/shared/bt_records.md#struct-unknown80087d30part6): No docblock yet.
-- [bt_records struct Unknown80088004](../include/shared/bt_records.md#struct-unknown80088004): No docblock yet.
-- [bt_records struct Unknown80088004Part1](../include/shared/bt_records.md#struct-unknown80088004part1): No docblock yet.
-- [bt_records struct Unknown80088004Part2](../include/shared/bt_records.md#struct-unknown80088004part2): No docblock yet.
-- [bt_records struct Unknown8008805C](../include/shared/bt_records.md#struct-unknown8008805c): No docblock yet.
-- [bt_records struct Unknown8008805CPart1](../include/shared/bt_records.md#struct-unknown8008805cpart1): No docblock yet.
-- [bt_records struct Unknown8008805CPart2](../include/shared/bt_records.md#struct-unknown8008805cpart2): No docblock yet.
-- [bt_records struct Unknown80088280](../include/shared/bt_records.md#struct-unknown80088280): No docblock yet.
-- [bt_records struct Unknown80088280Part1](../include/shared/bt_records.md#struct-unknown80088280part1): No docblock yet.
-- [bt_records struct Unknown80088280Part2](../include/shared/bt_records.md#struct-unknown80088280part2): No docblock yet.
-- [bt_records struct Unknown80088280Part3](../include/shared/bt_records.md#struct-unknown80088280part3): No docblock yet.
-- [bt_records struct Unknown80088360](../include/shared/bt_records.md#struct-unknown80088360): No docblock yet.
-- [bt_records struct Unknown8008CE9C](../include/shared/bt_records.md#struct-unknown8008ce9c): No docblock yet.
-- [bt_records struct Unknown8008D660](../include/shared/bt_records.md#struct-unknown8008d660): No docblock yet.
-- [bt_records struct Unknown8008E1BC](../include/shared/bt_records.md#struct-unknown8008e1bc): No docblock yet.
-- [bt_records struct Unknown8008E1BCPart1](../include/shared/bt_records.md#struct-unknown8008e1bcpart1): No docblock yet.
-- [bt_records struct Unknown8008FB1C](../include/shared/bt_records.md#struct-unknown8008fb1c): No docblock yet.
-- [bt_records struct Unknown8008FC9C](../include/shared/bt_records.md#struct-unknown8008fc9c): No docblock yet.
-- [bt_records struct Unknown8008FC9CPart1](../include/shared/bt_records.md#struct-unknown8008fc9cpart1): No docblock yet.
-- [bt_records struct Unknown800908CC](../include/shared/bt_records.md#struct-unknown800908cc): No docblock yet.
-- [bt_records struct Unknown800908F0](../include/shared/bt_records.md#struct-unknown800908f0): No docblock yet.
-- [bt_records struct Unknown80090A0C](../include/shared/bt_records.md#struct-unknown80090a0c): No docblock yet.
-- [bt_records struct Unknown80090A0CPart1](../include/shared/bt_records.md#struct-unknown80090a0cpart1): No docblock yet.
-- [bt_records struct Unknown8009189C](../include/shared/bt_records.md#struct-unknown8009189c): No docblock yet.
-- [bt_records struct Unknown80091CA4](../include/shared/bt_records.md#struct-unknown80091ca4): No docblock yet.
-- [bt_records struct Unknown80091D6C](../include/shared/bt_records.md#struct-unknown80091d6c): No docblock yet.
-- [bt_records struct Unknown80091D6CPart1](../include/shared/bt_records.md#struct-unknown80091d6cpart1): No docblock yet.
-- [bt_records struct Unknown80091D6CPart2](../include/shared/bt_records.md#struct-unknown80091d6cpart2): No docblock yet.
-- [bt_records struct Unknown80091D6CPart3](../include/shared/bt_records.md#struct-unknown80091d6cpart3): No docblock yet.
-- [bt_records struct Unknown80091E98](../include/shared/bt_records.md#struct-unknown80091e98): No docblock yet.
-- [bt_records struct Unknown80091E98Part1](../include/shared/bt_records.md#struct-unknown80091e98part1): No docblock yet.
-- [bt_records struct Unknown80091E98Part2](../include/shared/bt_records.md#struct-unknown80091e98part2): No docblock yet.
-- [bt_records struct Unknown80091E98Part3](../include/shared/bt_records.md#struct-unknown80091e98part3): No docblock yet.
-- [bt_records struct Unknown8009249C](../include/shared/bt_records.md#struct-unknown8009249c): No docblock yet.
-- [bt_records struct Unknown80094704](../include/shared/bt_records.md#struct-unknown80094704): No docblock yet.
-- [bt_records struct Unknown80097B04Raw0](../include/shared/bt_records.md#struct-unknown80097b04raw0): No docblock yet.
-- [bt_records struct Unknown8009BB5C](../include/shared/bt_records.md#struct-unknown8009bb5c): No docblock yet.
-- [bt_records struct Unknown8009EDAC](../include/shared/bt_records.md#struct-unknown8009edac): No docblock yet.
-- [bt_records struct Unknown8009F100](../include/shared/bt_records.md#struct-unknown8009f100): No docblock yet.
-- [bt_records struct Unknown8009F100Part1](../include/shared/bt_records.md#struct-unknown8009f100part1): No docblock yet.
-- [bt_records struct Unknown8009F100Part2](../include/shared/bt_records.md#struct-unknown8009f100part2): No docblock yet.
-- [bt_records struct Unknown8009F34C](../include/shared/bt_records.md#struct-unknown8009f34c): No docblock yet.
-- [bt_records struct Unknown8009F34CPart1](../include/shared/bt_records.md#struct-unknown8009f34cpart1): No docblock yet.
-- [bt_records struct Unknown8009F544](../include/shared/bt_records.md#struct-unknown8009f544): No docblock yet.
-- [bt_records struct Unknown8009FC0C](../include/shared/bt_records.md#struct-unknown8009fc0c): No docblock yet.
-- [bt_records struct Unknown8009FCD0](../include/shared/bt_records.md#struct-unknown8009fcd0): No docblock yet.
-- [bt_records struct Unknown800A0134](../include/shared/bt_records.md#struct-unknown800a0134): No docblock yet.
-- [bt_records struct Unknown800A0908](../include/shared/bt_records.md#struct-unknown800a0908): No docblock yet.
-- [bt_records struct Unknown800A0908Part1](../include/shared/bt_records.md#struct-unknown800a0908part1): No docblock yet.
-- [bt_records struct Unknown800A0AD4](../include/shared/bt_records.md#struct-unknown800a0ad4): No docblock yet.
-- [bt_records struct Unknown800A2A28](../include/shared/bt_records.md#struct-unknown800a2a28): No docblock yet.
-- [bt_records struct Unknown800A2A28Part1](../include/shared/bt_records.md#struct-unknown800a2a28part1): No docblock yet.
-- [bt_records struct Unknown800A4500](../include/shared/bt_records.md#struct-unknown800a4500): No docblock yet.
-- [bt_records struct Unknown800A4D34](../include/shared/bt_records.md#struct-unknown800a4d34): No docblock yet.
-- [bt_records struct Unknown800A5AA4](../include/shared/bt_records.md#struct-unknown800a5aa4): No docblock yet.
-- [bt_records struct Unknown800A5CD0](../include/shared/bt_records.md#struct-unknown800a5cd0): No docblock yet.
-- [bt_records struct Unknown800A5CD0Part1](../include/shared/bt_records.md#struct-unknown800a5cd0part1): No docblock yet.
-- [bt_records struct Unknown800A5D5C](../include/shared/bt_records.md#struct-unknown800a5d5c): No docblock yet.
-- [bt_records struct Unknown800A75EC](../include/shared/bt_records.md#struct-unknown800a75ec): No docblock yet.
-- [bt_records struct Unknown800A75ECPart1](../include/shared/bt_records.md#struct-unknown800a75ecpart1): No docblock yet.
-- [bt_records struct Unknown800A979C](../include/shared/bt_records.md#struct-unknown800a979c): No docblock yet.
-- [bt_records struct Unknown800A979CPart1](../include/shared/bt_records.md#struct-unknown800a979cpart1): No docblock yet.
-- [bt_records struct Unknown800AB0A4](../include/shared/bt_records.md#struct-unknown800ab0a4): No docblock yet.
-- [bt_records struct Unknown800AB0A4Part1](../include/shared/bt_records.md#struct-unknown800ab0a4part1): No docblock yet.
-- [bt_records struct Unknown800AB128](../include/shared/bt_records.md#struct-unknown800ab128): No docblock yet.
-- [bt_records struct Unknown800AB15C](../include/shared/bt_records.md#struct-unknown800ab15c): No docblock yet.
-- [bt_records struct Unknown800AB15CPart1](../include/shared/bt_records.md#struct-unknown800ab15cpart1): No docblock yet.
-- [bt_records struct Unknown800DF58C](../include/shared/bt_records.md#struct-unknown800df58c): No docblock yet.
-- [bt_records struct Unknown800DF6F4](../include/shared/bt_records.md#struct-unknown800df6f4): No docblock yet.
-- [bt_records struct Unknown800DF6F4Part1](../include/shared/bt_records.md#struct-unknown800df6f4part1): No docblock yet.
-- [bt_records struct Unknown800E2058](../include/shared/bt_records.md#struct-unknown800e2058): No docblock yet.
-- [bt_records struct Unknown800E2058Part1](../include/shared/bt_records.md#struct-unknown800e2058part1): No docblock yet.
-- [bt_records struct Unknown800E262C](../include/shared/bt_records.md#struct-unknown800e262c): No docblock yet.
-- [bt_records struct Unknown800E2640](../include/shared/bt_records.md#struct-unknown800e2640): No docblock yet.
-- [bt_records struct Unknown800E26DC](../include/shared/bt_records.md#struct-unknown800e26dc): No docblock yet.
-- [bt_records struct Unknown800E26DCPart1](../include/shared/bt_records.md#struct-unknown800e26dcpart1): No docblock yet.
-- [bt_records struct Unknown800E26DCPart2](../include/shared/bt_records.md#struct-unknown800e26dcpart2): No docblock yet.
-- [bt_records struct Unknown800E2CFC](../include/shared/bt_records.md#struct-unknown800e2cfc): No docblock yet.
-- [bt_records struct Unknown800E3A38](../include/shared/bt_records.md#struct-unknown800e3a38): No docblock yet.
-- [bt_records struct Unknown800E3A64](../include/shared/bt_records.md#struct-unknown800e3a64): No docblock yet.
-- [bt_records struct Unknown800E3A64Part1](../include/shared/bt_records.md#struct-unknown800e3a64part1): No docblock yet.
-- [bt_records struct Unknown800E3A64Part2](../include/shared/bt_records.md#struct-unknown800e3a64part2): No docblock yet.
-- [bt_records struct Unknown800E44ECRaw0](../include/shared/bt_records.md#struct-unknown800e44ecraw0): No docblock yet.
-- [bt_records struct Unknown800E44ECRaw1](../include/shared/bt_records.md#struct-unknown800e44ecraw1): No docblock yet.
-- [bt_records struct Unknown800E44ECRaw2](../include/shared/bt_records.md#struct-unknown800e44ecraw2): No docblock yet.
-- [bt_records struct Unknown800E4584](../include/shared/bt_records.md#struct-unknown800e4584): No docblock yet.
-- [bt_records struct Unknown800E4584Part1](../include/shared/bt_records.md#struct-unknown800e4584part1): No docblock yet.
-- [bt_records struct Unknown800E4820](../include/shared/bt_records.md#struct-unknown800e4820): No docblock yet.
-- [bt_records struct Unknown800E4D2C](../include/shared/bt_records.md#struct-unknown800e4d2c): No docblock yet.
-- [bt_records struct Unknown800E4D44](../include/shared/bt_records.md#struct-unknown800e4d44): No docblock yet.
-- [bt_records struct Unknown800E9854](../include/shared/bt_records.md#struct-unknown800e9854): No docblock yet.
-- [bt_records struct Unknown800E99E0](../include/shared/bt_records.md#struct-unknown800e99e0): No docblock yet.
-- [bt_records struct Unknown800E9A00](../include/shared/bt_records.md#struct-unknown800e9a00): No docblock yet.
-- [bt_records struct Unknown800ECC1C](../include/shared/bt_records.md#struct-unknown800ecc1c): No docblock yet.
-- [bt_records struct Unknown800ED358](../include/shared/bt_records.md#struct-unknown800ed358): No docblock yet.
-- [bt_records struct Unknown800ED358Part1](../include/shared/bt_records.md#struct-unknown800ed358part1): No docblock yet.
-- [bt_records struct Unknown800ED8C0](../include/shared/bt_records.md#struct-unknown800ed8c0): No docblock yet.
-- [bt_records struct Unknown800ED8C0Part1](../include/shared/bt_records.md#struct-unknown800ed8c0part1): No docblock yet.
-- [bt_records struct Unknown800EFCA8](../include/shared/bt_records.md#struct-unknown800efca8): No docblock yet.
-- [bt_records struct Unknown800EFCA8Part1](../include/shared/bt_records.md#struct-unknown800efca8part1): No docblock yet.
-- [bt_records struct Unknown800EFCD0](../include/shared/bt_records.md#struct-unknown800efcd0): No docblock yet.
-- [bt_records struct Unknown800EFCD0Part1](../include/shared/bt_records.md#struct-unknown800efcd0part1): No docblock yet.
-- [bt_records struct Unknown800EFCD0Part2](../include/shared/bt_records.md#struct-unknown800efcd0part2): No docblock yet.
-- [bt_records struct Unknown800EFCD0Part3](../include/shared/bt_records.md#struct-unknown800efcd0part3): No docblock yet.
-- [bt_records struct Unknown800F05F4](../include/shared/bt_records.md#struct-unknown800f05f4): No docblock yet.
-- [bt_records struct Unknown800F05F4Part1](../include/shared/bt_records.md#struct-unknown800f05f4part1): No docblock yet.
-- [bt_records struct Unknown800F05F4Part2](../include/shared/bt_records.md#struct-unknown800f05f4part2): No docblock yet.
-- [bt_records struct Unknown800F1670](../include/shared/bt_records.md#struct-unknown800f1670): No docblock yet.
-- [bt_records struct Unknown800F1DC4](../include/shared/bt_records.md#struct-unknown800f1dc4): No docblock yet.
-- [bt_records struct Unknown800F1DC4Part1](../include/shared/bt_records.md#struct-unknown800f1dc4part1): No docblock yet.
-- [bt_records struct Unknown800F1E74](../include/shared/bt_records.md#struct-unknown800f1e74): No docblock yet.
-- [bt_records struct Unknown800F2E50](../include/shared/bt_records.md#struct-unknown800f2e50): No docblock yet.
-- [bt_records struct Unknown800F30C8](../include/shared/bt_records.md#struct-unknown800f30c8): No docblock yet.
-- [bt_records struct Unknown800F3234](../include/shared/bt_records.md#struct-unknown800f3234): No docblock yet.
-- [bt_records struct Unknown800F46C8](../include/shared/bt_records.md#struct-unknown800f46c8): No docblock yet.
-- [bt_records struct Unknown80105290](../include/shared/bt_records.md#struct-unknown80105290): No docblock yet.
-- [bt_records struct Unknown8010770C](../include/shared/bt_records.md#struct-unknown8010770c): No docblock yet.
-- [bt_records struct Unknown80107F14](../include/shared/bt_records.md#struct-unknown80107f14): No docblock yet.
-- [bt_records struct Unknown80107F14Part1](../include/shared/bt_records.md#struct-unknown80107f14part1): No docblock yet.
-- [bt_records struct Unknown80107F14Part2](../include/shared/bt_records.md#struct-unknown80107f14part2): No docblock yet.
-- [bt_records struct Unknown80108E74](../include/shared/bt_records.md#struct-unknown80108e74): No docblock yet.
-- [bt_records struct Unknown80108E74Part1](../include/shared/bt_records.md#struct-unknown80108e74part1): No docblock yet.
-- [bt_records struct Unknown8010B740](../include/shared/bt_records.md#struct-unknown8010b740): No docblock yet.
-- [bt_records struct Unknown8010B740Part1](../include/shared/bt_records.md#struct-unknown8010b740part1): No docblock yet.
-- [bt_records struct Unknown8010CAE8](../include/shared/bt_records.md#struct-unknown8010cae8): No docblock yet.
-- [bt_records struct Unknown8010D388](../include/shared/bt_records.md#struct-unknown8010d388): No docblock yet.
-- [bt_records struct Unknown8010DAA0](../include/shared/bt_records.md#struct-unknown8010daa0): No docblock yet.
-- [bt_records struct Unknown8010DAA0Part1](../include/shared/bt_records.md#struct-unknown8010daa0part1): No docblock yet.
-- [bt_records struct Unknown8010DAA0Part2](../include/shared/bt_records.md#struct-unknown8010daa0part2): No docblock yet.
-- [bt_records struct Unknown8010DD78](../include/shared/bt_records.md#struct-unknown8010dd78): No docblock yet.
-- [bt_records struct Unknown8010DD78Part1](../include/shared/bt_records.md#struct-unknown8010dd78part1): No docblock yet.
-- [bt_records struct Unknown8010DED4](../include/shared/bt_records.md#struct-unknown8010ded4): No docblock yet.
+- [bt_records struct SegmentSelection](../include/shared/bt_records.md#struct-segmentselection): No docblock yet.
+- [bt_records struct SpatialCells](../include/shared/bt_records.md#struct-spatialcells): No docblock yet.
+- [bt_records struct GroundBounds](../include/shared/bt_records.md#struct-groundbounds): No docblock yet.
+- [bt_records struct NearbyBody](../include/shared/bt_records.md#struct-nearbybody): No docblock yet.
 
 ## include/shared/bt_rom_assets.h
 
 Page: [bt_rom_assets](../include/shared/bt_rom_assets.md)
 
 - [bt_rom_assets struct RomAsset](../include/shared/bt_rom_assets.md#struct-romasset): No docblock yet.
-- [bt_rom_assets struct MenuImage](../include/shared/bt_rom_assets.md#struct-menuimage): No docblock yet.
-- [bt_rom_assets struct MenuIcon](../include/shared/bt_rom_assets.md#struct-menuicon): No docblock yet.
-
-## include/shared/bt_span_1000_code_80077930.h
-
-Page: [bt_span_1000_code_80077930](../include/shared/bt_span_1000_code_80077930.md)
-
-- [bt_span_1000_code_80077930 struct func_80078D90_S2_Shared80078D90](../include/shared/bt_span_1000_code_80077930.md#struct-func_80078d90_s2_shared80078d90): No docblock yet.
 
 ## include/shared/bt_span_1000_code_80078e30.h
 
@@ -662,12 +473,6 @@ Page: [bt_span_1000_code_80078e30](../include/shared/bt_span_1000_code_80078e30.
 
 - [bt_span_1000_code_80078e30 struct SchedulerTask](../include/shared/bt_span_1000_code_80078e30.md#struct-schedulertask): No docblock yet.
 - [bt_span_1000_code_80078e30 struct Scheduler](../include/shared/bt_span_1000_code_80078e30.md#struct-scheduler): No docblock yet.
-
-## include/shared/bt_span_1000_code_8007963c.h
-
-Page: [bt_span_1000_code_8007963c](../include/shared/bt_span_1000_code_8007963c.md)
-
-- [bt_span_1000_code_8007963c struct Func79EFCArg_Shared80079EFC](../include/shared/bt_span_1000_code_8007963c.md#struct-func79efcarg_shared80079efc): No docblock yet.
 
 ## include/shared/bt_span_1000_code_8007a470.h
 
@@ -689,11 +494,24 @@ Page: [bt_span_1000_code_8007c700](../include/shared/bt_span_1000_code_8007c700.
 
 Page: [bt_span_1000_code_800824e4](../include/shared/bt_span_1000_code_800824e4.md)
 
-- [bt_span_1000_code_800824e4 struct SceneView](../include/shared/bt_span_1000_code_800824e4.md#struct-sceneview): No docblock yet.
+- [bt_span_1000_code_800824e4 struct SceneCamera](../include/shared/bt_span_1000_code_800824e4.md#struct-scenecamera): No docblock yet.
 - [bt_span_1000_code_800824e4 struct SceneModelRange](../include/shared/bt_span_1000_code_800824e4.md#struct-scenemodelrange): No docblock yet.
+- [bt_span_1000_code_800824e4 struct SceneModelRef](../include/shared/bt_span_1000_code_800824e4.md#struct-scenemodelref): No docblock yet.
+- [bt_span_1000_code_800824e4 struct ObjectGroup](../include/shared/bt_span_1000_code_800824e4.md#struct-objectgroup): No docblock yet.
+- [bt_span_1000_code_800824e4 struct ObjectPlacement](../include/shared/bt_span_1000_code_800824e4.md#struct-objectplacement): No docblock yet.
+- [bt_span_1000_code_800824e4 struct StartPoint](../include/shared/bt_span_1000_code_800824e4.md#struct-startpoint): No docblock yet.
+- [bt_span_1000_code_800824e4 struct SceneLevel](../include/shared/bt_span_1000_code_800824e4.md#struct-scenelevel): No docblock yet.
+- [bt_span_1000_code_800824e4 struct ModelSource](../include/shared/bt_span_1000_code_800824e4.md#struct-modelsource): No docblock yet.
+- [bt_span_1000_code_800824e4 struct ResourceIndex](../include/shared/bt_span_1000_code_800824e4.md#struct-resourceindex): No docblock yet.
+- [bt_span_1000_code_800824e4 struct ResourceBlock](../include/shared/bt_span_1000_code_800824e4.md#struct-resourceblock): No docblock yet.
+- [bt_span_1000_code_800824e4 struct ResourceLayout](../include/shared/bt_span_1000_code_800824e4.md#struct-resourcelayout): No docblock yet.
+- [bt_span_1000_code_800824e4 struct ModelList](../include/shared/bt_span_1000_code_800824e4.md#struct-modellist): No docblock yet.
+- [bt_span_1000_code_800824e4 struct ResourceBank](../include/shared/bt_span_1000_code_800824e4.md#struct-resourcebank): No docblock yet.
 - [bt_span_1000_code_800824e4 struct SceneObject](../include/shared/bt_span_1000_code_800824e4.md#struct-sceneobject): No docblock yet.
 - [bt_span_1000_code_800824e4 struct SceneBound](../include/shared/bt_span_1000_code_800824e4.md#struct-scenebound): No docblock yet.
 - [bt_span_1000_code_800824e4 struct SceneModelPart](../include/shared/bt_span_1000_code_800824e4.md#struct-scenemodelpart): No docblock yet.
+- [bt_span_1000_code_800824e4 struct MissionStart](../include/shared/bt_span_1000_code_800824e4.md#struct-missionstart): No docblock yet.
+- [bt_span_1000_code_800824e4 struct SceneRail](../include/shared/bt_span_1000_code_800824e4.md#struct-scenerail): No docblock yet.
 - [bt_span_1000_code_800824e4 struct Scene](../include/shared/bt_span_1000_code_800824e4.md#struct-scene): No docblock yet.
 
 ## include/shared/bt_span_1000_code_8008b1f0.h
@@ -701,18 +519,28 @@ Page: [bt_span_1000_code_800824e4](../include/shared/bt_span_1000_code_800824e4.
 Page: [bt_span_1000_code_8008b1f0](../include/shared/bt_span_1000_code_8008b1f0.md)
 
 - [bt_span_1000_code_8008b1f0 struct EffectHeader](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectheader): No docblock yet.
+- [bt_span_1000_code_8008b1f0 struct Vec3f](../include/shared/bt_span_1000_code_8008b1f0.md#struct-vec3f): No docblock yet.
+- [bt_span_1000_code_8008b1f0 struct PointZX](../include/shared/bt_span_1000_code_8008b1f0.md#struct-pointzx): No docblock yet.
+- [bt_span_1000_code_8008b1f0 struct EffectKind00](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectkind00): No docblock yet.
+- [bt_span_1000_code_8008b1f0 struct EffectKind01](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectkind01): No docblock yet.
+- [bt_span_1000_code_8008b1f0 struct EffectKind02](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectkind02): No docblock yet.
+- [bt_span_1000_code_8008b1f0 struct EffectKind05](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectkind05): No docblock yet.
+- [bt_span_1000_code_8008b1f0 struct EffectKind09](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectkind09): No docblock yet.
+- [bt_span_1000_code_8008b1f0 struct EffectKind0E](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectkind0e): No docblock yet.
+- [bt_span_1000_code_8008b1f0 struct EffectKind11](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectkind11): No docblock yet.
+- [bt_span_1000_code_8008b1f0 struct EffectKind13](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectkind13): No docblock yet.
+- [bt_span_1000_code_8008b1f0 struct EffectReply](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectreply): No docblock yet.
+- [bt_span_1000_code_8008b1f0 struct BlastReport](../include/shared/bt_span_1000_code_8008b1f0.md#struct-blastreport): No docblock yet.
+- [bt_span_1000_code_8008b1f0 struct BlastArea](../include/shared/bt_span_1000_code_8008b1f0.md#struct-blastarea): No docblock yet.
 - [bt_span_1000_code_8008b1f0 struct EffectContact](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectcontact): No docblock yet.
 - [bt_span_1000_code_8008b1f0 struct GrenadeEffect](../include/shared/bt_span_1000_code_8008b1f0.md#struct-grenadeeffect): No docblock yet.
-- [bt_span_1000_code_8008b1f0 struct PointZX](../include/shared/bt_span_1000_code_8008b1f0.md#struct-pointzx): No docblock yet.
 - [bt_span_1000_code_8008b1f0 struct SegmentHit](../include/shared/bt_span_1000_code_8008b1f0.md#struct-segmenthit): No docblock yet.
 - [bt_span_1000_code_8008b1f0 struct EffectMatrix16](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectmatrix16): No docblock yet.
-- [bt_span_1000_code_8008b1f0 struct Vec3f](../include/shared/bt_span_1000_code_8008b1f0.md#struct-vec3f): No docblock yet.
 - [bt_span_1000_code_8008b1f0 struct EffectKind16](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectkind16): No docblock yet.
 - [bt_span_1000_code_8008b1f0 struct EffectKind2B](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectkind2b): No docblock yet.
 - [bt_span_1000_code_8008b1f0 struct EffectKind2BParams](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectkind2bparams): No docblock yet.
 - [bt_span_1000_code_8008b1f0 struct ScriptedEffect](../include/shared/bt_span_1000_code_8008b1f0.md#struct-scriptedeffect): No docblock yet.
 - [bt_span_1000_code_8008b1f0 struct EffectScriptStep](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectscriptstep): No docblock yet.
-- [bt_span_1000_code_8008b1f0 struct EffectKind2DTriple](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectkind2dtriple): No docblock yet.
 - [bt_span_1000_code_8008b1f0 struct EffectKind2DParams](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectkind2dparams): No docblock yet.
 - [bt_span_1000_code_8008b1f0 struct EffectKind2D](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectkind2d): No docblock yet.
 - [bt_span_1000_code_8008b1f0 struct EffectKind0D](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectkind0d): No docblock yet.
@@ -726,12 +554,13 @@ Page: [bt_span_1000_code_8008b1f0](../include/shared/bt_span_1000_code_8008b1f0.
 - [bt_span_1000_code_8008b1f0 struct EffectKind19](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectkind19): No docblock yet.
 - [bt_span_1000_code_8008b1f0 struct EffectKind21](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectkind21): No docblock yet.
 - [bt_span_1000_code_8008b1f0 struct EffectKind17](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectkind17): No docblock yet.
-- [bt_span_1000_code_8008b1f0 struct EffectKind11](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectkind11): No docblock yet.
+- [bt_span_1000_code_8008b1f0 struct RayEffect](../include/shared/bt_span_1000_code_8008b1f0.md#struct-rayeffect): No docblock yet.
+- [bt_span_1000_code_8008b1f0 struct EffectKind0B](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectkind0b): No docblock yet.
 - [bt_span_1000_code_8008b1f0 struct EffectKind12](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectkind12): No docblock yet.
 - [bt_span_1000_code_8008b1f0 struct EffectKind1F](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectkind1f): No docblock yet.
 - [bt_span_1000_code_8008b1f0 struct EffectKind20](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectkind20): No docblock yet.
 - [bt_span_1000_code_8008b1f0 struct EffectKind1D](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectkind1d): No docblock yet.
-- [bt_span_1000_code_8008b1f0 struct SequenceEffect](../include/shared/bt_span_1000_code_8008b1f0.md#struct-sequenceeffect): An effect that plays a counted series of steps.
+- [bt_span_1000_code_8008b1f0 struct EffectKind24](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectkind24): No docblock yet.
 - [bt_span_1000_code_8008b1f0 struct EffectKind0C](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectkind0c): No docblock yet.
 - [bt_span_1000_code_8008b1f0 struct EffectKind23](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectkind23): No docblock yet.
 - [bt_span_1000_code_8008b1f0 struct EffectKind1E](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectkind1e): No docblock yet.
@@ -740,6 +569,10 @@ Page: [bt_span_1000_code_8008b1f0](../include/shared/bt_span_1000_code_8008b1f0.
 - [bt_span_1000_code_8008b1f0 struct EffectKind14](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectkind14): No docblock yet.
 - [bt_span_1000_code_8008b1f0 struct EffectKind15](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectkind15): No docblock yet.
 - [bt_span_1000_code_8008b1f0 struct EffectKind1B](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectkind1b): No docblock yet.
+- [bt_span_1000_code_8008b1f0 struct PlayerStation](../include/shared/bt_span_1000_code_8008b1f0.md#struct-playerstation): No docblock yet.
+- [bt_span_1000_code_8008b1f0 struct SpawnPointEffect](../include/shared/bt_span_1000_code_8008b1f0.md#struct-spawnpointeffect): No docblock yet.
+- [bt_span_1000_code_8008b1f0 struct EffectKind03](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectkind03): No docblock yet.
+- [bt_span_1000_code_8008b1f0 struct HitReport](../include/shared/bt_span_1000_code_8008b1f0.md#struct-hitreport): No docblock yet.
 - [bt_span_1000_code_8008b1f0 struct EffectMessage](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectmessage): No docblock yet.
 - [bt_span_1000_code_8008b1f0 struct EffectSortEntry](../include/shared/bt_span_1000_code_8008b1f0.md#struct-effectsortentry): No docblock yet.
 
@@ -747,9 +580,7 @@ Page: [bt_span_1000_code_8008b1f0](../include/shared/bt_span_1000_code_8008b1f0.
 
 Page: [bt_span_1000_code_8008f248](../include/shared/bt_span_1000_code_8008f248.md)
 
-- [bt_span_1000_code_8008f248 struct HandlerEffect](../include/shared/bt_span_1000_code_8008f248.md#struct-handlereffect): No docblock yet.
 - [bt_span_1000_code_8008f248 struct HandlerReply](../include/shared/bt_span_1000_code_8008f248.md#struct-handlerreply): No docblock yet.
-- [bt_span_1000_code_8008f248 struct HandlerSender](../include/shared/bt_span_1000_code_8008f248.md#struct-handlersender): No docblock yet.
 
 ## include/shared/bt_span_1000_code_80091a60.h
 
@@ -768,14 +599,9 @@ Page: [bt_span_1000_code_80091a60](../include/shared/bt_span_1000_code_80091a60.
 
 Page: [bt_span_1000_code_80094704](../include/shared/bt_span_1000_code_80094704.md)
 
-- [bt_span_1000_code_80094704 struct ButtonBinding](../include/shared/bt_span_1000_code_80094704.md#struct-buttonbinding): No docblock yet.
+- [bt_span_1000_code_80094704 struct PadSample](../include/shared/bt_span_1000_code_80094704.md#struct-padsample): No docblock yet.
+- [bt_span_1000_code_80094704 struct PadSamples](../include/shared/bt_span_1000_code_80094704.md#struct-padsamples): No docblock yet.
 - [bt_span_1000_code_80094704 struct ButtonState](../include/shared/bt_span_1000_code_80094704.md#struct-buttonstate): No docblock yet.
-
-## include/shared/bt_span_1000_code_800a5050.h
-
-Page: [bt_span_1000_code_800a5050](../include/shared/bt_span_1000_code_800a5050.md)
-
-- [bt_span_1000_code_800a5050 struct FuncA59E8State_Shared800A59E8](../include/shared/bt_span_1000_code_800a5050.md#struct-funca59e8state_shared800a59e8): No docblock yet.
 
 ## include/shared/bt_span_1000_code_800a9fc4.h
 
@@ -801,7 +627,6 @@ Page: [bt_span_1000_code_800dad5c](../include/shared/bt_span_1000_code_800dad5c.
 Page: [bt_span_1000_code_800e21e4](../include/shared/bt_span_1000_code_800e21e4.md)
 
 - [bt_span_1000_code_800e21e4 struct DriveCommand](../include/shared/bt_span_1000_code_800e21e4.md#struct-drivecommand): No docblock yet.
-- [bt_span_1000_code_800e21e4 struct TargetSelection](../include/shared/bt_span_1000_code_800e21e4.md#struct-targetselection): No docblock yet.
 
 ## include/shared/bt_span_1000_code_800e5328.h
 
@@ -816,36 +641,18 @@ Page: [bt_span_1000_code_800ec380](../include/shared/bt_span_1000_code_800ec380.
 - [bt_span_1000_code_800ec380 struct DemoHeader](../include/shared/bt_span_1000_code_800ec380.md#struct-demoheader): No docblock yet.
 - [bt_span_1000_code_800ec380 struct DemoEvent](../include/shared/bt_span_1000_code_800ec380.md#struct-demoevent): No docblock yet.
 
-## include/shared/bt_span_1000_code_8011e3f0.h
-
-Page: [bt_span_1000_code_8011e3f0](../include/shared/bt_span_1000_code_8011e3f0.md)
-
-- [bt_span_1000_code_8011e3f0 struct func_8011E564_S1_Shared8011E564](../include/shared/bt_span_1000_code_8011e3f0.md#struct-func_8011e564_s1_shared8011e564): No docblock yet.
-
 ## include/shared/bt_unit.h
 
 Page: [bt_unit](../include/shared/bt_unit.md)
 
+- [bt_unit struct Kinematics](../include/shared/bt_unit.md#struct-kinematics): No docblock yet.
+- [bt_unit struct TargetSelection](../include/shared/bt_unit.md#struct-targetselection): No docblock yet.
+- [bt_unit struct FollowSelection](../include/shared/bt_unit.md#struct-followselection): No docblock yet.
+- [bt_unit struct RouteProgress](../include/shared/bt_unit.md#struct-routeprogress): No docblock yet.
+- [bt_unit struct CallbackStack](../include/shared/bt_unit.md#struct-callbackstack): No docblock yet.
+- [bt_unit struct UnitAi](../include/shared/bt_unit.md#struct-unitai): No docblock yet.
+- [bt_unit struct WeaponSlot](../include/shared/bt_unit.md#struct-weaponslot): No docblock yet.
 - [bt_unit struct CombatUnit](../include/shared/bt_unit.md#struct-combatunit): No docblock yet.
-
-## include/span_1000/code_80077930.h
-
-Page: [code_80077930](../include/span_1000/code_80077930.md)
-
-- [code_80077930 struct InitArgs](../include/span_1000/code_80077930.md#struct-initargs): No docblock yet.
-
-## include/span_1000/code_8007a470.h
-
-Page: [code_8007a470](../include/span_1000/code_8007a470.md)
-
-- [code_8007a470 struct S](../include/span_1000/code_8007a470.md#struct-s): No docblock yet.
-
-## include/span_1000/code_8008f4ec.h
-
-Page: [code_8008f4ec](../include/span_1000/code_8008f4ec.md)
-
-- [code_8008f4ec struct Unknown800917C4](../include/span_1000/code_8008f4ec.md#struct-unknown800917c4): No docblock yet.
-- [code_8008f4ec struct E](../include/span_1000/code_8008f4ec.md#struct-e): No docblock yet.
 
 ## include/span_1000/code_80094704.h
 
@@ -853,73 +660,14 @@ Page: [code_80094704](../include/span_1000/code_80094704.md)
 
 - [code_80094704 struct Best](../include/span_1000/code_80094704.md#struct-best): No docblock yet.
 
-## include/span_1000/code_80097038.h
-
-Page: [code_80097038](../include/span_1000/code_80097038.md)
-
-- [code_80097038 struct Block](../include/span_1000/code_80097038.md#struct-block): No docblock yet.
-- [code_80097038 struct Unknown8009E39C](../include/span_1000/code_80097038.md#struct-unknown8009e39c): No docblock yet.
-
-## include/span_1000/code_800a27d0.h
-
-Page: [code_800a27d0](../include/span_1000/code_800a27d0.md)
-
-- [code_800a27d0 struct A](../include/span_1000/code_800a27d0.md#struct-a): No docblock yet.
-- [code_800a27d0 struct Unknown800A42BC](../include/span_1000/code_800a27d0.md#struct-unknown800a42bc): No docblock yet.
-- [code_800a27d0 struct Unknown800A4D1C](../include/span_1000/code_800a27d0.md#struct-unknown800a4d1c): No docblock yet.
-
-## include/span_1000/code_800a6864.h
-
-Page: [code_800a6864](../include/span_1000/code_800a6864.md)
-
-- [code_800a6864 struct L](../include/span_1000/code_800a6864.md#struct-l): No docblock yet.
-- [code_800a6864 struct Unknown800A76A0](../include/span_1000/code_800a6864.md#struct-unknown800a76a0): No docblock yet.
-
 ## include/span_1000/code_800aa098.h
 
 Page: [code_800aa098](../include/span_1000/code_800aa098.md)
 
 - [code_800aa098 struct M](../include/span_1000/code_800aa098.md#struct-m): No docblock yet.
 
-## include/span_1000/code_800d455c.h
-
-Page: [code_800d455c](../include/span_1000/code_800d455c.md)
-
-- [code_800d455c struct Func800DD970State](../include/span_1000/code_800d455c.md#struct-func800dd970state): No docblock yet.
-
 ## include/span_1000/code_800dda08.h
 
 Page: [code_800dda08](../include/span_1000/code_800dda08.md)
 
 - [code_800dda08 struct InlineBuffer](../include/span_1000/code_800dda08.md#struct-inlinebuffer): No docblock yet.
-
-## include/span_1000/code_800e0b00.h
-
-Page: [code_800e0b00](../include/span_1000/code_800e0b00.md)
-
-- [code_800e0b00 struct Data80135834Ptr](../include/span_1000/code_800e0b00.md#struct-data80135834ptr): No docblock yet.
-
-## include/span_1000/code_800e21e4.h
-
-Page: [code_800e21e4](../include/span_1000/code_800e21e4.md)
-
-- [code_800e21e4 struct Unknown800E349C](../include/span_1000/code_800e21e4.md#struct-unknown800e349c): No docblock yet.
-- [code_800e21e4 struct Obj](../include/span_1000/code_800e21e4.md#struct-obj): No docblock yet.
-
-## include/span_1000/code_800e5328.h
-
-Page: [code_800e5328](../include/span_1000/code_800e5328.md)
-
-- [code_800e5328 struct Rec](../include/span_1000/code_800e5328.md#struct-rec): No docblock yet.
-
-## include/span_1000/code_800e9538.h
-
-Page: [code_800e9538](../include/span_1000/code_800e9538.md)
-
-- [code_800e9538 struct ResetState](../include/span_1000/code_800e9538.md#struct-resetstate): No docblock yet.
-
-## include/span_1000/code_80107b44.h
-
-Page: [code_80107b44](../include/span_1000/code_80107b44.md)
-
-- [code_80107b44 struct Record](../include/span_1000/code_80107b44.md#struct-record): No docblock yet.

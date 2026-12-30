@@ -15,7 +15,7 @@ None.
 ### aiScoreUnitKindIs1
 
 ```c
-f32 aiScoreUnitKindIs1(struct ResetState *context);
+f32 aiScoreUnitKindIs1(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -23,7 +23,7 @@ No docblock yet.
 ### aiScoreUnitPathDistance
 
 ```c
-f32 aiScoreUnitPathDistance(struct ResetState *context);
+f32 aiScoreUnitPathDistance(struct AiUnitContext *context);
 ```
 
 Score a unit by its path distance in the current unit state.
@@ -60,6 +60,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [ai_commands](../../../include/game/ai_commands.md), [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_unit](../../../include/shared/bt_unit.md), [code_800e21e4](../../../include/span_1000/code_800e21e4.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [ai_commands](../../../include/game/ai_commands.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_unit](../../../include/shared/bt_unit.md)
 - Used By: none
 - Related Blobs: none

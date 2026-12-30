@@ -240,6 +240,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [frame_state](../../../include/game/frame_state.md), [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_player](../../../include/shared/bt_player.md), [bt_rom_assets](../../../include/shared/bt_rom_assets.md), [bt_span_1000_code_8007a470](../../../include/shared/bt_span_1000_code_8007a470.md), [bt_unit](../../../include/shared/bt_unit.md), [code_8007a470](../../../include/span_1000/code_8007a470.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [frame_state](../../../include/game/frame_state.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_player](../../../include/shared/bt_player.md), [bt_rom_assets](../../../include/shared/bt_rom_assets.md), [bt_span_1000_code_8007a470](../../../include/shared/bt_span_1000_code_8007a470.md), [bt_unit](../../../include/shared/bt_unit.md)
 - Used By: none
 - Related Blobs: none

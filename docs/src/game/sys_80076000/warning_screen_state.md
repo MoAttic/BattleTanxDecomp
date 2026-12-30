@@ -23,10 +23,10 @@ No docblock yet.
 ### warningScreenUpdateState
 
 ```c
-s32 warningScreenUpdateState(void);
+void warningScreenUpdateState(void);
 ```
 
-No docblock yet.
+Load the pictures of the warning screen and set the times of the part that begins. |
 
 ### warningScreenDrawState2
 
@@ -34,7 +34,7 @@ No docblock yet.
 void warningScreenDrawState2(void);
 ```
 
-No docblock yet.
+Draw a warning page of three pictures that fade in one after another, with the text of the current one.
 
 ### warningScreenDrawState3
 
@@ -42,7 +42,7 @@ No docblock yet.
 void warningScreenDrawState3(void);
 ```
 
-No docblock yet.
+Draw a warning page of three pictures that fade in one after another, with the text of the current one, under two fades.
 
 ### warningScreenDrawState4
 
@@ -50,28 +50,12 @@ No docblock yet.
 void warningScreenDrawState4(void);
 ```
 
-No docblock yet.
-
-### warningScreenDrawFrame
-
-```c
-void warningScreenDrawFrame(f32 unused);
-```
-
-No docblock yet.
-
-### warningScreenRun
-
-```c
-s32 warningScreenRun(void);
-```
-
-No docblock yet.
+Draw the last warning page: the picture and the text of the current part.
 
 ---
 
 ## Related
 
-- Uses: [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [sys_80076000](../../../include/game/sys_80076000.md)
 - Used By: none
 - Related Blobs: none

@@ -8,13 +8,7 @@ Source: `src/game/sys_80076000/music_screen_select.c`
 
 ## Data
 
-### struct Record8007D384A
-
-```c
-struct Record8007D384A
-```
-
-No docblock yet.
+None.
 
 ## Functions
 
@@ -38,6 +32,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_player](../../../include/shared/bt_player.md), [code_8007a470](../../../include/span_1000/code_8007a470.md)
+- Uses: [sys_80076000](../../../include/game/sys_80076000.md), [bt_player](../../../include/shared/bt_player.md)
 - Used By: none
 - Related Blobs: none

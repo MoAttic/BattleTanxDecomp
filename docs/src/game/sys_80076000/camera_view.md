@@ -15,31 +15,50 @@ None.
 ### queryObjectInit
 
 ```c
-void queryObjectInit(QueryObject *arg0, s32 arg1, QueryResult *arg2, s32 arg3);
+void queryObjectInit(AttachedCamera *camera, Vec3f *offset, EffectHeader *anchor, s32 mode);
 ```
 
-No docblock yet.
+Start a camera behind a thing.
+
+Parameters:
+
+- `camera`: the camera
+- `offset`: where the eye is from the thing, and behind it where the camera looks
+- `anchor`: the thing
+- `mode`: what the thing is asked for
 
 ### queryRayBlocked
 
 ```c
-void queryRayBlocked(void *sender, Vec3f *target, Vec3f *result, f32 *start, f32 *fraction);
+void queryRayBlocked(AttachedCamera *camera, Vec3f *target, Vec3f *result, f32 *start, f32 *fraction);
 ```
 
-No docblock yet.
+Pull the eye of a camera in front of a wall that stands between it and what it follows.
+
+Parameters:
+
+- `camera`: the camera
+- `target`: where the eye should be
+- `result`: where the eye goes
+- `start`: where the thing is
+- `fraction`: where the part of the way that is free goes
 
 ### cameraRebuildViewMatrix
 
 ```c
-s32 cameraRebuildViewMatrix(void *camera);
+void cameraRebuildViewMatrix(AttachedCamera *camera);
 ```
 
-No docblock yet.
+Move a camera with the thing it follows and build its view: it blends to a new place, stays in front of walls and spins when its unit teleports.
+
+Parameters:
+
+- `camera`: the camera
 
 ### cameraSetAnchor
 
 ```c
-s32 cameraSetAnchor(AttachedCamera *camera, EffectHeader *anchor);
+void cameraSetAnchor(AttachedCamera *camera, EffectHeader *anchor);
 ```
 
 No docblock yet.
@@ -63,7 +82,7 @@ No docblock yet.
 ### cameraSetTargetOffset
 
 ```c
-void cameraSetTargetOffset(Unknown800786B0 *record, s32 value);
+void cameraSetTargetOffset(AttachedCamera *record, s32 value);
 ```
 
 No docblock yet.
@@ -79,7 +98,7 @@ No docblock yet.
 ### planePointFromBasis
 
 ```c
-void planePointFromBasis(Unknown800786F4Raw2 *arg0, Unknown800786F4Raw1 *arg1, f32 arg2, f32 arg3, Unknown800786F4Raw0 *arg4);
+void planePointFromBasis(AttachedCamera *arg0, Vec3f *arg1, f32 arg2, f32 arg3, Vec3f *arg4);
 ```
 
 No docblock yet.
@@ -87,7 +106,7 @@ No docblock yet.
 ### cameraSetLookAt
 
 ```c
-void cameraSetLookAt(Unknown80078764 *camera, f32 eyeX, f32 eyeY, f32 eyeZ, f32 atX, f32 atY, f32 atZ);
+void cameraSetLookAt(AttachedCamera *camera, f32 eyeX, f32 eyeY, f32 eyeZ, f32 atX, f32 atY, f32 atZ);
 ```
 
 No docblock yet.
@@ -108,18 +127,38 @@ void *cameraEffectCreate(f32 x, f32 z, u16 angle, s8 mode, u8 index);
 
 No docblock yet.
 
+### cameraPickUnit
+
+```c
+static inline CombatUnit *cameraPickUnit(CameraEffect *camera, s32 mode);
+```
+
+The unit a watching player takes over: the first active one in mode 2, or by the visibility rules.
+
+Parameters:
+
+- `camera`: the camera
+- `mode`: 2 for the first active unit, 0 for the rules
+
+Returns: the unit, or NULL
+
 ### queryObjectUpdateByKind
 
 ```c
 void queryObjectUpdateByKind(QueryObject *arg0, s32 *arg1);
 ```
 
-No docblock yet.
+Move the camera of an effect for this frame, by the camera kind.
+
+Parameters:
+
+- `arg0`: the camera effect
+- `arg1`: where the new state of the effect goes |
 
 ### cameraApplyAnchorTarget
 
 ```c
-void cameraApplyAnchorTarget(Unknown80078CF8 *record, s32 unused, Unknown80078CF8Part1 *source, void *target);
+void cameraApplyAnchorTarget(CameraEffect *record, s32 unused, AnchorFrame *source, void *target);
 ```
 
 No docblock yet.
@@ -127,7 +166,7 @@ No docblock yet.
 ### cameraApplyAnchorTargetIfEnabled
 
 ```c
-void cameraApplyAnchorTargetIfEnabled(Unknown80078CF8 *record, s32 unused, s32 enabled, Unknown80078CF8Part1 *source, void *target);
+void cameraApplyAnchorTargetIfEnabled(CameraEffect *record, s32 unused, s32 enabled, AnchorFrame *source, void *target);
 ```
 
 No docblock yet.
@@ -144,6 +183,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_camera](../../../include/shared/bt_camera.md), [bt_records](../../../include/shared/bt_records.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [sys_80076000](../../../include/game/sys_80076000.md), [bt_camera](../../../include/shared/bt_camera.md), [bt_records](../../../include/shared/bt_records.md), [bt_span_1000_code_8008b1f0](../../../include/shared/bt_span_1000_code_8008b1f0.md), [bt_span_1000_code_80091a60](../../../include/shared/bt_span_1000_code_80091a60.md), [bt_span_1000_code_80094704](../../../include/shared/bt_span_1000_code_80094704.md), [bt_unit](../../../include/shared/bt_unit.md)
 - Used By: none
 - Related Blobs: none

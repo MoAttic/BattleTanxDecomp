@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](hud_level_results.md) | [Up](../../../Home.md) | [Next](image_screen_one.md)
+[Prev](game_update.md) | [Up](../../../Home.md) | [Next](image_screen_one.md)
 
 # image_screen_four
 
@@ -15,7 +15,7 @@ None.
 ### screenLoadImage4
 
 ```c
-void screenLoadImage4(void);
+inline void screenLoadImage4(void);
 ```
 
 No docblock yet.
@@ -26,7 +26,7 @@ No docblock yet.
 void imageScreen4Draw(void);
 ```
 
-No docblock yet.
+Draw the logo picture, or the copyright and trademark notice once the picture is done.
 
 ### imageScreen4Run
 
@@ -34,12 +34,14 @@ No docblock yet.
 s32 imageScreen4Run(void);
 ```
 
-No docblock yet.
+Show the fourth picture screen for four seconds. The second half has its own picture.
+
+Returns: TODO
 
 ---
 
 ## Related
 
-- Uses: [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [sys_80076000](../../../include/game/sys_80076000.md)
 - Used By: none
 - Related Blobs: none

@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](intro_screen_run.md) | [Up](../../../Home.md) | [Next](legal_screen_overlay.md)
+[Prev](intro_screen_run.md) | [Up](../../../Home.md) | [Next](legal_screen_draw.md)
 
 # key_lookup_store
 

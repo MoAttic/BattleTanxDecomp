@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](music_stop.md) | [Up](../../../Home.md) | [Next](path_history.md)
+[Prev](music_stop.md) | [Up](../../../Home.md) | [Next](options_screen.md)
 
 # object_link
 
@@ -15,7 +15,7 @@ None.
 ### objectSetLinkIfEmpty
 
 ```c
-void objectSetLinkIfEmpty(Obj *obj, void *value);
+void objectSetLinkIfEmpty(CombatUnit *obj, void *value);
 ```
 
 No docblock yet.
@@ -24,6 +24,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [code_800e21e4](../../../include/span_1000/code_800e21e4.md)
+- Uses: [bt_unit](../../../include/shared/bt_unit.md)
 - Used By: none
 - Related Blobs: none

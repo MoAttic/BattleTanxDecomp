@@ -8,47 +8,17 @@ Source: `src/game/sys_80076000/frame_timing.c`
 
 ## Data
 
-### struct GameStateTail
-
-```c
-struct GameStateTail
-```
-
-No docblock yet.
-
-### struct ScreenshotLayer
-
-```c
-struct ScreenshotLayer
-```
-
-No docblock yet.
-
-### struct ScreenshotState
-
-```c
-struct ScreenshotState
-```
-
-No docblock yet.
-
-### struct ScreenshotRequest
-
-```c
-struct ScreenshotRequest
-```
-
-No docblock yet.
-
-### struct Record8007C2A0A
-
-```c
-struct Record8007C2A0A
-```
-
-No docblock yet.
+None.
 
 ## Functions
+
+### gameTimersInit
+
+```c
+void gameTimersInit(void);
+```
+
+No docblock yet.
 
 ### frameTimingUpdate
 
@@ -93,34 +63,57 @@ No docblock yet.
 ### gameRunStageRequest
 
 ```c
-void gameRunStageRequest(s32 arg0, s32 arg1, s32 arg2, u16 arg3);
+void gameRunStageRequest(s32 stage, s32 level, s32 score, s16 reserves);
 ```
 
-No docblock yet.
+Play the stages of the campaign one after the other, from the asked one until the player loses.
+
+Parameters:
+
+- `stage`: the first stage
+- `level`: the level to start at instead, or -1
+- `score`: the score the player brings
+- `reserves`: the tanks the player brings
 
 ### gameStartStageFromMode
 
 ```c
-s32 gameStartStageFromMode(s32 mode);
+s32 gameStartStageFromMode(u16 mode);
 ```
 
-No docblock yet.
+Start the game the menu asked for: the campaign, or one stage set up from the menu's choices.
+
+Parameters:
+
+- `mode`: 2 for the demo
+
+Returns: 0
 
 ### gameRunScoreRampStage
 
 ```c
-void gameRunScoreRampStage(ScreenshotState *state, ScreenshotRequest *request);
+void gameRunScoreRampStage(StageRecord *state, StageResult *results);
 ```
 
-No docblock yet.
+Play a stage. A bonus stage starts again with faster and stronger tanks each time the player wins it.
+
+Parameters:
+
+- `state`: the stage
+- `results`: what each player brings home
 
 ### debugHandleScreenshot
 
 ```c
-void debugHandleScreenshot(ScreenshotState *state, ScreenshotRequest *request);
+void debugHandleScreenshot(StageRecord *state, StageResult *results);
 ```
 
-No docblock yet.
+Load a stage and run it frame by frame until it ends or starts again.
+
+Parameters:
+
+- `state`: the stage
+- `results`: what each player brings home
 
 ### noopStub8007C298
 
@@ -152,12 +145,18 @@ No docblock yet.
 s32 gameRunScreenStateMachine(s32 mode);
 ```
 
-No docblock yet.
+Run the menu screens one after the other until a game starts or the player leaves.
+
+Parameters:
+
+- `mode`: not read
+
+Returns: 1 for a new game, 2 for the demo, 0 for the end
 
 ---
 
 ## Related
 
-- Uses: [abi](../../../include/PR/abi.md), [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_player](../../../include/shared/bt_player.md), [bt_span_1000_code_8007a470](../../../include/shared/bt_span_1000_code_8007a470.md)
+- Uses: [abi](../../../include/PR/abi.md), [saved_settings](../../../include/game/saved_settings.md), [screenshot_data](../../../include/game/screenshot_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_player](../../../include/shared/bt_player.md), [bt_span_1000_code_8007a470](../../../include/shared/bt_span_1000_code_8007a470.md)
 - Used By: none
 - Related Blobs: none

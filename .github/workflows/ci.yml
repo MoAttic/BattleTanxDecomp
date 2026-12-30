@@ -7,7 +7,7 @@ on:  # Generated file: every job calls ci/run
 permissions:
   contents: read
 env:
-  CAKEUNBAKE_REF: d9df4f617706518e3d80b0baa403f5aa9e254a75
+  CAKEUNBAKE_REF: f3e27868b55114c03c36a0305a2a0804ca286874
 jobs:
   check:
     runs-on: ubuntu-latest

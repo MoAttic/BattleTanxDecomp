@@ -20,6 +20,21 @@ s32 unitIsNearRail(CombatUnit *unit, s32 arg1);
 
 No docblock yet.
 
+### unitStandsOnRail
+
+```c
+static inline s32 unitStandsOnRail(CombatUnit *rail, CombatUnit *unit);
+```
+
+Whether a unit stands about on the rail segment another unit follows.
+
+Parameters:
+
+- `rail`: the unit that follows the rail
+- `unit`: the unit to test
+
+Returns: 1 when it stands on the segment
+
 ### aiScoreRuleAgainstPairing
 
 ```c
@@ -47,7 +62,7 @@ No docblock yet.
 ### aiOpClearParameter1003
 
 ```c
-s32 aiOpClearParameter1003(struct ResetState *arg0);
+s32 aiOpClearParameter1003(struct AiUnitContext *arg0);
 ```
 
 No docblock yet.
@@ -55,7 +70,7 @@ No docblock yet.
 ### aiOpRunContextRoutine
 
 ```c
-s32 aiOpRunContextRoutine(struct ResetState *context);
+s32 aiOpRunContextRoutine(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -64,6 +79,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [ai_commands](../../../include/game/ai_commands.md), [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_span_1000_code_800e5328](../../../include/shared/bt_span_1000_code_800e5328.md), [bt_unit](../../../include/shared/bt_unit.md), [code_800e21e4](../../../include/span_1000/code_800e21e4.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [ai_commands](../../../include/game/ai_commands.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_span_1000_code_800e5328](../../../include/shared/bt_span_1000_code_800e5328.md), [bt_unit](../../../include/shared/bt_unit.md)
 - Used By: none
 - Related Blobs: none

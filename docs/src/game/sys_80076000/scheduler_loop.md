@@ -31,7 +31,7 @@ No docblock yet.
 ### recordResetState1E8
 
 ```c
-void recordResetState1E8(Unknown8007902C *record);
+void recordResetState1E8(Scheduler *record);
 ```
 
 No docblock yet.
@@ -104,6 +104,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_records](../../../include/shared/bt_records.md), [bt_span_1000_code_80078e30](../../../include/shared/bt_span_1000_code_80078e30.md)
+- Uses: [sys_80076000](../../../include/game/sys_80076000.md), [bt_records](../../../include/shared/bt_records.md), [bt_span_1000_code_80078e30](../../../include/shared/bt_span_1000_code_80078e30.md)
 - Used By: none
 - Related Blobs: none

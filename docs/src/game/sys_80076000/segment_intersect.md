@@ -28,29 +28,46 @@ s32 segmentIntersectDelta(struct PolygonPoint a, struct PolygonPoint b, struct P
 
 No docblock yet.
 
-### pointPair
-
-```c
-static struct PolygonPoint pointPair(f32 y, f32 x);
-```
-
-No docblock yet.
-
 ### spatialSegmentRectIntersect
 
 ```c
-s32 spatialSegmentRectIntersect(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4);
+s32 spatialSegmentRectIntersect(f64 *bounds, struct PolygonPoint *corners, struct PolygonPoint *delta, struct PolygonPoint *contact, struct PolygonPoint *normal);
 ```
 
-No docblock yet.
+Moves a turned box along an offset until it touches an upright box.
+
+Parameters:
+
+- `bounds`: the left, right, top and bottom of the standing box
+- `corners`: the four corners of the moving box, from the leftmost over the top
+- `delta`: the offset, cut at the contact
+- `contact`: gets the place of the contact
+- `normal`: gets the direction the standing box pushes to
+
+Returns: 0 for no contact, 1 for a corner of the standing box, 2 for one of its sides
 
 ### rectGetSortedCorners
 
 ```c
-void rectGetSortedCorners(Unknown8010B740Part1 *rect, Unknown8010B740 *out);
+void rectGetSortedCorners(QueryBox *rect, PointZX *out);
 ```
 
 No docblock yet.
+
+### rotatePoint
+
+```c
+static inline void rotatePoint(PointZX *in, f32 sine, f32 cosine, PointZX *out);
+```
+
+Turn a ground point by a heading given as sine and cosine.
+
+Parameters:
+
+- `in`: the point
+- `sine`: the sine
+- `cosine`: the cosine
+- `out`: where the result goes
 
 ### spatialRayCastRectSweep
 
@@ -58,7 +75,17 @@ No docblock yet.
 u8 spatialRayCastRectSweep(QueryBox *body, f32 *delta, QueryBox *other, s32 arg3, s32 arg4);
 ```
 
-No docblock yet.
+Sweep a turned box along an offset against another turned box, in the frame of the other one.
+
+Parameters:
+
+- `body`: the moving box
+- `delta`: the offset, cut at the contact
+- `other`: the standing box
+- `arg3`: where the contact goes
+- `arg4`: where the normal goes
+
+Returns: 1 when they touch
 
 ---
 

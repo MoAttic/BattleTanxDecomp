@@ -12,29 +12,29 @@ None.
 
 ## Functions
 
-### effectKind2BTick
-
-```c
-void effectKind2BTick(EffectKind2B *effect, s32 *result);
-```
-
-No docblock yet.
-
 ### effectDrawOverlayDisc
 
 ```c
-void effectDrawOverlayDisc(Unknown8010CAE8 *obj);
+void effectDrawOverlayDisc(EffectKind2B *effect);
 ```
 
-No docblock yet.
+Draw a disc on the ground for each view that sees it. It grows, glows for some time and fades away.
+
+Parameters:
+
+- `effect`: the disc
 
 ### effectDrawOverlayQuad
 
 ```c
-void effectDrawOverlayQuad(void *obj);
+void effectDrawOverlayQuad(EffectKind2B *effect);
 ```
 
-No docblock yet.
+Draw a flat sign, or the sides of a box or a wedge, around an effect for each view.
+
+Parameters:
+
+- `effect`: the effect
 
 ### frameEmitQuad
 
@@ -47,7 +47,7 @@ No docblock yet.
 ### effectDispatchIfListNotFull
 
 ```c
-void effectDispatchIfListNotFull(Unknown8010CAE8 *obj);
+void effectDispatchIfListNotFull(EffectKind2B *obj);
 ```
 
 No docblock yet.
@@ -55,7 +55,7 @@ No docblock yet.
 ### unitCancelValue1C
 
 ```c
-void unitCancelValue1C(Unknown8009F34C *record, s32 enabled);
+void unitCancelValue1C(EffectKind2B *record, s32 enabled);
 ```
 
 No docblock yet.
@@ -64,6 +64,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [sys_80076000](../../../include/game/sys_80076000.md), [bt_records](../../../include/shared/bt_records.md), [bt_span_1000_code_8008b1f0](../../../include/shared/bt_span_1000_code_8008b1f0.md), [bt_span_1000_code_800a9fc4](../../../include/shared/bt_span_1000_code_800a9fc4.md)
+- Uses: [sys_80076000](../../../include/game/sys_80076000.md), [bt_player](../../../include/shared/bt_player.md), [bt_records](../../../include/shared/bt_records.md), [bt_span_1000_code_800824e4](../../../include/shared/bt_span_1000_code_800824e4.md), [bt_span_1000_code_8008b1f0](../../../include/shared/bt_span_1000_code_8008b1f0.md), [bt_span_1000_code_800a9fc4](../../../include/shared/bt_span_1000_code_800a9fc4.md)
 - Used By: none
 - Related Blobs: none

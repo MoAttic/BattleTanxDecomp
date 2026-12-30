@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](effect_profile_sprite.md) | [Up](../../../Home.md) | [Next](effect_wall.md)
+[Prev](effect_shots.md) | [Up](../../../Home.md) | [Next](effect_spawn_point.md)
 
 # effect_slot_lists
 
@@ -8,47 +8,9 @@ Source: `src/game/sys_80076000/effect_slot_lists.c`
 
 ## Data
 
-### struct EffectRadius
-
-```c
-struct EffectRadius
-```
-
-No docblock yet.
-
-### struct EffectKind01
-
-```c
-struct EffectKind01
-```
-
-No docblock yet.
-
-### struct RayEffect
-
-```c
-struct RayEffect
-```
-
-No docblock yet.
+None.
 
 ## Functions
-
-### effectKindUsesDefault
-
-```c
-s32 effectKindUsesDefault(s32 arg0);
-```
-
-No docblock yet.
-
-### effectSlotFree
-
-```c
-void *effectSlotFree(s32 group, s32 kind, s32 size);
-```
-
-No docblock yet.
 
 ### effectTakeFreeSlot
 
@@ -82,6 +44,19 @@ void effectListsRecycle(void);
 
 No docblock yet.
 
+### effectLinkMove
+
+```c
+static inline void effectLinkMove(s16 *link, s16 *list);
+```
+
+Move the effect a link holds to the front of another list.
+
+Parameters:
+
+- `link`: the link that holds the effect
+- `list`: the head of the other list
+
 ### effectUpdateAllLists
 
 ```c
@@ -98,21 +73,13 @@ void effectDrawAllLists(void);
 
 No docblock yet.
 
-### effectNotifyList
-
-```c
-static void effectNotifyList(s16 id);
-```
-
-No docblock yet.
-
 ### effectNotifyAllLists
 
 ```c
 void effectNotifyAllLists(void);
 ```
 
-No docblock yet.
+Tell every effect in the four lists that the level ends.
 
 ### effectMoveToFreeList
 
@@ -130,13 +97,31 @@ void effectTablesInit(void);
 
 No docblock yet.
 
+### effectSwapEntries
+
+```c
+static inline void effectSwapEntries(EffectSortEntry *a, EffectSortEntry *b);
+```
+
+Swap two entries.
+
+Parameters:
+
+- `a`: the first entry
+- `b`: the second entry
+
 ### effectSortEntries
 
 ```c
 void effectSortEntries(EffectSortEntry *entries, s32 count);
 ```
 
-No docblock yet.
+Sort the draw entries by their key, the smallest first.
+
+Parameters:
+
+- `entries`: the entries
+- `count`: how many
 
 ### value802C13F0Set
 
@@ -146,26 +131,10 @@ void value802C13F0Set(s32 arg0);
 
 No docblock yet.
 
-### effectCollectList
-
-```c
-static void effectCollectList(s16 id);
-```
-
-No docblock yet.
-
 ### effectProfile40BuildEntries
 
 ```c
-void effectProfile40BuildEntries(void *position, s32 radius);
-```
-
-No docblock yet.
-
-### effectNotifyRadius
-
-```c
-static void effectNotifyRadius(EffectSortEntry *entry, EffectRadius *area);
+void effectProfile40BuildEntries(Vec3f *position, s32 radius);
 ```
 
 No docblock yet.
@@ -176,12 +145,16 @@ No docblock yet.
 void effectProfile40NotifyEntries(s32 radius);
 ```
 
-No docblock yet.
+Tell each effect that a growing blast has newly reached of it.
+
+Parameters:
+
+- `radius`: how far the blast has come |
 
 ### effectSpawnKind01
 
 ```c
-void effectSpawnKind01(f32 x, f32 z, s16 angle);
+inline void effectSpawnKind01(f32 x, f32 z, s16 angle);
 ```
 
 No docblock yet.
@@ -192,7 +165,12 @@ No docblock yet.
 void effectKind01Update(void *arg0, s32 *arg1);
 ```
 
-No docblock yet.
+Move a drifting effect one step. It wraps around at the edge of the ground, and by chance it splits into two that turn apart.
+
+Parameters:
+
+- `arg0`: the effect
+- `arg1`: gets 1 when it ends and 2 when it split
 
 ### effectPlaceRotatedModel
 
@@ -205,7 +183,7 @@ No docblock yet.
 ### effectContactCancel
 
 ```c
-void effectContactCancel(Unknown8008CE9C *effect, Unknown8010DAA0Part1 *contact, s32 unused, s32 *result);
+void effectContactCancel(EffectKind01 *effect, EffectHeader *contact, s32 unused, s32 *result);
 ```
 
 No docblock yet.
@@ -213,103 +191,7 @@ No docblock yet.
 ### effectEventContactCancel
 
 ```c
-void effectEventContactCancel(Unknown8008CE9C *effect, Unknown8010DAA0Part1 *contact, s32 event, s32 data, s32 *result);
-```
-
-No docblock yet.
-
-### sceneTableEntryResolve
-
-```c
-s32 sceneTableEntryResolve(void);
-```
-
-No docblock yet.
-
-### effectKind02Update
-
-```c
-void effectKind02Update(QueryObject *arg0, s32 *arg1);
-```
-
-No docblock yet.
-
-### effectPlaceModelKindA
-
-```c
-void effectPlaceModelKindA(void *arg0);
-```
-
-No docblock yet.
-
-### effectSpawnKind02
-
-```c
-s32 effectSpawnKind02(f32 *pos, f32 *pairA, f32 *pairB, s16 value28, u8 value2D, u8 value2C, u16 value2E, u16 value30, s32 value34, u8 value32);
-```
-
-No docblock yet.
-
-### effectKind16Update
-
-```c
-void effectKind16Update(QueryObject *arg0, s32 *arg1);
-```
-
-No docblock yet.
-
-### effectDrawKind16Model
-
-```c
-void effectDrawKind16Model(void *object);
-```
-
-No docblock yet.
-
-### effectSpawnKind16
-
-```c
-EffectKind16 *effectSpawnKind16(Vec3f *pos, f32 speed, u16 angle, s8 arg3, u8 arg4, u16 arg5, u8 useLocalPoints, Vec3f *start, Vec3f *end, s32 arg9, s16 arg10);
-```
-
-No docblock yet.
-
-### recordBuildRotationMatrix
-
-```c
-void recordBuildRotationMatrix(Unknown8008E1BC *record, s32 unused1, s32 unused2, void *target);
-```
-
-No docblock yet.
-
-### recordBuildRotationMatrixIfEnabled
-
-```c
-void recordBuildRotationMatrixIfEnabled(Unknown8008E1BC *record, s32 unused, s32 enabled, s32 unused3, void *target);
-```
-
-No docblock yet.
-
-### effectSpawnRay
-
-```c
-s32 effectSpawnRay(f32 *origin, f32 *velocity, f32 speed, s16 angle, u8 value38, u8 value37, u16 value34, u16 value35, s32 owner, u8 enabled);
-```
-
-No docblock yet.
-
-### effectKind22Update
-
-```c
-void effectKind22Update(QueryObject *arg0, s32 *arg1);
-```
-
-No docblock yet.
-
-### effectPlaceModelKindB
-
-```c
-void effectPlaceModelKindB(void *arg0);
+void effectEventContactCancel(EffectKind01 *effect, EffectHeader *contact, s32 event, s32 data, s32 *result);
 ```
 
 No docblock yet.
@@ -318,6 +200,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [abi](../../../include/PR/abi.md), [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_records](../../../include/shared/bt_records.md), [bt_span_1000_code_8008b1f0](../../../include/shared/bt_span_1000_code_8008b1f0.md), [code_8008f4ec](../../../include/span_1000/code_8008f4ec.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [abi](../../../include/PR/abi.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_records](../../../include/shared/bt_records.md), [bt_span_1000_code_8008b1f0](../../../include/shared/bt_span_1000_code_8008b1f0.md)
 - Used By: none
 - Related Blobs: none

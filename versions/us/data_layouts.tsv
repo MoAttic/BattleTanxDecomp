@@ -1,96 +1,8 @@
 vram	type	count	evidence
-80071070	f32	1	every access (lwc1 at 80077B1C) has this width
-80071074	u32	1	code at 80077CF8 takes its address
-80071078	u32	1	every access (lw at 80077D00) has this width
-8007107C	u32	1	every access (lw at 80077D04) has this width
-80071080	u32	1	every access (lw at 80077D14) has this width
-80071084	f32	1	every access (lwc1 at 80077E2C) has this width
-80071088	f32	1	every access (lwc1 at 80077E4C) has this width
-80071090	u32	1	every access (lw at 80077ED0) has this width
-80071094	u32	1	every access (lw at 80077ED4) has this width
-80071098	f32	1	every access (lwc1 at 80077EEC) has this width
-8007109C	f32	1	every access (lwc1 at 80077EF8) has this width
-800710A0	f32	1	every access (lwc1 at 80077F34) has this width
-800710A4	f32	1	every access (lwc1 at 800780FC) has this width
-800710A8	f32	1	every access (lwc1 at 80078240) has this width
-800710AC	f32	1	every access (lwc1 at 8007852C) has this width
-800710B0	f32	1	every access (lwc1 at 80078594) has this width
-800710B4	f32	1	every access (lwc1 at 80078784) has this width
-800710B8	f32	1	every access (lwc1 at 80078AE4) has this width
-800710BC	f32	1	every access (lwc1 at 80078B2C) has this width
 800710E0	f32	1	every access (lwc1 at 80079E50) has this width
 800710E8	f64	1	every access (ldc1 at 80079E7C) has this width
-800710F0	f32	1	every access (lwc1 at 8007ACD8) has this width
-800710FC	f32	1	every access (lwc1 at 8007B1F0) has this width
-80071100	f32	1	every access (lwc1 at 8007B230) has this width
-80071104	u32	12	code at 8007B294 takes its address and copies these 48 bytes
-80071138	f64	1	every access (ldc1 at 8007BB18) has this width
-80071140	f64	1	every access (ldc1 at 8007BB24) has this width
-80071148	f64	1	every access (ldc1 at 8007BB2C) has this width
-80071150	str	1	code at 8007C138 takes its address, printable and terminated
-8007116C	f32	1	every access (lwc1 at 8007BEDC) has this width
-80071170	f32	1	every access (lwc1 at 8007BFC0) has this width
-80071178	p	20	code at 8007C3B0 takes its address, each word is a code address
-800711DC	str	1	code at 8007C8DC takes its address, printable and terminated
-800711E8	str	1	code at 8007C928 takes its address, printable and terminated
-800711F4	str	1	code at 8007C938 takes its address, printable and terminated
-80071204	str	1	code at 8007C978 takes its address, printable and terminated
-80071210	str	1	code at 8007C9B4 takes its address, printable and terminated
-80071228	str	1	code at 8007C9EC takes its address, printable and terminated
-8007123C	str	1	code at 8007CA24 takes its address, printable and terminated
-8007124C	str	1	code at 8007CA5C takes its address, printable and terminated
-8007125C	str	1	code at 8007CA94 takes its address, printable and terminated
-80071274	str	1	code at 8007CACC takes its address, printable and terminated
-80071288	str	1	code at 8007CB04 takes its address, printable and terminated
-800712AC	str	1	code at 8007CB3C takes its address, printable and terminated
-800712D0	str	1	code at 8007CB74 takes its address, printable and terminated
-800712F8	str	1	code at 8007CBAC takes its address, printable and terminated
-80071310	str	1	code at 8007CBDC takes its address, printable and terminated
-80071328	str	1	code at 8007CC24 takes its address, printable and terminated
-80071340	str	1	code at 8007CC7C takes its address, printable and terminated
-80071348	f32	1	every access (lwc1 at 8007CD60) has this width
-8007134C	f32	1	every access (lwc1 at 8007CD68) has this width
-800713D0	str	1	code at 8007F578 takes its address, printable and terminated
-800713E0	str	1	code at 8007F5AC takes its address, printable and terminated
-800713EC	str	1	code at 8007FB38 takes its address, printable and terminated
-800713F8	str	1	code at 8007FB48 takes its address, printable and terminated
-80071404	str	1	code at 8007FB64 takes its address, printable and terminated
-80071418	str	1	code at 8007FB78 takes its address, printable and terminated
-80071430	p	11	code at 8007F2E8 takes its address, each word is a code address
-80071460	p	10	code at 8007F7BC takes its address, each word is a code address
-80071490	f32	1	every access (lwc1 at 80081B4C) has this width
-80071494	f32	1	every access (lwc1 at 80081B5C) has this width
-80071498	f32	1	every access (lwc1 at 80081B8C) has this width
-8007149C	f32	1	every access (lwc1 at 80081B9C) has this width
-800714A0	f32	1	every access (lwc1 at 80082214) has this width
-800714A4	f32	1	every access (lwc1 at 8008224C) has this width
-800714A8	f32	1	every access (lwc1 at 8008226C) has this width
-800714AC	f32	1	every access (lwc1 at 800823C8) has this width
-800714B0	f32	1	every access (lwc1 at 800823F0) has this width
-800714B4	f32	1	every access (lwc1 at 8008255C) has this width
-800714B8	f32	1	every access (lwc1 at 800825E4) has this width
-800714BC	f32	1	every access (lwc1 at 8008261C) has this width
-800714C0	f32	1	every access (lwc1 at 8008263C) has this width
-800714C4	f32	1	every access (lwc1 at 8008282C) has this width
-800714C8	f32	1	every access (lwc1 at 800828B4) has this width
-800714CC	f32	1	every access (lwc1 at 800828EC) has this width
-800714D0	f32	1	every access (lwc1 at 8008290C) has this width
-800714D4	f32	1	every access (lwc1 at 80082DD8) has this width
-800714E8	u32	12	code at 8008548C takes its address and copies these 48 bytes
-80071518	f64	1	every access (ldc1 at 80085B90) has this width
-80071520	f64	1	every access (ldc1 at 80085B98) has this width
-80071528	f64	1	every access (ldc1 at 80085BF4) has this width
-80071530	f32	1	every access (lwc1 at 80085C20) has this width
-80071538	f64	1	every access (ldc1 at 80085CB4) has this width
-80071540	f64	1	every access (ldc1 at 80085CBC) has this width
-80071548	f64	1	every access (ldc1 at 80085D18) has this width
-80071550	f32	1	every access (lwc1 at 80085D40) has this width
 80071560	str	1	code at 800863BC takes its address, printable and terminated
 80071564	str	1	code at 800863D0 takes its address, printable and terminated
-800716F8	f32	1	every access (lwc1 at 80086C98) has this width
-800716FC	f32	1	every access (lwc1 at 80086CA0) has this width
-80071700	f32	1	every access (lwc1 at 80086DDC) has this width
-80071704	f32	1	every access (lwc1 at 80086DE4) has this width
 80071768	p	16	code at 800887A4 takes its address, each word is a code address
 800717A8	p	12	code at 800888EC takes its address, each word is a code address
 800717D8	p	11	code at 8008893C takes its address, each word is a code address
@@ -100,73 +12,8 @@ vram	type	count	evidence
 80071894	f32	1	every access (lwc1 at 8008936C) has this width
 80071898	p	16	code at 80089C24 takes its address, each word is a code address
 800718D8	p	31	code at 80089C70 takes its address, each word is a code address
-800719E8	p	33	code at 8008AF1C takes its address, each word is a code address
-80071A70	f32	1	every access (lwc1 at 8008C91C) has this width
-80071A74	f32	1	every access (lwc1 at 8008CA2C) has this width
-80071A78	f32	1	every access (lwc1 at 8008CA64) has this width
-80071A7C	f32	1	every access (lwc1 at 8008CA7C) has this width
-80071A80	f32	1	every access (lwc1 at 8008CA90) has this width
-80071A84	f32	1	every access (lwc1 at 8008CAA8) has this width
-80071A88	f32	1	every access (lwc1 at 8008CACC) has this width
-80071A8C	f32	1	every access (lwc1 at 8008CAF0) has this width
-80071A90	f32	1	every access (lwc1 at 8008CB98) has this width
-80071A98	f64	1	every access (ldc1 at 8008CBA8) has this width
-80071AA0	u32	17	code at 8008CDC4 takes its address and copies these 68 bytes
-80071AF0	u32	1	code at 8008D084 takes its address
-80071AF4	u32	1	every access (lw at 8008D08C) has this width
-80071AF8	u32	1	every access (lw at 8008D090) has this width
-80071AFC	u32	1	every access (lw at 8008D0A0) has this width
-80071B00	f32	1	every access (lwc1 at 8008D044) has this width
-80071B04	f32	1	every access (lwc1 at 8008D058) has this width
-80071B08	f32	1	every access (lwc1 at 8008D444) has this width
-80071B0C	f32	1	every access (lwc1 at 8008D4F0) has this width
-80071B10	u32	17	code at 8008D59C takes its address and copies these 68 bytes
-80071B54	f32	1	every access (lwc1 at 8008D84C) has this width
-80071B58	f32	1	every access (lwc1 at 8008D8B8) has this width
-80071B5C	f32	1	every access (lwc1 at 8008D980) has this width
-80071B60	f32	1	every access (lwc1 at 8008D9F4) has this width
-80071B64	f32	1	every access (lwc1 at 8008DA08) has this width
-80071B68	f32	1	every access (lwc1 at 8008DE98) has this width
-80071B6C	u32	16	code at 8008E048 takes its address and copies these 64 bytes
-80071BAC	f32	1	every access (lwc1 at 8008DFCC) has this width
-80071BB0	f32	1	every access (lwc1 at 8008DFDC) has this width
-80071BB4	f32	1	every access (lwc1 at 8008E364) has this width
-80071BB8	f64	1	every access (ldc1 at 8008E36C) has this width
-80071BC0	f32	1	every access (lwc1 at 8008E594) has this width
-80071BC4	f32	1	every access (lwc1 at 8008E5A8) has this width
-80071BC8	f32	1	every access (lwc1 at 8008E7F4) has this width
-80071BD0	f64	1	every access (ldc1 at 8008E800) has this width
-80071BD8	f32	1	every access (lwc1 at 8008EA74) has this width
-80071BDC	f32	1	every access (lwc1 at 8008EAF0) has this width
-80071BE0	f32	1	every access (lwc1 at 8008EC94) has this width
-80071BE8	f64	1	every access (ldc1 at 8008ECF0) has this width
 80071C04	u32	17	code at 8008EE18 takes its address and copies these 68 bytes
 80071C48	f64	1	every access (ldc1 at 8008EE94) has this width
-80071C58	f32	1	every access (lwc1 at 8008F2E0) has this width
-80071C5C	f32	1	every access (lwc1 at 8008F3E4) has this width
-80071C60	f32	1	every access (lwc1 at 8008F3F4) has this width
-80071C64	f32	1	code at 8008F5F4 takes its address
-80071C68	u32	1	every access (lw at 8008F5FC) has this width
-80071C6C	u32	1	every access (lw at 8008F600) has this width
-80071C70	f32	1	code at 8008F614 takes its address
-80071C74	u32	1	every access (lw at 8008F61C) has this width
-80071C78	u32	1	every access (lw at 8008F620) has this width
-80071C7C	f32	1	every access (lwc1 at 8008F6A0) has this width
-80071C80	u32	16	code at 8008F75C takes its address and copies these 64 bytes
-80071CC0	f32	1	every access (lwc1 at 8008F8B0) has this width
-80071CC4	f32	1	every access (lwc1 at 8008F94C) has this width
-80071CC8	f32	1	every access (lwc1 at 8008F954) has this width
-80071CCC	f32	1	every access (lwc1 at 8008F968) has this width
-80071CD0	f32	1	every access (lwc1 at 8008F988) has this width
-80071CD4	f32	1	every access (lwc1 at 8008F9D0) has this width
-80071CD8	f32	1	every access (lwc1 at 8008FABC) has this width
-80071CDC	f32	1	every access (lwc1 at 8008FB78) has this width
-80071CE0	f32	1	every access (lwc1 at 80090028) has this width
-80071CE4	f32	1	every access (lwc1 at 800901EC) has this width
-80071CE8	f32	1	every access (lwc1 at 80090388) has this width
-80071CEC	f32	1	every access (lwc1 at 80090508) has this width
-80071CF0	f32	1	every access (lwc1 at 80090720) has this width
-80071D88	p	35	code at 80090C58 takes its address, each word is a code address
 80071E20	u32	17	code at 80090FA4 takes its address and copies these 68 bytes
 80071E64	f32	1	code at 80091114 takes its address
 80071E68	u32	1	every access (lw at 8009111C) has this width
@@ -176,18 +23,6 @@ vram	type	count	evidence
 80071E78	u32	1	every access (lw at 80091138) has this width
 80071E7C	u32	1	every access (lw at 80091148) has this width
 80071E80	u32	1	every access (lw at 8009114C) has this width
-80071E90	f32	1	every access (lwc1 at 80091D38) has this width
-80071E9C	f32	1	every access (lwc1 at 800924A4) has this width
-80071EA0	f32	1	every access (lwc1 at 800925F8) has this width
-80071EA8	f64	1	every access (ldc1 at 800927E4) has this width
-80071EB0	f64	1	every access (ldc1 at 800927EC) has this width
-80071EB8	f32	1	every access (lwc1 at 800927F4) has this width
-80071EBC	f32	1	every access (lwc1 at 800927FC) has this width
-80071EC0	p	35	code at 800930BC takes its address, each word is a code address
-80071F50	p	45	code at 800935C0 takes its address, each word is a code address
-80072008	f64	1	every access (ldc1 at 80093640) has this width
-80072010	f32	1	every access (lwc1 at 8009366C) has this width
-80072014	f32	1	every access (lwc1 at 80093680) has this width
 80072020	f64	1	every access (ldc1 at 8009424C) has this width
 80072028	f64	1	every access (ldc1 at 80094274) has this width
 800720F0	f64	1	every access (ldc1 at 80096D5C) has this width
@@ -196,121 +31,6 @@ vram	type	count	evidence
 80072108	f64	1	every access (ldc1 at 80096DEC) has this width
 80072110	f32	1	every access (lwc1 at 80096E40) has this width
 80072114	f32	1	every access (lwc1 at 80096E60) has this width
-80072120	f32	1	every access (lwc1 at 80096EB8) has this width
-80072124	f32	1	every access (lwc1 at 80096EC4) has this width
-80072128	f32	1	every access (lwc1 at 80096ED0) has this width
-8007212C	f32	1	every access (lwc1 at 80096ED8) has this width
-80072130	f32	1	every access (lwc1 at 80096EEC) has this width
-80072134	f32	1	every access (lwc1 at 80096EF8) has this width
-80072138	f32	1	every access (lwc1 at 80096F04) has this width
-8007213C	f32	1	every access (lwc1 at 80096F4C) has this width
-80072140	f32	1	every access (lwc1 at 80096F58) has this width
-80072144	f32	1	every access (lwc1 at 80096F64) has this width
-80072148	f32	1	every access (lwc1 at 80096F70) has this width
-80072150	f64	1	every access (ldc1 at 80097168) has this width
-80072158	f64	1	every access (ldc1 at 800971C0) has this width
-80072160	f64	1	every access (ldc1 at 80097440) has this width
-80072168	f32	1	every access (lwc1 at 800974EC) has this width
-8007216C	f32	1	every access (lwc1 at 80097508) has this width
-80072170	f32	1	every access (lwc1 at 8009751C) has this width
-80072174	f32	1	every access (lwc1 at 8009756C) has this width
-80072178	f32	1	every access (lwc1 at 80097588) has this width
-8007217C	f32	1	every access (lwc1 at 8009759C) has this width
-80072180	f32	1	every access (lwc1 at 800975E8) has this width
-80072184	f32	1	every access (lwc1 at 80097604) has this width
-80072188	f32	1	every access (lwc1 at 80097618) has this width
-80072190	f64	1	every access (ldc1 at 80097800) has this width
-80072198	f64	1	every access (ldc1 at 80097810) has this width
-800721A0	f32	1	every access (lwc1 at 80097818) has this width
-800721A8	p	10	code at 80097A4C takes its address, each word is a code address
-800721D0	f64	1	every access (ldc1 at 80097CBC) has this width
-800721D8	f32	1	every access (lwc1 at 80097D5C) has this width
-800721DC	f32	1	every access (lwc1 at 80097DB0) has this width
-800721E0	str	1	code at 8009805C takes its address, printable and terminated
-800721E8	str	1	code at 8009806C takes its address, printable and terminated
-800721F8	str	1	code at 8009807C takes its address, printable and terminated
-80072204	str	1	code at 80098090 takes its address, printable and terminated
-80072214	f32	1	every access (lwc1 at 80098230) has this width
-80072218	f32	1	every access (lwc1 at 8009823C) has this width
-8007221C	f32	1	every access (lwc1 at 80098294) has this width
-80072220	f32	1	every access (lwc1 at 800982A0) has this width
-80072224	f32	1	every access (lwc1 at 80098314) has this width
-80072228	f32	1	every access (lwc1 at 80098320) has this width
-8007222C	f32	1	every access (lwc1 at 800984B4) has this width
-80072230	f32	1	every access (lwc1 at 80098698) has this width
-80072234	f32	1	every access (lwc1 at 800986AC) has this width
-8007223C	u32	1	every access (lw at 800995B0) has this width
-80072240	u32	1	every access (lw at 800995B4) has this width
-80072248	p	16	code at 80098910 takes its address, each word is a code address
-80072288	f32	1	every access (lwc1 at 80098920) has this width
-8007228C	f32	1	every access (lwc1 at 80098964) has this width
-80072290	f32	1	every access (lwc1 at 8009896C) has this width
-80072298	f64	1	every access (ldc1 at 80098990) has this width
-800722A0	f32	1	every access (lwc1 at 800989A0) has this width
-800722A4	f32	1	every access (lwc1 at 80098B48) has this width
-800722A8	f32	1	every access (lwc1 at 80098B50) has this width
-800722AC	f32	1	every access (lwc1 at 80098B60) has this width
-800722B0	f32	1	every access (lwc1 at 80098B68) has this width
-800722B8	f64	1	every access (ldc1 at 80098B8C) has this width
-800722C0	f32	1	every access (lwc1 at 80098BA8) has this width
-800722C4	f32	1	every access (lwc1 at 80098BB8) has this width
-800722C8	f32	1	every access (lwc1 at 80098D6C) has this width
-800722CC	f32	1	every access (lwc1 at 80098D74) has this width
-800722D0	f32	1	every access (lwc1 at 80098D88) has this width
-800722D4	f32	1	every access (lwc1 at 80098D9C) has this width
-800722D8	f64	1	every access (ldc1 at 80098DC4) has this width
-800722E0	f32	1	every access (lwc1 at 80098DD4) has this width
-800722E4	f32	1	every access (lwc1 at 80098EE0) has this width
-800722E8	f32	1	every access (lwc1 at 80098EE8) has this width
-800722EC	f32	1	every access (lwc1 at 80098EF8) has this width
-800722F0	f32	1	every access (lwc1 at 80098F00) has this width
-800722F8	f64	1	every access (ldc1 at 80098F24) has this width
-80072300	f32	1	every access (lwc1 at 80098F4C) has this width
-80072304	f32	1	every access (lwc1 at 80098FCC) has this width
-80072308	f32	1	every access (lwc1 at 80098FD4) has this width
-8007230C	f32	1	every access (lwc1 at 80098FDC) has this width
-80072310	f32	1	every access (lwc1 at 80098FEC) has this width
-80072314	f32	1	every access (lwc1 at 80099154) has this width
-80072318	f32	1	every access (lwc1 at 80099168) has this width
-8007231C	f32	1	every access (lwc1 at 80099224) has this width
-80072320	f32	1	every access (lwc1 at 80099238) has this width
-80072324	f32	1	every access (lwc1 at 800992C8) has this width
-80072328	f32	1	every access (lwc1 at 800992D0) has this width
-8007232C	f32	1	every access (lwc1 at 800992E0) has this width
-80072330	f32	1	every access (lwc1 at 800992E8) has this width
-80072334	f32	1	every access (lwc1 at 80099324) has this width
-80072338	f32	1	every access (lwc1 at 80099330) has this width
-8007233C	f32	1	every access (lwc1 at 80099414) has this width
-80072340	f32	1	every access (lwc1 at 8009941C) has this width
-80072344	f32	1	every access (lwc1 at 80099508) has this width
-80072348	f32	1	every access (lwc1 at 800995DC) has this width
-8007234C	f32	1	every access (lwc1 at 80099610) has this width
-80072350	f32	1	every access (lwc1 at 8009962C) has this width
-80072354	f32	1	every access (lwc1 at 80099638) has this width
-80072358	f32	1	every access (lwc1 at 800996C0) has this width
-8007235C	f32	1	every access (lwc1 at 800996D0) has this width
-80072360	f32	1	every access (lwc1 at 8009971C) has this width
-80072364	f32	1	every access (lwc1 at 80099728) has this width
-80072368	f32	1	every access (lwc1 at 80099734) has this width
-8007236C	f32	1	every access (lwc1 at 800997A8) has this width
-80072370	f32	1	every access (lwc1 at 800997B0) has this width
-80072378	f64	1	every access (ldc1 at 80099A50) has this width
-80072380	f64	1	every access (ldc1 at 80099A88) has this width
-80072388	f32	1	every access (lwc1 at 80099AA4) has this width
-8007238C	f32	1	every access (lwc1 at 80099ADC) has this width
-80072390	f32	1	every access (lwc1 at 80099B4C) has this width
-80072394	f32	1	every access (lwc1 at 80099B54) has this width
-80072398	f32	1	every access (lwc1 at 80099B98) has this width
-8007239C	f32	1	every access (lwc1 at 80099BCC) has this width
-800723A0	f32	1	every access (lwc1 at 80099BF8) has this width
-800723A4	f32	1	every access (lwc1 at 80099C1C) has this width
-800723A8	f32	1	every access (lwc1 at 80099C74) has this width
-800723B0	f64	1	every access (ldc1 at 80099D00) has this width
-800723B8	f32	1	every access (lwc1 at 80099D38) has this width
-800723BC	f32	1	every access (lwc1 at 80099D54) has this width
-800723C0	p	20	code at 80099E14 takes its address, each word is a code address
-80072410	f32	1	every access (lwc1 at 80099E58) has this width
-80072414	f32	1	every access (lwc1 at 8009A00C) has this width
 80072498	u32	1	code at 8009ADD8 takes its address
 8007249C	u32	1	every access (lw at 8009ADE0) has this width
 800724A0	u32	1	every access (lw at 8009ADE4) has this width
@@ -482,127 +202,6 @@ vram	type	count	evidence
 800728A0	f32	1	every access (lwc1 at 8009DA80) has this width
 800728A4	f32	1	every access (lwc1 at 8009DD04) has this width
 800728A8	f32	1	every access (lwc1 at 8009DD58) has this width
-800728B0	f64	1	every access (ldc1 at 8009E6A4) has this width
-800728B8	f64	1	every access (ldc1 at 8009E6CC) has this width
-800728C0	f64	1	every access (ldc1 at 8009E70C) has this width
-800728C8	f64	1	every access (ldc1 at 8009E734) has this width
-800728D0	f32	1	every access (lwc1 at 8009E788) has this width
-800728D4	f32	1	every access (lwc1 at 8009E7A0) has this width
-800728D8	f64	1	every access (ldc1 at 8009E7FC) has this width
-800728E0	f64	1	every access (ldc1 at 8009E824) has this width
-800728E8	f64	1	every access (ldc1 at 8009E864) has this width
-800728F0	f64	1	every access (ldc1 at 8009E88C) has this width
-800728F8	f32	1	every access (lwc1 at 8009E8E0) has this width
-800728FC	f32	1	every access (lwc1 at 8009E8F8) has this width
-80072900	f32	1	every access (lwc1 at 8009E908) has this width
-80072908	f64	1	every access (ldc1 at 8009E988) has this width
-80072910	f64	1	every access (ldc1 at 8009E9B0) has this width
-80072918	f64	1	every access (ldc1 at 8009E9F0) has this width
-80072920	f64	1	every access (ldc1 at 8009EA18) has this width
-80072928	f32	1	every access (lwc1 at 8009EA6C) has this width
-8007292C	f32	1	every access (lwc1 at 8009EA84) has this width
-80072930	f64	1	every access (ldc1 at 8009EAE0) has this width
-80072938	f64	1	every access (ldc1 at 8009EB08) has this width
-80072940	f64	1	every access (ldc1 at 8009EB48) has this width
-80072948	f64	1	every access (ldc1 at 8009EB70) has this width
-80072950	f32	1	every access (lwc1 at 8009EBC4) has this width
-80072954	f32	1	every access (lwc1 at 8009EBDC) has this width
-80072958	f64	1	every access (ldc1 at 8009EC38) has this width
-80072960	f64	1	every access (ldc1 at 8009EC60) has this width
-80072968	f64	1	every access (ldc1 at 8009ECA0) has this width
-80072970	f64	1	every access (ldc1 at 8009ECC8) has this width
-80072978	f32	1	every access (lwc1 at 8009ED1C) has this width
-8007297C	f32	1	every access (lwc1 at 8009ED34) has this width
-80072988	p	45	code at 8009EF00 takes its address, each word is a code address
-80072A3C	f32	1	every access (lwc1 at 8009F0BC) has this width
-80072A40	f32	1	every access (lwc1 at 8009F2F0) has this width
-80072A48	f64	1	every access (ldc1 at 8009F250) has this width
-80072A50	f64	1	every access (ldc1 at 8009F26C) has this width
-80072A58	f64	1	every access (ldc1 at 8009F290) has this width
-80072A60	f64	1	every access (ldc1 at 8009F2AC) has this width
-80072A68	f32	1	every access (lwc1 at 8009F3E8) has this width
-80072A6C	f32	1	every access (lwc1 at 8009F404) has this width
-80072A70	f32	1	every access (lwc1 at 8009F410) has this width
-80072A74	f32	1	every access (lwc1 at 8009F498) has this width
-80072A78	f32	1	every access (lwc1 at 8009F4A4) has this width
-80072A80	f64	1	every access (ldc1 at 8009F518) has this width
-80072A88	f32	1	every access (lwc1 at 8009F77C) has this width
-80072A90	p	8	code at 8009F60C takes its address, each word is a code address
-80072AB0	f64	1	every access (ldc1 at 8009F6DC) has this width
-80072AB8	f64	1	every access (ldc1 at 8009F6F8) has this width
-80072AC0	f64	1	every access (ldc1 at 8009F71C) has this width
-80072AC8	f64	1	every access (ldc1 at 8009F738) has this width
-80072AD0	f32	1	every access (lwc1 at 8009FFF8) has this width
-80072AD4	f32	1	every access (lwc1 at 800A0230) has this width
-80072AD8	f32	1	every access (lwc1 at 800A023C) has this width
-80072AE0	u32	17	code at 800A05B0 takes its address and copies these 68 bytes
-80072B24	f32	1	every access (lwc1 at 800A06C0) has this width
-80072B28	p	45	code at 800A0730 takes its address, each word is a code address
-80072BE0	u32	17	code at 800A0CF4 takes its address and copies these 68 bytes
-80072C24	u32	16	code at 800A0F2C takes its address and copies these 64 bytes
-80072C64	f32	1	every access (lwc1 at 800A0DC8) has this width
-80072C68	f32	1	every access (lwc1 at 800A0DF8) has this width
-80072C6C	f32	1	every access (lwc1 at 800A0E9C) has this width
-80072C70	f32	1	every access (lwc1 at 800A0FE0) has this width
-80072C74	f32	1	every access (lwc1 at 800A1064) has this width
-80072C78	f32	1	every access (lwc1 at 800A117C) has this width
-80072C7C	f32	1	every access (lwc1 at 800A1278) has this width
-80072C80	f32	1	every access (lwc1 at 800A1304) has this width
-80072C84	f32	1	every access (lwc1 at 800A1388) has this width
-80072C88	f32	1	every access (lwc1 at 800A1470) has this width
-80072C8C	f32	1	every access (lwc1 at 800A160C) has this width
-80072C90	f32	1	every access (lwc1 at 800A161C) has this width
-80072C94	f32	1	every access (lwc1 at 800A174C) has this width
-80072C98	f32	1	every access (lwc1 at 800A17F4) has this width
-80072C9C	f32	1	every access (lwc1 at 800A18A0) has this width
-80072CA0	f32	1	every access (lwc1 at 800A18AC) has this width
-80072CA4	f32	1	every access (lwc1 at 800A196C) has this width
-80072CA8	f32	1	every access (lwc1 at 800A1A58) has this width
-80072CAC	f32	1	every access (lwc1 at 800A1ACC) has this width
-80072CB0	f32	1	every access (lwc1 at 800A1B30) has this width
-80072CB4	f32	1	every access (lwc1 at 800A1BA4) has this width
-80072CB8	f32	1	every access (lwc1 at 800A1C68) has this width
-80072CBC	f32	1	every access (lwc1 at 800A2280) has this width
-80072CC0	f32	1	every access (lwc1 at 800A22F4) has this width
-80072CC4	f32	1	every access (lwc1 at 800A2358) has this width
-80072CC8	f32	1	every access (lwc1 at 800A23CC) has this width
-80072CD0	u32	1	every access (lw at 800A2850) has this width
-80072CD4	u32	1	every access (lw at 800A2854) has this width
-80072CD8	p	43	code at 800A2808 takes its address, each word is a code address
-80072D84	f32	1	every access (lwc1 at 800A289C) has this width
-80072D88	f32	1	every access (lwc1 at 800A2AA4) has this width
-80072D8C	f32	1	every access (lwc1 at 800A2AC0) has this width
-80072D90	f32	1	every access (lwc1 at 800A2ACC) has this width
-80072D94	f32	1	every access (lwc1 at 800A2E2C) has this width
-80072DA0	f32	1	every access (lwc1 at 800A33C0) has this width
-80072DA4	f32	1	every access (lwc1 at 800A3510) has this width
-80072DA8	f32	1	every access (lwc1 at 800A3520) has this width
-80072DAC	f32	1	every access (lwc1 at 800A3530) has this width
-80072DB0	f32	1	every access (lwc1 at 800A3B18) has this width
-80072DB4	f32	1	every access (lwc1 at 800A3B4C) has this width
-80072DB8	f32	1	every access (lwc1 at 800A3B5C) has this width
-80072DBC	f32	1	every access (lwc1 at 800A3B90) has this width
-80072DC0	f32	1	every access (lwc1 at 800A3B98) has this width
-80072DC4	f32	1	every access (lwc1 at 800A3BC0) has this width
-80072DC8	f32	1	every access (lwc1 at 800A3BC8) has this width
-80072DCC	f32	1	every access (lwc1 at 800A3BD0) has this width
-80072DD0	f32	1	every access (lwc1 at 800A3F9C) has this width
-80072DD4	f32	1	every access (lwc1 at 800A3FB0) has this width
-80072DD8	f32	1	every access (lwc1 at 800A3FBC) has this width
-80072DE4	f32	1	every access (lwc1 at 800A5264) has this width
-80072DE8	str	1	code at 800A52EC takes its address, printable and terminated
-80072DEC	f32	1	every access (lwc1 at 800A52DC) has this width
-80072DF0	f32	1	every access (lwc1 at 800A5468) has this width
-80072DF4	f32	1	every access (lwc1 at 800A55A8) has this width
-80072DF8	f32	1	every access (lwc1 at 800A5844) has this width
-80072DFC	str	1	code at 800A5C58 takes its address, printable and terminated
-80072E08	str	1	code at 800A5E30 takes its address, printable and terminated
-80072E14	str	1	code at 800A5E44 takes its address, printable and terminated
-80072E20	f32	1	every access (lwc1 at 800A5EFC) has this width
-80072E24	f32	1	every access (lwc1 at 800A5F04) has this width
-80072E28	f32	1	every access (lwc1 at 800A5F40) has this width
-80072E2C	f32	1	every access (lwc1 at 800A5F70) has this width
-80072E30	f32	1	every access (lwc1 at 800A5F80) has this width
 80072E34	str	1	the pointer at 801261EC names it, printable and terminated
 80072E44	str	1	the pointer at 801261E8 names it, printable and terminated
 80072E58	str	1	the pointer at 801261E0 names it, printable and terminated
@@ -644,121 +243,16 @@ vram	type	count	evidence
 80072FFC	str	1	the pointer at 801261F8 names it, printable and terminated
 80073004	str	1	the pointer at 801261F4 names it, printable and terminated
 80073014	str	1	the pointer at 801261F0 names it, printable and terminated
-80073020	p	10	code at 800A64AC takes its address, each word is a code address
 80073050	f32	1	every access (lwc1 at 800A69C4) has this width
 80073054	u32	17	code at 800A6C80 takes its address and copies these 68 bytes
 80073098	f32	1	every access (lwc1 at 800A6D20) has this width
 8007309C	f32	1	every access (lwc1 at 800A6D4C) has this width
 800730A0	f32	1	every access (lwc1 at 800A6D90) has this width
 800730A4	f32	1	every access (lwc1 at 800A6D98) has this width
-800730B0	f32	1	every access (lwc1 at 800A7658) has this width
-800730B4	f32	1	every access (lwc1 at 800A7714) has this width
-800730B8	f32	1	every access (lwc1 at 800A77A4) has this width
-800730BC	f32	1	every access (lwc1 at 800A7B20) has this width
-800730C0	f32	1	every access (lwc1 at 800A7E9C) has this width
-800730C4	f32	1	every access (lwc1 at 800A8084) has this width
-800730C8	f32	1	every access (lwc1 at 800A82D4) has this width
-800730CC	f32	1	every access (lwc1 at 800A8438) has this width
-800730D0	f32	1	every access (lwc1 at 800A859C) has this width
-800730E0	p	7	code at 800AA400 takes its address, each word is a code address
-80073150	p	5	code at 800ABB1C takes its address, each word is a code address
-80073168	p	5	code at 800ABBC0 takes its address, each word is a code address
-80073180	p	5	code at 800ABC6C takes its address, each word is a code address
-80073194	f32	1	every access (lwc1 at 800ABD84) has this width
-80073198	p	5	code at 800ABDB4 takes its address, each word is a code address
-800731B0	str	1	code at 800AC04C takes its address, printable and terminated
-800731C0	str	1	code at 800B1D04 takes its address, printable and terminated
-800731CC	str	1	code at 800B71C0 takes its address, printable and terminated
-800731D8	f32	1	every access (lwc1 at 800AD388) has this width
-800731DC	f32	1	every access (lwc1 at 800AD5F0) has this width
-800731E0	f32	1	every access (lwc1 at 800AD894) has this width
-800731E4	f32	1	every access (lwc1 at 800ADDDC) has this width
-800731E8	f32	1	every access (lwc1 at 800AE324) has this width
-800731EC	f32	1	every access (lwc1 at 800AE850) has this width
-800731F0	f32	1	every access (lwc1 at 800AEABC) has this width
-800731F4	f32	1	every access (lwc1 at 800AF004) has this width
-800731F8	f32	1	every access (lwc1 at 800AF5A0) has this width
-800731FC	f32	1	every access (lwc1 at 800AFB68) has this width
-80073200	f32	1	every access (lwc1 at 800B0260) has this width
-80073204	f32	1	every access (lwc1 at 800B04AC) has this width
-80073208	f32	1	every access (lwc1 at 800B09EC) has this width
-8007320C	f32	1	every access (lwc1 at 800B0D58) has this width
-800733B4	f32	1	every access (lwc1 at 800B8590) has this width
 80073400	str	1	code at 800BBC28 takes its address, printable and terminated
-80073410	f32	1	every access (lwc1 at 800BA7AC) has this width
-80073414	f32	1	every access (lwc1 at 800BA9A8) has this width
-80073418	f32	1	every access (lwc1 at 800BABA4) has this width
-8007341C	f32	1	every access (lwc1 at 800BADC4) has this width
-80073420	f32	1	every access (lwc1 at 800BB29C) has this width
-80073424	f32	1	every access (lwc1 at 800BB4A0) has this width
-80073428	f32	1	every access (lwc1 at 800BBA08) has this width
-8007342C	f32	1	every access (lwc1 at 800BBA14) has this width
-80073430	f32	1	every access (lwc1 at 800BBA20) has this width
-80073434	f32	1	every access (lwc1 at 800BBA2C) has this width
-80073438	f32	1	every access (lwc1 at 800BBB2C) has this width
-8007343C	f32	1	every access (lwc1 at 800BBB38) has this width
 80073440	f32	1	every access (lwc1 at 800BC298) has this width
 80073470	str	1	code at 800BEEF0 takes its address, printable and terminated
-8007347C	f32	1	every access (lwc1 at 800BDA00) has this width
-80073480	f32	1	every access (lwc1 at 800BDF64) has this width
-80073484	f32	1	every access (lwc1 at 800BE534) has this width
-80073488	f32	1	every access (lwc1 at 800BE6AC) has this width
-8007348C	f32	1	every access (lwc1 at 800BE820) has this width
-80073490	f32	1	every access (lwc1 at 800BECD0) has this width
-80073494	f32	1	every access (lwc1 at 800BECDC) has this width
-80073498	f32	1	every access (lwc1 at 800BECE8) has this width
-8007349C	f32	1	every access (lwc1 at 800BECF4) has this width
-800734A0	f32	1	every access (lwc1 at 800BEDF4) has this width
-800734A4	f32	1	every access (lwc1 at 800BEE00) has this width
-800734A8	f32	1	every access (lwc1 at 800BF554) has this width
-800734AC	f32	1	every access (lwc1 at 800BF560) has this width
-800734B0	f32	1	every access (lwc1 at 800BF56C) has this width
-800734B4	f32	1	every access (lwc1 at 800BF66C) has this width
-800734B8	f32	1	every access (lwc1 at 800BF678) has this width
-800734BC	f32	1	every access (lwc1 at 800BFB84) has this width
-800734C0	f32	1	every access (lwc1 at 800BFB90) has this width
-800734C4	f32	1	every access (lwc1 at 800BFB9C) has this width
-800734C8	f32	1	every access (lwc1 at 800BFC9C) has this width
-800734CC	f32	1	every access (lwc1 at 800BFCA8) has this width
-800734D0	f32	1	every access (lwc1 at 800BFE38) has this width
 80073500	str	1	code at 800C2814 takes its address, printable and terminated
-80073510	f32	1	every access (lwc1 at 800C0F24) has this width
-80073514	f32	1	every access (lwc1 at 800C1120) has this width
-80073518	f32	1	every access (lwc1 at 800C1340) has this width
-8007351C	f32	1	every access (lwc1 at 800C1834) has this width
-80073520	f32	1	every access (lwc1 at 800C1BC0) has this width
-80073524	f32	1	every access (lwc1 at 800C2098) has this width
-80073528	p	8	code at 800C2484 takes its address, each word is a code address
-80073548	f32	1	every access (lwc1 at 800C2564) has this width
-8007354C	f32	1	every access (lwc1 at 800C2570) has this width
-80073550	f32	1	every access (lwc1 at 800C257C) has this width
-80073554	f32	1	every access (lwc1 at 800C2588) has this width
-80073558	f32	1	every access (lwc1 at 800C2688) has this width
-8007355C	f32	1	every access (lwc1 at 800C2694) has this width
-80073560	f32	1	every access (lwc1 at 800C31C8) has this width
-80073564	f32	1	every access (lwc1 at 800C31D4) has this width
-80073568	f32	1	every access (lwc1 at 800C31E0) has this width
-8007356C	f32	1	every access (lwc1 at 800C31EC) has this width
-80073570	f32	1	every access (lwc1 at 800C35B8) has this width
-800735A0	f32	1	every access (lwc1 at 800C40DC) has this width
-800735A4	f32	1	every access (lwc1 at 800C491C) has this width
-800735A8	f32	1	every access (lwc1 at 800C4928) has this width
-800735AC	f32	1	every access (lwc1 at 800C4CCC) has this width
-800735B0	f32	1	every access (lwc1 at 800C530C) has this width
-800735B4	f32	1	every access (lwc1 at 800C5318) has this width
-800735B8	f32	1	every access (lwc1 at 800C5324) has this width
-800735BC	f32	1	every access (lwc1 at 800C5330) has this width
-800735C0	f32	1	every access (lwc1 at 800C5420) has this width
-800735C4	f32	1	every access (lwc1 at 800C542C) has this width
-800735C8	f32	1	every access (lwc1 at 800C5438) has this width
-800735CC	f32	1	every access (lwc1 at 800C5444) has this width
-800735D0	str	1	code at 800C581C takes its address, printable and terminated
-800735DC	f32	1	every access (lwc1 at 800C55F4) has this width
-800735E0	f32	1	every access (lwc1 at 800C5CC4) has this width
-800735E4	f32	1	every access (lwc1 at 800C6068) has this width
-800735E8	f32	1	every access (lwc1 at 800C667C) has this width
-800735EC	f32	1	every access (lwc1 at 800C70FC) has this width
-800735F0	f32	1	every access (lwc1 at 800C7E6C) has this width
 80073600	str	1	the pointer at 80134AD0 names it, printable and terminated
 80073610	str	1	the pointer at 80134ACC names it, printable and terminated
 80073620	str	1	the pointer at 80134AC8 names it, printable and terminated
@@ -782,118 +276,6 @@ vram	type	count	evidence
 800736FC	f32	1	every access (lwc1 at 800C9664) has this width
 80073700	f32	1	every access (lwc1 at 800CA3E0) has this width
 80073704	f32	1	every access (lwc1 at 800CA4A0) has this width
-80073710	str	1	code at 800CAFB0 takes its address, printable and terminated
-80073718	str	1	code at 800CB00C takes its address, printable and terminated
-80073724	str	1	code at 800CB068 takes its address, printable and terminated
-8007372C	str	1	code at 800CB0C4 takes its address, printable and terminated
-80073738	str	1	code at 800CB148 takes its address, printable and terminated
-80073744	str	1	code at 800CB1A4 takes its address, printable and terminated
-80073750	str	1	code at 800CB200 takes its address, printable and terminated
-80073758	str	1	code at 800CB2B4 takes its address, printable and terminated
-80073760	str	1	code at 800CBB8C takes its address, printable and terminated
-80073774	str	1	code at 800CBBA8 takes its address, printable and terminated
-80073784	str	1	code at 800CBBC4 takes its address, printable and terminated
-8007378C	str	1	code at 800CBBE0 takes its address, printable and terminated
-80073798	f32	1	every access (lwc1 at 800CABFC) has this width
-8007379C	f32	1	every access (lwc1 at 800CAD34) has this width
-800737A0	f32	1	every access (lwc1 at 800CB590) has this width
-800737A4	f32	1	every access (lwc1 at 800CBC30) has this width
-800737A8	p	5	code at 800CBFEC takes its address, each word is a code address
-800737C0	str	1	code at 800CCCB8 takes its address, printable and terminated
-800737CC	str	1	code at 800CCD0C takes its address, printable and terminated
-800737DC	str	1	code at 800CCD60 takes its address, printable and terminated
-800737E8	str	1	code at 800CCDB4 takes its address, printable and terminated
-800737F4	str	1	code at 800CCE08 takes its address, printable and terminated
-80073804	str	1	code at 800CCE5C takes its address, printable and terminated
-80073814	str	1	code at 800CCEB0 takes its address, printable and terminated
-80073824	str	1	code at 800CCF08 takes its address, printable and terminated
-80073838	str	1	code at 800CD40C takes its address, printable and terminated
-80073840	str	1	code at 800CD424 takes its address, printable and terminated
-80073848	str	1	code at 800CD43C takes its address, printable and terminated
-80073850	str	1	code at 800CD470 takes its address, printable and terminated
-80073854	str	1	code at 800CD490 takes its address, printable and terminated
-80073858	str	1	code at 800CD5C8 takes its address, printable and terminated
-80073860	str	1	code at 800CDDB0 takes its address, printable and terminated
-80073874	str	1	code at 800CDDCC takes its address, printable and terminated
-80073884	str	1	code at 800CDDE8 takes its address, printable and terminated
-80073894	str	1	code at 800CDE04 takes its address, printable and terminated
-8007389C	str	1	code at 800CDE20 takes its address, printable and terminated
-800738A8	f32	1	every access (lwc1 at 800CC6EC) has this width
-800738AC	f32	1	every access (lwc1 at 800CC808) has this width
-800738B0	f32	1	every access (lwc1 at 800CCFB4) has this width
-800738B4	f32	1	every access (lwc1 at 800CD084) has this width
-800738B8	f32	1	every access (lwc1 at 800CD1D8) has this width
-800738BC	f32	1	every access (lwc1 at 800CD2A4) has this width
-800738C0	f32	1	every access (lwc1 at 800CD66C) has this width
-800738C4	f32	1	every access (lwc1 at 800CDE70) has this width
-800738F0	str	1	code at 800CEA04 takes its address, printable and terminated
-80073910	str	1	code at 800CEA20 takes its address, printable and terminated
-80073934	str	1	code at 800CEA44 takes its address, printable and terminated
-80073954	str	1	code at 800CEA6C takes its address, printable and terminated
-8007397C	str	1	code at 800CEA88 takes its address, printable and terminated
-80073998	str	1	code at 800CEAAC takes its address, printable and terminated
-800739B8	str	1	code at 800CEAD4 takes its address, printable and terminated
-800739D4	str	1	code at 800CEAF4 takes its address, printable and terminated
-800739E8	str	1	code at 800CEB24 takes its address, printable and terminated
-800739F8	str	1	code at 800CEB40 takes its address, printable and terminated
-80073A10	str	1	code at 800CEB64 takes its address, printable and terminated
-80073A1C	str	1	code at 800CEB84 takes its address, printable and terminated
-80073A34	str	1	code at 800CEBB4 takes its address, printable and terminated
-80073A4C	str	1	code at 800CEBD4 takes its address, printable and terminated
-80073A64	str	1	code at 800CEC04 takes its address, printable and terminated
-80073A7C	str	1	code at 800CEC28 takes its address, printable and terminated
-80073A98	str	1	code at 800CEC94 takes its address, printable and terminated
-80073AC4	str	1	code at 800CEC74 takes its address, printable and terminated
-80073AE4	str	1	code at 800CECC4 takes its address, printable and terminated
-80073B04	str	1	code at 800CED44 takes its address, printable and terminated
-80073B1C	str	1	code at 800CEDAC takes its address, printable and terminated
-80073B40	str	1	code at 800CEDE0 takes its address, printable and terminated
-80073B58	str	1	code at 800CED78 takes its address, printable and terminated
-80073B7C	f32	1	every access (lwc1 at 800CE748) has this width
-80073B80	f32	1	every access (lwc1 at 800CE884) has this width
-80073B88	p	12	code at 800CE9E0 takes its address, each word is a code address
-80073BB8	p	11	code at 800CEF4C takes its address, each word is a code address
-80073BE8	p	11	code at 800CEFC4 takes its address, each word is a code address
-80073C18	p	12	code at 800CF514 takes its address, each word is a code address
-80073C48	str	1	code at 800D03E0 takes its address, printable and terminated
-80073C50	str	1	code at 800D0404 takes its address, printable and terminated
-80073C58	str	1	code at 800D04F0 takes its address, printable and terminated
-80073C60	str	1	code at 800D0514 takes its address, printable and terminated
-80073C64	f32	1	every access (lwc1 at 800D0054) has this width
-80073C70	f32	1	every access (lwc1 at 800D0F5C) has this width
-80073C80	str	1	code at 800D14EC takes its address, printable and terminated
-80073C8C	str	1	code at 800D1570 takes its address, printable and terminated
-80073C94	str	1	code at 800D15C0 takes its address, printable and terminated
-80073C9C	str	1	code at 800D1610 takes its address, printable and terminated
-80073CA8	str	1	code at 800D1660 takes its address, printable and terminated
-80073CBC	str	1	code at 800D16B0 takes its address, printable and terminated
-80073CC8	str	1	code at 800D1700 takes its address, printable and terminated
-80073CDC	str	1	code at 800D1750 takes its address, printable and terminated
-80073CEC	str	1	code at 800D1808 takes its address, printable and terminated
-80073CF8	str	1	code at 800D1858 takes its address, printable and terminated
-80073D08	str	1	code at 800D18A8 takes its address, printable and terminated
-80073D14	str	1	code at 800D1A2C takes its address, printable and terminated
-80073D18	str	1	code at 800D1A78 takes its address, printable and terminated
-80073D34	str	1	code at 800D2B50 takes its address, printable and terminated
-80073D48	p	10	code at 800D2258 takes its address, each word is a code address
-80073D70	str	1	code at 800D39F4 takes its address, printable and terminated
-80073D84	str	1	code at 800D3A50 takes its address, printable and terminated
-80073D90	str	1	code at 800D3BB8 takes its address, printable and terminated
-80073D9C	str	1	code at 800D3C94 takes its address, printable and terminated
-80073DB0	str	1	code at 800D3CF4 takes its address, printable and terminated
-80073DBC	str	1	code at 800D3D3C takes its address, printable and terminated
-80073DD0	str	1	code at 800D3D4C takes its address, printable and terminated
-80073DE4	str	1	code at 800D3D5C takes its address, printable and terminated
-80073E00	str	1	code at 800D3D6C takes its address, printable and terminated
-80073E20	str	1	code at 800D3D7C takes its address, printable and terminated
-80073E3C	str	1	code at 800D3D8C takes its address, printable and terminated
-80073E50	str	1	code at 800D3D9C takes its address, printable and terminated
-80073E68	str	1	code at 800D3DAC takes its address, printable and terminated
-80073E84	str	1	code at 800D3DBC takes its address, printable and terminated
-80073EA0	str	1	code at 800D3DCC takes its address, printable and terminated
-80073EBC	str	1	code at 800D3DDC takes its address, printable and terminated
-80073ED4	str	1	code at 800D3DF0 takes its address, printable and terminated
-80073F30	p	8	code at 800D3FF8 takes its address, each word is a code address
 80073F50	str	1	code at 800D58A0 takes its address, printable and terminated
 80073F58	str	1	code at 800D5EA8 takes its address, printable and terminated
 80073F70	str	1	code at 800D5EC4 takes its address, printable and terminated
@@ -933,50 +315,6 @@ vram	type	count	evidence
 8007411C	f32	1	every access (lwc1 at 800D6C90) has this width
 80074120	f32	1	every access (lwc1 at 800D6ED8) has this width
 80074124	f32	1	every access (lwc1 at 800D7CC0) has this width
-80074130	str	1	code at 800D9ED8 takes its address, printable and terminated
-80074138	str	1	code at 800D9EE8 takes its address, printable and terminated
-80074140	str	1	code at 800D9EF8 takes its address, printable and terminated
-80074148	str	1	code at 800DA1B0 takes its address, printable and terminated
-80074150	str	1	code at 800DA78C takes its address, printable and terminated
-80074164	str	1	code at 800DA7A8 takes its address, printable and terminated
-80074174	str	1	code at 800DA7C4 takes its address, printable and terminated
-8007417C	str	1	code at 800DA7E0 takes its address, printable and terminated
-80074188	f32	1	every access (lwc1 at 800D91B4) has this width
-8007418C	f32	1	every access (lwc1 at 800D9440) has this width
-80074190	f32	1	every access (lwc1 at 800DA098) has this width
-80074194	f32	1	every access (lwc1 at 800DA264) has this width
-80074198	f32	1	every access (lwc1 at 800DA834) has this width
-8007419C	f32	1	every access (lwc1 at 800DAAA0) has this width
-800741A0	str	1	the pointer at 8013575C names it, printable and terminated
-800741B4	str	1	the pointer at 80135758 names it, printable and terminated
-800741BC	str	1	the pointer at 80135754 names it, printable and terminated
-800741C4	str	1	the pointer at 80135750 names it, printable and terminated
-800741D4	str	1	the pointer at 8013574C names it, printable and terminated
-800741E4	str	1	the pointer at 80135748 names it, printable and terminated
-800741EC	str	1	the pointer at 80135744 names it, printable and terminated
-800741F8	str	1	the pointer at 80135740 names it, printable and terminated
-80074208	str	1	the pointer at 8013573C names it, printable and terminated
-80074214	str	1	the pointer at 80135738 names it, printable and terminated
-80074220	str	1	the pointer at 80135734 names it, printable and terminated
-8007422C	str	1	the pointer at 80135730 names it, printable and terminated
-8007423C	str	1	the pointer at 8013572C names it, printable and terminated
-80074248	str	1	the pointer at 80135728 names it, printable and terminated
-80074258	str	1	the pointer at 80135724 names it, printable and terminated
-80074268	str	1	code at 800DBDF8 takes its address, printable and terminated
-80074270	str	1	code at 800DBE6C takes its address, printable and terminated
-80074278	str	1	code at 800DBF04 takes its address, printable and terminated
-80074280	str	1	code at 800DC6F0 takes its address, printable and terminated
-80074294	str	1	code at 800DC70C takes its address, printable and terminated
-800742AC	str	1	code at 800DC728 takes its address, printable and terminated
-800742BC	str	1	code at 800DC744 takes its address, printable and terminated
-800742C4	str	1	code at 800DC760 takes its address, printable and terminated
-800742D0	f32	1	every access (lwc1 at 800DB02C) has this width
-800742D4	f32	1	every access (lwc1 at 800DB15C) has this width
-800742D8	f32	1	every access (lwc1 at 800DBFB0) has this width
-800742DC	f32	1	every access (lwc1 at 800DC7B0) has this width
-800742E0	p	1	code at 800DCB24 takes its address, each word is a code address
-800742E4	p	1	code at 800DCB58 takes its address, each word is a code address
-800742E8	p	11	code at 800DCC94 takes its address, each word is a code address
 80074314	str	1	code at 800DD344 takes its address, printable and terminated
 80074320	str	1	code at 800DD35C takes its address, printable and terminated
 80074330	f32	1	every access (lwc1 at 800DD7EC) has this width
@@ -987,127 +325,6 @@ vram	type	count	evidence
 80074344	f32	1	every access (lwc1 at 800DD87C) has this width
 80074348	u32	17	code at 800DD8CC takes its address and copies these 68 bytes
 8007438C	f32	1	every access (lwc1 at 800DD9C0) has this width
-80074390	f32	1	every access (lwc1 at 800DDC6C) has this width
-80074394	f32	1	every access (lwc1 at 800DDC84) has this width
-80074398	f32	1	every access (lwc1 at 800DDC94) has this width
-8007439C	f32	1	every access (lwc1 at 800DED6C) has this width
-800743A0	f32	1	every access (lwc1 at 800DEDC8) has this width
-800743A4	f32	1	every access (lwc1 at 800DEDE4) has this width
-800743A8	f32	1	every access (lwc1 at 800DF020) has this width
-800743AC	f32	1	every access (lwc1 at 800DF07C) has this width
-800743B0	f32	1	every access (lwc1 at 800DF098) has this width
-800743F4	f32	1	every access (lwc1 at 800DF334) has this width
-800743F8	f32	1	every access (lwc1 at 800DF348) has this width
-800743FC	f32	1	every access (lwc1 at 800DF464) has this width
-80074400	f32	1	every access (lwc1 at 800DF478) has this width
-80074404	f32	1	every access (lwc1 at 800DFCB0) has this width
-80074408	f32	1	every access (lwc1 at 800DFCCC) has this width
-8007440C	f32	1	every access (lwc1 at 800DFE30) has this width
-80074410	f32	1	every access (lwc1 at 800DFE4C) has this width
-80074414	f32	1	every access (lwc1 at 800E00A0) has this width
-80074418	f32	1	every access (lwc1 at 800E00A8) has this width
-8007441C	f32	1	every access (lwc1 at 800E05F8) has this width
-80074420	f32	1	every access (lwc1 at 800E0600) has this width
-80074424	f32	1	every access (lwc1 at 800E0728) has this width
-8007442C	f32	1	every access (lwc1 at 800E0C04) has this width
-80074430	f32	1	every access (lwc1 at 800E0C10) has this width
-80074434	f32	1	every access (lwc1 at 800E0C24) has this width
-80074438	f32	1	every access (lwc1 at 800E0C30) has this width
-8007443C	f32	1	every access (lwc1 at 800E0D10) has this width
-80074440	f32	1	every access (lwc1 at 800E0D1C) has this width
-80074444	f32	1	every access (lwc1 at 800E0D30) has this width
-80074448	f32	1	every access (lwc1 at 800E0D3C) has this width
-8007444C	f32	1	every access (lwc1 at 800E0DD8) has this width
-80074450	f32	1	every access (lwc1 at 800E0DE4) has this width
-80074454	f32	1	every access (lwc1 at 800E0DF8) has this width
-80074458	f32	1	every access (lwc1 at 800E0E04) has this width
-8007445C	f32	1	every access (lwc1 at 800E0F20) has this width
-80074460	f32	1	every access (lwc1 at 800E0F40) has this width
-80074464	f32	1	every access (lwc1 at 800E0F58) has this width
-80074468	f32	1	every access (lwc1 at 800E0F98) has this width
-8007446C	f32	1	every access (lwc1 at 800E0FB8) has this width
-80074470	f32	1	every access (lwc1 at 800E0FD0) has this width
-80074474	f32	1	every access (lwc1 at 800E1030) has this width
-80074478	f32	1	every access (lwc1 at 800E10D8) has this width
-8007447C	f32	1	every access (lwc1 at 800E10F8) has this width
-80074480	f32	1	every access (lwc1 at 800E1210) has this width
-80074484	f32	1	every access (lwc1 at 800E1230) has this width
-80074488	f32	1	every access (lwc1 at 800E1264) has this width
-8007448C	f32	1	every access (lwc1 at 800E1298) has this width
-80074490	f32	1	every access (lwc1 at 800E12CC) has this width
-80074494	f32	1	every access (lwc1 at 800E1304) has this width
-80074498	f32	1	every access (lwc1 at 800E1324) has this width
-8007449C	f32	1	every access (lwc1 at 800E1340) has this width
-800744A0	f32	1	every access (lwc1 at 800E1380) has this width
-800744A4	f32	1	every access (lwc1 at 800E13A0) has this width
-800744A8	f32	1	every access (lwc1 at 800E13B8) has this width
-800744AC	f32	1	every access (lwc1 at 800E1418) has this width
-800744B0	f32	1	every access (lwc1 at 800E16B0) has this width
-800744B4	f32	1	every access (lwc1 at 800E16EC) has this width
-800744B8	f32	1	every access (lwc1 at 800E17B4) has this width
-800744BC	f32	1	every access (lwc1 at 800E17C0) has this width
-800744C0	f32	1	every access (lwc1 at 800E17D4) has this width
-800744C4	f32	1	every access (lwc1 at 800E17E0) has this width
-800744D0	f32	1	every access (lwc1 at 800E1A90) has this width
-800744E0	f32	1	every access (lwc1 at 800E1DF8) has this width
-800744E4	f32	1	every access (lwc1 at 800E1ED4) has this width
-800744E8	f32	1	every access (lwc1 at 800E1EE4) has this width
-800744EC	f32	1	every access (lwc1 at 800E1F8C) has this width
-800744F0	f32	1	every access (lwc1 at 800E1FC0) has this width
-800744F4	f32	1	every access (lwc1 at 800E1FF4) has this width
-800744F8	f32	1	every access (lwc1 at 800E20A8) has this width
-80074500	f32	1	every access (lwc1 at 800E21C8) has this width
-80074504	f32	1	every access (lwc1 at 800E227C) has this width
-80074508	f32	1	every access (lwc1 at 800E2288) has this width
-8007450C	f32	1	every access (lwc1 at 800E2360) has this width
-80074510	p	19	code at 800E2380 takes its address, each word is a code address
-8007455C	f32	1	every access (lwc1 at 800E2390) has this width
-80074560	f32	1	every access (lwc1 at 800E23A0) has this width
-80074564	f32	1	every access (lwc1 at 800E23B0) has this width
-80074568	f32	1	every access (lwc1 at 800E23C0) has this width
-8007456C	f32	1	every access (lwc1 at 800E23D0) has this width
-80074570	f32	1	every access (lwc1 at 800E23E0) has this width
-80074574	f32	1	every access (lwc1 at 800E23F4) has this width
-80074578	f32	1	every access (lwc1 at 800E240C) has this width
-8007457C	f32	1	every access (lwc1 at 800E2418) has this width
-80074580	f32	1	every access (lwc1 at 800E247C) has this width
-80074584	f32	1	every access (lwc1 at 800E2488) has this width
-80074588	f32	1	every access (lwc1 at 800E24A8) has this width
-8007458C	f32	1	every access (lwc1 at 800E24F8) has this width
-80074590	f32	1	every access (lwc1 at 800E2504) has this width
-80074594	f32	1	every access (lwc1 at 800E2554) has this width
-80074598	f32	1	every access (lwc1 at 800E2560) has this width
-800745D0	f32	1	every access (lwc1 at 800E2DB0) has this width
-800745D4	f32	1	every access (lwc1 at 800E2F98) has this width
-800745D8	f32	1	every access (lwc1 at 800E2FE4) has this width
-800745DC	f32	1	every access (lwc1 at 800E3000) has this width
-800745E0	f32	1	every access (lwc1 at 800E3010) has this width
-800745E4	f32	1	every access (lwc1 at 800E305C) has this width
-800745E8	f32	1	every access (lwc1 at 800E3068) has this width
-800745EC	f32	1	every access (lwc1 at 800E3084) has this width
-800745F0	f32	1	every access (lwc1 at 800E3098) has this width
-800745F4	f32	1	every access (lwc1 at 800E3204) has this width
-800745F8	f32	1	every access (lwc1 at 800E3298) has this width
-800745FC	f32	1	every access (lwc1 at 800E3384) has this width
-80074628	f32	1	every access (lwc1 at 800E38E4) has this width
-8007462C	f32	1	every access (lwc1 at 800E391C) has this width
-80074630	f32	1	every access (lwc1 at 800E3DF0) has this width
-80074634	f32	1	every access (lwc1 at 800E3EC0) has this width
-80074638	f32	1	every access (lwc1 at 800E3FC8) has this width
-8007463C	f32	1	every access (lwc1 at 800E41D8) has this width
-80074640	f32	1	every access (lwc1 at 800E41EC) has this width
-80074650	f32	1	every access (lwc1 at 800E57C4) has this width
-80074654	f32	1	every access (lwc1 at 800E58B0) has this width
-80074658	f32	1	every access (lwc1 at 800E5E20) has this width
-8007465C	f32	1	every access (lwc1 at 800E5FFC) has this width
-80074660	f32	1	every access (lwc1 at 800E6004) has this width
-80074668	p	13	code at 800E6034 takes its address, each word is a code address
-8007469C	f32	1	every access (lwc1 at 800E612C) has this width
-800746A0	f32	1	every access (lwc1 at 800E61B4) has this width
-800746A4	f32	1	every access (lwc1 at 800E61D0) has this width
-800746A8	f32	1	every access (lwc1 at 800E62E4) has this width
-800746AC	f32	1	every access (lwc1 at 800E62F8) has this width
-800746B0	f32	1	every access (lwc1 at 800E65B0) has this width
 800746C8	f32	1	every access (lwc1 at 800E6DCC) has this width
 800746CC	f32	1	every access (lwc1 at 800E6DF4) has this width
 800746D0	f32	1	every access (lwc1 at 800E6EDC) has this width
@@ -1220,104 +437,21 @@ vram	type	count	evidence
 80074908	f32	1	every access (lwc1 at 800E9B70) has this width
 8007490C	f32	1	every access (lwc1 at 800E9B80) has this width
 80074910	f32	1	every access (lwc1 at 800E9B90) has this width
-80074928	f32	1	every access (lwc1 at 800E9C48) has this width
-8007492C	f32	1	every access (lwc1 at 800E9C7C) has this width
-80074930	f32	1	every access (lwc1 at 800E9C98) has this width
-80074934	f32	1	every access (lwc1 at 800E9CA4) has this width
-80074938	f32	1	every access (lwc1 at 800E9CD8) has this width
-8007493C	f32	1	every access (lwc1 at 800E9CEC) has this width
-80074940	f32	1	every access (lwc1 at 800E9CFC) has this width
-80074944	f32	1	every access (lwc1 at 800E9D0C) has this width
-80074948	f32	1	every access (lwc1 at 800E9D60) has this width
-8007494C	f32	1	every access (lwc1 at 800E9D8C) has this width
 800749A0	f32	1	every access (lwc1 at 800EADA8) has this width
 800749A4	f32	1	every access (lwc1 at 800EADB4) has this width
 800749A8	f32	1	every access (lwc1 at 800EAE3C) has this width
 800749E0	f32	1	every access (lwc1 at 800EC7CC) has this width
 800749E4	f32	1	every access (lwc1 at 800EC864) has this width
-800749F0	f32	1	every access (lwc1 at 800ECC88) has this width
-800749F4	f32	1	every access (lwc1 at 800ECD64) has this width
-800749F8	f32	1	every access (lwc1 at 800ECD80) has this width
-800749FC	f32	1	every access (lwc1 at 800ECDBC) has this width
-80074A00	f32	1	every access (lwc1 at 800ECDC4) has this width
-80074A08	p	45	code at 800ECE9C takes its address, each word is a code address
-80074ABC	f32	1	every access (lwc1 at 800ECF50) has this width
-80074AC0	f32	1	every access (lwc1 at 800ECF58) has this width
-80074AC4	f32	1	every access (lwc1 at 800ECF78) has this width
-80074AC8	f32	1	every access (lwc1 at 800ECFA8) has this width
-80074ACC	f32	1	every access (lwc1 at 800ECFFC) has this width
-80074AD0	f32	1	every access (lwc1 at 800ED004) has this width
-80074AD4	f32	1	every access (lwc1 at 800ED01C) has this width
-80074AD8	f64	1	every access (ldc1 at 800ED0BC) has this width
-80074AE0	f32	1	every access (lwc1 at 800ED0E8) has this width
-80074AE4	f32	1	every access (lwc1 at 800ED0FC) has this width
-80074AE8	f32	1	every access (lwc1 at 800ED110) has this width
-80074AEC	f32	1	every access (lwc1 at 800ED11C) has this width
-80074AF0	f32	1	every access (lwc1 at 800ED1F4) has this width
-80074AF4	f32	1	every access (lwc1 at 800ED1FC) has this width
-80074AF8	f32	1	every access (lwc1 at 800ED208) has this width
-80074AFC	f32	1	every access (lwc1 at 800ED294) has this width
-80074B00	f32	1	every access (lwc1 at 800ED2AC) has this width
-80074B04	f32	1	every access (lwc1 at 800ED4F4) has this width
-80074B08	f32	1	every access (lwc1 at 800ED4FC) has this width
-80074B0C	f32	1	every access (lwc1 at 800ED580) has this width
-80074B10	f32	1	every access (lwc1 at 800ED588) has this width
-80074B14	f32	1	every access (lwc1 at 800ED73C) has this width
-80074B18	f32	1	every access (lwc1 at 800ED744) has this width
-80074B1C	f32	1	every access (lwc1 at 800ED7C8) has this width
-80074B20	f32	1	every access (lwc1 at 800ED7D0) has this width
 80074B30	f32	1	every access (lwc1 at 800EDAE0) has this width
-80074B70	u32	17	code at 800EE2B4 takes its address and copies these 68 bytes
-80074BB8	f64	1	every access (ldc1 at 800EE324) has this width
-80074BC0	f32	1	every access (lwc1 at 800EE42C) has this width
-80074BD0	f64	1	every access (ldc1 at 800EE94C) has this width
-80074BD8	f32	1	every access (lwc1 at 800EEB14) has this width
-80074BDC	f32	1	every access (lwc1 at 800EEB84) has this width
-80074BE0	f32	1	every access (lwc1 at 800EED70) has this width
-80074BE4	f32	1	every access (lwc1 at 800EED78) has this width
 80074BF4	f32	1	every access (lwc1 at 800EF1B4) has this width
 80074BF8	f32	1	every access (lwc1 at 800EF1E8) has this width
 80074BFC	f32	1	every access (lwc1 at 800EF1F8) has this width
 80074C00	f32	1	every access (lwc1 at 800EF230) has this width
-80074C10	u32	1	code at 800EF500 takes its address
-80074C14	u32	1	every access (lw at 800EF508) has this width
-80074C18	u32	1	every access (lw at 800EF50C) has this width
-80074C1C	u32	1	every access (lw at 800EF51C) has this width
-80074C20	f32	1	every access (lwc1 at 800EFB1C) has this width
-80074C24	f32	1	every access (lwc1 at 800EFB2C) has this width
 80074C30	u32	17	code at 800F02A8 takes its address and copies these 68 bytes
 80074C74	f32	1	every access (lwc1 at 800F0320) has this width
 80074C78	f32	1	every access (lwc1 at 800F033C) has this width
-80074D20	f64	1	every access (ldc1 at 800F0DF4) has this width
-80074D28	u32	16	code at 800F0E60 takes its address and copies these 64 bytes
-80074D68	u32	17	code at 800F0EA8 takes its address and copies these 68 bytes
-80074DAC	u32	1	code at 800F10F4 takes its address
-80074DB0	u32	1	every access (lw at 800F10FC) has this width
-80074DB4	u32	1	every access (lw at 800F1100) has this width
-80074DB8	u32	1	every access (lw at 800F1110) has this width
-80074DBC	f32	1	every access (lwc1 at 800F106C) has this width
-80074DC0	f32	1	every access (lwc1 at 800F120C) has this width
-80074DC4	f32	1	every access (lwc1 at 800F1714) has this width
-80074DC8	f64	1	every access (ldc1 at 800F17AC) has this width
-80074DD0	f64	1	every access (ldc1 at 800F17BC) has this width
-80074DD8	f32	1	every access (lwc1 at 800F17F4) has this width
-80074DDC	f32	1	every access (lwc1 at 800F1B34) has this width
-80074DE0	f32	1	every access (lwc1 at 800F1BC0) has this width
-80074DE4	f32	1	every access (lwc1 at 800F1BCC) has this width
-80074DE8	f32	1	every access (lwc1 at 800F1CC4) has this width
-80074DEC	f32	1	every access (lwc1 at 800F1CCC) has this width
-80074DF0	f32	1	every access (lwc1 at 800F1CF8) has this width
-80074DF8	f64	1	every access (ldc1 at 800F1E80) has this width
 80074E00	f32	1	every access (lwc1 at 800F21E0) has this width
 80074E04	f32	1	every access (lwc1 at 800F2578) has this width
-80074E08	u32	17	code at 800F26C4 takes its address and copies these 68 bytes
-80074E4C	f32	1	every access (lwc1 at 800F27C4) has this width
-80074E50	f32	1	every access (lwc1 at 800F27E4) has this width
-80074E54	f32	1	every access (lwc1 at 800F27FC) has this width
-80074E58	f32	1	every access (lwc1 at 800F2818) has this width
-80074E5C	f32	1	every access (lwc1 at 800F2840) has this width
-80074E60	f32	1	every access (lwc1 at 800F2880) has this width
-80074E64	f32	1	every access (lwc1 at 800F2894) has this width
 80074E70	f32	1	every access (lwc1 at 800F2A40) has this width
 80074E74	f32	1	every access (lwc1 at 800F2A58) has this width
 80074E78	f32	1	every access (lwc1 at 800F2B70) has this width
@@ -1338,30 +472,9 @@ vram	type	count	evidence
 80074F18	f32	1	every access (lwc1 at 800F38DC) has this width
 80074F3C	f32	1	every access (lwc1 at 800F3A90) has this width
 80074F40	f32	1	every access (lwc1 at 800F3AA0) has this width
-80074F50	f32	1	every access (lwc1 at 800F3B24) has this width
-80074F54	f32	1	every access (lwc1 at 800F3B8C) has this width
 80074F58	f32	1	every access (lwc1 at 800F3BE8) has this width
 80074F60	f64	1	every access (ldc1 at 800F3C98) has this width
 80074F68	f64	1	every access (ldc1 at 800F3CC0) has this width
-80074F70	f32	1	every access (lwc1 at 800F3DD4) has this width
-80074F74	f32	1	every access (lwc1 at 800F41F0) has this width
-80074F78	f32	1	every access (lwc1 at 800F4644) has this width
-80074F7C	f32	1	every access (lwc1 at 800F464C) has this width
-80074F80	f32	1	every access (lwc1 at 800F4654) has this width
-80074F84	f32	1	every access (lwc1 at 800F465C) has this width
-80074F88	u32	17	code at 800F47A8 takes its address and copies these 68 bytes
-80074FCC	f32	1	every access (lwc1 at 800F4828) has this width
-80074FD0	f32	1	every access (lwc1 at 800F4830) has this width
-80074FD4	f32	1	every access (lwc1 at 800F4838) has this width
-80074FD8	f32	1	every access (lwc1 at 800F4840) has this width
-80074FDC	f32	1	every access (lwc1 at 800F4940) has this width
-80074FE0	f32	1	every access (lwc1 at 800F4A28) has this width
-80074FE4	f32	1	every access (lwc1 at 800F4A4C) has this width
-80074FE8	f32	1	every access (lwc1 at 800F4A5C) has this width
-80074FEC	f32	1	every access (lwc1 at 800F4A64) has this width
-80074FF0	f32	1	every access (lwc1 at 800F4C28) has this width
-80074FF4	f32	1	every access (lwc1 at 800F4C38) has this width
-80074FF8	f32	1	every access (lwc1 at 800F4C40) has this width
 80075000	str	1	code at 800F5D60 takes its address, printable and terminated
 80075018	str	1	code at 800F5D9C takes its address, printable and terminated
 80075030	f32	1	every access (lwc1 at 800F5DC8) has this width
@@ -1459,23 +572,6 @@ vram	type	count	evidence
 80075420	f32	1	every access (lwc1 at 801053B8) has this width
 80075424	str	1	code at 801059B4 takes its address, printable and terminated
 80075428	str	1	code at 801059D0 takes its address, printable and terminated
-80075430	f64	1	every access (ldc1 at 8010629C) has this width
-80075438	f64	1	every access (ldc1 at 801062C4) has this width
-80075440	f64	1	every access (ldc1 at 80106308) has this width
-80075448	f64	1	every access (ldc1 at 8010631C) has this width
-80075450	f32	1	every access (lwc1 at 80106360) has this width
-80075454	f32	1	every access (lwc1 at 80106374) has this width
-80075458	f32	1	every access (lwc1 at 801063C4) has this width
-8007545C	f32	1	every access (lwc1 at 801063D0) has this width
-80075460	f64	1	every access (ldc1 at 80106778) has this width
-80075468	f64	1	every access (ldc1 at 801067A0) has this width
-80075470	f64	1	every access (ldc1 at 801067E4) has this width
-80075478	f64	1	every access (ldc1 at 801067F8) has this width
-80075480	f32	1	every access (lwc1 at 8010683C) has this width
-80075484	f32	1	every access (lwc1 at 80106850) has this width
-80075488	f32	1	every access (lwc1 at 801068A0) has this width
-8007548C	f32	1	every access (lwc1 at 801068AC) has this width
-80075490	f32	1	every access (lwc1 at 801085D8) has this width
 80075494	f32	1	every access (lwc1 at 801087A4) has this width
 80075498	f32	1	every access (lwc1 at 801087DC) has this width
 8007549C	f32	1	every access (lwc1 at 801087F0) has this width
@@ -1484,41 +580,6 @@ vram	type	count	evidence
 800754A8	f32	1	every access (lwc1 at 80108830) has this width
 800754AC	f32	1	every access (lwc1 at 801088BC) has this width
 800754B0	f32	1	every access (lwc1 at 8010A438) has this width
-800754C0	f32	1	every access (lwc1 at 8010AE04) has this width
-800754C4	f32	1	every access (lwc1 at 8010AE10) has this width
-800754C8	f32	1	every access (lwc1 at 8010AEB4) has this width
-800754CC	f32	1	every access (lwc1 at 8010AEFC) has this width
-800754D0	f32	1	every access (lwc1 at 8010B094) has this width
-800754D4	f32	1	every access (lwc1 at 8010B1E8) has this width
-800754D8	f32	1	every access (lwc1 at 8010B1F4) has this width
-800754DC	f32	1	every access (lwc1 at 8010B2A8) has this width
-800754E0	f32	1	every access (lwc1 at 8010B404) has this width
-800754E4	f32	1	every access (lwc1 at 8010B470) has this width
-800754E8	f32	1	every access (lwc1 at 8010B52C) has this width
-800754EC	f32	1	every access (lwc1 at 8010B5B0) has this width
-800754F0	f32	1	every access (lwc1 at 8010B5BC) has this width
-800754F4	f32	1	every access (lwc1 at 8010B654) has this width
-800754F8	f32	1	every access (lwc1 at 8010B6E4) has this width
-800754FC	f32	1	every access (lwc1 at 8010B6F0) has this width
-80075510	f32	1	every access (lwc1 at 8010BE20) has this width
-80075518	f32	1	every access (lwc1 at 8010BE7C) has this width
-80075520	u32	17	code at 8010C01C takes its address and copies these 68 bytes
-80075564	f32	1	every access (lwc1 at 8010C080) has this width
-80075568	f64	1	every access (ldc1 at 8010C108) has this width
-80075570	f32	1	every access (lwc1 at 8010C114) has this width
-80075574	f32	1	every access (lwc1 at 8010C184) has this width
-80075578	f32	1	every access (lwc1 at 8010C228) has this width
-8007557C	f32	1	every access (lwc1 at 8010C234) has this width
-80075580	f32	1	every access (lwc1 at 8010C2E4) has this width
-80075584	f32	1	every access (lwc1 at 8010C308) has this width
-80075588	f32	1	every access (lwc1 at 8010C4D0) has this width
-8007558C	f32	1	every access (lwc1 at 8010C9FC) has this width
-80075590	f32	1	every access (lwc1 at 8010CE70) has this width
-80075594	f32	1	every access (lwc1 at 8010CF68) has this width
-80075598	f32	1	every access (lwc1 at 8010CF78) has this width
-8007559C	f32	1	every access (lwc1 at 8010D16C) has this width
-800755A0	f32	1	every access (lwc1 at 8010D3E0) has this width
-800755B0	f32	1	every access (lwc1 at 8010D718) has this width
 800755C0	f32	1	every access (lwc1 at 8010D89C) has this width
 800755C4	f32	1	every access (lwc1 at 8010D8A4) has this width
 800755D0	u32	17	code at 8010D9C4 takes its address and copies these 68 bytes
@@ -1541,10 +602,6 @@ vram	type	count	evidence
 80075A00	f64	1	every access (ldc1 at 80114998) has this width
 80075A30	f64	1	every access (ldc1 at 80119870) has this width
 80075A38	f64	1	every access (ldc1 at 80119980) has this width
-80075A40	p	97	code at 8011A394 takes its address, each word is a code address
-80075BC4	p	21	code at 8011A888 takes its address, each word is a code address
-80075C18	p	24	code at 8011ABD4 takes its address, each word is a code address
-80075C78	f32	1	every access (lwc1 at 8011B100) has this width
 80075C80	f32	1	every access (lwc1 at 8011B4B8) has this width
 80075C84	f32	1	every access (lwc1 at 8011B4BC) has this width
 80075C90	u16	64	code at 80111F64 takes its address, the six bit interrupt mask indexes it
@@ -1557,30 +614,8 @@ vram	type	count	evidence
 80075D40	f64	1	every access (ldc1 at 8011BF14) has this width
 80075D48	f64	1	every access (ldc1 at 8011BF20) has this width
 80075D50	f32	1	every access (lwc1 at 8011BFC4) has this width
-80075D60	f64	1	every access (ldc1 at 8011C3E4) has this width
-80075D68	p	9	code at 8011C43C takes its address, each word is a code address
-80075D90	f64	1	every access (ldc1 at 8011C6F4) has this width
-80075D98	f32	1	every access (lwc1 at 8011C710) has this width
-80075DA0	f64	1	every access (ldc1 at 8011DC1C) has this width
-80075DA8	f64	1	every access (ldc1 at 8011DE24) has this width
-80075DB0	p	6	code at 8011E7EC takes its address, each word is a code address
-80075DC8	f64	1	every access (ldc1 at 8011E8F4) has this width
-80075DD0	f64	1	every access (ldc1 at 8011EE88) has this width
-80075DD8	f64	1	every access (ldc1 at 8011EF24) has this width
-80075DE0	p	17	code at 8011F344 takes its address, each word is a code address
 80075E58	f64	1	every access (ldc1 at 80120640) has this width
 80075E60	f32	1	resamplerPull loads it with lwc1 at 8012065C
-80075E70	p	8	code at 80120E74 takes its address, each word is a code address
-80075E90	f64	1	every access (ldc1 at 80121030) has this width
-80075EA0	str	1	code at 80123050 takes its address, printable and terminated
-80075EA4	str	1	code at 80122E14 takes its address, printable and terminated
-80075EAC	u32	6	formatRun indexes it by the place in the 5 flag characters and their end (lw at 80122EC8)
-80075EC4	p	52	code at 801227A0 takes its address, each word is a code address
-80075FA0	f64	9	formatFloatConversion multiplies by entry i for bit i of the exponent (ldc1 at 80123BB0), 9 powers of ten
-80075FE8	str	1	code at 80123AD0 takes its address, printable and terminated
-80075FEC	str	1	code at 80123AD8 takes its address, printable and terminated
-80075FF0	str	1	code at 80123444 takes its address, printable and terminated
-80075FF8	f64	1	every access (ldc1 at 80123CB4) has this width
 80125550	s32	18	the loop at 800766C8 walks 8 byte end and type pairs, the last end is FFFFFFFF
 801255A0	f32	72	D_80126128 and D_80126140 point at these 12 records of 24 bytes, cameraRebuildViewMatrix reads 6 words of each
 801256C0	f32	6	cameraSetEyeOffset takes its address, cameraRebuildViewMatrix reads 6 words
@@ -1975,7 +1010,6 @@ vram	type	count	evidence
 80135680	str	1	menuHandleCodeEntryInput reads a letter from it, terminated
 8013568C	str	1	menuHandleCodeEntryInput reads a letter from it, terminated
 80135698	u8	140	passwordApplyProgress compares 14 codes of 10 letters
-80135724	p	15	code at 800DBEC4 takes its address, each word is an address
 80135760	u8	1	every access (lbu at 800998B4) has this width
 80135761	u8	1	every access (lbu at 80097A10) has this width
 80135762	u8	1	every access (lbu at 800983E4) has this width
@@ -2481,22 +1515,10 @@ vram	type	count	evidence
 80145D60	u8	1	every access (lbu at 801105F8) has this width
 80145D70	s32	1	every access (lw at 80110FE8) has this width
 80145D80	s32	1	every access (lw at 80111924) has this width
-80145DA0	s32	1	every access (lw at 8007ADA4) has this width
-80145DA4	s32	1	every access (lw at 8007ADAC) has this width
-80145DA8	s32	1	every access (lw at 80110494) has this width
-80145DAC	s32	1	every access (lw at 80111ABC) has this width
 80145DE0	s32	1	every access (lw at 80112ED0) has this width
 80145DF0	s32	1	every access (lw at 801188B0) has this width
 80145E00	s32	1	every access (sw at 8011BD68) has this width
 80145E10	s32	1	every access (lw at 8011B334) has this width
-80145E20	s32	26	filterDelayLineInit takes it as an effect preset of 2 words and 8 per section
-80145E88	s32	34	filterDelayLineInit takes it as an effect preset of 2 words and 8 per section
-80145F10	s32	10	filterDelayLineInit takes it as an effect preset of 2 words and 8 per section
-80145F38	s32	10	filterDelayLineInit takes it as an effect preset of 2 words and 8 per section
-80145F60	s32	10	filterDelayLineInit takes it as an effect preset of 2 words and 8 per section
-80145F88	s32	10	filterDelayLineInit takes it as an effect preset of 2 words and 8 per section
-80145FB0	s16	128	audio envelope code reads pan i from the start and 127 - i from the end
-801460B0	f64	8	audioVolumeRampRate indexes 8 doubles
 801460F0	s32	2	code at 80111518 takes its address, the thread queue tail of two words
 801460F8	p	1	code at 80111AE4 takes its address, each word is an address
 801460FC	p	1	code at 8011164C takes its address, each word is an address
@@ -2505,7 +1527,5 @@ vram	type	count	evidence
 80146110	s32	1	every access (lw at 8011BD08) has this width
 80146120	u32	24	__osViInit keeps two 48 byte OSViContext records here
 801461B0	OSViMode	45	include/sdk/device_state.h OSViMode D_801461B0, 45 modes of 80 bytes
-80146FC0	str	1	code at 80122E10 takes its address, printable and terminated
-80146FE4	str	1	code at 80122E18 takes its address, printable and terminated
 80147010	str	1	code at 8012409C takes its address, printable and terminated
 80147024	str	1	code at 80124094 takes its address, printable and terminated

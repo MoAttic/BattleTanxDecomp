@@ -8,13 +8,7 @@ Source: `src/game/sys_80076000/random_seed.c`
 
 ## Data
 
-### struct Record800F3A24A
-
-```c
-struct Record800F3A24A
-```
-
-No docblock yet.
+None.
 
 ## Functions
 
@@ -38,6 +32,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md)
+- Uses: [sys_80076000](../../../include/game/sys_80076000.md)
 - Used By: none
 - Related Blobs: none

@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](view_cone.md) | [Up](../../../Home.md) | [Next](warning_screen_overlay.md)
+[Prev](view_cone.md) | [Up](../../../Home.md) | [Next](warning_screen_draw.md)
 
 # view_quad_culling
 
@@ -15,7 +15,7 @@ None.
 ### sceneViewQuadIsCulled
 
 ```c
-s32 sceneViewQuadIsCulled(f32 (*points)[2], s32 count, SceneView *view);
+s32 sceneViewQuadIsCulled(f32 (*points)[2], s32 count, SceneCamera *view);
 ```
 
 No docblock yet.
@@ -23,7 +23,7 @@ No docblock yet.
 ### classifyViewSector
 
 ```c
-static inline s32 classifyViewSector(f32 x, f32 y, SceneView *c);
+static inline s32 classifyViewSector(f32 x, f32 y, SceneCamera *c);
 ```
 
 No docblock yet.
@@ -39,7 +39,7 @@ No docblock yet.
 ### pointIsOffLine
 
 ```c
-s32 pointIsOffLine(Unknown80094704 *a, Unknown80094704 *b, Unknown80094704 *point);
+s32 pointIsOffLine(PointZX *a, PointZX *b, PointZX *point);
 ```
 
 No docblock yet.

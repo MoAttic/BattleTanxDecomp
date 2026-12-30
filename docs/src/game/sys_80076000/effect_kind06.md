@@ -24,38 +24,6 @@ struct Kind06Effect
 
 The record of a destructible prop effect.
 
-### struct Kind06Striker
-
-```c
-struct Kind06Striker
-```
-
-The object that struck the prop.
-
-### struct Kind06Hit
-
-```c
-struct Kind06Hit
-```
-
-The hit event of a prop: a kind other than zero is refused.
-
-### struct Kind06Impact
-
-```c
-struct Kind06Impact
-```
-
-Where the hit landed and the direction it came from.
-
-### struct SceneMarker
-
-```c
-struct SceneMarker
-```
-
-No docblock yet.
-
 ## Functions
 
 ### effectModelPlaceObject
@@ -74,10 +42,23 @@ void effectModelDrawTilted(ModelEffect *effect);
 
 No docblock yet.
 
+### objectTurn
+
+```c
+static inline void objectTurn(SceneObject *object, Kind06Effect *effect);
+```
+
+Put a scene object where a falling effect lies, turned as the effect.
+
+Parameters:
+
+- `object`: the object
+- `effect`: the effect
+
 ### effectKind06Update
 
 ```c
-void effectKind06Update(QueryObject *arg0, s32 *arg1);
+void effectKind06Update(EffectHeader *header, s32 *state);
 ```
 
 No docblock yet.
@@ -97,7 +78,7 @@ Behavior:
 ### effectKind06EventHit
 
 ```c
-void effectKind06EventHit(Kind06Effect *effect, Kind06Hit *hit, Kind06Impact *impact, s32 *reply);
+void effectKind06EventHit(Kind06Effect *effect, EffectContact *hit, HitReport *impact, s32 *reply);
 ```
 
 Damage a destructible prop effect.
@@ -109,7 +90,7 @@ Behavior:
 ### effectReportValuesEFCA8
 
 ```c
-void effectReportValuesEFCA8(Unknown800EFCA8 *effect, s32 arg1, s32 arg2, Unknown800EFCA8Part1 *report);
+void effectReportValuesEFCA8(Kind06Effect *effect, s32 arg1, s32 arg2, PositionReport *report);
 ```
 
 No docblock yet.
@@ -117,7 +98,7 @@ No docblock yet.
 ### effectHitFaceSource
 
 ```c
-void effectHitFaceSource(Unknown800EFCD0 *effect, s32 arg1, Unknown800EFCD0Part3 *pos);
+void effectHitFaceSource(Kind06Effect *effect, s32 arg1, PointZX *pos);
 ```
 
 No docblock yet.
@@ -125,7 +106,7 @@ No docblock yet.
 ### effectHitFaceSourceAlt
 
 ```c
-void effectHitFaceSourceAlt(Unknown800EFCD0 *effect, s32 arg1, Unknown800EFCD0Part3 *pos);
+void effectHitFaceSourceAlt(Kind06Effect *effect, s32 arg1, PointZX *pos);
 ```
 
 No docblock yet.
@@ -133,15 +114,23 @@ No docblock yet.
 ### effectKind06Event
 
 ```c
-void effectKind06Event(SceneMarker *marker, s32 sender, u32 event, f32 *point, s32 *reply);
+void effectKind06Event(Kind06Effect *marker, s32 sender, u32 event, f32 *point, s32 *reply);
 ```
 
-No docblock yet.
+Answer an event sent to a sign: a hit, a question for its place, a push that lets it fall over, or a contact.
+
+Parameters:
+
+- `marker`: the sign
+- `sender`: the effect that sends the event
+- `event`: the event number
+- `point`: the place or the report of the event
+- `reply`: where the answer goes
 
 ---
 
 ## Related
 
-- Uses: [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_records](../../../include/shared/bt_records.md), [bt_span_1000_code_800824e4](../../../include/shared/bt_span_1000_code_800824e4.md), [code_8008f4ec](../../../include/span_1000/code_8008f4ec.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [sys_80076000](../../../include/game/sys_80076000.md), [bt_records](../../../include/shared/bt_records.md), [bt_span_1000_code_800824e4](../../../include/shared/bt_span_1000_code_800824e4.md), [bt_span_1000_code_8008f248](../../../include/shared/bt_span_1000_code_8008f248.md)
 - Used By: none
 - Related Blobs: none

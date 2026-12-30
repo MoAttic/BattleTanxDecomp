@@ -1,44 +1,12 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](effect_slot_lists.md) | [Up](../../../Home.md) | [Next](font_init_table.md)
+[Prev](effect_spawn_point.md) | [Up](../../../Home.md) | [Next](font_init_table.md)
 
 # effect_wall
 
 Source: `src/game/sys_80076000/effect_wall.c`
 
 ## Data
-
-### struct Record800F2044A
-
-```c
-struct Record800F2044A
-```
-
-No docblock yet.
-
-### struct WallHit
-
-```c
-struct WallHit
-```
-
-No docblock yet.
-
-### struct Record800F29F0A
-
-```c
-struct Record800F29F0A
-```
-
-No docblock yet.
-
-### struct BouncingEffect
-
-```c
-struct BouncingEffect
-```
-
-No docblock yet.
 
 ### struct FadeEffect
 
@@ -48,28 +16,12 @@ struct FadeEffect
 
 No docblock yet.
 
-### struct Record800F3344A
-
-```c
-struct Record800F3344A
-```
-
-No docblock yet.
-
-### struct Record800F3344B
-
-```c
-struct Record800F3344B
-```
-
-No docblock yet.
-
 ## Functions
 
 ### effectKind20Update
 
 ```c
-void effectKind20Update(EffectKind20 *arg0, s32 *arg1);
+void effectKind20Update(EffectKind17 *arg0, s32 *arg1);
 ```
 
 No docblock yet.
@@ -85,7 +37,7 @@ No docblock yet.
 ### callbackStateClear
 
 ```c
-void callbackStateClear(struct CallbackState *arg0);
+void callbackStateClear(struct EffectKind17 *arg0);
 ```
 
 No docblock yet.
@@ -101,7 +53,7 @@ No docblock yet.
 ### effectWallHandleHit
 
 ```c
-s32 effectWallHandleHit(EffectKind17 *wall, void *sender, WallHit *hit, void *output);
+s32 effectWallHandleHit(EffectKind17 *wall, void *sender, HitReport *hit, void *output);
 ```
 
 No docblock yet.
@@ -133,10 +85,14 @@ No docblock yet.
 ### effectKind18Draw
 
 ```c
-void effectKind18Draw(QueryObject *arg0);
+void effectKind18Draw(void *object);
 ```
 
-No docblock yet.
+Draw the flash on a shield where a shot hit it.
+
+Parameters:
+
+- `object`: the flash |
 
 ### effectSpawnKind0E
 
@@ -146,13 +102,31 @@ s32 effectSpawnKind0E(f32 *origin, u16 heading, u8 player, s32 owner);
 
 No docblock yet.
 
+### grenadeSlow
+
+```c
+static inline void grenadeSlow(EffectKind0E *effect, f32 drag);
+```
+
+Slow a rolling grenade by a part of its ground speed.
+
+Parameters:
+
+- `effect`: the effect
+- `drag`: the part of the speed to lose
+
 ### effectKind0EUpdate
 
 ```c
-void effectKind0EUpdate(BouncingEffect *effect, s32 *state);
+void effectKind0EUpdate(EffectKind0E *effect, s32 *state);
 ```
 
-No docblock yet.
+Move a rolling grenade one step: count down to the blast, fall, bounce off the ground and off walls, and lose speed.
+
+Parameters:
+
+- `effect`: the grenade
+- `state`: gets 2 when it blows up
 
 ### effectDrawRotatedModel
 
@@ -165,7 +139,7 @@ No docblock yet.
 ### effectSpawnKind19
 
 ```c
-void effectSpawnKind19(u8 red, u8 green, u8 blue, s32 value10, s32 value18);
+void effectSpawnKind19(u8 red, u8 green, u8 blue, s32 frameLimit, s32 player);
 ```
 
 No docblock yet.
@@ -189,15 +163,15 @@ No docblock yet.
 ### effectSpawnKind20
 
 ```c
-void effectSpawnKind20(s8 arg0, s8 arg1, s8 arg2, s8 arg3, u8 arg4, u8 arg5, s32 arg6, s32 arg7);
+void effectSpawnKind20(u8 fromRed, u8 fromGreen, u8 fromBlue, u8 toRed, u8 toGreen, u8 toBlue, s32 duration, s32 mode);
 ```
 
-No docblock yet.
+Fade the screen from one color to another.
 
 ### effectUpdateColorFade
 
 ```c
-void effectUpdateColorFade(Unknown800F30C8 *effect, s32 *state);
+void effectUpdateColorFade(EffectKind20 *effect, s32 *state);
 ```
 
 No docblock yet.
@@ -205,7 +179,7 @@ No docblock yet.
 ### videoInterpolateFadeColor
 
 ```c
-void videoInterpolateFadeColor(Unknown800F3234 *fade);
+void videoInterpolateFadeColor(EffectKind20 *fade);
 ```
 
 No docblock yet.
@@ -222,6 +196,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [abi](../../../include/PR/abi.md), [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_callback_state](../../../include/shared/bt_callback_state.md), [bt_records](../../../include/shared/bt_records.md), [bt_span_1000_code_8008b1f0](../../../include/shared/bt_span_1000_code_8008b1f0.md), [code_8008f4ec](../../../include/span_1000/code_8008f4ec.md), [code_800a6864](../../../include/span_1000/code_800a6864.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [abi](../../../include/PR/abi.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_records](../../../include/shared/bt_records.md), [bt_span_1000_code_8008b1f0](../../../include/shared/bt_span_1000_code_8008b1f0.md)
 - Used By: none
 - Related Blobs: none

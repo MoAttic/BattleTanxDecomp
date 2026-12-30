@@ -8,52 +8,22 @@ Source: `src/game/sys_80076000/save_screen.c`
 
 ## Data
 
-### struct Record800D0828A
-
-```c
-struct Record800D0828A
-```
-
-No docblock yet.
-
-### struct Record800D0828B
-
-```c
-struct Record800D0828B
-```
-
-No docblock yet.
-
-### struct Record800D0828C
-
-```c
-struct Record800D0828C
-```
-
-No docblock yet.
+None.
 
 ## Functions
 
-### menuHandleSettingsInput
+### probePak
 
 ```c
-s32 menuHandleSettingsInput(void);
+static inline void probePak(void);
 ```
 
-No docblock yet.
+Look for a Controller Pak and read its notes and its free space. D_80328160 tells how it went, 0 for well.
 
 ### screenLoadImage8
 
 ```c
-void screenLoadImage8(void);
-```
-
-No docblock yet.
-
-### pakDrawPanel
-
-```c
-static void pakDrawPanel(s32 index, s32 x, s32 y, s32 width, s32 height, f32 scale);
+inline void screenLoadImage8(void);
 ```
 
 No docblock yet.
@@ -69,7 +39,7 @@ No docblock yet.
 ### saveScreenRun
 
 ```c
-s32 saveScreenRun(void);
+u16 saveScreenRun(void);
 ```
 
 No docblock yet.
@@ -77,7 +47,7 @@ No docblock yet.
 ### savePakProbe
 
 ```c
-s32 savePakProbe(void);
+inline s32 savePakProbe(void);
 ```
 
 No docblock yet.
@@ -125,7 +95,7 @@ No docblock yet.
 ### gameStageRequestInit
 
 ```c
-s32 gameStageRequestInit(s8 arg0, s32 arg1, s32 arg2, s16 arg3, u8 arg4, s32 *arg5);
+s32 gameStageRequestInit(s8 arg0, s32 arg1, s32 arg2, s16 arg3, u8 arg4, SavedPreset *arg5);
 ```
 
 No docblock yet.
@@ -174,6 +144,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [mapped_data](../../../include/game/mapped_data.md), [saved_settings](../../../include/game/saved_settings.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_span_1000_code_8007963c](../../../include/shared/bt_span_1000_code_8007963c.md), [bt_span_1000_code_8007a470](../../../include/shared/bt_span_1000_code_8007a470.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [saved_settings](../../../include/game/saved_settings.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_span_1000_code_8007a470](../../../include/shared/bt_span_1000_code_8007a470.md)
 - Used By: none
 - Related Blobs: none

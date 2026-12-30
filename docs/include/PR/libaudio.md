@@ -433,5 +433,5 @@ None.
 ## Related
 
 - Uses: none
-- Used By: none
+- Used By: [sys_8011c210](../game/sys_8011c210.md)
 - Related Blobs: none

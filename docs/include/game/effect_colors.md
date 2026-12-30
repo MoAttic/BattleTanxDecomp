@@ -24,6 +24,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [mapped_data](mapped_data.md), [offset_effect](offset_effect.md)
-- Used By: [effect_profile40](../../src/game/sys_80076000/effect_profile40.md), [effect_profile41](../../src/game/sys_80076000/effect_profile41.md)
+- Uses: [offset_effect](offset_effect.md)
+- Used By: [effect_profile41](../../src/game/sys_80076000/effect_profile41.md)
 - Related Blobs: none

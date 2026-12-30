@@ -8,13 +8,7 @@ Source: `src/game/sys_80076000/effect_kind1d_marker.c`
 
 ## Data
 
-### struct Record8010D850A
-
-```c
-struct Record8010D850A
-```
-
-No docblock yet.
+None.
 
 ## Functions
 
@@ -53,7 +47,7 @@ No docblock yet.
 ### effectSpawnKind1DMarker
 
 ```c
-s32 effectSpawnKind1DMarker(Unknown80090A0CPart1 *pos, s32 tag);
+s32 effectSpawnKind1DMarker(PointZX *pos, s32 tag);
 ```
 
 No docblock yet.
@@ -69,7 +63,7 @@ No docblock yet.
 ### effectKind1DHandler
 
 ```c
-inline void effectKind1DHandler(EffectKind1D *arg0, HandlerSender *arg1, s32 arg2, EffectMessage *arg3);
+inline void effectKind1DHandler(EffectKind1D *arg0, EffectKind00 *arg1, s32 arg2, EffectMessage *arg3);
 ```
 
 No docblock yet.
@@ -77,7 +71,7 @@ No docblock yet.
 ### effectReportDeadline
 
 ```c
-inline void effectReportDeadline(Unknown8010DD78 *effect, void *unused1, void *unused2, Unknown8010DD78Part1 *report);
+inline void effectReportDeadline(EffectKind1D *effect, void *unused1, void *unused2, PositionReport *report);
 ```
 
 No docblock yet.
@@ -101,7 +95,7 @@ No docblock yet.
 ### effectKind1DHandleEvent
 
 ```c
-void effectKind1DHandleEvent(EffectKind1D *effect, HandlerSender *sender, u32 action, void *unused, EffectMessage *result);
+void effectKind1DHandleEvent(EffectKind1D *effect, EffectKind00 *sender, u32 action, void *unused, EffectMessage *result);
 ```
 
 No docblock yet.
@@ -109,7 +103,7 @@ No docblock yet.
 ### effectSpawnKind1E
 
 ```c
-void effectSpawnKind1E(Unknown80094704 *a, Unknown80094704 *b, Unknown80094704 *c, s32 param, u16 value30, u8 value32);
+void effectSpawnKind1E(PointZX *a, PointZX *b, PointZX *c, s32 param, u16 angle, u8 useEntity);
 ```
 
 No docblock yet.
@@ -118,6 +112,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_player](../../../include/shared/bt_player.md), [bt_records](../../../include/shared/bt_records.md), [bt_span_1000_code_8008b1f0](../../../include/shared/bt_span_1000_code_8008b1f0.md), [bt_span_1000_code_8008f248](../../../include/shared/bt_span_1000_code_8008f248.md), [bt_unit](../../../include/shared/bt_unit.md), [code_8008f4ec](../../../include/span_1000/code_8008f4ec.md)
+- Uses: [sys_80076000](../../../include/game/sys_80076000.md), [bt_player](../../../include/shared/bt_player.md), [bt_records](../../../include/shared/bt_records.md), [bt_span_1000_code_8008b1f0](../../../include/shared/bt_span_1000_code_8008b1f0.md), [bt_span_1000_code_8008f248](../../../include/shared/bt_span_1000_code_8008f248.md), [bt_unit](../../../include/shared/bt_unit.md)
 - Used By: none
 - Related Blobs: none

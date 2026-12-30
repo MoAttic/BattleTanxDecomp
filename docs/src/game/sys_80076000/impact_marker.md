@@ -8,40 +8,43 @@ Source: `src/game/sys_80076000/impact_marker.c`
 
 ## Data
 
-### struct ImpactMarker
-
-```c
-struct ImpactMarker
-```
-
-No docblock yet.
-
-### struct ImpactPoint
-
-```c
-struct ImpactPoint
-```
-
-No docblock yet.
+None.
 
 ## Functions
+
+### impactMarkerFace
+
+```c
+static inline void impactMarkerFace(EffectKind12 *marker, f32 *point);
+```
+
+Turn the marker away from a point, unless it stands on it.
+
+Parameters:
+
+- `marker`: the marker
+- `point`: the ground point
 
 ### impactMarkerHandleEvent
 
 ```c
-void impactMarkerHandleEvent(ImpactMarker *marker, s32 *sender, u32 event, f32 *point, s32 *reply);
+void impactMarkerHandleEvent(EffectKind12 *marker, s32 *sender, u32 event, f32 *point, s32 *reply);
 ```
 
-Handle an event sent to an impact marker.
+Answer an event for a breakable map object: a hit, a position query, a blast or a crash.
 
-Behavior:
+Parameters:
 
-- Answer the event kind for the sender kind. A type 34 hit is ignored when the marker has flag 4 and the point is not shielded. Other cases measure the distance and angle from the marker to the point.
+- `marker`: the object
+- `sender`: the effect that sends the event
+- `event`: the event number
+- `point`: the hit or the ground point of the event
+- `reply`: where the answer goes |
 
 ---
 
 ## Related
 
-- Uses: [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [code_8008f4ec](../../../include/span_1000/code_8008f4ec.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [sys_80076000](../../../include/game/sys_80076000.md)
 - Used By: none
 - Related Blobs: none

@@ -31,7 +31,7 @@ No docblock yet.
 ### unitHeadingFromVelocity
 
 ```c
-u16 unitHeadingFromVelocity(Unknown8009FC0C *unit);
+u16 unitHeadingFromVelocity(CombatUnit *unit);
 ```
 
 No docblock yet.
@@ -39,7 +39,7 @@ No docblock yet.
 ### vectorHeadingFromXZ
 
 ```c
-u16 vectorHeadingFromXZ(Unknown8009FCD0 *vec);
+u16 vectorHeadingFromXZ(Kinematics *vec);
 ```
 
 No docblock yet.
@@ -55,15 +55,24 @@ No docblock yet.
 ### unitUpdateSpatialBox
 
 ```c
-s32 unitUpdateSpatialBox(Unknown800A75EC *entity, s32 a, s32 b, u16 angle);
+s32 unitUpdateSpatialBox(CombatUnit *unit, f32 x, f32 z, u16 heading);
 ```
 
-No docblock yet.
+Place a unit at a start point when nothing else stands there.
+
+Parameters:
+
+- `unit`: the combat unit
+- `x`: the ground x
+- `z`: the ground z
+- `heading`: the heading
+
+Returns: 1, or -1 when the place is taken
 
 ### entityFindReachablePoint
 
 ```c
-s32 entityFindReachablePoint(Unknown800A75EC *entity);
+s32 entityFindReachablePoint(CombatUnit *entity);
 ```
 
 No docblock yet.
@@ -74,7 +83,13 @@ No docblock yet.
 s32 unitQueryNearbyByKind(CombatUnit *unit);
 ```
 
-No docblock yet.
+Whether the ground under a unit is free: the box of its kind holds nothing but the unit itself.
+
+Parameters:
+
+- `unit`: the combat unit
+
+Returns: 1 when it is free
 
 ### markerSlotsClear
 
@@ -96,6 +111,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [vehicle_data](../../../include/game/vehicle_data.md), [bt_player](../../../include/shared/bt_player.md), [bt_records](../../../include/shared/bt_records.md), [bt_span_1000_code_8007a470](../../../include/shared/bt_span_1000_code_8007a470.md), [bt_unit](../../../include/shared/bt_unit.md), [code_8008f4ec](../../../include/span_1000/code_8008f4ec.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [sys_80076000](../../../include/game/sys_80076000.md), [bt_player](../../../include/shared/bt_player.md), [bt_records](../../../include/shared/bt_records.md), [bt_span_1000_code_8007a470](../../../include/shared/bt_span_1000_code_8007a470.md), [bt_unit](../../../include/shared/bt_unit.md)
 - Used By: none
 - Related Blobs: none

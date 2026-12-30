@@ -23,7 +23,7 @@ No docblock yet.
 ### digitScreenDraw
 
 ```c
-s32 digitScreenDraw(s32 unused);
+s32 digitScreenDraw(f32 unused);
 ```
 
 No docblock yet.
@@ -34,7 +34,9 @@ No docblock yet.
 s32 digitScreenRun(void);
 ```
 
-No docblock yet.
+Run the unit selection until it is left, then keep the chosen counts.
+
+Returns: TODO
 
 ### menuHandleDigitInput
 
@@ -52,114 +54,10 @@ void menuLoadBundleForDigit(void);
 
 No docblock yet.
 
-### screenLoad03Assets
-
-```c
-void screenLoad03Assets(void);
-```
-
-No docblock yet.
-
-### screenDraw03Menu
-
-```c
-void screenDraw03Menu(f32 arg0);
-```
-
-No docblock yet.
-
-### drawFrame
-
-```c
-static inline void drawFrame(f32 *value);
-```
-
-No docblock yet.
-
-### menuRunSelectionScreen
-
-```c
-s32 menuRunSelectionScreen(void);
-```
-
-No docblock yet.
-
-### menuSelectionHandleInput
-
-```c
-u8 menuSelectionHandleInput(void);
-```
-
-No docblock yet.
-
-### loadMenuAssetOnce
-
-```c
-void loadMenuAssetOnce(s32 index);
-```
-
-No docblock yet.
-
-### screenLoadImage2
-
-```c
-void screenLoadImage2(void);
-```
-
-No docblock yet.
-
-### optionsScreenDraw
-
-```c
-void optionsScreenDraw(s32 unused);
-```
-
-No docblock yet.
-
-### optionsScreenRun
-
-```c
-s32 optionsScreenRun(void);
-```
-
-No docblock yet.
-
-### menuHandleOptionsInput
-
-```c
-s32 menuHandleOptionsInput(void);
-```
-
-No docblock yet.
-
-### screenLoadImage3
-
-```c
-void screenLoadImage3(void);
-```
-
-No docblock yet.
-
-### settingsScreenDraw
-
-```c
-s32 settingsScreenDraw(s32 unused);
-```
-
-No docblock yet.
-
-### settingsScreenRun
-
-```c
-s32 settingsScreenRun(void);
-```
-
-No docblock yet.
-
 ---
 
 ## Related
 
-- Uses: [mapped_data](../../../include/game/mapped_data.md), [saved_settings](../../../include/game/saved_settings.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_span_1000_code_8007a470](../../../include/shared/bt_span_1000_code_8007a470.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [rom_span](../../../include/game/rom_span.md), [saved_settings](../../../include/game/saved_settings.md), [sys_80076000](../../../include/game/sys_80076000.md)
 - Used By: none
 - Related Blobs: none

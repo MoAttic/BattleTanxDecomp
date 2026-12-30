@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](mesh_edges.md) | [Up](../../../Home.md) | [Next](mesh_midpoint.md)
+[Prev](mesh_edges.md) | [Up](../../../Home.md) | [Next](model_vertex_blend.md)
 
 # mesh_load_level
 
@@ -23,7 +23,7 @@ No docblock yet.
 ### stateCompleteResult
 
 ```c
-void stateCompleteResult(struct Func800DD970State *state, s32 *result);
+void stateCompleteResult(struct EffectKind0A *state, s32 *result);
 ```
 
 No docblock yet.
@@ -36,13 +36,31 @@ void noopStub800DDA00(void);
 
 No docblock yet.
 
+### meshRelocate
+
+```c
+static inline void meshRelocate(u32 size);
+```
+
+Turn the offsets of a loaded navigation mesh into pointers and set where its memory ends.
+
+Parameters:
+
+- `size`: the size of the memory the mesh stands in
+
 ### meshLoadForLevel
 
 ```c
 void meshLoadForLevel(u32 size, NavigationMesh *mesh, s32 index);
 ```
 
-No docblock yet.
+Load and unpack the navigation mesh of a level into the given memory. A level without one clears the mesh.
+
+Parameters:
+
+- `size`: the size of the memory in bytes
+- `mesh`: the memory the mesh is loaded to
+- `index`: the level
 
 ### counterNextId
 
@@ -72,6 +90,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [sys_80076000](../../../include/game/sys_80076000.md), [bt_navigation_mesh](../../../include/shared/bt_navigation_mesh.md), [bt_rom_assets](../../../include/shared/bt_rom_assets.md), [bt_span_1000_code_8008b1f0](../../../include/shared/bt_span_1000_code_8008b1f0.md), [bt_span_1000_code_800dad5c](../../../include/shared/bt_span_1000_code_800dad5c.md), [code_8008f4ec](../../../include/span_1000/code_8008f4ec.md), [code_800d455c](../../../include/span_1000/code_800d455c.md), [code_800e0b00](../../../include/span_1000/code_800e0b00.md)
+- Uses: [sys_80076000](../../../include/game/sys_80076000.md), [bt_navigation_mesh](../../../include/shared/bt_navigation_mesh.md), [bt_rom_assets](../../../include/shared/bt_rom_assets.md), [bt_span_1000_code_8008b1f0](../../../include/shared/bt_span_1000_code_8008b1f0.md), [bt_span_1000_code_80091a60](../../../include/shared/bt_span_1000_code_80091a60.md), [bt_span_1000_code_800dad5c](../../../include/shared/bt_span_1000_code_800dad5c.md)
 - Used By: none
 - Related Blobs: none

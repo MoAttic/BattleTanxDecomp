@@ -33,101 +33,84 @@
   - [sptask](include/PR/sptask.md): 2 types, 0 functions
   - [ultralog](include/PR/ultralog.md): 3 types, 0 functions
 - game
-  - [ai_commands](include/game/ai_commands.md): 6 types, 0 functions
-  - [billboard](include/game/billboard.md): 2 types, 0 functions
-  - [data_records](include/game/data_records.md): 12 types, 0 functions
+  - [ai_commands](include/game/ai_commands.md): 2 types, 0 functions
+  - [billboard](include/game/billboard.md): 3 types, 0 functions
+  - [data_records](include/game/data_records.md): 14 types, 0 functions
   - [depth_samples](include/game/depth_samples.md): 1 type, 0 functions
   - [effect_colors](include/game/effect_colors.md): 0 types, 1 function
-  - [frame_lists](include/game/frame_lists.md): 2 types, 0 functions
+  - [frame_lists](include/game/frame_lists.md): 4 types, 0 functions
   - [frame_state](include/game/frame_state.md): 0 types, 1 function
   - [horizontal_length](include/game/horizontal_length.md): 0 types, 1 function
-  - [mapped_data](include/game/mapped_data.md): 1 type, 0 functions
   - [offset_effect](include/game/offset_effect.md): 2 types, 0 functions
+  - [rom_span](include/game/rom_span.md): 0 types, 1 function
   - [saved_settings](include/game/saved_settings.md): 2 types, 0 functions
+  - [screenshot_data](include/game/screenshot_data.md): 1 type, 0 functions
   - [sys_80076000](include/game/sys_80076000.md): 3 types, 2 functions
-  - [sys_8011c210](include/game/sys_8011c210.md): 8 types, 0 functions
-  - [vehicle_data](include/game/vehicle_data.md): 1 type, 0 functions
+  - [sys_8011c210](include/game/sys_8011c210.md): 1 type, 0 functions
   - [view_input](include/game/view_input.md): 1 type, 0 functions
 - shared
   - [bt_ai_team](include/shared/bt_ai_team.md): 4 types, 0 functions
-  - [bt_callback_control](include/shared/bt_callback_control.md): 1 type, 0 functions
   - [bt_callback_queue](include/shared/bt_callback_queue.md): 2 types, 0 functions
-  - [bt_callback_state](include/shared/bt_callback_state.md): 3 types, 0 functions
-  - [bt_camera](include/shared/bt_camera.md): 2 types, 0 functions
+  - [bt_camera](include/shared/bt_camera.md): 3 types, 0 functions
   - [bt_common_types_d507c48987bb](include/shared/bt_common_types_d507c48987bb.md): 3 types, 0 functions
-  - [bt_gfx](include/shared/bt_gfx.md): 8 types, 0 functions
-  - [bt_navigation_mesh](include/shared/bt_navigation_mesh.md): 2 types, 0 functions
+  - [bt_gfx](include/shared/bt_gfx.md): 9 types, 0 functions
+  - [bt_navigation_mesh](include/shared/bt_navigation_mesh.md): 3 types, 0 functions
   - [bt_path_search](include/shared/bt_path_search.md): 2 types, 0 functions
-  - [bt_player](include/shared/bt_player.md): 2 types, 0 functions
-  - [bt_records](include/shared/bt_records.md): 169 types, 0 functions
-  - [bt_rom_assets](include/shared/bt_rom_assets.md): 3 types, 0 functions
-  - [bt_span_1000_code_80077930](include/shared/bt_span_1000_code_80077930.md): 1 type, 0 functions
+  - [bt_player](include/shared/bt_player.md): 3 types, 0 functions
+  - [bt_records](include/shared/bt_records.md): 4 types, 0 functions
+  - [bt_rom_assets](include/shared/bt_rom_assets.md): 1 type, 0 functions
   - [bt_span_1000_code_80078e30](include/shared/bt_span_1000_code_80078e30.md): 2 types, 0 functions
-  - [bt_span_1000_code_8007963c](include/shared/bt_span_1000_code_8007963c.md): 1 type, 0 functions
   - [bt_span_1000_code_8007a470](include/shared/bt_span_1000_code_8007a470.md): 5 types, 0 functions
   - [bt_span_1000_code_8007c700](include/shared/bt_span_1000_code_8007c700.md): 1 type, 0 functions
-  - [bt_span_1000_code_800824e4](include/shared/bt_span_1000_code_800824e4.md): 6 types, 0 functions
-  - [bt_span_1000_code_8008b1f0](include/shared/bt_span_1000_code_8008b1f0.md): 42 types, 0 functions
-  - [bt_span_1000_code_8008f248](include/shared/bt_span_1000_code_8008f248.md): 3 types, 0 functions
+  - [bt_span_1000_code_800824e4](include/shared/bt_span_1000_code_800824e4.md): 19 types, 0 functions
+  - [bt_span_1000_code_8008b1f0](include/shared/bt_span_1000_code_8008b1f0.md): 57 types, 0 functions
+  - [bt_span_1000_code_8008f248](include/shared/bt_span_1000_code_8008f248.md): 1 type, 0 functions
   - [bt_span_1000_code_80091a60](include/shared/bt_span_1000_code_80091a60.md): 8 types, 0 functions
-  - [bt_span_1000_code_80094704](include/shared/bt_span_1000_code_80094704.md): 2 types, 0 functions
-  - [bt_span_1000_code_800a5050](include/shared/bt_span_1000_code_800a5050.md): 1 type, 0 functions
+  - [bt_span_1000_code_80094704](include/shared/bt_span_1000_code_80094704.md): 3 types, 0 functions
   - [bt_span_1000_code_800a9fc4](include/shared/bt_span_1000_code_800a9fc4.md): 1 type, 0 functions
   - [bt_span_1000_code_800d1ad0](include/shared/bt_span_1000_code_800d1ad0.md): 2 types, 0 functions
   - [bt_span_1000_code_800dad5c](include/shared/bt_span_1000_code_800dad5c.md): 1 type, 0 functions
-  - [bt_span_1000_code_800e21e4](include/shared/bt_span_1000_code_800e21e4.md): 2 types, 0 functions
+  - [bt_span_1000_code_800e21e4](include/shared/bt_span_1000_code_800e21e4.md): 1 type, 0 functions
   - [bt_span_1000_code_800e5328](include/shared/bt_span_1000_code_800e5328.md): 1 type, 0 functions
   - [bt_span_1000_code_800ec380](include/shared/bt_span_1000_code_800ec380.md): 2 types, 0 functions
-  - [bt_span_1000_code_8011e3f0](include/shared/bt_span_1000_code_8011e3f0.md): 1 type, 0 functions
-  - [bt_unit](include/shared/bt_unit.md): 1 type, 0 functions
+  - [bt_unit](include/shared/bt_unit.md): 8 types, 0 functions
 - span_1000
-  - [code_80077930](include/span_1000/code_80077930.md): 1 type, 0 functions
-  - [code_8007a470](include/span_1000/code_8007a470.md): 1 type, 0 functions
-  - [code_8008f4ec](include/span_1000/code_8008f4ec.md): 2 types, 0 functions
   - [code_80094704](include/span_1000/code_80094704.md): 1 type, 0 functions
-  - [code_80097038](include/span_1000/code_80097038.md): 2 types, 0 functions
-  - [code_800a27d0](include/span_1000/code_800a27d0.md): 3 types, 0 functions
-  - [code_800a6864](include/span_1000/code_800a6864.md): 2 types, 0 functions
   - [code_800aa098](include/span_1000/code_800aa098.md): 1 type, 0 functions
-  - [code_800d455c](include/span_1000/code_800d455c.md): 1 type, 0 functions
   - [code_800dda08](include/span_1000/code_800dda08.md): 1 type, 0 functions
-  - [code_800e0b00](include/span_1000/code_800e0b00.md): 1 type, 0 functions
-  - [code_800e21e4](include/span_1000/code_800e21e4.md): 2 types, 0 functions
-  - [code_800e5328](include/span_1000/code_800e5328.md): 1 type, 0 functions
-  - [code_800e9538](include/span_1000/code_800e9538.md): 1 type, 0 functions
-  - [code_80107b44](include/span_1000/code_80107b44.md): 1 type, 0 functions
 
 ### src
 
 - game
   - sys_80076000
+    - [ai_action_queue](src/game/sys_80076000/ai_action_queue.md): 0 types, 13 functions
     - [ai_context_init](src/game/sys_80076000/ai_context_init.md): 0 types, 2 functions
     - [ai_health](src/game/sys_80076000/ai_health.md): 0 types, 1 function
     - [ai_max_health](src/game/sys_80076000/ai_max_health.md): 0 types, 1 function
     - [ai_objective](src/game/sys_80076000/ai_objective.md): 0 types, 18 functions
-    - [ai_op_context_routine](src/game/sys_80076000/ai_op_context_routine.md): 0 types, 6 functions
+    - [ai_op_context_routine](src/game/sys_80076000/ai_op_context_routine.md): 0 types, 7 functions
     - [ai_op_copy_value](src/game/sys_80076000/ai_op_copy_value.md): 0 types, 1 function
     - [ai_op_flag_player](src/game/sys_80076000/ai_op_flag_player.md): 0 types, 1 function
     - [ai_op_unit_routine](src/game/sys_80076000/ai_op_unit_routine.md): 0 types, 1 function
     - [ai_op_unit_status](src/game/sys_80076000/ai_op_unit_status.md): 0 types, 40 functions
-    - [ai_pairings](src/game/sys_80076000/ai_pairings.md): 5 types, 29 functions
+    - [ai_pairings](src/game/sys_80076000/ai_pairings.md): 0 types, 32 functions
     - [ai_param_push](src/game/sys_80076000/ai_param_push.md): 0 types, 8 functions
     - [ai_param_stack_reset](src/game/sys_80076000/ai_param_stack_reset.md): 0 types, 1 function
     - [ai_parameter_address](src/game/sys_80076000/ai_parameter_address.md): 0 types, 1 function
     - [ai_parameters](src/game/sys_80076000/ai_parameters.md): 0 types, 4 functions
-    - [ai_player_dispatch](src/game/sys_80076000/ai_player_dispatch.md): 0 types, 12 functions
-    - [ai_queue_run](src/game/sys_80076000/ai_queue_run.md): 1 type, 12 functions
+    - [ai_path_history](src/game/sys_80076000/ai_path_history.md): 0 types, 5 functions
+    - [ai_player_dispatch](src/game/sys_80076000/ai_player_dispatch.md): 0 types, 14 functions
+    - [ai_queue_run](src/game/sys_80076000/ai_queue_run.md): 1 type, 8 functions
     - [ai_rule_ops](src/game/sys_80076000/ai_rule_ops.md): 0 types, 113 functions
     - [ai_score_elapsed](src/game/sys_80076000/ai_score_elapsed.md): 0 types, 5 functions
-    - [ai_score_linked_player](src/game/sys_80076000/ai_score_linked_player.md): 8 types, 16 functions
-    - [ai_score_member_kind](src/game/sys_80076000/ai_score_member_kind.md): 0 types, 4 functions
+    - [ai_score_linked_player](src/game/sys_80076000/ai_score_linked_player.md): 0 types, 16 functions
     - [ai_score_objective_high](src/game/sys_80076000/ai_score_objective_high.md): 0 types, 3 functions
     - [ai_score_objective_low](src/game/sys_80076000/ai_score_objective_low.md): 0 types, 2 functions
     - [ai_score_unit_check](src/game/sys_80076000/ai_score_unit_check.md): 0 types, 2 functions
     - [ai_score_unit_kind](src/game/sys_80076000/ai_score_unit_kind.md): 0 types, 5 functions
     - [ai_score_visibility](src/game/sys_80076000/ai_score_visibility.md): 0 types, 16 functions
     - [ai_status](src/game/sys_80076000/ai_status.md): 0 types, 2 functions
-    - [angle_tables](src/game/sys_80076000/angle_tables.md): 0 types, 7 functions
+    - [angle_tables](src/game/sys_80076000/angle_tables.md): 0 types, 5 functions
     - [arith_decode](src/game/sys_80076000/arith_decode.md): 0 types, 28 functions
     - [audio_dma_reclaim](src/game/sys_80076000/audio_dma_reclaim.md): 0 types, 1 function
     - [audio_dma_state](src/game/sys_80076000/audio_dma_state.md): 0 types, 2 functions
@@ -142,65 +125,66 @@
     - [audio_thread_start](src/game/sys_80076000/audio_thread_start.md): 0 types, 2 functions
     - [best_keep_lowest](src/game/sys_80076000/best_keep_lowest.md): 0 types, 1 function
     - [block_clear](src/game/sys_80076000/block_clear.md): 0 types, 1 function
-    - [camera_effect_mode](src/game/sys_80076000/camera_effect_mode.md): 9 types, 20 functions
-    - [camera_view](src/game/sys_80076000/camera_view.md): 0 types, 16 functions
+    - [camera_effect_mode](src/game/sys_80076000/camera_effect_mode.md): 0 types, 44 functions
+    - [camera_view](src/game/sys_80076000/camera_view.md): 0 types, 17 functions
     - [cart_boot](src/game/sys_80076000/cart_boot.md): 0 types, 4 functions
     - [cart_commands](src/game/sys_80076000/cart_commands.md): 0 types, 11 functions
     - [cart_transfer](src/game/sys_80076000/cart_transfer.md): 0 types, 15 functions
-    - [controller_buttons_held](src/game/sys_80076000/controller_buttons_held.md): 0 types, 5 functions
+    - [code_entry_screen](src/game/sys_80076000/code_entry_screen.md): 0 types, 15 functions
+    - [controller_buttons_held](src/game/sys_80076000/controller_buttons_held.md): 0 types, 7 functions
     - [controller_preset](src/game/sys_80076000/controller_preset.md): 0 types, 2 functions
     - [controller_read_mirrored](src/game/sys_80076000/controller_read_mirrored.md): 0 types, 1 function
-    - [controller_setup_screen](src/game/sys_80076000/controller_setup_screen.md): 0 types, 18 functions
+    - [controller_setup_screen](src/game/sys_80076000/controller_setup_screen.md): 0 types, 51 functions
     - [controller_system](src/game/sys_80076000/controller_system.md): 0 types, 22 functions
-    - [countdown_timer](src/game/sys_80076000/countdown_timer.md): 0 types, 2 functions
-    - [credits_image_screen](src/game/sys_80076000/credits_image_screen.md): 0 types, 9 functions
-    - [credits_screen_state](src/game/sys_80076000/credits_screen_state.md): 0 types, 11 functions
+    - [credits_image_screen](src/game/sys_80076000/credits_image_screen.md): 0 types, 8 functions
+    - [credits_screen_draw](src/game/sys_80076000/credits_screen_draw.md): 0 types, 4 functions
+    - [credits_screen_state](src/game/sys_80076000/credits_screen_state.md): 0 types, 8 functions
     - [credits_scroll](src/game/sys_80076000/credits_scroll.md): 0 types, 2 functions
-    - [demo_camera_arith](src/game/sys_80076000/demo_camera_arith.md): 3 types, 5 functions
+    - [demo_camera_arith](src/game/sys_80076000/demo_camera_arith.md): 0 types, 7 functions
     - [depth_samples_clip_test](src/game/sys_80076000/depth_samples_clip_test.md): 0 types, 3 functions
-    - [depth_samples_rect](src/game/sys_80076000/depth_samples_rect.md): 0 types, 1 function
+    - [depth_samples_rect](src/game/sys_80076000/depth_samples_rect.md): 0 types, 2 functions
     - [depth_samples_span](src/game/sys_80076000/depth_samples_span.md): 0 types, 4 functions
-    - [digit_screen](src/game/sys_80076000/digit_screen.md): 0 types, 18 functions
+    - [digit_screen](src/game/sys_80076000/digit_screen.md): 0 types, 5 functions
     - [display_list_end](src/game/sys_80076000/display_list_end.md): 0 types, 1 function
-    - [drive_command](src/game/sys_80076000/drive_command.md): 0 types, 2 functions
-    - [effect_allocate](src/game/sys_80076000/effect_allocate.md): 0 types, 1 function
+    - [effect_allocate](src/game/sys_80076000/effect_allocate.md): 0 types, 3 functions
     - [effect_barrage](src/game/sys_80076000/effect_barrage.md): 0 types, 2 functions
-    - [effect_child_release](src/game/sys_80076000/effect_child_release.md): 1 type, 5 functions
+    - [effect_child_release](src/game/sys_80076000/effect_child_release.md): 0 types, 5 functions
     - [effect_contact](src/game/sys_80076000/effect_contact.md): 0 types, 1 function
     - [effect_debris_burst](src/game/sys_80076000/effect_debris_burst.md): 1 type, 16 functions
-    - [effect_falling_debris](src/game/sys_80076000/effect_falling_debris.md): 3 types, 3 functions
-    - [effect_gate_events](src/game/sys_80076000/effect_gate_events.md): 1 type, 18 functions
+    - [effect_falling_debris](src/game/sys_80076000/effect_falling_debris.md): 0 types, 3 functions
+    - [effect_gate_events](src/game/sys_80076000/effect_gate_events.md): 0 types, 18 functions
     - [effect_gate_kind21](src/game/sys_80076000/effect_gate_kind21.md): 0 types, 5 functions
     - [effect_grenade](src/game/sys_80076000/effect_grenade.md): 0 types, 2 functions
-    - [effect_kind06](src/game/sys_80076000/effect_kind06.md): 6 types, 9 functions
-    - [effect_kind10](src/game/sys_80076000/effect_kind10.md): 0 types, 14 functions
-    - [effect_kind1b_target](src/game/sys_80076000/effect_kind1b_target.md): 5 types, 13 functions
-    - [effect_kind1d_marker](src/game/sys_80076000/effect_kind1d_marker.md): 1 type, 12 functions
-    - [effect_kind2b_spawn](src/game/sys_80076000/effect_kind2b_spawn.md): 0 types, 1 function
-    - [effect_kind2d_lines](src/game/sys_80076000/effect_kind2d_lines.md): 1 type, 7 functions
-    - [effect_overlay_quad](src/game/sys_80076000/effect_overlay_quad.md): 0 types, 6 functions
+    - [effect_kind06](src/game/sys_80076000/effect_kind06.md): 2 types, 10 functions
+    - [effect_kind10](src/game/sys_80076000/effect_kind10.md): 0 types, 15 functions
+    - [effect_kind1b_target](src/game/sys_80076000/effect_kind1b_target.md): 0 types, 17 functions
+    - [effect_kind1d_marker](src/game/sys_80076000/effect_kind1d_marker.md): 0 types, 12 functions
+    - [effect_kind2b_spawn](src/game/sys_80076000/effect_kind2b_spawn.md): 0 types, 2 functions
+    - [effect_kind2d_lines](src/game/sys_80076000/effect_kind2d_lines.md): 0 types, 6 functions
+    - [effect_overlay_quad](src/game/sys_80076000/effect_overlay_quad.md): 0 types, 5 functions
     - [effect_profile39](src/game/sys_80076000/effect_profile39.md): 0 types, 2 functions
-    - [effect_profile40](src/game/sys_80076000/effect_profile40.md): 0 types, 4 functions
-    - [effect_profile41](src/game/sys_80076000/effect_profile41.md): 2 types, 6 functions
+    - [effect_profile41](src/game/sys_80076000/effect_profile41.md): 2 types, 10 functions
     - [effect_profile42](src/game/sys_80076000/effect_profile42.md): 0 types, 5 functions
     - [effect_profile_sprite](src/game/sys_80076000/effect_profile_sprite.md): 0 types, 1 function
-    - [effect_slot_lists](src/game/sys_80076000/effect_slot_lists.md): 3 types, 35 functions
-    - [effect_wall](src/game/sys_80076000/effect_wall.md): 7 types, 19 functions
+    - [effect_shots](src/game/sys_80076000/effect_shots.md): 0 types, 12 functions
+    - [effect_slot_lists](src/game/sys_80076000/effect_slot_lists.md): 0 types, 20 functions
+    - [effect_spawn_point](src/game/sys_80076000/effect_spawn_point.md): 1 type, 2 functions
+    - [effect_wall](src/game/sys_80076000/effect_wall.md): 1 type, 20 functions
     - [font_init_table](src/game/sys_80076000/font_init_table.md): 0 types, 1 function
     - [format_zero_padded](src/game/sys_80076000/format_zero_padded.md): 0 types, 2 functions
-    - [frame_alpha_dither](src/game/sys_80076000/frame_alpha_dither.md): 2 types, 4 functions
+    - [frame_alpha_dither](src/game/sys_80076000/frame_alpha_dither.md): 0 types, 4 functions
     - [frame_blend_color](src/game/sys_80076000/frame_blend_color.md): 0 types, 3 functions
     - [frame_commands](src/game/sys_80076000/frame_commands.md): 0 types, 1 function
     - [frame_env_color](src/game/sys_80076000/frame_env_color.md): 0 types, 2 functions
-    - [frame_limit](src/game/sys_80076000/frame_limit.md): 3 types, 1 function
+    - [frame_limit](src/game/sys_80076000/frame_limit.md): 0 types, 1 function
     - [frame_lists](src/game/sys_80076000/frame_lists.md): 0 types, 6 functions
-    - [frame_matrix_lists](src/game/sys_80076000/frame_matrix_lists.md): 3 types, 65 functions
+    - [frame_matrix_lists](src/game/sys_80076000/frame_matrix_lists.md): 0 types, 30 functions
     - [frame_prim_color](src/game/sys_80076000/frame_prim_color.md): 0 types, 1 function
-    - [frame_setup](src/game/sys_80076000/frame_setup.md): 4 types, 1 function
+    - [frame_setup](src/game/sys_80076000/frame_setup.md): 0 types, 1 function
     - [frame_submit](src/game/sys_80076000/frame_submit.md): 0 types, 1 function
     - [frame_system_init](src/game/sys_80076000/frame_system_init.md): 0 types, 1 function
-    - [frame_texture_load](src/game/sys_80076000/frame_texture_load.md): 3 types, 8 functions
-    - [frame_timing](src/game/sys_80076000/frame_timing.md): 5 types, 13 functions
+    - [frame_texture_load](src/game/sys_80076000/frame_texture_load.md): 0 types, 8 functions
+    - [frame_timing](src/game/sys_80076000/frame_timing.md): 0 types, 14 functions
     - [frame_triangles](src/game/sys_80076000/frame_triangles.md): 0 types, 3 functions
     - [frame_vertex_add](src/game/sys_80076000/frame_vertex_add.md): 0 types, 3 functions
     - [frame_vertex_array](src/game/sys_80076000/frame_vertex_array.md): 0 types, 1 function
@@ -212,87 +196,79 @@
     - [game_music_stop](src/game/sys_80076000/game_music_stop.md): 0 types, 2 functions
     - [game_state_machine](src/game/sys_80076000/game_state_machine.md): 0 types, 1 function
     - [game_state_resolve](src/game/sys_80076000/game_state_resolve.md): 0 types, 9 functions
-    - [game_timers_init](src/game/sys_80076000/game_timers_init.md): 0 types, 1 function
-    - [history_queue](src/game/sys_80076000/history_queue.md): 0 types, 6 functions
-    - [hud_level_results](src/game/sys_80076000/hud_level_results.md): 0 types, 10 functions
+    - [game_update](src/game/sys_80076000/game_update.md): 0 types, 18 functions
     - [image_screen_four](src/game/sys_80076000/image_screen_four.md): 0 types, 3 functions
     - [image_screen_one](src/game/sys_80076000/image_screen_one.md): 0 types, 4 functions
-    - [impact_marker](src/game/sys_80076000/impact_marker.md): 2 types, 1 function
-    - [index_screen](src/game/sys_80076000/index_screen.md): 1 type, 20 functions
-    - [intro_screen_draw](src/game/sys_80076000/intro_screen_draw.md): 0 types, 1 function
+    - [impact_marker](src/game/sys_80076000/impact_marker.md): 0 types, 2 functions
+    - [index_screen](src/game/sys_80076000/index_screen.md): 0 types, 4 functions
     - [intro_screen_overlay](src/game/sys_80076000/intro_screen_overlay.md): 0 types, 3 functions
-    - [intro_screen_run](src/game/sys_80076000/intro_screen_run.md): 0 types, 1 function
+    - [intro_screen_run](src/game/sys_80076000/intro_screen_run.md): 0 types, 23 functions
     - [key_lookup_store](src/game/sys_80076000/key_lookup_store.md): 0 types, 1 function
+    - [legal_screen_draw](src/game/sys_80076000/legal_screen_draw.md): 0 types, 1 function
     - [legal_screen_overlay](src/game/sys_80076000/legal_screen_overlay.md): 0 types, 3 functions
     - [legal_screen_run](src/game/sys_80076000/legal_screen_run.md): 0 types, 1 function
-    - [legal_screen_state](src/game/sys_80076000/legal_screen_state.md): 0 types, 10 functions
+    - [legal_screen_state](src/game/sys_80076000/legal_screen_state.md): 0 types, 9 functions
     - [level_asset_ranges](src/game/sys_80076000/level_asset_ranges.md): 0 types, 4 functions
     - [level_load_init](src/game/sys_80076000/level_load_init.md): 0 types, 3 functions
     - [list_node_unlink](src/game/sys_80076000/list_node_unlink.md): 0 types, 2 functions
-    - [matrix_euler](src/game/sys_80076000/matrix_euler.md): 2 types, 5 functions
-    - [matrix_identity](src/game/sys_80076000/matrix_identity.md): 0 types, 1 function
-    - [matrix_rotate_axis](src/game/sys_80076000/matrix_rotate_axis.md): 0 types, 4 functions
-    - [matrix_transform](src/game/sys_80076000/matrix_transform.md): 0 types, 13 functions
+    - [matrix_rotate_axis](src/game/sys_80076000/matrix_rotate_axis.md): 0 types, 23 functions
     - [member_getter](src/game/sys_80076000/member_getter.md): 0 types, 1 function
-    - [menu_labels](src/game/sys_80076000/menu_labels.md): 0 types, 17 functions
-    - [menu_scenes](src/game/sys_80076000/menu_scenes.md): 0 types, 24 functions
-    - [mesh_edges](src/game/sys_80076000/mesh_edges.md): 0 types, 8 functions
-    - [mesh_load_level](src/game/sys_80076000/mesh_load_level.md): 0 types, 7 functions
-    - [mesh_midpoint](src/game/sys_80076000/mesh_midpoint.md): 0 types, 1 function
-    - [model_vertex_blend](src/game/sys_80076000/model_vertex_blend.md): 6 types, 28 functions
-    - [music_screen_select](src/game/sys_80076000/music_screen_select.md): 1 type, 2 functions
+    - [mesh_edges](src/game/sys_80076000/mesh_edges.md): 1 type, 22 functions
+    - [mesh_load_level](src/game/sys_80076000/mesh_load_level.md): 0 types, 8 functions
+    - [model_vertex_blend](src/game/sys_80076000/model_vertex_blend.md): 0 types, 34 functions
+    - [music_screen_select](src/game/sys_80076000/music_screen_select.md): 0 types, 2 functions
     - [music_start](src/game/sys_80076000/music_start.md): 0 types, 2 functions
     - [music_stop](src/game/sys_80076000/music_stop.md): 0 types, 1 function
     - [object_link](src/game/sys_80076000/object_link.md): 0 types, 1 function
-    - [path_history](src/game/sys_80076000/path_history.md): 0 types, 13 functions
-    - [path_tree](src/game/sys_80076000/path_tree.md): 4 types, 24 functions
-    - [pickup_effect](src/game/sys_80076000/pickup_effect.md): 1 type, 8 functions
-    - [player_camera](src/game/sys_80076000/player_camera.md): 0 types, 8 functions
+    - [options_screen](src/game/sys_80076000/options_screen.md): 0 types, 4 functions
+    - [path_tree](src/game/sys_80076000/path_tree.md): 1 type, 44 functions
+    - [pickup_effect](src/game/sys_80076000/pickup_effect.md): 0 types, 9 functions
     - [player_index_tables](src/game/sys_80076000/player_index_tables.md): 0 types, 1 function
     - [player_records](src/game/sys_80076000/player_records.md): 0 types, 5 functions
     - [random_float](src/game/sys_80076000/random_float.md): 0 types, 3 functions
-    - [random_seed](src/game/sys_80076000/random_seed.md): 1 type, 2 functions
-    - [save_screen](src/game/sys_80076000/save_screen.md): 3 types, 17 functions
+    - [random_seed](src/game/sys_80076000/random_seed.md): 0 types, 2 functions
+    - [save_screen](src/game/sys_80076000/save_screen.md): 0 types, 16 functions
     - [scene_clip_edge](src/game/sys_80076000/scene_clip_edge.md): 0 types, 1 function
-    - [scene_visibility](src/game/sys_80076000/scene_visibility.md): 3 types, 31 functions
+    - [scene_model_queue](src/game/sys_80076000/scene_model_queue.md): 0 types, 18 functions
+    - [scene_visibility](src/game/sys_80076000/scene_visibility.md): 0 types, 36 functions
     - [scheduler_loop](src/game/sys_80076000/scheduler_loop.md): 0 types, 11 functions
-    - [screen_transition](src/game/sys_80076000/screen_transition.md): 0 types, 6 functions
+    - [screen_transition](src/game/sys_80076000/screen_transition.md): 0 types, 7 functions
     - [segment_intersect](src/game/sys_80076000/segment_intersect.md): 0 types, 6 functions
     - [segment_intersect_point](src/game/sys_80076000/segment_intersect_point.md): 0 types, 2 functions
+    - [settings_screen](src/game/sys_80076000/settings_screen.md): 0 types, 5 functions
     - [settings_selection](src/game/sys_80076000/settings_selection.md): 0 types, 2 functions
-    - [shot_effect](src/game/sys_80076000/shot_effect.md): 0 types, 10 functions
+    - [shot_effect](src/game/sys_80076000/shot_effect.md): 0 types, 11 functions
     - [sound_player_select](src/game/sys_80076000/sound_player_select.md): 0 types, 2 functions
     - [sound_stop](src/game/sys_80076000/sound_stop.md): 0 types, 2 functions
     - [sound_volume](src/game/sys_80076000/sound_volume.md): 0 types, 2 functions
-    - [spatial_grid](src/game/sys_80076000/spatial_grid.md): 2 types, 31 functions
-    - [squad_routes](src/game/sys_80076000/squad_routes.md): 3 types, 11 functions
+    - [spatial_grid](src/game/sys_80076000/spatial_grid.md): 1 type, 35 functions
     - [string_length](src/game/sys_80076000/string_length.md): 0 types, 1 function
     - [table_lookup_clamped](src/game/sys_80076000/table_lookup_clamped.md): 0 types, 1 function
-    - [team_ref_counts](src/game/sys_80076000/team_ref_counts.md): 1 type, 25 functions
+    - [team_menu_screen](src/game/sys_80076000/team_menu_screen.md): 0 types, 7 functions
+    - [team_ref_counts](src/game/sys_80076000/team_ref_counts.md): 0 types, 26 functions
     - [text_draw_basic](src/game/sys_80076000/text_draw_basic.md): 0 types, 6 functions
-    - [text_draw_lines_centered](src/game/sys_80076000/text_draw_lines_centered.md): 0 types, 6 functions
+    - [text_draw_lines_centered](src/game/sys_80076000/text_draw_lines_centered.md): 1 type, 5 functions
     - [text_draw_lines_left](src/game/sys_80076000/text_draw_lines_left.md): 0 types, 1 function
     - [text_draw_numbers](src/game/sys_80076000/text_draw_numbers.md): 0 types, 5 functions
     - [text_table_select](src/game/sys_80076000/text_table_select.md): 0 types, 3 functions
     - [texture_table](src/game/sys_80076000/texture_table.md): 1 type, 3 functions
-    - [unit_ai_state](src/game/sys_80076000/unit_ai_state.md): 1 type, 15 functions
-    - [unit_damage_events](src/game/sys_80076000/unit_damage_events.md): 0 types, 14 functions
-    - [unit_drive_steering](src/game/sys_80076000/unit_drive_steering.md): 6 types, 23 functions
+    - [title_screen](src/game/sys_80076000/title_screen.md): 0 types, 3 functions
+    - [unit_ai_state](src/game/sys_80076000/unit_ai_state.md): 0 types, 16 functions
+    - [unit_damage_events](src/game/sys_80076000/unit_damage_events.md): 0 types, 19 functions
+    - [unit_drive_steering](src/game/sys_80076000/unit_drive_steering.md): 0 types, 26 functions
     - [unit_heading](src/game/sys_80076000/unit_heading.md): 0 types, 10 functions
-    - [unit_heading_errors](src/game/sys_80076000/unit_heading_errors.md): 0 types, 1 function
-    - [unit_motion_damage](src/game/sys_80076000/unit_motion_damage.md): 7 types, 18 functions
-    - [unit_nearest_search](src/game/sys_80076000/unit_nearest_search.md): 4 types, 20 functions
+    - [unit_heading_errors](src/game/sys_80076000/unit_heading_errors.md): 0 types, 14 functions
+    - [unit_motion_damage](src/game/sys_80076000/unit_motion_damage.md): 2 types, 32 functions
+    - [unit_nearest_search](src/game/sys_80076000/unit_nearest_search.md): 0 types, 3 functions
     - [unit_sound_stop](src/game/sys_80076000/unit_sound_stop.md): 0 types, 5 functions
-    - [value_setter](src/game/sys_80076000/value_setter.md): 0 types, 1 function
-    - [vec3_copy](src/game/sys_80076000/vec3_copy.md): 0 types, 1 function
-    - [vector_distance](src/game/sys_80076000/vector_distance.md): 1 type, 13 functions
-    - [vertex_color_scale](src/game/sys_80076000/vertex_color_scale.md): 6 types, 18 functions
+    - [vertex_color_scale](src/game/sys_80076000/vertex_color_scale.md): 0 types, 18 functions
     - [video_fade](src/game/sys_80076000/video_fade.md): 0 types, 2 functions
     - [video_features](src/game/sys_80076000/video_features.md): 0 types, 3 functions
     - [view_cone](src/game/sys_80076000/view_cone.md): 0 types, 4 functions
     - [view_quad_culling](src/game/sys_80076000/view_quad_culling.md): 0 types, 6 functions
+    - [warning_screen_draw](src/game/sys_80076000/warning_screen_draw.md): 0 types, 2 functions
     - [warning_screen_overlay](src/game/sys_80076000/warning_screen_overlay.md): 0 types, 3 functions
-    - [warning_screen_state](src/game/sys_80076000/warning_screen_state.md): 0 types, 7 functions
+    - [warning_screen_state](src/game/sys_80076000/warning_screen_state.md): 0 types, 5 functions
 
 ### Findings
 

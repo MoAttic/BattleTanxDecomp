@@ -39,7 +39,7 @@ No docblock yet.
 ### sceneViewSphereIsCulled
 
 ```c
-s32 sceneViewSphereIsCulled(f32 x, f32 y, f32 r, SceneView *c);
+s32 sceneViewSphereIsCulled(f32 x, f32 y, f32 r, SceneCamera *c);
 ```
 
 No docblock yet.

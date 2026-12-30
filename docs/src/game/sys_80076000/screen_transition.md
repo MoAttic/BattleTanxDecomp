@@ -20,13 +20,30 @@ void screenTransitionSetup(s32 previous, s32 next);
 
 No docblock yet.
 
+### screenSelectBuffer
+
+```c
+static inline void screenSelectBuffer(u32 index);
+```
+
+Make one of the five screen buffers the one that is drawn from.
+
+Parameters:
+
+- `index`: which buffer |
+
 ### screenTransitionRunFrame
 
 ```c
 void screenTransitionRunFrame(s32 previous, s32 next);
 ```
 
-No docblock yet.
+Slide from one screen to the next in steps of 8 pixels, and draw both.
+
+Parameters:
+
+- `previous`: the screen that leaves
+- `next`: the screen that comes |
 
 ### soundPlaySlot26
 
@@ -64,6 +81,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_span_1000_code_800a9fc4](../../../include/shared/bt_span_1000_code_800a9fc4.md), [code_800aa098](../../../include/span_1000/code_800aa098.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [sys_80076000](../../../include/game/sys_80076000.md), [bt_span_1000_code_800a9fc4](../../../include/shared/bt_span_1000_code_800a9fc4.md), [code_800aa098](../../../include/span_1000/code_800aa098.md)
 - Used By: none
 - Related Blobs: none

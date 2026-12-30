@@ -18,6 +18,38 @@ No docblock yet.
 
 ## Functions
 
+### aiScoreMemberKindC
+
+```c
+f32 aiScoreMemberKindC(AiScoreContext *context);
+```
+
+No docblock yet.
+
+### aiScoreObjectiveProximity
+
+```c
+f32 aiScoreObjectiveProximity(AiScoreContext *context);
+```
+
+No docblock yet.
+
+### aiScoreSamePlayState2
+
+```c
+f32 aiScoreSamePlayState2(AiScoreContext *context);
+```
+
+No docblock yet.
+
+### aiScoreSamePlayConstant
+
+```c
+f32 aiScoreSamePlayConstant(AiScoreContext *context);
+```
+
+No docblock yet.
+
 ### aiScoreNearOrigin
 
 ```c
@@ -26,98 +58,49 @@ f32 aiScoreNearOrigin(AiScoreContext *context);
 
 No docblock yet.
 
+### routineRunning
+
+```c
+static inline s32 routineRunning(CombatUnit *unit);
+```
+
+What a unit is doing.
+
+Parameters:
+
+- `unit`: the unit
+
+Returns: the routine it runs, 0 when it runs none
+
+### memberContextInit
+
+```c
+static inline void memberContextInit(AiUnitContext *context, u16 id);
+```
+
+Set up the AI context of a unit.
+
+Parameters:
+
+- `context`: the context to fill
+- `id`: the unit number
+
 ### aiScorePlayerOptions
 
 ```c
-void aiScorePlayerOptions(struct ResetState *context);
+void aiScorePlayerOptions(struct AiUnitContext *context);
 ```
 
-No docblock yet.
+Score what each unit of a computer player can do, and give it the best.
 
-### slotClear
+Parameters:
 
-```c
-void slotClear(int *slot);
-```
-
-No docblock yet.
-
-### callbackStackPush
-
-```c
-void callbackStackPush(Unknown800E26DCPart1 *stack, s32 play);
-```
-
-No docblock yet.
-
-### counterDecrement
-
-```c
-void counterDecrement(s32 *arg0);
-```
-
-No docblock yet.
-
-### aiQueueRunUntil
-
-```c
-void aiQueueRunUntil(AiUnitContext *arg0, u32 arg1);
-```
-
-No docblock yet.
-
-### aiChooseAction
-
-```c
-s32 aiChooseAction(AiUnitContext *context);
-```
-
-No docblock yet.
-
-### aiPushAction
-
-```c
-void aiPushAction(AiUnitContext *context);
-```
-
-No docblock yet.
-
-### aiRunQueuedActions
-
-```c
-void aiRunQueuedActions(void *data);
-```
-
-No docblock yet.
-
-### aiRunOpWithTargetMode2
-
-```c
-void aiRunOpWithTargetMode2(s32 arg0, void *arg1, u16 arg2, s32 arg3);
-```
-
-No docblock yet.
-
-### aiRunOpForPlayer
-
-```c
-void aiRunOpForPlayer(u16 arg0);
-```
-
-No docblock yet.
-
-### aiSelectRuleAction
-
-```c
-s32 aiSelectRuleAction(void *context, struct Rule *rules);
-```
-
-No docblock yet.
+- `context`: the AI context
 
 ---
 
 ## Related
 
-- Uses: [ai_commands](../../../include/game/ai_commands.md), [data_records](../../../include/game/data_records.md), [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_ai_team](../../../include/shared/bt_ai_team.md), [bt_callback_queue](../../../include/shared/bt_callback_queue.md), [bt_unit](../../../include/shared/bt_unit.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [ai_commands](../../../include/game/ai_commands.md), [data_records](../../../include/game/data_records.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_ai_team](../../../include/shared/bt_ai_team.md), [bt_unit](../../../include/shared/bt_unit.md)
 - Used By: none
 - Related Blobs: none

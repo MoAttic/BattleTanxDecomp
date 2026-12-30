@@ -27,10 +27,22 @@ Behavior:
 ### depthSamplesClipRectWrite
 
 ```c
-void depthSamplesClipRectWrite(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8);
+void depthSamplesClipRectWrite(s32 x0, s32 z0, s32 x1, s32 z1, s32 rows, s32 owner, s32 key, s32 range, s32 rangeSquared);
 ```
 
-No docblock yet.
+Write the depth samples of the rectangle sides that face a view, when the rectangle is near enough.
+
+Parameters:
+
+- `x0`: the lower x
+- `z0`: the lower z
+- `x1`: the upper x
+- `z1`: the upper z
+- `rows`: how many height rows
+- `owner`: what stands there
+- `key`: which view
+- `range`: the longest distance straight ahead
+- `rangeSquared`: the longest distance to a corner, squared |
 
 ### sceneCollectUniqueIds
 
@@ -46,7 +58,18 @@ No docblock yet.
 s32 depthSamplesTestSpan(s32 x0, s32 y0, s32 x1, s32 y1, s32 group, s32 view);
 ```
 
-No docblock yet.
+Whether a wall shows in a view: whether some part of it is nearer than what a row of depth samples holds. A narrow wall is tested in the middle only.
+
+Parameters:
+
+- `x0`: its first column
+- `y0`: the depth there
+- `x1`: its last column
+- `y1`: the depth there
+- `group`: the row of samples, from 1
+- `view`: the view
+
+Returns: 1 when it shows
 
 ---
 

@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](effect_profile40.md) | [Up](../../../Home.md) | [Next](effect_profile42.md)
+[Prev](effect_profile39.md) | [Up](../../../Home.md) | [Next](effect_profile42.md)
 
 # effect_profile41
 
@@ -26,6 +26,42 @@ No docblock yet.
 
 ## Functions
 
+### effectSpawnProfile40
+
+```c
+s32 effectSpawnProfile40(void *source, u32 indexX, u32 yz);
+```
+
+No docblock yet.
+
+### effectUpdateProfile40
+
+```c
+void effectUpdateProfile40(OffsetEffect *effect, s32 *result);
+```
+
+No docblock yet.
+
+### effectDrawProfile40
+
+```c
+void effectDrawProfile40(OffsetEffect *effect);
+```
+
+Draw a shock wave ring, colored by its age.
+
+Parameters:
+
+- `effect`: the ring |
+
+### values8033B630Clear
+
+```c
+void values8033B630Clear(void);
+```
+
+No docblock yet.
+
 ### effectSpawnProfile41Pulse
 
 ```c
@@ -48,7 +84,11 @@ No docblock yet.
 void effectDrawProfile41(PulseEffect *effect);
 ```
 
-No docblock yet.
+Draw a pulsing ring that turns around three axes.
+
+Parameters:
+
+- `effect`: the ring |
 
 ### effectCollisionHandlerA
 
@@ -78,6 +118,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [effect_colors](../../../include/game/effect_colors.md), [mapped_data](../../../include/game/mapped_data.md), [offset_effect](../../../include/game/offset_effect.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_span_1000_code_8008b1f0](../../../include/shared/bt_span_1000_code_8008b1f0.md), [code_8008f4ec](../../../include/span_1000/code_8008f4ec.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [effect_colors](../../../include/game/effect_colors.md), [offset_effect](../../../include/game/offset_effect.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_span_1000_code_8008b1f0](../../../include/shared/bt_span_1000_code_8008b1f0.md)
 - Used By: none
 - Related Blobs: none

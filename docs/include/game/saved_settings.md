@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](offset_effect.md) | [Up](../../Home.md) | [Next](sys_80076000.md)
+[Prev](rom_span.md) | [Up](../../Home.md) | [Next](screenshot_data.md)
 
 # saved_settings
 
@@ -33,5 +33,5 @@ None.
 ## Related
 
 - Uses: none
-- Used By: [digit_screen](../../src/game/sys_80076000/digit_screen.md), [save_screen](../../src/game/sys_80076000/save_screen.md)
+- Used By: [camera_effect_mode](../../src/game/sys_80076000/camera_effect_mode.md), [code_entry_screen](../../src/game/sys_80076000/code_entry_screen.md), [controller_setup_screen](../../src/game/sys_80076000/controller_setup_screen.md), [digit_screen](../../src/game/sys_80076000/digit_screen.md), [frame_timing](../../src/game/sys_80076000/frame_timing.md), [index_screen](../../src/game/sys_80076000/index_screen.md), [options_screen](../../src/game/sys_80076000/options_screen.md), [save_screen](../../src/game/sys_80076000/save_screen.md), [settings_screen](../../src/game/sys_80076000/settings_screen.md), [team_menu_screen](../../src/game/sys_80076000/team_menu_screen.md)
 - Related Blobs: none

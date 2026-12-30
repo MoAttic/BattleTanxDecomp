@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](credits_image_screen.md) | [Up](../../../Home.md) | [Next](credits_scroll.md)
+[Prev](credits_screen_draw.md) | [Up](../../../Home.md) | [Next](credits_scroll.md)
 
 # credits_screen_state
 
@@ -26,7 +26,7 @@ No docblock yet.
 void creditsScreenUpdateState(void);
 ```
 
-No docblock yet.
+Load the picture of the credits page that comes next and set the times at which it fades in, moves and leaves.
 
 ### creditsScreenDrawState1
 
@@ -50,7 +50,7 @@ No docblock yet.
 void creditsScreenDrawState3(void);
 ```
 
-No docblock yet.
+Draw a credits page of three pictures that fade in one after another, with the text of the current one.
 
 ### creditsScreenDrawState4
 
@@ -58,7 +58,7 @@ No docblock yet.
 void creditsScreenDrawState4(void);
 ```
 
-No docblock yet.
+Draw a credits page where a second picture fades in over the first, with its text.
 
 ### creditsScreenDrawState6
 
@@ -66,7 +66,7 @@ No docblock yet.
 void creditsScreenDrawState6(void);
 ```
 
-No docblock yet.
+Draw a credits page of three pictures that fade in one after another, with the text of the current one.
 
 ### creditsScreenDrawState7
 
@@ -74,36 +74,12 @@ No docblock yet.
 void creditsScreenDrawState7(void);
 ```
 
-No docblock yet.
-
-### creditsScreenDrawFrame
-
-```c
-void creditsScreenDrawFrame(f32 arg0);
-```
-
-No docblock yet.
-
-### creditsScreenRun
-
-```c
-s32 creditsScreenRun(void);
-```
-
-No docblock yet.
-
-### menuReadConfirmButtons
-
-```c
-s32 menuReadConfirmButtons(void);
-```
-
-No docblock yet.
+Draw the frame of the credits screen in state 7.
 
 ---
 
 ## Related
 
-- Uses: [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [sys_80076000](../../../include/game/sys_80076000.md)
 - Used By: none
 - Related Blobs: none

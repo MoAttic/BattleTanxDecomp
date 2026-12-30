@@ -15,7 +15,7 @@ None.
 ### aiScoreUnitCheck2D40
 
 ```c
-f32 aiScoreUnitCheck2D40(struct ResetState *context);
+f32 aiScoreUnitCheck2D40(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -23,7 +23,7 @@ No docblock yet.
 ### aiScoreUnitCheck2D40Inverted
 
 ```c
-f32 aiScoreUnitCheck2D40Inverted(struct ResetState *context);
+f32 aiScoreUnitCheck2D40Inverted(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -32,6 +32,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [ai_commands](../../../include/game/ai_commands.md), [sys_80076000](../../../include/game/sys_80076000.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [ai_commands](../../../include/game/ai_commands.md), [sys_80076000](../../../include/game/sys_80076000.md)
 - Used By: none
 - Related Blobs: none

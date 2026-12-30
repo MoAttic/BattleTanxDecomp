@@ -15,7 +15,7 @@ None.
 ### aiOpSelectRuleStatusTicks
 
 ```c
-s32 aiOpSelectRuleStatusTicks(struct ResetState *context);
+s32 aiOpSelectRuleStatusTicks(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -23,7 +23,7 @@ No docblock yet.
 ### aiOpSetRailSpeed02
 
 ```c
-s32 aiOpSetRailSpeed02(Unknown800E26DCPart2 *context);
+s32 aiOpSetRailSpeed02(AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -55,7 +55,7 @@ No docblock yet.
 ### aiOpPushParam4
 
 ```c
-s32 aiOpPushParam4(struct ResetState *context);
+s32 aiOpPushParam4(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -63,7 +63,7 @@ No docblock yet.
 ### aiRuleRunContextRoutineA
 
 ```c
-s32 aiRuleRunContextRoutineA(struct ResetState *context);
+s32 aiRuleRunContextRoutineA(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -71,7 +71,7 @@ No docblock yet.
 ### aiSelectRule80135E64
 
 ```c
-void aiSelectRule80135E64(struct ResetState *arg0);
+void aiSelectRule80135E64(struct AiUnitContext *arg0);
 ```
 
 No docblock yet.
@@ -79,7 +79,7 @@ No docblock yet.
 ### aiSelectRule80135F84
 
 ```c
-void aiSelectRule80135F84(struct ResetState *arg0);
+void aiSelectRule80135F84(struct AiUnitContext *arg0);
 ```
 
 No docblock yet.
@@ -87,7 +87,7 @@ No docblock yet.
 ### aiRuleHealthThresholdWeights
 
 ```c
-s32 aiRuleHealthThresholdWeights(struct ResetState *context);
+s32 aiRuleHealthThresholdWeights(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -95,7 +95,7 @@ No docblock yet.
 ### aiRuleMaxHealthThreshold
 
 ```c
-s32 aiRuleMaxHealthThreshold(Unknown800E26DCPart2 *context);
+s32 aiRuleMaxHealthThreshold(AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -103,7 +103,7 @@ No docblock yet.
 ### aiRuleMaxHealthThresholdZero
 
 ```c
-s32 aiRuleMaxHealthThresholdZero(Unknown800E26DCPart2 *context);
+s32 aiRuleMaxHealthThresholdZero(AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -111,7 +111,7 @@ No docblock yet.
 ### aiRuleThresholdHealth05
 
 ```c
-s32 aiRuleThresholdHealth05(struct ResetState *context);
+s32 aiRuleThresholdHealth05(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -119,7 +119,7 @@ No docblock yet.
 ### aiRuleThresholdHealth075
 
 ```c
-s32 aiRuleThresholdHealth075(Unknown800E26DCPart2 *context);
+s32 aiRuleThresholdHealth075(AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -167,7 +167,7 @@ No docblock yet.
 ### aiRuleResetSelectionPath
 
 ```c
-s32 aiRuleResetSelectionPath(struct ResetState *context);
+s32 aiRuleResetSelectionPath(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -231,7 +231,7 @@ No docblock yet.
 ### aiRuleCopyValueToPlayer
 
 ```c
-s32 aiRuleCopyValueToPlayer(Unknown800E26DCPart2 *context);
+s32 aiRuleCopyValueToPlayer(AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -239,7 +239,7 @@ No docblock yet.
 ### aiRuleRunContextRoutineB
 
 ```c
-s32 aiRuleRunContextRoutineB(struct ResetState *context);
+s32 aiRuleRunContextRoutineB(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -247,7 +247,7 @@ No docblock yet.
 ### aiRuleSelectObjective
 
 ```c
-void aiRuleSelectObjective(struct ResetState *arg0);
+void aiRuleSelectObjective(struct AiUnitContext *arg0);
 ```
 
 No docblock yet.
@@ -263,7 +263,7 @@ No docblock yet.
 ### aiRuleSetModes832
 
 ```c
-s32 aiRuleSetModes832(struct ResetState *arg0);
+s32 aiRuleSetModes832(struct AiUnitContext *arg0);
 ```
 
 No docblock yet.
@@ -351,7 +351,7 @@ No docblock yet.
 ### aiOpRunContextRoutineB4E4
 
 ```c
-s32 aiOpRunContextRoutineB4E4(struct ResetState *context);
+s32 aiOpRunContextRoutineB4E4(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -359,7 +359,7 @@ No docblock yet.
 ### aiOpClearStatusTicksAndSelection
 
 ```c
-s32 aiOpClearStatusTicksAndSelection(struct ResetState *arg0);
+s32 aiOpClearStatusTicksAndSelection(struct AiUnitContext *arg0);
 ```
 
 No docblock yet.
@@ -391,7 +391,7 @@ No docblock yet.
 ### aiRuleSelectObjectiveFromCommand
 
 ```c
-s32 aiRuleSelectObjectiveFromCommand(Unknown800E26DCPart2 *context);
+s32 aiRuleSelectObjectiveFromCommand(AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -423,7 +423,7 @@ No docblock yet.
 ### aiOpPushParam2AndRun
 
 ```c
-s32 aiOpPushParam2AndRun(Unknown800E26DCPart2 *context);
+s32 aiOpPushParam2AndRun(AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -431,7 +431,7 @@ No docblock yet.
 ### aiOpPushParam3AndRunB71C
 
 ```c
-s32 aiOpPushParam3AndRunB71C(Unknown800E26DCPart2 *context);
+s32 aiOpPushParam3AndRunB71C(AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -439,7 +439,7 @@ No docblock yet.
 ### aiOpPushParam1AndRunB764
 
 ```c
-s32 aiOpPushParam1AndRunB764(Unknown800E26DCPart2 *context);
+s32 aiOpPushParam1AndRunB764(AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -447,7 +447,7 @@ No docblock yet.
 ### aiRuleSetObjective255
 
 ```c
-s32 aiRuleSetObjective255(Unknown800E26DCPart2 *context);
+s32 aiRuleSetObjective255(AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -463,7 +463,7 @@ No docblock yet.
 ### aiOpPushParam1AndRunB840
 
 ```c
-s32 aiOpPushParam1AndRunB840(struct ResetState *context);
+s32 aiOpPushParam1AndRunB840(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -479,7 +479,7 @@ No docblock yet.
 ### aiOpPushParam3AndRunB8B0
 
 ```c
-s32 aiOpPushParam3AndRunB8B0(Unknown800E26DCPart2 *context);
+s32 aiOpPushParam3AndRunB8B0(AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -511,7 +511,7 @@ No docblock yet.
 ### aiOpSetObjective1
 
 ```c
-s32 aiOpSetObjective1(struct ResetState *context);
+s32 aiOpSetObjective1(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -527,7 +527,7 @@ No docblock yet.
 ### aiOpSetObjective2
 
 ```c
-s32 aiOpSetObjective2(struct ResetState *context);
+s32 aiOpSetObjective2(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -543,7 +543,7 @@ No docblock yet.
 ### aiOpSetObjective3
 
 ```c
-s32 aiOpSetObjective3(Unknown800E26DCPart2 *context);
+s32 aiOpSetObjective3(AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -551,7 +551,7 @@ No docblock yet.
 ### aiSelectRule80137038
 
 ```c
-void aiSelectRule80137038(struct ResetState *arg0);
+void aiSelectRule80137038(struct AiUnitContext *arg0);
 ```
 
 No docblock yet.
@@ -559,7 +559,7 @@ No docblock yet.
 ### aiRuleSelectObjectiveDeadline
 
 ```c
-s32 aiRuleSelectObjectiveDeadline(struct ResetState *context);
+s32 aiRuleSelectObjectiveDeadline(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -591,7 +591,7 @@ No docblock yet.
 ### aiOpPushParam6
 
 ```c
-s32 aiOpPushParam6(struct ResetState *context);
+s32 aiOpPushParam6(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -599,7 +599,7 @@ No docblock yet.
 ### aiOpRunContextRoutineBBFC
 
 ```c
-s32 aiOpRunContextRoutineBBFC(struct ResetState *context);
+s32 aiOpRunContextRoutineBBFC(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -607,7 +607,7 @@ No docblock yet.
 ### aiSelectRule801371D0
 
 ```c
-void aiSelectRule801371D0(struct ResetState *arg0);
+void aiSelectRule801371D0(struct AiUnitContext *arg0);
 ```
 
 No docblock yet.
@@ -615,7 +615,7 @@ No docblock yet.
 ### aiSelectRule80137210
 
 ```c
-void aiSelectRule80137210(struct ResetState *arg0);
+void aiSelectRule80137210(struct AiUnitContext *arg0);
 ```
 
 No docblock yet.
@@ -623,7 +623,7 @@ No docblock yet.
 ### aiSelectRule80137248
 
 ```c
-void aiSelectRule80137248(struct ResetState *arg0);
+void aiSelectRule80137248(struct AiUnitContext *arg0);
 ```
 
 No docblock yet.
@@ -631,7 +631,7 @@ No docblock yet.
 ### aiSelectRule8013728C
 
 ```c
-void aiSelectRule8013728C(struct ResetState *arg0);
+void aiSelectRule8013728C(struct AiUnitContext *arg0);
 ```
 
 No docblock yet.
@@ -639,7 +639,7 @@ No docblock yet.
 ### aiSelectRule80137310
 
 ```c
-void aiSelectRule80137310(struct ResetState *arg0);
+void aiSelectRule80137310(struct AiUnitContext *arg0);
 ```
 
 No docblock yet.
@@ -743,7 +743,7 @@ No docblock yet.
 ### aiRuleFlagInvertedTimer
 
 ```c
-s32 aiRuleFlagInvertedTimer(struct ResetState *context);
+s32 aiRuleFlagInvertedTimer(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -759,7 +759,7 @@ No docblock yet.
 ### aiRuleFlagTimer
 
 ```c
-s32 aiRuleFlagTimer(Unknown800E26DCPart2 *context);
+s32 aiRuleFlagTimer(AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -831,7 +831,7 @@ No docblock yet.
 ### aiRuleRoutine9A
 
 ```c
-s32 aiRuleRoutine9A(struct ResetState *context);
+s32 aiRuleRoutine9A(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -847,7 +847,7 @@ No docblock yet.
 ### aiOpPushParam1AndRunC1D0
 
 ```c
-s32 aiOpPushParam1AndRunC1D0(Unknown800E26DCPart2 *context);
+s32 aiOpPushParam1AndRunC1D0(AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -863,7 +863,7 @@ No docblock yet.
 ### aiRuleRoutine9B
 
 ```c
-s32 aiRuleRoutine9B(struct ResetState *context);
+s32 aiRuleRoutine9B(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -879,7 +879,7 @@ No docblock yet.
 ### aiOpPushParam1AndRunC314
 
 ```c
-s32 aiOpPushParam1AndRunC314(struct ResetState *context);
+s32 aiOpPushParam1AndRunC314(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -920,6 +920,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [ai_commands](../../../include/game/ai_commands.md), [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_records](../../../include/shared/bt_records.md), [bt_span_1000_code_80091a60](../../../include/shared/bt_span_1000_code_80091a60.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [ai_commands](../../../include/game/ai_commands.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_records](../../../include/shared/bt_records.md), [bt_span_1000_code_80091a60](../../../include/shared/bt_span_1000_code_80091a60.md)
 - Used By: none
 - Related Blobs: none

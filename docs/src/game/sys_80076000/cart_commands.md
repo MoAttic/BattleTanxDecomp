@@ -63,7 +63,7 @@ No docblock yet.
 ### cartCommandString303
 
 ```c
-s32 cartCommandString303(u8 *arg0, s32 arg1);
+s32 cartCommandString303(u8 *arg0, s32 arg1, s32 unused);
 ```
 
 No docblock yet.

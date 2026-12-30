@@ -15,7 +15,7 @@ None.
 ### effectSpawnShot
 
 ```c
-s32 effectSpawnShot(u32 kind, f32 *position, u16 volume, s8 player, s32 motion, u8 alternate);
+s32 effectSpawnShot(u32 kind, f32 *position, u16 volume, u8 player, s32 motion, u8 alternate);
 ```
 
 No docblock yet.
@@ -23,7 +23,7 @@ No docblock yet.
 ### objectReleaseChild
 
 ```c
-void objectReleaseChild(Obj80137A3C *arg0, s32 *arg1);
+void objectReleaseChild(ShotEffect *arg0, s32 *arg1);
 ```
 
 No docblock yet.
@@ -31,26 +31,34 @@ No docblock yet.
 ### shotEffectSoundForKind
 
 ```c
-s32 shotEffectSoundForKind(ShotEffect *object);
+inline s32 shotEffectSoundForKind(ShotEffect *object);
 ```
 
 No docblock yet.
+
+### shotBurst
+
+```c
+static inline void shotBurst(ShotEffect *object);
+```
+
+Let a shell burst into the debris of its kind and give its effect back.
+
+Parameters:
+
+- `object`: the shell
 
 ### effectKind1ADraw
 
 ```c
-void effectKind1ADraw(void *arg0);
+void effectKind1ADraw(void *object);
 ```
 
-No docblock yet.
+Draw a shell.
 
-### shotRelease
+Parameters:
 
-```c
-static void shotRelease(ShotEffect *shot);
-```
-
-No docblock yet.
+- `object`: the shell |
 
 ### effectDetonateByKind
 
@@ -58,15 +66,37 @@ No docblock yet.
 void effectDetonateByKind(ShotEffect *shot, s32 source, s32 unused, PositionReport *report);
 ```
 
-No docblock yet.
+Decide what a fired shell does when another effect touches it: it bursts, or a rail unit takes it along.
+
+Parameters:
+
+- `shot`: the shell
+- `source`: the effect that touches it
+- `unused`: not read
+- `report`: gets what the other effect does next
 
 ### objectReportPosition
 
 ```c
-void objectReportPosition(Unknown800A0908 *object, s32 arg1, s32 arg2, Unknown800A0908Part1 *report);
+void objectReportPosition(ShotEffect *object, s32 arg1, s32 arg2, PositionReport *report);
 ```
 
 No docblock yet.
+
+### headingFromDelta
+
+```c
+static inline s32 headingFromDelta(f32 dx, f32 dz);
+```
+
+The heading that points along a ground offset, or 0 for no offset.
+
+Parameters:
+
+- `dx`: the offset along x
+- `dz`: the offset along z
+
+Returns: the heading in 1/65536 turns
 
 ### effectDetonateSpawnDebris
 
@@ -74,15 +104,26 @@ No docblock yet.
 void effectDetonateSpawnDebris(ShotEffect *arg0, s32 arg1, s32 arg2, s32 arg3);
 ```
 
-No docblock yet.
+Detonate a mine once: free it and throw its debris away from the point that hit it.
+
+Parameters:
+
+- `arg0`: the mine
+- `arg1`: not read
+- `arg2`: the point that hit it
+- `arg3`: not read
 
 ### effectDetonateObject
 
 ```c
-void effectDetonateObject(Unknown800A0AD4 *object);
+void effectDetonateObject(ShotEffect *object);
 ```
 
-No docblock yet.
+Let a shell burst.
+
+Parameters:
+
+- `object`: the shell
 
 ### effectShotReport
 
@@ -96,6 +137,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_player](../../../include/shared/bt_player.md), [bt_records](../../../include/shared/bt_records.md), [bt_span_1000_code_8008b1f0](../../../include/shared/bt_span_1000_code_8008b1f0.md), [code_8008f4ec](../../../include/span_1000/code_8008f4ec.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [sys_80076000](../../../include/game/sys_80076000.md), [bt_player](../../../include/shared/bt_player.md), [bt_records](../../../include/shared/bt_records.md), [bt_span_1000_code_8008b1f0](../../../include/shared/bt_span_1000_code_8008b1f0.md)
 - Used By: none
 - Related Blobs: none

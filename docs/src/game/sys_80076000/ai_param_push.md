@@ -15,7 +15,7 @@ None.
 ### aiPushIntParam
 
 ```c
-void aiPushIntParam(Unknown800E99E0 *params, s32 value);
+void aiPushIntParam(AiUnitContext *params, s32 value);
 ```
 
 No docblock yet.
@@ -23,7 +23,7 @@ No docblock yet.
 ### aiPushParam
 
 ```c
-void aiPushParam(Unknown800E9A00 *context, f32 value);
+void aiPushParam(AiUnitContext *context, f32 value);
 ```
 
 No docblock yet.
@@ -80,6 +80,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [ai_commands](../../../include/game/ai_commands.md), [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_ai_team](../../../include/shared/bt_ai_team.md), [bt_records](../../../include/shared/bt_records.md)
+- Uses: [ai_commands](../../../include/game/ai_commands.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_ai_team](../../../include/shared/bt_ai_team.md), [bt_records](../../../include/shared/bt_records.md)
 - Used By: none
 - Related Blobs: none

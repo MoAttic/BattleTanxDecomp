@@ -15,7 +15,7 @@ None.
 ### effectKindRandomize
 
 ```c
-s32 effectKindRandomize(s32 kind);
+inline s32 effectKindRandomize(s32 kind);
 ```
 
 No docblock yet.

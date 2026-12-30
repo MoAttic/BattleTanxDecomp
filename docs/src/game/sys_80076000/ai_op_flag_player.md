@@ -15,7 +15,7 @@ None.
 ### aiOpFlagPlayer
 
 ```c
-s32 aiOpFlagPlayer(struct ResetState *arg0);
+s32 aiOpFlagPlayer(struct AiUnitContext *arg0);
 ```
 
 No docblock yet.
@@ -24,6 +24,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [sys_80076000](../../../include/game/sys_80076000.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [sys_80076000](../../../include/game/sys_80076000.md)
 - Used By: none
 - Related Blobs: none

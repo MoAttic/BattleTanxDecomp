@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](table_lookup_clamped.md) | [Up](../../../Home.md) | [Next](text_draw_basic.md)
+[Prev](team_menu_screen.md) | [Up](../../../Home.md) | [Next](text_draw_basic.md)
 
 # team_ref_counts
 
@@ -8,13 +8,7 @@ Source: `src/game/sys_80076000/team_ref_counts.c`
 
 ## Data
 
-### struct PlayerStation
-
-```c
-struct PlayerStation
-```
-
-No docblock yet.
+None.
 
 ## Functions
 
@@ -101,15 +95,19 @@ No docblock yet.
 ### effectKind15Draw
 
 ```c
-void effectKind15Draw(EffectKind15 *node);
+void effectKind15Draw(void *arg0);
 ```
 
-No docblock yet.
+Draw a box that stands on the ground in the color of its team. A box on a unit that went out of sight is released.
+
+Parameters:
+
+- `arg0`: the box
 
 ### effectListCount
 
 ```c
-inline int effectListCount(L *arg0);
+inline int effectListCount(PlayerStation *arg0);
 ```
 
 No docblock yet.
@@ -138,13 +136,33 @@ int effectKind15Update(EffectKind15 *arg0);
 
 No docblock yet.
 
+### stationRemoveBox
+
+```c
+static inline s32 stationRemoveBox(PlayerStation *station, EffectKind15 *box);
+```
+
+Take a box out of the list of its bunker. The result is 0 when the list does not hold it.
+
+Parameters:
+
+- `station`: the bunker
+- `box`: the box
+
+Returns: 1 when the box was in the list
+
 ### effectNodeAwardAndRelease
 
 ```c
 void effectNodeAwardAndRelease(void *arg0, void *arg1);
 ```
 
-No docblock yet.
+A unit drives over a box: take the box from the bunker of another team and hand it to the unit, or bring it home.
+
+Parameters:
+
+- `arg0`: the unit that touches the box
+- `arg1`: the box
 
 ### unitReleaseEffectChain
 
@@ -181,7 +199,7 @@ No docblock yet.
 ### unitReleaseEffectsForAllyB
 
 ```c
-void unitReleaseEffectsForAllyB(EffectKind14 *arg0, HandlerSender *arg1, s32 arg2);
+void unitReleaseEffectsForAllyB(EffectKind14 *arg0, EffectKind00 *arg1, s32 arg2);
 ```
 
 No docblock yet.
@@ -205,7 +223,7 @@ No docblock yet.
 ### effectInhibitCheck
 
 ```c
-void effectInhibitCheck(void *arg0, Unknown800A75ECPart1 *context, void *arg2, s32 *result);
+void effectInhibitCheck(void *arg0, EffectKind00 *context, void *arg2, s32 *result);
 ```
 
 No docblock yet.
@@ -213,7 +231,7 @@ No docblock yet.
 ### effectInhibitEventCheck
 
 ```c
-void effectInhibitEventCheck(void *arg0, Unknown800A75ECPart1 *context, s32 inhibited, void *arg3, s32 *result);
+void effectInhibitEventCheck(void *arg0, EffectKind00 *context, s32 inhibited, void *arg3, s32 *result);
 ```
 
 No docblock yet.
@@ -222,6 +240,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [abi](../../../include/PR/abi.md), [ai_commands](../../../include/game/ai_commands.md), [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_player](../../../include/shared/bt_player.md), [bt_records](../../../include/shared/bt_records.md), [bt_span_1000_code_8008b1f0](../../../include/shared/bt_span_1000_code_8008b1f0.md), [bt_span_1000_code_8008f248](../../../include/shared/bt_span_1000_code_8008f248.md), [bt_span_1000_code_80091a60](../../../include/shared/bt_span_1000_code_80091a60.md), [bt_unit](../../../include/shared/bt_unit.md), [code_8008f4ec](../../../include/span_1000/code_8008f4ec.md), [code_800a6864](../../../include/span_1000/code_800a6864.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [abi](../../../include/PR/abi.md), [ai_commands](../../../include/game/ai_commands.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_player](../../../include/shared/bt_player.md), [bt_records](../../../include/shared/bt_records.md), [bt_span_1000_code_8008b1f0](../../../include/shared/bt_span_1000_code_8008b1f0.md), [bt_span_1000_code_8008f248](../../../include/shared/bt_span_1000_code_8008f248.md), [bt_span_1000_code_80091a60](../../../include/shared/bt_span_1000_code_80091a60.md), [bt_unit](../../../include/shared/bt_unit.md)
 - Used By: none
 - Related Blobs: none

@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](save_screen.md) | [Up](../../../Home.md) | [Next](scene_visibility.md)
+[Prev](save_screen.md) | [Up](../../../Home.md) | [Next](scene_model_queue.md)
 
 # scene_clip_edge
 

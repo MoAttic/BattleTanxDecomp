@@ -37,28 +37,63 @@ Returns: 2
 void effectSpawnKind10(s32 arg0, s32 x, s32 z, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, u8 arg8);
 ```
 
-No docblock yet.
+Create a wall that shots, blasts and heavy units break.
+
+Parameters:
+
+- `arg0`: the map object
+- `x`: the ground x
+- `z`: the ground z
+- `arg3`: the lower x of its box
+- `arg4`: the upper x
+- `arg5`: the lower z
+- `arg6`: the upper z
+- `arg7`: the heading
+- `arg8`: nonzero when it explodes |
 
 ### effectKind10Explode
 
 ```c
-void effectKind10Explode(Unknown800ECC1C *effect);
+inline void effectKind10Explode(EffectKind10 *effect);
 ```
 
-No docblock yet.
+Blow the wall up in the middle of its box, with sparks when it holds explosives.
+
+Parameters:
+
+- `effect`: the wall |
+
+### effectKind10BreakObject
+
+```c
+static inline void effectKind10BreakObject(EffectKind10 *effect);
+```
+
+Swap the map object of the effect for its broken model.
+
+Parameters:
+
+- `effect`: the effect
 
 ### effectKind10HandleContact
 
 ```c
-void effectKind10HandleContact(void *arg0, void *arg1, f32 *arg2, s32 *arg3);
+void effectKind10HandleContact(EffectKind10 *effect, EffectContact *sender, HitReport *hit, s32 *reply);
 ```
 
-No docblock yet.
+Break the wall when a shot hits it, or wear it down while a unit drives into it.
+
+Parameters:
+
+- `effect`: the wall
+- `sender`: what touches it
+- `hit`: the hit
+- `reply`: where the answer goes |
 
 ### effectReportValues
 
 ```c
-void effectReportValues(Unknown800ED358 *effect, s32 arg1, s32 arg2, Unknown800ED358Part1 *report);
+void effectReportValues(EffectKind10 *effect, s32 arg1, s32 arg2, PositionReport *report);
 ```
 
 No docblock yet.
@@ -66,7 +101,7 @@ No docblock yet.
 ### effectKind10OnHitA
 
 ```c
-void effectKind10OnHitA(Unknown800ECC1C *effect, s32 unused1, Unknown80108E74Part1 *hit, s32 unused3);
+void effectKind10OnHitA(EffectKind10 *effect, s32 unused1, PointZX *hit, s32 unused3);
 ```
 
 No docblock yet.
@@ -74,7 +109,7 @@ No docblock yet.
 ### effectKind10OnHitB
 
 ```c
-void effectKind10OnHitB(Unknown800ECC1C *effect, s32 unused1, Unknown80108E74Part1 *hit);
+void effectKind10OnHitB(EffectKind10 *effect, s32 unused1, PointZX *hit);
 ```
 
 No docblock yet.
@@ -90,7 +125,7 @@ No docblock yet.
 ### effectSpawnKind26
 
 ```c
-void effectSpawnKind26(Unknown800ED8C0 *position, s32 variant);
+void effectSpawnKind26(Vec3f *position, s32 variant);
 ```
 
 No docblock yet.
@@ -114,7 +149,7 @@ No docblock yet.
 ### objectAgeAtLeast
 
 ```c
-s32 objectAgeAtLeast(Obj80137A3C *arg0, u32 arg1);
+s32 objectAgeAtLeast(ScriptedEffect *arg0, u32 arg1);
 ```
 
 No docblock yet.
@@ -139,6 +174,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_records](../../../include/shared/bt_records.md), [bt_span_1000_code_8008b1f0](../../../include/shared/bt_span_1000_code_8008b1f0.md), [bt_span_1000_code_80091a60](../../../include/shared/bt_span_1000_code_80091a60.md), [bt_span_1000_code_800ec380](../../../include/shared/bt_span_1000_code_800ec380.md), [code_8008f4ec](../../../include/span_1000/code_8008f4ec.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [sys_80076000](../../../include/game/sys_80076000.md), [bt_records](../../../include/shared/bt_records.md), [bt_span_1000_code_8008b1f0](../../../include/shared/bt_span_1000_code_8008b1f0.md), [bt_span_1000_code_80091a60](../../../include/shared/bt_span_1000_code_80091a60.md), [bt_span_1000_code_800ec380](../../../include/shared/bt_span_1000_code_800ec380.md)
 - Used By: none
 - Related Blobs: none

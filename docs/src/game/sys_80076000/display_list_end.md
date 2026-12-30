@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](digit_screen.md) | [Up](../../../Home.md) | [Next](drive_command.md)
+[Prev](digit_screen.md) | [Up](../../../Home.md) | [Next](effect_allocate.md)
 
 # display_list_end
 

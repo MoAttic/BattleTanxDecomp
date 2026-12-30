@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](unit_nearest_search.md) | [Up](../../../Home.md) | [Next](value_setter.md)
+[Prev](unit_nearest_search.md) | [Up](../../../Home.md) | [Next](vertex_color_scale.md)
 
 # unit_sound_stop
 
@@ -18,28 +18,51 @@ None.
 void areaBoxInitForShape(f32 x, f32 y, u16 flags, u32 shape, AreaBox *box, f32 scale);
 ```
 
-No docblock yet.
+Sets the box a unit of one kind covers on the ground.
+
+Parameters:
+
+- `x`: the place of the box
+- `y`: the place of the box on the other axis
+- `flags`: what the box collides with
+- `shape`: the kind of the unit
+- `box`: the box to set
+- `scale`: 1 for the unit's own size
 
 ### viewObjectIsSelectable
 
 ```c
-s32 viewObjectIsSelectable(void *arg0, s32 arg1);
+s32 viewObjectIsSelectable(PlayerRecord *player, Scene *scene);
 ```
 
-No docblock yet.
+Whether a player's unit of kind 2 can still start on the rail of the scene.
+
+Parameters:
+
+- `player`: the player that spawns
+- `scene`: the running scene
+
+Returns: 1 when the player's start has a rail nobody took yet and the game uses rails
 
 ### unitSpawnDeathEffectSlot
 
 ```c
-s32 unitSpawnDeathEffectSlot(s32 arg0, void *arg1);
+s32 unitSpawnDeathEffectSlot(s16 id, SpawnOrder *order);
 ```
 
-No docblock yet.
+Puts a unit into the world: its effect, its place, its motion, its weapons and its record in the spatial index.
+
+Parameters:
+
+- `id`: the unit to start
+- `order`: where it starts, for which player and as what kind
+
+Returns: 0, or -1 when no effect slot is free
 
 ### unitStopSounds
 
 ```c
-void unitStopSounds(Unknown80097B04Raw0 *arg0);
+void unitStopSounds(CombatUnit *arg0);
 ```
 
 No docblock yet.
@@ -56,6 +79,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [vehicle_data](../../../include/game/vehicle_data.md), [bt_records](../../../include/shared/bt_records.md), [bt_unit](../../../include/shared/bt_unit.md), [code_80097038](../../../include/span_1000/code_80097038.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [data_records](../../../include/game/data_records.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_records](../../../include/shared/bt_records.md), [bt_span_1000_code_80091a60](../../../include/shared/bt_span_1000_code_80091a60.md), [bt_unit](../../../include/shared/bt_unit.md)
 - Used By: none
 - Related Blobs: none

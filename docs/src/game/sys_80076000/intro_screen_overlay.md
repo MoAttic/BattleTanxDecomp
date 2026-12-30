@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](intro_screen_draw.md) | [Up](../../../Home.md) | [Next](intro_screen_run.md)
+[Prev](index_screen.md) | [Up](../../../Home.md) | [Next](intro_screen_run.md)
 
 # intro_screen_overlay
 

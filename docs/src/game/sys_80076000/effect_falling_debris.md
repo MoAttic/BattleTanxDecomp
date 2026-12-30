@@ -8,29 +8,7 @@ Source: `src/game/sys_80076000/effect_falling_debris.c`
 
 ## Data
 
-### struct MovingEffect
-
-```c
-struct MovingEffect
-```
-
-No docblock yet.
-
-### struct Record8008EF1CA
-
-```c
-struct Record8008EF1CA
-```
-
-No docblock yet.
-
-### struct Record8008EF1CB
-
-```c
-struct Record8008EF1CB
-```
-
-No docblock yet.
+None.
 
 ## Functions
 
@@ -62,6 +40,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [code_8008f4ec](../../../include/span_1000/code_8008f4ec.md)
+- Uses: [sys_80076000](../../../include/game/sys_80076000.md)
 - Used By: none
 - Related Blobs: none

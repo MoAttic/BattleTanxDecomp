@@ -1,6 +1,6 @@
 <!-- cakeunbake:generated, do not edit by hand -->
 
-[Prev](bt_records.md) | [Up](../../Home.md) | [Next](bt_span_1000_code_80077930.md)
+[Prev](bt_records.md) | [Up](../../Home.md) | [Next](bt_span_1000_code_80078e30.md)
 
 # bt_rom_assets
 
@@ -12,22 +12,6 @@ Source: `include/shared/bt_rom_assets.h`
 
 ```c
 struct RomAsset
-```
-
-No docblock yet.
-
-### struct MenuImage
-
-```c
-struct MenuImage
-```
-
-No docblock yet.
-
-### struct MenuIcon
-
-```c
-struct MenuIcon
 ```
 
 No docblock yet.

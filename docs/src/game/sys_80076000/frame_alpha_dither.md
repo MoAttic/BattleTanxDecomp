@@ -8,21 +8,7 @@ Source: `src/game/sys_80076000/frame_alpha_dither.c`
 
 ## Data
 
-### struct Record800AB3C4A
-
-```c
-struct Record800AB3C4A
-```
-
-No docblock yet.
-
-### struct Record800AB3C4B
-
-```c
-struct Record800AB3C4B
-```
-
-No docblock yet.
+None.
 
 ## Functions
 

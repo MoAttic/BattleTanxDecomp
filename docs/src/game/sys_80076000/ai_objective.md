@@ -15,7 +15,7 @@ None.
 ### aiSetObjective
 
 ```c
-s32 aiSetObjective(struct ResetState *context);
+s32 aiSetObjective(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -23,7 +23,7 @@ No docblock yet.
 ### aiSetRailSpeed
 
 ```c
-s32 aiSetRailSpeed(struct ResetState *context);
+s32 aiSetRailSpeed(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -31,7 +31,7 @@ No docblock yet.
 ### aiOpCopyFlag
 
 ```c
-s32 aiOpCopyFlag(struct ResetState *context);
+s32 aiOpCopyFlag(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -39,7 +39,7 @@ No docblock yet.
 ### aiOpCopyFlagInverted
 
 ```c
-s32 aiOpCopyFlagInverted(struct ResetState *context);
+s32 aiOpCopyFlagInverted(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -47,7 +47,7 @@ No docblock yet.
 ### aiOpSetTimerRange
 
 ```c
-s32 aiOpSetTimerRange(struct ResetState *context);
+s32 aiOpSetTimerRange(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -55,15 +55,20 @@ No docblock yet.
 ### aiOpSpawnModeEffect
 
 ```c
-s32 aiOpSpawnModeEffect(struct ResetState *context, s32 action);
+void aiOpSpawnModeEffect(struct AiUnitContext *context, s32 action);
 ```
 
-No docblock yet.
+Give a computer unit a special weapon or a shield by chance. The chance is a parameter or comes from the stage.
+
+Parameters:
+
+- `context`: the AI context of the unit
+- `action`: the special weapon to give, 8 for a shield
 
 ### aiOpUnitCall99D90
 
 ```c
-s32 aiOpUnitCall99D90(struct ResetState *arg0);
+s32 aiOpUnitCall99D90(struct AiUnitContext *arg0);
 ```
 
 No docblock yet.
@@ -71,7 +76,7 @@ No docblock yet.
 ### aiOpSetMode8
 
 ```c
-s32 aiOpSetMode8(struct ResetState *arg0);
+s32 aiOpSetMode8(struct AiUnitContext *arg0);
 ```
 
 No docblock yet.
@@ -79,7 +84,7 @@ No docblock yet.
 ### aiOpSetMode3
 
 ```c
-s32 aiOpSetMode3(struct ResetState *arg0);
+s32 aiOpSetMode3(struct AiUnitContext *arg0);
 ```
 
 No docblock yet.
@@ -87,7 +92,7 @@ No docblock yet.
 ### aiOpSetMode2
 
 ```c
-s32 aiOpSetMode2(struct ResetState *arg0);
+s32 aiOpSetMode2(struct AiUnitContext *arg0);
 ```
 
 No docblock yet.
@@ -95,7 +100,7 @@ No docblock yet.
 ### aiOpSetSelectionFlag
 
 ```c
-s32 aiOpSetSelectionFlag(struct ResetState *context);
+s32 aiOpSetSelectionFlag(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -103,7 +108,7 @@ No docblock yet.
 ### aiOpClearSelectionFlag
 
 ```c
-s32 aiOpClearSelectionFlag(struct ResetState *context);
+s32 aiOpClearSelectionFlag(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -111,7 +116,7 @@ No docblock yet.
 ### aiOpClearUnitChildValue18
 
 ```c
-s32 aiOpClearUnitChildValue18(struct ResetState *arg0);
+s32 aiOpClearUnitChildValue18(struct AiUnitContext *arg0);
 ```
 
 No docblock yet.
@@ -119,7 +124,7 @@ No docblock yet.
 ### aiOpRunUnitRoutine4494
 
 ```c
-s32 aiOpRunUnitRoutine4494(struct ResetState *arg0);
+s32 aiOpRunUnitRoutine4494(struct AiUnitContext *arg0);
 ```
 
 No docblock yet.
@@ -127,7 +132,7 @@ No docblock yet.
 ### aiOpSetDeadline
 
 ```c
-s32 aiOpSetDeadline(struct ResetState *context);
+s32 aiOpSetDeadline(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -135,7 +140,7 @@ No docblock yet.
 ### aiClearDeadline
 
 ```c
-s32 aiClearDeadline(struct ResetState *context);
+s32 aiClearDeadline(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -143,7 +148,7 @@ No docblock yet.
 ### aiSetThresholdBelowHealth
 
 ```c
-s32 aiSetThresholdBelowHealth(struct ResetState *context);
+s32 aiSetThresholdBelowHealth(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -151,7 +156,7 @@ No docblock yet.
 ### aiSetThresholdHalfHealth
 
 ```c
-s32 aiSetThresholdHalfHealth(struct ResetState *context);
+s32 aiSetThresholdHalfHealth(struct AiUnitContext *context);
 ```
 
 No docblock yet.
@@ -160,6 +165,6 @@ No docblock yet.
 
 ## Related
 
-- Uses: [ai_commands](../../../include/game/ai_commands.md), [mapped_data](../../../include/game/mapped_data.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_player](../../../include/shared/bt_player.md), [bt_span_1000_code_8007a470](../../../include/shared/bt_span_1000_code_8007a470.md), [bt_span_1000_code_800e5328](../../../include/shared/bt_span_1000_code_800e5328.md), [bt_unit](../../../include/shared/bt_unit.md), [code_800e21e4](../../../include/span_1000/code_800e21e4.md), [code_800e9538](../../../include/span_1000/code_800e9538.md)
+- Uses: [ai_commands](../../../include/game/ai_commands.md), [sys_80076000](../../../include/game/sys_80076000.md), [bt_player](../../../include/shared/bt_player.md), [bt_span_1000_code_8007a470](../../../include/shared/bt_span_1000_code_8007a470.md), [bt_span_1000_code_800e5328](../../../include/shared/bt_span_1000_code_800e5328.md), [bt_unit](../../../include/shared/bt_unit.md)
 - Used By: none
 - Related Blobs: none
