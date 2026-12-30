@@ -1,6 +1,6 @@
 splat64[mips]==0.50.0
 spimdisasm==1.42.4
-cakeunbake @ git+https://github.com/MoAttic/CakeUnbake.git@adf30be5300f706232609f7dcc3d5be9b1343049
-cakeunbake-n64 @ git+https://github.com/MoAttic/CakeUnbake.git@adf30be5300f706232609f7dcc3d5be9b1343049#subdirectory=plugins/consoles/n64
-cakeunbake-c @ git+https://github.com/MoAttic/CakeUnbake.git@adf30be5300f706232609f7dcc3d5be9b1343049#subdirectory=plugins/languages/c
-cakeunbake-asm @ git+https://github.com/MoAttic/CakeUnbake.git@adf30be5300f706232609f7dcc3d5be9b1343049#subdirectory=plugins/languages/asm
+cakeunbake @ git+https://github.com/MoAttic/CakeUnbake.git@d9df4f617706518e3d80b0baa403f5aa9e254a75
+cakeunbake-n64 @ git+https://github.com/MoAttic/CakeUnbake.git@d9df4f617706518e3d80b0baa403f5aa9e254a75#subdirectory=plugins/consoles/n64
+cakeunbake-c @ git+https://github.com/MoAttic/CakeUnbake.git@d9df4f617706518e3d80b0baa403f5aa9e254a75#subdirectory=plugins/languages/c
+cakeunbake-asm @ git+https://github.com/MoAttic/CakeUnbake.git@d9df4f617706518e3d80b0baa403f5aa9e254a75#subdirectory=plugins/languages/asm
