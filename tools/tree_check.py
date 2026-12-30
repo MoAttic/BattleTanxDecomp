@@ -30,6 +30,7 @@ NO_COMMIT = "0" * 40
 
 Run = tuple[str, ...]
 
+FRAMEWORK = ("cakeunbake", "cakeunbake_n64", "cakeunbake_c", "cakeunbake_asm")
 
 def code_lines(text: str) -> list[str]:
     """The lines that say something: no comment, no import and no line of three characters or less."""
@@ -44,14 +45,15 @@ def runs(text: str) -> set[Run]:
 
 def framework_runs() -> dict[Run, str]:
     """Every run of code lines in the installed framework and the module that holds it."""
-    spec = importlib.util.find_spec("cakeunbake")
-    if spec is None or not spec.submodule_search_locations:
-        raise ModuleNotFoundError("cakeunbake is not importable, run bin/dev-setup or set CAKEUNBAKE_SRC")
-    home = Path(next(iter(spec.submodule_search_locations)))
     held: dict[Run, str] = {}
-    for path in sorted(home.rglob("*.py")):
-        for run in runs(path.read_text(encoding="utf-8")):
-            held.setdefault(run, path.relative_to(home).as_posix())
+    for package in FRAMEWORK:
+        spec = importlib.util.find_spec(package)
+        if spec is None or not spec.submodule_search_locations:
+            raise ModuleNotFoundError(f"{package} is not importable, run bin/dev-setup")
+        home = Path(next(iter(spec.submodule_search_locations)))
+        for path in sorted(home.rglob("*.py")):
+            for run in runs(path.read_text(encoding="utf-8")):
+                held.setdefault(run, path.relative_to(home.parent).as_posix())
     return held
 
 

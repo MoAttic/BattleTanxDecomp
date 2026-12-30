@@ -7,7 +7,8 @@ import inspect
 import unittest
 from pathlib import Path
 
-from cakeunbake.codecs import rnc, vadpcm
+from cakeunbake.codecs import rnc
+from cakeunbake_n64 import vadpcm
 
 ROOT = Path(__file__).resolve().parent.parent
 SPEC = importlib.util.spec_from_file_location("tree_check", ROOT / "tools" / "tree_check.py")
