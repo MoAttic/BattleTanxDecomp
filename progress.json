@@ -16,10 +16,19 @@
      "fuzzy": 0,
      "total": 0
     },
-    "total": 718224
+    "total": 718168
    },
    "container": {
-    "total": 96065
+    "alignment": {
+     "code": 56,
+     "data": 836
+    },
+    "image": 96065,
+    "slack": {
+     "code": 0,
+     "data": 0
+    },
+    "total": 96957
    },
    "data": {
     "exact": 156135,
@@ -29,7 +38,7 @@
      "exact": 0,
      "total": 0
     },
-    "total": 158384
+    "total": 157548
    },
    "description": "NTSC release.",
    "functions": {
