@@ -35,7 +35,7 @@ Run the adapter from the repository root.
 
 ```sh
 python3 -IB -m unittest discover -s ci
-python3 -I ci/cake.py
+python3 -B ci/cake.py
 ```
 
 The adapter runs the mixed compiler link and calls `cakeunbake verify`
