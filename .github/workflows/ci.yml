@@ -28,6 +28,5 @@ jobs:
           END: ${{ github.event.pull_request.head.sha || github.sha }}
       - run: sh ci/run check
   report:
-    needs: check
     if: github.server_url == 'https://github.com'
     uses: MoAttic/CakeUnbake/.github/workflows/report.yml@dc59bafe90766fb0abb601430c82614b09cbb2ff
