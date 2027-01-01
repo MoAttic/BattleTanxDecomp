@@ -246,7 +246,7 @@ typedef struct EffectScriptStep {
 typedef struct EffectKind2DParams {
     Vec3f position;
     u16 angle;
-    s32 value10;
+    s32 spawnArgument; /* effectSpawnKind2D copies it to the effect */
     u16 panelCount;
     s32 lifetime;
     f32 halfWidth;
@@ -256,7 +256,7 @@ typedef struct EffectKind2D {
     EffectHeader header;
     Vec3f position;
     u16 angle;
-    s32 value1C;
+    s32 spawnArgument; /* copied from the parameters, and no C code reads it */
     u16 panelCount;
     s32 lifetime;
     f32 halfWidth;

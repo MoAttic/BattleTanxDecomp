@@ -27,7 +27,7 @@ s32 effectSpawnKind2D(EffectKind2DParams *params)
     }
     effect->position = params->position;
     effect->angle = params->angle;
-    effect->value1C = params->value10;
+    effect->spawnArgument = params->spawnArgument;
     effect->panelCount = params->panelCount;
     effect->lifetime = params->lifetime;
     effect->halfWidth = params->halfWidth;
